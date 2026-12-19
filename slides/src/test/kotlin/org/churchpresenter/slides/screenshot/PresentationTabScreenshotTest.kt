@@ -91,15 +91,15 @@ class PresentationTabScreenshotTest {
                 transition = null,
                 layers = if (video && index == 0) {
                     listOf(
-                    LayerSpec.Media(
-                        id = "media-0",
-                        zIndex = 0,
-                        boundsPt = RectPt(0.0, 0.0, 100.0, 100.0),
-                        shapeIndex = 0,
-                        contentRectPt = RectPt(0.0, 0.0, 100.0, 100.0),
-                        mediaFile = null,
-                    ),
-                )
+                        LayerSpec.Media(
+                            id = "media-0",
+                            zIndex = 0,
+                            boundsPt = RectPt(0.0, 0.0, 100.0, 100.0),
+                            shapeIndex = 0,
+                            contentRectPt = RectPt(0.0, 0.0, 100.0, 100.0),
+                            mediaFile = null,
+                        ),
+                    )
                 } else {
                     emptyList()
                 },

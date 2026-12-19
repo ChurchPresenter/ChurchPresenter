@@ -103,7 +103,7 @@ class SlideFontRegistryTest {
         assertTrue(SlideFontRegistry.resolveFamily("Georgia").isNotEmpty())
         assertTrue(
             SlideFontRegistry.isFamilyAvailable(SlideFontRegistry.resolveFamily("Georgia")) ||
-            SlideFontRegistry.resolveFamily("Georgia") == Font.SANS_SERIF,
+                SlideFontRegistry.resolveFamily("Georgia") == Font.SANS_SERIF,
         )
     }
 

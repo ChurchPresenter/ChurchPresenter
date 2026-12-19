@@ -231,11 +231,11 @@ internal class QAAudience(private val store: QAStore) : QAAudienceActions {
                 existing == null && direction == "down" -> downDelta = 1
                 existing == "up" && direction == "down" -> {
                     upDelta = -1
-                downDelta = 1
+                    downDelta = 1
                 }
                 existing == "down" && direction == "up" -> {
                     downDelta = -1
-                upDelta = 1
+                    upDelta = 1
                 }
             }
             if (isUndo) votes.remove(clientIp) else votes[clientIp] = direction

@@ -198,21 +198,21 @@ private fun TransformSection(
     // edited -- or, in the second, put back where it starts.
     if (layouts != null) {
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        StandardButton(
-            text = stringResource(Res.string.canvas_fill_canvas),
-            onClick = { set(t.copy(x = 0f, y = 0f, width = 1f, height = 1f)) },
-            modifier = Modifier.testTag(FILL_CANVAS_TAG),
-            hierarchy = ButtonHierarchy.Tertiary,
-        )
-        if (alternate && layouts.movedInAlternate) {
             StandardButton(
-                text = stringResource(Res.string.canvas_layout_reset),
-                onClick = layouts.actions.onResetAlternate,
-                modifier = Modifier.testTag(RESET_LAYOUT_TAG),
+                text = stringResource(Res.string.canvas_fill_canvas),
+                onClick = { set(t.copy(x = 0f, y = 0f, width = 1f, height = 1f)) },
+                modifier = Modifier.testTag(FILL_CANVAS_TAG),
                 hierarchy = ButtonHierarchy.Tertiary,
             )
+            if (alternate && layouts.movedInAlternate) {
+                StandardButton(
+                    text = stringResource(Res.string.canvas_layout_reset),
+                    onClick = layouts.actions.onResetAlternate,
+                    modifier = Modifier.testTag(RESET_LAYOUT_TAG),
+                    hierarchy = ButtonHierarchy.Tertiary,
+                )
+            }
         }
-    }
     }
 
     PropertySliderWithInput(

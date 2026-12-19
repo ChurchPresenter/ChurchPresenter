@@ -150,8 +150,8 @@ object VersionCorpusLoader {
             val print = fingerprints[i]
             if (print.size < MIN_FINGERPRINT_TOKENS) {
                 keep.add(indexes[i])
-            keptPrints.add(print)
-            continue
+                keptPrints.add(print)
+                continue
             }
             val dup = keptPrints.indices.any { j ->
                 keptPrints[j].size >= MIN_FINGERPRINT_TOKENS &&
@@ -159,7 +159,7 @@ object VersionCorpusLoader {
             }
             if (!dup) {
                 keep.add(indexes[i])
-            keptPrints.add(print)
+                keptPrints.add(print)
             }
         }
         return keep

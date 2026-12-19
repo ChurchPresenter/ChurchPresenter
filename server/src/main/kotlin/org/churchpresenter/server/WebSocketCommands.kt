@@ -62,100 +62,100 @@ private suspend fun DefaultWebSocketServerSession.presentCommand(
     json: Json,
     scope: CoroutineScope,
 ): Boolean {
-                when (msg.type) {
-                    Constants.WS_CMD_SELECT_SONG -> {
-                        val song = json.decodeFromString(ScheduleSongDto.serializer(), msg.payload)
-                        scope.launch { server.onSongSelected.emit(song) }
-                        sendCommandAck(msg.commandId, ok = true, json = json)
-                    }
-                    Constants.WS_CMD_SELECT_PICTURE -> {
-                        val req = json.decodeFromString(SelectPictureRequest.serializer(), msg.payload)
-                        scope.launch { server.onSelectPicture.emit(req) }
-                        val folderName = server.pictures.catalogs[req.folderId]?.folderName ?: req.folderId
-                        val imageLabel = req.fileName?.let(RemoteLabel::Text) ?: RemoteLabel.Image(req.index)
-                        scope.launch {
-                            server.onInstantAction.emit(
-                                CompanionServer.RemoteInstantAction(
-                                "present",
-                                    RemoteLabel.Text(folderName),
-                                    imageLabel,
-                                    wsClientId,
-                            ),
-                            )
-                        }
-                        sendCommandAck(msg.commandId, ok = true, json = json)
-                    }
-                    Constants.WS_CMD_SELECT_SONG_SECTION -> {
-                        val req = json.decodeFromString(SelectSongSectionRequest.serializer(), msg.payload)
-                        scope.launch { server.onSelectSongSection.emit(req) }
-                        scope.launch {
-                            server.onInstantAction.emit(
-                                CompanionServer.RemoteInstantAction(
-                                "present",
-                                    RemoteLabel.Song(req.number),
-                                    RemoteLabel.Section(req.section),
-                                    wsClientId,
-                            ),
-                            )
-                        }
-                        sendCommandAck(msg.commandId, ok = true, json = json)
-                    }
-                    Constants.WS_CMD_SELECT_SLIDE -> {
-                        val req = json.decodeFromString(SelectSlideRequest.serializer(), msg.payload)
-                        scope.launch { server.onSelectSlide.emit(req) }
-                        val presentations = server.presentations
-                        val presentationId = presentations._scheduleItemToPresentationId[req.id] ?: req.id
-                        val presName = presentations._presentationCatalogs[presentationId]?.fileName ?: req.id
-                        scope.launch {
-                            server.onInstantAction.emit(
-                                CompanionServer.RemoteInstantAction(
-                                "present",
-                                    RemoteLabel.Text(presName),
-                                    RemoteLabel.Slide(req.index + 1),
-                                    wsClientId,
-                            ),
-                            )
-                        }
-                        sendCommandAck(msg.commandId, ok = true, json = json)
-                    }
-                    Constants.WS_CMD_SELECT_BIBLE_VERSE -> {
-                        val req = json.decodeFromString(SelectBibleVerseRequest.serializer(), msg.payload)
-                        scope.launch { server.onSelectBibleVerse.emit(req) }
-                        val ref = if (req.verseRange.isNotEmpty()) {
-                            "${req.bookName} ${req.chapter}:${req.verseRange}"
-                        } else {
-                            "${req.bookName} ${req.chapter}:${req.verseNumber}"
-                        }
-                        scope.launch {
-                            server.onInstantAction.emit(
-                                CompanionServer.RemoteInstantAction(
-                                "present",
-                                RemoteLabel.Text(ref),
-                                RemoteLabel.Text(req.verseText.take(SUMMARY_PREVIEW_CHARS)),
-                                wsClientId,
-                            ),
-                            )
-                        }
-                        sendCommandAck(msg.commandId, ok = true, json = json)
-                    }
-                    Constants.WS_CMD_CLEAR -> clearCommand(msg, server, wsClientId, json, scope)
-                    Constants.WS_CMD_TAKE -> {
-                        if (!refusedOutsideDevMode(msg, server, json)) {
-                            scope.launch { server.onTake.emit(Unit) }
-                            sendCommandAck(msg.commandId, ok = true, json = json)
-                        }
-                    }
-                    Constants.WS_CMD_BIBLE_HOLD -> {
-                        val hold = try {
-                            json.parseToJsonElement(msg.payload)
-                                .jsonObject["hold"]?.toString()?.toBooleanStrictOrNull() ?: true
-                        } catch (_: Exception) { true }
-                        scope.launch { server.onBibleHold.emit(hold) }
-                        sendCommandAck(msg.commandId, ok = true, json = json)
-                    }
-                    else -> return false
-                }
-                return true
+    when (msg.type) {
+        Constants.WS_CMD_SELECT_SONG -> {
+            val song = json.decodeFromString(ScheduleSongDto.serializer(), msg.payload)
+            scope.launch { server.onSongSelected.emit(song) }
+            sendCommandAck(msg.commandId, ok = true, json = json)
+        }
+        Constants.WS_CMD_SELECT_PICTURE -> {
+            val req = json.decodeFromString(SelectPictureRequest.serializer(), msg.payload)
+            scope.launch { server.onSelectPicture.emit(req) }
+            val folderName = server.pictures.catalogs[req.folderId]?.folderName ?: req.folderId
+            val imageLabel = req.fileName?.let(RemoteLabel::Text) ?: RemoteLabel.Image(req.index)
+            scope.launch {
+                server.onInstantAction.emit(
+                    CompanionServer.RemoteInstantAction(
+                        "present",
+                        RemoteLabel.Text(folderName),
+                        imageLabel,
+                        wsClientId,
+                    ),
+                )
+            }
+            sendCommandAck(msg.commandId, ok = true, json = json)
+        }
+        Constants.WS_CMD_SELECT_SONG_SECTION -> {
+            val req = json.decodeFromString(SelectSongSectionRequest.serializer(), msg.payload)
+            scope.launch { server.onSelectSongSection.emit(req) }
+            scope.launch {
+                server.onInstantAction.emit(
+                    CompanionServer.RemoteInstantAction(
+                        "present",
+                        RemoteLabel.Song(req.number),
+                        RemoteLabel.Section(req.section),
+                        wsClientId,
+                    ),
+                )
+            }
+            sendCommandAck(msg.commandId, ok = true, json = json)
+        }
+        Constants.WS_CMD_SELECT_SLIDE -> {
+            val req = json.decodeFromString(SelectSlideRequest.serializer(), msg.payload)
+            scope.launch { server.onSelectSlide.emit(req) }
+            val presentations = server.presentations
+            val presentationId = presentations._scheduleItemToPresentationId[req.id] ?: req.id
+            val presName = presentations._presentationCatalogs[presentationId]?.fileName ?: req.id
+            scope.launch {
+                server.onInstantAction.emit(
+                    CompanionServer.RemoteInstantAction(
+                        "present",
+                        RemoteLabel.Text(presName),
+                        RemoteLabel.Slide(req.index + 1),
+                        wsClientId,
+                    ),
+                )
+            }
+            sendCommandAck(msg.commandId, ok = true, json = json)
+        }
+        Constants.WS_CMD_SELECT_BIBLE_VERSE -> {
+            val req = json.decodeFromString(SelectBibleVerseRequest.serializer(), msg.payload)
+            scope.launch { server.onSelectBibleVerse.emit(req) }
+            val ref = if (req.verseRange.isNotEmpty()) {
+                "${req.bookName} ${req.chapter}:${req.verseRange}"
+            } else {
+                "${req.bookName} ${req.chapter}:${req.verseNumber}"
+            }
+            scope.launch {
+                server.onInstantAction.emit(
+                    CompanionServer.RemoteInstantAction(
+                        "present",
+                        RemoteLabel.Text(ref),
+                        RemoteLabel.Text(req.verseText.take(SUMMARY_PREVIEW_CHARS)),
+                        wsClientId,
+                    ),
+                )
+            }
+            sendCommandAck(msg.commandId, ok = true, json = json)
+        }
+        Constants.WS_CMD_CLEAR -> clearCommand(msg, server, wsClientId, json, scope)
+        Constants.WS_CMD_TAKE -> {
+            if (!refusedOutsideDevMode(msg, server, json)) {
+                scope.launch { server.onTake.emit(Unit) }
+                sendCommandAck(msg.commandId, ok = true, json = json)
+            }
+        }
+        Constants.WS_CMD_BIBLE_HOLD -> {
+            val hold = try {
+                json.parseToJsonElement(msg.payload)
+                    .jsonObject["hold"]?.toString()?.toBooleanStrictOrNull() ?: true
+            } catch (_: Exception) { true }
+            scope.launch { server.onBibleHold.emit(hold) }
+            sendCommandAck(msg.commandId, ok = true, json = json)
+        }
+        else -> return false
+    }
+    return true
 }
 
 /** A media seek or volume, whose payload is the value. False when [msg] is not one of these. */
@@ -165,28 +165,28 @@ private suspend fun DefaultWebSocketServerSession.mediaValueCommand(
     json: Json,
     scope: CoroutineScope,
 ): Boolean {
-                when (msg.type) {
-                    Constants.WS_CMD_MEDIA_SEEK_TO -> {
-                        val ms = msg.payload.trim().toLongOrNull()
-                        if (ms != null) {
-                            scope.launch { server.onMediaSeekTo.emit(ms) }
-                            sendCommandAck(msg.commandId, ok = true, json = json)
-                        } else {
-                            sendCommandAck(msg.commandId, ok = false, reason = "invalid_payload", json = json)
-                        }
-                    }
-                    Constants.WS_CMD_MEDIA_SET_VOLUME -> {
-                        val v = msg.payload.trim().toFloatOrNull()
-                        if (v != null) {
-                            scope.launch { server.onMediaSetVolume.emit(v) }
-                            sendCommandAck(msg.commandId, ok = true, json = json)
-                        } else {
-                            sendCommandAck(msg.commandId, ok = false, reason = "invalid_payload", json = json)
-                        }
-                    }
-                    else -> return false
-                }
-                return true
+    when (msg.type) {
+        Constants.WS_CMD_MEDIA_SEEK_TO -> {
+            val ms = msg.payload.trim().toLongOrNull()
+            if (ms != null) {
+                scope.launch { server.onMediaSeekTo.emit(ms) }
+                sendCommandAck(msg.commandId, ok = true, json = json)
+            } else {
+                sendCommandAck(msg.commandId, ok = false, reason = "invalid_payload", json = json)
+            }
+        }
+        Constants.WS_CMD_MEDIA_SET_VOLUME -> {
+            val v = msg.payload.trim().toFloatOrNull()
+            if (v != null) {
+                scope.launch { server.onMediaSetVolume.emit(v) }
+                sendCommandAck(msg.commandId, ok = true, json = json)
+            } else {
+                sendCommandAck(msg.commandId, ok = false, reason = "invalid_payload", json = json)
+            }
+        }
+        else -> return false
+    }
+    return true
 }
 
 /**
@@ -200,59 +200,59 @@ private suspend fun DefaultWebSocketServerSession.scheduleCommand(
     json: Json,
     scope: CoroutineScope,
 ): Boolean {
-                when (msg.type) {
-                    Constants.WS_CMD_ADD_TO_SCHEDULE -> {
-                        val item = server.parseRemoteItem(msg.payload)
-                            ?: json.decodeFromString(AddToScheduleRequest.serializer(), msg.payload).item
-                        val pending = PendingRemoteRequest(item, wsClientId, index = requestedIndex(msg.payload, json))
-                        scope.launch {
-                            server.onAddToSchedule.emit(pending)
-                            replyWithDecision(pending.decision)
-                        }
-                        // Ack "queued" immediately — the operator's approval can take
-                        // minutes, and its outcome still arrives via schedule_updated
-                        // (plus the legacy raw {"ok":...} reply above for mobile).
-                        sendCommandAck(msg.commandId, ok = true, reason = "pending_approval", json = json)
-                    }
-                    Constants.WS_CMD_ADD_BATCH_TO_SCHEDULE -> {
-                        val items = try {
-                            json.decodeFromString(RemoteItemsRequest.serializer(), msg.payload)
-                                .items.mapNotNull { it.toScheduleItem() }
-                        } catch (_: Exception) { emptyList() }
-                        if (items.isNotEmpty()) {
-                            val pending = PendingBatchRequest(items, wsClientId)
-                            scope.launch {
-                                server.onAddBatchToSchedule.emit(pending)
-                                replyWithDecision(pending.decision)
-                            }
-                            sendCommandAck(msg.commandId, ok = true, reason = "pending_approval", json = json)
-                        } else {
-                            sendCommandAck(msg.commandId, ok = false, reason = "invalid_payload", json = json)
-                        }
-                    }
-                    Constants.WS_CMD_PROJECT -> {
-                        val item = server.parseRemoteItem(msg.payload)
-                            ?: json.decodeFromString(ProjectRequest.serializer(), msg.payload).item
-                        val pending = PendingRemoteRequest(item, wsClientId)
-                        scope.launch {
-                            server.onProject.emit(pending)
-                            replyWithDecision(pending.decision)
-                        }
-                        sendCommandAck(msg.commandId, ok = true, reason = "pending_approval", json = json)
-                    }
-                    Constants.WS_CMD_REMOVE_FROM_SCHEDULE -> {
-                        val req = json.decodeFromString(RemoveFromScheduleRequest.serializer(), msg.payload)
-                        val label = server._schedule.value.firstOrNull { it.id == req.id }?.displayText ?: req.id
-                        val pending = PendingRemoveRequest(req.id, label, wsClientId)
-                        scope.launch {
-                            server.onRemoveFromSchedule.emit(pending)
-                            replyWithDecision(pending.decision)
-                        }
-                        sendCommandAck(msg.commandId, ok = true, reason = "pending_approval", json = json)
-                    }
-                    else -> return false
+    when (msg.type) {
+        Constants.WS_CMD_ADD_TO_SCHEDULE -> {
+            val item = server.parseRemoteItem(msg.payload)
+                ?: json.decodeFromString(AddToScheduleRequest.serializer(), msg.payload).item
+            val pending = PendingRemoteRequest(item, wsClientId, index = requestedIndex(msg.payload, json))
+            scope.launch {
+                server.onAddToSchedule.emit(pending)
+                replyWithDecision(pending.decision)
+            }
+            // Ack "queued" immediately — the operator's approval can take
+            // minutes, and its outcome still arrives via schedule_updated
+            // (plus the legacy raw {"ok":...} reply above for mobile).
+            sendCommandAck(msg.commandId, ok = true, reason = "pending_approval", json = json)
+        }
+        Constants.WS_CMD_ADD_BATCH_TO_SCHEDULE -> {
+            val items = try {
+                json.decodeFromString(RemoteItemsRequest.serializer(), msg.payload)
+                    .items.mapNotNull { it.toScheduleItem() }
+            } catch (_: Exception) { emptyList() }
+            if (items.isNotEmpty()) {
+                val pending = PendingBatchRequest(items, wsClientId)
+                scope.launch {
+                    server.onAddBatchToSchedule.emit(pending)
+                    replyWithDecision(pending.decision)
                 }
-                return true
+                sendCommandAck(msg.commandId, ok = true, reason = "pending_approval", json = json)
+            } else {
+                sendCommandAck(msg.commandId, ok = false, reason = "invalid_payload", json = json)
+            }
+        }
+        Constants.WS_CMD_PROJECT -> {
+            val item = server.parseRemoteItem(msg.payload)
+                ?: json.decodeFromString(ProjectRequest.serializer(), msg.payload).item
+            val pending = PendingRemoteRequest(item, wsClientId)
+            scope.launch {
+                server.onProject.emit(pending)
+                replyWithDecision(pending.decision)
+            }
+            sendCommandAck(msg.commandId, ok = true, reason = "pending_approval", json = json)
+        }
+        Constants.WS_CMD_REMOVE_FROM_SCHEDULE -> {
+            val req = json.decodeFromString(RemoveFromScheduleRequest.serializer(), msg.payload)
+            val label = server._schedule.value.firstOrNull { it.id == req.id }?.displayText ?: req.id
+            val pending = PendingRemoveRequest(req.id, label, wsClientId)
+            scope.launch {
+                server.onRemoveFromSchedule.emit(pending)
+                replyWithDecision(pending.decision)
+            }
+            sendCommandAck(msg.commandId, ok = true, reason = "pending_approval", json = json)
+        }
+        else -> return false
+    }
+    return true
 }
 
 /** The legacy raw `{"ok":...}` reply a mobile client waits for once the operator decides. */

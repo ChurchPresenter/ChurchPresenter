@@ -62,7 +62,7 @@ object DetectionLogger {
             }
         }, "ble-log-writer").apply {
             isDaemon = true
-        start()
+            start()
         }
     }
 

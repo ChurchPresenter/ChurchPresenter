@@ -28,16 +28,16 @@ class BibleViewModelBoundaryInputsTest {
             dir,
             name = "test.spb",
             content = SpbFixture.buildContent(
-            title = "Boundary",
-            books = listOf(SpbFixture.Book(1, "Genesis", 2), SpbFixture.Book(43, "John", 1)),
-            verses = listOf(
-                SpbFixture.Verse(1, 1, 1, "In the beginning God created the heaven and the earth."),
-                SpbFixture.Verse(1, 1, 2, "And the earth was without form, and void."),
-                SpbFixture.Verse(1, 2, 1, "Thus the heavens and the earth were finished."),
-                SpbFixture.Verse(43, 1, 1, "In the beginning was the Word."),
-                SpbFixture.Verse(43, 1, 2, "The same was in the beginning with God."),
+                title = "Boundary",
+                books = listOf(SpbFixture.Book(1, "Genesis", 2), SpbFixture.Book(43, "John", 1)),
+                verses = listOf(
+                    SpbFixture.Verse(1, 1, 1, "In the beginning God created the heaven and the earth."),
+                    SpbFixture.Verse(1, 1, 2, "And the earth was without form, and void."),
+                    SpbFixture.Verse(1, 2, 1, "Thus the heavens and the earth were finished."),
+                    SpbFixture.Verse(43, 1, 1, "In the beginning was the Word."),
+                    SpbFixture.Verse(43, 1, 2, "The same was in the beginning with God."),
+                ),
             ),
-        ),
         )
         vm = BibleViewModel(
             AppSettings(bibleSettings = BibleSettings(storageDirectory = dir.absolutePath, primaryBible = "test.spb")),

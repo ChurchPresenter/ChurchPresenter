@@ -22,7 +22,7 @@ class RecentMediaFilesLogicTest {
         readPaths = { RecentMediaFiles.file to RecentMediaFiles.pinnedFile },
         writePaths = { f, p ->
             RecentMediaFiles.file = f
-        RecentMediaFiles.pinnedFile = p
+            RecentMediaFiles.pinnedFile = p
         },
         entries = RecentMediaFiles.paths,
         pinned = RecentMediaFiles.pinned,

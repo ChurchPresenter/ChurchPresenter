@@ -140,7 +140,7 @@ class SharedBrowserFrameCacheTest {
 
     private fun startFakeCdpBrowser(): FakeCdpBrowser = FakeCdpBrowser().also {
         servers.add(it)
-    it.start()
+        it.start()
     }
 
     private fun cdpConnection(): SharedBrowserFrameCache.CdpConnection =
@@ -180,9 +180,9 @@ class SharedBrowserFrameCacheTest {
 
         val result = runBlocking {
             cdp.sendAsync(
-            "Page.navigate",
-            buildJsonObject { put("url", "https://example.com") },
-        )
+                "Page.navigate",
+                buildJsonObject { put("url", "https://example.com") },
+            )
         }
 
         assertTrue(result != null, "the fake server always answers with a result object")

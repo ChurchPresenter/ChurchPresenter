@@ -129,13 +129,13 @@ class AppThemeTest {
         assertEquals(
             6,
             listOf(
-            DefaultAppShapes.xs,
+                DefaultAppShapes.xs,
                 DefaultAppShapes.s,
                 DefaultAppShapes.m,
-            DefaultAppShapes.l,
+                DefaultAppShapes.l,
                 DefaultAppShapes.xl,
                 DefaultAppShapes.full,
-        ).toSet().size,
+            ).toSet().size,
         )
         assertTrue(StateAlpha.HOVER < StateAlpha.DISABLED_CONTENT)
     }

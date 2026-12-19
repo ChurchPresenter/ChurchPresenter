@@ -58,24 +58,24 @@ fun PresenterModeContent(
         LocalBandSongLineIndex provides bandSongLineIndex,
         LocalBandOutgoing provides bandOutgoing,
     ) {
-    LowerThirdLayout(mode, profile, appSettings, showBackgroundOverride ?: showBg) {
-        OutputLayers(
-            mode = mode,
-            surface = OutputSurface(
-                kind = OutputSurfaceKind.WINDOW,
-                profile = profile,
-                appSettings = appSettings,
-                presenterManager = presenterManager,
-                outputRole = outputRole,
-                showBg = showBg,
-                mediaViewModel = mediaViewModel,
-                sttManager = sttManager,
-                qrCodeUrl = qaQrCodeUrl(qaDisplayUrl, serverUrl),
-                showBackgroundOverride = showBackgroundOverride,
-                lottieComposition = lottieComposition,
-                onAnnouncementFinished = clearAnnouncementOnFinish,
-            ),
-        )
-    }
+        LowerThirdLayout(mode, profile, appSettings, showBackgroundOverride ?: showBg) {
+            OutputLayers(
+                mode = mode,
+                surface = OutputSurface(
+                    kind = OutputSurfaceKind.WINDOW,
+                    profile = profile,
+                    appSettings = appSettings,
+                    presenterManager = presenterManager,
+                    outputRole = outputRole,
+                    showBg = showBg,
+                    mediaViewModel = mediaViewModel,
+                    sttManager = sttManager,
+                    qrCodeUrl = qaQrCodeUrl(qaDisplayUrl, serverUrl),
+                    showBackgroundOverride = showBackgroundOverride,
+                    lottieComposition = lottieComposition,
+                    onAnnouncementFinished = clearAnnouncementOnFinish,
+                ),
+            )
+        }
     }
 }

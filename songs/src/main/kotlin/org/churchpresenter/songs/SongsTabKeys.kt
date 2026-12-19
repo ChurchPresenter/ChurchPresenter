@@ -58,11 +58,11 @@ private fun SongsTabController.handleSearchKey(keyEvent: KeyEvent, shortcuts: Sh
         }
         keyEvent.key == Key.DirectionUp -> {
             browseSongs(forward = false)
-        true
+            true
         }
         keyEvent.key == Key.DirectionDown -> {
             browseSongs(forward = true)
-        true
+            true
         }
         else -> false
     }

@@ -251,7 +251,7 @@ internal fun CrosswordCellBox(
                         true
                     }
                     event.utf16CodePoint in 'A'.code..'Z'.code ||
-                    event.utf16CodePoint in 'a'.code..'z'.code -> {
+                        event.utf16CodePoint in 'a'.code..'z'.code -> {
                         onCharInput(event.utf16CodePoint.toChar().uppercaseChar())
                         true
                     }

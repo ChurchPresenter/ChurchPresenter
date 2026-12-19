@@ -147,7 +147,7 @@ object X11WindowCapture {
             drawable: NativeLong,
             x: Int,
             y: Int,
-                      width: Int,
+            width: Int,
             height: Int,
             planeMask: NativeLong,
             format: Int,

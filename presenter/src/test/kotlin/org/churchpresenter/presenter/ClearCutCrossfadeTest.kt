@@ -77,8 +77,8 @@ class ClearCutCrossfadeTest {
         assertEquals(
             true,
             oldStaysAfterChange("For God so loved", cutToo = false) { changed, cut ->
-            Bible(changed, cut)
-        },
+                Bible(changed, cut)
+            },
         )
     }
 
@@ -87,8 +87,8 @@ class ClearCutCrossfadeTest {
         assertEquals(
             false,
             oldStaysAfterChange("For God so loved", cutToo = true) { changed, cut ->
-            Bible(changed, cut)
-        },
+                Bible(changed, cut)
+            },
         )
     }
 
@@ -97,8 +97,8 @@ class ClearCutCrossfadeTest {
         assertEquals(
             true,
             oldStaysAfterChange("Amazing grace", cutToo = false) { changed, cut ->
-            Song(changed, cut)
-        },
+                Song(changed, cut)
+            },
         )
     }
 
@@ -107,8 +107,8 @@ class ClearCutCrossfadeTest {
         assertEquals(
             false,
             oldStaysAfterChange("Amazing grace", cutToo = true) { changed, cut ->
-            Song(changed, cut)
-        },
+                Song(changed, cut)
+            },
         )
     }
 }

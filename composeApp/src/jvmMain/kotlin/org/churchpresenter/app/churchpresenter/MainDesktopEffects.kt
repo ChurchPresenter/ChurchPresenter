@@ -207,13 +207,13 @@ internal fun MainDesktopScope.TrailingEffects() {
             } catch (_: Exception) { 0 }
             CrashReporter.setConfigTags(
                 mapOf(
-                "vlc.available" to isVlcAvailable.toString(),
-                "screen.count" to screenCount.toString(),
-                "output.count" to appSettings.projectionSettings.screenAssignments.size.toString(),
-                "atem.enabled" to appSettings.atemSettings.host.isNotBlank().toString(),
-                "obs.enabled" to appSettings.obsSettings.enabled.toString(),
-                "server.enabled" to appSettings.serverSettings.enabled.toString(),
-            ),
+                    "vlc.available" to isVlcAvailable.toString(),
+                    "screen.count" to screenCount.toString(),
+                    "output.count" to appSettings.projectionSettings.screenAssignments.size.toString(),
+                    "atem.enabled" to appSettings.atemSettings.host.isNotBlank().toString(),
+                    "obs.enabled" to appSettings.obsSettings.enabled.toString(),
+                    "server.enabled" to appSettings.serverSettings.enabled.toString(),
+                ),
             )
         }
     }

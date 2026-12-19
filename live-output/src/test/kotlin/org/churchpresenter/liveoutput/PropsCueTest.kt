@@ -123,8 +123,8 @@ class PropsCueTest {
             val red = BufferedImage(40, 40, BufferedImage.TYPE_INT_RGB).apply {
                 createGraphics().apply {
                     color = java.awt.Color.RED
-                fillRect(0, 0, 40, 40)
-                dispose()
+                    fillRect(0, 0, 40, 40)
+                    dispose()
                 }
             }
             ImageIO.write(red, "png", file.toFile())

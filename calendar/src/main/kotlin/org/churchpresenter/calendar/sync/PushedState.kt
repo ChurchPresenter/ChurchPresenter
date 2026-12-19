@@ -17,8 +17,8 @@ data class PushedState(val instanceId: String = "", val hash: String = "", val a
 class PushedStateStore(private val folder: File) {
     private val json = Json {
         ignoreUnknownKeys = true
-    encodeDefaults = true
-    prettyPrint = true
+        encodeDefaults = true
+        prettyPrint = true
     }
     internal val file: File = File(folder, STATE_SYNC_FILE)
 

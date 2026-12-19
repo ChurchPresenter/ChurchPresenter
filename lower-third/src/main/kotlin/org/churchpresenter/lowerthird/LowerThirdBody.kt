@@ -155,7 +155,7 @@ private fun LowerThirdTabScope.LowerThirdFileList() {
                     }
                 } else {
                     items(lottieFiles) { file ->
-                    LowerThirdFileRow(file)
+                        LowerThirdFileRow(file)
                     }
                 }
             }
@@ -196,7 +196,7 @@ private fun LowerThirdTabScope.LowerThirdFileRow(file: File) {
             .hoverable(rowHover)
             .finalPassClickable {
                 selectedFile = file
-            isPlaying = false
+                isPlaying = false
             }
             .padding(start = 10.dp, end = 6.dp),
         contentAlignment = Alignment.CenterStart,
@@ -316,10 +316,10 @@ private fun LowerThirdTabScope.LowerThirdPreviewCard(previewOutput: PreviewOutpu
                 if (canPlay) {
                     Image(
                         painter = rememberLottiePainter(
-                        composition = composition,
-                        progress = { animatedProgress.value },
-                        fontManager = LottieFonts,
-                    ),
+                            composition = composition,
+                            progress = { animatedProgress.value },
+                            fontManager = LottieFonts,
+                        ),
                         contentDescription = null,
                         contentScale = ContentScale.Fit,
                         modifier = Modifier.fillMaxSize(),

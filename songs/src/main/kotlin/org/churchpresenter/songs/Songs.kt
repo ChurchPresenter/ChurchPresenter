@@ -124,11 +124,11 @@ class Songs {
         return items.filter { song ->
             when (filterType) {
                 Constants.CONTAINS -> song.title.contains(query, ignoreCase = true) ||
-                            song.number.contains(query, ignoreCase = true)
+                    song.number.contains(query, ignoreCase = true)
                 Constants.STARTS_WITH -> song.title.startsWith(query, ignoreCase = true) ||
-                               song.number.startsWith(query, ignoreCase = true)
+                    song.number.startsWith(query, ignoreCase = true)
                 Constants.EXACT_MATCH -> song.title.equals(query, ignoreCase = true) ||
-                               song.number.equals(query, ignoreCase = true)
+                    song.number.equals(query, ignoreCase = true)
                 else -> song.title.contains(query, ignoreCase = true)
             }
         }

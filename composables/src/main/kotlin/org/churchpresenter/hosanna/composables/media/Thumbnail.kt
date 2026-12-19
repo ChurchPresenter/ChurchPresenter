@@ -112,7 +112,7 @@ fun Thumbnail(
                         event.type == KeyEventType.KeyDown
                     shiftEnter && currentGoLive?.let {
                         it()
-                    true
+                        true
                     } == true
                 }
                 .semantics {

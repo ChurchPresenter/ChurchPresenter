@@ -41,11 +41,11 @@ class CrashReporterStartupTest {
             build,
             setUncaughtHandler = {
                 handler = it
-            order += "handler"
+                order += "handler"
             },
             addShutdownHook = {
                 onExit = it
-            order += "shutdown"
+                order += "shutdown"
             },
             exit = { exitCode = it },
         )

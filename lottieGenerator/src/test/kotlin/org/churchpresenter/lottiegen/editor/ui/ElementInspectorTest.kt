@@ -174,25 +174,25 @@ class ElementInspectorTest {
     @Test
     fun `the placement editor on its own edits every field of a pivoting element`() =
         runDesktopComposeUiTest(900, 2000) {
-        val state = FakeEditorState(everyKind)
-        var element by mutableStateOf<ElementSpec>(everyKind.elements[2])
-        showDark {
-            Hosted(element, { element = it }) { e, set ->
-                PlacementEditor(state, e) { p -> set(e.withCommon(placement = p)) }
+            val state = FakeEditorState(everyKind)
+            var element by mutableStateOf<ElementSpec>(everyKind.elements[2])
+            showDark {
+                Hosted(element, { element = it }) { e, set ->
+                    PlacementEditor(state, e) { p -> set(e.withCommon(placement = p)) }
+                }
             }
+            choose(Strings.editorSlot, "logo")
+            choose(Strings.editorLine, EditorLabels.line(LineAnchor.NAME_LINE))
+            click("${Strings.editorAddOverride}: ${EditorLabels.align("right")}")
+            choose(Strings.editorAnchor, EditorLabels.anchor(AnchorIn.CENTER), index = 1)
+            fillEveryField("1.5")
+            val placement = element.placement
+            assertEquals("logo" to LineAnchor.NAME_LINE, placement.slot to placement.line)
+            assertEquals(listOf(1.5, 1.5), listOf(placement.pivotXEm, placement.pivotYEm))
+            assertEquals(1.5, placement.alignOverrides.getValue("right").offsetYEm)
+            click(Strings.editorRemoveOverride)
+            assertTrue(element.placement.alignOverrides.isEmpty())
         }
-        choose(Strings.editorSlot, "logo")
-        choose(Strings.editorLine, EditorLabels.line(LineAnchor.NAME_LINE))
-        click("${Strings.editorAddOverride}: ${EditorLabels.align("right")}")
-        choose(Strings.editorAnchor, EditorLabels.anchor(AnchorIn.CENTER), index = 1)
-        fillEveryField("1.5")
-        val placement = element.placement
-        assertEquals("logo" to LineAnchor.NAME_LINE, placement.slot to placement.line)
-        assertEquals(listOf(1.5, 1.5), listOf(placement.pivotXEm, placement.pivotYEm))
-        assertEquals(1.5, placement.alignOverrides.getValue("right").offsetYEm)
-        click(Strings.editorRemoveOverride)
-        assertTrue(element.placement.alignOverrides.isEmpty())
-    }
 
     @Test
     fun `the element list adds every kind, moves and deletes`() = runDesktopComposeUiTest(900, 3000) {

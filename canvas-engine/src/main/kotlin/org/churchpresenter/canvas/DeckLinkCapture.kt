@@ -39,7 +39,7 @@ internal class DeckLinkCapture(
         Log.info(
             "DeckLink Input",
             "Opening device ${source.deckLinkIndex}, " +
-            "format: ${source.videoFormat.ifEmpty { "auto" }}, connection: ${source.videoConnection}",
+                "format: ${source.videoFormat.ifEmpty { "auto" }}, connection: ${source.videoConnection}",
         )
 
         val index = source.deckLinkIndex

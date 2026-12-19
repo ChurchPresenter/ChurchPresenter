@@ -91,7 +91,7 @@ internal fun ThinSlider(
                 format(value),
                 fontSize = AppTheme.typography.captionSmall.fontSize,
                 fontWeight = FontWeight.Bold,
-                    color = Tokens.PrimaryText,
+                color = Tokens.PrimaryText,
                 maxLines = 1,
             )
             if (unit.isNotEmpty()) {
@@ -99,7 +99,7 @@ internal fun ThinSlider(
                     unit,
                     fontSize = AppTheme.typography.micro.fontSize,
                     color = Tokens.HintText,
-                maxLines = 1,
+                    maxLines = 1,
                 )
             }
         }
@@ -150,7 +150,7 @@ internal fun InlineSlider(
             format(value),
             fontSize = AppTheme.typography.captionSmall.fontSize,
             fontWeight = FontWeight.Bold,
-                color = Tokens.PrimaryText,
+            color = Tokens.PrimaryText,
             textAlign = TextAlign.End,
             maxLines = 1,
             modifier = Modifier.width(28.dp),
@@ -160,7 +160,7 @@ internal fun InlineSlider(
                 unit,
                 fontSize = AppTheme.typography.micro.fontSize,
                 color = Tokens.HintText,
-            maxLines = 1,
+                maxLines = 1,
             )
         }
     }

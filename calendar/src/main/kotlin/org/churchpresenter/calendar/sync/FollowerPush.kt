@@ -22,8 +22,8 @@ data class FollowerShadow(val instanceId: String = "", val services: Map<String,
 class FollowerShadowStore(private val folder: File) {
     private val json = Json {
         ignoreUnknownKeys = true
-    encodeDefaults = true
-    classDiscriminator = "type"
+        encodeDefaults = true
+        classDiscriminator = "type"
     }
     internal val file: File = File(folder, FOLLOWER_SYNC_FILE)
 

@@ -774,7 +774,7 @@ class XdgPortalRequestTest {
             token = "tok",
         ) { options, _ ->
             seenOptions = options
-        null
+            null
         }
 
         assertEquals("schedule.cps", seenOptions?.get("current_name")?.value)
@@ -911,7 +911,7 @@ class XdgPortalRequestTest {
                 attempt = { throw IndexOutOfBoundsException("Index 0 out of bounds for length 0") },
                 fallback = {
                     fellBack = true
-                "swing"
+                    "swing"
                 },
             )
 
@@ -938,7 +938,7 @@ class XdgPortalRequestTest {
                 attempt = { throw PortalUnavailableException() },
                 fallback = {
                     fellBack = true
-                "swing"
+                    "swing"
                 },
             )
 

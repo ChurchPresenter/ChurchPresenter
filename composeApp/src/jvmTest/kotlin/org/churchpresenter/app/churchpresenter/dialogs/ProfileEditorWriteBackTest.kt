@@ -132,10 +132,10 @@ class ProfileEditorWriteBackTest {
      */
     private fun SkikoComposeUiTest.alignVerseBlockTop() =
         run {
-        onNodeWithTag(railTag("BIBLE")).performClick()
-        waitForIdle()
-        segment("Top").performScrollTo().performClick()
-    }
+            onNodeWithTag(railTag("BIBLE")).performClick()
+            waitForIdle()
+            segment("Top").performScrollTo().performClick()
+        }
 
     @Test
     fun `an edit in the profile pane reaches the profile`() = profilesTab(twoProfiles()) { saved ->

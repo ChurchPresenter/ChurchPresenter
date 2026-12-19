@@ -95,33 +95,35 @@ internal fun mediaTab(
                     // No real VLC behind the preview: where it is installed, its error for the made-up
                     // URLs these tests load would pause the view model mid-test (see LocalMediaVlcPlayers).
                     CompositionLocalProvider(LocalMediaViewModel provides vm, LocalMediaVlcPlayers provides false) {
-                    Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
-                    MediaTab(
-                        appSettings = appSettings,
-                        selectedMediaItem = selectedMediaItem,
-                        presenterManager = presenterManager,
-                        onAddToSchedule = { url, title, type, subtitle ->
-                            reports.scheduled += Triple(url, title, type)
-                            reports.scheduledSubtitles += subtitle
-                        },
-                        vlcAvailable = vlcAvailable,
-                        vlcArchMismatch = vlcArchMismatch,
-                        vlcLoadFailed = vlcLoadFailed,
-                        instanceLinkMediaStreamUrl = instanceLinkMediaStreamUrl,
-                        onInstanceLinkSendProject = onInstanceLinkSendProject,
-                        onSettingsChange = { transform -> reports.settingsAfterChange = transform(appSettings) },
-                        fileChooser = fileChooser,
-                        onSavePreset = onSavePreset,
-                        backgroundTargets = backgroundTargets.orEmpty(),
-                        onSetAsBackground = backgroundTargets?.let {
-                            {
-                                file, id, content ->
-                                    reports.backgrounds += Triple(file, id, content)
-                                }
-                        },
-                        isBackground = isBackground,
-                    )
-                    }
+                        Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
+                            MediaTab(
+                                appSettings = appSettings,
+                                selectedMediaItem = selectedMediaItem,
+                                presenterManager = presenterManager,
+                                onAddToSchedule = { url, title, type, subtitle ->
+                                    reports.scheduled += Triple(url, title, type)
+                                    reports.scheduledSubtitles += subtitle
+                                },
+                                vlcAvailable = vlcAvailable,
+                                vlcArchMismatch = vlcArchMismatch,
+                                vlcLoadFailed = vlcLoadFailed,
+                                instanceLinkMediaStreamUrl = instanceLinkMediaStreamUrl,
+                                onInstanceLinkSendProject = onInstanceLinkSendProject,
+                                onSettingsChange = { transform ->
+                                    reports.settingsAfterChange = transform(appSettings)
+                                },
+                                fileChooser = fileChooser,
+                                onSavePreset = onSavePreset,
+                                backgroundTargets = backgroundTargets.orEmpty(),
+                                onSetAsBackground = backgroundTargets?.let {
+                                    {
+                                            file, id, content ->
+                                        reports.backgrounds += Triple(file, id, content)
+                                    }
+                                },
+                                isBackground = isBackground,
+                            )
+                        }
                     }
                 }
             }

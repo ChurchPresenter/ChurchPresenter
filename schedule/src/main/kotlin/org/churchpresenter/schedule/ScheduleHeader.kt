@@ -156,36 +156,36 @@ internal fun ScheduleHeader(
         }
 
         if (scheduleToolbarVisible(hiddenButtons)) {
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-            itemVerticalAlignment = Alignment.CenterVertically,
-        ) {
-            PillGroup {
-                ScheduleFileButtons(
-                    hiddenButtons,
-                    toolbarIconSize,
-                    onNewSchedule,
-                    onOpenSchedule,
-                    onSaveSchedule,
-                    onClearSchedule,
-                    canClear,
-                )
-                if (scheduleToolbarDividerVisible(0, hiddenButtons)) PillDivider()
-                ScheduleHistoryButtons(hiddenButtons, toolbarIconSize, canUndo, canRedo, onUndo, onRedo)
-                if (scheduleToolbarDividerVisible(1, hiddenButtons)) PillDivider()
-                SchedulePlanningButtons(
-                    hiddenButtons,
-                    toolbarIconSize,
-                    onAddLabel,
-                    onImportPlanningCenter,
-                    onOpenCalendar,
-                    canResetProgress,
-                    onResetProgress,
-                )
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                PillGroup {
+                    ScheduleFileButtons(
+                        hiddenButtons,
+                        toolbarIconSize,
+                        onNewSchedule,
+                        onOpenSchedule,
+                        onSaveSchedule,
+                        onClearSchedule,
+                        canClear,
+                    )
+                    if (scheduleToolbarDividerVisible(0, hiddenButtons)) PillDivider()
+                    ScheduleHistoryButtons(hiddenButtons, toolbarIconSize, canUndo, canRedo, onUndo, onRedo)
+                    if (scheduleToolbarDividerVisible(1, hiddenButtons)) PillDivider()
+                    SchedulePlanningButtons(
+                        hiddenButtons,
+                        toolbarIconSize,
+                        onAddLabel,
+                        onImportPlanningCenter,
+                        onOpenCalendar,
+                        canResetProgress,
+                        onResetProgress,
+                    )
+                }
             }
-        }
         }
     }
 }

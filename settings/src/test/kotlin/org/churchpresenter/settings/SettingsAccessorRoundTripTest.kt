@@ -10,7 +10,7 @@ class SettingsAccessorRoundTripTest {
 
     private val json = Json {
         encodeDefaults = true
-    ignoreUnknownKeys = true
+        ignoreUnknownKeys = true
     }
 
     private fun accessorsOf(value: Any): List<java.lang.reflect.Method> =

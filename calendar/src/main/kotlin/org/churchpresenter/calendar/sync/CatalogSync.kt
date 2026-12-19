@@ -26,8 +26,8 @@ data class CatalogSyncState(val instanceId: String = "", val pushed: Map<String,
 class CatalogSyncStore(private val folder: File) {
     private val json = Json {
         ignoreUnknownKeys = true
-    encodeDefaults = true
-    prettyPrint = true
+        encodeDefaults = true
+        prettyPrint = true
     }
     internal val file: File = File(folder, CATALOG_SYNC_FILE)
 
@@ -69,7 +69,7 @@ class CatalogSync(
 ) {
     private val json = Json {
         encodeDefaults = true
-    explicitNulls = false
+        explicitNulls = false
     }
 
     /** One pass; how many parts were written or deleted. Nothing happens while the library has not loaded. */

@@ -75,33 +75,33 @@ class TextShapingTest {
             put(
                 "t",
                 buildJsonObject {
-                put(
-                    "d",
-                    buildJsonObject {
                     put(
-                        "k",
-                        buildJsonArray {
-                        add(buildJsonObject { put("s", buildJsonObject { put("t", JsonPrimitive(text)) }) })
-                    },
+                        "d",
+                        buildJsonObject {
+                            put(
+                                "k",
+                                buildJsonArray {
+                                    add(buildJsonObject { put("s", buildJsonObject { put("t", JsonPrimitive(text)) }) })
+                                },
+                            )
+                        },
                     )
                 },
-                )
-            },
             )
         }
         val lottie = buildJsonObject {
             put(
                 "layers",
                 buildJsonArray {
-                add(textLayer("Name"))
-                add(buildJsonObject { put("ty", JsonPrimitive(4)) })
-            },
+                    add(textLayer("Name"))
+                    add(buildJsonObject { put("ty", JsonPrimitive(4)) })
+                },
             )
             put(
                 "assets",
                 buildJsonArray {
-                add(buildJsonObject { put("layers", buildJsonArray { add(textLayer(TAMIL)) }) })
-            },
+                    add(buildJsonObject { put("layers", buildJsonArray { add(textLayer(TAMIL)) }) })
+                },
             )
         }
         assertEquals(listOf("Name", TAMIL), LottieTextShaping.staticTexts(lottie))

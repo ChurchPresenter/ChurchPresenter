@@ -104,11 +104,11 @@ class ProfilePreviewToolsTest {
     @Test
     fun `the large preview carries Reset positions on its sample row`() =
         profilesTab(profileDocument(bible = three)) { _ ->
-        openCustomizePane(CustomizePane.BIBLE)
-        assertEquals(1, countTag(RESET_POSITIONS_TAG))
-        tap(PREVIEW_LARGER_TAG)
-        assertEquals(2, countTag(RESET_POSITIONS_TAG))
-    }
+            openCustomizePane(CustomizePane.BIBLE)
+            assertEquals(1, countTag(RESET_POSITIONS_TAG))
+            tap(PREVIEW_LARGER_TAG)
+            assertEquals(2, countTag(RESET_POSITIONS_TAG))
+        }
 
     @Test
     fun `Checker is offered on the pages with no text sample too`() =

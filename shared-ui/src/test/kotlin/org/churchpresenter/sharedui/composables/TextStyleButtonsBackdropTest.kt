@@ -60,7 +60,7 @@ class TextStyleButtonsBackdropTest {
                     backdrop = state,
                     onBackdropChange = {
                         state = it
-                    current = it
+                        current = it
                     },
                 )
             }

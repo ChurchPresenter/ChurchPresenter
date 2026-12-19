@@ -79,11 +79,11 @@ internal fun AboveBandSection(
             // A fill color carries its opacity in its own field; a picture or video keeps the slider.
             if (config.aboveBandType != Constants.BACKGROUND_COLOR) {
                 CaptionedSlider(
-                caption = stringResource(Res.string.background_above_band_opacity),
-                readout = percentReadout(config.aboveBandOpacity),
-                value = config.aboveBandOpacity,
-                onValueChange = { onConfigChange(config.copy(aboveBandOpacity = it)) },
-            )
+                    caption = stringResource(Res.string.background_above_band_opacity),
+                    readout = percentReadout(config.aboveBandOpacity),
+                    value = config.aboveBandOpacity,
+                    onValueChange = { onConfigChange(config.copy(aboveBandOpacity = it)) },
+                )
             }
             ToggleControl(
                 label = stringResource(Res.string.background_above_band_fills_behind_band),

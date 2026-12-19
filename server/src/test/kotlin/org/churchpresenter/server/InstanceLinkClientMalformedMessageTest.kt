@@ -66,7 +66,7 @@ class InstanceLinkClientMalformedMessageTest {
 
     private fun startFake(): FakePrimary = FakePrimary().also {
         it.start()
-    fakePrimary = it
+        fakePrimary = it
     }
 
     private fun connectedClient(
@@ -118,14 +118,14 @@ class InstanceLinkClientMalformedMessageTest {
     @Test
     fun `a recognised type with an unparseable payload is dropped, and a later valid message still arrives`() =
         runBlocking {
-        val fake = startFake()
-        val updates = mutableListOf<List<ScheduleItemDto>>()
-        connectedClient(fake, onScheduleUpdated = { updates.add(it) })
+            val fake = startFake()
+            val updates = mutableListOf<List<ScheduleItemDto>>()
+            connectedClient(fake, onScheduleUpdated = { updates.add(it) })
 
-        fake.send("""{"type":"${Constants.WS_EVENT_SCHEDULE_UPDATED}","payload":"not an object"}""")
-        fake.send("""{"type":"${Constants.WS_EVENT_SCHEDULE_UPDATED}","payload":"{\"items\":[],\"total\":0}"}""")
+            fake.send("""{"type":"${Constants.WS_EVENT_SCHEDULE_UPDATED}","payload":"not an object"}""")
+            fake.send("""{"type":"${Constants.WS_EVENT_SCHEDULE_UPDATED}","payload":"{\"items\":[],\"total\":0}"}""")
 
-        awaitUntil("the schedule update to arrive") { updates.isNotEmpty() }
-        assertEquals(1, updates.size, "the unparseable payload before it must not have produced its own update")
-    }
+            awaitUntil("the schedule update to arrive") { updates.isNotEmpty() }
+            assertEquals(1, updates.size, "the unparseable payload before it must not have produced its own update")
+        }
 }

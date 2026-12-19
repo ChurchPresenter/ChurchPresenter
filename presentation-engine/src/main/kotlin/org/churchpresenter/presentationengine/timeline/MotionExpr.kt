@@ -39,11 +39,11 @@ internal object MotionExpr {
                 when (peek()) {
                     '+' -> {
                         pos++
-                    value += parseMultiplicative()
+                        value += parseMultiplicative()
                     }
                     '-' -> {
                         pos++
-                    value -= parseMultiplicative()
+                        value -= parseMultiplicative()
                     }
                     else -> return value
                 }
@@ -57,11 +57,11 @@ internal object MotionExpr {
                 when (peek()) {
                     '*' -> {
                         pos++
-                    value *= parseUnary()
+                        value *= parseUnary()
                     }
                     '/' -> {
                         pos++
-                    value /= parseUnary()
+                        value /= parseUnary()
                     }
                     else -> return value
                 }
@@ -72,11 +72,11 @@ internal object MotionExpr {
             skipWhitespace()
             if (peek() == '-') {
                 pos++
-            return -parseUnary()
+                return -parseUnary()
             }
             if (peek() == '+') {
                 pos++
-            return parseUnary()
+                return parseUnary()
             }
             return parsePrimary()
         }

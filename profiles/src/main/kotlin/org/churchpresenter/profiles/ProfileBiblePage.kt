@@ -261,34 +261,34 @@ private fun BibleTextGroup(
         // without this a field keeps the text it was typing into the translation it left.
         key(edit.index, edit.styleElement) {
             CompositionLocalProvider(LocalStyleTarget provides edit.styleTarget()) {
-            val boxes = edit.boxTarget()
-            // A boxed element is placed by its box; its shift stands aside until the box is off.
-            val boxed = boxes?.box?.enabled == true
-            TextLookRows(
-                look = style.toLook(),
-                onChange = { look -> edit.writeStyle(style.withLook(look)) },
-                fonts = rememberSystemFonts(),
-                paths = lookPaths,
-                leading = {
-                    if (edit.styleElement == BibleStyleElement.REFERENCE) {
-                        SettingsSwitchRow(
-                            Res.string.customize_show_abbreviation,
-                            edit.shown.showAbbreviation,
-                            { v -> edit.updateEntry { it.copy(showAbbreviation = v) } },
-                        )
-                        if (edit.shown.showAbbreviation) TranslationLabelStyleRow(edit)
-                    }
-                },
-                extraBasic = { BibleBoxRows(boxes, edit) },
-                extraAdvanced = {
-                    when {
-                        boxed -> Unit
-                        edit.styleElement == BibleStyleElement.REFERENCE -> ReferenceShiftRow(edit)
-                        edit.picked -> ShiftRow(edit)
-                    }
-                },
-            )
-        }
+                val boxes = edit.boxTarget()
+                // A boxed element is placed by its box; its shift stands aside until the box is off.
+                val boxed = boxes?.box?.enabled == true
+                TextLookRows(
+                    look = style.toLook(),
+                    onChange = { look -> edit.writeStyle(style.withLook(look)) },
+                    fonts = rememberSystemFonts(),
+                    paths = lookPaths,
+                    leading = {
+                        if (edit.styleElement == BibleStyleElement.REFERENCE) {
+                            SettingsSwitchRow(
+                                Res.string.customize_show_abbreviation,
+                                edit.shown.showAbbreviation,
+                                { v -> edit.updateEntry { it.copy(showAbbreviation = v) } },
+                            )
+                            if (edit.shown.showAbbreviation) TranslationLabelStyleRow(edit)
+                        }
+                    },
+                    extraBasic = { BibleBoxRows(boxes, edit) },
+                    extraAdvanced = {
+                        when {
+                            boxed -> Unit
+                            edit.styleElement == BibleStyleElement.REFERENCE -> ReferenceShiftRow(edit)
+                            edit.picked -> ShiftRow(edit)
+                        }
+                    },
+                )
+            }
         }
     }
 }
@@ -736,9 +736,9 @@ private fun bibleBlocks(
                 edit.updateEntry {
                     if (lowerThird) {
                         it.copy(
-                        lowerThirdShiftX = x,
-                        lowerThirdShiftY = y,
-                    )
+                            lowerThirdShiftX = x,
+                            lowerThirdShiftY = y,
+                        )
                     } else {
                         it.copy(shiftX = x, shiftY = y)
                     }

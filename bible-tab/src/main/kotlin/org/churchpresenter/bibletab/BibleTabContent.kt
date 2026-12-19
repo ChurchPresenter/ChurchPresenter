@@ -107,16 +107,16 @@ internal fun ColumnScope.BibleTabContent(
             onQueryChange = { searchQueryChanged(viewModel, it) },
             onClear = {
                 viewModel.clearSearch()
-            focusRequester.requestFocus()
+                focusRequester.requestFocus()
             },
             onSubmit = {
                 viewModel.submitSmartQuery()
-            focusRequester.requestFocus()
+                focusRequester.requestFocus()
             },
             onFocusChanged = { searchFieldFocused = it },
             onCycleSearchMode = {
                 viewModel.cycleSearchMode()
-            focusRequester.requestFocus()
+                focusRequester.requestFocus()
             },
             onScopeSelected = viewModel::updateSelectedScopeIndex,
             onModeSelected = viewModel::updateSelectedModeIndex,
@@ -153,11 +153,11 @@ internal fun ColumnScope.BibleTabContent(
                 wholeWords = selectedModeIndex == MODE_EXACT_MATCH,
                 onMatchInsideWords = {
                     viewModel.updateSelectedModeIndex(0)
-                viewModel.performSearch()
+                    viewModel.performSearch()
                 },
                 onClear = {
                     viewModel.clearSearch()
-                focusRequester.requestFocus()
+                    focusRequester.requestFocus()
                 },
             )
         } else {
@@ -255,17 +255,17 @@ private fun BibleTabScope.BibleTabDetection(viewModel: BibleViewModel, sttManage
     BibleDetectionPanel(
         status = bibleSttStatus(
             BibleSttSignals(
-            engineStartFailed = engineStartFailed,
-            noBibleSelected = noBibleSelected,
-            sttConnected = sttConnected,
-            engineConnected = engineStatus?.connected?.value == true,
-            engineSttDown = engineSttDown,
-            sttReceiving = sttManager.inProgressText.value.isNotBlank() || sttManager.segments.isNotEmpty(),
-            hasDetectedReferences = detectedReferences.isNotEmpty(),
-            sttReconnecting = sttManager.reconnecting.value == true,
-            sttConnectError = sttConnectError,
-            sttConnecting = sttManager.connecting.value == true,
-        ),
+                engineStartFailed = engineStartFailed,
+                noBibleSelected = noBibleSelected,
+                sttConnected = sttConnected,
+                engineConnected = engineStatus?.connected?.value == true,
+                engineSttDown = engineSttDown,
+                sttReceiving = sttManager.inProgressText.value.isNotBlank() || sttManager.segments.isNotEmpty(),
+                hasDetectedReferences = detectedReferences.isNotEmpty(),
+                sttReconnecting = sttManager.reconnecting.value == true,
+                sttConnectError = sttConnectError,
+                sttConnecting = sttManager.connecting.value == true,
+            ),
         ),
         statusIsError = engineStartFailed || noBibleSelected || sttConnectError || engineSttDown,
         autoFollowEnabled = autoFollowEnabled,
@@ -283,16 +283,16 @@ private fun BibleTabScope.BibleTabDetection(viewModel: BibleViewModel, sttManage
             viewModel.setTextMatchLevel(next)
             onSettingsChange {
                 it.copy(
-                bibleEngineSettings = it.bibleEngineSettings.copy(textMatchLevel = next.name.lowercase()),
-            )
+                    bibleEngineSettings = it.bibleEngineSettings.copy(textMatchLevel = next.name.lowercase()),
+                )
             }
         },
         onContinuationSpeedChange = { next ->
             viewModel.setContinuationSpeed(next)
             onSettingsChange {
                 it.copy(
-                bibleEngineSettings = it.bibleEngineSettings.copy(continuationSpeed = next.name.lowercase()),
-            )
+                    bibleEngineSettings = it.bibleEngineSettings.copy(continuationSpeed = next.name.lowercase()),
+                )
             }
         },
         onFlag = { kind ->
@@ -301,13 +301,13 @@ private fun BibleTabScope.BibleTabDetection(viewModel: BibleViewModel, sttManage
                 viewModel.logOperatorFlag(kind = kind)
             } else if (live.isNotEmpty()) {
                 viewModel.logOperatorFlag(
-                kind = kind,
-                bookName = live.first().bookName,
-                chapter = live.first().chapter,
-                verseStart = live.minOf { it.verseNumber },
-                verseEnd = live.maxOf { it.verseNumber }.takeIf { live.size > 1 },
-                matchType = viewModel.autoFollowLiveMatchType.value,
-            )
+                    kind = kind,
+                    bookName = live.first().bookName,
+                    chapter = live.first().chapter,
+                    verseStart = live.minOf { it.verseNumber },
+                    verseEnd = live.maxOf { it.verseNumber }.takeIf { live.size > 1 },
+                    matchType = viewModel.autoFollowLiveMatchType.value,
+                )
             }
         },
         onClearDetections = { viewModel.clearDetectedReferences() },
@@ -434,7 +434,7 @@ private fun ColumnScope.BibleBrowser(
                 },
                 onDismissPopover = {
                     crossRefs.closePopover()
-                focusRequester.requestFocus()
+                    focusRequester.requestFocus()
                 },
                 onRefsChipClicked = { index -> refsChipClicked(viewModel, index) },
                 onBookSelected = { index -> selectFilteredBook(viewModel, index) },
@@ -447,7 +447,7 @@ private fun ColumnScope.BibleBrowser(
                 onVerseRightClicked = { onRealVerse(it, viewModel::selectVerse) },
                 onVerseDoubleClicked = {
                     goLiveWithHistory(viewModel)
-                focusRequester.requestFocus()
+                    focusRequester.requestFocus()
                 },
                 onCopyVerse = { copySelectedVerse() },
                 onAddToSchedule = { scheduleCurrentVerse(viewModel) },
@@ -495,7 +495,7 @@ private fun BibleTabScope.BibleTabVerseHeader(viewModel: BibleViewModel, showLab
         onAddToSchedule = { scheduleCurrentVerse(viewModel) },
         onGoLive = {
             goLiveWithHistory(viewModel)
-        focusRequester.requestFocus()
+            focusRequester.requestFocus()
         },
     )
 }
@@ -570,8 +570,8 @@ private fun BibleRowWarnings(viewModel: BibleViewModel, tab: BibleTabScope) {
                     onSettingsChange { s ->
                         s.copy(
                             bibleSettings = s.bibleSettings.copy(
-                            hiddenRowWarnings = (s.bibleSettings.hiddenRowWarnings + names).distinct(),
-                        ),
+                                hiddenRowWarnings = (s.bibleSettings.hiddenRowWarnings + names).distinct(),
+                            ),
                         )
                     }
                 },

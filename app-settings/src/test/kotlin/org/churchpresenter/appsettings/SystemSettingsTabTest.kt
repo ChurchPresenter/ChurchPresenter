@@ -467,7 +467,7 @@ class SystemSettingsTabTest {
                     settings = current,
                     onSettingsChange = { transform ->
                         changes++
-                    current = transform(current)
+                        current = transform(current)
                     },
                 )
             }

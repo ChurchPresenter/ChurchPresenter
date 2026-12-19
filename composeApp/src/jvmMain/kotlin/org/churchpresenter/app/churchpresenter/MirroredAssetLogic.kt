@@ -50,12 +50,12 @@ internal fun withQuickBackground(settings: AppSettings, picked: QuickBackground?
         settings
     } else {
         settings.copy(
-        backgroundSettings = settings.backgroundSettings.copy(
-            quickBackground = picked.background,
-            // An inheriting half is no override at all: the band stays whatever the output says.
-            quickLowerThirdBackground = picked.lowerThirdBackground.takeIf { it.isCustom },
-        ),
-    )
+            backgroundSettings = settings.backgroundSettings.copy(
+                quickBackground = picked.background,
+                // An inheriting half is no override at all: the band stays whatever the output says.
+                quickLowerThirdBackground = picked.lowerThirdBackground.takeIf { it.isCustom },
+            ),
+        )
     }
 
 /**

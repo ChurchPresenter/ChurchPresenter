@@ -21,7 +21,7 @@ class WordDiffTest {
             render(
                 wordDiff(
                     "his face did shnie as the sun",
-            "his face did shine as the sun",
+                    "his face did shine as the sun",
                 ),
             ),
         )

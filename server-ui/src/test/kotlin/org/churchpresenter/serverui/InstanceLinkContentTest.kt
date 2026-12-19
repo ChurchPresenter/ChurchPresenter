@@ -295,9 +295,9 @@ class InstanceLinkContentTest {
     @Test
     fun `Disconnect is offered while connected and calls onDisconnect`() =
         dialog(connectionStatus = InstanceLinkStatus.CONNECTED) { result ->
-        onNodeWithText("Disconnect").performClick()
-        assertEquals(1, result.disconnectCalls)
-    }
+            onNodeWithText("Disconnect").performClick()
+            assertEquals(1, result.disconnectCalls)
+        }
 
     @Test
     fun `the primary's schedule count is shown while connected`() = dialog(
@@ -322,8 +322,8 @@ class InstanceLinkContentTest {
     @Test
     fun `autoConnect reflects an already-enabled setting`() =
         dialog(settings = InstanceLinkSettings(autoConnect = true)) {
-        onAllNodes(isToggleable())[0].assertIsOn()
-    }
+            onAllNodes(isToggleable())[0].assertIsOn()
+        }
 
     @Test
     fun `allowPushToSchedule can be turned on`() = dialog { result ->

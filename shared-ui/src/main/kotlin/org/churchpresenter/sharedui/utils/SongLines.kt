@@ -99,12 +99,12 @@ fun presentableSongLines(lines: List<String>): List<String> {
         when {
             switched != null -> {
                 voice = switched
-            null
+                null
             }
             ChordTransposer.isBackgroundDirective(line) -> null
             isHeaderLine(line) -> {
                 voice = VoiceKey.MAIN
-            line
+                line
             }
             voice != VoiceKey.MAIN && line.isNotBlank() -> SecondVoice.asVoiceLine(line, voice)
             else -> line

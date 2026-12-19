@@ -82,13 +82,13 @@ fun LayoutInspector(state: EditorState) {
             StandardButton(
                 text = Strings.editorAddSlot,
                 onClick = {
-                update {
-                    val ids = it.slots.map { slot -> slot.id }.toSet()
-                    var i = 1
-                    while ("slot$i" in ids) i++
-                    it.copy(slots = it.slots + SlotSpec("slot$i", SlotKind.FIXED, widthEm = 1.0))
-                }
-            },
+                    update {
+                        val ids = it.slots.map { slot -> slot.id }.toSet()
+                        var i = 1
+                        while ("slot$i" in ids) i++
+                        it.copy(slots = it.slots + SlotSpec("slot$i", SlotKind.FIXED, widthEm = 1.0))
+                    }
+                },
                 hierarchy = ButtonHierarchy.Tertiary,
             )
         }

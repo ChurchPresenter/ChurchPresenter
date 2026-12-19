@@ -264,7 +264,7 @@ class JnaOmtLibraryTest {
     fun `an address the library could not give is blank`() {
         val c = FakeOmtLibC().apply {
             address = "ignored"
-        addressLength = 0
+            addressLength = 0
         }
         assertEquals("", JnaOmtLibrary(c).sendAddress(SENDER))
     }

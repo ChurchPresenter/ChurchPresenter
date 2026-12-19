@@ -151,23 +151,23 @@ object RtfText {
                 // \\ \{ \} are the literal characters.
                 next == '\\' || next == '{' || next == '}' -> {
                     append(next)
-                index += 2
+                    index += 2
                 }
                 // A line break inside the source is a paragraph break in the text.
                 next == '\n' || next == '\r' -> {
                     append('\n')
-                index += 2
+                    index += 2
                 }
                 next == '~' -> {
                     append(' ')
-                index += 2
+                    index += 2
                 }
                 // \- is an optional hyphen and \_ a non-breaking one; neither is printed.
                 next == '-' || next == '_' -> index += 2
                 // \* marks a destination the reader is allowed not to understand.
                 next == '*' -> {
                     group.ignore = true
-                index += 2
+                    index += 2
                 }
                 next.isLetter() -> controlWord()
                 else -> index += 2

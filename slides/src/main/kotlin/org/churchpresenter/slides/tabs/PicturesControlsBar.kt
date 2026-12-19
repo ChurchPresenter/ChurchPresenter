@@ -238,8 +238,8 @@ private fun PicturesTabScope.PicturesLoopButton(
                 viewModel.isLooping = !viewModel.isLooping
                 onSettingsChange { s ->
                     s.copy(
-                    pictureSettings = s.pictureSettings.copy(isLooping = viewModel.isLooping),
-                )
+                        pictureSettings = s.pictureSettings.copy(isLooping = viewModel.isLooping),
+                    )
                 }
             },
         )

@@ -54,7 +54,7 @@ object MediaShoutConverter {
 
     private val json = Json {
         ignoreUnknownKeys = true
-    isLenient = true
+        isLenient = true
     }
 
     fun isScript(file: File): Boolean {

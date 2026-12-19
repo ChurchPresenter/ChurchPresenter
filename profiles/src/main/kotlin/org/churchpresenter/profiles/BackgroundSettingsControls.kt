@@ -156,15 +156,15 @@ internal fun BackgroundTypeSegments(
             )
         },
         segmentFor = { type, draw ->
-                val videoWithoutVlc = type == Constants.BACKGROUND_VIDEO && !vlcAvailable()
-                // Camera does not go through VLC — it wants ffmpeg or a DeckLink card.
-                val cameraWithoutCapture =
-                    type == Constants.BACKGROUND_CAMERA && captureAvailable == false
-                val disabledHint = when {
-                    videoWithoutVlc -> vlcMissingHint
-                    cameraWithoutCapture -> cameraMissingHint
-                    else -> null
-                }
+            val videoWithoutVlc = type == Constants.BACKGROUND_VIDEO && !vlcAvailable()
+            // Camera does not go through VLC — it wants ffmpeg or a DeckLink card.
+            val cameraWithoutCapture =
+                type == Constants.BACKGROUND_CAMERA && captureAvailable == false
+            val disabledHint = when {
+                videoWithoutVlc -> vlcMissingHint
+                cameraWithoutCapture -> cameraMissingHint
+                else -> null
+            }
             // A machine without VLC still shows the Video segment, and one with no capture
             // device still shows Camera; hovering says why it is dead, which "it does nothing
             // when clicked" does not.

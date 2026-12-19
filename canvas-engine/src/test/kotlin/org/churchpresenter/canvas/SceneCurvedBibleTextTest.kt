@@ -99,11 +99,11 @@ class SceneCurvedBibleTextTest {
         var down = 0
         runComposeUiTest {
             render(bible(curve = 60f))
-        up = pixels().count { it.red > 0.5f }
+            up = pixels().count { it.red > 0.5f }
         }
         runComposeUiTest {
             render(bible(curve = -60f))
-        down = pixels().count { it.red > 0.5f }
+            down = pixels().count { it.red > 0.5f }
         }
         assertTrue(up > 0 && down > 0)
     }
@@ -145,7 +145,7 @@ class SceneCurvedBibleTextTest {
         var bold = 0
         runComposeUiTest {
             render(bible(curve = 40f))
-        plain = pixels().count { it.red > 0.5f }
+            plain = pixels().count { it.red > 0.5f }
         }
         runComposeUiTest {
             render(bible(curve = 40f).copy(bold = true))
@@ -166,7 +166,7 @@ class SceneCurvedBibleTextTest {
         var underlined = 0
         runComposeUiTest {
             render(bible(curve = 40f))
-        plain = pixels().count { it.red > 0.5f }
+            plain = pixels().count { it.red > 0.5f }
         }
         runComposeUiTest {
             render(bible(curve = 40f).copy(underline = true))
@@ -181,7 +181,7 @@ class SceneCurvedBibleTextTest {
         var struck = 0
         runComposeUiTest {
             render(bible(curve = 40f))
-        plain = pixels().count { it.red > 0.5f }
+            plain = pixels().count { it.red > 0.5f }
         }
         runComposeUiTest {
             render(bible(curve = 40f).copy(strikethrough = true))
@@ -196,11 +196,11 @@ class SceneCurvedBibleTextTest {
         var large = 0
         runComposeUiTest {
             render(bible(curve = 40f).copy(fontSize = 16))
-        small = pixels().count { it.red > 0.5f }
+            small = pixels().count { it.red > 0.5f }
         }
         runComposeUiTest {
             render(bible(curve = 40f).copy(fontSize = 44))
-        large = pixels().count { it.red > 0.5f }
+            large = pixels().count { it.red > 0.5f }
         }
         assertTrue(large > small, "$large vs $small")
     }

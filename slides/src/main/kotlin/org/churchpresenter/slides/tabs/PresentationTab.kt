@@ -310,11 +310,11 @@ internal fun SlideThumbnail(
         ) {
             if (slide != null) {
                 Image(
-                bitmap = slide,
-                contentDescription = stringResource(Res.string.slide_number, slideNumber),
-                modifier = Modifier.fillMaxSize().alpha(if (isHidden) HIDDEN_TILE_ALPHA else 1f),
-                contentScale = ContentScale.Fit,
-            )
+                    bitmap = slide,
+                    contentDescription = stringResource(Res.string.slide_number, slideNumber),
+                    modifier = Modifier.fillMaxSize().alpha(if (isHidden) HIDDEN_TILE_ALPHA else 1f),
+                    contentScale = ContentScale.Fit,
+                )
             }
             if (isHidden) HiddenBadge(Modifier.align(Alignment.TopStart).padding(6.dp))
             // Build-step badge: the slide animates in N click steps.

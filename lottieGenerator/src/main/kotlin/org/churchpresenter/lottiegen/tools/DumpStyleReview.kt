@@ -61,7 +61,7 @@ object DumpStyleReview {
                 StyleCatalog.entries.firstOrNull { it.id == id }
                     ?: run {
                         System.err.println("Skipping unknown style id '$id'")
-                    null
+                        null
                     }
             }
         }

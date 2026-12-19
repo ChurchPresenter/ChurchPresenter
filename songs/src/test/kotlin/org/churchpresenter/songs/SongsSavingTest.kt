@@ -117,10 +117,10 @@ class SongsSavingTest {
 
         assertTrue(
             songs.saveSongToFile(
-            original,
-            original.copy(number = "101", title = "Amazing Grace (new)"),
-            dir.absolutePath,
-        ),
+                original,
+                original.copy(number = "101", title = "Amazing Grace (new)"),
+                dir.absolutePath,
+            ),
         )
 
         val stored = storedRow(file, "Amazing Grace (new)")
@@ -294,10 +294,10 @@ class SongsSavingTest {
 
         assertTrue(
             songs.saveSongToFile(
-            original,
-            original.copy(lyrics = listOf("{Припев}", "строка")),
-            dir.absolutePath,
-        ),
+                original,
+                original.copy(lyrics = listOf("{Припев}", "строка")),
+                dir.absolutePath,
+            ),
         )
 
         val stored = storedRow(file, "Amazing Grace")[6]

@@ -46,42 +46,42 @@ internal fun languageMode(on: Boolean): String = if (on) Constants.SONG_LANG_BOT
 internal fun mediaSwitches(profile: OutputProfile) = buildList {
     add(
         ContentSwitch(stringResource(Res.string.content_pictures), profile.look.media.pictures) { p, v ->
-        p.withLook { withMedia { copy(pictures = v) } }
-    },
+            p.withLook { withMedia { copy(pictures = v) } }
+        },
     )
     add(
         ContentSwitch(stringResource(Res.string.media), profile.look.media.video) { p, v ->
-        p.withLook { withMedia { copy(video = v) } }
-    },
+            p.withLook { withMedia { copy(video = v) } }
+        },
     )
     // Whether video carries its subtitle overlay on this output; read by MediaPresenter.
     add(
         ContentSwitch(stringResource(Res.string.media_subtitles), profile.look.media.subtitles) { p, v ->
-        p.withLook { withMedia { copy(subtitles = v) } }
-    },
+            p.withLook { withMedia { copy(subtitles = v) } }
+        },
     )
     add(
         ContentSwitch(stringResource(Res.string.projection_content_web), profile.look.slide.web) { p, v ->
-        p.withLook { withSlide { copy(web = v) } }
-    },
+            p.withLook { withSlide { copy(web = v) } }
+        },
     )
     add(
         ContentSwitch(stringResource(Res.string.tab_canvas), profile.look.slide.canvas) { p, v ->
-        p.withLook { withSlide { copy(canvas = v) } }
-    },
+            p.withLook { withSlide { copy(canvas = v) } }
+        },
     )
     add(
         ContentSwitch(stringResource(Res.string.display_lower_third), profile.look.graphics) { p, v ->
-        p.withLook { copy(graphics = v) }
-    },
+            p.withLook { copy(graphics = v) }
+        },
     )
     // Over the content or in place of it -- offered only while the lower third is shown here.
     if (profile.look.graphics) {
         val label = stringResource(Res.string.profile_lower_third_over_content)
         add(
             ContentSwitch(label, profile.lowerThirdOverContent, isContent = false) { p, v ->
-            p.copy(lowerThirdOverContent = v)
-        },
+                p.copy(lowerThirdOverContent = v)
+            },
         )
     }
 }

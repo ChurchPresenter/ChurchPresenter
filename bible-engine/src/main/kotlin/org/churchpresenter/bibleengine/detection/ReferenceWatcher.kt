@@ -404,14 +404,14 @@ object ReferenceWatcher {
         // optional «к»/«ко» connector directly before the book ("послание к иоанну")
         if (j >= 0 && tokens[j] in EPISTLE_CONNECTORS) {
             j--
-        back++
+            back++
         }
         // optional marker/filler word («послание»/«письмо»/«книга»)
         var marker = false
         if (j >= 0 && isEpistleMarker(tokens[j])) {
             marker = true
-        j--
-        back++
+            j--
+            back++
         }
         // optional ordinal (digit or word) selecting which numbered variant
         var ord: Int? = null
@@ -419,7 +419,7 @@ object ReferenceWatcher {
             val n = NumberWords.parseToken(tokens[j])
             if (n != null && n in 1..spec.count) {
                 ord = n
-            back++
+                back++
             }
         }
         // Require an explicit ordinal, unless the family conventionally defaults a bare marker to
@@ -769,7 +769,7 @@ object ReferenceWatcher {
                     is Atom.VerseKw -> onVerseKw()
                     is Atom.Colon -> {
                         assignChapterFromRecent()
-                    colonSeen = true
+                        colonSeen = true
                     }
                     is Atom.Range -> rangeArmed = true
                     is Atom.From -> if (fromMark == null) fromMark = recent.size
@@ -829,8 +829,8 @@ object ReferenceWatcher {
             when {
                 pendingChapKw -> {
                     chapter = value
-                pendingChapKw = false
-                rangeArmed = false
+                    pendingChapKw = false
+                    rangeArmed = false
                 }
                 pendingVerseKw && verseStart == null -> {
                     loneBeforeVerseKw?.let { chapter = it }
@@ -841,7 +841,7 @@ object ReferenceWatcher {
                 }
                 else -> {
                     recent.add(value to rangeArmed)
-                rangeArmed = false
+                    rangeArmed = false
                 }
             }
         }

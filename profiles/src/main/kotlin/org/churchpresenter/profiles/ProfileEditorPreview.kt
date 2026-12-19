@@ -74,36 +74,36 @@ internal fun adjustModelFor(
     CustomizePane.CAPTIONS -> draft.sttSettings.let { stt ->
         boxesOnlyAdjustModel(
             pageBoxTargets(stt.textBoxes, stt.textBoxOptions) { boxes ->
-            onSettingsChange { s -> s.copy(sttSettings = s.sttSettings.copy(textBoxes = boxes)) }
-        },
+                onSettingsChange { s -> s.copy(sttSettings = s.sttSettings.copy(textBoxes = boxes)) }
+            },
         )
     }
     CustomizePane.SUBTITLES -> draft.mediaSettings.let { media ->
         boxesOnlyAdjustModel(
             pageBoxTargets(media.textBoxes, media.textBoxOptions) { boxes ->
-            onSettingsChange { s -> s.copy(mediaSettings = s.mediaSettings.copy(textBoxes = boxes)) }
-        },
+                onSettingsChange { s -> s.copy(mediaSettings = s.mediaSettings.copy(textBoxes = boxes)) }
+            },
         )
     }
     CustomizePane.QA -> draft.qaSettings.let { qa ->
         boxesOnlyAdjustModel(
             pageBoxTargets(qa.textBoxes, qa.textBoxOptions) { boxes ->
-            onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(textBoxes = boxes)) }
-        },
+                onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(textBoxes = boxes)) }
+            },
         )
     }
     CustomizePane.DICTIONARY -> draft.dictionarySettings.let { ds ->
         boxesOnlyAdjustModel(
             pageBoxTargets(ds.textBoxes, ds.textBoxOptions) { boxes ->
-            onSettingsChange { s -> s.copy(dictionarySettings = s.dictionarySettings.copy(textBoxes = boxes)) }
-        },
+                onSettingsChange { s -> s.copy(dictionarySettings = s.dictionarySettings.copy(textBoxes = boxes)) }
+            },
         )
     }
     CustomizePane.STAGE_MONITOR -> draft.stageMonitorSettings.let { sm ->
         boxesOnlyAdjustModel(
             pageBoxTargets(sm.textBoxes, sm.textBoxOptions) { boxes ->
-            onSettingsChange { s -> s.copy(stageMonitorSettings = s.stageMonitorSettings.copy(textBoxes = boxes)) }
-        },
+                onSettingsChange { s -> s.copy(stageMonitorSettings = s.stageMonitorSettings.copy(textBoxes = boxes)) }
+            },
         )
     }
     else -> null
@@ -152,36 +152,36 @@ internal fun EditorPreview(
     val blocks = remember { mutableStateMapOf<PresentedBlock, Rect>() }
     CompositionLocalProvider(LocalPresentedBlocks provides blocks) {
         ProfilePreviewColumn(
-        pane = pane,
-        pageLabel = pageLabel,
-        element = element,
-        draft = draft,
-        profile = profile,
-        usedBy = usedBy,
-        onProfileFieldChange = onProfileChange,
-        slot = slot,
-        onSlotChange = { slot = it },
-        backgroundMode = backgroundMode,
-        onBackgroundModeChange = { backgroundMode = it },
-        onOpenOutputs = onOpenOutputs,
-        // Not for the stage layout, whose picture is a miniature -- the page draws it to scale.
-        toolbarActions = { if (pane != null && pane != CustomizePane.STAGE_MONITOR) LargerKey { large = true } },
-        overlay = { width -> if (adjust && adjustModel != null) PreviewAdjustOverlay(adjustModel, width, output) },
-        underPreview = {
-            if (adjustModel != null) {
-                AdjustSwitch(
-                adjust,
-                { adjust = it },
-                adjustModel.band != null,
-                adjustModel.hasBlocks,
-                boxesOnly = adjustModel.boxesOnly,
-                noBoxes = adjustModel.boxesOnly && adjustModel.boxes == null,
-            )
-            }
-            adjustModel?.positions?.let { ResetPositionsKey(it) }
-        },
-        contextCard = contextCard,
-    )
+            pane = pane,
+            pageLabel = pageLabel,
+            element = element,
+            draft = draft,
+            profile = profile,
+            usedBy = usedBy,
+            onProfileFieldChange = onProfileChange,
+            slot = slot,
+            onSlotChange = { slot = it },
+            backgroundMode = backgroundMode,
+            onBackgroundModeChange = { backgroundMode = it },
+            onOpenOutputs = onOpenOutputs,
+            // Not for the stage layout, whose picture is a miniature -- the page draws it to scale.
+            toolbarActions = { if (pane != null && pane != CustomizePane.STAGE_MONITOR) LargerKey { large = true } },
+            overlay = { width -> if (adjust && adjustModel != null) PreviewAdjustOverlay(adjustModel, width, output) },
+            underPreview = {
+                if (adjustModel != null) {
+                    AdjustSwitch(
+                        adjust,
+                        { adjust = it },
+                        adjustModel.band != null,
+                        adjustModel.hasBlocks,
+                        boxesOnly = adjustModel.boxesOnly,
+                        noBoxes = adjustModel.boxesOnly && adjustModel.boxes == null,
+                    )
+                }
+                adjustModel?.positions?.let { ResetPositionsKey(it) }
+            },
+            contextCard = contextCard,
+        )
     }
     if (large && pane != null) {
         LargePreview(

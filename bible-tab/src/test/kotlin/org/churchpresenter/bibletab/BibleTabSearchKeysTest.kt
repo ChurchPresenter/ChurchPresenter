@@ -77,9 +77,9 @@ class BibleTabSearchKeysTest {
     @Test
     fun `a tab whose verse is live opens on the verse, not the search box`() =
         bibleTab(isPresenting = true, focusSearchOnOpen = true) { _, _ ->
-        waitForIdle()
-        bibleSearchBox().assertIsNotFocused()
-    }
+            waitForIdle()
+            bibleSearchBox().assertIsNotFocused()
+        }
 
     // ── Stepping from the search box ─────────────────────────────────────────────────────────────
 

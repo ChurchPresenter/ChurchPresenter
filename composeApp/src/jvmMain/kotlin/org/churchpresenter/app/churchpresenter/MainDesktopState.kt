@@ -98,7 +98,7 @@ internal class MainDesktopState(
             }
             is ScheduleItem.PictureItem -> {
                 selectedPictureItem = item
-            selectedPictureItemVersion++
+                selectedPictureItemVersion++
             }
             is ScheduleItem.PresentationItem -> {
                 selectedPresentationItem = item
@@ -106,15 +106,15 @@ internal class MainDesktopState(
             }
             is ScheduleItem.MediaItem -> {
                 selectedMediaItem = item
-            selectedMediaItemVersion++
+                selectedMediaItemVersion++
             }
             is ScheduleItem.LowerThirdItem -> {
                 selectedLowerThirdItem = item
-            selectedLowerThirdItemVersion++
+                selectedLowerThirdItemVersion++
             }
             is ScheduleItem.WebsiteItem -> {
                 selectedWebsiteItem = item
-            selectedWebsiteItemVersion++
+                selectedWebsiteItemVersion++
             }
             else -> return false
         }

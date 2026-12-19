@@ -300,7 +300,7 @@ class PresentationPlayer(
                             slideHeightPt = deck.slideHeightPt,
                             layerBounds = slide.layers.associate { it.id to it.boundsPt },
                             initiallyHiddenLayerIds =
-                                slide.layers.filter { !it.initiallyVisible }.map { it.id }.toSet(),
+                            slide.layers.filter { !it.initiallyVisible }.map { it.id }.toSet(),
                         )
                     }
                     val loaded = SlideLayers(raws, evaluator)

@@ -75,7 +75,7 @@ internal fun HistoryPanel(state: BibleEditorState, now: Long, modifier: Modifier
                 Text(
                     stringResource(Res.string.bible_editor_history),
                     Modifier.weight(1f),
-                        fontSize = AppTheme.typography.subtitle.fontSize,
+                    fontSize = AppTheme.typography.subtitle.fontSize,
                     fontWeight = FontWeight.Bold,
                     color = colors.ink,
                 )
@@ -149,7 +149,7 @@ private fun HistoryList(state: BibleEditorState, shown: List<EditEntry>, now: Lo
                         start = 4.dp,
                         end = 4.dp,
                         top = 12.dp,
-                bottom = 7.dp,
+                        bottom = 7.dp,
                     ),
                 )
             }
@@ -217,7 +217,7 @@ private fun HistoryItem(state: BibleEditorState, entry: EditEntry, now: Long) {
                 onClick = { state.history.revert(entry) },
                 enabled = !undone,
                 height = 26.dp,
-                    fontSize = AppTheme.typography.captionSmall.fontSize,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
                 contentPadding = PaddingValues(horizontal = 9.dp),
                 leading = {
                     Icon(painterResource(IconRes.drawable.ic_undo), null, Modifier.size(11.dp), tint = colors.ink)
@@ -249,10 +249,10 @@ private fun HistoryNote(state: BibleEditorState, entry: EditEntry, unsaved: Bool
                 Res.string.bible_editor_undid,
                 stamp(
                     reverted.time,
-                now,
+                    now,
                 ),
             ),
-                    fontSize = AppTheme.typography.captionSmall.fontSize,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
             color = colors.faint,
         )
     }
@@ -282,7 +282,7 @@ private fun HistoryEmpty() {
             fontSize = AppTheme.typography.caption.fontSize,
             lineHeight = 18.sp,
             color = colors.dim,
-                textAlign = TextAlign.Center,
+            textAlign = TextAlign.Center,
         )
     }
 }

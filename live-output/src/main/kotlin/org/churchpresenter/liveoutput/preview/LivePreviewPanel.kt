@@ -174,13 +174,13 @@ fun LivePreviewPanel(
         )
         if (transportUseful && mediaViewModel != null) {
             MediaPreviewControls(
-                    isPlaying = mediaViewModel.isPlaying,
-                    duration = mediaViewModel.duration,
-                    currentPosition = mediaViewModel.currentPosition,
-                    formatTime = { formatMediaTime(it) },
-                    onTogglePlayPause = { mediaViewModel.togglePlayPause() },
-                    onSeekTo = { mediaViewModel.position.seekTo(it) },
-                )
+                isPlaying = mediaViewModel.isPlaying,
+                duration = mediaViewModel.duration,
+                currentPosition = mediaViewModel.currentPosition,
+                formatTime = { formatMediaTime(it) },
+                onTogglePlayPause = { mediaViewModel.togglePlayPause() },
+                onSeekTo = { mediaViewModel.position.seekTo(it) },
+            )
         }
     }
 }
@@ -246,9 +246,7 @@ internal fun SingleDisplayPreview(
     // styling the presenter window does. Remembered: resolution merges a sparse tree into the
     // document and decodes it, which is real work to repeat on every recomposition. Keyed on
     // both sides, so it is redone exactly when one of them changes and not otherwise.
-    val outputSettings = remember(appSettings, profile) {
-        appSettings.resolvedFor(profile)
-    }
+    val outputSettings = remember(appSettings, profile) { appSettings.resolvedFor(profile) }
     val slideContent by presenterManager.slideContent
     val effectiveMode = presenterManager.shownModeFor(profile, locks[screenIndex] ?: slideContent)
     val mediaViewModel = LocalMediaViewModel.current
@@ -280,9 +278,7 @@ internal fun SingleDisplayPreview(
     // stops drawing and nothing else changes.
     var expanded by remember { mutableStateOf(true) }
     val profiles = appSettings.projectionSettings.outputProfiles
-    val pickProfile: (String) -> Unit = { pickedId ->
-        onSettingsChange(withPreviewProfile(outputKind, screenIndex, pickedId))
-    }
+    val pickProfile: (String) -> Unit = { onSettingsChange(withPreviewProfile(outputKind, screenIndex, it)) }
     val showsProfileLabel = showsProfileLabel(profiles, rawAssignment.activeProfileId)
 
     Column(modifier = modifier) {
@@ -298,81 +294,80 @@ internal fun SingleDisplayPreview(
         )
 
         if (expanded || !collapsible) {
-        // The profile's label is shown only while the pointer is over the picture.
-        val pictureHover = remember { MutableInteractionSource() }
-        val pictureHovered by pictureHover.collectIsHoveredAsState()
-        val profileLabelShown = showsProfileLabel && pictureHovered
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .aspectRatio(outputSize.aspectRatio)
-                .hoverable(pictureHover)
-                .clip(AppTheme.shapes.chip)
-                .border(if (busRole != null) BUS_BORDER_WIDTH else 1.dp, borderColor, AppTheme.shapes.chip)
-                // Live is the red frame alone; this says so to a test.
-                .then(if (isLive) Modifier.testTag(LIVE_TILE_TAG) else Modifier),
-        ) {
-        val primaryRole = rawAssignment.primaryOutputRole
+            // The profile's label is shown only while the pointer is over the picture.
+            val pictureHover = remember { MutableInteractionSource() }
+            val pictureHovered by pictureHover.collectIsHoveredAsState()
+            val profileLabelShown = showsProfileLabel && pictureHovered
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(outputSize.aspectRatio)
+                    .hoverable(pictureHover)
+                    .clip(AppTheme.shapes.chip)
+                    .border(if (busRole != null) BUS_BORDER_WIDTH else 1.dp, borderColor, AppTheme.shapes.chip)
+                    // Live is the red frame alone; this says so to a test.
+                    .then(if (isLive) Modifier.testTag(LIVE_TILE_TAG) else Modifier),
+            ) {
+                val primaryRole = rawAssignment.primaryOutputRole
 
-        // ── Stage Monitor: dedicated presenter-confidence layout, not the normal presenter ──
-        if (profile.displayMode == Constants.DISPLAY_MODE_STAGE_MONITOR) {
-            PreviewStageMonitor(presenterManager, profile, outputSettings, outputSize, effectiveMode, transposeSteps)
-        } else {
-            // ── Scaled presenter content (all modes except WEBSITE) ───────────────
-        // JavaFX/Swing heavyweight components cannot be scaled by Compose layout,
-        // so WEBSITE is handled separately below at native size.
-        if (effectiveMode != Presenting.WEBSITE) {
-            ScaledPresenterContent(output = outputSize) {
-                PresenterScreen(
-                    appSettings = outputSettings,
-                    outputRole = primaryRole,
-                    isLowerThird = isLowerThird,
-                    showBackground = showsBackground,
-                ) {
-                    val qaUrl = "${qaDisplayUrl.ifEmpty { serverUrl }}/qa"
+                // ── Stage Monitor: dedicated presenter-confidence layout, not the normal presenter ──
+                if (profile.displayMode == Constants.DISPLAY_MODE_STAGE_MONITOR) {
+                    PreviewStageMonitor(
+                        presenterManager,
+                        profile,
+                        outputSettings,
+                        outputSize,
+                        effectiveMode,
+                        transposeSteps,
+                    )
+                } else {
+                    // ── Scaled presenter content (all modes except WEBSITE) ───────────────
+                    // JavaFX/Swing heavyweight components cannot be scaled by Compose layout,
+                    // so WEBSITE is handled separately below at native size.
+                    if (effectiveMode != Presenting.WEBSITE) {
+                        ScaledPresenterContent(output = outputSize) {
+                            PresenterScreen(
+                                appSettings = outputSettings,
+                                outputRole = primaryRole,
+                                isLowerThird = isLowerThird,
+                                showBackground = showsBackground,
+                            ) {
+                                val qaUrl = "${qaDisplayUrl.ifEmpty { serverUrl }}/qa"
+                                PreviewModeLayers(
+                                    presenterManager, effectiveMode, showsContent, profile, outputSettings,
+                                    showsBackground, primaryRole, qaUrl, sttManager,
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // ── WEBSITE: a screenshot of WebTab's page, which cannot be scaled as a live view ──
+                PreviewWebsite(presenterManager, effectiveMode, profile, outputSize) {
                     PreviewModeLayers(
                         presenterManager, effectiveMode, showsContent, profile, outputSettings,
-                        showsBackground, primaryRole, qaUrl, sttManager,
+                        showsBackground, primaryRole, "", sttManager, drawsSlide = false,
                     )
                 }
-            }
-        }
-        }
 
-        // ── WEBSITE: display live screenshot captured from WebTab's WebView ─
-        // A second JFXPanel instance can't be scaled/clipped by Compose.
-        // Instead, WebTab pushes a snapshot bitmap every 200ms via PresenterManager
-        // so this panel shows a pixel-accurate mirror including scroll position.
-        if (profile.displayMode != Constants.DISPLAY_MODE_STAGE_MONITOR && effectiveMode == Presenting.WEBSITE) {
-            PreviewWebsiteMirror(presenterManager, profile)
-            // What goes up over the page, which its snapshot does not carry: drawn alone, with no
-            // screen of its own to hide the page under it.
-            ScaledPresenterContent(output = outputSize) {
-                PreviewModeLayers(
-                    presenterManager, effectiveMode, showsContent, profile, outputSettings,
-                    showsBackground, primaryRole, "", sttManager, drawsSlide = false,
+                PreviewBadges(
+                    screenIndex = screenIndex,
+                    rawAssignment = rawAssignment,
+                    profile = profile,
+                    effectiveMode = effectiveMode,
+                    locks = locks,
+                    onToggleLock = onToggleLock,
+                    transposeSteps = transposeSteps,
+                    onTranspose = onTranspose,
+                    label = if (showLabel) label else null,
+                    mediaAudible = mediaViewModel != null && mediaViewModel.isLoaded && mediaViewModel.isPlaying,
+                    lockable = busRole != BusRole.PREVIEW,
+                    bottomInset = if (profileLabelShown) PROFILE_LABEL_CLEARANCE else 0.dp,
+                    holdMenu = screenHoldMenu(presenterManager, screenIndex)
+                        .takeIf { outputKind == OutputKind.SCREEN && busRole != BusRole.PREVIEW },
                 )
+                if (profileLabelShown) PreviewProfileLabel(profiles, rawAssignment.activeProfileId)
             }
-        }
-
-        PreviewBadges(
-            screenIndex = screenIndex,
-            rawAssignment = rawAssignment,
-            profile = profile,
-            effectiveMode = effectiveMode,
-            locks = locks,
-            onToggleLock = onToggleLock,
-            transposeSteps = transposeSteps,
-            onTranspose = onTranspose,
-            label = if (showLabel) label else null,
-            mediaAudible = mediaViewModel != null && mediaViewModel.isLoaded && mediaViewModel.isPlaying,
-            lockable = busRole != BusRole.PREVIEW,
-            bottomInset = if (profileLabelShown) PROFILE_LABEL_CLEARANCE else 0.dp,
-            holdMenu = screenHoldMenu(presenterManager, screenIndex)
-                .takeIf { outputKind == OutputKind.SCREEN && busRole != BusRole.PREVIEW },
-        )
-        if (profileLabelShown) PreviewProfileLabel(profiles, rawAssignment.activeProfileId)
-        }
         }
     }
 }
@@ -425,4 +420,22 @@ internal fun ScaledPresenterContent(
             content()
         }
     }
+}
+
+/**
+ * The live page's snapshot -- WebTab pushes one every 200ms, scroll position and all, since a second
+ * browser view cannot be scaled or clipped -- with [overlays] over it. The snapshot does not carry
+ * what goes up over the page, so that is drawn alone, with no screen of its own to hide the page.
+ */
+@Composable
+private fun PreviewWebsite(
+    presenterManager: PresenterManager,
+    effectiveMode: Presenting,
+    profile: OutputProfile,
+    outputSize: OutputSize,
+    overlays: @Composable () -> Unit,
+) {
+    if (profile.displayMode == Constants.DISPLAY_MODE_STAGE_MONITOR || effectiveMode != Presenting.WEBSITE) return
+    PreviewWebsiteMirror(presenterManager, profile)
+    ScaledPresenterContent(output = outputSize, content = overlays)
 }

@@ -36,10 +36,10 @@ class DictionaryViewModelTest {
         every { anyConstructed<InterlinearRepository>().getBooksWithHebrewData() } returns emptyList()
         every {
             anyConstructed<InterlinearRepository>().getStrongsForBookChapter(
-            any(),
-            any(),
-            any(),
-        )
+                any(),
+                any(),
+                any(),
+            )
         } returns emptySet()
     }
 
@@ -141,7 +141,7 @@ class DictionaryViewModelTest {
         var steps = 0
         while (d.canGoBack) {
             d.goBack()
-        steps++
+            steps++
         }
         assertEquals(3, steps, "4 entries means 3 steps back")
         assertTrue(d.canGoForward)

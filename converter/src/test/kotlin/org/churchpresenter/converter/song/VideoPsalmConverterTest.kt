@@ -41,7 +41,7 @@ class VideoPsalmConverterTest {
             book(
                 """{ID:1,Alias:"7",Author:"И. Проханов",Guid:"x",Verses:[${verse("Слава")}],
             |Text:"Слава Богу"}
-""".trimMargin(),
+                """.trimMargin(),
             )
         val parsed = VideoPsalmConverter.parse(file)
 
@@ -77,7 +77,7 @@ class VideoPsalmConverterTest {
         val file = book(
             """{Verses:[${verse("one")},${verse("hook", tag = 1)},${verse("two", id = 2)},
                |${verse("part", tag = 3)}],Text:"Song"}
-""".trimMargin(),
+            """.trimMargin(),
         )
         val labels = VideoPsalmConverter.parse(file).songs[0].sections.map { it.label }
 
@@ -96,7 +96,7 @@ class VideoPsalmConverterTest {
             """{Verses:[${verse("one")},${verse("hook", tag = 1)},${verse("two", id = 2)},
                |${verse("hook", tag = 1)},${verse("three", id = 3)},
                |${verse("hook", tag = 1, id = 2)}],Text:"Song"}
-""".trimMargin(),
+            """.trimMargin(),
         )
         val sections = VideoPsalmConverter.parse(file).songs[0].sections
 
@@ -144,7 +144,7 @@ class VideoPsalmConverterTest {
             book(
                 """{Author:"<cFF64FF64>W. Kethe</c>",Verses:[${verse("Line")}],
             |Text:"<cFF64FF64>All People That on Earth Do Dwell</c>"}
-""".trimMargin(),
+                """.trimMargin(),
             )
         val song = VideoPsalmConverter.parse(file).songs[0]
 
@@ -227,7 +227,7 @@ class VideoPsalmConverterTest {
                |${mark(tag = 1, id = 0)},${lines(8, "Look and live", "My brother, live")},
                |${mark(id = 2)},${lines(3, "A message full of love", "Halleluyah")}],
                |Text:"LOOK AND LIVE"}
-""".trimMargin(),
+            """.trimMargin(),
         )
         val sections = VideoPsalmConverter.parse(file).songs[0].sections
 
@@ -247,7 +247,7 @@ class VideoPsalmConverterTest {
             """{Verses:[${mark()},${lines(2, "first", "verse")},${mark(tag = 1)},${lines(4, "the", "chorus")},
                |${mark(id = 2)},${lines(3, "second", "verse")},${mark(tag = 1)},${lines(5, "the", "chorus")}],
                |Text:"Song"}
-""".trimMargin(),
+            """.trimMargin(),
         )
         val sections = VideoPsalmConverter.parse(file).songs[0].sections
 
@@ -260,7 +260,7 @@ class VideoPsalmConverterTest {
         val file = book(
             """{Verses:[${mark()},${verse("one\ntwo\nthree", id = 2)},${lines(5, "four", "five")}],
                |Text:"Song"}
-""".trimMargin(),
+            """.trimMargin(),
         )
         val sections = VideoPsalmConverter.parse(file).songs[0].sections
 
@@ -274,7 +274,7 @@ class VideoPsalmConverterTest {
             """{Verses:[${mark(tag = 4)},${lines(2, "a", "b")},
                |${mark(tag = 4)},${verse("one\ntwo\nthree\nfour", id = 5)},${verse("next\nverse", id = 6)}],
                |Text:"Song"}
-""".trimMargin(),
+            """.trimMargin(),
         )
         val sections = VideoPsalmConverter.parse(file).songs[0].sections
 
@@ -287,7 +287,7 @@ class VideoPsalmConverterTest {
         val file = book(
             """{Verses:[${mark(tag = 4, id = 0)},${verse("TITLE", tag = 9, id = 0)},${verse("one\nverse")},
                |${verse("the\nchorus", tag = 1, id = 0)},${verse("two\nverse", id = 2)}],Text:"Song"}
-""".trimMargin(),
+            """.trimMargin(),
         )
         val labels = VideoPsalmConverter.parse(file).songs[0].sections.map { it.label }
 
@@ -305,7 +305,7 @@ class VideoPsalmConverterTest {
         val file = book(
             """{Author:"И. Проханов,\nЕ. Gebhardt",Composer:"W. Doane",Copyright:"1905\nPublic domain",
                |CCLI:"1234",Verses:[${verse("line")}],Text:"Song"}
-""".trimMargin(),
+            """.trimMargin(),
         )
         val song = VideoPsalmConverter.parse(file).songs[0]
 
@@ -346,7 +346,7 @@ class VideoPsalmConverterTest {
         val file = book(
             """{Alias:"1",Author:"И. Проханов",CCLI:"1234",Verses:[${verse("one")},${verse("hook", tag = 1)}],
                |Text:"Слава Богу"},{Alias:"2",Verses:[${verse("two")}],Text:"Вторая"}
-""".trimMargin(),
+            """.trimMargin(),
         )
         val result = VideoPsalmConverter.convert(file, temp)
 
@@ -371,7 +371,7 @@ class VideoPsalmConverterTest {
         val file = book(
             """{Alias:"1",Verses:[${verse("one")}],Text:"Осанна"},
                |{Alias:"1",Verses:[${verse("two")}],Text:"Осанна"}
-""".trimMargin(),
+            """.trimMargin(),
         )
         assertEquals(
             listOf("0001 - Осанна.song", "0001 - Осанна (2).song"),
@@ -408,7 +408,7 @@ class VideoPsalmConverterTest {
                |{ID:236,Alias:"WP Scores 236",Verses:[${verse("two")}],Text:"Faith of our fathers"},
                |{ID:237,Alias:"WP Scores 236",Verses:[${verse("three")}],Text:"Faith of our mothers"},
                |{ID:238,Alias:"WP Scores 237",Verses:[${verse("four")}],Text:"Come to Jesus"}
-""".trimMargin(),
+            """.trimMargin(),
             title = "WP Scores",
         )
         val result = VideoPsalmConverter.convert(file, temp)
@@ -440,7 +440,7 @@ class VideoPsalmConverterTest {
             """{ID:1,Alias:"WP Scores 001",Verses:[${verse("one")}],Text:"First"},
                |{ID:2,Alias:"12a",Verses:[${verse("two")}],Text:"Second"},
                |{ID:3,Alias:"104",Verses:[${verse("three")}],Text:"Third"}
-""".trimMargin(),
+            """.trimMargin(),
         )
         val parser = SongFileParser()
         val songs = VideoPsalmConverter.convert(file, temp).outputFiles
@@ -462,7 +462,7 @@ class VideoPsalmConverterTest {
         val file = book(
             """{Alias:"1",Sequence:"V1 C1",Verses:[${verse("one")},${verse("hook", tag = 1)}],Text:"Слава"},
                |{Alias:"2",Verses:[${verse("two")}],Text:"Вторая"}
-""".trimMargin(),
+            """.trimMargin(),
         )
         val info = VideoPsalmFormat.describe(file)
 

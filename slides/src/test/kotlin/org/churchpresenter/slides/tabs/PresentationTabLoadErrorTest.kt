@@ -52,14 +52,14 @@ class PresentationTabLoadErrorTest {
     @Test
     fun `a password-protected deck shows the password error and no slides`() =
         withLoadError(DeckLoadError.PASSWORD_PROTECTED) { vm ->
-        assertTrue(
-            showsContainingText(
-                "This PDF is password-protected and can't be opened. Remove the password and try again.",
-            ),
-            renderedText().toString(),
-        )
-        assertTrue(vm.slideFiles.isEmpty())
-    }
+            assertTrue(
+                showsContainingText(
+                    "This PDF is password-protected and can't be opened. Remove the password and try again.",
+                ),
+                renderedText().toString(),
+            )
+            assertTrue(vm.slideFiles.isEmpty())
+        }
 
     @Test
     fun `an empty document shows the empty-document error`() = withLoadError(DeckLoadError.EMPTY_DOCUMENT) { _ ->
@@ -69,11 +69,11 @@ class PresentationTabLoadErrorTest {
     @Test
     fun `an unsupported format shows the generic render-failed error`() =
         withLoadError(DeckLoadError.UNSUPPORTED_FORMAT) { _ ->
-        assertTrue(
-            showsContainingText("Couldn't read this file — it may be corrupted or in an unsupported format."),
-            renderedText().toString(),
-        )
-    }
+            assertTrue(
+                showsContainingText("Couldn't read this file — it may be corrupted or in an unsupported format."),
+                renderedText().toString(),
+            )
+        }
 
     @Test
     fun `a parse failure shows the generic render-failed error too`() = withLoadError(DeckLoadError.PARSE_FAILED) { _ ->

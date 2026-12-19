@@ -159,7 +159,7 @@ private object JumpClassifier {
                 Category.STEM_OVEREXTENSION,
                 "\"$stemToken\" extends $extension chars past its matched book alias's stem — " +
                     "confirm this wasn't an unrelated word",
-                        )
+            )
         } else {
             Verdict(row, Category.CONFIDENT, "")
         }

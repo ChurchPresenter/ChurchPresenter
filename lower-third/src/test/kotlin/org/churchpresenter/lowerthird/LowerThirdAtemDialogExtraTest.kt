@@ -115,7 +115,7 @@ class LowerThirdAtemDialogExtraTest {
             atemReachable = true,
             queryAtemState = { _, _ ->
                 answer.await()
-            state(fps = 25.0)
+                state(fps = 25.0)
             },
             settings = { s -> s.copy(atemSettings = s.atemSettings.copy(detectedClipMaxFrames = listOf(600))) },
         ) { _ ->
@@ -137,7 +137,7 @@ class LowerThirdAtemDialogExtraTest {
             atemReachable = true,
             queryAtemState = { host, _ ->
                 queried += host
-            state()
+                state()
             },
         ) { _ ->
             openAtemDialog()

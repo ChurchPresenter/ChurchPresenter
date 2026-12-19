@@ -19,7 +19,7 @@ class SettingsSerializationTest {
 
     private val json = Json {
         encodeDefaults = true
-    ignoreUnknownKeys = true
+        ignoreUnknownKeys = true
     }
 
     private inline fun <reified T : Any> assertRoundTrips(value: T) {

@@ -33,7 +33,7 @@ class BibleTranslationNamesTest {
     private fun module(name: String, content: String): File =
         File(dir, name).apply {
             parentFile.mkdirs()
-        writeText(content)
+            writeText(content)
         }
 
     // ── Reading one title ───────────────────────────────────────────────────────────────────────

@@ -138,7 +138,7 @@ internal class FakeCompanion(
         runCatching {
             sock.getOutputStream().apply {
                 write((line + "\n").toByteArray(Charsets.UTF_8))
-            flush()
+                flush()
             }
         }.onFailure { if (it !is IOException) throw it }
     }

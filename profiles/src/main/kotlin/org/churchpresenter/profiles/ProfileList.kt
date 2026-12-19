@@ -358,11 +358,11 @@ private fun ProfileListRow(
                     when (event.key) {
                         Key.DirectionUp -> {
                             onMoveBy(-1)
-                        true
+                            true
                         }
                         Key.DirectionDown -> {
                             onMoveBy(1)
-                        true
+                            true
                         }
                         else -> false
                     }

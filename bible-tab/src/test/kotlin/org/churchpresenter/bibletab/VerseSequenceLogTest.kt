@@ -116,15 +116,15 @@ class VerseSequenceLogTest {
 
         repeat(2) {
             log.goLive(john316)
-        advance(2)
-        log.goLive(romans623)
-        advance(2)
+            advance(2)
+            log.goLive(romans623)
+            advance(2)
         }
         repeat(2) {
             log.goLive(john316)
-        advance(2)
-        log.goLive(ephesians28)
-        advance(2)
+            advance(2)
+            log.goLive(ephesians28)
+            advance(2)
         }
 
         assertEquals(
@@ -159,9 +159,9 @@ class VerseSequenceLogTest {
 
         repeat(2) {
             log.goLive(john316)
-        advance(2)
-        log.goLive(romans623)
-        advance(2)
+            advance(2)
+            log.goLive(romans623)
+            advance(2)
         }
 
         assertTrue(
@@ -259,7 +259,7 @@ class VerseSequenceLogTest {
 
         repeat(4) {
             log.goLive(john316)
-        advance(1)
+            advance(1)
         }
 
         assertTrue(log.snapshot().pairs.isEmpty())
@@ -341,9 +341,9 @@ class VerseSequenceLogTest {
         val first = log()
         repeat(2) {
             first.goLive(john316)
-        advance(2)
-        first.goLive(romans623)
-        advance(2)
+            advance(2)
+            first.goLive(romans623)
+            advance(2)
         }
 
         assertEquals(listOf(LearnedRef(45, 6, 23, 2)), log().after(john316))
@@ -360,9 +360,9 @@ class VerseSequenceLogTest {
         // And it recovers: recording works and rewrites the file.
         repeat(2) {
             log.goLive(john316)
-        advance(2)
-        log.goLive(romans623)
-        advance(2)
+            advance(2)
+            log.goLive(romans623)
+            advance(2)
         }
         assertEquals(listOf(LearnedRef(45, 6, 23, 2)), log().after(john316))
     }

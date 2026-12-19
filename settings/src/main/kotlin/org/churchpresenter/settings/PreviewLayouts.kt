@@ -101,9 +101,9 @@ fun PreviewArea.withDividerAt(path: List<Int>, index: Int, share: Float): Previe
     val first = (share * pair).coerceIn(MIN_AREA_SHARE, pair - MIN_AREA_SHARE)
     split.copy(
         ratios = split.ratios.toMutableList().also {
-        it[index] = first
-        it[index + 1] = pair - first
-    },
+            it[index] = first
+            it[index + 1] = pair - first
+        },
     )
 }
 

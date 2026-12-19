@@ -39,12 +39,12 @@ internal fun listCameraDevicesWithDeckLinkListing(
         for (device in deckLinkDevices) {
             devices.add(
                 CameraDevice(
-                name = device.name,
-                path = "decklink://${device.index}",
-                displayName = deckLinkDeviceFormat.format(device.name),
-                isDeckLink = true,
-                deckLinkIndex = device.index,
-            ),
+                    name = device.name,
+                    path = "decklink://${device.index}",
+                    displayName = deckLinkDeviceFormat.format(device.name),
+                    isDeckLink = true,
+                    deckLinkIndex = device.index,
+                ),
             )
         }
     }

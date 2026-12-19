@@ -116,8 +116,8 @@ fun CompanionSatelliteSettingsTab(
         onSettingsChange { s ->
             s.copy(
                 companionSatelliteConnections = s.companionSatelliteConnections.map {
-                if (it.id == id) it.block() else it
-            },
+                    if (it.id == id) it.block() else it
+                },
             )
         }
     }
@@ -379,7 +379,7 @@ private fun CompanionConnectRow(
                     // same as a brand-new connection already gets by default.
                     val effective = if (connection.deviceId.isBlank()) {
                         val generated = java.util.UUID.randomUUID().toString()
-                            onUpdate { copy(deviceId = generated) }
+                        onUpdate { copy(deviceId = generated) }
                         connection.copy(deviceId = generated)
                     } else {
                         connection

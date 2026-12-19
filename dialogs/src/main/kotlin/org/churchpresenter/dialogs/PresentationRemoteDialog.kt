@@ -151,105 +151,105 @@ internal fun PresentationRemoteDialogContent(
         SystemClipboard.copy(text)
     },
 ) {
-        Panel(
-            modifier = Modifier.fillMaxSize(),
-            color = AppTheme.colors.background,
+    Panel(
+        modifier = Modifier.fillMaxSize(),
+        color = AppTheme.colors.background,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(scrollState)
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(scrollState)
-                    .padding(16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
+            Text(
+                text = stringResource(Res.string.presentation_remote_description),
+                style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
+            )
+
+            Spacer(Modifier.height(12.dp))
+
+            val remoteEnabled = settings.presentationRemoteSettings.remoteControlEnabled
+            val setRemoteEnabled: (Boolean) -> Unit = { enabled ->
+                onSettingsChange { s ->
+                    s.copy(
+                        presentationRemoteSettings = s.presentationRemoteSettings.copy(
+                            remoteControlEnabled = enabled,
+                        ),
+                    )
+                }
+            }
+            val remoteInteraction = remember { MutableInteractionSource() }
+            Row(
+                modifier = Modifier.fillMaxWidth().toggleRow(remoteEnabled, setRemoteEnabled, remoteInteraction),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = stringResource(Res.string.presentation_remote_description),
+                    stringResource(Res.string.presentation_remote_enable),
+                    style = AppTheme.typography.body,
+                    modifier = Modifier.weight(1f),
+                )
+                SwitchControl(
+                    checked = remoteEnabled,
+                    onCheckedChange = null,
+                    interactionSource = remoteInteraction,
+                    modifier = Modifier.minimumTouchTarget(),
+                )
+            }
+
+            val qrBaseUrl = presentationDisplayUrl.ifEmpty { serverUrl }
+            if (qrBaseUrl.isNotEmpty()) {
+                Spacer(Modifier.height(12.dp))
+                HorizontalDivider(color = AppTheme.colors.outlineVariant)
+                Spacer(Modifier.height(12.dp))
+
+                PresentationRemoteQr(qrBaseUrl, apiKeyEnabled, apiKey, copyText)
+
+                Spacer(Modifier.height(16.dp))
+                HorizontalDivider(color = AppTheme.colors.outlineVariant)
+                Spacer(Modifier.height(12.dp))
+
+                Text(
+                    stringResource(Res.string.qa_public_access),
+                    style = AppTheme.typography.captionStrong,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    stringResource(Res.string.presentation_remote_tunnel_temporary_note),
                     style = AppTheme.typography.caption,
                     color = AppTheme.colors.onSurfaceVariant,
                 )
-
+                Spacer(Modifier.height(8.dp))
+                TunnelUnprotectedWarning(apiKeyEnabled, apiKey)
+                PresentationTunnelControls(
+                    tunnelStatus,
+                    tunnelUrl,
+                    serverUrl,
+                    presentationDisplayUrl,
+                    onPresentationDisplayUrlChanged,
+                    onStartTunnel,
+                    onStopTunnel,
+                )
+            } else {
                 Spacer(Modifier.height(12.dp))
-
-                val remoteEnabled = settings.presentationRemoteSettings.remoteControlEnabled
-                val setRemoteEnabled: (Boolean) -> Unit = { enabled ->
-                    onSettingsChange { s ->
-                        s.copy(
-                            presentationRemoteSettings = s.presentationRemoteSettings.copy(
-                                remoteControlEnabled = enabled,
-                            ),
-                        )
-                    }
-                }
-                val remoteInteraction = remember { MutableInteractionSource() }
-                Row(
-                    modifier = Modifier.fillMaxWidth().toggleRow(remoteEnabled, setRemoteEnabled, remoteInteraction),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        stringResource(Res.string.presentation_remote_enable),
-                        style = AppTheme.typography.body,
-                        modifier = Modifier.weight(1f),
-                    )
-                    SwitchControl(
-                        checked = remoteEnabled,
-                        onCheckedChange = null,
-                        interactionSource = remoteInteraction,
-                        modifier = Modifier.minimumTouchTarget(),
-                    )
-                }
-
-                val qrBaseUrl = presentationDisplayUrl.ifEmpty { serverUrl }
-                if (qrBaseUrl.isNotEmpty()) {
-                    Spacer(Modifier.height(12.dp))
-                    HorizontalDivider(color = AppTheme.colors.outlineVariant)
-                    Spacer(Modifier.height(12.dp))
-
-                    PresentationRemoteQr(qrBaseUrl, apiKeyEnabled, apiKey, copyText)
-
-                    Spacer(Modifier.height(16.dp))
-                    HorizontalDivider(color = AppTheme.colors.outlineVariant)
-                    Spacer(Modifier.height(12.dp))
-
-                    Text(
-                        stringResource(Res.string.qa_public_access),
-                        style = AppTheme.typography.captionStrong,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        stringResource(Res.string.presentation_remote_tunnel_temporary_note),
-                        style = AppTheme.typography.caption,
-                        color = AppTheme.colors.onSurfaceVariant,
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    TunnelUnprotectedWarning(apiKeyEnabled, apiKey)
-                    PresentationTunnelControls(
-                        tunnelStatus,
-                        tunnelUrl,
-                        serverUrl,
-                        presentationDisplayUrl,
-                        onPresentationDisplayUrlChanged,
-                        onStartTunnel,
-                        onStopTunnel,
-                    )
-                } else {
-                    Spacer(Modifier.height(12.dp))
-                    Text(
-                        stringResource(Res.string.presentation_server_not_running),
-                        style = AppTheme.typography.caption,
-                        color = AppTheme.colors.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
-                    )
-                }
-
-                Spacer(Modifier.height(16.dp))
-                StandardButton(
-                    text = stringResource(Res.string.close),
-                    onClick = onDismiss,
+                Text(
+                    stringResource(Res.string.presentation_server_not_running),
+                    style = AppTheme.typography.caption,
+                    color = AppTheme.colors.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
                 )
             }
+
+            Spacer(Modifier.height(16.dp))
+            StandardButton(
+                text = stringResource(Res.string.close),
+                onClick = onDismiss,
+            )
         }
     }
+}
 
 /** The QR code and address a phone opens the remote with, and a button to copy the address. */
 @Composable
@@ -366,26 +366,26 @@ private fun PresentationPublicToggle(
     onPresentationDisplayUrlChanged: (String) -> Unit,
     onStopTunnel: () -> Unit,
 ) {
-val localShown = presentationDisplayUrl.isEmpty() || presentationDisplayUrl == serverUrl
-Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    val localShown = presentationDisplayUrl.isEmpty() || presentationDisplayUrl == serverUrl
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        StandardButton(
+            text = stringResource(Res.string.qa_local),
+            onClick = { onPresentationDisplayUrlChanged(serverUrl) },
+            hierarchy = if (localShown) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
+            intent = if (localShown) ButtonIntent.Default else ButtonIntent.Neutral,
+        )
+        StandardButton(
+            text = stringResource(Res.string.qa_public),
+            onClick = { onPresentationDisplayUrlChanged(tunnelUrl) },
+            hierarchy = if (presentationDisplayUrl == tunnelUrl) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
+            intent = if (presentationDisplayUrl == tunnelUrl) ButtonIntent.Default else ButtonIntent.Neutral,
+        )
+    }
+    Spacer(Modifier.height(8.dp))
     StandardButton(
-        text = stringResource(Res.string.qa_local),
-        onClick = { onPresentationDisplayUrlChanged(serverUrl) },
-        hierarchy = if (localShown) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
-        intent = if (localShown) ButtonIntent.Default else ButtonIntent.Neutral,
+        text = stringResource(Res.string.qa_disable_public_access),
+        onClick = onStopTunnel,
+        hierarchy = ButtonHierarchy.Secondary,
+        intent = ButtonIntent.Neutral,
     )
-    StandardButton(
-        text = stringResource(Res.string.qa_public),
-        onClick = { onPresentationDisplayUrlChanged(tunnelUrl) },
-        hierarchy = if (presentationDisplayUrl == tunnelUrl) ButtonHierarchy.Primary else ButtonHierarchy.Secondary,
-        intent = if (presentationDisplayUrl == tunnelUrl) ButtonIntent.Default else ButtonIntent.Neutral,
-    )
-}
-Spacer(Modifier.height(8.dp))
-StandardButton(
-    text = stringResource(Res.string.qa_disable_public_access),
-    onClick = onStopTunnel,
-    hierarchy = ButtonHierarchy.Secondary,
-    intent = ButtonIntent.Neutral,
-)
 }

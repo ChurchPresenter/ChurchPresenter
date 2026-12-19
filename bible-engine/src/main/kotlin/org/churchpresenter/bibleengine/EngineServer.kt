@@ -91,7 +91,7 @@ object EngineServer {
                 }
                     .onSuccess {
                         versionCorpus.set(it)
-                    System.err.println(versionCorpusReport(it.labels))
+                        System.err.println(versionCorpusReport(it.labels))
                     }
                     .onFailure { System.err.println("bible-engine: version corpus failed to build — ${it.message}") }
             }, "ble-version-corpus").apply { isDaemon = true }.start()
@@ -121,8 +121,8 @@ object EngineServer {
                         """{"type":"version_detected","version":null,"versionId":null,"confidence":null}"""
                     } else {
                         """{"type":"version_detected","version":"${jsonEscape(verdict.label)}",""" +
-                        """"versionId":"${jsonEscape(verdict.id)}","confidence":${verdict.confidence},""" +
-                        """"shares":[${verdict.shares.joinToString(",")}]}"""
+                            """"versionId":"${jsonEscape(verdict.id)}","confidence":${verdict.confidence},""" +
+                            """"shares":[${verdict.shares.joinToString(",")}]}"""
                     },
                 )
             },

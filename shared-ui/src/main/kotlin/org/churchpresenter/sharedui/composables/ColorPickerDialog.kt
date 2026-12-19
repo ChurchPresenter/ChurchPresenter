@@ -133,60 +133,60 @@ fun ColorPickerDialog(
                     modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                // ── Saturation / Brightness square ──────────────────────────
-                SvPanel(
-                    hue = hue,
-                    saturation = saturation,
-                    brightness = brightness,
-                    onChanged = { s, v ->
-                        saturation = s
-                        brightness = v
-                        syncHex()
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .aspectRatio(1f)
-                        .clip(AppTheme.shapes.control)
-                        .testTag("colorPickerSvPanel"),
-                )
+                    // ── Saturation / Brightness square ──────────────────────────
+                    SvPanel(
+                        hue = hue,
+                        saturation = saturation,
+                        brightness = brightness,
+                        onChanged = { s, v ->
+                            saturation = s
+                            brightness = v
+                            syncHex()
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .aspectRatio(1f)
+                            .clip(AppTheme.shapes.control)
+                            .testTag("colorPickerSvPanel"),
+                    )
 
-                // ── Hue rainbow bar ─────────────────────────────────────────
-                HueBar(
-                    hue = hue,
-                    onHueChange = { h ->
-                        hue = h
-                        syncHex()
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(24.dp)
-                        .clip(AppTheme.shapes.panel)
-                        .testTag("colorPickerHueBar"),
-                )
+                    // ── Hue rainbow bar ─────────────────────────────────────────
+                    HueBar(
+                        hue = hue,
+                        onHueChange = { h ->
+                            hue = h
+                            syncHex()
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(24.dp)
+                            .clip(AppTheme.shapes.panel)
+                            .testTag("colorPickerHueBar"),
+                    )
 
-                // ── Preview swatch + hex text field ─────────────────────────
-                HexRow(currentColor, hexText, hexError) { text ->
-                    hexText = text
-                    val parsed = cpTryParseHex(text)
-                    if (parsed != null) {
-                        val (h, s, v) = cpColorToHsv(parsed)
-                        hue = h
-                        saturation = s
-                        brightness = v
-                        hexError = false
-                    } else {
-                        hexError = text.isNotEmpty() && text != "#"
+                    // ── Preview swatch + hex text field ─────────────────────────
+                    HexRow(currentColor, hexText, hexError) { text ->
+                        hexText = text
+                        val parsed = cpTryParseHex(text)
+                        if (parsed != null) {
+                            val (h, s, v) = cpColorToHsv(parsed)
+                            hue = h
+                            saturation = s
+                            brightness = v
+                            hexError = false
+                        } else {
+                            hexError = text.isNotEmpty() && text != "#"
+                        }
                     }
-                }
 
-                // ── Recent colors ─────────────────────────────────────────
-                RecentColorSwatches { recentColor ->
-                    val (h, s, v) = cpColorToHsv(recentColor)
-                    hue = h
-                    saturation = s
-                    brightness = v
-                    syncHex()
-                }
+                    // ── Recent colors ─────────────────────────────────────────
+                    RecentColorSwatches { recentColor ->
+                        val (h, s, v) = cpColorToHsv(recentColor)
+                        hue = h
+                        saturation = s
+                        brightness = v
+                        syncHex()
+                    }
                 }
 
                 // ── Buttons ─────────────────────────────────────────────────

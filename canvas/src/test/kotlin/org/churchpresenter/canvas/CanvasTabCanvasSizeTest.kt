@@ -69,7 +69,7 @@ class CanvasTabCanvasSizeTest {
     fun `a layer off the canvas is flagged on its row and in a banner`() {
         canvasTab(seed = {
             addScene("Scene")
-        addSource(offCanvas)
+            addSource(offCanvas)
         }) { _, _ ->
             assertTrue(
                 onAllNodesWithContentDescription("Outside the canvas — not visible")
@@ -87,7 +87,7 @@ class CanvasTabCanvasSizeTest {
     fun `Bring into view puts the layer back inside and clears the banner`() {
         canvasTab(seed = {
             addScene("Scene")
-        addSource(offCanvas)
+            addSource(offCanvas)
         }) { vm, _ ->
             onNodeWithTag(CANVAS_BRING_INTO_VIEW_TAG).performClick()
             waitForIdle()
@@ -108,8 +108,8 @@ class CanvasTabCanvasSizeTest {
         val alsoFar = offCanvas.copy(id = "src-far-2", name = "Also far")
         canvasTab(seed = {
             addScene("Scene")
-        addSource(offCanvas)
-        addSource(alsoFar)
+            addSource(offCanvas)
+            addSource(alsoFar)
         }) { vm, _ ->
             assertTrue(onAllNodesWithText("2 layers are outside the canvas").fetchSemanticsNodes().isNotEmpty())
 
@@ -182,7 +182,7 @@ class CanvasTabCanvasSizeTest {
     fun `hovering a flagged layer's warning spells out where it went`() {
         canvasTab(seed = {
             addScene("Scene")
-        addSource(offCanvas)
+            addSource(offCanvas)
         }) { _, _ ->
             val warning = "Outside the canvas — not visible"
             assertTrue(onAllNodesWithText(warning).fetchSemanticsNodes().isEmpty(), "only the icon names it at rest")

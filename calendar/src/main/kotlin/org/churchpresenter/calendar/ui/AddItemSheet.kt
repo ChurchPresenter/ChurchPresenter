@@ -262,12 +262,12 @@ private fun PickerHead(
         // The ministry tab has nothing to search: its fields are the item, and live in the body.
         if (picker.kind != PickKind.MINISTRY) {
             TextField(
-            value = picker.query,
-            onValueChange = { picker.query = it },
-            modifier = Modifier.fillMaxWidth(),
-            placeholder = searchPlaceholder(picker.kind),
-            leadingIcon = painterResource(IconRes.drawable.ic_search),
-        )
+                value = picker.query,
+                onValueChange = { picker.query = it },
+                modifier = Modifier.fillMaxWidth(),
+                placeholder = searchPlaceholder(picker.kind),
+                leadingIcon = painterResource(IconRes.drawable.ic_search),
+            )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
             PickKind.entries.forEach { entry ->

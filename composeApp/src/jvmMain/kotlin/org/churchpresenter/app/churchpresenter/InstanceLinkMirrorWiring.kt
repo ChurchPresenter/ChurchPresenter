@@ -23,9 +23,9 @@ internal fun MainDesktopScope.InstanceLinkMirrorWiring() {
             catalog = link.remoteSongCatalog?.toSongItems(),
             fetchLyrics = link.fetchSongDetail?.let { fetch ->
                 {
-                    number, songbook ->
-                        fetch(number, songbook)?.toRawLyrics()
-                    }
+                        number, songbook ->
+                    fetch(number, songbook)?.toRawLyrics()
+                }
             },
         )
     }

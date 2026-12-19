@@ -104,9 +104,9 @@ internal fun migrateCompanionSatelliteStartPage(raw: String): String {
                 changed = true
                 add(
                     buildJsonObject {
-                    obj.forEach { (k, v) -> if (k !in toRename) put(k, v) }
-                    toRename.forEach { (oldKey, newKey) -> put(newKey, obj.getValue(oldKey)) }
-                },
+                        obj.forEach { (k, v) -> if (k !in toRename) put(k, v) }
+                        toRename.forEach { (oldKey, newKey) -> put(newKey, obj.getValue(oldKey)) }
+                    },
                 )
             } else { add(element) }
         }
@@ -172,9 +172,9 @@ internal fun migrateStageMonitorChords(raw: String): String {
                 } else {
                     add(
                         buildJsonObject {
-                    obj.forEach { (k, v) -> put(k, v) }
-                    put("showChords", JsonPrimitive(false))
-                },
+                            obj.forEach { (k, v) -> put(k, v) }
+                            put("showChords", JsonPrimitive(false))
+                        },
                     )
                 }
             }
@@ -224,18 +224,18 @@ internal fun migrateStageMonitorZoneNames(raw: String): String {
                 "contentZones" -> put(
                     k,
                     buildJsonObject {
-                    zones?.forEach { (type, zone) ->
-                        val named = (zone as? JsonPrimitive)?.content
-                        put(type, JsonPrimitive(slots[named] ?: named ?: ""))
-                    }
-                },
+                        zones?.forEach { (type, zone) ->
+                            val named = (zone as? JsonPrimitive)?.content
+                            put(type, JsonPrimitive(slots[named] ?: named ?: ""))
+                        }
+                    },
                 )
                 // Keys name the zone: "TOP_LEFT": { ...style... }.
                 "zoneStyles" -> put(
                     k,
                     buildJsonObject {
-                    styles?.forEach { (zone, style) -> put(slots[zone] ?: zone, style) }
-                },
+                        styles?.forEach { (zone, style) -> put(slots[zone] ?: zone, style) }
+                    },
                 )
                 else -> put(k, v)
             }
@@ -316,7 +316,7 @@ internal fun migrateProjectionSettings(raw: String): String {
         for (key in listOf(
             "screen1Assignment",
             "screen2Assignment",
-                           "screen3Assignment",
+            "screen3Assignment",
             "screen4Assignment",
         )) {
             val value = proj[key]

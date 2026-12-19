@@ -191,7 +191,7 @@ internal fun ScheduleRowTimingLine(timing: RowTiming) {
 /** The second line, which is a different thing for every kind of row. */
 @Composable
 internal fun ScheduleRowDetailLine(item: ScheduleItem, density: ScheduleDensity) {
-        val detailColor = AppTheme.colors.onSurfaceVariant
+    val detailColor = AppTheme.colors.onSurfaceVariant
 
     when (item) {
         is ScheduleItem.SongItem -> if (item.songbook.isNotBlank()) {
@@ -314,7 +314,7 @@ private fun CueDetailLine(item: ScheduleItem.CueItem, detailColor: Color) {
 /** At the roomiest density: what kind of row this is, and the file behind it. */
 @Composable
 internal fun ScheduleRowKindChips(item: ScheduleItem, density: ScheduleDensity) {
-        val detailColor = AppTheme.colors.onSurfaceVariant
+    val detailColor = AppTheme.colors.onSurfaceVariant
 
     if (scheduleShowKindDetails(density.percent)) {
         val path = when (item) {

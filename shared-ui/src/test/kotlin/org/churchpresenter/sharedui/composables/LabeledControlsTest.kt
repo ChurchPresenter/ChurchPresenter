@@ -102,7 +102,7 @@ class LabeledControlsTest {
                     checked = checked,
                     onCheckedChange = {
                         checked = it
-                    seen += it
+                        seen += it
                     },
                     label = "Enabled",
                 )

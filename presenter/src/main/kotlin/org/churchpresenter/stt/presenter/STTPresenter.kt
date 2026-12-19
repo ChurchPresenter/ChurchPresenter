@@ -401,12 +401,12 @@ private fun captionLook(s: STTSettings, outputRole: String): CaptionColors {
     } else {
         parseHexColor(
             if (
-                     s.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT
-                 ) {
-                     "#1E1E2E"
-                 } else {
-                     s.backgroundColor
-                 },
+                s.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT
+            ) {
+                "#1E1E2E"
+            } else {
+                s.backgroundColor
+            },
         ).copy(alpha = bgOpacity)
     }
     val fontFamily = systemFontFamilyOrDefault(s.fontType)

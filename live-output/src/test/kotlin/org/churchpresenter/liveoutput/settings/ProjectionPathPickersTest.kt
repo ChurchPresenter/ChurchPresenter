@@ -43,9 +43,9 @@ class ProjectionPathPickersTest {
         try {
             projectionTab(
                 chooser = PathChooser { _, title, directory ->
-                asked += title
-                folder.toPath().takeIf { directory && title == "OMT library folder" }
-            },
+                    asked += title
+                    folder.toPath().takeIf { directory && title == "OMT library folder" }
+                },
             ) { read ->
                 onAllNodesWithText("Choose Folder").fetchSemanticsNodes().indices.forEach { i ->
                     onAllNodesWithText("Choose Folder")[i].performScrollTo().performClick()
@@ -66,9 +66,9 @@ class ProjectionPathPickersTest {
         projectionTab(
             vlcInstalled = false,
             chooser = PathChooser { _, _, directory ->
-            asked += directory
-            null
-        },
+                asked += directory
+                null
+            },
         ) { read ->
             onNodeWithText("Browse").performScrollTo().performClick()
             waitUntil { asked.isNotEmpty() }

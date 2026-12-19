@@ -171,7 +171,7 @@ class UsfxToSpbConverterTest {
             """<?xml version="1.0" encoding="UTF-8"?><bookNames>
                <book code="GEN" abbr="Gn" short="Genesis" long="The First Book of Moses"/>
                </bookNames>
-""".trimIndent(),
+            """.trimIndent(),
             Charsets.UTF_8,
         )
         assertEquals(mapOf("GEN" to "Genesis"), UsfxToSpbConverter.parseBookNames(names))
@@ -185,7 +185,7 @@ class UsfxToSpbConverterTest {
                <book code="EXO" abbr="Ex" long="The Second Book of Moses"/>
                <book code="LEV" long="The Third Book of Moses"/>
                </bookNames>
-""".trimIndent(),
+            """.trimIndent(),
             Charsets.UTF_8,
         )
         val parsed = UsfxToSpbConverter.parseBookNames(names)
@@ -202,7 +202,7 @@ class UsfxToSpbConverterTest {
                <book code="NUM"/>
                <book code="DEU" short="Deuteronomy"/>
                </bookNames>
-""".trimIndent(),
+            """.trimIndent(),
             Charsets.UTF_8,
         )
         assertEquals(mapOf("DEU" to "Deuteronomy"), UsfxToSpbConverter.parseBookNames(names))
@@ -214,7 +214,7 @@ class UsfxToSpbConverterTest {
         names.writeText(
             """<?xml version="1.0" encoding="UTF-8"?><bookNames>
                <book code="GEN" short="Beresheet"/></bookNames>
-""".trimIndent(),
+            """.trimIndent(),
             Charsets.UTF_8,
         )
         val bible = parse(usfx("""<book id="GEN"><c id="1"/><v id="1"/>Text<ve/></book>"""), names)

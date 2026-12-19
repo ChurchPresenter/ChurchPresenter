@@ -77,7 +77,7 @@ object UrlOpener {
         exec: (List<String>) -> Boolean = { command ->
             runCatching {
                 ProcessBuilder(command).start()
-            true
+                true
             }.getOrDefault(false)
         },
     ): Boolean {

@@ -136,7 +136,7 @@ internal fun DeleteControl(state: QuestionRowState, onDelete: () -> Unit) = with
         icon = Icons.Default.Delete,
         onClick = {
             confirmDelete = false
-        onDelete()
+            onDelete()
         },
         intent = ButtonIntent.Critical,
     )

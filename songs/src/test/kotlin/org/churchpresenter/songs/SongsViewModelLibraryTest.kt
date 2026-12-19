@@ -335,11 +335,11 @@ class SongsViewModelLibraryTest {
         assertTrue(
             vm.createSong(
                 SongItem(
-            number = "",
-            title = "Untitled Hymn",
-            songbook = "Hymnal",
-            lyrics = listOf("l"),
-        ),
+                    number = "",
+                    title = "Untitled Hymn",
+                    songbook = "Hymnal",
+                    lyrics = listOf("l"),
+                ),
             ),
         )
         assertTrue(File(File(dir, "Hymnal"), "Untitled Hymn.song").exists())
@@ -363,11 +363,11 @@ class SongsViewModelLibraryTest {
         assertFalse(
             unconfigured.createSong(
                 SongItem(
-            number = "1",
-            title = "T",
-            songbook = "Hymnal",
-            lyrics = listOf("l"),
-        ),
+                    number = "1",
+                    title = "T",
+                    songbook = "Hymnal",
+                    lyrics = listOf("l"),
+                ),
             ),
         )
     }

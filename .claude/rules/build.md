@@ -121,12 +121,9 @@ Thresholds are deliberately not detekt's defaults: `LongMethod` 100, `LargeClass
 not flagged.
 
 **Formatting is detekt-formatting (ktlint)**, added to every module once by `cp.detekt`. The
-rules that are on are clean and auto-correctable — `./gradlew detekt --auto-correct` fixes what it
-finds. Deliberately **off**, each for rewriting a large share of the tree: `Indentation`,
-`ArgumentListWrapping`, `Wrapping`, `ImportOrdering`, `MultiLineIfElse`, `NoMultipleSpaces`,
-`ParameterListWrapping`, `AnnotationOnSeparateLine`, the two `TrailingComma*` rules, `Filename`, and
-`MaximumLineLength` (detekt's own `MaxLineLength` is in force). The measured counts are in the
-`formatting:` block of `config/detekt/detekt.yml`; turn one on only together with its whole fix.
+`formatting:` block of `config/detekt/detekt.yml` says which rules are on; they are clean, and
+`./gradlew detekt --auto-correct` fixes most of what they find. A line it lengthens past 120, or a
+function it pushes over `LongMethod`, is yours to wrap or split.
 
 ### Other commands
 Presentation Engine tooling (from that module's root):

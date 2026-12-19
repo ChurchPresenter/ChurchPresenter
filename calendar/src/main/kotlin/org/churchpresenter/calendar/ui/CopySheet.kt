@@ -299,7 +299,7 @@ private fun DatePreview(dates: List<LocalDate>, monthly: Boolean, hasServices: (
                     Text(
                         text = (index + 1).toString(),
                         style = AppTheme.typography.captionSmall
-                                .copy(fontSize = AppTheme.typography.micro.fontSize),
+                            .copy(fontSize = AppTheme.typography.micro.fontSize),
                         fontWeight = FontWeight.Bold,
                         color = scheme.onSurfaceVariant.copy(alpha = CARD_BORDER),
                         modifier = Modifier.width(PREVIEW_INDEX),

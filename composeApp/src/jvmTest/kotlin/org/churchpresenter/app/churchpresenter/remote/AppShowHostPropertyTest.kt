@@ -175,8 +175,8 @@ class AppShowHostPropertyTest {
             }
             is Action.Prop -> if (!refused) {
                 action.on?.let { on ->
-                assertEquals(on, "prop1" in pm.propsOnAir, "$action")
-            }
+                    assertEquals(on, "prop1" in pm.propsOnAir, "$action")
+                }
             }
             is Action.Timer -> if (!refused) assertTrue(pm.isLive(Presenting.ANNOUNCEMENTS), "$action")
             is Action.ToPreview -> if (refused) assertEquals(before, after, "$action was refused but changed the air")

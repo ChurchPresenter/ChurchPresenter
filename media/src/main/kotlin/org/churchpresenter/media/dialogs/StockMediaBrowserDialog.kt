@@ -200,91 +200,91 @@ internal fun StockMediaBrowserDialogContent(
     /** How the signup address is copied, for the same reason [openUrl] is a parameter. */
     copyText: (String) -> Unit = { SystemClipboard.copy(it) },
 ) {
-        // Typed keys are drafts until Save (or Enter), so a half-typed key never fires a search.
-        var pexelsDraft by remember(pexelsApiKey) { mutableStateOf(pexelsApiKey) }
-        var pixabayDraft by remember(pixabayApiKey) { mutableStateOf(pixabayApiKey) }
-        val unsaved = pexelsDraft.trim() != pexelsApiKey || pixabayDraft.trim() != pixabayApiKey
-        val saveKeys = {
-            if (pexelsDraft.trim() != pexelsApiKey) onPexelsApiKeyChange(pexelsDraft.trim())
-            if (pixabayDraft.trim() != pixabayApiKey) onPixabayApiKeyChange(pixabayDraft.trim())
-        }
-        Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.surface) {
-            Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
-                Text(
-                    text = stringResource(titleRes),
-                    style = AppTheme.typography.headline,
-                    color = AppTheme.colors.onSurface,
-                )
-                Spacer(Modifier.height(12.dp))
-                HorizontalDivider()
+    // Typed keys are drafts until Save (or Enter), so a half-typed key never fires a search.
+    var pexelsDraft by remember(pexelsApiKey) { mutableStateOf(pexelsApiKey) }
+    var pixabayDraft by remember(pixabayApiKey) { mutableStateOf(pixabayApiKey) }
+    val unsaved = pexelsDraft.trim() != pexelsApiKey || pixabayDraft.trim() != pixabayApiKey
+    val saveKeys = {
+        if (pexelsDraft.trim() != pexelsApiKey) onPexelsApiKeyChange(pexelsDraft.trim())
+        if (pixabayDraft.trim() != pixabayApiKey) onPixabayApiKeyChange(pixabayDraft.trim())
+    }
+    Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.surface) {
+        Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
+            Text(
+                text = stringResource(titleRes),
+                style = AppTheme.typography.headline,
+                color = AppTheme.colors.onSurface,
+            )
+            Spacer(Modifier.height(12.dp))
+            HorizontalDivider()
 
-                TabRow(
-                    labels = listOf(
-                        stringResource(Res.string.stock_photo_source_pexels),
-                        stringResource(Res.string.stock_photo_source_pixabay),
-                    ),
-                    selectedIndex = selectedTab,
-                    onSelect = onSelectedTabChange,
-                )
-                Spacer(Modifier.height(12.dp))
+            TabRow(
+                labels = listOf(
+                    stringResource(Res.string.stock_photo_source_pexels),
+                    stringResource(Res.string.stock_photo_source_pixabay),
+                ),
+                selectedIndex = selectedTab,
+                onSelect = onSelectedTabChange,
+            )
+            Spacer(Modifier.height(12.dp))
 
-                Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                    if (selectedTab == 0) {
-                        StockSourcePane(
-                            viewModel = pexelsViewModel,
-                            apiKey = pexelsApiKey,
-                            draftKey = pexelsDraft,
-                            onDraftKeyChange = { pexelsDraft = it },
-                            onSaveKey = saveKeys,
-                            keyLabel = stringResource(Res.string.stock_photo_pexels_key_label),
-                            sourceLabel = stringResource(Res.string.stock_photo_source_pexels),
-                            signupUrl = "https://www.pexels.com/api/",
-                            searchPlaceholder = stringResource(searchPlaceholderRes),
-                            openUrl = openUrl,
-                            copyText = copyText,
-                            onMediaDownloaded = onDownloadedAndClose,
-                        )
-                    } else {
-                        StockSourcePane(
-                            viewModel = pixabayViewModel,
-                            apiKey = pixabayApiKey,
-                            draftKey = pixabayDraft,
-                            onDraftKeyChange = { pixabayDraft = it },
-                            onSaveKey = saveKeys,
-                            keyLabel = stringResource(Res.string.stock_photo_pixabay_key_label),
-                            sourceLabel = stringResource(Res.string.stock_photo_source_pixabay),
-                            signupUrl = "https://pixabay.com/api/docs/",
-                            searchPlaceholder = stringResource(searchPlaceholderRes),
-                            openUrl = openUrl,
-                            copyText = copyText,
-                            onMediaDownloaded = onDownloadedAndClose,
-                        )
-                    }
-                }
-
-                Spacer(Modifier.height(12.dp))
-                HorizontalDivider()
-                Spacer(Modifier.height(12.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
-                ) {
-                    StandardButton(
-                        text = stringResource(Res.string.cancel),
-                        onClick = onDismiss,
-                        hierarchy = ButtonHierarchy.Primary,
-                        intent = ButtonIntent.Critical,
+            Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                if (selectedTab == 0) {
+                    StockSourcePane(
+                        viewModel = pexelsViewModel,
+                        apiKey = pexelsApiKey,
+                        draftKey = pexelsDraft,
+                        onDraftKeyChange = { pexelsDraft = it },
+                        onSaveKey = saveKeys,
+                        keyLabel = stringResource(Res.string.stock_photo_pexels_key_label),
+                        sourceLabel = stringResource(Res.string.stock_photo_source_pexels),
+                        signupUrl = "https://www.pexels.com/api/",
+                        searchPlaceholder = stringResource(searchPlaceholderRes),
+                        openUrl = openUrl,
+                        copyText = copyText,
+                        onMediaDownloaded = onDownloadedAndClose,
                     )
-                    StandardButton(
-                        text = stringResource(Res.string.save),
-                        onClick = saveKeys,
-                        hierarchy = ButtonHierarchy.Primary,
-                        enabled = unsaved,
+                } else {
+                    StockSourcePane(
+                        viewModel = pixabayViewModel,
+                        apiKey = pixabayApiKey,
+                        draftKey = pixabayDraft,
+                        onDraftKeyChange = { pixabayDraft = it },
+                        onSaveKey = saveKeys,
+                        keyLabel = stringResource(Res.string.stock_photo_pixabay_key_label),
+                        sourceLabel = stringResource(Res.string.stock_photo_source_pixabay),
+                        signupUrl = "https://pixabay.com/api/docs/",
+                        searchPlaceholder = stringResource(searchPlaceholderRes),
+                        openUrl = openUrl,
+                        copyText = copyText,
+                        onMediaDownloaded = onDownloadedAndClose,
                     )
                 }
             }
+
+            Spacer(Modifier.height(12.dp))
+            HorizontalDivider()
+            Spacer(Modifier.height(12.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+            ) {
+                StandardButton(
+                    text = stringResource(Res.string.cancel),
+                    onClick = onDismiss,
+                    hierarchy = ButtonHierarchy.Primary,
+                    intent = ButtonIntent.Critical,
+                )
+                StandardButton(
+                    text = stringResource(Res.string.save),
+                    onClick = saveKeys,
+                    hierarchy = ButtonHierarchy.Primary,
+                    enabled = unsaved,
+                )
+            }
         }
     }
+}
 
 @Composable
 private fun StockSourcePane(
@@ -524,8 +524,8 @@ private fun ApiKeyField(
                 IconButton(
                     icon = if (showKey) Icons.Default.VisibilityOff else Icons.Default.Visibility,
                     contentDescription = stringResource(
-                            if (showKey) Res.string.stock_photo_hide_key else Res.string.stock_photo_show_key,
-                        ),
+                        if (showKey) Res.string.stock_photo_hide_key else Res.string.stock_photo_show_key,
+                    ),
                     onClick = { showKey = !showKey },
                     hierarchy = ButtonHierarchy.Tertiary,
                 )

@@ -154,34 +154,39 @@ class MainDesktopAnnouncementAndCueTest {
     fun `a slideshow cue starts each kind of player and ignores the rest`() {
         val presenter = PresenterManager()
         root(settings(), presenter) { seen ->
-        val folder = File(dir, "Pictures").apply { mkdirs() }
-        seen.actions.playSlideshow(
-            ScheduleItem.MediaItem(id = "m", mediaUrl = "file:///nowhere.mp4", mediaTitle = "t", mediaType = "local"),
-            1,
-        )
-        seen.actions.playSlideshow(
-            ScheduleItem.PictureItem(
-                id = "p",
-                folderPath = folder.absolutePath,
-                folderName = "Pictures",
-                imageCount = 0,
-            ),
-            0,
-        )
-        seen.actions.playSlideshow(
-            ScheduleItem.PresentationItem(
-                id = "d",
-                filePath = File(dir, "deck.pdf").absolutePath,
-                fileName = "deck.pdf",
-                slideCount = 0,
-                fileType = "pdf",
-            ),
-            2,
-        )
-        seen.actions.playSlideshow(ScheduleItem.SongItem(id = "s", songNumber = 1, title = "A", songbook = "B"), 1)
-        waitForIdle()
+            val folder = File(dir, "Pictures").apply { mkdirs() }
+            seen.actions.playSlideshow(
+                ScheduleItem.MediaItem(
+                    id = "m",
+                    mediaUrl = "file:///nowhere.mp4",
+                    mediaTitle = "t",
+                    mediaType = "local",
+                ),
+                1,
+            )
+            seen.actions.playSlideshow(
+                ScheduleItem.PictureItem(
+                    id = "p",
+                    folderPath = folder.absolutePath,
+                    folderName = "Pictures",
+                    imageCount = 0,
+                ),
+                0,
+            )
+            seen.actions.playSlideshow(
+                ScheduleItem.PresentationItem(
+                    id = "d",
+                    filePath = File(dir, "deck.pdf").absolutePath,
+                    fileName = "deck.pdf",
+                    slideCount = 0,
+                    fileType = "pdf",
+                ),
+                2,
+            )
+            seen.actions.playSlideshow(ScheduleItem.SongItem(id = "s", songNumber = 1, title = "A", songbook = "B"), 1)
+            waitForIdle()
 
-        assertEquals(Presenting.NONE, presenter.slideContent.value, "a cue starts a player; it does not go live")
+            assertEquals(Presenting.NONE, presenter.slideContent.value, "a cue starts a player; it does not go live")
         }
     }
 

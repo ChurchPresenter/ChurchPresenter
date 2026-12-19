@@ -36,15 +36,15 @@ internal class FakeLottieGenState(
     override fun applyStyleToAll() { calls += "applyAll" }
     override fun batchImportPresets(input: String): Pair<Int, Int> {
         calls += "batch $input"
-    return 2 to 1
+        return 2 to 1
     }
     override fun saveLowerThird(): File? {
         calls += "saveLowerThird"
-    return null
+        return null
     }
     override fun downloadJson(dir: File?): File? {
         calls += "download"
-    return null
+        return null
     }
     override fun batchDownloadAll(dir: File?) { calls += "batchDownload $dir" }
     override fun updateStatusText(text: String) { status = text }

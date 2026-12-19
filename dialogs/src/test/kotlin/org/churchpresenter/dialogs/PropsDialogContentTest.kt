@@ -86,13 +86,13 @@ class PropsDialogContentTest {
     @Test
     fun `a countdown keeps its time, and a prop with no name is named for its kind`() =
         dialog(props = emptyList()) { seen ->
-        onNodeWithTag(PROP_ADD_TAG).performClick()
-        onNodeWithTag(propKindTag(PropKind.COUNTDOWN)).performClick()
-        field(PROP_COUNTDOWN_TAG).performTextInput("10:30:00")
-        onNodeWithTag(PROP_SAVE_TAG).performClick()
-        assertEquals("countdown", seen.props?.single()?.name)
-        assertEquals("10:30", seen.props?.single()?.countdownTo)
-    }
+            onNodeWithTag(PROP_ADD_TAG).performClick()
+            onNodeWithTag(propKindTag(PropKind.COUNTDOWN)).performClick()
+            field(PROP_COUNTDOWN_TAG).performTextInput("10:30:00")
+            onNodeWithTag(PROP_SAVE_TAG).performClick()
+            assertEquals("countdown", seen.props?.single()?.name)
+            assertEquals("10:30", seen.props?.single()?.countdownTo)
+        }
 
     @Test
     fun `a picture is chosen for a prop being edited`() = dialog { seen ->

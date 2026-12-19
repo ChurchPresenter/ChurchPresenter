@@ -12,9 +12,9 @@ class XlibThreadsTest {
         var calls = 0
         assertTrue(
             initXlibThreads("Linux") {
-            calls++
-        1
-        },
+                calls++
+                1
+            },
         )
         assertEquals(1, calls)
     }

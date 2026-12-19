@@ -35,7 +35,7 @@ class SoftwareVideoPlayerTest {
             opened++
             SoftwareVlc(mp, { f, r ->
                 format = f
-            render = r
+                render = r
             }, { released++ })
         }
     }

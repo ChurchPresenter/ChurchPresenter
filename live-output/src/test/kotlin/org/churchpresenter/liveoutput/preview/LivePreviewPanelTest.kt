@@ -184,9 +184,9 @@ class LivePreviewPanelTest {
         val settings = AppSettings(
             projectionSettings = ProjectionSettings(
                 browserSourceOutputs = listOf(
-                ScreenAssignment(),
-                ScreenAssignment(),
-            ),
+                    ScreenAssignment(),
+                    ScreenAssignment(),
+                ),
             ),
         )
         setContent {
@@ -203,9 +203,9 @@ class LivePreviewPanelTest {
         val settings = AppSettings(
             projectionSettings = ProjectionSettings(
                 browserSourceOutputs = listOf(
-                ScreenAssignment(browserSourceName = "Stage"),
-                ScreenAssignment(),
-            ),
+                    ScreenAssignment(browserSourceName = "Stage"),
+                    ScreenAssignment(),
+                ),
             ),
         )
         setContent {
@@ -471,10 +471,10 @@ class LivePreviewPanelTest {
         val settings = AppSettings(
             projectionSettings = ProjectionSettings(
                 omtOutputs = listOf(
-                ScreenAssignment(),
-                ScreenAssignment(omtEnabled = false),
-                ScreenAssignment(omtName = "Overflow"),
-            ),
+                    ScreenAssignment(),
+                    ScreenAssignment(omtEnabled = false),
+                    ScreenAssignment(omtName = "Overflow"),
+                ),
             ),
         )
         setContent {
@@ -492,9 +492,9 @@ class LivePreviewPanelTest {
         val settings = AppSettings(
             projectionSettings = ProjectionSettings(
                 ndiOutputs = listOf(
-                ScreenAssignment(),
-                ScreenAssignment(),
-            ),
+                    ScreenAssignment(),
+                    ScreenAssignment(),
+                ),
             ),
         )
         setContent {
@@ -527,9 +527,9 @@ class LivePreviewPanelTest {
         val settings = AppSettings(
             projectionSettings = ProjectionSettings(
                 ndiOutputs = listOf(
-                ScreenAssignment(ndiEnabled = false),
-                ScreenAssignment(ndiName = "Live one"),
-            ),
+                    ScreenAssignment(ndiEnabled = false),
+                    ScreenAssignment(ndiName = "Live one"),
+                ),
             ),
         )
         setContent {

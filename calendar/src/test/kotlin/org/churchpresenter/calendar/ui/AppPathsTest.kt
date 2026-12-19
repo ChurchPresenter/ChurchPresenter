@@ -85,7 +85,7 @@ class AppPathsTest {
         var offered = ""
         val host = CalendarHost(chooseExportFile = { name, _ ->
             offered = name
-        null
+            null
         })
 
         withCalendar(documentWith(service().copy(name = "Revival: Night 1/2")), host = host) {
@@ -130,7 +130,7 @@ class AppPathsTest {
         var asked = false
         val host = CalendarHost(chooseExportFile = { _, _ ->
             asked = true
-        null
+            null
         })
 
         withCalendar(documentWith(service()), host = host) {

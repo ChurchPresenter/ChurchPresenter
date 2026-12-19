@@ -113,10 +113,10 @@ class BibleViewModelDetectionPathsTest {
     fun `canonical codes place a detection at the module's own numbering`() {
         vm.onEngineScripture(
             EngineScripture(
-            bookId = 1, chapter = 9, verseStart = 9, verseEnd = 9, verseText = "", matchType = "chapter-scan",
-            canonicalCodeStart = "B043C003V016", canonicalCodeEnd = "B043C003V017",
-            tracks = listOf("transcription", "translation", "other"), detectedVersion = "KJV",
-        ),
+                bookId = 1, chapter = 9, verseStart = 9, verseEnd = 9, verseText = "", matchType = "chapter-scan",
+                canonicalCodeStart = "B043C003V016", canonicalCodeEnd = "B043C003V017",
+                tracks = listOf("transcription", "translation", "other"), detectedVersion = "KJV",
+            ),
         )
         val top = vm.detectedReferences.value.single()
         assertEquals(2, top.bookIndex)
@@ -132,15 +132,15 @@ class BibleViewModelDetectionPathsTest {
     fun `a code the module lacks falls back to what the engine sent`() {
         vm.onEngineScripture(
             EngineScripture(
-            bookId = 43,
+                bookId = 43,
                 chapter = 3,
                 verseStart = 17,
                 verseEnd = null,
                 verseText = "spoken",
-            matchType = "chapter-history",
+                matchType = "chapter-history",
                 canonicalCodeStart = "B043C009V009",
                 canonicalCodeEnd = "B043C009V010",
-        ),
+            ),
         )
         val top = vm.detectedReferences.value.single()
         assertEquals(17, top.verseStart)

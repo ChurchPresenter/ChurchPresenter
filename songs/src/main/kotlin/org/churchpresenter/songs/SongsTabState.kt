@@ -30,24 +30,24 @@ internal class SongDialogRequests {
 
     fun edit(song: SongItem?) {
         editing = song
-    saveError = null
+        saveError = null
     }
     fun delete(song: SongItem?) { deleting = song }
     fun createNew() {
         creatingNew = true
-    saveError = null
+        saveError = null
     }
 
     fun closeEditor() {
         editing = null
-    saveError = null
-    folderPrompt = false
+        saveError = null
+        folderPrompt = false
     }
     fun closeDelete() { deleting = null }
     fun closeNew() {
         creatingNew = false
-    saveError = null
-    folderPrompt = false
+        saveError = null
+        folderPrompt = false
     }
 }
 

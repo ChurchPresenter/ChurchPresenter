@@ -124,7 +124,7 @@ class CrashReporterTest {
         var ran = false
         val result = CrashReporter.trace("op", "name") {
             ran = true
-        42
+            42
         }
         assertTrue(ran, "the block must always run, instrumented or not")
         assertEquals(42, result)
@@ -329,7 +329,7 @@ class CrashReporterTest {
     private fun crashFile(name: String, ageMs: Long): File =
         File(crashDir, name).apply {
             writeText("x")
-        setLastModified(System.currentTimeMillis() - ageMs)
+            setLastModified(System.currentTimeMillis() - ageMs)
         }
 
     @Test

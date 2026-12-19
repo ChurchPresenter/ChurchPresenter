@@ -67,28 +67,28 @@ class AppSmokeTest {
     @Test
     fun `the standalone generator widens its panel when the divider is dragged`() =
         runDesktopComposeUiTest(1400, 1000) {
-        setContent { Box(Modifier.size(1400.dp, 1000.dp)) { App() } }
-        waitForIdle()
-        assertTrue(hasNode(Strings.appTitle) && hasNode(Strings.downloadJson))
-        val before = widthOf(Strings.appTitle)
-        dragDivider(438, 150)
-        assertTrue(widthOf(Strings.appTitle) > before)
-    }
+            setContent { Box(Modifier.size(1400.dp, 1000.dp)) { App() } }
+            waitForIdle()
+            assertTrue(hasNode(Strings.appTitle) && hasNode(Strings.downloadJson))
+            val before = widthOf(Strings.appTitle)
+            dragDivider(438, 150)
+            assertTrue(widthOf(Strings.appTitle) > before)
+        }
 
     @Test
     fun `embedded with an output folder, the generator saves rather than downloads`() =
         runDesktopComposeUiTest(1400, 1000) {
-        setContent {
-            ChurchPresenterTheme(ThemeMode.LIGHT) {
-                Box(Modifier.size(1400.dp, 1000.dp)) {
-                    App(outputDir = temp, onFileSaved = {}, canvasWidth = 1280, canvasHeight = 720)
+            setContent {
+                ChurchPresenterTheme(ThemeMode.LIGHT) {
+                    Box(Modifier.size(1400.dp, 1000.dp)) {
+                        App(outputDir = temp, onFileSaved = {}, canvasWidth = 1280, canvasHeight = 720)
+                    }
                 }
             }
+            waitForIdle()
+            assertTrue(hasNode(Strings.saveLowerThird))
+            assertTrue(hasNode("1280 × 720"))
         }
-        waitForIdle()
-        assertTrue(hasNode(Strings.saveLowerThird))
-        assertTrue(hasNode("1280 × 720"))
-    }
 
     @Test
     fun `the editor switches to its test matrix and back`() = runDesktopComposeUiTest(1500, 1000) {

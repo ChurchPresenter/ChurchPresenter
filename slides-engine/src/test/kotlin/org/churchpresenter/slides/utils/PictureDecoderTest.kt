@@ -148,11 +148,11 @@ class PictureDecoderTest {
             !PictureDecoder.isHeif(
                 image().let {
                     ImageIO.write(
-            it,
-            "png",
-            File(folder, "p.png"),
-        )
-        File(folder, "p.png").readBytes()
+                        it,
+                        "png",
+                        File(folder, "p.png"),
+                    )
+                    File(folder, "p.png").readBytes()
                 },
             ),
         )

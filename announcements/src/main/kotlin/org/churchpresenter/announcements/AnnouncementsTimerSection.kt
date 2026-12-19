@@ -182,7 +182,7 @@ private fun AnnouncementsTabScope.DurationSteppers(viewModel: AnnouncementsViewM
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement =
-            Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally),
+        Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.Top,
     ) {
         TimerColumn(
@@ -190,18 +190,18 @@ private fun AnnouncementsTabScope.DurationSteppers(viewModel: AnnouncementsViewM
             hrLabel,
             onIncrement = {
                 viewModel.stepTimerHours(1)
-            viewModel.saveToSettings(onSettingsChange)
+                viewModel.saveToSettings(onSettingsChange)
             },
             onDecrement = {
                 viewModel.stepTimerHours(-1)
-            viewModel.saveToSettings(onSettingsChange)
+                viewModel.saveToSettings(onSettingsChange)
             },
             onValueChange = { v ->
                 val d = v.filter { it.isDigit() }.take(2)
                 hrText = d
                 d.toIntOrNull()?.let {
                     viewModel.timerHours = it
-                viewModel.saveToSettings(onSettingsChange)
+                    viewModel.saveToSettings(onSettingsChange)
                 }
             },
         )
@@ -211,18 +211,18 @@ private fun AnnouncementsTabScope.DurationSteppers(viewModel: AnnouncementsViewM
             minLabel,
             onIncrement = {
                 viewModel.stepTimerMinutes(1)
-            viewModel.saveToSettings(onSettingsChange)
+                viewModel.saveToSettings(onSettingsChange)
             },
             onDecrement = {
                 viewModel.stepTimerMinutes(-1)
-            viewModel.saveToSettings(onSettingsChange)
+                viewModel.saveToSettings(onSettingsChange)
             },
             onValueChange = { v ->
                 val d = v.filter { it.isDigit() }.take(2)
                 minText = d
                 d.toIntOrNull()?.let {
                     viewModel.timerMinutes = it
-                viewModel.saveToSettings(onSettingsChange)
+                    viewModel.saveToSettings(onSettingsChange)
                 }
             },
         )
@@ -232,11 +232,11 @@ private fun AnnouncementsTabScope.DurationSteppers(viewModel: AnnouncementsViewM
             secLabel,
             onIncrement = {
                 viewModel.stepTimerSeconds(1)
-            viewModel.saveToSettings(onSettingsChange)
+                viewModel.saveToSettings(onSettingsChange)
             },
             onDecrement = {
                 viewModel.stepTimerSeconds(-1)
-            viewModel.saveToSettings(onSettingsChange)
+                viewModel.saveToSettings(onSettingsChange)
             },
             onValueChange = { v ->
                 val d = v.filter { it.isDigit() }.take(2)
@@ -275,7 +275,7 @@ private fun AnnouncementsTabScope.ClockSteppers(
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement =
-            Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally),
+        Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.Top,
     ) {
         TimerColumn(
@@ -283,11 +283,11 @@ private fun AnnouncementsTabScope.ClockSteppers(
             hrLabel,
             onIncrement = {
                 viewModel.stepTargetHour(1)
-            viewModel.saveToSettings(onSettingsChange)
+                viewModel.saveToSettings(onSettingsChange)
             },
             onDecrement = {
                 viewModel.stepTargetHour(-1)
-            viewModel.saveToSettings(onSettingsChange)
+                viewModel.saveToSettings(onSettingsChange)
             },
             onValueChange = { v ->
                 val d = v.filter { it.isDigit() }.take(2)
@@ -304,18 +304,18 @@ private fun AnnouncementsTabScope.ClockSteppers(
             minLabel,
             onIncrement = {
                 viewModel.stepTargetMinute(1)
-            viewModel.saveToSettings(onSettingsChange)
+                viewModel.saveToSettings(onSettingsChange)
             },
             onDecrement = {
                 viewModel.stepTargetMinute(-1)
-            viewModel.saveToSettings(onSettingsChange)
+                viewModel.saveToSettings(onSettingsChange)
             },
             onValueChange = { v ->
                 val d = v.filter { it.isDigit() }.take(2)
                 tMinText = d
                 d.toIntOrNull()?.let {
                     viewModel.targetMinute = it
-                viewModel.saveToSettings(onSettingsChange)
+                    viewModel.saveToSettings(onSettingsChange)
                 }
             },
         )
@@ -325,11 +325,11 @@ private fun AnnouncementsTabScope.ClockSteppers(
             secLabel,
             onIncrement = {
                 viewModel.stepTargetSecond(1)
-            viewModel.saveToSettings(onSettingsChange)
+                viewModel.saveToSettings(onSettingsChange)
             },
             onDecrement = {
                 viewModel.stepTargetSecond(-1)
-            viewModel.saveToSettings(onSettingsChange)
+                viewModel.saveToSettings(onSettingsChange)
             },
             onValueChange = { v ->
                 val d = v.filter { it.isDigit() }.take(2)
@@ -481,53 +481,53 @@ private fun AnnouncementsTabScope.TimerScheduleButtons(viewModel: AnnouncementsV
     }
     if (onAddToSchedule != null) {
         Tooltip(text = stringResource(Res.string.tooltip_add_to_schedule)) {
-        IconButton(
-            icon = painterResource(IconRes.drawable.ic_playlist_add),
-            contentDescription = stringResource(Res.string.tooltip_add_to_schedule),
-            onClick = { onAddToSchedule.invoke(viewModel.buildSettings()) },
-            hierarchy = ButtonHierarchy.Primary,
-            intent = ButtonIntent.Neutral,
-            enabled = viewModel.text.isNotBlank() ||
-                viewModel.timerMode != Constants.TIMER_MODE_DURATION ||
-                viewModel.timerHours > 0 ||
-                viewModel.timerMinutes > 0 ||
-                viewModel.timerSeconds > 0,
-        )
+            IconButton(
+                icon = painterResource(IconRes.drawable.ic_playlist_add),
+                contentDescription = stringResource(Res.string.tooltip_add_to_schedule),
+                onClick = { onAddToSchedule.invoke(viewModel.buildSettings()) },
+                hierarchy = ButtonHierarchy.Primary,
+                intent = ButtonIntent.Neutral,
+                enabled = viewModel.text.isNotBlank() ||
+                    viewModel.timerMode != Constants.TIMER_MODE_DURATION ||
+                    viewModel.timerHours > 0 ||
+                    viewModel.timerMinutes > 0 ||
+                    viewModel.timerSeconds > 0,
+            )
         }
     }
     if (output != null) {
         Tooltip(text = stringResource(Res.string.tooltip_go_live)) {
-        IconButton(
-            icon = Icons.Default.Tv,
-            contentDescription = stringResource(Res.string.tooltip_go_live),
-            hierarchy = ButtonHierarchy.Primary,
-            modifier = Modifier.guideTarget(GuideTargets.TIMER_GO_LIVE),
-            onClick = {
-                // Also (re)starts Specific Time / Clock Display's ticker if it
-                // wasn't already running via the play/pause button above. Go Live
-                // is one of only two places (with Send to Stage Monitor) allowed
-                // to mark the ticker live — the play/pause button stays preview-only.
-                when (viewModel.timerMode) {
-                    Constants.TIMER_MODE_CLOCK -> output.startAnnouncementSpecificTime(
-                        viewModel.targetHour,
-                        viewModel.targetMinute,
-                        viewModel.targetSecond,
-                    )
-                    Constants.TIMER_MODE_CLOCK_DISPLAY -> output.startAnnouncementClockDisplay(
-                        viewModel.liveClockFormat,
-                    )
-                    else -> {}
-                }
-                output.setAnnouncementTickerLive(true)
-                val liveText = if (viewModel.timerMode == Constants.TIMER_MODE_CLOCK_DISPLAY) {
-                    viewModel.liveClockText
-                } else {
-                    formatTimer(viewModel.timerDisplayValue)
-                }
-                output.setAnnouncementText(liveText)
-                output.setPresentingMode(Presenting.ANNOUNCEMENTS)
-            },
-        )
+            IconButton(
+                icon = Icons.Default.Tv,
+                contentDescription = stringResource(Res.string.tooltip_go_live),
+                hierarchy = ButtonHierarchy.Primary,
+                modifier = Modifier.guideTarget(GuideTargets.TIMER_GO_LIVE),
+                onClick = {
+                    // Also (re)starts Specific Time / Clock Display's ticker if it
+                    // wasn't already running via the play/pause button above. Go Live
+                    // is one of only two places (with Send to Stage Monitor) allowed
+                    // to mark the ticker live — the play/pause button stays preview-only.
+                    when (viewModel.timerMode) {
+                        Constants.TIMER_MODE_CLOCK -> output.startAnnouncementSpecificTime(
+                            viewModel.targetHour,
+                            viewModel.targetMinute,
+                            viewModel.targetSecond,
+                        )
+                        Constants.TIMER_MODE_CLOCK_DISPLAY -> output.startAnnouncementClockDisplay(
+                            viewModel.liveClockFormat,
+                        )
+                        else -> {}
+                    }
+                    output.setAnnouncementTickerLive(true)
+                    val liveText = if (viewModel.timerMode == Constants.TIMER_MODE_CLOCK_DISPLAY) {
+                        viewModel.liveClockText
+                    } else {
+                        formatTimer(viewModel.timerDisplayValue)
+                    }
+                    output.setAnnouncementText(liveText)
+                    output.setPresentingMode(Presenting.ANNOUNCEMENTS)
+                },
+            )
         }
     }
 }

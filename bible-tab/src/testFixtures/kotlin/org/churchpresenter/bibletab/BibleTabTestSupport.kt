@@ -123,6 +123,10 @@ class BibleReports {
     val live: List<SelectedVerse>? get() = selectedVerses.lastOrNull()
 }
 
+/** A view model that has read its Bibles by the time it is built. */
+private fun unconfinedViewModel(settings: AppSettings): BibleViewModel =
+    BibleViewModel(settings, dispatcher = Dispatchers.Unconfined, ioDispatcher = Dispatchers.Unconfined)
+
 /** The two-translation stack a [bibleTab] with a second module is configured with. */
 private fun stackOf(secondContent: String?): List<BibleTranslationSettings> {
     if (secondContent == null) return emptyList()
@@ -271,11 +275,7 @@ fun bibleTab(
                 ),
             ),
         )
-        val vm = BibleViewModel(
-            initialSettings,
-            dispatcher = Dispatchers.Unconfined,
-            ioDispatcher = Dispatchers.Unconfined,
-        )
+        val vm = unconfinedViewModel(initialSettings)
         val reports = BibleReports()
         runComposeUiTest {
             setContent {
@@ -297,55 +297,56 @@ fun bibleTab(
                     )
                     ThemedForTest(themeMode) {
                         Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
-                        key(tabVisit.value) {
-                        if (tabShown.value) {
-                            BibleTab(
-                            viewModel = vm,
-                            appSettings = appSettings,
-                            onOpenBibleSettings = onOpenBibleSettings,
-                            onFixDamagedVerses = if (offerFix) ({ path -> reports.fixedPaths += path }) else null,
-                            onSettingsChange = { transform ->
-                                reports.settingsChanges++
-                                val updated = transform(appSettings)
-                                reports.settingsAfterChange = updated
-                                appSettings = updated
-                            },
-                            onAddToSchedule = { book, chapter, verse, _, _, _ ->
-                                reports.scheduled += "$book $chapter:$verse"
-                            },
-                            onVerseSelected = { reports.selectedVerses += it },
-                            onPresenting = { reports.presenting += it },
-                            sttManager = stt,
-                            bibleOutput = presenter,
-                            verseStatistics = statistics,
-                            onVerseWentLive = onVerseWentLive,
-                            verseSequenceLog = sequenceLog,
-                            crossReferences = crossReferences ?: noCrossReferences(),
-                            onInstanceLinkSendVerse = onInstanceLinkSendVerse?.let { send ->
-                                {
-                                    book, chapter, verseNumber, verseText, verseRange ->
-                                    send(
-                                        SelectedVerse(
-                                            bookName = book,
-                                            chapter = chapter,
-                                            verseNumber = verseNumber,
-                                            verseText = verseText,
-                                            verseRange = verseRange,
-                                        ),
+                            key(tabVisit.value) {
+                                if (tabShown.value) {
+                                    BibleTab(
+                                        viewModel = vm,
+                                        appSettings = appSettings,
+                                        onOpenBibleSettings = onOpenBibleSettings,
+                                        onFixDamagedVerses =
+                                        if (offerFix) ({ path -> reports.fixedPaths += path }) else null,
+                                        onSettingsChange = { transform ->
+                                            reports.settingsChanges++
+                                            val updated = transform(appSettings)
+                                            reports.settingsAfterChange = updated
+                                            appSettings = updated
+                                        },
+                                        onAddToSchedule = { book, chapter, verse, _, _, _ ->
+                                            reports.scheduled += "$book $chapter:$verse"
+                                        },
+                                        onVerseSelected = { reports.selectedVerses += it },
+                                        onPresenting = { reports.presenting += it },
+                                        sttManager = stt,
+                                        bibleOutput = presenter,
+                                        verseStatistics = statistics,
+                                        onVerseWentLive = onVerseWentLive,
+                                        verseSequenceLog = sequenceLog,
+                                        crossReferences = crossReferences ?: noCrossReferences(),
+                                        onInstanceLinkSendVerse = onInstanceLinkSendVerse?.let { send ->
+                                            {
+                                                    book, chapter, verseNumber, verseText, verseRange ->
+                                                send(
+                                                    SelectedVerse(
+                                                        bookName = book,
+                                                        chapter = chapter,
+                                                        verseNumber = verseNumber,
+                                                        verseText = verseText,
+                                                        verseRange = verseRange,
+                                                    ),
+                                                )
+                                            }
+                                        },
+                                        onInstanceLinkSendBibleHold = onInstanceLinkSendBibleHold,
+                                        selectedVerseItem = scheduleVerse?.value ?: selectedVerseItem,
+                                        selectedVerseItemVersion = selectedVerseItemVersion.value,
+                                        selectedVerseItemGoLive = selectedVerseItemGoLive,
+                                        dialogDismissSignal = dialogDismissSignal.value,
+                                        engineStatus = engineStatus,
+                                        isPresenting = isPresenting,
+                                        showBibleList = showBibleList,
                                     )
                                 }
-                            },
-                            onInstanceLinkSendBibleHold = onInstanceLinkSendBibleHold,
-                            selectedVerseItem = scheduleVerse?.value ?: selectedVerseItem,
-                            selectedVerseItemVersion = selectedVerseItemVersion.value,
-                            selectedVerseItemGoLive = selectedVerseItemGoLive,
-                            dialogDismissSignal = dialogDismissSignal.value,
-                            engineStatus = engineStatus,
-                            isPresenting = isPresenting,
-                            showBibleList = showBibleList,
-                        )
-                        }
-                        }
+                            }
                         }
                     }
                 }

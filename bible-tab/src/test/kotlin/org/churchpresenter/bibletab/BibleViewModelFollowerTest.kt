@@ -136,7 +136,7 @@ class BibleViewModelFollowerTest {
             mode = BibleSyncMode.REFERENCE_ONLY,
             fetchBibleFile = {
                 fetched = true
-            remoteBible.readBytes()
+                remoteBible.readBytes()
             },
             fetchSecondaryBibleFile = null,
         )
@@ -172,7 +172,7 @@ class BibleViewModelFollowerTest {
             mode = BibleSyncMode.FULL_REPLICA,
             fetchBibleFile = {
                 downloads++
-            remoteBible.readBytes()
+                remoteBible.readBytes()
             },
             fetchSecondaryBibleFile = null,
         )
@@ -185,7 +185,7 @@ class BibleViewModelFollowerTest {
             mode = BibleSyncMode.FULL_REPLICA,
             fetchBibleFile = {
                 downloads++
-            remoteBible.readBytes()
+                remoteBible.readBytes()
             },
             fetchSecondaryBibleFile = null,
         )
@@ -204,7 +204,7 @@ class BibleViewModelFollowerTest {
             mode = BibleSyncMode.FULL_REPLICA,
             fetchBibleFile = {
                 attempted = true
-            null
+                null
             }, // the primary is unreachable
             fetchSecondaryBibleFile = null,
         )
@@ -224,7 +224,7 @@ class BibleViewModelFollowerTest {
             fetchBibleFile = { remoteBible.readBytes() },
             fetchSecondaryBibleFile = {
                 secondaryFetched = true
-            remoteBible.readBytes()
+                remoteBible.readBytes()
             },
         )
         awaitUntil("both downloads") { secondaryFetched }
@@ -276,7 +276,7 @@ class BibleViewModelFollowerTest {
             mode = BibleSyncMode.FULL_REPLICA,
             fetchBibleFile = {
                 downloads++
-            remoteBible.readBytes()
+                remoteBible.readBytes()
             },
             fetchSecondaryBibleFile = null,
         )
@@ -291,7 +291,7 @@ class BibleViewModelFollowerTest {
             mode = BibleSyncMode.FULL_REPLICA,
             fetchBibleFile = {
                 downloads++
-            remoteBible.readBytes()
+                remoteBible.readBytes()
             },
             fetchSecondaryBibleFile = null,
         )
@@ -366,9 +366,9 @@ class BibleViewModelFollowerTest {
             val vm = BibleViewModel(
                 AppSettings(
                     bibleSettings = BibleSettings(
-                    storageDirectory = rangeDir.absolutePath,
-                    primaryBible = "r.spb",
-                ),
+                        storageDirectory = rangeDir.absolutePath,
+                        primaryBible = "r.spb",
+                    ),
                 ),
             )
             models += vm

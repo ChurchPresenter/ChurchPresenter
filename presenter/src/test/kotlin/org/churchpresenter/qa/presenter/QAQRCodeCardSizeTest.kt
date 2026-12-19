@@ -60,11 +60,11 @@ class QAQRCodeCardSizeTest {
         var large = small
         runComposeUiTest {
             card(480.dp, 270.dp)
-        small = code()
+            small = code()
         }
         runComposeUiTest {
             card(960.dp, 540.dp)
-        large = code()
+            large = code()
         }
 
         assertTrue(

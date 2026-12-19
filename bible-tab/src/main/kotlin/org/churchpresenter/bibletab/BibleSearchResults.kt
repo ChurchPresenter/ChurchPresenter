@@ -69,68 +69,68 @@ internal fun ColumnScope.BibleSearchResults(
      */
     showMatchOnly: Boolean = false,
 ) {
-        Column(
-            modifier = Modifier.fillMaxWidth().weight(1f)
-                .padding(start = 4.dp, end = 4.dp, bottom = 4.dp)
-                .bibleListCard(),
+    Column(
+        modifier = Modifier.fillMaxWidth().weight(1f)
+            .padding(start = 4.dp, end = 4.dp, bottom = 4.dp)
+            .bibleListCard(),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().height(40.dp)
+                .padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth().height(40.dp)
-                    .padding(horizontal = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = if (scopeBook == null) {
-                        stringResource(Res.string.bible_found_results_bible, results.size)
-                    } else {
-                        stringResource(Res.string.bible_found_results_book, results.size, scopeBook)
-                    },
-                    style = AppTheme.typography.captionSmall,
-                    color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
-                )
-            }
-            Box(modifier = Modifier.fillMaxWidth().fillMaxHeight()) {
-                val listState = rememberLazyListState()
-                LaunchedEffect(highlightedIndex) {
-                    if (highlightedIndex >= 0 && !listState.layoutInfo.showsWhole(highlightedIndex)) {
-                        listState.animateScrollToItem(highlightedIndex)
-                    }
-                }
-                LazyColumn(
-                    state = listState,
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 8.dp, end = 12.dp, bottom = 10.dp),
-                    verticalArrangement = Arrangement.spacedBy(rowPad(2.dp)),
-                ) {
-                    itemsIndexed(results) { index, result ->
-
-                        val (hover, hovered) = rememberRowHover()
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(BibleVerseRowShape)
-                                .background(
-                                    bibleRowColors(selected = index == highlightedIndex, hovered = hovered).background,
-                                )
-                                .hoverable(hover)
-                                .initialPassClickable { onResultChosen(result) }
-                                .padding(
-                                    start = rowPad(12.dp),
-                                    top = rowPad(8.dp),
-                                    end = rowPad(10.dp),
-                                    bottom = rowPad(8.dp),
-                                ),
-                        ) {
-                            SearchResultText(result, query, italicBrackets, showMatchOnly)
-                        }
-                    }
-                }
-                VerticalScrollbar(
-                    modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-                    adapter = rememberScrollbarAdapter(scrollState = listState),
-                )
-            }
+            Text(
+                text = if (scopeBook == null) {
+                    stringResource(Res.string.bible_found_results_bible, results.size)
+                } else {
+                    stringResource(Res.string.bible_found_results_book, results.size, scopeBook)
+                },
+                style = AppTheme.typography.captionSmall,
+                color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
+            )
         }
+        Box(modifier = Modifier.fillMaxWidth().fillMaxHeight()) {
+            val listState = rememberLazyListState()
+            LaunchedEffect(highlightedIndex) {
+                if (highlightedIndex >= 0 && !listState.layoutInfo.showsWhole(highlightedIndex)) {
+                    listState.animateScrollToItem(highlightedIndex)
+                }
+            }
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 8.dp, end = 12.dp, bottom = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(rowPad(2.dp)),
+            ) {
+                itemsIndexed(results) { index, result ->
+
+                    val (hover, hovered) = rememberRowHover()
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(BibleVerseRowShape)
+                            .background(
+                                bibleRowColors(selected = index == highlightedIndex, hovered = hovered).background,
+                            )
+                            .hoverable(hover)
+                            .initialPassClickable { onResultChosen(result) }
+                            .padding(
+                                start = rowPad(12.dp),
+                                top = rowPad(8.dp),
+                                end = rowPad(10.dp),
+                                bottom = rowPad(8.dp),
+                            ),
+                    ) {
+                        SearchResultText(result, query, italicBrackets, showMatchOnly)
+                    }
+                }
+            }
+            VerticalScrollbar(
+                modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
+                adapter = rememberScrollbarAdapter(scrollState = listState),
+            )
+        }
+    }
 }
 
 /**

@@ -137,25 +137,25 @@ internal fun picturesTab(
             setContent {
                 PinnedFonts {
                     ThemedForTest(themeMode) {
-                      CompositionLocalProvider(LocalShortcuts provides shortcuts) {
-                        Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
-                            PicturesTab(
-                                viewModel = vm,
-                                appSettings = appSettings,
-                                presenterManager = presenterManager,
-                                selectedPictureItem = selectedPictureItem,
-                                onInstanceLinkSendNextPicture = onInstanceLinkSendNextPicture,
-                                onInstanceLinkSendPreviousPicture = onInstanceLinkSendPreviousPicture,
-                                onAddToSchedule = { path, name, count ->
-                                    reports.scheduled += Triple(path, name, count)
-                                },
-                                onSettingsChange = { transform ->
-                                    reports.settingsChanges++
-                                    reports.settingsAfterChange = transform(appSettings)
-                                },
-                            )
+                        CompositionLocalProvider(LocalShortcuts provides shortcuts) {
+                            Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
+                                PicturesTab(
+                                    viewModel = vm,
+                                    appSettings = appSettings,
+                                    presenterManager = presenterManager,
+                                    selectedPictureItem = selectedPictureItem,
+                                    onInstanceLinkSendNextPicture = onInstanceLinkSendNextPicture,
+                                    onInstanceLinkSendPreviousPicture = onInstanceLinkSendPreviousPicture,
+                                    onAddToSchedule = { path, name, count ->
+                                        reports.scheduled += Triple(path, name, count)
+                                    },
+                                    onSettingsChange = { transform ->
+                                        reports.settingsChanges++
+                                        reports.settingsAfterChange = transform(appSettings)
+                                    },
+                                )
+                            }
                         }
-                      }
                     }
                 }
             }

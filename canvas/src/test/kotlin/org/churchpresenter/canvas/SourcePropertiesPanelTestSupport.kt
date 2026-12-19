@@ -114,7 +114,7 @@ internal fun sourcePanel(
                 cameraHost = cameraHost,
                 onSourceUpdate = { updated ->
                     state = updated
-                current = updated
+                    current = updated
                 },
             )
         }
@@ -155,14 +155,14 @@ internal fun redrawablePanel(
                 cameraHost = cameraHost,
                 onSourceUpdate = { updated ->
                     state = updated
-                current = updated
+                    current = updated
                 },
             )
         }
     }
     block({ current }, {
         bump?.invoke()
-    waitForIdle()
+        waitForIdle()
     })
 }
 

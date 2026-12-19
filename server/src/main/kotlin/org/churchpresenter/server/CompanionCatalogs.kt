@@ -116,7 +116,7 @@ internal fun buildBibleCatalog(bible: Bible, translation: String): BibleCatalogR
             BibleBookDto(
                 bookId = bookId,
                 bookName = bookName,
-            chapterTotal = chapterCount,
+                chapterTotal = chapterCount,
                 chapters = chapterDtos,
             ),
         )
@@ -133,7 +133,7 @@ internal fun buildPresentationCatalog(
     id: String,
     fileName: String,
     fileType: String,
-                                     slideCount: Int,
+    slideCount: Int,
 ): PresentationCatalogResponse {
     val slides = (0 until slideCount).map { index ->
         SlideDto(

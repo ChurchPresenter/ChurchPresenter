@@ -139,7 +139,7 @@ class ObsSettingsTabScreenshotTest {
     ) = bothThemes(SECTION, name) { mode, file ->
         val server = FakeObs(handshake).also {
             servers += it
-        it.start()
+            it.start()
         }
         val manager = OBSWebSocketManager().also { managers += it }
         manager.connect(LOOPBACK, server.port, "")

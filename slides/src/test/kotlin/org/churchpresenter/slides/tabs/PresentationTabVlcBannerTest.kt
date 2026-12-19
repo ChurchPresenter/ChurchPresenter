@@ -77,7 +77,7 @@ class PresentationTabVlcBannerTest {
         val file = File(dir, "deck.pdf")
         PDDocument().use { doc ->
             doc.addPage(PDPage())
-        doc.save(file)
+            doc.save(file)
         }
         return file
     }
@@ -93,15 +93,15 @@ class PresentationTabVlcBannerTest {
                 transition = null,
                 layers = if (withVideo) {
                     listOf(
-                    LayerSpec.Media(
-                        id = "media-0",
-                        zIndex = 0,
-                        boundsPt = RectPt(0.0, 0.0, 100.0, 100.0),
-                        shapeIndex = 0,
-                        contentRectPt = RectPt(0.0, 0.0, 100.0, 100.0),
-                        mediaFile = null,
-                    ),
-                )
+                        LayerSpec.Media(
+                            id = "media-0",
+                            zIndex = 0,
+                            boundsPt = RectPt(0.0, 0.0, 100.0, 100.0),
+                            shapeIndex = 0,
+                            contentRectPt = RectPt(0.0, 0.0, 100.0, 100.0),
+                            mediaFile = null,
+                        ),
+                    )
                 } else {
                     emptyList()
                 },
@@ -124,7 +124,7 @@ class PresentationTabVlcBannerTest {
         while (System.currentTimeMillis() < deadline) {
             if (vm.loadGeneration != generationBefore && !vm.isLoading) {
                 waitForIdle()
-            return
+                return
             }
             Thread.sleep(20)
         }

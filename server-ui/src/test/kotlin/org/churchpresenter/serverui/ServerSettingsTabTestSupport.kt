@@ -139,7 +139,7 @@ internal fun serverTab(
                     settings = state,
                     onSettingsChange = { transform ->
                         state = transform(state)
-                    current = state
+                        current = state
                     },
                     companionServer = companion,
                     remoteClientManager = clients,

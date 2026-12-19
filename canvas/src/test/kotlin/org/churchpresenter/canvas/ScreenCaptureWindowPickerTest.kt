@@ -74,7 +74,7 @@ class ScreenCaptureWindowPickerTest {
         var asked = 0
         panel({
             asked++
-        open
+            open
         }) { _ ->
             onNodeWithText("Refresh Window List").performClick()
             waitForIdle()

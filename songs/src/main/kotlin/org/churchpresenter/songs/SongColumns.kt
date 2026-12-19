@@ -96,7 +96,7 @@ internal fun draggedColumnIndex(
             val w = columnWidthPx(visibleCols[i]) + handleWidthPx
             if (remaining >= w / 2f) {
                 newIdx = i
-            remaining -= w
+                remaining -= w
             } else {
                 break
             }
@@ -108,7 +108,7 @@ internal fun draggedColumnIndex(
             val w = columnWidthPx(visibleCols[i]) + handleWidthPx
             if (-remaining >= w / 2f) {
                 newIdx = i
-            remaining += w
+                remaining += w
             } else {
                 break
             }

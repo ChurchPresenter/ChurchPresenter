@@ -222,7 +222,7 @@ class SlideLoaderTest {
         run(onMain) {
             p.loader.downloadSlides(cacheDir, 2) { index ->
                 fetched += index
-            byteArrayOf(2)
+                byteArrayOf(2)
             }
         }
         assertEquals(listOf(1), fetched)
@@ -251,7 +251,7 @@ class SlideLoaderTest {
             p.loader.downloadSlides(cacheDir, 1) {
                 File(cacheDir, "slide_0000.jpg/inside").apply {
                     parentFile.mkdirs()
-                writeText("x")
+                    writeText("x")
                 }
                 byteArrayOf(3)
             }

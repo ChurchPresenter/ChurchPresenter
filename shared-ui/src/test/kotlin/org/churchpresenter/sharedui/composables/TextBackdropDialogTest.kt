@@ -63,7 +63,7 @@ class TextBackdropDialogTest {
                     backdrop = state,
                     onChange = {
                         state = it
-                    current = it
+                        current = it
                     },
                     onDismiss = { dismissals++ },
                 )

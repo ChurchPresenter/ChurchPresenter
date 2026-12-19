@@ -171,22 +171,22 @@ fun BoxedItem(
     // own alignment to the box's place.
     Box(Modifier.fillMaxSize()) {
         Box(
-        modifier = Modifier
-            .absoluteOffset(rect.left.dp, rect.top.dp)
-            .size(rect.width.dp, rect.height.dp)
-            .then(if (cut) Modifier.clipToBounds() else Modifier)
-            .reportsBlock(PresentedBlock(PresentedBlock.Kind.BOX, key)),
-        contentAlignment = BiasAlignment(horizontalBias(horizontal), box.verticalBias()),
-    ) {
-        if (box.overflow == TextBoxOverflow.SPILL) {
-            Box(
-                Modifier.wrapContentHeight(align = verticalAlignmentOf(box), unbounded = true),
-                content = content,
-            )
-        } else {
-            content()
+            modifier = Modifier
+                .absoluteOffset(rect.left.dp, rect.top.dp)
+                .size(rect.width.dp, rect.height.dp)
+                .then(if (cut) Modifier.clipToBounds() else Modifier)
+                .reportsBlock(PresentedBlock(PresentedBlock.Kind.BOX, key)),
+            contentAlignment = BiasAlignment(horizontalBias(horizontal), box.verticalBias()),
+        ) {
+            if (box.overflow == TextBoxOverflow.SPILL) {
+                Box(
+                    Modifier.wrapContentHeight(align = verticalAlignmentOf(box), unbounded = true),
+                    content = content,
+                )
+            } else {
+                content()
+            }
         }
-    }
     }
 }
 

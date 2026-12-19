@@ -57,7 +57,7 @@ class VerseSequenceLog(
     private val lock = Any()
     private val json = Json {
         ignoreUnknownKeys = true
-    encodeDefaults = true
+        encodeDefaults = true
     }
 
     private var state: VerseSequenceFile = load()
@@ -101,9 +101,9 @@ class VerseSequenceLog(
                 val successors = pairs[previous].orEmpty()
                 pairs = pairs + (
                     previous to capSuccessors(
-                    successors + (target to (successors[target] ?: 0) + 1), seen,
-                )
-                )
+                        successors + (target to (successors[target] ?: 0) + 1), seen,
+                    )
+                    )
             }
 
             val capped = capKeys(pairs)
@@ -131,8 +131,8 @@ class VerseSequenceLog(
             .filter { it.value >= MIN_CONFIDENCE }
             .sortedWith(
                 compareByDescending<Map.Entry<String, Int>> { it.value }
-                .thenByDescending { seen[it.key] ?: 0L }
-                .thenBy { it.key },
+                    .thenByDescending { seen[it.key] ?: 0L }
+                    .thenBy { it.key },
             )
             .take(limit)
             .mapNotNull { (target, count) ->
@@ -186,13 +186,13 @@ class VerseSequenceLog(
             successors
         } else {
             successors.entries
-            .sortedWith(
-                compareByDescending<Map.Entry<String, Int>> { seen[it.key] ?: 0L }
-                    .thenByDescending { it.value }
-                    .thenBy { it.key },
-            )
-            .take(MAX_SUCCESSORS)
-            .associate { it.key to it.value }
+                .sortedWith(
+                    compareByDescending<Map.Entry<String, Int>> { seen[it.key] ?: 0L }
+                        .thenByDescending { it.value }
+                        .thenBy { it.key },
+                )
+                .take(MAX_SUCCESSORS)
+                .associate { it.key to it.value }
         }
 
     /**
@@ -224,11 +224,11 @@ class VerseSequenceLog(
             pairs
         } else {
             pairs.entries.sortedWith(
-            compareByDescending<Map.Entry<String, Map<String, Int>>> { it.value.values.sum() }
-                .thenBy { it.key },
+                compareByDescending<Map.Entry<String, Map<String, Int>>> { it.value.values.sum() }
+                    .thenBy { it.key },
             )
-            .take(MAX_KEYS)
-            .associate { it.key to it.value }
+                .take(MAX_KEYS)
+                .associate { it.key to it.value }
         }
 
     companion object {

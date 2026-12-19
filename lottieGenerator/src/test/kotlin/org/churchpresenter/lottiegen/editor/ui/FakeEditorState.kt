@@ -40,20 +40,20 @@ internal class FakeEditorState(
     override fun newProject(templateResource: String?) { calls += "new $templateResource" }
     override fun openProject(file: File): Boolean {
         calls += "open ${file.name}"
-    return true
+        return true
     }
     override fun saveProject(): Boolean {
         calls += "save"
-    return saveSucceeds
+        return saveSucceeds
     }
     override fun saveProjectAs(name: String) { calls += "saveAs $name" }
     override fun validateForExport(): List<ExportIssue> = issues
     override fun exportTo(file: File): Boolean {
         calls += "export"
-    return true
+        return true
     }
     override fun registerIntoBuild(): RegisterResult? {
         calls += "register"
-    return registerResult
+        return registerResult
     }
 }

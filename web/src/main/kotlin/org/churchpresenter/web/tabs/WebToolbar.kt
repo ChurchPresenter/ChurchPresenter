@@ -91,9 +91,9 @@ internal fun WebTabScope.WebToolbarCard() {
         if (isLive) {
             WebLiveBadgeRow()
 
-                // ── "Type to page" input for the live mirror ──
-                // Only useful in mirror mode — interactive mode already accepts native typing.
-                if (!useInteractivePreview) {
+            // ── "Type to page" input for the live mirror ──
+            // Only useful in mirror mode — interactive mode already accepts native typing.
+            if (!useInteractivePreview) {
                 WebTypeToPage()
             }
         }

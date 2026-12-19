@@ -190,7 +190,7 @@ internal fun SettingsGroup(
             var y = cardTop
             headerP?.let {
                 it.place(0, y)
-            y += it.height
+                y += it.height
             }
             rows.place(0, y)
             y += rows.height

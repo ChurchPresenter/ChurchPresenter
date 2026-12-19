@@ -62,10 +62,10 @@ class ScheduleCipherWarmTest {
 
         vm(after = {
             parked.countDown()
-        open.await()
+            open.await()
         }, warm = {
             calls.incrementAndGet()
-        warmed.countDown()
+            warmed.countDown()
         })
 
         assertTrue(parked.await(WAIT_S, TimeUnit.SECONDS), "the warm-up reached its gate")

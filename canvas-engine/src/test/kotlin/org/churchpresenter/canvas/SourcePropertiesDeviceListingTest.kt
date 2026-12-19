@@ -163,11 +163,11 @@ class SourcePropertiesDeviceListingTest {
     fun `v4l2-ctl rates are attributed to the size printed above them`() {
         val formats = parseV4l2CtlFormats(
             """
-            	Size: Discrete 1920x1080
-            		Interval: Discrete 0.033s (30.000 fps)
-            		Interval: Discrete 0.067s (15.000 fps)
-            	Size: Discrete 1280x720
-            		Interval: Discrete 0.017s (60.000 fps)
+            ${'\t'}Size: Discrete 1920x1080
+            ${'\t'}${'\t'}Interval: Discrete 0.033s (30.000 fps)
+            ${'\t'}${'\t'}Interval: Discrete 0.067s (15.000 fps)
+            ${'\t'}Size: Discrete 1280x720
+            ${'\t'}${'\t'}Interval: Discrete 0.017s (60.000 fps)
             """.trimIndent(),
         )
 

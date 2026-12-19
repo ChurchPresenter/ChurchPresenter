@@ -50,15 +50,15 @@ class KeynoteLayerRasterTest {
     private fun geometry(x: Float, y: Float, w: Float, h: Float): ByteArray {
         val point = ProtoWriter().apply {
             floatField(1, x)
-        floatField(2, y)
+            floatField(2, y)
         }.toByteArray()
         val size = ProtoWriter().apply {
             floatField(1, w)
-        floatField(2, h)
+            floatField(2, h)
         }.toByteArray()
         return ProtoWriter().apply {
             bytesField(1, point)
-        bytesField(2, size)
+            bytesField(2, size)
         }.toByteArray()
     }
 
@@ -119,7 +119,7 @@ class KeynoteLayerRasterTest {
                 F.TYPE_KN_SHOW,
                 ProtoWriter().apply {
                     bytesField(3, tree)
-                bytesField(4, size)
+                    bytesField(4, size)
                 }.toByteArray(),
             ),
             Triple(100L, F.TYPE_KN_SLIDE_NODE, ProtoWriter().apply { bytesField(2, reference(200L)) }.toByteArray()),
@@ -302,8 +302,8 @@ class KeynoteLayerRasterTest {
             val image = BufferedImage(16, 9, BufferedImage.TYPE_INT_RGB)
             image.createGraphics().apply {
                 paint = Color.WHITE
-            fillRect(0, 0, 16, 9)
-            dispose()
+                fillRect(0, 0, 16, 9)
+                dispose()
             }
             ImageIO.write(image, "png", out)
         }.toByteArray()

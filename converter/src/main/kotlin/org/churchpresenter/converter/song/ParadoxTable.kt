@@ -242,7 +242,7 @@ internal object ParadoxTable {
             0
         } else {
             ByteBuffer.wrap(table, offset, Short.SIZE_BYTES)
-            .order(ByteOrder.BIG_ENDIAN).short.toInt() and UNSIGNED_SHORT_MASK
+                .order(ByteOrder.BIG_ENDIAN).short.toInt() and UNSIGNED_SHORT_MASK
         }
 
     private fun readInt(table: ByteArray, offset: Int): Long =
@@ -250,7 +250,7 @@ internal object ParadoxTable {
             0
         } else {
             ByteBuffer.wrap(table, offset, Int.SIZE_BYTES)
-            .order(ByteOrder.BIG_ENDIAN).int.toLong() and UNSIGNED_INT_MASK
+                .order(ByteOrder.BIG_ENDIAN).int.toLong() and UNSIGNED_INT_MASK
         }
 
     private fun readIntLittleEndian(table: ByteArray, offset: Int): Long =
@@ -258,7 +258,7 @@ internal object ParadoxTable {
             0
         } else {
             ByteBuffer.wrap(table, offset, Int.SIZE_BYTES)
-            .order(ByteOrder.LITTLE_ENDIAN).int.toLong() and UNSIGNED_INT_MASK
+                .order(ByteOrder.LITTLE_ENDIAN).int.toLong() and UNSIGNED_INT_MASK
         }
 
     private fun charsetFor(codePage: Int): Charset {

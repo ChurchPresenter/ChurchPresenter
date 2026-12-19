@@ -31,8 +31,8 @@ fun SceneViewModel.updateSource(sourceId: String, updater: (SceneSource) -> Scen
     updateScene(scene.id) {
         it.copy(
             sources = it.sources.map { s ->
-            if (s.id == sourceId) updater(s) else s
-        },
+                if (s.id == sourceId) updater(s) else s
+            },
         )
     }
 }

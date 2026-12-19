@@ -109,11 +109,11 @@ class BibleViewModelReplicaSyncTest {
             mode = BibleSyncMode.FULL_REPLICA,
             fetchBibleFile = {
                 fetches++
-            null
+                null
             },
             fetchSecondaryBibleFile = {
                 fetches++
-            null
+                null
             },
         )
         awaitUntil("the sync result") { syncResults().isNotEmpty() }

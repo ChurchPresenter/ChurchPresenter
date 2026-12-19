@@ -53,7 +53,7 @@ class WindowEdgesTest {
             documentWith(service(items = listOf(pictures), planned = emptyMap())),
             host = CalendarHost(locateFolder = {
                 asked = it.path
-            null
+                null
             }),
         ) { folder ->
             awaitText("1 row needs attention")
@@ -77,9 +77,9 @@ class WindowEdgesTest {
             withCalendar(
                 document,
                 host = CalendarHost(chooseExportFile = { _, folder ->
-                offered = folder
-            null
-            }),
+                    offered = folder
+                    null
+                }),
             ) {
                 awaitText("Amazing Grace")
                 clickFirst("Export PDF")
@@ -98,7 +98,7 @@ class WindowEdgesTest {
             documentWith(service(items = emptyList(), planned = emptyMap())),
             host = CalendarHost(bibleBooks = { BIBLE_BOOKS }, resolveBookId = {
                 asked = true
-            null
+                null
             }),
         ) { folder ->
             awaitText("Sunday Morning")

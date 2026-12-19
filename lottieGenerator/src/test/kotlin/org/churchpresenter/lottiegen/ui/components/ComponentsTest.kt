@@ -70,7 +70,7 @@ class ComponentsTest {
                     text,
                     {
                         text = it
-                    edits++
+                        edits++
                     },
                     singleLine = false,
                     placeholder = "type here",

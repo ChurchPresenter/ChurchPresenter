@@ -89,10 +89,10 @@ private fun AnnouncementsPresenterContent(
     )
 
     val isHorizontal = settings.animationType == Constants.ANIMATION_SLIDE_FROM_LEFT ||
-                       settings.animationType == Constants.ANIMATION_SLIDE_FROM_RIGHT
+        settings.animationType == Constants.ANIMATION_SLIDE_FROM_RIGHT
 
     val movesPositive = settings.animationType == Constants.ANIMATION_SLIDE_FROM_LEFT ||
-                        settings.animationType == Constants.ANIMATION_SLIDE_FROM_TOP
+        settings.animationType == Constants.ANIMATION_SLIDE_FROM_TOP
 
     val slideAlignment = slideAlignmentFor(settings.position, isHorizontal)
 
@@ -184,30 +184,30 @@ private fun positionToAlignment(position: String): Alignment = when (position) {
 
 /** The announcement's type: its font, weight, style, shadow and alignment, in [textColor]. */
 private fun announcementTextStyle(settings: AnnouncementsSettings, textColor: Color): TextStyle {
-val fontFamily = systemFontFamilyOrDefault(settings.fontType)
+    val fontFamily = systemFontFamilyOrDefault(settings.fontType)
 
-val shadowColorBase = parseHexColor(settings.shadowColor)
-val shadowSizeMul = settings.shadowSize / 100f
-val shadowAlpha = (settings.shadowOpacity / 100f).coerceIn(0f, 1f)
-val announcementShadow = Shadow(
-    color = shadowColorBase.copy(alpha = shadowAlpha),
-    offset = Offset(6f * shadowSizeMul, 6f * shadowSizeMul),
-    blurRadius = 12f * shadowSizeMul,
-)
+    val shadowColorBase = parseHexColor(settings.shadowColor)
+    val shadowSizeMul = settings.shadowSize / 100f
+    val shadowAlpha = (settings.shadowOpacity / 100f).coerceIn(0f, 1f)
+    val announcementShadow = Shadow(
+        color = shadowColorBase.copy(alpha = shadowAlpha),
+        offset = Offset(6f * shadowSizeMul, 6f * shadowSizeMul),
+        blurRadius = 12f * shadowSizeMul,
+    )
 
-return TextStyle(
-    fontFamily = fontFamily,
-    fontWeight = if (settings.bold) FontWeight.Bold else FontWeight.Normal,
-    fontStyle = if (settings.italic) FontStyle.Italic else FontStyle.Normal,
-    textDecoration = if (settings.underline) TextDecoration.Underline else TextDecoration.None,
-    shadow = if (settings.shadow) announcementShadow else null,
-    textAlign = when (settings.horizontalAlignment) {
-        Constants.LEFT -> TextAlign.Left
-        Constants.RIGHT -> TextAlign.Right
-        else -> TextAlign.Center
-    },
-    color = textColor,
-)
+    return TextStyle(
+        fontFamily = fontFamily,
+        fontWeight = if (settings.bold) FontWeight.Bold else FontWeight.Normal,
+        fontStyle = if (settings.italic) FontStyle.Italic else FontStyle.Normal,
+        textDecoration = if (settings.underline) TextDecoration.Underline else TextDecoration.None,
+        shadow = if (settings.shadow) announcementShadow else null,
+        textAlign = when (settings.horizontalAlignment) {
+            Constants.LEFT -> TextAlign.Left
+            Constants.RIGHT -> TextAlign.Right
+            else -> TextAlign.Center
+        },
+        color = textColor,
+    )
 }
 
 /**
@@ -217,19 +217,19 @@ return TextStyle(
 private fun slideAlignmentFor(position: String, isHorizontal: Boolean): Alignment {
 // For horizontal slides: use position's vertical component (top/center/bottom)
 // For vertical slides: use position's horizontal component (left/center/right)
-return if (isHorizontal) {
-    when {
-        position.startsWith("Top") -> Alignment.TopCenter
-        position.startsWith("Bottom") -> Alignment.BottomCenter
-        else -> Alignment.Center
+    return if (isHorizontal) {
+        when {
+            position.startsWith("Top") -> Alignment.TopCenter
+            position.startsWith("Bottom") -> Alignment.BottomCenter
+            else -> Alignment.Center
+        }
+    } else {
+        when {
+            position.endsWith("Left") -> Alignment.CenterStart
+            position.endsWith("Right") -> Alignment.CenterEnd
+            else -> Alignment.Center
+        }
     }
-} else {
-    when {
-        position.endsWith("Left") -> Alignment.CenterStart
-        position.endsWith("Right") -> Alignment.CenterEnd
-        else -> Alignment.Center
-    }
-}
 }
 
 /**

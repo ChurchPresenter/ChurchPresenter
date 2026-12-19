@@ -57,7 +57,7 @@ class WickPanelTest {
     private var outcome: (HelperAction) -> ActionOutcome = { ActionOutcome.Done() }
     private val executor = HelperActionExecutor {
         done += it
-    outcome(it)
+        outcome(it)
     }
     private var settings by mutableStateOf(HelperSettings(tipsEnabled = false))
 
@@ -125,9 +125,9 @@ class WickPanelTest {
         outcome = {
             ActionOutcome.Done(
                 undo = UndoEntry(HelperText.Plain("blue")) {
-            reverted = true
-        true
-        },
+                    reverted = true
+                    true
+                },
             )
         }
         val state = HelperState().apply { isOpen = true }

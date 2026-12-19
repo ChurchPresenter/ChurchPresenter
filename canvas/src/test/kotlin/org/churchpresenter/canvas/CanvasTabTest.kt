@@ -64,7 +64,7 @@ class CanvasTabTest {
     fun `duplicating a scene adds a named copy with the same sources and makes it current`() =
         canvasTab(seed = {
             addScene("Welcome")
-        seedSources("Title", "Logo")
+            seedSources("Title", "Logo")
         }) { vm, _ ->
             val original = vm.scenes.single()
 
@@ -126,7 +126,7 @@ class CanvasTabTest {
     fun `deleting removes the selected source and leaves the rest`() =
         canvasTab(seed = {
             addScene("Scene")
-        seedSources("Keep", "Drop")
+            seedSources("Keep", "Drop")
         }) { vm, _ ->
             vm.selectSource("src-Drop")
             waitForIdle()
@@ -143,7 +143,7 @@ class CanvasTabTest {
     fun `moving a source changes which one is drawn on top`() =
         canvasTab(seed = {
             addScene("Scene")
-        seedSources("Lower", "Upper")
+            seedSources("Lower", "Upper")
         }) { vm, _ ->
             vm.selectSource("src-Upper")
             waitForIdle()
@@ -164,7 +164,7 @@ class CanvasTabTest {
     fun `moving back and forward returns a source to where it started`() =
         canvasTab(seed = {
             addScene("Scene")
-        seedSources("Lower", "Upper")
+            seedSources("Lower", "Upper")
         }) { vm, _ ->
             vm.selectSource("src-Upper")
             waitForIdle()

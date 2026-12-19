@@ -35,7 +35,7 @@ object RecentMediaFiles {
             pinned.remove(path)
         } else {
             pinned.remove(path)
-        pinned.add(0, path)
+            pinned.add(0, path)
         }
         savePinned()
     }

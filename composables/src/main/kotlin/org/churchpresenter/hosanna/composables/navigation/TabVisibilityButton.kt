@@ -238,15 +238,15 @@ private fun TabRow(
                     detectDragGestures(
                         onDragStart = {
                             dragging = true
-                        offset = 0f
+                            offset = 0f
                         },
                         onDragEnd = {
                             dragging = false
-                        offset = 0f
+                            offset = 0f
                         },
                         onDragCancel = {
                             dragging = false
-                        offset = 0f
+                            offset = 0f
                         },
                     ) { change, amount ->
                         change.consume()
@@ -254,11 +254,11 @@ private fun TabRow(
                         when {
                             offset > row / 2 && canMoveDown -> {
                                 move(1)
-                            offset -= row
+                                offset -= row
                             }
                             offset < -row / 2 && canMoveUp -> {
                                 move(-1)
-                            offset += row
+                                offset += row
                             }
                         }
                     }

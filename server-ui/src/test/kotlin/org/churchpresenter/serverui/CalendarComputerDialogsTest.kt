@@ -148,7 +148,7 @@ class CalendarComputerDialogsTest {
                     replacesOwn = false,
                     onJoin = {
                         joined += it
-                    true
+                        true
                     },
                     onDismiss = { dismissed = true },
                 )

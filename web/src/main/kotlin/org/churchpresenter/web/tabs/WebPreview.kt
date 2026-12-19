@@ -73,45 +73,45 @@ internal fun WebTabScope.WebPreviewCard(modifier: Modifier) {
             } else {
                 maxH * previewAspectRatio to maxH
             }
-        Box(
-            modifier = Modifier
-                .size(w, h)
-                .border(
-                    width = if (isLive) 2.dp else 1.dp,
-                    color = if (isLive) {
-                        AppTheme.colors.primary
-                    } else {
-                        AppTheme.colors.outline
-                    },
-                    shape = AppTheme.shapes.tag,
-                ),
-        ) {
-            if (isLive && !useInteractivePreview) {
-                WebMirrorPreview()
-            } else if (liveUrl.isNotBlank()) {
-                EmbeddedWebView(
-                    url = liveUrl,
-                    modifier = Modifier.fillMaxSize(),
-                    onUrlChanged = { newUrl -> onPreviewNavigated(newUrl) },
-                    onTitleChanged = { title -> onTitleChanged(title) },
-                    navController = navController,
-                    onBrowserCreated = { browser -> browser.setZoomLevel(zoomLevel) },
-                )
-            } else {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(AppTheme.colors.surface),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        text = stringResource(Res.string.web_preview_hint),
-                        style = AppTheme.typography.body,
-                        color = AppTheme.colors.onSurfaceVariant,
+            Box(
+                modifier = Modifier
+                    .size(w, h)
+                    .border(
+                        width = if (isLive) 2.dp else 1.dp,
+                        color = if (isLive) {
+                            AppTheme.colors.primary
+                        } else {
+                            AppTheme.colors.outline
+                        },
+                        shape = AppTheme.shapes.tag,
+                    ),
+            ) {
+                if (isLive && !useInteractivePreview) {
+                    WebMirrorPreview()
+                } else if (liveUrl.isNotBlank()) {
+                    EmbeddedWebView(
+                        url = liveUrl,
+                        modifier = Modifier.fillMaxSize(),
+                        onUrlChanged = { newUrl -> onPreviewNavigated(newUrl) },
+                        onTitleChanged = { title -> onTitleChanged(title) },
+                        navController = navController,
+                        onBrowserCreated = { browser -> browser.setZoomLevel(zoomLevel) },
                     )
+                } else {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(AppTheme.colors.surface),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = stringResource(Res.string.web_preview_hint),
+                            style = AppTheme.typography.body,
+                            color = AppTheme.colors.onSurfaceVariant,
+                        )
+                    }
                 }
             }
-        }
         }
     }
 }

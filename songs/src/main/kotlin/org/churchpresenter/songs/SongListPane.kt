@@ -413,7 +413,7 @@ private fun SongListScope.SongSearchField(modifier: Modifier) {
                         contentDescription = stringResource(Res.string.search_clear),
                         onClick = {
                             onSearchQueryChange("")
-                        tabFocusRequester.requestFocus()
+                            tabFocusRequester.requestFocus()
                         },
                         size = IconButtonSize.Compact,
                         hierarchy = ButtonHierarchy.Tertiary,
@@ -507,8 +507,8 @@ private fun SongListScope.SongFavoritesHeader() {
                 icon = painterResource(IconRes.drawable.ic_delete),
                 contentDescription = stringResource(Res.string.song_favorites_clear),
                 onClick = {
-                onClearFavorites()
-            },
+                    onClearFavorites()
+                },
                 hierarchy = ButtonHierarchy.Tertiary,
             )
         }

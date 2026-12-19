@@ -227,26 +227,26 @@ private fun AnnouncementsTabScope.AnnouncementsTextActions(viewModel: Announceme
         if (onAddToSchedule != null) {
             val addLabel = stringResource(Res.string.tooltip_add_to_schedule)
             Tooltip(text = addLabel) {
-            IconButton(
-                icon = painterResource(IconRes.drawable.ic_playlist_add),
-                contentDescription = stringResource(Res.string.tooltip_add_to_schedule),
-                onClick = {
-                    onAddToSchedule.invoke(
-                        viewModel.buildSettings().copy(
-                    timerHours = 0,
-                    timerMinutes = 0,
-                    timerSeconds = 0,
-                    timerTextColor = "#FFFFFF",
-                    timerExpiredText = "",
-                    timerMode = Constants.TIMER_MODE_DURATION,
-                ),
-                    )
-                },
-                enabled = viewModel.text.isNotBlank(),
-                modifier = Modifier.guideTarget(GuideTargets.ANNOUNCEMENT_ADD_TO_SCHEDULE),
-                hierarchy = ButtonHierarchy.Primary,
-                intent = ButtonIntent.Neutral,
-            )
+                IconButton(
+                    icon = painterResource(IconRes.drawable.ic_playlist_add),
+                    contentDescription = stringResource(Res.string.tooltip_add_to_schedule),
+                    onClick = {
+                        onAddToSchedule.invoke(
+                            viewModel.buildSettings().copy(
+                                timerHours = 0,
+                                timerMinutes = 0,
+                                timerSeconds = 0,
+                                timerTextColor = "#FFFFFF",
+                                timerExpiredText = "",
+                                timerMode = Constants.TIMER_MODE_DURATION,
+                            ),
+                        )
+                    },
+                    enabled = viewModel.text.isNotBlank(),
+                    modifier = Modifier.guideTarget(GuideTargets.ANNOUNCEMENT_ADD_TO_SCHEDULE),
+                    hierarchy = ButtonHierarchy.Primary,
+                    intent = ButtonIntent.Neutral,
+                )
             }
         }
         if (output != null) {
@@ -271,7 +271,7 @@ private fun AnnouncementsTabScope.AnnouncementsTextInput(viewModel: Announcement
         value = viewModel.text,
         onValueChange = {
             viewModel.text = it
-        viewModel.saveToSettings(onSettingsChange)
+            viewModel.saveToSettings(onSettingsChange)
         },
         modifier = Modifier
             .fillMaxWidth()
@@ -310,7 +310,7 @@ private fun AnnouncementsTabScope.AnnouncementsFormattingBar(viewModel: Announce
             color = viewModel.textColor,
             onColorChange = {
                 viewModel.textColor = it
-            viewModel.saveToSettings(onSettingsChange)
+                viewModel.saveToSettings(onSettingsChange)
             },
         )
         val styleNames = mapOf(
@@ -375,7 +375,7 @@ private fun AnnouncementsTabScope.AnnouncementsFormattingBar(viewModel: Announce
             fonts = availableFonts,
             onValueChange = {
                 viewModel.fontType = it
-            viewModel.saveToSettings(onSettingsChange)
+                viewModel.saveToSettings(onSettingsChange)
             },
         )
         NumberSettingsTextField(
@@ -384,7 +384,7 @@ private fun AnnouncementsTabScope.AnnouncementsFormattingBar(viewModel: Announce
             range = 8..200,
             onValueChange = {
                 viewModel.fontSize = it
-            viewModel.saveToSettings(onSettingsChange)
+                viewModel.saveToSettings(onSettingsChange)
             },
         )
     }

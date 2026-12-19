@@ -51,7 +51,7 @@ class PresentationTabOptionsTest {
         readPaths = { RecentPresentationFiles.file to RecentPresentationFiles.pinnedFile },
         writePaths = { f, p ->
             RecentPresentationFiles.file = f
-        RecentPresentationFiles.pinnedFile = p
+            RecentPresentationFiles.pinnedFile = p
         },
         entries = RecentPresentationFiles.files,
         pinned = RecentPresentationFiles.pinned,

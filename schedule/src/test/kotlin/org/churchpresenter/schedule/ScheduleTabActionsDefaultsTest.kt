@@ -76,7 +76,7 @@ class ScheduleTabActionsDefaultsTest {
             val media = File(root, "Media").apply { mkdirs() }
             val clip = File(root, "usb/clip.mp4").apply {
                 parentFile.mkdirs()
-            writeText("x")
+                writeText("x")
             }
             val vm = ScheduleViewModel(mediaFolder = { media.absolutePath }, picturesFolder = { "" })
             vm.addOrPush(

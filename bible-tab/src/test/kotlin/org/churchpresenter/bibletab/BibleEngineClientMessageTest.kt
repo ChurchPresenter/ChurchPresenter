@@ -217,7 +217,7 @@ class BibleEngineClientMessageTest {
         c.receive(
             detection(
                 reference =
-                    """{"bookId":43,"chapter":3,"verseStart":16,"canonicalCodeStart":"","canonicalCodeEnd":""}""",
+                """{"bookId":43,"chapter":3,"verseStart":16,"canonicalCodeStart":"","canonicalCodeEnd":""}""",
             ),
         )
         assertNull(detections.single().canonicalCodeStart)
@@ -231,7 +231,7 @@ class BibleEngineClientMessageTest {
         c.receive(
             detection(
                 reference =
-                    """{"bookId":43,"chapter":3,"verseStart":16,"canonicalCodeStart":"B043C003V016","canonicalCodeEnd":null}""",
+                """{"bookId":43,"chapter":3,"verseStart":16,"canonicalCodeStart":"B043C003V016","canonicalCodeEnd":null}""",
             ),
         )
         assertEquals("B043C003V016", detections.single().canonicalCodeStart)
@@ -316,9 +316,9 @@ class BibleEngineClientMessageTest {
         )
         c.receive(
             detection(
-            type = "scripture.continuation",
-            extra = "\"detectedVersion\":\"\",\"detectedVersionId\":\"\"",
-        ),
+                type = "scripture.continuation",
+                extra = "\"detectedVersion\":\"\",\"detectedVersionId\":\"\"",
+            ),
         )
         assertEquals(2, detections.size)
         assertTrue(detections.all { it.detectedVersion == null })
@@ -437,14 +437,14 @@ class BibleEngineClientMessageTest {
         val c = client()
         c.start(
             EngineStart(
-            sttUrl = "http://127.0.0.1:9999",
+                sttUrl = "http://127.0.0.1:9999",
                 bibleRoot = "",
                 bibleFiles = emptyList(),
-            runLocal = true,
+                runLocal = true,
                 host = "127.0.0.1",
                 port = 0,
                 level = "off",
-        ),
+            ),
         )
         awaitUntil("the failed start to be reported") { c.startFailed.value }
         assertFalse(c.connected.value, "there is no engine to connect to, so the retry loop must not run")
@@ -455,14 +455,14 @@ class BibleEngineClientMessageTest {
         val c = client()
         c.start(
             EngineStart(
-            sttUrl = "http://127.0.0.1:9999",
+                sttUrl = "http://127.0.0.1:9999",
                 bibleRoot = "",
                 bibleFiles = emptyList(),
-            runLocal = true,
+                runLocal = true,
                 host = "127.0.0.1",
                 port = 0,
                 level = "off",
-        ),
+            ),
         )
         awaitUntil("the failed start to be reported") { c.startFailed.value }
 
@@ -490,14 +490,14 @@ class BibleEngineClientMessageTest {
         ).also { created.add(it) }
         c.start(
             EngineStart(
-            sttUrl = "",
+                sttUrl = "",
                 bibleRoot = "unused",
                 bibleFiles = emptyList(),
-            runLocal = true,
+                runLocal = true,
                 host = "127.0.0.1",
                 port = ENGINE_PORT,
                 level = "off",
-        ),
+            ),
         )
         assertTrue(started.await(5, TimeUnit.SECONDS), "the engine was started")
         awaitUntil("the client to hold the engine") { c.engineRunning }

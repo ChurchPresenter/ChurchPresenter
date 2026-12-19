@@ -293,9 +293,9 @@ internal class AnnouncementsTabScope(inputs: AnnouncementsTabInputs, environment
         Constants.ANIMATION_SLIDE_FROM_BOTTOM,
     )
     val AnnouncementsViewModel.isHorizontal get() = animationType == Constants.ANIMATION_SLIDE_FROM_LEFT ||
-                       animationType == Constants.ANIMATION_SLIDE_FROM_RIGHT
+        animationType == Constants.ANIMATION_SLIDE_FROM_RIGHT
     val AnnouncementsViewModel.movesPositive get() = animationType == Constants.ANIMATION_SLIDE_FROM_LEFT ||
-                       animationType == Constants.ANIMATION_SLIDE_FROM_TOP
+        animationType == Constants.ANIMATION_SLIDE_FROM_TOP
     val AnnouncementsViewModel.slideAlignment: Alignment get() = if (isHorizontal) {
         when {
             position.startsWith("Top") -> Alignment.TopCenter

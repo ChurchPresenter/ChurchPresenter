@@ -145,8 +145,8 @@ object SngToSongConverter {
         val sectionTypeOnly = section.type.lowercase().trim()
 
         return sectionKey == normalized ||
-                sectionTypeOnly == normalized ||
-                section.name.lowercase().trim() == normalized
+            sectionTypeOnly == normalized ||
+            section.name.lowercase().trim() == normalized
     }
 
     private fun formatSectionName(type: String, name: String): String {

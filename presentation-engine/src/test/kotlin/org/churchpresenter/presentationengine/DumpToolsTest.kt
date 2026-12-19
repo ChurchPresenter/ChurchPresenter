@@ -143,16 +143,16 @@ class DumpToolsTest {
         bytesField(
             F.GEOMETRY_POSITION,
             proto {
-            floatField(F.POINT_X, 10f)
-        floatField(F.POINT_Y, 20f)
-        },
+                floatField(F.POINT_X, 10f)
+                floatField(F.POINT_Y, 20f)
+            },
         )
         bytesField(
             F.GEOMETRY_SIZE,
             proto {
-            floatField(F.SIZE_WIDTH, 100f)
-        floatField(F.SIZE_HEIGHT, 50f)
-        },
+                floatField(F.SIZE_WIDTH, 100f)
+                floatField(F.SIZE_HEIGHT, 50f)
+            },
         )
     }
 
@@ -164,9 +164,9 @@ class DumpToolsTest {
             bytesField(
                 F.SHOW_SIZE,
                 proto {
-                floatField(F.SIZE_WIDTH, 1920f)
-            floatField(F.SIZE_HEIGHT, 1080f)
-            },
+                    floatField(F.SIZE_WIDTH, 1920f)
+                    floatField(F.SIZE_HEIGHT, 1080f)
+                },
             )
         }
         val parentNode = proto {
@@ -182,15 +182,15 @@ class DumpToolsTest {
             bytesField(
                 F.TRANSITION_ATTRIBUTES,
                 proto {
-                bytesField(
-                    F.TRANSITION_ATTRS_ANIMATION,
-                    proto {
-                    stringField(F.ANIM_ATTRS_TYPE, "In")
-                    stringField(F.ANIM_ATTRS_EFFECT, "apple:transition:Dissolve")
-                    doubleField(F.ANIM_ATTRS_DURATION, 1.0)
+                    bytesField(
+                        F.TRANSITION_ATTRS_ANIMATION,
+                        proto {
+                            stringField(F.ANIM_ATTRS_TYPE, "In")
+                            stringField(F.ANIM_ATTRS_EFFECT, "apple:transition:Dissolve")
+                            doubleField(F.ANIM_ATTRS_DURATION, 1.0)
+                        },
+                    )
                 },
-                )
-            },
             )
         }
         val slide = proto {
@@ -222,9 +222,9 @@ class DumpToolsTest {
             bytesField(
                 F.BUILD_ATTRIBUTES,
                 proto {
-                val anim = proto { stringField(F.ANIM_ATTRS_EFFECT, "apple:build-effect:Dissolve") }
-                bytesField(F.BUILD_ATTRS_ANIMATION, anim)
-            },
+                    val anim = proto { stringField(F.ANIM_ATTRS_EFFECT, "apple:build-effect:Dissolve") }
+                    bytesField(F.BUILD_ATTRS_ANIMATION, anim)
+                },
             )
         }
         val chunk = proto {

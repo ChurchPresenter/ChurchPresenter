@@ -52,7 +52,7 @@ class ScheduleTabDroppedFilesTest {
     private fun file(name: String): File =
         File(dropDir, name).apply {
             parentFile.mkdirs()
-        writeBytes(byteArrayOf(1, 2, 3))
+            writeBytes(byteArrayOf(1, 2, 3))
         }
 
     private fun folder(name: String, vararg children: String): File =

@@ -68,108 +68,112 @@ internal fun ScreenAssignmentCard(
         onSettingsChange { s -> s.copy(projectionSettings = change(s.projectionSettings)) }
     }
 
-SettingsSection(title = stringResource(Res.string.screen_assignment)) {
-    // Detected screens info + simulate stepper + Identify button
-    ScreenAssignmentInfoRow(
-        detectedScreens,
-        presenterWindowCount,
-        simulationOn,
-        devWindowCount,
-        onIdentifyScreen,
-    ) { count -> updateProjection { it.copy(devWindowCount = count) } }
-    Spacer(modifier = Modifier.height(4.dp))
+    SettingsSection(title = stringResource(Res.string.screen_assignment)) {
+        // Detected screens info + simulate stepper + Identify button
+        ScreenAssignmentInfoRow(
+            detectedScreens,
+            presenterWindowCount,
+            simulationOn,
+            devWindowCount,
+            onIdentifyScreen,
+        ) { count -> updateProjection { it.copy(devWindowCount = count) } }
+        Spacer(modifier = Modifier.height(4.dp))
 
-    // Grid table — screens are rows (left), content types are columns (top)
-    // Wide enough for the longest label ("Dev Window") to stay on a single line, and for a typed
-    // monitor name — the left column is a name box for any row that drives a real display.
-    val screenLabelWidth = 116.dp
-    val displayDropdownWidth = 100.dp
-    val resolutionCellWidth = 108.dp
+        // Grid table — screens are rows (left), content types are columns (top)
+        // Wide enough for the longest label ("Dev Window") to stay on a single line, and for a typed
+        // monitor name — the left column is a name box for any row that drives a real display.
+        val screenLabelWidth = 116.dp
+        val displayDropdownWidth = 100.dp
+        val resolutionCellWidth = 108.dp
 
-    ScreenAssignmentColumnHeaders(
-        devWindowedFallback,
-        screenLabelWidth,
-        displayDropdownWidth,
-        resolutionCellWidth,
-    )
+        ScreenAssignmentColumnHeaders(
+            devWindowedFallback,
+            screenLabelWidth,
+            displayDropdownWidth,
+            resolutionCellWidth,
+        )
 
-    HorizontalDivider(color = AppTheme.colors.outlineVariant, thickness = 1.dp)
+        HorizontalDivider(color = AppTheme.colors.outlineVariant, thickness = 1.dp)
 
-    // One row per screen
-    for (i in 0 until numScreens) {
-        val assignment = screenAssignments[i]
-        Row(
-            modifier = Modifier.padding(vertical = SCREEN_ROW_PADDING),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            val simulated = i >= realWindowCount
-            // Screen label — with no real output, the first simulated window is slot 0
-            val defaultScreenLabel = if (simulated && i == 0) {
-                stringResource(Res.string.dev_window_label)
-            } else {
-                stringResource(Res.string.screen_col_label, i + 1)
-            }
-            val monitorKey = assignment.targetScreenKey
-            ScreenNameCell(
-                name = if (monitorKey.isEmpty()) {
-                    assignment.screenName
+        // One row per screen
+        for (i in 0 until numScreens) {
+            val assignment = screenAssignments[i]
+            Row(
+                modifier = Modifier.padding(vertical = SCREEN_ROW_PADDING),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                val simulated = i >= realWindowCount
+                // Screen label — with no real output, the first simulated window is slot 0
+                val defaultScreenLabel = if (simulated && i == 0) {
+                    stringResource(Res.string.dev_window_label)
                 } else {
-                    proj.screenNames[monitorKey].orEmpty()
-                },
-                default = defaultScreenLabel,
-                width = screenLabelWidth,
-                onRename = { typed ->
-                    updateProjection { projection ->
-                        if (monitorKey.isEmpty()) {
-                            projection.withAssignment(i, assignment.copy(screenName = typed))
-                        } else {
-                            projection.withScreenName(monitorKey, typed)
+                    stringResource(Res.string.screen_col_label, i + 1)
+                }
+                val monitorKey = assignment.targetScreenKey
+                ScreenNameCell(
+                    name = if (monitorKey.isEmpty()) {
+                        assignment.screenName
+                    } else {
+                        proj.screenNames[monitorKey].orEmpty()
+                    },
+                    default = defaultScreenLabel,
+                    width = screenLabelWidth,
+                    onRename = { typed ->
+                        updateProjection { projection ->
+                            if (monitorKey.isEmpty()) {
+                                projection.withAssignment(i, assignment.copy(screenName = typed))
+                            } else {
+                                projection.withScreenName(monitorKey, typed)
+                            }
                         }
+                    },
+                )
+
+                // Display target dropdown
+                Box(modifier = Modifier.width(displayDropdownWidth), contentAlignment = Alignment.Center) {
+                    val current = currentPrimaryOption(displayOptions, assignment)
+                    OutputTargetDropdown(displayOptions, current, hasDeckLinkInputConflict(current, scenes)) { option ->
+                        updateProjection { withPrimaryTarget(it, i, assignment, option, numScreens) }
                     }
-                },
-            )
-
-            // Display target dropdown
-            Box(modifier = Modifier.width(displayDropdownWidth), contentAlignment = Alignment.Center) {
-                val current = currentPrimaryOption(displayOptions, assignment)
-                OutputTargetDropdown(displayOptions, current, hasDeckLinkInputConflict(current, scenes)) { option ->
-                    updateProjection { withPrimaryTarget(it, i, assignment, option, numScreens) }
                 }
-            }
 
-            // Key output target dropdown (None + display options)
-            Box(modifier = Modifier.width(displayDropdownWidth), contentAlignment = Alignment.Center) {
-                val keyOutputOptions = rememberKeyOutputOptions(screenDevicesAll, proj)
-                val current = currentKeyOption(keyOutputOptions, assignment)
-                OutputTargetDropdown(keyOutputOptions, current, hasDeckLinkInputConflict(current, scenes)) { option ->
-                    updateProjection { withKeyTarget(it, i, assignment, option, numScreens) }
+                // Key output target dropdown (None + display options)
+                Box(modifier = Modifier.width(displayDropdownWidth), contentAlignment = Alignment.Center) {
+                    val keyOutputOptions = rememberKeyOutputOptions(screenDevicesAll, proj)
+                    val current = currentKeyOption(keyOutputOptions, assignment)
+                    OutputTargetDropdown(
+                        keyOutputOptions,
+                        current,
+                        hasDeckLinkInputConflict(current, scenes),
+                    ) { option ->
+                        updateProjection { withKeyTarget(it, i, assignment, option, numScreens) }
+                    }
                 }
-            }
 
-            ScreenRowProfilePicker(proj, assignment, i, updateProjection)
+                ScreenRowProfilePicker(proj, assignment, i, updateProjection)
 
-            if (devWindowedFallback) {
-                SimulatedResolutionCell(assignment, simulated, resolutionCellWidth) { resized ->
-                    updateProjection { it.withAssignment(i, resized) }
+                if (devWindowedFallback) {
+                    SimulatedResolutionCell(assignment, simulated, resolutionCellWidth) { resized ->
+                        updateProjection { it.withAssignment(i, resized) }
+                    }
                 }
+
+                Spacer(modifier = Modifier.width(8.dp))
+            } // end data Row
+
+            if (i < numScreens - 1) {
+                HorizontalDivider(
+                    color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f),
+                    thickness = 1.dp,
+                )
             }
-
-            Spacer(modifier = Modifier.width(8.dp))
-        } // end data Row
-
-        if (i < numScreens - 1) {
-            HorizontalDivider(
-                color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f),
-                thickness = 1.dp,
-            )
         }
-    }
 
-    // The band height used to sit here, below the table. It never governed this card -- only the
-    // Bible and song presenters read it -- and being here it reached only screen outputs, so an
-    // operator sending an NDI or Browser Source lower third could see the band and find nothing that
-    // moved it. It now lives on the Bible and Song tabs, one value each, beside their own margins.
-}
+        // The band height used to sit here, below the table. It never governed this card -- only the
+        // Bible and song presenters read it -- and being here it reached only screen outputs, so an
+        // operator sending an NDI or Browser Source lower third could see the band and find nothing that
+        // moved it. It now lives on the Bible and Song tabs, one value each, beside their own margins.
+    }
 }
 
 /**

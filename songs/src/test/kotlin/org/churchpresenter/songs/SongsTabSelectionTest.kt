@@ -284,10 +284,10 @@ class SongsTabSelectionTest {
         songsTab(
             songs = listOf(
                 SongFixture(
-            number = "1",
-            title = "Single",
-            lyrics = listOf("[Verse 1]", "one line"),
-        ),
+                    number = "1",
+                    title = "Single",
+                    lyrics = listOf("[Verse 1]", "one line"),
+                ),
             ),
         ) { _, reports ->
             clickRow("Single")

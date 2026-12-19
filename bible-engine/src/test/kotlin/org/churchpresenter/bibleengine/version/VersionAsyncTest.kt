@@ -108,7 +108,7 @@ class VersionAsyncTest {
             { 1_000L },
             {
                 scoringThread = Thread.currentThread().name
-            done.countDown()
+                done.countDown()
             },
         )
         try {

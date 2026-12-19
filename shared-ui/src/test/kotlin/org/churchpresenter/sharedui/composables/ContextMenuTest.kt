@@ -68,7 +68,7 @@ class ContextMenuTest {
                             emphasized = true,
                             onClick = {
                                 picks.labels += "Go Live"
-                            open = false
+                                open = false
                             },
                         )
                         ContextMenuItem(
@@ -86,7 +86,7 @@ class ContextMenuTest {
                             danger = true,
                             onClick = {
                                 picks.labels += "Delete"
-                            open = false
+                                open = false
                             },
                         )
                     }

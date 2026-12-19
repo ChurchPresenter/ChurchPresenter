@@ -137,9 +137,9 @@ class SongsTest {
                 "1",
                 "Two verses",
                 lyrics = lyrics(
-                listOf("Verse 1", "First line"),
-                listOf("Verse 2", "Second line"),
-            ),
+                    listOf("Verse 1", "First line"),
+                    listOf("Verse 2", "Second line"),
+                ),
             ),
         )
 
@@ -156,10 +156,10 @@ class SongsTest {
                 "1",
                 "With chorus",
                 lyrics = lyrics(
-                listOf("Verse 1", "First verse line"),
-                listOf("Chorus", "Chorus line"),
-                listOf("Verse 2", "Second verse line"),
-            ),
+                    listOf("Verse 1", "First verse line"),
+                    listOf("Chorus", "Chorus line"),
+                    listOf("Verse 2", "Second verse line"),
+                ),
             ),
         )
 
@@ -182,9 +182,9 @@ class SongsTest {
                 "1",
                 "With chorus",
                 lyrics = lyrics(
-                listOf("Chorus", "Chorus line"),
-                listOf("Verse 1", "Verse line"),
-            ),
+                    listOf("Chorus", "Chorus line"),
+                    listOf("Verse 1", "Verse line"),
+                ),
             ),
         )
 
@@ -256,11 +256,11 @@ class SongsTest {
                 "1",
                 "Two choruses",
                 lyrics = lyrics(
-                listOf("Verse 1", "a"),
-                listOf("Chorus", "first chorus"),
-                listOf("Verse 2", "b"),
-                listOf("Refrain", "second chorus"),
-            ),
+                    listOf("Verse 1", "a"),
+                    listOf("Chorus", "first chorus"),
+                    listOf("Verse 2", "b"),
+                    listOf("Refrain", "second chorus"),
+                ),
             ),
         )
 
@@ -276,9 +276,9 @@ class SongsTest {
                 "1",
                 "Russian",
                 lyrics = lyrics(
-                listOf("Куплет 1", "первая строка"),
-                listOf("Припев", "припев строка"),
-            ),
+                    listOf("Куплет 1", "первая строка"),
+                    listOf("Припев", "припев строка"),
+                ),
             ),
         )
 

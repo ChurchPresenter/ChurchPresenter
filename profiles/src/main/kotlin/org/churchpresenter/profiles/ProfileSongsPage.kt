@@ -183,60 +183,59 @@ private fun SongTextGroup(
         SongElementRow(draft, profile, styleElement, target, titleSlideView, onSettingsChange, onProfileChange)
         key(styleElement, editingLanguage) {
             CompositionLocalProvider(LocalStyleTarget provides edit.styleTarget()) {
-            // One language picked: its own Auto-fit only means something while languages are
-            // fitted one by one; fitted together, All's switch decides for every one of them.
-            val ownFit = edit.picked && !song.layoutExtras.fitLanguagesSeparately
-            // A boxed item is placed by its box and fitted by its box's own choice; its place, its
-            // move and its Auto-fit switch stand aside until the box is turned off.
-            val boxes = edit.boxTarget(lowerThird, titleSlideView)
-            val boxed = boxes?.box?.enabled == true
-            TextLookRows(
-                look = style.toLook(styleElement).let { if (ownFit || boxed) it.copy(autoFit = null) else it },
-                onChange = { look -> edit.write(style.withLook(look)) },
-                extraAdvanced = {
-                    if (!boxed) {
-                        SongMoveRow(
-                        song = song,
-                        key = songShiftKey(styleElement, lowerThird, editingLanguage?.translation, titleSlideView),
-                        language = editingLanguage != null,
-                        updateSong = updateSong,
-                    )
-                    }
-                },
-                fonts = rememberSystemFonts(),
-                paths = lookPaths,
-                autoFitScope = if (!titleSlideView && styleElement.hasAutoFit) {
-                    {
-                        AutoFitScopeControl(
-                            eachSlide = song.autoFitEachSlide(lowerThird),
-                            onEachSlideChange = { v -> updateSong { it.withAutoFitEachSlide(lowerThird, v) } },
-                        )
-                    }
-                } else { null },
-                leading = {
-                    if (styleElement == SongStyleElement.SECTION_LABEL) {
-                        SectionLabelSwitch(song.layoutExtras.sectionLabel.enabled, updateSong)
-                    }
-                    val stored = song.storedPosition(styleElement, lowerThird)
-                    if (song.offersPosition(styleElement, lowerThird, titleSlideView || boxed)) {
-                        SongPositionRow(
-                            selected = stored ?: style.position,
-                            onSelect = { v ->
-                                if (stored != null) {
-                                    updateSong { it.withStoredPosition(styleElement, lowerThird, v) }
-                                } else {
-                                    edit.write(style.copy(position = v))
-                                }
-                            },
-                        )
-                    }
-                },
-                extraBasic = {
-                    SongBoxRows(boxes, song, lowerThird, perLanguage, updateSong)
-                    if (styleElement == SongStyleElement.LYRICS) VoiceColorRows(song, updateSong)
-                },
-            )
-        }
+                // One language picked: its own Auto-fit only means something while languages are
+                // fitted one by one; fitted together, All's switch decides for every one of them.
+                val ownFit = edit.picked && !song.layoutExtras.fitLanguagesSeparately
+                // A boxed item is placed by its box and fitted by its box's own choice; its place, its
+                // move and its Auto-fit switch stand aside until the box is turned off.
+                val boxes = edit.boxTarget(lowerThird, titleSlideView)
+                val boxed = boxes?.box?.enabled == true
+                TextLookRows(
+                    look = style.toLook(styleElement).let { if (ownFit || boxed) it.copy(autoFit = null) else it },
+                    onChange = { look -> edit.write(style.withLook(look)) },
+                    extraAdvanced = {
+                        if (!boxed) {
+                            SongMoveRow(
+                                song = song,
+                                key = songShiftKey(
+                                    styleElement,
+                                    lowerThird,
+                                    editingLanguage?.translation,
+                                    titleSlideView,
+                                ),
+                                language = editingLanguage != null,
+                                updateSong = updateSong,
+                            )
+                        }
+                    },
+                    fonts = rememberSystemFonts(),
+                    paths = lookPaths,
+                    autoFitScope = autoFitScopeFor(song, lowerThird, updateSong)
+                        .takeIf { !titleSlideView && styleElement.hasAutoFit },
+                    leading = {
+                        if (styleElement == SongStyleElement.SECTION_LABEL) {
+                            SectionLabelSwitch(song.layoutExtras.sectionLabel.enabled, updateSong)
+                        }
+                        val stored = song.storedPosition(styleElement, lowerThird)
+                        if (song.offersPosition(styleElement, lowerThird, titleSlideView || boxed)) {
+                            SongPositionRow(
+                                selected = stored ?: style.position,
+                                onSelect = { v ->
+                                    if (stored != null) {
+                                        updateSong { it.withStoredPosition(styleElement, lowerThird, v) }
+                                    } else {
+                                        edit.write(style.copy(position = v))
+                                    }
+                                },
+                            )
+                        }
+                    },
+                    extraBasic = {
+                        SongBoxRows(boxes, song, lowerThird, perLanguage, updateSong)
+                        if (styleElement == SongStyleElement.LYRICS) VoiceColorRows(song, updateSong)
+                    },
+                )
+            }
         }
     }
 }
@@ -278,11 +277,11 @@ private fun SongPlacementGroups(
         onMargins = { m ->
             updateSong {
                 it.copy(
-                marginTop = m.top,
-                marginBottom = m.bottom,
-                marginLeft = m.left,
-                marginRight = m.right,
-            )
+                    marginTop = m.top,
+                    marginBottom = m.bottom,
+                    marginLeft = m.left,
+                    marginRight = m.right,
+                )
             }
         },
         region = song.layoutExtras.contentRegion.takeIf { !lowerThird },

@@ -43,10 +43,10 @@ internal fun backgroundScopeTitle(scope: BackgroundScope): String =
         stringResource(backgroundScopeName(scope))
     } else {
         stringResource(
-        Res.string.background_scope_title,
-        stringResource(backgroundGroupLabel(scope.group)),
-        stringResource(backgroundScopeName(scope)),
-    )
+            Res.string.background_scope_title,
+            stringResource(backgroundGroupLabel(scope.group)),
+            stringResource(backgroundScopeName(scope)),
+        )
     }
 
 internal fun backgroundTypeLabel(type: String): StringResource = when (type) {

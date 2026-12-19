@@ -84,7 +84,7 @@ internal class PictureLibrary {
             .filter { it == DEVICE_UPLOADS_FOLDER_ID || it.startsWith("${DEVICE_UPLOADS_FOLDER_ID}_") }
             .forEach { id ->
                 files.remove(id)
-            catalogs.remove(id)
+                catalogs.remove(id)
             }
     }
 

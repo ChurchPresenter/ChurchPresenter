@@ -74,7 +74,7 @@ internal fun softwarePlayerEvents(
                 }
             }.also {
                 it.isRepeats = false
-            it.start()
+                it.start()
             }
         } else {
             SwingUtilities.invokeLater { gate.ifLive { mediaPlayer.controls().pause() } }

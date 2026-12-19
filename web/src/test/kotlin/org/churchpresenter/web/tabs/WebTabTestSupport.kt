@@ -113,7 +113,7 @@ internal fun webTab(
                             reports.settingsAfterChange = transform(reports.settingsAfterChange ?: appSettings)
                         },
                         onAddToSchedule =
-                            if (includeAddToSchedule) { url, title -> reports.scheduled += url to title } else null,
+                        if (includeAddToSchedule) { url, title -> reports.scheduled += url to title } else null,
                         onUpdateScheduleTitle = { url, title -> reports.titleUpdates += url to title },
                         cefInitialized = cefInitialized,
                         cefMacOsUnsupported = cefMacOsUnsupported,
@@ -202,21 +202,21 @@ internal object WebLabel {
     const val TYPE_TO_PAGE_PLACEHOLDER = "Click an input on the live page first"
     const val ENGINE_UNAVAILABLE_TITLE = "Web browser unavailable"
     const val ENGINE_UNAVAILABLE_BODY =
-            "The browser engine could not start. Install the Microsoft Visual C++ Redistributable (x64) and restart " +
-                "the app."
+        "The browser engine could not start. Install the Microsoft Visual C++ Redistributable (x64) and restart " +
+            "the app."
     const val ENGINE_UNAVAILABLE_MACOS_TITLE = "Web browser requires a newer macOS"
     const val ENGINE_UNAVAILABLE_MACOS_BODY =
-            "ChurchPresenter's browser engine no longer supports this version of macOS. Update to macOS 12 " +
-                "(Monterey) or later to use the Web tab and browser sources."
+        "ChurchPresenter's browser engine no longer supports this version of macOS. Update to macOS 12 " +
+            "(Monterey) or later to use the Web tab and browser sources."
     const val ENGINE_UNAVAILABLE_WINDOWS_TITLE = "Web browser requires Windows 10 or later"
     const val ENGINE_UNAVAILABLE_WINDOWS_BODY =
-            "ChurchPresenter's browser engine no longer supports this version of Windows. Update to Windows 10 " +
-                "or later to use the Web tab and browser sources."
+        "ChurchPresenter's browser engine no longer supports this version of Windows. Update to Windows 10 " +
+            "or later to use the Web tab and browser sources."
     const val ENGINE_UNAVAILABLE_POLICY_TITLE = "Web browser blocked by a policy on this computer"
     const val ENGINE_UNAVAILABLE_POLICY_BODY =
-            "A software policy on this computer is blocking the browser engine ChurchPresenter downloads. Ask " +
-                "whoever manages the computer to allow ChurchPresenter, or use a computer without that " +
-                "restriction — the Web tab and browser sources need it."
+        "A software policy on this computer is blocking the browser engine ChurchPresenter downloads. Ask " +
+            "whoever manages the computer to allow ChurchPresenter, or use a computer without that " +
+            "restriction — the Web tab and browser sources need it."
     const val SNAPSHOT_WAITING = "Waiting for snapshot..."
     const val SNAPSHOT_SCREEN_RECORDING_HINT =
         "If this persists, grant Screen Recording permission\n" +

@@ -14,7 +14,7 @@ import java.io.IOException
 internal object BandConfigStorage {
     private val json = Json {
         ignoreUnknownKeys = true
-    encodeDefaults = true
+        encodeDefaults = true
     }
 
     private fun file(): File {

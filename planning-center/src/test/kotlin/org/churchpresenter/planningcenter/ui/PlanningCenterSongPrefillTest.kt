@@ -169,11 +169,11 @@ class PlanningCenterSongPrefillTest {
         val created = assertNotNull(
             createLocalSong(
                 SongItem(
-                number = "",
-                title = "No Number",
-                songbook = "Hymnal",
-                lyrics = listOf("l"),
-            ),
+                    number = "",
+                    title = "No Number",
+                    songbook = "Hymnal",
+                    lyrics = listOf("l"),
+                ),
             ),
         )
         assertTrue(created.sourceFile.endsWith("No Number.song"))

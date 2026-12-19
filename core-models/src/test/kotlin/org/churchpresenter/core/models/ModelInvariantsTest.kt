@@ -129,7 +129,7 @@ class ModelInvariantsTest {
             cls
         } else {
             cls.sealedSubclasses.firstOrNull()?.let { concreteOf(it) }
-            ?: fail("${cls.simpleName} is abstract with no usable subclass")
+                ?: fail("${cls.simpleName} is abstract with no usable subclass")
         }
 
     /** Reads every readable property, which is what covers the generated getters. */

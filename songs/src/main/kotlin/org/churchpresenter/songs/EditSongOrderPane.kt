@@ -180,11 +180,11 @@ private fun OrderChips(
                         detectDragGestures(
                             onDragStart = {
                                 dragged = index
-                            dragOffset = 0f
+                                dragOffset = 0f
                             },
                             onDrag = { change, amount ->
                                 change.consume()
-                            dragOffset += amount.y
+                                dragOffset += amount.y
                             },
                             onDragEnd = {
                                 val target = (index + (dragOffset / slotPx).roundToInt())
@@ -199,7 +199,7 @@ private fun OrderChips(
                             },
                             onDragCancel = {
                                 dragged = -1
-                            dragOffset = 0f
+                                dragOffset = 0f
                             },
                         )
                     },
@@ -280,7 +280,7 @@ private fun PresetsButton(state: EditSongState, sections: EditSongSections) {
                     label = presetName(preset.kind),
                     onClick = {
                         state.order = preset.keys
-                    open = false
+                        open = false
                     },
                     supporting = sequenceOf(sections, sequence),
                     selected = selected,
@@ -329,7 +329,7 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
                     label = section.label.ifBlank { untitled },
                     onClick = {
                         onAdd(section.key)
-                    open = false
+                        open = false
                     },
                     supporting = section.lines.firstOrNull().orEmpty(),
                     leading = {

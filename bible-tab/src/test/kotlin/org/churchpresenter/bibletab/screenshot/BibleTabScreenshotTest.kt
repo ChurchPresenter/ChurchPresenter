@@ -460,9 +460,9 @@ class BibleTabScreenshotTest {
     /** 60 words, past the count that makes a verse worth splitting. */
     private val longVerse =
         "And the king's scribes were called at that time in the third month, that is, the month " +
-        "Sivan, on the three and twentieth day thereof; and it was written according to all that " +
-        "Mordecai commanded unto the Jews, and to the lieutenants, and the deputies and rulers " +
-        "of the provinces which are from India unto Ethiopia, an hundred twenty and seven."
+            "Sivan, on the three and twentieth day thereof; and it was written according to all that " +
+            "Mordecai commanded unto the Jews, and to the lieutenants, and the deputies and rulers " +
+            "of the provinces which are from India unto Ethiopia, an hundred twenty and seven."
 
     private fun longVerseFixture() = SpbFixture.buildContent(
         title = "Test Bible",

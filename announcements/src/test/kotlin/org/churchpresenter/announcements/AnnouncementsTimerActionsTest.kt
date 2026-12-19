@@ -22,7 +22,7 @@ class AnnouncementsTimerActionsTest {
     private fun viewModel(settings: AnnouncementsSettings) =
         AnnouncementsViewModel().also {
             created += it
-        it.syncFromSettings(settings)
+            it.syncFromSettings(settings)
         }
 
     @Test

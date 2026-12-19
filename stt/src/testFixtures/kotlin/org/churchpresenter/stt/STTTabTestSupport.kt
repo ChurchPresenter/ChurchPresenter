@@ -83,18 +83,18 @@ fun sttTab(
                         // `colorScheme.background`, and without that the capture is transparent
                         // everywhere the tab does not draw.
                         Surface(color = MaterialTheme.colorScheme.background) {
-                        Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
-                        STTTab(
-                            sttManager = stt,
-                            captionsLive = captionsLive,
-                            presenting = { reports.presenting += it },
-                            appSettings = appSettings,
-                            onSettingsChange = { transform ->
-                                reports.settingsChanges++
-                                reports.settingsAfterChange = transform(appSettings)
-                            },
-                        )
-                        }
+                            Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
+                                STTTab(
+                                    sttManager = stt,
+                                    captionsLive = captionsLive,
+                                    presenting = { reports.presenting += it },
+                                    appSettings = appSettings,
+                                    onSettingsChange = { transform ->
+                                        reports.settingsChanges++
+                                        reports.settingsAfterChange = transform(appSettings)
+                                    },
+                                )
+                            }
                         }
                     }
                 }

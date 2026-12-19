@@ -45,14 +45,14 @@ class DeckRasterizerKeynoteTest {
             F.GEOMETRY_POSITION,
             ProtoWriter().apply {
                 floatField(F.POINT_X, x)
-            floatField(F.POINT_Y, y)
+                floatField(F.POINT_Y, y)
             }.toByteArray(),
         )
         bytesField(
             F.GEOMETRY_SIZE,
             ProtoWriter().apply {
                 floatField(F.SIZE_WIDTH, w)
-            floatField(F.SIZE_HEIGHT, h)
+                floatField(F.SIZE_HEIGHT, h)
             }.toByteArray(),
         )
     }.toByteArray()
@@ -89,8 +89,8 @@ class DeckRasterizerKeynoteTest {
         val image = BufferedImage(80, 45, BufferedImage.TYPE_INT_RGB)
         image.createGraphics().apply {
             paint = color
-        fillRect(0, 0, 80, 45)
-        dispose()
+            fillRect(0, 0, 80, 45)
+            dispose()
         }
         val out = ByteArrayOutputStream()
         ImageIO.write(image, "png", out)

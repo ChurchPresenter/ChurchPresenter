@@ -43,22 +43,22 @@ class KeynoteShapeDetailTest {
     private fun geometry(x: Float = 0f, y: Float = 0f, w: Float = 400f, h: Float = 200f): ByteArray {
         val point = ProtoWriter().apply {
             floatField(F.POINT_X, x)
-        floatField(F.POINT_Y, y)
+            floatField(F.POINT_Y, y)
         }.toByteArray()
         val size = ProtoWriter().apply {
             floatField(F.SIZE_WIDTH, w)
-        floatField(F.SIZE_HEIGHT, h)
+            floatField(F.SIZE_HEIGHT, h)
         }.toByteArray()
         return ProtoWriter().apply {
             bytesField(1, point)
-        bytesField(2, size)
+            bytesField(2, size)
         }.toByteArray()
     }
 
     private fun point(x: Float, y: Float) =
         ProtoWriter().apply {
             floatField(F.POINT_X, x)
-        floatField(F.POINT_Y, y)
+            floatField(F.POINT_Y, y)
         }.toByteArray()
 
     private fun pathElement(type: Int, vararg points: ByteArray) = ProtoWriter().apply {

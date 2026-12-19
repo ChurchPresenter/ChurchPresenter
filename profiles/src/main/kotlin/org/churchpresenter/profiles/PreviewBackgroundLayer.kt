@@ -102,11 +102,11 @@ internal fun BoxScope.PreviewBackgroundLayer(
     val shown = (if (lowerThird) profile.look.background.lowerThird else profile.look.background.fullscreen) &&
         (
             if (surface == PreviewBackgroundSurface.BIBLE) {
-            profile.look.background.bible
-        } else {
-            profile.look.background.songs
-        }
-        )
+                profile.look.background.bible
+            } else {
+                profile.look.background.songs
+            }
+            )
     BoxWithConstraints(modifier = Modifier.matchParentSize()) {
         val previewWidth = maxWidth
         val checker = mode == PreviewBackgroundMode.CHECKER

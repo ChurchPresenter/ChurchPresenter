@@ -100,9 +100,9 @@ internal object ScheduleMediaLibrary {
                 item
             } else {
                 item.copy(
-                folderPath = targetFolder.absolutePath,
-                imagePath = placeFor(image, targetFolder, copies, taken).absolutePath,
-            )
+                    folderPath = targetFolder.absolutePath,
+                    imagePath = placeFor(image, targetFolder, copies, taken).absolutePath,
+                )
             }
             else -> {
                 if (taken.add(targetFolder.absolutePath)) copies += Copy(folder, targetFolder)

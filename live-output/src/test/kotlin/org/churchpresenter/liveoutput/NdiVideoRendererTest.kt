@@ -310,7 +310,7 @@ class NdiVideoRendererTest {
         var now = 0L
         repeat(POLLS_OVER_SEVERAL_SECONDS) {
             r.refreshReceivers(nowMs = now)
-        now += NdiVideoRenderer.RECEIVER_POLL_MS
+            now += NdiVideoRenderer.RECEIVER_POLL_MS
         }
         assertEquals(0, seen)
 
@@ -318,7 +318,7 @@ class NdiVideoRendererTest {
         lib.connections = 1
         repeat(POLLS_OVER_SEVERAL_SECONDS) {
             r.refreshReceivers(nowMs = now)
-        now += NdiVideoRenderer.RECEIVER_POLL_MS
+            now += NdiVideoRenderer.RECEIVER_POLL_MS
         }
 
         assertEquals(1, seen)

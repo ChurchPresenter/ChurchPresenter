@@ -252,11 +252,11 @@ class AutoStartManagerTest {
         val key = FakeRunKey()
         assertDone(
             AutoStartManager.setEnabledFor(
-            "C:\\CP.exe",
-            AutoStartManager.Platform.WINDOWS,
-            enabled = false,
-            runKey = key,
-        ),
+                "C:\\CP.exe",
+                AutoStartManager.Platform.WINDOWS,
+                enabled = false,
+                runKey = key,
+            ),
         )
         assertNull(key.value)
     }
@@ -302,11 +302,11 @@ class AutoStartManagerTest {
         val key = ThrowingRunKey(UnsatisfiedLinkError("jnidispatch.dll missing"))
         assertFailed(
             AutoStartManager.setEnabledFor(
-            "C:\\CP.exe",
-            AutoStartManager.Platform.WINDOWS,
-            enabled = true,
-            runKey = key,
-        ),
+                "C:\\CP.exe",
+                AutoStartManager.Platform.WINDOWS,
+                enabled = true,
+                runKey = key,
+            ),
         )
     }
 

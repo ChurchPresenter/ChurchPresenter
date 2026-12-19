@@ -100,10 +100,10 @@ class ScheduleViewModelRemoteTest {
         vm.applyRemoteSchedule(
             listOf(
                 dto("s1", "song") {
-            songNumber = 42
-            title = "Amazing Grace"
-            songbook = "Hymnal"
-        },
+                    songNumber = 42
+                    title = "Amazing Grace"
+                    songbook = "Hymnal"
+                },
             ),
         )
         val song = vm.scheduleItems.single() as ScheduleItem.SongItem
@@ -119,12 +119,12 @@ class ScheduleViewModelRemoteTest {
         vm.applyRemoteSchedule(
             listOf(
                 dto("b1", "bible") {
-            bookName = "John"
-            chapter = 3
-            verseNumber = 16
-            verseRange = "16-18"
-            text = "For God so loved…"
-        },
+                    bookName = "John"
+                    chapter = 3
+                    verseNumber = 16
+                    verseRange = "16-18"
+                    text = "For God so loved…"
+                },
             ),
         )
         val verse = vm.scheduleItems.single() as ScheduleItem.BibleVerseItem
@@ -176,8 +176,8 @@ class ScheduleViewModelRemoteTest {
                 },
                 dto("all", "picture") {
                     folderPath = "/pics/Welcome"
-                folderName = "Welcome"
-                imageCount = 4
+                    folderName = "Welcome"
+                    imageCount = 4
                 },
             ),
         )
@@ -192,10 +192,10 @@ class ScheduleViewModelRemoteTest {
         val vm = newViewModel()
         vm.applyRemoteSchedule(
             listOf(
-            dto("s1", "song") { title = "Kept" },
-            dto("x1", "some_future_type"),
-            dto("s2", "song") { title = "Also Kept" },
-        ),
+                dto("s1", "song") { title = "Kept" },
+                dto("x1", "some_future_type"),
+                dto("s2", "song") { title = "Also Kept" },
+            ),
         )
         assertEquals(
             listOf("Kept", "Also Kept"),
@@ -234,10 +234,10 @@ class ScheduleViewModelRemoteTest {
         vm.applyRemoteSchedule(
             listOf(
                 dto("l1", "label") {
-            text = "Offering"
-            textColor = "#000000"
-            backgroundColor = "#FFEB3B"
-        },
+                    text = "Offering"
+                    textColor = "#000000"
+                    backgroundColor = "#FFEB3B"
+                },
             ),
         )
         val label = vm.scheduleItems.single() as ScheduleItem.LabelItem

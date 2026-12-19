@@ -29,7 +29,7 @@ class EditorDetailsTest {
 
     @Test
     fun `the history names every kind of change and when it was made`() = withEditor(EditorFixture.everyKind()) { _,
-        _,
+                                                                                                                  _,
         ->
         listOf("EDITED", "ADDED", "REMOVED", "RESTORED", "REVERTED").forEach { assertTrue(isShowing(it), it) }
         assertTrue(isShowing("5 min ago"))
@@ -42,11 +42,11 @@ class EditorDetailsTest {
     @Test
     fun `while every Bible is listed, another Bible's books are shown by number`() =
         withEditor(EditorFixture.everyKind()) { _, _ ->
-        click("All Bibles")
-        click("Russian Synodal")
-        click("King James Version")
-        assertTrue(isShowing("40 17:4 · RS"))
-    }
+            click("All Bibles")
+            click("Russian Synodal")
+            click("King James Version")
+            assertTrue(isShowing("40 17:4 · RS"))
+        }
 
     @Test
     fun `picking the Bible already open changes nothing`() = withEditor { _, _ ->

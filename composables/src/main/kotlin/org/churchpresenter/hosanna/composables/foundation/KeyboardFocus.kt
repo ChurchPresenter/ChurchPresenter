@@ -45,7 +45,7 @@ private class KeyboardFocusTracker {
                 focusThisFrame = true
                 scope.launch {
                     withFrameNanos {}
-                focusThisFrame = false
+                    focusThisFrame = false
                 }
             }
             is FocusInteraction.Unfocus -> {
@@ -57,7 +57,7 @@ private class KeyboardFocusTracker {
                 pressThisFrame = true
                 scope.launch {
                     withFrameNanos {}
-                pressThisFrame = false
+                    pressThisFrame = false
                 }
             }
         }

@@ -71,11 +71,11 @@ internal fun ScreenHoldMenuButton(
     Box(modifier = modifier) {
         IconButton(
             icon = when {
-                    menu.hold == ScreenHold.HOLD -> Icons.Filled.Pause
-                    menu.hold == ScreenHold.BLANK -> Icons.Filled.VisibilityOff
-                    lockedMode != null -> Icons.Filled.Lock
-                    else -> Icons.Filled.LockOpen
-                },
+                menu.hold == ScreenHold.HOLD -> Icons.Filled.Pause
+                menu.hold == ScreenHold.BLANK -> Icons.Filled.VisibilityOff
+                lockedMode != null -> Icons.Filled.Lock
+                else -> Icons.Filled.LockOpen
+            },
             contentDescription = stringResource(Res.string.screen_hold_menu),
             onClick = { open = true },
             size = IconButtonSize.Compact,
@@ -106,8 +106,8 @@ internal fun ScreenHoldMenuButton(
             }
             MenuItem(
                 label = stringResource(
-                            if (lockedMode != null) Res.string.unlock_screen else Res.string.lock_screen_to_tab,
-                        ),
+                    if (lockedMode != null) Res.string.unlock_screen else Res.string.lock_screen_to_tab,
+                ),
                 onClick = { pick { onToggleLock(if (lockedMode != null) null else effectiveMode) } },
             )
             MenuItem(

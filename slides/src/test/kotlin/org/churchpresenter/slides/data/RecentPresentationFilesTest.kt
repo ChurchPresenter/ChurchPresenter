@@ -34,7 +34,7 @@ class RecentPresentationFilesTest {
         readPaths = { RecentPresentationFiles.file to RecentPresentationFiles.pinnedFile },
         writePaths = { f, p ->
             RecentPresentationFiles.file = f
-        RecentPresentationFiles.pinnedFile = p
+            RecentPresentationFiles.pinnedFile = p
         },
         entries = RecentPresentationFiles.files,
         pinned = RecentPresentationFiles.pinned,
@@ -265,9 +265,9 @@ class RecentPresentationFilesTest {
         recentsFile.parentFile?.mkdirs()
         recentsFile.writeText(
             Json.encodeToString(
-            ListSerializer(String.serializer()),
-            (1..25).map { "/decks/deck$it.pptx" },
-        ),
+                ListSerializer(String.serializer()),
+                (1..25).map { "/decks/deck$it.pptx" },
+            ),
         )
 
         reload()

@@ -63,7 +63,7 @@ data class DictionaryVersesResponse(
 class StrongsDictionaryRepository(private val files: DictionaryFiles = DictionaryFiles.Bundled) {
     private val json = Json {
         ignoreUnknownKeys = true
-    isLenient = true
+        isLenient = true
     }
     private val mutex = Mutex()
     private val cache = mutableMapOf<String, List<StrongsEntry>>()
@@ -157,11 +157,11 @@ class StrongsDictionaryRepository(private val files: DictionaryFiles = Dictionar
         } else {
             byRef.filter { e ->
                 e.number.lowercase() == q ||
-                e.number.lowercase().contains(q) ||
-                e.word.lowercase().contains(q) ||
-                e.transliteration.lowercase().contains(q) ||
-                e.definition.lowercase().contains(q) ||
-                e.kjvUsage.lowercase().contains(q)
+                    e.number.lowercase().contains(q) ||
+                    e.word.lowercase().contains(q) ||
+                    e.transliteration.lowercase().contains(q) ||
+                    e.definition.lowercase().contains(q) ||
+                    e.kjvUsage.lowercase().contains(q)
             }.sortedWith(
                 // Exact number / word matches first, then by Strong's number order.
                 compareByDescending<StrongsEntry> { it.number.lowercase() == q || it.word.lowercase() == q }

@@ -83,15 +83,15 @@ class AnnouncementsPresenterRenderTest {
     fun `a horizontal slide aligns to the position's vertical component`() {
         render(
             AnnouncementsSettings(
-            animationType = Constants.ANIMATION_SLIDE_FROM_LEFT,
-            position = Constants.TOP_LEFT,
-        ),
+                animationType = Constants.ANIMATION_SLIDE_FROM_LEFT,
+                position = Constants.TOP_LEFT,
+            ),
         )
         render(
             AnnouncementsSettings(
-            animationType = Constants.ANIMATION_SLIDE_FROM_LEFT,
-            position = Constants.BOTTOM_LEFT,
-        ),
+                animationType = Constants.ANIMATION_SLIDE_FROM_LEFT,
+                position = Constants.BOTTOM_LEFT,
+            ),
         )
     }
 
@@ -99,15 +99,15 @@ class AnnouncementsPresenterRenderTest {
     fun `a vertical slide aligns to the position's horizontal component`() {
         render(
             AnnouncementsSettings(
-            animationType = Constants.ANIMATION_SLIDE_FROM_TOP,
-            position = Constants.CENTER_LEFT,
-        ),
+                animationType = Constants.ANIMATION_SLIDE_FROM_TOP,
+                position = Constants.CENTER_LEFT,
+            ),
         )
         render(
             AnnouncementsSettings(
-            animationType = Constants.ANIMATION_SLIDE_FROM_TOP,
-            position = Constants.CENTER_RIGHT,
-        ),
+                animationType = Constants.ANIMATION_SLIDE_FROM_TOP,
+                position = Constants.CENTER_RIGHT,
+            ),
         )
     }
 

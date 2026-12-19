@@ -123,7 +123,7 @@ class WallSurfaceTest {
         }
         val bad = File.createTempFile("wall", ".cube").apply {
             deleteOnExit()
-        writeText("nonsense")
+            writeText("nonsense")
         }
         var path by androidx.compose.runtime.mutableStateOf(good.absolutePath)
         var lut: CubeLut? = null

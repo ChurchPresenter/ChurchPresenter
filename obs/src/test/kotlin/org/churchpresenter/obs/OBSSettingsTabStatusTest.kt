@@ -51,7 +51,7 @@ class OBSSettingsTabStatusTest {
         val manager = OBSWebSocketManager()
         ScriptedObs {
             send(Frame.Text("""{"op":0}"""))
-        incoming.receive()
+            incoming.receive()
         }.use { server ->
             try {
                 obsTab(initial = obsEnabled(), manager = manager) { _, obs ->

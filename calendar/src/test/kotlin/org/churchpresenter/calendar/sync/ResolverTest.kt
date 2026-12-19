@@ -41,9 +41,9 @@ class ResolverTest {
     fun `a song resolves by id, then by exact title, and keeps its row id`() {
         val service = resolver.resolve(
             remote(
-            RemoteRow.Song("a", "whatever", songId = "Hymnal::42"),
-            RemoteRow.Song("b", "42 - Here I Am to Worship"),
-        ),
+                RemoteRow.Song("a", "whatever", songId = "Hymnal::42"),
+                RemoteRow.Song("b", "42 - Here I Am to Worship"),
+            ),
             local = null,
         )!!.service
 
@@ -59,9 +59,9 @@ class ResolverTest {
     fun `an ambiguous or unknown song is kept and flagged, never guessed`() {
         val resolved = resolver.resolve(
             remote(
-            RemoteRow.Song("a", "Be Thou My Vision"),
-            RemoteRow.Song("b", "Not In Library"),
-        ),
+                RemoteRow.Song("a", "Be Thou My Vision"),
+                RemoteRow.Song("b", "Not In Library"),
+            ),
             local = null,
         )!!
 
@@ -106,9 +106,9 @@ class ResolverTest {
     fun `a reference becomes a verse row, an unreadable one a flagged placeholder`() {
         val resolved = resolver.resolve(
             remote(
-            RemoteRow.Bible("a", "Psalms 100:1-5"),
-            RemoteRow.Bible("b", "not a reference"),
-        ),
+                RemoteRow.Bible("a", "Psalms 100:1-5"),
+                RemoteRow.Bible("b", "not a reference"),
+            ),
             local = null,
         )!!
 
@@ -124,10 +124,10 @@ class ResolverTest {
     fun `a book number from the phone makes the reference language-proof, a bad one is ignored`() {
         val resolved = resolver.resolve(
             remote(
-            RemoteRow.Bible("a", "Иоанна 3:16", bookId = 43),
-            RemoteRow.Bible("b", "John 3:16", bookId = 0),
-            RemoteRow.Bible("c", "John 3:16", bookId = 999),
-        ),
+                RemoteRow.Bible("a", "Иоанна 3:16", bookId = 43),
+                RemoteRow.Bible("b", "John 3:16", bookId = 0),
+                RemoteRow.Bible("c", "John 3:16", bookId = 999),
+            ),
             local = null,
         )!!
 
@@ -143,9 +143,9 @@ class ResolverTest {
     fun `a preset reference is expanded from the local preset, never from the wire`() {
         val resolved = resolver.resolve(
             remote(
-            RemoteRow.Preset("a", "Anything", presetId = "p1"),
-            RemoteRow.Preset("b", "Gone", presetId = "missing"),
-        ),
+                RemoteRow.Preset("a", "Anything", presetId = "p1"),
+                RemoteRow.Preset("b", "Gone", presetId = "missing"),
+            ),
             local = null,
         )!!
 
@@ -179,9 +179,9 @@ class ResolverTest {
     fun `sections take the color when valid and the default otherwise`() {
         val service = resolver.resolve(
             remote(
-            RemoteRow.Section("a", "Worship", "#5B9DF5"),
-            RemoteRow.Section("b", "Word", "javascript:alert(1)"),
-        ),
+                RemoteRow.Section("a", "Worship", "#5B9DF5"),
+                RemoteRow.Section("b", "Word", "javascript:alert(1)"),
+            ),
             local = null,
         )!!.service
 
@@ -206,12 +206,12 @@ class ResolverTest {
     fun `lengths and timing are clamped and only kept for surviving rows`() {
         val service = resolver.resolve(
             remote(RemoteRow.Ministry("a", "Violin")).copy(
-            plannedSeconds = mapOf("a" to 999_999, "ghost" to 5),
-            timing = mapOf(
-                "a" to RowTiming(startAt = "9am", repeats = 500, atEnd = "explode", runSeconds = -3),
-                "ghost" to RowTiming(repeats = 0),
+                plannedSeconds = mapOf("a" to 999_999, "ghost" to 5),
+                timing = mapOf(
+                    "a" to RowTiming(startAt = "9am", repeats = 500, atEnd = "explode", runSeconds = -3),
+                    "ghost" to RowTiming(repeats = 0),
+                ),
             ),
-        ),
             null,
         )!!.service
 

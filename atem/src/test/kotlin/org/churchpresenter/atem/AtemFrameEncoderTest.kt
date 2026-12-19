@@ -136,8 +136,8 @@ class AtemFrameEncoderTest {
         val b = 0x0202020202020202L
         val input = ByteBuffer.allocate(3 * 8).apply {
             putLong(a)
-        putLong(a)
-        putLong(b)
+            putLong(a)
+            putLong(b)
         }.array()
         val out = AtemFrameEncoder.encodeRLE(input)
         assertTrue(out.contentEquals(input), "a run too short to compress must survive unchanged")

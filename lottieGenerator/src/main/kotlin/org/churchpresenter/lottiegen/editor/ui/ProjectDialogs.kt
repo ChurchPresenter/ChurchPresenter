@@ -190,12 +190,12 @@ private fun DiscardConfirmDialog(d: ProjectDialogState) {
                 StandardButton(
                     text = Strings.editorDiscard,
                     onClick = {
-                    d.confirmDiscardFor = null
-                    when (pending) {
-                        PendingAction.NEW -> d.showNewDialog = true
-                        PendingAction.OPEN -> d.showOpenDialog = true
-                    }
-                },
+                        d.confirmDiscardFor = null
+                        when (pending) {
+                            PendingAction.NEW -> d.showNewDialog = true
+                            PendingAction.OPEN -> d.showOpenDialog = true
+                        }
+                    },
                 )
             },
             dismissButton = {
@@ -214,49 +214,49 @@ private fun DiscardConfirmDialog(d: ProjectDialogState) {
 @Composable
 private fun NewProjectDialog(state: EditorState, d: ProjectDialogState) {
     if (!d.showNewDialog) return
-        AlertDialog(
-            onDismissRequest = { d.showNewDialog = false },
-            title = { Text(Strings.editorNewTitle) },
-            text = {
-                ScrollableDialogColumn {
-                    StandardButton(
-                        text = Strings.editorNewBlank,
-                        onClick = {
+    AlertDialog(
+        onDismissRequest = { d.showNewDialog = false },
+        title = { Text(Strings.editorNewTitle) },
+        text = {
+            ScrollableDialogColumn {
+                StandardButton(
+                    text = Strings.editorNewBlank,
+                    onClick = {
                         d.showNewDialog = false
                         state.newProject(null)
                     },
-                    )
-                    val bundled = EditorViewModel.BUNDLED_TEMPLATES.map { template ->
-                        val label = template.styleId?.let { StyleCatalog.labelFor(it) }
-                            ?: template.labelKey?.let { Strings.byKey(it) }
-                            ?: template.resource
-                        label to template.resource
-                    }
-                    // Registry-registered styles are immediately re-editable as templates.
-                    val fromRegistry = StyleCatalog.entries
-                        .mapNotNull { info -> info.specResource?.let { info.label to it } }
-                        .filterNot { (_, resource) -> bundled.any { it.second == resource } }
-                    for ((label, resource) in bundled + fromRegistry) {
-                        StandardButton(
-                            text = label,
-                            onClick = {
+                )
+                val bundled = EditorViewModel.BUNDLED_TEMPLATES.map { template ->
+                    val label = template.styleId?.let { StyleCatalog.labelFor(it) }
+                        ?: template.labelKey?.let { Strings.byKey(it) }
+                        ?: template.resource
+                    label to template.resource
+                }
+                // Registry-registered styles are immediately re-editable as templates.
+                val fromRegistry = StyleCatalog.entries
+                    .mapNotNull { info -> info.specResource?.let { info.label to it } }
+                    .filterNot { (_, resource) -> bundled.any { it.second == resource } }
+                for ((label, resource) in bundled + fromRegistry) {
+                    StandardButton(
+                        text = label,
+                        onClick = {
                             d.showNewDialog = false
                             state.newProject(resource)
                         },
-                        )
-                    }
+                    )
                 }
-            },
-            confirmButton = {},
-            dismissButton = {
-                StandardButton(
-                    text = Strings.cancelBtn,
-                    onClick = { d.showNewDialog = false },
-                    hierarchy = ButtonHierarchy.Secondary,
-                    intent = ButtonIntent.Neutral,
-                )
-            },
-        )
+            }
+        },
+        confirmButton = {},
+        dismissButton = {
+            StandardButton(
+                text = Strings.cancelBtn,
+                onClick = { d.showNewDialog = false },
+                hierarchy = ButtonHierarchy.Secondary,
+                intent = ButtonIntent.Neutral,
+            )
+        },
+    )
 }
 
 private enum class PendingAction { NEW, OPEN }
@@ -295,9 +295,9 @@ private fun OpenProjectDialog(state: EditorState, onClose: () -> Unit) {
                             icon = rememberVectorPainter(Icons.Default.Delete),
                             contentDescription = Strings.editorDelete,
                             onClick = {
-                            StyleSpecStorage.delete(file)
-                            files = StyleSpecStorage.list()
-                        },
+                                StyleSpecStorage.delete(file)
+                                files = StyleSpecStorage.list()
+                            },
                             size = IconButtonSize.Small,
                             hierarchy = ButtonHierarchy.Tertiary,
                             intent = ButtonIntent.Critical,

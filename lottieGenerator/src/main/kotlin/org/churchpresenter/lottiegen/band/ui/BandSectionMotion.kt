@@ -175,7 +175,7 @@ internal fun PhaseBar(cfg: BibleLottieGenConfig, modifier: Modifier = Modifier) 
                 Text(
                     "%.1f".format(seconds),
                     fontSize = AppTheme.typography.micro.fontSize,
-                        fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = TextOverflow.Clip,
                     color = if (phase == BandPhase.HOLD) Color.White else Tokens.OnAccent,

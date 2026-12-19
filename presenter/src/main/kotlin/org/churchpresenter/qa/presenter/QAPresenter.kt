@@ -100,12 +100,12 @@ private fun QAPresenterContent(
         Color.White
     } else {
         parseHexColor(
-                     if (qaSettings.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT) {
-                         "#1E1E2E"
-                     } else {
-                         qaSettings.backgroundColor
-                     },
-                 ).copy(alpha = bgOpacity)
+            if (qaSettings.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT) {
+                "#1E1E2E"
+            } else {
+                qaSettings.backgroundColor
+            },
+        ).copy(alpha = bgOpacity)
     }
     val fontFamily = systemFontFamilyOrDefault(qaSettings.fontType)
 
@@ -200,12 +200,12 @@ fun QAQRCodePresenter(
         Color.Transparent
     } else {
         parseHexColor(
-                      if (qaSettings.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT) {
-                          "#1E1E2E"
-                      } else {
-                          qaSettings.backgroundColor
-                      },
-                  ).copy(alpha = qrBgOpacity)
+            if (qaSettings.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT) {
+                "#1E1E2E"
+            } else {
+                qaSettings.backgroundColor
+            },
+        ).copy(alpha = qrBgOpacity)
     }
 
     val qrFgArgb = remember(qaSettings.qrForegroundColor) { parseHexColor(qaSettings.qrForegroundColor).toArgb() }

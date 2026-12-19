@@ -48,7 +48,7 @@ class TextOutlineDialogTest {
                     outline = state,
                     onChange = {
                         state = it
-                    current = it
+                        current = it
                     },
                     onDismiss = { dismissals++ },
                 )

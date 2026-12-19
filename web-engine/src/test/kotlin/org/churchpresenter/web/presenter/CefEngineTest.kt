@@ -247,7 +247,7 @@ class CefEngineTest {
         engine.applyInstallOutcome(JcefInstall.Outcome.Installed(root))
         engine.clientSource = {
             made++
-        client
+            client
         }
         val work = mutableListOf<() -> Unit>()
 

@@ -76,11 +76,11 @@ class InstanceLinkMessageTest {
         append('"')
         s.forEach {
             if (it == '"' || it == '\\') {
-            append('\\')
-        append(it)
-        } else {
-            append(it)
-        }
+                append('\\')
+                append(it)
+            } else {
+                append(it)
+            }
         }
         append('"')
     }

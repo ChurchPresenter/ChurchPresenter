@@ -173,7 +173,7 @@ class WebTabScreenshotTest {
         ),
     ) { presenter ->
         presenter.setWebSnapshot(pageSnapshot())
-    waitForIdle()
+        waitForIdle()
     }
 
     // ── The engine failing to start ─────────────────────────────────────────────────────────────

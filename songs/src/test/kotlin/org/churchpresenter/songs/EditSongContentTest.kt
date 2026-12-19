@@ -165,7 +165,7 @@ class EditSongContentTest {
                         onDismiss = { saved.dismissed++ },
                         onSave = { song, savedTuning ->
                             saved.song = song
-                        saved.tuning = savedTuning
+                            saved.tuning = savedTuning
                         },
                         typicalSeconds = typicalSeconds,
                         onChordsVisibleChange = { saved.chordsVisible += it },

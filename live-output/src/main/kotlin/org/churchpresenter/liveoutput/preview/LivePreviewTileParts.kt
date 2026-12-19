@@ -204,10 +204,10 @@ private fun BoxScope.LockControl(
     IconButton(
         icon = if (lockedMode != null) Icons.Filled.Lock else Icons.Filled.LockOpen,
         contentDescription = if (lockedMode != null) {
-                stringResource(Res.string.unlock_screen)
-            } else {
-                stringResource(Res.string.lock_screen_to_tab)
-            },
+            stringResource(Res.string.unlock_screen)
+        } else {
+            stringResource(Res.string.lock_screen_to_tab)
+        },
         onClick = { onToggleLock(if (lockedMode != null) null else effectiveMode) },
         modifier = Modifier
             .align(Alignment.BottomEnd)
@@ -328,13 +328,15 @@ internal fun previewShowsSomething(
     (effectiveMode != Presenting.NONE && showsContentFor(effectiveMode, profile)) ||
         (
             effectiveMode == presenterManager.unlockedModeFor(profile) &&
-            (
-                presenterManager.overlays.value.any { profile.drawsOverContent(it) && showsContentFor(it, profile) } ||
-                listOf(Presenting.MESSAGE, Presenting.PROPS).any {
-                    presenterManager.isLive(it) && showsContentFor(it, profile)
-                }
+                (
+                    presenterManager.overlays.value.any {
+                        profile.drawsOverContent(it) && showsContentFor(it, profile)
+                    } ||
+                        listOf(Presenting.MESSAGE, Presenting.PROPS).any {
+                            presenterManager.isLive(it) && showsContentFor(it, profile)
+                        }
+                    )
             )
-        )
 
 /**
  * The tile's slide crossfading between modes, and the overlays up over it, each inside the output's

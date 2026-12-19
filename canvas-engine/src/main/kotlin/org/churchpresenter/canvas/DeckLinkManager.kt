@@ -256,11 +256,11 @@ open class DeckLinkBridge internal constructor(
     fun isInputConfigured(deviceIndex: Int, scenes: List<Scene> = emptyList()): Boolean {
         // Check provided scenes list
         if (scenes.any { scene ->
-            scene.sources.any { source ->
-                source is SceneSource.CameraSource &&
-                    source.isDeckLink && source.deckLinkIndex == deviceIndex
+                scene.sources.any { source ->
+                    source is SceneSource.CameraSource &&
+                        source.isDeckLink && source.deckLinkIndex == deviceIndex
+                }
             }
-        }
         ) {
             return true
         }

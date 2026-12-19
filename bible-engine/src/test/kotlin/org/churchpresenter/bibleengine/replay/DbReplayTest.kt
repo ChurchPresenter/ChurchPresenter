@@ -201,12 +201,12 @@ class DbReplayTest {
                         )
                         st.executeUpdate(
                             "INSERT INTO transcriptions " +
-                            "(ts_ms, text, translated_text, translation_ts_ms, segment_id) " +
+                                "(ts_ms, text, translated_text, translation_ts_ms, segment_id) " +
                                 "VALUES (1000, 'привет мир', 'hello world', 3500, 'seg-1')",
                         )
                         st.executeUpdate(
                             "INSERT INTO transcriptions (ts_ms, text, segment_id) " +
-                            "VALUES (2000, 'вторая строка', 'seg-2')",
+                                "VALUES (2000, 'вторая строка', 'seg-2')",
                         )
                     }
                 }

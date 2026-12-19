@@ -10,7 +10,7 @@ object PresetStorage {
 
     private val json = Json {
         prettyPrint = true
-    ignoreUnknownKeys = true
+        ignoreUnknownKeys = true
     }
 
     private fun presetsFile(): File {

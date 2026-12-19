@@ -304,8 +304,8 @@ private fun BackdropPresetRow(current: TextBackdrop, onPick: (TextBackdrop) -> U
         Spacer(Modifier.height(2.dp))
         StandardButton(
             text = stringResource(
-                    if (alreadySaved) Res.string.backdrop_preset_saved_already else Res.string.backdrop_save_preset,
-                ),
+                if (alreadySaved) Res.string.backdrop_preset_saved_already else Res.string.backdrop_save_preset,
+            ),
             onClick = { SavedTextBackdrops.add(current) },
             modifier = Modifier.height(28.dp),
             hierarchy = ButtonHierarchy.Tertiary,

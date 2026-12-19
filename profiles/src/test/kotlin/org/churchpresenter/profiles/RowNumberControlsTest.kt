@@ -35,7 +35,7 @@ class RowNumberControlsTest {
                     value = value,
                     onValueChange = {
                         writes++
-                    value = it
+                        value = it
                     },
                     range = -5..50,
                     unit = "px",

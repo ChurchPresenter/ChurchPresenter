@@ -98,7 +98,7 @@ fun ResolutionPicker(
                         "  ${formatAspectRatio(size.width, size.height)}",
                     onClick = {
                         expanded = false
-                    onChange(size.width, size.height)
+                        onChange(size.width, size.height)
                     },
                 )
             }
@@ -107,7 +107,7 @@ fun ResolutionPicker(
                 label = stringResource(Res.string.output_resolution_custom),
                 onClick = {
                     expanded = false
-                customOpen = true
+                    customOpen = true
                 },
             )
         }
@@ -120,7 +120,7 @@ fun ResolutionPicker(
             onDismiss = { customOpen = false },
             onConfirm = { w, h ->
                 customOpen = false
-            onChange(w, h)
+                onChange(w, h)
             },
         )
     }

@@ -22,7 +22,7 @@ class SongSourceEdgesTest {
     private fun file(name: String, body: String): File =
         File(temp, name).apply {
             parentFile.mkdirs()
-        writeText(body, Charsets.UTF_8)
+            writeText(body, Charsets.UTF_8)
         }
 
     private val empty = SongPreviewInfo("", sectionCount = 0, songCount = 0, verseOrder = emptyList())

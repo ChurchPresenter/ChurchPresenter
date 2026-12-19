@@ -26,7 +26,7 @@ internal fun dirContainsVlcLib(dir: Path): Boolean {
             stream.anyMatch { path ->
                 val name = path.fileName.toString()
                 name == "libvlc.dll" || name == "libvlc.dylib" ||
-                        name == "libvlc.so" || (name.startsWith("libvlc.so.") && !name.startsWith("libvlccore"))
+                    name == "libvlc.so" || (name.startsWith("libvlc.so.") && !name.startsWith("libvlccore"))
             }
         }
     } catch (_: Exception) { false }

@@ -69,7 +69,7 @@ class BibleLottieGenViewModelTest {
         vm.chooseBandImage(BandColorRole.ACCENT) { release.await() }
         vm.chooseBandImage(BandColorRole.ACCENT) {
             second++
-        null
+            null
         }
         release.complete(null)
         waitFor("the chooser to close") { !vm.choosingImage }

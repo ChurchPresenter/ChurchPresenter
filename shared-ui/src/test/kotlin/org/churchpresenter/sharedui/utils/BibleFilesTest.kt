@@ -29,7 +29,7 @@ class BibleFilesTest {
 
     private fun write(path: String) = File(root, path).apply {
         parentFile.mkdirs()
-    writeText("x")
+        writeText("x")
     }
 
     @Test

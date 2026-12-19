@@ -71,7 +71,7 @@ class CalendarDemoTour {
         // Beside the rest of the demo library, so the System page shows a shared path, not a home folder.
         val folder = File(LIBRARY, "Calendar").apply {
             deleteRecursively()
-        mkdirs()
+            mkdirs()
         }
         seed(folder)
         val sync = CalendarSyncService(
@@ -366,9 +366,9 @@ class CalendarDemoTour {
         Float.NEGATIVE_INFINITY
     } else {
         runCatching {
-        val title = hasText("Add song, verse or section")
-        ui.onAllNodes(title).fetchSemanticsNodes().minOf { it.boundsInWindow.bottom }
-    }.getOrElse { Float.NEGATIVE_INFINITY }
+            val title = hasText("Add song, verse or section")
+            ui.onAllNodes(title).fetchSemanticsNodes().minOf { it.boundsInWindow.bottom }
+        }.getOrElse { Float.NEGATIVE_INFINITY }
     }
 
     private fun DemoTour.sheetClick(m: SemanticsMatcher) {
@@ -492,8 +492,8 @@ class CalendarDemoTour {
         PresetStore(folder).save(
             PresetDocument(
                 presets = listOf(ANNOUNCEMENTS, COUNTDOWN, WELCOME).map {
-            ItemPreset(id = "preset-${it.id}", name = it.displayText, item = it)
-        },
+                    ItemPreset(id = "preset-${it.id}", name = it.displayText, item = it)
+                },
             ),
         )
     }

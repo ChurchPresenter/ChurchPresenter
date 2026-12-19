@@ -88,12 +88,12 @@ class PlanningCenterClientNetworkTest {
 
         val outcome = runBlocking {
             PlanningCenterClient.exchangeCodeForToken(
-            "cid",
-            "csecret",
-            "the-code",
-            VERIFIER,
-            http = http,
-        )
+                "cid",
+                "csecret",
+                "the-code",
+                VERIFIER,
+                http = http,
+            )
         }
 
         val tokens = assertIs<PlanningCenterClient.TokenOutcome.Success>(outcome, "got $outcome").tokens
@@ -780,12 +780,12 @@ class PlanningCenterClientNetworkTest {
             assertIs<PlanningCenterClient.AttachmentsOutcome.Success>(
                 runBlocking {
                     PlanningCenterClient.getItemAttachments(
-                    "tok",
-                    "svc-1",
-                    "plan-1",
-                    "item-1",
-                    http = http,
-                )
+                        "tok",
+                        "svc-1",
+                        "plan-1",
+                        "item-1",
+                        http = http,
+                    )
                 },
             ).attachments.isEmpty(),
         )
@@ -873,12 +873,12 @@ class PlanningCenterClientNetworkTest {
             assertIs<PlanningCenterClient.AttachmentsOutcome.Success>(
                 runBlocking {
                     PlanningCenterClient.getItemAttachments(
-                    "tok",
-                    "svc-1",
-                    "plan-1",
-                    "item-1",
-                    http = http,
-                )
+                        "tok",
+                        "svc-1",
+                        "plan-1",
+                        "item-1",
+                        http = http,
+                    )
                 },
             ).attachments.isEmpty(),
         )

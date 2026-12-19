@@ -82,10 +82,10 @@ fun StatisticsManager.getActivityByPeriod(fromMs: Long, toMs: Long): List<Activi
                 val mEnd = cur.plusMonths(1).atStartOfDay(zone).toInstant().toEpochMilli()
                 points.add(
                     ActivityPoint(
-                    label = cur.format(labelFmt),
-                    songCount = songEvents.count { it.timestamp in mStart until mEnd },
-                    verseCount = verseEvents.count { it.timestamp in mStart until mEnd },
-                ),
+                        label = cur.format(labelFmt),
+                        songCount = songEvents.count { it.timestamp in mStart until mEnd },
+                        verseCount = verseEvents.count { it.timestamp in mStart until mEnd },
+                    ),
                 )
                 cur = cur.plusMonths(1)
             }
@@ -180,7 +180,7 @@ fun StatisticsManager.exportFilteredXls(file: File, fromMs: Long, toMs: Long): B
         .forEachIndexed { col, label ->
             sHeader.createCell(col).also {
                 it.setCellValue(label)
-            it.cellStyle = headerStyle
+                it.cellStyle = headerStyle
             }
         }
     getAllSongsInRange(fromMs, toMs).forEachIndexed { rank, song ->
@@ -200,7 +200,7 @@ fun StatisticsManager.exportFilteredXls(file: File, fromMs: Long, toMs: Long): B
         .forEachIndexed { col, label ->
             vHeader.createCell(col).also {
                 it.setCellValue(label)
-            it.cellStyle = headerStyle
+                it.cellStyle = headerStyle
             }
         }
     getAllVersesInRange(fromMs, toMs).forEachIndexed { rank, verse ->
@@ -225,7 +225,7 @@ fun StatisticsManager.exportFilteredXls(file: File, fromMs: Long, toMs: Long): B
         .forEachIndexed { col, label ->
             aHeader.createCell(col).also {
                 it.setCellValue(label)
-            it.cellStyle = headerStyle
+                it.cellStyle = headerStyle
             }
         }
     getActivityByPeriod(fromMs, toMs).forEach { pt ->

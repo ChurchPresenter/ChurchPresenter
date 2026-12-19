@@ -28,7 +28,7 @@ class OmtRuntimeHostTest {
             locate = { _, _ -> BUNDLED_LIB },
             loader = {
                 loads++
-            FakeOmtLibrary()
+                FakeOmtLibrary()
             },
             discoveryServiceAvailable = { false },
         )
@@ -97,7 +97,7 @@ class OmtRuntimeHostTest {
             locate = { _, _ -> BUNDLED_LIB },
             loader = {
                 loads++
-            lib
+                lib
             },
             discoveryServiceAvailable = { true },
         )

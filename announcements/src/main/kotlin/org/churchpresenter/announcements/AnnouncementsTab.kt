@@ -171,9 +171,9 @@ fun AnnouncementsTab(
             // ── Resizable split panel ─────────────────────────────────────
             Box(
                 modifier = Modifier.weight(1f).fillMaxWidth().onSizeChanged {
-                twoColHeightPx = it.height
-                twoColWidthPx = it.width
-            },
+                    twoColHeightPx = it.height
+                    twoColWidthPx = it.width
+                },
             ) {
                 Row(modifier = Modifier.fillMaxSize().padding(start = 4.dp, end = 4.dp, bottom = 4.dp)) {
                     // ── LEFT: text + timer ──────────────

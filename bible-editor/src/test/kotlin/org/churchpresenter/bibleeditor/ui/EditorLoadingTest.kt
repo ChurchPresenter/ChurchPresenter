@@ -70,7 +70,7 @@ class EditorLoadingTest {
                     MATTHEW,
                     17,
                     2,
-            after = VerseChange(text = "x"),
+                    after = VerseChange(text = "x"),
                 ),
             ),
         ) { _, _ ->

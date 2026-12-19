@@ -32,7 +32,7 @@ class ThreadDumpTest {
             release.await(10, TimeUnit.SECONDS)
         }, "dump-test-parked").apply {
             isDaemon = true
-        start()
+            start()
         }
         try {
             assertTrue(parked.await(10, TimeUnit.SECONDS))
@@ -59,7 +59,7 @@ class ThreadDumpTest {
             }
         }, name).apply {
             isDaemon = true
-        start()
+            start()
         }
         val one = locker("deadlock-one", a, b)
         val two = locker("deadlock-two", b, a)

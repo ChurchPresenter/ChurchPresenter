@@ -461,10 +461,10 @@ class StockMediaClientTest {
 
         val outcome = runBlocking {
             StockMediaClient.download(
-            item(id = "77", source = pixabay, isVideo = true, url = "https://v/hd.mp4"),
-            http = http,
-            downloadDir = downloadDir,
-        )
+                item(id = "77", source = pixabay, isVideo = true, url = "https://v/hd.mp4"),
+                http = http,
+                downloadDir = downloadDir,
+            )
         }
 
         assertEquals(

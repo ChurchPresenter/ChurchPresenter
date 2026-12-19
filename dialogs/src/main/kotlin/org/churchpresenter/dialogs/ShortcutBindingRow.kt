@@ -343,50 +343,50 @@ private fun KeycapBinding(
     }
 
     Tooltip(stringResource(Res.string.shortcut_rebind_hint)) {
-    Row(
-        modifier = modifier
-            .heightIn(min = 30.dp)
-            .border(1.dp, outline.copy(alpha = 0.45f), CHIP_SHAPE)
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                onClick = onClick,
-            )
-            .padding(horizontal = 7.dp, vertical = 4.dp)
-            .semantics { contentDescription = label },
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (chords.isEmpty()) {
-            Text(
-                text = stringResource(Res.string.shortcut_unbound),
-                style = AppTheme.typography.captionStrong,
-                color = colors.onSurfaceVariant,
-                maxLines = 1,
-            )
-        }
-        chords.forEachIndexed { index, chord ->
-            if (index > 0) {
+        Row(
+            modifier = modifier
+                .heightIn(min = 30.dp)
+                .border(1.dp, outline.copy(alpha = 0.45f), CHIP_SHAPE)
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onClick,
+                )
+                .padding(horizontal = 7.dp, vertical = 4.dp)
+                .semantics { contentDescription = label },
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (chords.isEmpty()) {
                 Text(
-                    text = CAP_GROUP_SEPARATOR,
-                    style = AppTheme.typography.captionSmall,
-                    color = colors.onSurfaceVariant.copy(alpha = 0.6f),
+                    text = stringResource(Res.string.shortcut_unbound),
+                    style = AppTheme.typography.captionStrong,
+                    color = colors.onSurfaceVariant,
+                    maxLines = 1,
                 )
             }
-            // Built with a loop rather than a mapped list: keyCaps() reads string resources and so
-            // has to be called from a composable context.
-            chord.keyCaps().forEachIndexed { part, cap ->
-                if (part > 0) {
+            chords.forEachIndexed { index, chord ->
+                if (index > 0) {
                     Text(
-                        text = "+",
+                        text = CAP_GROUP_SEPARATOR,
                         style = AppTheme.typography.captionSmall,
                         color = colors.onSurfaceVariant.copy(alpha = 0.6f),
                     )
                 }
-                Keycap(text = cap, background = background, outline = outline, content = content)
+                // Built with a loop rather than a mapped list: keyCaps() reads string resources and so
+                // has to be called from a composable context.
+                chord.keyCaps().forEachIndexed { part, cap ->
+                    if (part > 0) {
+                        Text(
+                            text = "+",
+                            style = AppTheme.typography.captionSmall,
+                            color = colors.onSurfaceVariant.copy(alpha = 0.6f),
+                        )
+                    }
+                    Keycap(text = cap, background = background, outline = outline, content = content)
+                }
             }
         }
-    }
     }
 }
 

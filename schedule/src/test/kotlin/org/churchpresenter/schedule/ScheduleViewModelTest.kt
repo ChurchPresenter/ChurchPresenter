@@ -309,7 +309,7 @@ class ScheduleViewModelTest {
         var undos = 0
         while (vm.canUndo) {
             vm.undo()
-        undos++
+            undos++
         }
         assertEquals(50, undos, "undo depth should stop at the 50-snapshot cap")
         assertEquals(10, vm.scheduleItems.size, "the 10 oldest adds fall out of history and stay applied")

@@ -224,7 +224,7 @@ class SongSecondVoiceTest {
         id = id,
         name = id,
         displayMode =
-            if (lowerThird) Constants.DISPLAY_MODE_LOWER_THIRD_HORIZONTAL else Constants.DISPLAY_MODE_FULLSCREEN,
+        if (lowerThird) Constants.DISPLAY_MODE_LOWER_THIRD_HORIZONTAL else Constants.DISPLAY_MODE_FULLSCREEN,
     )
 
     @Test

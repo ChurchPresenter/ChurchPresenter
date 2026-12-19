@@ -336,49 +336,49 @@ internal fun SidebarButtons(
 ) {
     // Wraps rather than clips: the panel is resizable.
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        TooltipIconButton(
-            painter = rememberVectorPainter(Icons.Default.Monitor),
-            text = stringResource(Res.string.tooltip_toggle_displays),
-            onClick = { presenterManager.togglePresenterWindow() },
-            modifier = Modifier.guideTarget(GuideTargets.TOGGLE_OUTPUTS),
-            tone = if (presenterManager.showPresenterWindow.value) IconTone.Accent else IconTone.Dimmed,
-        )
-        TooltipIconButton(
-            painter = painterResource(IconRes.drawable.ic_close),
-            text = stringResource(Res.string.tooltip_clear_display),
-            onClick = onClearDisplay,
-            modifier = Modifier.guideTarget(GuideTargets.CLEAR_OUTPUT),
-            tone = IconTone.Critical,
-        )
-        PreviewSettingsButton(appSettings.projectionSettings, onEditPreviewLayout) { updated ->
-            onSettingsChange { s -> s.copy(projectionSettings = updated) }
-        }
-        ClearTextButton(presenterManager)
-        ClearLayersButton(presenterManager, appSettings, showControl.devMode, onSettingsChange)
-        MacrosButton(showControl)
-        if (appSettings.projectionSettings.showsProfileSetsButton()) {
-            ProfileSetsButton(appSettings.projectionSettings) { updated ->
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            TooltipIconButton(
+                painter = rememberVectorPainter(Icons.Default.Monitor),
+                text = stringResource(Res.string.tooltip_toggle_displays),
+                onClick = { presenterManager.togglePresenterWindow() },
+                modifier = Modifier.guideTarget(GuideTargets.TOGGLE_OUTPUTS),
+                tone = if (presenterManager.showPresenterWindow.value) IconTone.Accent else IconTone.Dimmed,
+            )
+            TooltipIconButton(
+                painter = painterResource(IconRes.drawable.ic_close),
+                text = stringResource(Res.string.tooltip_clear_display),
+                onClick = onClearDisplay,
+                modifier = Modifier.guideTarget(GuideTargets.CLEAR_OUTPUT),
+                tone = IconTone.Critical,
+            )
+            PreviewSettingsButton(appSettings.projectionSettings, onEditPreviewLayout) { updated ->
                 onSettingsChange { s -> s.copy(projectionSettings = updated) }
             }
-        }
-    }
-    if (showControl.devMode) {
-        DevModeBox {
-            LiveToolStrip {
-                MessageButton(presenterManager, appSettings, onSettingsChange)
-                PropsButton(presenterManager, appSettings, onSettingsChange)
-                LiveToolDivider()
-                PreviewModeToggle(appSettings.projectionSettings.previewModeEnabled) { on ->
-                    onSettingsChange { it.withPreviewMode(on) }
+            ClearTextButton(presenterManager)
+            ClearLayersButton(presenterManager, appSettings, showControl.devMode, onSettingsChange)
+            MacrosButton(showControl)
+            if (appSettings.projectionSettings.showsProfileSetsButton()) {
+                ProfileSetsButton(appSettings.projectionSettings) { updated ->
+                    onSettingsChange { s -> s.copy(projectionSettings = updated) }
                 }
             }
-            if (appSettings.projectionSettings.previewModeEnabled) PreviewTakeButton(presenterManager)
         }
-    }
+        if (showControl.devMode) {
+            DevModeBox {
+                LiveToolStrip {
+                    MessageButton(presenterManager, appSettings, onSettingsChange)
+                    PropsButton(presenterManager, appSettings, onSettingsChange)
+                    LiveToolDivider()
+                    PreviewModeToggle(appSettings.projectionSettings.previewModeEnabled) { on ->
+                        onSettingsChange { it.withPreviewMode(on) }
+                    }
+                }
+                if (appSettings.projectionSettings.previewModeEnabled) PreviewTakeButton(presenterManager)
+            }
+        }
     }
 }
 
@@ -488,15 +488,15 @@ private fun ClearLayersButton(
                 onAir = presenterManager.program.value.keys,
                 onClearGroup = {
                     menuOpen = false
-                presenterManager.clearGroup(it)
+                    presenterManager.clearGroup(it)
                 },
                 onClearLayer = {
                     menuOpen = false
-                presenterManager.clearLayer(it)
+                    presenterManager.clearLayer(it)
                 },
                 onEdit = {
                     menuOpen = false
-                editing = true
+                    editing = true
                 },
                 layers = layers,
             )

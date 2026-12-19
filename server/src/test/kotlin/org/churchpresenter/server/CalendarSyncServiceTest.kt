@@ -84,7 +84,7 @@ class CalendarSyncServiceTest {
                 )
                 path == "state" -> {
                     rev += 1
-                RelayReply(200, """{"rev":$rev}""")
+                    RelayReply(200, """{"rev":$rev}""")
                 }
                 path.startsWith("devices/") && method == "PUT" -> {
                     enrolled[path.removePrefix("devices/")] = body.orEmpty()
@@ -114,7 +114,7 @@ class CalendarSyncServiceTest {
         settings = { settings },
         saveSettings = {
             settings = it
-        saved += it
+            saved += it
         },
         transport = relay,
         typicalSeconds = { 270 },

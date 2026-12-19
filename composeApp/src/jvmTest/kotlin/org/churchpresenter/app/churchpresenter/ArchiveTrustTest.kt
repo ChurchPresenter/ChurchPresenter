@@ -181,7 +181,7 @@ class ArchiveTrustTest {
         val made = ProcessBuilder("cmd.exe", "/d", "/c", "mklink", "/J", link.path, real.path)
             .redirectErrorStream(true).start().apply {
                 outputStream.close()
-            inputStream.readBytes()
+                inputStream.readBytes()
             }.waitFor()
         assumeTrue(made == 0)
 

@@ -246,9 +246,9 @@ class BibleCatalogBrowserContentTest {
     @Test
     fun `a network error shows its own message and a retry button`() =
         dialog(catalogOutcome = BibleCatalogOutcome.NetworkError) { _, _ ->
-        onNodeWithText("Couldn't reach the Bible archive — check your connection").assertExists()
-        onNodeWithText("Retry").assertExists()
-    }
+            onNodeWithText("Couldn't reach the Bible archive — check your connection").assertExists()
+            onNodeWithText("Retry").assertExists()
+        }
 
     @Test
     fun `a listed module shows its name and a Download button`() = dialog(
@@ -262,9 +262,9 @@ class BibleCatalogBrowserContentTest {
     fun `searching filters the module list by name`() = dialog(
         catalogOutcome = BibleCatalogOutcome.Success(
             listOf(
-            module(),
-            module(identifier = "KJV", displayName = "King James Version", fileStem = "ENG_KJV"),
-        ),
+                module(),
+                module(identifier = "KJV", displayName = "King James Version", fileStem = "ENG_KJV"),
+            ),
         ),
     ) { _, _ ->
         onAllNodes(hasSetTextAction()).onLast().performTextInput("King James")
@@ -347,11 +347,11 @@ class BibleCatalogBrowserContentTest {
             catalogOutcome = BibleCatalogOutcome.Success(
                 listOf(
                     module(
-                    identifier = "ZEF",
-                    displayName = "Zefania Sample",
-                    fileStem = "ENG_ZEF",
-                    sourceId = BibleSourceId.ZEFANIA,
-                ),
+                        identifier = "ZEF",
+                        displayName = "Zefania Sample",
+                        fileStem = "ENG_ZEF",
+                        sourceId = BibleSourceId.ZEFANIA,
+                    ),
                 ),
             ),
         )
@@ -416,8 +416,8 @@ class BibleCatalogBrowserContentTest {
     @Test
     fun `a rate-limited catalogue shows its own message`() =
         dialog(catalogOutcome = BibleCatalogOutcome.RateLimited(null)) { _, _ ->
-        onNodeWithText("GitHub is limiting requests right now. Please try again in a few minutes.").assertExists()
-    }
+            onNodeWithText("GitHub is limiting requests right now. Please try again in a few minutes.").assertExists()
+        }
 
     @Test
     fun `a stale catalogue shows the offline notice`() = dialog(
@@ -431,9 +431,9 @@ class BibleCatalogBrowserContentTest {
         catalogOutcome = BibleCatalogOutcome.Success(
             listOf(
                 module(
-            copyright = "Public Domain",
-            sizeBytes = 2L * 1024 * 1024,
-        ),
+                    copyright = "Public Domain",
+                    sizeBytes = 2L * 1024 * 1024,
+                ),
             ),
         ),
     ) { _, _ ->
@@ -509,13 +509,13 @@ class BibleCatalogBrowserContentTest {
     @Test
     fun `the language dropdown lists every language until something is typed`() =
         dialog(catalogOutcome = twoLanguages) { _, _ ->
-        openLanguageMenu()
+            openLanguageMenu()
 
-        // Focus clears the field, so the menu opens on the whole list rather than on the one row
-        // the current pick happens to match.
-        onNode(hasTextExactly("English · ENG (1)") and hasClickAction()).assertExists()
-        onNode(hasTextExactly("Spanish · SPA (1)") and hasClickAction()).assertExists()
-    }
+            // Focus clears the field, so the menu opens on the whole list rather than on the one row
+            // the current pick happens to match.
+            onNode(hasTextExactly("English · ENG (1)") and hasClickAction()).assertExists()
+            onNode(hasTextExactly("Spanish · SPA (1)") and hasClickAction()).assertExists()
+        }
 
     @Test
     fun `typing the English name narrows the language dropdown`() = dialog(catalogOutcome = twoLanguages) { _, _ ->
@@ -529,12 +529,12 @@ class BibleCatalogBrowserContentTest {
     @Test
     fun `typing the language code narrows the dropdown just as the name does`() =
         dialog(catalogOutcome = twoLanguages) { _, _ ->
-        openLanguageMenu().performTextInput("spa")
-        waitForIdle()
+            openLanguageMenu().performTextInput("spa")
+            waitForIdle()
 
-        onNode(hasTextExactly("Spanish · SPA (1)") and hasClickAction()).assertExists()
-        onNode(hasTextExactly("English · ENG (1)") and hasClickAction()).assertDoesNotExist()
-    }
+            onNode(hasTextExactly("Spanish · SPA (1)") and hasClickAction()).assertExists()
+            onNode(hasTextExactly("English · ENG (1)") and hasClickAction()).assertDoesNotExist()
+        }
 
     @Test
     fun `typing into the language field replaces the current pick rather than editing it`() = dialog(
@@ -627,12 +627,12 @@ class BibleCatalogBrowserContentTest {
         catalogOutcome = BibleCatalogOutcome.Success(
             listOf(
                 module(
-                identifier = "CSP",
-                displayName = "Cesky",
-                language = "CZE",
-                languageName = "",
-                fileStem = "CZE_CSP",
-            ),
+                    identifier = "CSP",
+                    displayName = "Cesky",
+                    language = "CZE",
+                    languageName = "",
+                    fileStem = "CZE_CSP",
+                ),
             ),
         ),
     ) { _, _ ->

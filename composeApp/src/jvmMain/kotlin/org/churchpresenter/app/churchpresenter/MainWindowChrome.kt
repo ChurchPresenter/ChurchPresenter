@@ -387,12 +387,12 @@ private fun MainWindowScope.instanceLinkBridge(
         connectionStatus = instanceLinkViewModel.connectionStatus.collectAsState().value,
         nextRetryAtMs = instanceLinkViewModel.nextRetryAtMs.collectAsState().value,
         bibleUpdatedSignal =
-            instanceLinkViewModel.bibleUpdatedSignal.collectAsState().value,
+        instanceLinkViewModel.bibleUpdatedSignal.collectAsState().value,
         secondaryBibleUpdatedSignal =
-            instanceLinkViewModel.secondaryBibleUpdatedSignal.collectAsState().value,
+        instanceLinkViewModel.secondaryBibleUpdatedSignal.collectAsState().value,
         followingHost = appSettings.instanceLink.primaryHost,
         followerCount =
-            companionServer.connectedInstanceLinkFollowers.collectAsState().value.size,
+        companionServer.connectedInstanceLinkFollowers.collectAsState().value.size,
         onConnect = {
             val link = appSettings.instanceLink
             setInstanceLinkEnabled(true)

@@ -135,26 +135,26 @@ object SharedBrowserFrameCache {
                     cdp.sendAsync(
                         "Emulation.setDefaultBackgroundColorOverride",
                         buildJsonObject {
-                        put(
-                            "color",
-                            buildJsonObject {
-                            put("r", 0)
-                            put("g", 0)
-                            put("b", 0)
-                            put("a", 0)
+                            put(
+                                "color",
+                                buildJsonObject {
+                                    put("r", 0)
+                                    put("g", 0)
+                                    put("b", 0)
+                                    put("a", 0)
+                                },
+                            )
                         },
-                        )
-                    },
                     )
                     cdp.sendAsync(
                         "Runtime.evaluate",
                         buildJsonObject {
-                        put(
-                            "expression",
-                            "document.documentElement.style.background='transparent';" +
-                                "document.body.style.background='transparent';",
-                        )
-                    },
+                            put(
+                                "expression",
+                                "document.documentElement.style.background='transparent';" +
+                                    "document.body.style.background='transparent';",
+                            )
+                        },
                     )
                 } else {
                     // Reset to default (opaque white) background
@@ -162,11 +162,11 @@ object SharedBrowserFrameCache {
                     cdp.sendAsync(
                         "Runtime.evaluate",
                         buildJsonObject {
-                        put(
-                            "expression",
-                            "document.documentElement.style.background='';document.body.style.background='';",
-                        )
-                    },
+                            put(
+                                "expression",
+                                "document.documentElement.style.background='';document.body.style.background='';",
+                            )
+                        },
                     )
                 }
             } catch (_: Exception) {}
@@ -178,7 +178,7 @@ object SharedBrowserFrameCache {
         val entry = synchronized(this) { entries[sourceId] } ?: return
         entry.captureIntervalMs = (
             MILLIS_PER_SECOND / fps.coerceIn(MIN_FPS, MAX_FPS)
-        ).coerceAtLeast(MIN_CAPTURE_INTERVAL_MS)
+            ).coerceAtLeast(MIN_CAPTURE_INTERVAL_MS)
     }
 
     /** Get the current URL flow for a source (for properties panel display). */
@@ -201,24 +201,25 @@ object SharedBrowserFrameCache {
                     cdp.sendAsync(
                         "Runtime.evaluate",
                         buildJsonObject {
-                        put(
-                            "expression",
-                            "document.documentElement.style.background='transparent';" +
-                                "document.body.style.background='transparent';",
-                        )
-                    },
+                            put(
+                                "expression",
+                                "document.documentElement.style.background='transparent';" +
+                                    "document.body.style.background='transparent';",
+                            )
+                        },
                     )
                 }
                 if (customCss.isNotBlank()) {
                     cdp.sendAsync(
                         "Runtime.evaluate",
                         buildJsonObject {
-                        put(
-                            "expression",
-                            "var s=document.createElement('style');" +
-                                "s.textContent='${escapeForJsStringLiteral(customCss)}';document.head.appendChild(s);",
-                        )
-                    },
+                            put(
+                                "expression",
+                                "var s=document.createElement('style');" +
+                                    "s.textContent='${escapeForJsStringLiteral(customCss)}';" +
+                                    "document.head.appendChild(s);",
+                            )
+                        },
                     )
                 }
             } catch (_: Exception) {}
@@ -321,7 +322,7 @@ object SharedBrowserFrameCache {
     internal suspend fun runCaptureLoop(entry: CacheEntry, cdp: CdpConnection, fps: Int) {
         entry.captureIntervalMs = (
             MILLIS_PER_SECOND / fps.coerceIn(MIN_FPS, MAX_FPS)
-        ).coerceAtLeast(MIN_STARTUP_CAPTURE_INTERVAL_MS)
+            ).coerceAtLeast(MIN_STARTUP_CAPTURE_INTERVAL_MS)
         Log.info("BrowserSource", "Starting capture loop at ${fps}fps")
 
         var frameCount = 0

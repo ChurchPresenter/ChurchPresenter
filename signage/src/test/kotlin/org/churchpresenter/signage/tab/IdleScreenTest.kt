@@ -139,11 +139,11 @@ class IdleScreenTest {
     @Test
     fun `with nothing to play the dialog says what to add, and cannot save a playlist`() =
         runComposeUiTest {
-        dialog(offered = emptyList())
-        pick("Show this page", "Play a playlist")
-        onNodeWithText("Add a folder, picture or video to the list first.").assertExists()
-        onNodeWithText("Save").assertIsNotEnabled()
-    }
+            dialog(offered = emptyList())
+            pick("Show this page", "Play a playlist")
+            onNodeWithText("Add a folder, picture or video to the list first.").assertExists()
+            onNodeWithText("Save").assertIsNotEnabled()
+        }
 
     @Test
     fun `a page drawn on the TV keeps no idle screen`() = runComposeUiTest {

@@ -35,7 +35,7 @@ class EasyWorship7LibraryTest {
             }
             c.prepareStatement(
                 "INSERT INTO song (rowid, title, author, copyright, reference_number, vendor_id) " +
-                "VALUES (?, ?, 'Author', 'Public Domain', ?, ?)",
+                    "VALUES (?, ?, 'Author', 'Public Domain', ?, ?)",
             ).use { st ->
                 songs.forEachIndexed { i, (title, vendor, reference) ->
                     st.setInt(1, i + 1)

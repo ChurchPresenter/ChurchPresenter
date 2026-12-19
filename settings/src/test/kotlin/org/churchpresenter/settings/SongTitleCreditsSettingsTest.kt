@@ -12,7 +12,7 @@ class SongTitleCreditsSettingsTest {
 
     private val json = Json {
         ignoreUnknownKeys = true
-    encodeDefaults = false
+        encodeDefaults = false
     }
 
     @Test

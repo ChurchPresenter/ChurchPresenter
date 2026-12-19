@@ -76,7 +76,7 @@ class CaptionTextRenderTest {
         assertEquals(
             listOf("Grace and peace"),
             onAllNodes(hasText("Grace", substring = true)).fetchSemanticsNodes()
-            .map { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString("") { it.text } },
+                .map { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString("") { it.text } },
         )
     }
 
@@ -98,7 +98,7 @@ class CaptionTextRenderTest {
         assertEquals(
             listOf("Amen"),
             onAllNodes(hasText("Amen")).fetchSemanticsNodes()
-            .map { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString("") { it.text } },
+                .map { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString("") { it.text } },
         )
     }
 

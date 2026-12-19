@@ -312,7 +312,7 @@ internal fun LowerThirdTabScope.LowerThirdAtemEffects() {
         val errored = remoteUpload
         if (errored?.error != null) {
             delay(LOWER_THIRD_UPLOAD_ERROR_DISPLAY_MS)
-        AtemUploadStatus.clear(errored.id)
+            AtemUploadStatus.clear(errored.id)
         }
     }
 
@@ -357,9 +357,9 @@ internal fun LowerThirdTabScope.LowerThirdSelectionEffects() {
     LaunchedEffect(composition) { if (composition != null) isCompositionLoading = false }
     LaunchedEffect(jsonContent) {
         if (jsonContent.isNotBlank()) {
-        delay(LOWER_THIRD_COMPOSITION_LOAD_SETTLE_MS)
-        isCompositionLoading = false
-    }
+            delay(LOWER_THIRD_COMPOSITION_LOAD_SETTLE_MS)
+            isCompositionLoading = false
+        }
     }
 
     // Reset when file changes

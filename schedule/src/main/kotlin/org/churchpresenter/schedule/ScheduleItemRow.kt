@@ -404,40 +404,40 @@ internal fun BoxScope.ScheduleRowHoverActions(
     onEditActions: () -> Unit = {},
     onMarkNotDone: (() -> Unit)? = null,
 ) {
-Row(
-    modifier = Modifier
-        .align(Alignment.CenterEnd)
-        .testTag(SCHEDULE_ROW_ACTIONS_TAG)
-        .fillMaxHeight()
-        .alpha(alpha)
-        .background(
-            Brush.horizontalGradient(
-                0f to Color.Transparent,
-                GRADIENT_MIDPOINT to cardBg.copy(alpha = 0.82f),
-                1f to cardBg.copy(alpha = 0.82f),
+    Row(
+        modifier = Modifier
+            .align(Alignment.CenterEnd)
+            .testTag(SCHEDULE_ROW_ACTIONS_TAG)
+            .fillMaxHeight()
+            .alpha(alpha)
+            .background(
+                Brush.horizontalGradient(
+                    0f to Color.Transparent,
+                    GRADIENT_MIDPOINT to cardBg.copy(alpha = 0.82f),
+                    1f to cardBg.copy(alpha = 0.82f),
+                ),
+            )
+            .padding(start = 20.dp)
+            .finalPassCombinedClickable(
+                onClick = { onSelect() },
+                onDoubleClick = if (!isSection) { { onPresent() } } else null,
             ),
+        horizontalArrangement = Arrangement.spacedBy(1.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        ScheduleRowActionButtons(
+            isSection = isSection,
+            removeFirst = false,
+            onMoveUp = onMoveUp,
+            onMoveDown = onMoveDown,
+            onToggleNote = onToggleNote,
+            onRemove = onRemove,
+            onPresent = onPresent,
+            onEditLabel = onEditLabel,
+            onEditActions = onEditActions,
+            onMarkNotDone = onMarkNotDone,
         )
-        .padding(start = 20.dp)
-        .finalPassCombinedClickable(
-            onClick = { onSelect() },
-            onDoubleClick = if (!isSection) { { onPresent() } } else null,
-        ),
-    horizontalArrangement = Arrangement.spacedBy(1.dp),
-    verticalAlignment = Alignment.CenterVertically,
-) {
-    ScheduleRowActionButtons(
-        isSection = isSection,
-        removeFirst = false,
-        onMoveUp = onMoveUp,
-        onMoveDown = onMoveDown,
-        onToggleNote = onToggleNote,
-        onRemove = onRemove,
-        onPresent = onPresent,
-        onEditLabel = onEditLabel,
-        onEditActions = onEditActions,
-        onMarkNotDone = onMarkNotDone,
-    )
-}
+    }
 }
 
 @Composable

@@ -85,8 +85,8 @@ private fun SongLook.songFitFrame(maxWidth: Dp, maxHeight: Dp, scaleFactor: Floa
     val referenceBoxWidth = maxWidth.value / scaleFactor
     val referenceBoxHeight = maxHeight.value / scaleFactor
     val fullWidth = referenceBoxWidth.toInt() - appSettings.projectionSettings.windowLeft -
-            appSettings.projectionSettings.windowRight -
-            appSettings.songSettings.marginLeft - appSettings.songSettings.marginRight
+        appSettings.projectionSettings.windowRight -
+        appSettings.songSettings.marginLeft - appSettings.songSettings.marginRight
     // Side by side, each language gets a column; the fit has to hold in the narrowest
     // of them, which with equal weights is every one of them. A 2x2 grid's columns are
     // narrower still, but only ever two of them regardless of how many languages fill it.
@@ -98,12 +98,12 @@ private fun SongLook.songFitFrame(maxWidth: Dp, maxHeight: Dp, scaleFactor: Floa
     }
     val fullHeight = if (isLowerThird) {
         (referenceBoxHeight * appSettings.songSettings.lowerThirdHeightPercent / 100).toInt() -
-                appSettings.projectionSettings.windowTop - appSettings.projectionSettings.windowBottom -
-                appSettings.songSettings.marginTop - appSettings.songSettings.marginBottom
+            appSettings.projectionSettings.windowTop - appSettings.projectionSettings.windowBottom -
+            appSettings.songSettings.marginTop - appSettings.songSettings.marginBottom
     } else {
         referenceBoxHeight.toInt() - appSettings.projectionSettings.windowTop -
-                appSettings.projectionSettings.windowBottom -
-                appSettings.songSettings.marginTop - appSettings.songSettings.marginBottom
+            appSettings.projectionSettings.windowBottom -
+            appSettings.songSettings.marginTop - appSettings.songSettings.marginBottom
     }
     // Stacked, each language gets a band of the height on the same reasoning.
     val refHeight = when {
@@ -193,14 +193,14 @@ private fun SongLook.reservedFitHeight(
     sectionLabelToReserve(fitLabel, allLyricSections, isLowerThird)
         ?.takeUnless { ss.isBoxed(SongStyleElement.SECTION_LABEL, isLowerThird) }
         ?.let { longestLabel ->
-        val labelProfile = ss.elementStyle(SongStyleElement.SECTION_LABEL, songTarget)
-        val labelStyle = TextStyle(
-            fontSize = labelProfile.fontSize.sp,
-            fontFamily = systemFontFamilyOrDefault(labelProfile.fontType),
-        )
-        reserved += autoFitTextMeasurer
-            .measure(longestLabel, labelStyle, density = referenceDensity).size.height
-    }
+            val labelProfile = ss.elementStyle(SongStyleElement.SECTION_LABEL, songTarget)
+            val labelStyle = TextStyle(
+                fontSize = labelProfile.fontSize.sp,
+                fontFamily = systemFontFamilyOrDefault(labelProfile.fontType),
+            )
+            reserved += autoFitTextMeasurer
+                .measure(longestLabel, labelStyle, density = referenceDensity).size.height
+        }
     // The fixed dp gaps the real layout draws that a section's own measured lines don't
     // account for: the spacer before the look-ahead line (`LookAheadSpacer`, drawn once
     // per language block) and the gaps between stacked-language blocks (`grid2x2`'s row
@@ -333,7 +333,7 @@ private fun SongLook.fitSections(
     )
     // Each language on its own: its own lines, in its own font, in the same room.
     val perLanguage = if (ss.layoutExtras.fitLanguagesSeparately && drawnLanguages > 1) {
-                activeLanguages.associateWith { language ->
+        activeLanguages.associateWith { language ->
             val look = ss.elementStyle(SongStyleElement.LYRICS, songTarget, lookOf(language))
             val letterEm = spacingEm(look.letterSpacing, look.fontSize)
             val wordEm = spacingEm(look.wordSpacing, look.fontSize)

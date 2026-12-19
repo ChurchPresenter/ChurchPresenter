@@ -133,21 +133,21 @@ internal fun BibleTabScope.BibleSplitLiveEffects(viewModel: BibleViewModel) {
             )
             bibleOutput?.let {
                 if (it.bibleHold.value) {
-                it.setBibleHold(false)
-                onInstanceLinkSendBibleHold?.invoke(false)
-            }
+                    it.setBibleHold(false)
+                    onInstanceLinkSendBibleHold?.invoke(false)
+                }
             }
             onPresenting(Presenting.BIBLE)
             if (!liveNavPageStep) {
                 viewModel.logLiveReference(
                     LiveReference(
-                    displayBookIndex = viewModel.selectedBookIndex.value,
-                    chapter = primary.chapter,
-                    verseStart = primary.verseNumber,
-                    verseEnd = null,
-                    source = "manual",
-                    autoFollow = viewModel.autoFollowEnabled.value,
-                ),
+                        displayBookIndex = viewModel.selectedBookIndex.value,
+                        chapter = primary.chapter,
+                        verseStart = primary.verseNumber,
+                        verseEnd = null,
+                        source = "manual",
+                        autoFollow = viewModel.autoFollowEnabled.value,
+                    ),
                 )
             }
         }
@@ -178,7 +178,7 @@ internal fun BibleTabScope.BibleSelectionEffects(viewModel: BibleViewModel) {
         when (bibleListFollow.also { bibleListFollow = BibleListFollow.NONE }) {
             BibleListFollow.GO_LIVE -> {
                 goLiveWithHistory(viewModel, source = "bible_list")
-            return@LaunchedEffect
+                return@LaunchedEffect
             }
             BibleListFollow.HOLD -> return@LaunchedEffect
             BibleListFollow.NONE -> Unit
@@ -207,13 +207,13 @@ internal fun BibleTabScope.BibleSelectionEffects(viewModel: BibleViewModel) {
                     val primary = selectedVerses.first()
                     viewModel.logLiveReference(
                         LiveReference(
-                        displayBookIndex = viewModel.selectedBookIndex.value,
-                        chapter = primary.chapter,
-                        verseStart = primary.verseNumber,
-                        verseEnd = null,
-                        source = "manual",
-                        autoFollow = viewModel.autoFollowEnabled.value,
-                    ),
+                            displayBookIndex = viewModel.selectedBookIndex.value,
+                            chapter = primary.chapter,
+                            verseStart = primary.verseNumber,
+                            verseEnd = null,
+                            source = "manual",
+                            autoFollow = viewModel.autoFollowEnabled.value,
+                        ),
                     )
                 }
             }

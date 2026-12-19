@@ -810,11 +810,11 @@ class MediaViewModelTest {
         val folder = createTempDirectory().toFile().apply { deleteOnExit() }
         val video = File(folder, "sermon.mp4").apply {
             writeText("x")
-        deleteOnExit()
+            deleteOnExit()
         }
         File(folder, "sermon.srt").apply {
             writeText(CUE_TEXT)
-        deleteOnExit()
+            deleteOnExit()
         }
         val vm = MediaViewModel { url, apply -> apply(readSiblingSubtitles(url)) }
 
@@ -828,15 +828,15 @@ class MediaViewModelTest {
         val folder = createTempDirectory().toFile().apply { deleteOnExit() }
         val video = File(folder, "sermon.mp4").apply {
             writeText("x")
-        deleteOnExit()
+            deleteOnExit()
         }
         File(folder, "sermon.es.srt").apply {
             writeText(CUE_TEXT)
-        deleteOnExit()
+            deleteOnExit()
         }
         File(folder, "sermon.en.srt").apply {
             writeText(CUE_TEXT)
-        deleteOnExit()
+            deleteOnExit()
         }
         val vm = MediaViewModel { url, apply -> apply(readSiblingSubtitles(url)) }
 
@@ -850,11 +850,11 @@ class MediaViewModelTest {
         val folder = createTempDirectory().toFile().apply { deleteOnExit() }
         val video = File(folder, "sermon.mp4").apply {
             writeText("x")
-        deleteOnExit()
+            deleteOnExit()
         }
         File(folder, "sermon.srt").apply {
             writeText(CUE_TEXT)
-        deleteOnExit()
+            deleteOnExit()
         }
         val pending = mutableListOf<() -> Unit>()
         val vm = MediaViewModel { url, apply -> pending += { apply(readSiblingSubtitles(url)) } }
@@ -871,16 +871,16 @@ class MediaViewModelTest {
         val folder = createTempDirectory().toFile().apply { deleteOnExit() }
         val video = File(folder, "sermon.mp4").apply {
             writeText("x")
-        deleteOnExit()
+            deleteOnExit()
         }
         File(folder, "announcements.srt").apply {
             writeText(CUE_TEXT)
-        deleteOnExit()
+            deleteOnExit()
         }
         // Two dotted parts past the stem is somebody else's naming scheme, not a language tag.
         File(folder, "sermon.en.draft.srt").apply {
             writeText(CUE_TEXT)
-        deleteOnExit()
+            deleteOnExit()
         }
         val vm = MediaViewModel()
 

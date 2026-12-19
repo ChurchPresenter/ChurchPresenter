@@ -213,16 +213,16 @@ class OBSWebSocketManager {
             try {
                 sess.send(
                     buildJsonObject {
-                    put("op", OP_REQUEST)
-                    put(
-                        "d",
-                        buildJsonObject {
-                        put("requestType", type)
-                        put("requestId", UUID.randomUUID().toString())
-                        data?.let { put("requestData", it) }
-                    },
-                    )
-                }.toString(),
+                        put("op", OP_REQUEST)
+                        put(
+                            "d",
+                            buildJsonObject {
+                                put("requestType", type)
+                                put("requestId", UUID.randomUUID().toString())
+                                data?.let { put("requestData", it) }
+                            },
+                        )
+                    }.toString(),
                 )
             } catch (_: Exception) { }
         }
@@ -234,19 +234,19 @@ class OBSWebSocketManager {
             put(
                 "d",
                 buildJsonObject {
-                put("rpcVersion", 1)
-                if (helloData["authentication"] != null && password.isNotEmpty()) {
-                    val auth = helloData["authentication"]!!.jsonObject
-                    put(
-                        "authentication",
-                        computeAuth(
-                        password,
-                        auth["salt"]!!.jsonPrimitive.content,
-                        auth["challenge"]!!.jsonPrimitive.content,
-                    ),
-                    )
-                }
-            },
+                    put("rpcVersion", 1)
+                    if (helloData["authentication"] != null && password.isNotEmpty()) {
+                        val auth = helloData["authentication"]!!.jsonObject
+                        put(
+                            "authentication",
+                            computeAuth(
+                                password,
+                                auth["salt"]!!.jsonPrimitive.content,
+                                auth["challenge"]!!.jsonPrimitive.content,
+                            ),
+                        )
+                    }
+                },
             )
         }.toString()
     }

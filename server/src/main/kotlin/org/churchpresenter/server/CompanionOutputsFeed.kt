@@ -21,12 +21,12 @@ import org.churchpresenter.settings.utils.Constants
 fun CompanionServer.broadcastMediaState(state: MediaPlaybackState) = with(state) {
     broadcast(
         WebSocketMessage(
-        type = Constants.WS_EVENT_MEDIA_STATE_CHANGED,
-        payload = """{"isLive":$isLive,"isLoaded":$isLoaded,"isPlaying":$isPlaying,""" +
-            """"title":"${jsonEscape(title)}","positionMs":$positionMs,"durationMs":$durationMs,""" +
-            """"volume":$volume,"muted":$muted,"mediaType":"${jsonEscape(mediaType)}",""" +
-            """"source":"${jsonEscape(source)}"}""",
-    ),
+            type = Constants.WS_EVENT_MEDIA_STATE_CHANGED,
+            payload = """{"isLive":$isLive,"isLoaded":$isLoaded,"isPlaying":$isPlaying,""" +
+                """"title":"${jsonEscape(title)}","positionMs":$positionMs,"durationMs":$durationMs,""" +
+                """"volume":$volume,"muted":$muted,"mediaType":"${jsonEscape(mediaType)}",""" +
+                """"source":"${jsonEscape(source)}"}""",
+        ),
     )
 }
 

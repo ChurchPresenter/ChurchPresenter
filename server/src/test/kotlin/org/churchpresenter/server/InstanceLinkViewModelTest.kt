@@ -53,12 +53,12 @@ class InstanceLinkViewModelTest {
         every { anyConstructed<InstanceLinkClient>().sendProject(any()) } returns Unit
         every {
             anyConstructed<InstanceLinkClient>().sendSelectBibleVerse(
-            any(),
-            any(),
-            any(),
-            any(),
-            any(),
-        )
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+            )
         } returns Unit
         every { anyConstructed<InstanceLinkClient>().sendSelectPicture(any(), any(), any()) } returns Unit
         every { anyConstructed<InstanceLinkClient>().sendSelectSongSection(any(), any(), any()) } returns Unit
@@ -444,12 +444,12 @@ class InstanceLinkViewModelTest {
 
         verify(exactly = 1) {
             anyConstructed<InstanceLinkClient>().connect(
-            "10.0.0.9",
-            8765,
-            "secret",
-            "follower-1",
-            3_000L,
-        )
+                "10.0.0.9",
+                8765,
+                "secret",
+                "follower-1",
+                3_000L,
+            )
         }
         verify(exactly = 1) { anyConstructed<InstanceLinkClient>().disconnect() }
     }
@@ -504,12 +504,12 @@ class InstanceLinkViewModelTest {
 
         verify(exactly = 1) {
             anyConstructed<InstanceLinkClient>().sendSelectBibleVerse(
-            "John",
-            3,
-            16,
-            "For God so loved the world",
-            "16-18",
-        )
+                "John",
+                3,
+                16,
+                "For God so loved the world",
+                "16-18",
+            )
         }
         verify(exactly = 1) { anyConstructed<InstanceLinkClient>().sendSelectPicture("folder-1", 4, "photo.jpg") }
         verify(exactly = 1) { anyConstructed<InstanceLinkClient>().sendSelectSlide("deck-1", 2) }
@@ -538,8 +538,8 @@ class InstanceLinkViewModelTest {
         val vm = vm()
         every {
             anyConstructed<InstanceLinkClient>().mediaStreamUrl(
-            "media-1",
-        )
+                "media-1",
+            )
         } returns "http://10.0.0.9:8765/media/media-1"
 
         assertEquals("http://10.0.0.9:8765/media/media-1", vm.mediaStreamUrl("media-1"))

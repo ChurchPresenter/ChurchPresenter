@@ -120,19 +120,19 @@ fun ValueDialog(
                     when (event.key) {
                         Key.Enter, Key.NumPadEnter -> {
                             confirm()
-                        true
+                            true
                         }
                         Key.Escape -> {
                             onDismiss()
-                        true
+                            true
                         }
                         Key.DirectionUp -> {
                             step(spec.step)
-                        true
+                            true
                         }
                         Key.DirectionDown -> {
                             step(-spec.step)
-                        true
+                            true
                         }
                         else -> false
                     }

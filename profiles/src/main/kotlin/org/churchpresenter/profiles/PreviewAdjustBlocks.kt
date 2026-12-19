@@ -52,46 +52,46 @@ internal fun BlockOutlines(targets: BlockTargets, frames: List<AdjustFrame?>, sc
     val shift by rememberUpdatedState(targets.shift)
     if (frames.size > 1 || referencePicked || targets.shift != null) {
         frames.forEachIndexed { index, frame ->
-        if (frame == null) return@forEachIndexed
-        // With the reference picked, its verse's block is a click away from being picked again.
-        val picked = index == targets.selected && !referencePicked
-        // Where the drag began and what the block's move was then, noted on the first frame the
-        // picked block's move is to hand -- a block picked by the drag itself only gets one after.
-        var from by remember { mutableStateOf<Pair<Int, Int>?>(null) }
-        var base by remember { mutableStateOf(Offset.Zero) }
-        Box(
-            Modifier
-                .offset(frame.left, frame.top)
-                .size(frame.width, frame.height)
-                .then(
-                    if (picked) {
-                        Modifier.border(2.dp, semantic.adjustHandle, AppTheme.shapes.tag)
-                    } else {
-                        Modifier
-                            .dashedBorder(semantic.adjustHandle.copy(alpha = UNPICKED_ALPHA), DefaultAppShapes.tag)
-                            .clickable { targets.onSelect(index) }
-                    },
-                )
-                .pointerHoverIcon(PointerIcon(Cursor(Cursor.MOVE_CURSOR)))
-                .adjustDrag(
-                    scale,
-                    onStart = {
-                        if (!picked) targets.onSelect(index)
-                        from = null
-                    },
-                    onDrag = { total ->
-                        val move = shift ?: return@adjustDrag
-                        val start = from ?: move.value.also {
-                            from = it
-                        base = total
-                        }
-                        val x = (start.first + total.x - base.x).roundToInt()
-                        move.onChange(x to (start.second + total.y - base.y).roundToInt())
-                    },
-                )
-                .testTag(adjustBlockTag(index)),
-        )
-    }
+            if (frame == null) return@forEachIndexed
+            // With the reference picked, its verse's block is a click away from being picked again.
+            val picked = index == targets.selected && !referencePicked
+            // Where the drag began and what the block's move was then, noted on the first frame the
+            // picked block's move is to hand -- a block picked by the drag itself only gets one after.
+            var from by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+            var base by remember { mutableStateOf(Offset.Zero) }
+            Box(
+                Modifier
+                    .offset(frame.left, frame.top)
+                    .size(frame.width, frame.height)
+                    .then(
+                        if (picked) {
+                            Modifier.border(2.dp, semantic.adjustHandle, AppTheme.shapes.tag)
+                        } else {
+                            Modifier
+                                .dashedBorder(semantic.adjustHandle.copy(alpha = UNPICKED_ALPHA), DefaultAppShapes.tag)
+                                .clickable { targets.onSelect(index) }
+                        },
+                    )
+                    .pointerHoverIcon(PointerIcon(Cursor(Cursor.MOVE_CURSOR)))
+                    .adjustDrag(
+                        scale,
+                        onStart = {
+                            if (!picked) targets.onSelect(index)
+                            from = null
+                        },
+                        onDrag = { total ->
+                            val move = shift ?: return@adjustDrag
+                            val start = from ?: move.value.also {
+                                from = it
+                                base = total
+                            }
+                            val x = (start.first + total.x - base.x).roundToInt()
+                            move.onChange(x to (start.second + total.y - base.y).roundToInt())
+                        },
+                    )
+                    .testTag(adjustBlockTag(index)),
+            )
+        }
     }
 }
 

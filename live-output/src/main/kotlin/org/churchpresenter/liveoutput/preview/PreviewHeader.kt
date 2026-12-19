@@ -89,15 +89,15 @@ internal fun PreviewHeader(
     ) {
         if (collapsible) {
             Icon(
-            imageVector = Icons.Default.KeyboardArrowDown,
-            contentDescription = if (expanded) {
-                stringResource(Res.string.collapse_preview)
-            } else {
-                stringResource(Res.string.expand_preview)
-            },
-            modifier = Modifier.size(14.dp).rotate(if (expanded) 0f else CARET_CLOSED_DEGREES),
-            tint = AppTheme.colors.onSurfaceVariant,
-        )
+                imageVector = Icons.Default.KeyboardArrowDown,
+                contentDescription = if (expanded) {
+                    stringResource(Res.string.collapse_preview)
+                } else {
+                    stringResource(Res.string.expand_preview)
+                },
+                modifier = Modifier.size(14.dp).rotate(if (expanded) 0f else CARET_CLOSED_DEGREES),
+                tint = AppTheme.colors.onSurfaceVariant,
+            )
         }
         Text(
             text = modeLabel,
@@ -223,7 +223,7 @@ private fun ProfileMenu(
                 selected = activeProfileId == BLANK_OUTPUT_PROFILE_ID,
             ) {
                 onDismiss()
-            onPick(BLANK_OUTPUT_PROFILE_ID)
+                onPick(BLANK_OUTPUT_PROFILE_ID)
             }
             profiles.forEach { profile ->
                 ProfileMenuItem(
@@ -232,7 +232,7 @@ private fun ProfileMenu(
                     selected = profile.id == activeProfileId,
                 ) {
                     onDismiss()
-                onPick(profile.id)
+                    onPick(profile.id)
                 }
             }
         }
@@ -274,11 +274,11 @@ private fun ProfileMenuItem(
         Box(Modifier.size(14.dp)) {
             if (selected) {
                 Icon(
-                imageVector = Icons.Default.Check,
-                contentDescription = null,
-                modifier = Modifier.size(14.dp),
-                tint = AppTheme.colors.primary,
-            )
+                    imageVector = Icons.Default.Check,
+                    contentDescription = null,
+                    modifier = Modifier.size(14.dp),
+                    tint = AppTheme.colors.primary,
+                )
             }
         }
     }

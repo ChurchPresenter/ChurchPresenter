@@ -97,26 +97,26 @@ internal fun SongListScope.SongTableHeader(
                 }
             },
     ) {
-    Row(modifier = Modifier.fillMaxWidth().fillMaxHeight()) {
-    Box(
-        modifier = Modifier
-            .weight(1f)
-            .fillMaxHeight()
-            .horizontalScroll(hScrollState),
-    ) {
-    Row(
-        modifier = Modifier
-            .width(contentMinWidthDp)
-            .fillMaxHeight()
-            .padding(start = 6.dp, end = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        visibleCols.forEach { colId ->
-            SongHeaderCell(colId, allColLabels)
-        }
-    }
-    } // end inner scrollable header Box
-    } // end header Row
+        Row(modifier = Modifier.fillMaxWidth().fillMaxHeight()) {
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .horizontalScroll(hScrollState),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .width(contentMinWidthDp)
+                        .fillMaxHeight()
+                        .padding(start = 6.dp, end = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    visibleCols.forEach { colId ->
+                        SongHeaderCell(colId, allColLabels)
+                    }
+                }
+            } // end inner scrollable header Box
+        } // end header Row
 
         SongColumnsButton(
             allColLabels,
@@ -173,12 +173,12 @@ private fun SongListScope.columnReorderDrag(colId: String): Modifier = Modifier.
         },
         onDragCancel = {
             columns.draggingId = null
-        columns.dragAccumX = 0f
+            columns.dragAccumX = 0f
         },
     ) { _, amount ->
         if (columns.draggingId != colId) {
             columns.draggingId = colId
-        columns.dragAccumX = 0f
+            columns.dragAccumX = 0f
         }
         columns.dragAccumX += amount
     }

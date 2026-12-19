@@ -58,8 +58,8 @@ internal fun hasDeckLinkInputConflict(option: DisplayOption, scenes: List<Scene>
     option.targetType == Constants.TARGET_TYPE_DECKLINK && option.targetDisplay >= 0 &&
         (
             DeckLinkManager.isInputActive(option.targetDisplay) ||
-            DeckLinkManager.isInputConfigured(option.targetDisplay, scenes)
-        )
+                DeckLinkManager.isInputConfigured(option.targetDisplay, scenes)
+            )
 
 /**
  * Points slot [i]'s picture at [option], taking it off any other slot's picture, and off any key

@@ -212,8 +212,8 @@ private fun PicturesTabScope.PicturesRecentBar(viewModel: PicturesViewModel) {
                                 viewModel.openFolder(folder)
                                 onSettingsChange { s ->
                                     s.copy(
-                                    pictureSettings = s.pictureSettings.copy(storageDirectory = path),
-                                )
+                                        pictureSettings = s.pictureSettings.copy(storageDirectory = path),
+                                    )
                                 }
                                 RecentPictureFolders.add(path)
                             }

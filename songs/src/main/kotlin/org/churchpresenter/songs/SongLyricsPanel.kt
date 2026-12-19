@@ -275,7 +275,7 @@ internal fun RowScope.SongLyricsPanel(
             currentSong?.notes?.takeIf { it.isNotBlank() }?.let { notes ->
                 SongNotesCard(notes, onEdit = {
                     dialogs.edit(currentSong)
-                tabFocusRequester.requestFocus()
+                    tabFocusRequester.requestFocus()
                 })
             }
             LyricsList(
@@ -343,7 +343,7 @@ private fun LyricsActionBar(
                     contentDescription = editSongStr,
                     onClick = {
                         dialogs.edit(currentSong)
-                    tabFocusRequester.requestFocus()
+                        tabFocusRequester.requestFocus()
                     },
                     modifier = Modifier.guideTarget(GuideTargets.EDIT_SONG),
                     hierarchy = ButtonHierarchy.Primary,
@@ -359,7 +359,7 @@ private fun LyricsActionBar(
                 contentDescription = newSongStr,
                 onClick = {
                     dialogs.createNew()
-                tabFocusRequester.requestFocus()
+                    tabFocusRequester.requestFocus()
                 },
                 modifier = Modifier.guideTarget(GuideTargets.NEW_SONG),
                 hierarchy = ButtonHierarchy.Primary,
@@ -399,8 +399,8 @@ private fun LyricsActionBar(
                 contentDescription = goLiveStr,
                 onClick = {
                     sendToPresenter(true)
-                onPresenting(Presenting.LYRICS)
-                tabFocusRequester.requestFocus()
+                    onPresenting(Presenting.LYRICS)
+                    tabFocusRequester.requestFocus()
                 },
                 enabled = hasSongSelected,
                 hierarchy = ButtonHierarchy.Primary,
@@ -596,7 +596,7 @@ private fun TitleSlideEntry(
                 // in the search box means the verse keys still do nothing.
                 onClick = {
                     sendTitleSlide(isPresenting)
-                tabFocusRequester.requestFocus()
+                    tabFocusRequester.requestFocus()
                 },
                 onDoubleClick = {
                     sendTitleSlide(true)
@@ -714,12 +714,12 @@ private fun LyricSectionEntry(
 
         val lineClickHandler: ((Int) -> Unit)? = if (isPerLineMode) {
             { lineIdx ->
-            onSectionSelected(sectionIndex)
-            onLineSelected(lineIdx)
-            live.titleSlideSelected = false
-            sendToPresenter(isPresenting)
-            tabFocusRequester.requestFocus()
-        }
+                onSectionSelected(sectionIndex)
+                onLineSelected(lineIdx)
+                live.titleSlideSelected = false
+                sendToPresenter(isPresenting)
+                tabFocusRequester.requestFocus()
+            }
         } else {
             null
         }
@@ -728,13 +728,13 @@ private fun LyricSectionEntry(
         // double-click below the text still covers the background).
         val lineDoubleClickHandler: ((Int) -> Unit)? = if (isPerLineMode) {
             { lineIdx ->
-            onSectionSelected(sectionIndex)
-            onLineSelected(lineIdx)
-            live.titleSlideSelected = false
-            sendToPresenter(true)
-            onPresenting(Presenting.LYRICS)
-            tabFocusRequester.requestFocus()
-        }
+                onSectionSelected(sectionIndex)
+                onLineSelected(lineIdx)
+                live.titleSlideSelected = false
+                sendToPresenter(true)
+                onPresenting(Presenting.LYRICS)
+                tabFocusRequester.requestFocus()
+            }
         } else {
             null
         }

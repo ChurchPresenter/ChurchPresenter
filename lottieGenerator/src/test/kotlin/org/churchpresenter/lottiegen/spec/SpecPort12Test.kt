@@ -192,8 +192,8 @@ class SpecPort12Test {
                 0.0
             } else {
                 flowSign * measuredWidth(
-                cfg.infoText, cfg, cfg.infoSize, cfg.infoWeight, cfg.infoTransform, scaledBase,
-            ) / 2.0
+                    cfg.infoText, cfg, cfg.infoSize, cfg.infoWeight, cfg.infoTransform, scaledBase,
+                ) / 2.0
             }
             return justifyHalf - flowSign * 37.0 * scaledBase
         }

@@ -60,8 +60,8 @@ internal data class ColorSwatchDef(
         own -> background.type == SongBackgroundType.COLOR && background.color.lowercase() !in customColors
         gradient ->
             background.type == SongBackgroundType.GRADIENT &&
-            background.color.equals(color, ignoreCase = true) &&
-            background.colorEnd.equals(colorEnd, ignoreCase = true)
+                background.color.equals(color, ignoreCase = true) &&
+                background.colorEnd.equals(colorEnd, ignoreCase = true)
         else -> background.type == SongBackgroundType.COLOR && background.color.equals(color, ignoreCase = true)
     }
 }

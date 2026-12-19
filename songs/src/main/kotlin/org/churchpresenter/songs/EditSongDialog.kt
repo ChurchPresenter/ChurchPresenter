@@ -79,10 +79,10 @@ fun EditSongDialog(
     onChordsVisibleChange: (Boolean) -> Unit = {},
     onApplyBackgroundToSongbook: (
         (
-        songbook: String,
-        background: SongBackground,
-                                  lowerThirdBackground: SongBackground,
-    ) -> Unit
+            songbook: String,
+            background: SongBackground,
+            lowerThirdBackground: SongBackground,
+        ) -> Unit
     )? = null,
     /**
      * What the operator calls each of the song's languages, `0` being the primary -- blank where
@@ -185,10 +185,10 @@ fun EditSongContent(
     isVisible: Boolean = true,
     onApplyBackgroundToSongbook: (
         (
-        songbook: String,
-        background: SongBackground,
-                                  lowerThirdBackground: SongBackground,
-    ) -> Unit
+            songbook: String,
+            background: SongBackground,
+            lowerThirdBackground: SongBackground,
+        ) -> Unit
     )? = null,
     /** What each language is called install-wide -- see [EditSongDialog]. */
     languageNames: List<String> = emptyList(),

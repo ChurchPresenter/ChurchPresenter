@@ -68,28 +68,28 @@ class PersistentBackgroundTest {
         seed: PresenterManager.() -> Unit,
         body: ComposeUiTest.(PresenterManager) -> Unit,
     ) = runComposeUiTest {
-            val manager = PresenterManager(showPresenterWindowInitially = false).apply {
-                setPresentingMode(mode)
-                seed()
-            }
-            setContent {
-                Box(Modifier.size(160.dp, 90.dp).testTag(OUTPUT)) {
-                    OffscreenOutputContent(
-                        OffscreenOutputContext(
-                            presenterManager = manager,
-                            appSettingsState = mutableStateOf(settings()),
-                            screenAssignmentState = mutableStateOf(ScreenAssignment(activeProfileId = "p")),
-                            effectiveModeState = mutableStateOf(mode),
-                            outputIndex = 0,
-                            kind = OffscreenOutputKind.NDI,
-                        ),
-                        transparentBlanking = false,
-                    )
-                }
-            }
-            waitForIdle()
-            body(manager)
+        val manager = PresenterManager(showPresenterWindowInitially = false).apply {
+            setPresentingMode(mode)
+            seed()
         }
+        setContent {
+            Box(Modifier.size(160.dp, 90.dp).testTag(OUTPUT)) {
+                OffscreenOutputContent(
+                    OffscreenOutputContext(
+                        presenterManager = manager,
+                        appSettingsState = mutableStateOf(settings()),
+                        screenAssignmentState = mutableStateOf(ScreenAssignment(activeProfileId = "p")),
+                        effectiveModeState = mutableStateOf(mode),
+                        outputIndex = 0,
+                        kind = OffscreenOutputKind.NDI,
+                    ),
+                    transparentBlanking = false,
+                )
+            }
+        }
+        waitForIdle()
+        body(manager)
+    }
 
     private fun ComposeUiTest.corner(): Color {
         waitForIdle()

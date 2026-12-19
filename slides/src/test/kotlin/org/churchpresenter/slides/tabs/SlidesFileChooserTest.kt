@@ -63,7 +63,7 @@ class SlidesFileChooserTest {
         readPaths = { RecentPictureFolders.file to RecentPictureFolders.pinnedFile },
         writePaths = { f, p ->
             RecentPictureFolders.file = f
-        RecentPictureFolders.pinnedFile = p
+            RecentPictureFolders.pinnedFile = p
         },
         entries = RecentPictureFolders.folders,
         pinned = RecentPictureFolders.pinned,
@@ -74,7 +74,7 @@ class SlidesFileChooserTest {
         readPaths = { RecentPresentationFiles.file to RecentPresentationFiles.pinnedFile },
         writePaths = { f, p ->
             RecentPresentationFiles.file = f
-        RecentPresentationFiles.pinnedFile = p
+            RecentPresentationFiles.pinnedFile = p
         },
         entries = RecentPresentationFiles.files,
         pinned = RecentPresentationFiles.pinned,

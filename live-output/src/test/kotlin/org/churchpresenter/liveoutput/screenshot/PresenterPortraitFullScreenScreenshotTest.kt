@@ -358,9 +358,9 @@ class PresenterPortraitFullScreenScreenshotTest {
     fun `underlined lyrics`() =
         shoot("song_underlined") {
             SongPresenter(
-            lyricSection = song(),
-            appSettings = songSettings(lyricsUnderline = true),
-        )
+                lyricSection = song(),
+                appSettings = songSettings(lyricsUnderline = true),
+            )
         }
 
     @Test
@@ -807,9 +807,9 @@ class PresenterPortraitFullScreenScreenshotTest {
     fun `a long passage`() =
         shoot("bible_long") {
             BiblePresenter(
-            selectedVerses = listOf(verse(text = LONG_PASSAGE)),
-            appSettings = bibleSettings(),
-        )
+                selectedVerses = listOf(verse(text = LONG_PASSAGE)),
+                appSettings = bibleSettings(),
+            )
         }
 
     @Test

@@ -525,10 +525,10 @@ class CrosswordDataTest {
 
         val result = assertNotNull(
             CrosswordLayoutEngine.findPlacement(
-            gridFor(cat, blocker, pen),
-            listOf(cat, blocker, pen),
-            tin,
-        ),
+                gridFor(cat, blocker, pen),
+                listOf(cat, blocker, pen),
+                tin,
+            ),
         )
 
         assertEquals(

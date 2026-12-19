@@ -184,10 +184,10 @@ class StatisticsManager {
             statistics = statistics.copy(
                 songDisplayCounts = statistics.songDisplayCounts + (
                     key to SongDisplayEntry(
-                    songNumber = songNumber, title = title, songbook = songbook,
-                    count = (existing?.count ?: 0) + 1,
-                )
-                ),
+                        songNumber = songNumber, title = title, songbook = songbook,
+                        count = (existing?.count ?: 0) + 1,
+                    )
+                    ),
             )
             eventLog = eventLog.copy(
                 songEvents = eventLog.songEvents + SongPlayEvent(
@@ -206,10 +206,10 @@ class StatisticsManager {
             statistics = statistics.copy(
                 verseDisplayCounts = statistics.verseDisplayCounts + (
                     key to VerseDisplayEntry(
-                    bibleName = bibleName, bookName = bookName, chapter = chapter,
-                    verseNumber = verseNumber, count = (existing?.count ?: 0) + 1,
-                )
-                ),
+                        bibleName = bibleName, bookName = bookName, chapter = chapter,
+                        verseNumber = verseNumber, count = (existing?.count ?: 0) + 1,
+                    )
+                    ),
             )
             eventLog = eventLog.copy(
                 verseEvents = eventLog.verseEvents + VersePlayEvent(
@@ -319,7 +319,7 @@ private class StatisticsFiles(private val writer: LatestWriteQueue = LatestWrite
 
     private val jsonFormat = Json {
         ignoreUnknownKeys = true
-    encodeDefaults = true
+        encodeDefaults = true
     }
 
     // Each load waits for a write to the same file still on its way -- this manager's or another's.

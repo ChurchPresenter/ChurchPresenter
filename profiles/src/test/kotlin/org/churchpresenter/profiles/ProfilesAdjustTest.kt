@@ -41,7 +41,7 @@ class ProfilesAdjustTest {
 
     private fun doc(mode: String = Constants.DISPLAY_MODE_FULLSCREEN) = profileDocument(
         mode = mode,
-            bible = twoTranslations,
+        bible = twoTranslations,
     )
 
     private fun SkikoComposeUiTest.bibleAdjusting() {
@@ -138,7 +138,7 @@ class ProfilesAdjustTest {
         val (kjv, rst) = get().bible().translationList()
         assertTrue(
             rst.shiftX > 0 && rst.shiftY > 0,
-                "rst ${rst.shiftX},${rst.shiftY} kjv ${kjv.shiftX},${kjv.shiftY}",
+            "rst ${rst.shiftX},${rst.shiftY} kjv ${kjv.shiftX},${kjv.shiftY}",
         )
         assertEquals(0, kjv.shiftX)
         // The size corner now sizes RST alone.
@@ -179,7 +179,7 @@ class ProfilesAdjustTest {
             tap(PREVIEW_LARGER_TAG)
             onAllNodes(
                 hasTestTag(LARGE_PREVIEW_TAG),
-                    useUnmergedTree = true,
+                useUnmergedTree = true,
             )[0].performKeyInput { pressKey(Key.Escape) }
             waitForIdle()
             assertEquals(0, countTag(LARGE_PREVIEW_TAG))
@@ -197,7 +197,7 @@ class ProfilesAdjustTest {
         assertTrue(after.marginTop > before.marginTop)
         assertFalse(
             after.lyricsAlignment == before.lyricsAlignment,
-                "${before.lyricsAlignment} → ${after.lyricsAlignment}",
+            "${before.lyricsAlignment} → ${after.lyricsAlignment}",
         )
         assertTrue(after.lyricsFontSize > before.lyricsFontSize)
         // Blocks run number, title, section label, then each language's lyrics: the second

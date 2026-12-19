@@ -78,7 +78,7 @@ class SecondVoiceRenderTest {
         )
         return BackgroundSettings(
             songLowerThirdBackground =
-                BackgroundConfig(backgroundType = Constants.BACKGROUND_LOTTIE, backgroundLottie = file.path),
+            BackgroundConfig(backgroundType = Constants.BACKGROUND_LOTTIE, backgroundLottie = file.path),
         )
     }
 

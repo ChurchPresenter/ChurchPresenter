@@ -110,15 +110,15 @@ class StockMediaBrowserContentTest {
                     var tab by remember { mutableStateOf(0) }
                     val pexelsVm = remember {
                         StockMediaViewModel(
-                        StockMediaClient.StockMediaType.PHOTO,
-                        StockMediaClient.StockSource.PEXELS,
-                    )
+                            StockMediaClient.StockMediaType.PHOTO,
+                            StockMediaClient.StockSource.PEXELS,
+                        )
                     }
                     val pixabayVm = remember {
                         StockMediaViewModel(
-                        StockMediaClient.StockMediaType.PHOTO,
-                        StockMediaClient.StockSource.PIXABAY,
-                    )
+                            StockMediaClient.StockMediaType.PHOTO,
+                            StockMediaClient.StockSource.PIXABAY,
+                        )
                     }
                     StockMediaBrowserDialogContent(
                         openUrl = openUrl,
@@ -258,17 +258,17 @@ class StockMediaBrowserContentTest {
     @Test
     fun `a spinner shows while a search is in flight and clears once it resolves`() =
         dialog(pexelsApiKey = "a-key") { _, _ ->
-        coEvery { StockMediaClient.fetchThumbnailBytes(any(), any()) } returns tinyPngBytes()
-        val gate = CompletableDeferred<StockMediaClient.SearchOutcome>()
-        coEvery { StockMediaClient.search(any(), any(), any(), any(), any(), any()) } coAnswers { gate.await() }
+            coEvery { StockMediaClient.fetchThumbnailBytes(any(), any()) } returns tinyPngBytes()
+            val gate = CompletableDeferred<StockMediaClient.SearchOutcome>()
+            coEvery { StockMediaClient.search(any(), any(), any(), any(), any(), any()) } coAnswers { gate.await() }
 
-        onNodeWithText("Search for photos…").performTextInput("worship")
-        onNodeWithText("worship").performImeAction()
-        awaitUntil { onAllNodes(progressSpinner).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() }
+            onNodeWithText("Search for photos…").performTextInput("worship")
+            onNodeWithText("worship").performImeAction()
+            awaitUntil { onAllNodes(progressSpinner).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() }
 
-        gate.complete(StockMediaClient.SearchOutcome.Success(listOf(item("1")), hasMore = false))
-        awaitUntil { onAllNodes(progressSpinner).fetchSemanticsNodes(atLeastOneRootRequired = false).isEmpty() }
-    }
+            gate.complete(StockMediaClient.SearchOutcome.Success(listOf(item("1")), hasMore = false))
+            awaitUntil { onAllNodes(progressSpinner).fetchSemanticsNodes(atLeastOneRootRequired = false).isEmpty() }
+        }
 
     // ── Load more ─────────────────────────────────────────────────────────────────
 
@@ -359,46 +359,46 @@ class StockMediaBrowserContentTest {
     @Test
     fun `downloading a result invokes the onMediaDownloaded callback with the saved file's path`() =
         dialog(pexelsApiKey = "a-key") { _, downloaded ->
-        val saved = File.createTempFile("stock", ".jpg").also { it.deleteOnExit() }
-        coEvery {
-            StockMediaClient.download(
-            any(),
-            any(),
-            any(),
-        )
-        } returns StockMediaClient.DownloadOutcome.Success(saved)
-        searchReturns(StockMediaClient.SearchOutcome.Success(listOf(item("1")), hasMore = false))
+            val saved = File.createTempFile("stock", ".jpg").also { it.deleteOnExit() }
+            coEvery {
+                StockMediaClient.download(
+                    any(),
+                    any(),
+                    any(),
+                )
+            } returns StockMediaClient.DownloadOutcome.Success(saved)
+            searchReturns(StockMediaClient.SearchOutcome.Success(listOf(item("1")), hasMore = false))
 
-        onNodeWithText("Search for photos…").performTextInput("worship")
-        onNodeWithText("worship").performImeAction()
-        settle()
-        waitForIdle()
+            onNodeWithText("Search for photos…").performTextInput("worship")
+            onNodeWithText("worship").performImeAction()
+            settle()
+            waitForIdle()
 
-        onNodeWithContentDescription("Browse stock photos/videos").performClick()
-        awaitUntil { downloaded() != null }
+            onNodeWithContentDescription("Browse stock photos/videos").performClick()
+            awaitUntil { downloaded() != null }
 
-        assertEquals(saved.absolutePath, downloaded())
-    }
+            assertEquals(saved.absolutePath, downloaded())
+        }
 
     @Test
     fun `a downloading tile shows a spinner on its own download button while it runs`() =
         dialog(pexelsApiKey = "a-key") { _, _ ->
-        coEvery { StockMediaClient.fetchThumbnailBytes(any(), any()) } returns tinyPngBytes()
-        val gate = CompletableDeferred<StockMediaClient.DownloadOutcome>()
-        coEvery { StockMediaClient.download(any(), any(), any()) } coAnswers { gate.await() }
-        searchReturns(StockMediaClient.SearchOutcome.Success(listOf(item("1")), hasMore = false))
+            coEvery { StockMediaClient.fetchThumbnailBytes(any(), any()) } returns tinyPngBytes()
+            val gate = CompletableDeferred<StockMediaClient.DownloadOutcome>()
+            coEvery { StockMediaClient.download(any(), any(), any()) } coAnswers { gate.await() }
+            searchReturns(StockMediaClient.SearchOutcome.Success(listOf(item("1")), hasMore = false))
 
-        onNodeWithText("Search for photos…").performTextInput("worship")
-        onNodeWithText("worship").performImeAction()
-        settle()
-        waitForIdle()
+            onNodeWithText("Search for photos…").performTextInput("worship")
+            onNodeWithText("worship").performImeAction()
+            settle()
+            waitForIdle()
 
-        onNodeWithContentDescription("Browse stock photos/videos").performClick()
-        awaitUntil { onAllNodes(progressSpinner).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() }
+            onNodeWithContentDescription("Browse stock photos/videos").performClick()
+            awaitUntil { onAllNodes(progressSpinner).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() }
 
-        gate.complete(StockMediaClient.DownloadOutcome.NetworkError)
-        awaitUntil { onAllNodes(progressSpinner).fetchSemanticsNodes(atLeastOneRootRequired = false).isEmpty() }
-    }
+            gate.complete(StockMediaClient.DownloadOutcome.NetworkError)
+            awaitUntil { onAllNodes(progressSpinner).fetchSemanticsNodes(atLeastOneRootRequired = false).isEmpty() }
+        }
 
     @Test
     fun `a network error while downloading shows its own message`() = dialog(pexelsApiKey = "a-key") { _, _ ->

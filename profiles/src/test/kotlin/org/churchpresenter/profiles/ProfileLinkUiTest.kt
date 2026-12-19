@@ -121,7 +121,7 @@ class ProfileLinkUiTest {
                     hasTextExactly("2") and hasAnyAncestor(hasTestTag(CHANGES_CHIP_TAG)),
                     useUnmergedTree = true,
                 )
-                .fetchSemanticsNodes().isNotEmpty(),
+                    .fetchSemanticsNodes().isNotEmpty(),
             )
         }
 
@@ -191,7 +191,7 @@ class ProfileLinkUiTest {
                 "look.graphics",
             ).associateWith { path ->
                 {
-                    p: OutputProfile ->
+                        p: OutputProfile ->
                     when (path) {
                         "look.media.pictures" -> p.withLook { copy(media = media.copy(pictures = false)) }
                         "look.media.video" -> p.withLook { copy(media = media.copy(video = false)) }
@@ -210,7 +210,7 @@ class ProfileLinkUiTest {
                 hasTestTag(REVERT_LINK_TAG) and hasAnyAncestor(hasTestTag(CONTEXT_CARD_TAG)),
                 useUnmergedTree = true,
             )
-            .fetchSemanticsNodes().size,
+                .fetchSemanticsNodes().size,
         )
         tap(linkTag("Show 2 more"))
         assertEquals(
@@ -219,7 +219,7 @@ class ProfileLinkUiTest {
                 hasTestTag(REVERT_LINK_TAG) and hasAnyAncestor(hasTestTag(CONTEXT_CARD_TAG)),
                 useUnmergedTree = true,
             )
-            .fetchSemanticsNodes().size,
+                .fetchSemanticsNodes().size,
         )
     }
 
@@ -278,7 +278,7 @@ class ProfileLinkUiTest {
             assertEquals(Constants.DISPLAY_MODE_FULLSCREEN, made.last().displayMode)
             assertEquals(
                 Constants.DISPLAY_MODE_FULLSCREEN,
-                    get().projectionSettings.outputProfiles.last { it.parentId == "main" }.displayMode,
+                get().projectionSettings.outputProfiles.last { it.parentId == "main" }.displayMode,
             )
         }
 }

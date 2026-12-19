@@ -167,7 +167,7 @@ class LowerThirdAtemDialogTest {
         val answer = CompletableDeferred<Unit>()
         lowerThirdTab(atemReachable = true, queryAtemState = { _, _ ->
             answer.await()
-        state()
+            state()
         }) { _ ->
             openAtemDialog()
             assertTrue(showsContainingText("Loading slots"), "the pool is still being read: ${renderedText()}")

@@ -180,7 +180,7 @@ private fun ChapterPicker(state: BibleEditorState, onDone: () -> Unit) {
                 fontSize = AppTheme.typography.label.fontSize,
                 color = colors.faint,
                 maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                overflow = TextOverflow.Ellipsis,
             )
             Text(
                 stringResource(Res.string.bible_editor_go_to),
@@ -317,7 +317,7 @@ private fun NextMissingRow(state: BibleEditorState, onDone: () -> Unit) {
             fontSize = AppTheme.typography.caption.fontSize,
             color = colors.dim,
             maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+            overflow = TextOverflow.Ellipsis,
         )
         EditorButton(
             stringResource(Res.string.bible_editor_next_missing),
@@ -368,22 +368,22 @@ private fun GoToField(state: BibleEditorState, onDone: () -> Unit) {
                 when (event.key) {
                     Key.Enter, Key.NumPadEnter -> {
                         commit()
-                    true
+                        true
                     }
                     Key.Escape -> {
                         draft = null
-                    onDone()
-                    true
+                        onDone()
+                        true
                     }
                     Key.DirectionUp -> {
                         draft = null
-                    state.goToChapter(state.chapter + 1)
-                    true
+                        state.goToChapter(state.chapter + 1)
+                        true
                     }
                     Key.DirectionDown -> {
                         draft = null
-                    state.goToChapter(state.chapter - 1)
-                    true
+                        state.goToChapter(state.chapter - 1)
+                        true
                     }
                     else -> false
                 }

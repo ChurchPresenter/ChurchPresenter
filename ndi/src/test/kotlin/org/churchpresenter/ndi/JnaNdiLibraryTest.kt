@@ -534,9 +534,9 @@ class JnaNdiLibraryTest {
         c.nextFrameType = FRAME_TYPE_VIDEO
         c.fillCapturedFrame = {
             it.xres = 2
-        it.yres = 1
-        it.FourCC = NdiPixelFormat.BGRA.fourCc
-        it.p_data = memory
+            it.yres = 1
+            it.FourCC = NdiPixelFormat.BGRA.fourCc
+            it.p_data = memory
         }
 
         val frame = assertNotNull(JnaNdiLibrary(c).recvCaptureVideo(RECEIVER_HANDLE_VALUE, timeoutMs = 100))
@@ -607,8 +607,8 @@ class JnaNdiLibraryTest {
         c.nextFrameType = FRAME_TYPE_VIDEO
         c.fillCapturedFrame = {
             it.xres = 2
-        it.yres = 1
-        it.FourCC = NdiPixelFormat.BGRA.fourCc
+            it.yres = 1
+            it.FourCC = NdiPixelFormat.BGRA.fourCc
         }
         val lib = JnaNdiLibrary(c)
         assertEquals(null, lib.recvCaptureVideo(RECEIVER_HANDLE_VALUE, 0))
@@ -629,9 +629,9 @@ class JnaNdiLibraryTest {
         val memory = nativeFrame(listOf(byteArrayOf(1, 2, 3, 4)), stride = 4)
         c.fillCapturedFrame = {
             it.xres = 1
-        it.yres = 1
-        it.FourCC = NdiPixelFormat.BGRA.fourCc
-        it.p_data = memory
+            it.yres = 1
+            it.FourCC = NdiPixelFormat.BGRA.fourCc
+            it.p_data = memory
         }
         val lib = JnaNdiLibrary(c)
 
@@ -650,9 +650,9 @@ class JnaNdiLibraryTest {
         val memory = nativeFrame(listOf(byteArrayOf(1, 2, 3, 4)), stride = 4)
         c.fillCapturedFrame = {
             it.xres = 1
-        it.yres = 1
-        it.FourCC = NdiPixelFormat.BGRA.fourCc
-        it.p_data = memory
+            it.yres = 1
+            it.FourCC = NdiPixelFormat.BGRA.fourCc
+            it.p_data = memory
         }
         val lib = JnaNdiLibrary(c)
 
@@ -672,9 +672,9 @@ class JnaNdiLibraryTest {
         val memory = nativeFrame(listOf(byteArrayOf(1, 2, 3, 4)), stride = 4)
         c.fillCapturedFrame = {
             it.xres = 1
-        it.yres = 1
-        it.FourCC = NdiPixelFormat.BGRA.fourCc
-        it.p_data = memory
+            it.yres = 1
+            it.FourCC = NdiPixelFormat.BGRA.fourCc
+            it.p_data = memory
         }
         val lib = JnaNdiLibrary(c)
 

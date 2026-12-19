@@ -119,7 +119,7 @@ class CompanionServerBackgroundAssetTest {
             BackgroundSettings(
                 defaultBackgroundImage = images.getValue(Constants.BACKGROUND_SLOT_DEFAULT).absolutePath,
                 defaultLowerThirdBackgroundImage =
-                    images.getValue(Constants.BACKGROUND_SLOT_DEFAULT_LOWER_THIRD).absolutePath,
+                images.getValue(Constants.BACKGROUND_SLOT_DEFAULT_LOWER_THIRD).absolutePath,
                 bibleBackground = BackgroundConfig(
                     backgroundImage = images.getValue(Constants.BACKGROUND_SLOT_BIBLE).absolutePath,
                 ),
@@ -149,7 +149,7 @@ class CompanionServerBackgroundAssetTest {
             BackgroundSettings(
                 defaultBackgroundVideo = videos.getValue(Constants.BACKGROUND_SLOT_DEFAULT).absolutePath,
                 defaultLowerThirdBackgroundVideo =
-                    videos.getValue(Constants.BACKGROUND_SLOT_DEFAULT_LOWER_THIRD).absolutePath,
+                videos.getValue(Constants.BACKGROUND_SLOT_DEFAULT_LOWER_THIRD).absolutePath,
                 bibleBackground = BackgroundConfig(
                     backgroundVideo = videos.getValue(Constants.BACKGROUND_SLOT_BIBLE).absolutePath,
                 ),

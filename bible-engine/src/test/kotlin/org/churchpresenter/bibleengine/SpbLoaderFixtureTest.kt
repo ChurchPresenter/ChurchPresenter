@@ -223,8 +223,8 @@ class SpbLoaderFixtureTest {
             "Two",
             "TWO",
             (1..12).joinToString("\n") {
-            verse("B040C009V%03d".format(it), 40, 9, it, "слово номер $it")
-        },
+                verse("B040C009V%03d".format(it), 40, 9, it, "слово номер $it")
+            },
         )
         spb("ENG_ONE.spb", "One", "ONE", pad())
 
@@ -240,8 +240,8 @@ class SpbLoaderFixtureTest {
             "Numbers",
             "NUM",
             (1..12).joinToString("\n") {
-            verse("B040C009V%03d".format(it), 40, 9, it, "123 456 789")
-        },
+                verse("B040C009V%03d".format(it), 40, 9, it, "123 456 789")
+            },
         )
 
         assertEquals(Script.OTHER, SpbLoader.loadAll().single().script)

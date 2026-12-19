@@ -175,9 +175,9 @@ private fun ElementRow(state: EditorState, element: ElementSpec) {
                 icon = rememberVectorPainter(Icons.Default.Delete),
                 contentDescription = Strings.editorDelete,
                 onClick = {
-                if (selected) state.selectElement(null)
-                state.updateSpec { it.removeElement(element.id) }
-            },
+                    if (selected) state.selectElement(null)
+                    state.updateSpec { it.removeElement(element.id) }
+                },
                 size = IconButtonSize.Small,
                 hierarchy = ButtonHierarchy.Tertiary,
                 intent = ButtonIntent.Critical,

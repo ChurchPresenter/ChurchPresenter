@@ -59,9 +59,9 @@ class InstanceLinkClientCommandAckTest {
             val payload = json.encodeToString(CommandAckPayload.serializer(), ack)
             return Frame.Text(
                 json.encodeToString(
-                WebSocketMessage.serializer(),
-                WebSocketMessage(type = Constants.WS_EVENT_COMMAND_ACK, payload = payload),
-            ),
+                    WebSocketMessage.serializer(),
+                    WebSocketMessage(type = Constants.WS_EVENT_COMMAND_ACK, payload = payload),
+                ),
             )
         }
 
@@ -85,7 +85,7 @@ class InstanceLinkClientCommandAckTest {
     ): Pair<InstanceLinkClient, Follower> {
         val fake = FakePrimary(greeting, verdict).also {
             it.start()
-        fakePrimary = it
+            fakePrimary = it
         }
         val follower = Follower()
         val client = InstanceLinkClient(

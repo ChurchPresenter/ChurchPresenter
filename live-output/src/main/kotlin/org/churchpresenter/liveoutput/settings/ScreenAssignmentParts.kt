@@ -58,46 +58,46 @@ internal fun rememberKeyOutputOptions(
     proj: ProjectionSettings,
 ): List<DisplayOption> {
     val noneLabel = stringResource(Res.string.key_output_none)
-return remember(screenDevicesAll, noneLabel, proj.screenNames, proj.unusedScreens) {
-    val opts = mutableListOf(
-        DisplayOption(
-            label = noneLabel,
-        targetDisplay = Constants.KEY_TARGET_NONE,
-            targetType = Constants.TARGET_TYPE_SCREEN,
-        ),
-    )
-    // Numbered among every non-primary display, so an unused one left out keeps its number.
-    screenDevicesAll.filterNot { it.isPrimary }.forEachIndexed { position, screen ->
-        if (proj.isScreenUnused(screen.key)) return@forEachIndexed
-        val keyDisplayNum = position + 1
-        val named = proj.screenName(screen.key)
-        opts.add(
+    return remember(screenDevicesAll, noneLabel, proj.screenNames, proj.unusedScreens) {
+        val opts = mutableListOf(
             DisplayOption(
-            label = displayLabel(named, keyDisplayNum, screen),
-            shortLabel = displayShortLabel(named, keyDisplayNum, screen),
-            targetDisplay = screen.index,
+                label = noneLabel,
+                targetDisplay = Constants.KEY_TARGET_NONE,
                 targetType = Constants.TARGET_TYPE_SCREEN,
-            boundsX = screen.boundsX,
-            boundsY = screen.boundsY,
-            boundsW = screen.boundsW,
-            boundsH = screen.boundsH,
-        ),
+            ),
         )
-    }
-    if (DeckLinkManager.isAvailable()) {
-        DeckLinkManager.listDevices().forEachIndexed { di, device ->
+        // Numbered among every non-primary display, so an unused one left out keeps its number.
+        screenDevicesAll.filterNot { it.isPrimary }.forEachIndexed { position, screen ->
+            if (proj.isScreenUnused(screen.key)) return@forEachIndexed
+            val keyDisplayNum = position + 1
+            val named = proj.screenName(screen.key)
             opts.add(
                 DisplayOption(
-                label = "DeckLink ${di + 1}: ${device.name}",
-                shortLabel = "DK${di + 1}: ${device.name}",
-                targetDisplay = device.index,
-                    targetType = Constants.TARGET_TYPE_DECKLINK,
-            ),
+                    label = displayLabel(named, keyDisplayNum, screen),
+                    shortLabel = displayShortLabel(named, keyDisplayNum, screen),
+                    targetDisplay = screen.index,
+                    targetType = Constants.TARGET_TYPE_SCREEN,
+                    boundsX = screen.boundsX,
+                    boundsY = screen.boundsY,
+                    boundsW = screen.boundsW,
+                    boundsH = screen.boundsH,
+                ),
             )
         }
+        if (DeckLinkManager.isAvailable()) {
+            DeckLinkManager.listDevices().forEachIndexed { di, device ->
+                opts.add(
+                    DisplayOption(
+                        label = "DeckLink ${di + 1}: ${device.name}",
+                        shortLabel = "DK${di + 1}: ${device.name}",
+                        targetDisplay = device.index,
+                        targetType = Constants.TARGET_TYPE_DECKLINK,
+                    ),
+                )
+            }
+        }
+        opts.toList()
     }
-    opts.toList()
-}
 }
 
 /**

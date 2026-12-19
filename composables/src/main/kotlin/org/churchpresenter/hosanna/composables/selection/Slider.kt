@@ -221,7 +221,7 @@ private fun SliderTrack(
                     Modifier.pointerInput(range) {
                         detectTapGestures(onDoubleTap = {
                             change(sliderOrigin(range))
-                        finished()
+                            finished()
                         })
                     }
                 } else {

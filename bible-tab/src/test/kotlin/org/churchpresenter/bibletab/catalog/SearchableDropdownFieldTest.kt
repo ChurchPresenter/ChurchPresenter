@@ -42,7 +42,7 @@ class SearchableDropdownFieldTest {
                     options = options,
                     onValueChange = {
                         value = it
-                    committed = it
+                        committed = it
                     },
                 )
             }
@@ -53,7 +53,7 @@ class SearchableDropdownFieldTest {
 
     private fun ComposeUiTest.open() = onNode(isEditable()).also {
         it.performClick()
-    waitForIdle()
+        waitForIdle()
     }
 
     /**

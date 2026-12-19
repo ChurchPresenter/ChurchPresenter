@@ -99,7 +99,7 @@ internal class PicturesTabScope(
             }
             shortcuts.matches(ShortcutAction.PICTURES_PLAY_PAUSE, keyEvent) -> {
                 viewModel.togglePlayPause()
-            true
+                true
             }
             else -> false
         }

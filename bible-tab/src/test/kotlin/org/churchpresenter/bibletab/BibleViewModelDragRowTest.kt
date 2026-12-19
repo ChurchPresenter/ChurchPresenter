@@ -27,10 +27,10 @@ class BibleViewModelDragRowTest {
             dir,
             name = "test.spb",
             content = SpbFixture.buildContent(
-            title = "Drag Bible",
-            books = listOf(SpbFixture.Book(43, "John", 1)),
-            verses = (1..5).map { SpbFixture.Verse(43, 1, it, "Verse $it.") },
-        ),
+                title = "Drag Bible",
+                books = listOf(SpbFixture.Book(43, "John", 1)),
+                verses = (1..5).map { SpbFixture.Verse(43, 1, it, "Verse $it.") },
+            ),
         )
         vm = BibleViewModel(
             AppSettings(bibleSettings = BibleSettings(storageDirectory = dir.absolutePath, primaryBible = "test.spb")),

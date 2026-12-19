@@ -129,10 +129,10 @@ private fun LanguageChips(viewModel: DictionaryViewModel) {
         DictionaryLanguageFilter.entries.forEach { filter ->
             FilterChip(
                 label = when (filter) {
-                            DictionaryLanguageFilter.ALL -> stringResource(Res.string.dictionary_filter_all)
-                            DictionaryLanguageFilter.HEBREW -> stringResource(Res.string.dictionary_filter_hebrew)
-                            DictionaryLanguageFilter.GREEK -> stringResource(Res.string.dictionary_filter_greek)
-                        },
+                    DictionaryLanguageFilter.ALL -> stringResource(Res.string.dictionary_filter_all)
+                    DictionaryLanguageFilter.HEBREW -> stringResource(Res.string.dictionary_filter_hebrew)
+                    DictionaryLanguageFilter.GREEK -> stringResource(Res.string.dictionary_filter_greek)
+                },
                 selected = viewModel.filterLanguage == filter,
                 onSelectedChange = { viewModel.setLanguageFilter(filter) },
             )

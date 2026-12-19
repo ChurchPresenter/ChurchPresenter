@@ -69,7 +69,7 @@ class STTTabScreenshotTest {
     fun `the connection dropped and is being retried`() =
         shoot("reconnecting", seed = {
             applyConnectError()
-        applyDisconnected(reason = "transport close")
+            applyDisconnected(reason = "transport close")
         })
 
     @Test
@@ -87,7 +87,7 @@ class STTTabScreenshotTest {
         settings = STTSettings(serverUrl = URL, tab = STTTabView(showInProgress = true)),
         seed = {
             live(*SERMON)
-        transcribeInProgress("and he said to them")
+            transcribeInProgress("and he said to them")
         },
     )
 
@@ -119,8 +119,8 @@ class STTTabScreenshotTest {
         settings = STTSettings(serverUrl = URL, tab = STTTabView(shows = "translate")),
         seed = {
             applyConnected()
-        transcribe(*SERMON)
-        translate(*SERMON_ES)
+            transcribe(*SERMON)
+            translate(*SERMON_ES)
         },
     )
 
@@ -134,8 +134,8 @@ class STTTabScreenshotTest {
         settings = STTSettings(serverUrl = URL, tab = STTTabView(shows = "both")),
         seed = {
             applyConnected()
-        transcribe(*SERMON)
-        translate(*SERMON_ES)
+            transcribe(*SERMON)
+            translate(*SERMON_ES)
         },
     )
 
@@ -174,8 +174,8 @@ class STTTabScreenshotTest {
         settings = STTSettings(serverUrl = URL, tab = STTTabView(shows = "both")),
         seed = {
             applyConnected()
-        transcribe(*SERMON)
-        translate(*SERMON_ES)
+            transcribe(*SERMON)
+            translate(*SERMON_ES)
         },
         width = 620.dp,
     )

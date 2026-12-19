@@ -274,7 +274,7 @@ private fun SongsTabController.SongListSide(row: RowScope) = with(row) {
         searchMatchFor = viewModel::searchMatchFor,
         onSearchQueryChange = {
             libraryJustLoaded = false
-        searchFor(it)
+            searchFor(it)
         },
         onSearchFocusChanged = { searchFieldFocused = it },
         onFilterTypeChange = { viewModel.updateFilterType(it) },
@@ -282,14 +282,14 @@ private fun SongsTabController.SongListSide(row: RowScope) = with(row) {
         onSortChange = { viewModel.updateSort(it) },
         onSelectSong = {
             libraryJustLoaded = false
-        viewModel.selectSong(it)
+            viewModel.selectSong(it)
         },
         onSelectSongByDetails = { number, title, songbook, songId ->
             viewModel.selectSongByDetails(number, title, songbook, songId)
         },
         onSelectSection = {
             libraryJustLoaded = false
-        viewModel.selectSection(it)
+            viewModel.selectSection(it)
         },
         onToggleFavorite = ::toggleFavorite,
         onClearFavorites = ::clearFavorites,
@@ -406,17 +406,17 @@ internal fun SongsTabController.SongEditorDialogs() {
                 dialogs.editing?.let { oldSong ->
                     val wasLive = isPresenting && live.songId == oldSong.songId
                     save.run { folder ->
-                    viewModel.editInBackground({ updateSong(oldSong, updatedSong, folder) }) { success ->
-                        if (success) {
-                            UsageEvents.record(UsageEvent.SONG_EDITED)
-                            onSettingsChange { s -> s.withTuning(updatedSong.songId, tuning) }
-                            dialogs.closeEditor()
-                            dialogs.closeEditor()
-                            if (wasLive) sendEditedSongToPresenter(updatedSong, tuning)
-                        } else {
-                            save.failed()
+                        viewModel.editInBackground({ updateSong(oldSong, updatedSong, folder) }) { success ->
+                            if (success) {
+                                UsageEvents.record(UsageEvent.SONG_EDITED)
+                                onSettingsChange { s -> s.withTuning(updatedSong.songId, tuning) }
+                                dialogs.closeEditor()
+                                dialogs.closeEditor()
+                                if (wasLive) sendEditedSongToPresenter(updatedSong, tuning)
+                            } else {
+                                save.failed()
+                            }
                         }
-                    }
                     }
                 }
             },
@@ -453,17 +453,24 @@ internal fun SongsTabController.SongEditorDialogs() {
             onDismiss = { dialogs.closeNew() },
             onSave = { newSong, tuning ->
                 save.run { folder ->
-                viewModel.editInBackground({ createSong(newSong, folder) }) { success ->
-                    if (success) {
-                        onSettingsChange { s ->
-                            val remembered = s.copy(newSongSongbook = newSong.songbook)
-                            if (tuning != SongTuning()) remembered.withTuning(newSong.songId, tuning) else remembered
+                    viewModel.editInBackground({ createSong(newSong, folder) }) { success ->
+                        if (success) {
+                            onSettingsChange { s ->
+                                val remembered = s.copy(newSongSongbook = newSong.songbook)
+                                if (tuning != SongTuning()) {
+                                    remembered.withTuning(
+                                        newSong.songId,
+                                        tuning,
+                                    )
+                                } else {
+                                    remembered
+                                }
+                            }
+                            dialogs.closeNew()
+                        } else {
+                            save.failed()
                         }
-                        dialogs.closeNew()
-                    } else {
-                        save.failed()
                     }
-                }
                 }
             },
         ),
@@ -480,7 +487,7 @@ internal fun SongsTabController.DeleteSongDialog() {
             AlertDialog(
                 onDismissRequest = {
                     dialogs.closeDelete()
-                dialogs.closeDelete()
+                    dialogs.closeDelete()
                 },
                 title = { Text(stringResource(Res.string.confirm_delete)) },
                 text = {
@@ -512,7 +519,7 @@ internal fun SongsTabController.DeleteSongDialog() {
                         text = stringResource(Res.string.cancel),
                         onClick = {
                             dialogs.closeDelete()
-                        dialogs.closeDelete()
+                            dialogs.closeDelete()
                         },
                         hierarchy = ButtonHierarchy.Tertiary,
                     )

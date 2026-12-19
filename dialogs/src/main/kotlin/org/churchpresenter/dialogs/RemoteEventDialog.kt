@@ -272,109 +272,109 @@ fun RemoteEventDialogContent(
     onBlockPermanently: () -> Unit,
     onDeny: () -> Unit,
 ) {
-        Panel(
-            modifier = Modifier.fillMaxSize(),
-            color = AppTheme.colors.background,
+    Panel(
+        modifier = Modifier.fillMaxSize(),
+        color = AppTheme.colors.background,
+    ) {
+        Column(
+            modifier = Modifier.fillMaxSize().padding(20.dp),
+            verticalArrangement = Arrangement.SpaceBetween,
         ) {
-            Column(
-                modifier = Modifier.fillMaxSize().padding(20.dp),
-                verticalArrangement = Arrangement.SpaceBetween,
-            ) {
-                // ── Header ────────────────────────────────────────────────────
-                RemoteEventHeader(actionLabel, typeIcon, typeAccent, remaining, onAllow)
-                Spacer(Modifier.height(8.dp))
-                HorizontalDivider()
-                Spacer(Modifier.height(8.dp))
+            // ── Header ────────────────────────────────────────────────────
+            RemoteEventHeader(actionLabel, typeIcon, typeAccent, remaining, onAllow)
+            Spacer(Modifier.height(8.dp))
+            HorizontalDivider()
+            Spacer(Modifier.height(8.dp))
 
-                // ── Item details ──────────────────────────────────────────────
-                Column {
-                    Text(bodyTitle, style = AppTheme.typography.reading, fontWeight = FontWeight.SemiBold)
-                    if (event.detail.isNotBlank()) {
-                        Spacer(Modifier.height(4.dp))
-                        Text(
-                            event.detail,
-                            style = AppTheme.typography.body,
-                            color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
-                        )
-                    }
-                    // Show client identity if present
-                    if (event.clientId.isNotBlank()) {
-                        Spacer(Modifier.height(4.dp))
-                        RemoteClientIdentity(event, isClientKnownAllowed, isClientKnownBlocked, isInstanceLinkFollower)
-                    }
-                }
-
-                // "More waiting" hint
-                if (remaining > 0) {
-                    Spacer(Modifier.height(6.dp))
+            // ── Item details ──────────────────────────────────────────────
+            Column {
+                Text(bodyTitle, style = AppTheme.typography.reading, fontWeight = FontWeight.SemiBold)
+                if (event.detail.isNotBlank()) {
+                    Spacer(Modifier.height(4.dp))
                     Text(
-                        text = if (remaining == 1) {
-                            stringResource(Res.string.remote_queue_waiting_one)
-                        } else {
-                            stringResource(Res.string.remote_queue_waiting_many, remaining)
-                        },
-                        style = AppTheme.typography.captionSmall,
-                        color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
+                        event.detail,
+                        style = AppTheme.typography.body,
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
+                    )
+                }
+                // Show client identity if present
+                if (event.clientId.isNotBlank()) {
+                    Spacer(Modifier.height(4.dp))
+                    RemoteClientIdentity(event, isClientKnownAllowed, isClientKnownBlocked, isInstanceLinkFollower)
+                }
+            }
+
+            // "More waiting" hint
+            if (remaining > 0) {
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = if (remaining == 1) {
+                        stringResource(Res.string.remote_queue_waiting_one)
+                    } else {
+                        stringResource(Res.string.remote_queue_waiting_many, remaining)
+                    },
+                    style = AppTheme.typography.captionSmall,
+                    color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
+                )
+            }
+
+            Spacer(Modifier.weight(1f))
+
+            // ── Button rows ───────────────────────────────────────────────
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                // Left: block actions
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    ActionIconButton(
+                        tooltip = stringResource(Res.string.block_permanently),
+                        onClick = onBlockPermanently,
+                        icon = Icons.Filled.Block,
+                        style = ActionIconStyle.ErrorOutlined,
+                    )
+                    ActionIconButton(
+                        tooltip = stringResource(Res.string.block_for_session),
+                        onClick = onBlockForSession,
+                        icon = Icons.Filled.RemoveCircle,
+                        style = ActionIconStyle.ErrorFilled,
                     )
                 }
 
-                Spacer(Modifier.weight(1f))
-
-                // ── Button rows ───────────────────────────────────────────────
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    // Left: block actions
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                // Right: deny + allow actions
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    ActionIconButton(
+                        tooltip = stringResource(Res.string.deny),
+                        onClick = onDeny,
+                        icon = Icons.Filled.Close,
+                        style = ActionIconStyle.Outlined,
+                    )
+                    ActionIconButton(
+                        tooltip = stringResource(Res.string.allow_for_session),
+                        onClick = onAllowForSession,
+                        icon = Icons.Filled.Schedule,
+                        style = ActionIconStyle.PrimaryOutlined,
+                    )
+                    if (showAllowPermanently) {
                         ActionIconButton(
-                            tooltip = stringResource(Res.string.block_permanently),
-                            onClick = onBlockPermanently,
-                            icon = Icons.Filled.Block,
-                            style = ActionIconStyle.ErrorOutlined,
-                        )
-                        ActionIconButton(
-                            tooltip = stringResource(Res.string.block_for_session),
-                            onClick = onBlockForSession,
-                            icon = Icons.Filled.RemoveCircle,
-                            style = ActionIconStyle.ErrorFilled,
-                        )
-                    }
-
-                    // Right: deny + allow actions
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        ActionIconButton(
-                            tooltip = stringResource(Res.string.deny),
-                            onClick = onDeny,
-                            icon = Icons.Filled.Close,
-                            style = ActionIconStyle.Outlined,
-                        )
-                        ActionIconButton(
-                            tooltip = stringResource(Res.string.allow_for_session),
-                            onClick = onAllowForSession,
-                            icon = Icons.Filled.Schedule,
-                            style = ActionIconStyle.PrimaryOutlined,
-                        )
-                        if (showAllowPermanently) {
-                            ActionIconButton(
-                                tooltip = stringResource(Res.string.allow_permanently),
-                                onClick = onAllowPermanently,
-                                icon = Icons.Filled.Star,
-                                style = ActionIconStyle.SuccessFilled,
-                            )
-                        }
-                        ActionIconButton(
-                            tooltip = stringResource(Res.string.allow),
-                            onClick = onAllow,
-                            icon = Icons.Filled.Check,
-                            style = ActionIconStyle.PrimaryFilled,
+                            tooltip = stringResource(Res.string.allow_permanently),
+                            onClick = onAllowPermanently,
+                            icon = Icons.Filled.Star,
+                            style = ActionIconStyle.SuccessFilled,
                         )
                     }
+                    ActionIconButton(
+                        tooltip = stringResource(Res.string.allow),
+                        onClick = onAllow,
+                        icon = Icons.Filled.Check,
+                        style = ActionIconStyle.PrimaryFilled,
+                    )
                 }
             }
         }
     }
+}
 
 private enum class ActionIconStyle {
     ErrorOutlined,

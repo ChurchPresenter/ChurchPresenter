@@ -79,7 +79,7 @@ class AppShowHostMoreStepsTest {
         controlOut = { message -> (message.kind != TriggerKinds.MIDI_CC).also { done += message } },
         http = { request ->
             done += "http:${request.method} ${request.url}"
-        if ("fail" in request.url) 500 else 200
+            if ("fail" in request.url) 500 else 200
         },
         more = MoreSteps(
             bibleStep = { done += it },

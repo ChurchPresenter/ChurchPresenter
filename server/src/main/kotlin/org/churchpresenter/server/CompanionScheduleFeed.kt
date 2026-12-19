@@ -44,9 +44,9 @@ fun CompanionServer.updatePictures(
     val catalog = pictures.update(folderId, folderName, folderPath, imageFiles)
     broadcast(
         WebSocketMessage(
-        type = Constants.WS_EVENT_PICTURES_UPDATED,
-        payload = json.encodeToString(PictureFolderResponse.serializer(), catalog),
-    ),
+            type = Constants.WS_EVENT_PICTURES_UPDATED,
+            payload = json.encodeToString(PictureFolderResponse.serializer(), catalog),
+        ),
     )
 }
 
@@ -64,9 +64,9 @@ fun CompanionServer.updateSchedule(items: List<ScheduleItem>) {
     _schedule.value = dtos
     broadcast(
         WebSocketMessage(
-        type = Constants.WS_EVENT_SCHEDULE_UPDATED,
-        payload = json.encodeToString(ScheduleResponse.serializer(), ScheduleResponse(dtos, dtos.size)),
-    ),
+            type = Constants.WS_EVENT_SCHEDULE_UPDATED,
+            payload = json.encodeToString(ScheduleResponse.serializer(), ScheduleResponse(dtos, dtos.size)),
+        ),
     )
 }
 
@@ -169,9 +169,9 @@ fun CompanionServer.updateLiveState(content: LiveContent) = with(content) {
     _liveState.value = dto
     broadcast(
         WebSocketMessage(
-        type = Constants.WS_EVENT_LIVE_STATE_CHANGED,
-        payload = json.encodeToString(LiveStateDto.serializer(), dto),
-    ),
+            type = Constants.WS_EVENT_LIVE_STATE_CHANGED,
+            payload = json.encodeToString(LiveStateDto.serializer(), dto),
+        ),
     )
 }
 

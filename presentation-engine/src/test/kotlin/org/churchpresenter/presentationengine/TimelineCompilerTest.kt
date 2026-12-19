@@ -40,9 +40,9 @@ class TimelineCompilerTest {
         resolveLayers = { shapeId, paragraph ->
             listOf(
                 TimelineCompiler.LayerIdWithBounds(
-                layerId = if (paragraph == null) "shape-$shapeId" else "shape-$shapeId-p$paragraph",
-                boundsPt = bounds,
-            ),
+                    layerId = if (paragraph == null) "shape-$shapeId" else "shape-$shapeId-p$paragraph",
+                    boundsPt = bounds,
+                ),
             )
         },
         warnings = warnings,

@@ -346,7 +346,7 @@ private fun PresentationTabScope.PresentationOutputButtons(viewModel: Presentati
             contentDescription = clearStr,
             onClick = {
                 viewModel.clearPresentations()
-            onClearPresentation()
+                onClearPresentation()
             },
             enabled = viewModel.slideFiles.isNotEmpty(),
             hierarchy = ButtonHierarchy.Secondary,
@@ -357,27 +357,27 @@ private fun PresentationTabScope.PresentationOutputButtons(viewModel: Presentati
 
 /** Opens the file chooser; each file chosen there is opened and kept as a recent one. */
 internal fun PresentationTabScope.openPresentationChooser(viewModel: PresentationViewModel) {
-        scope.launch {
-            // The forms PresentationLoader reads: templates and slideshows open like presentations.
-            val allFilter = FileNameExtensionFilter(
-                "All Presentation Files",
-                "pptx", "pptm", "potx", "potm", "ppsx", "ppsm", "ppt", "pps", "pot", "key", "pdf",
-            )
-            val pptFilter = FileNameExtensionFilter(
-                "PowerPoint Files (*.pptx, *.ppt, *.ppsx, *.potx, *.pptm)",
-                "pptx", "pptm", "potx", "potm", "ppsx", "ppsm", "ppt", "pps", "pot",
-            )
-            val keynoteFilter = FileNameExtensionFilter("Keynote Files (*.key)", "key")
-            val pdfFilter = FileNameExtensionFilter("PDF Files (*.pdf)", "pdf")
-            val files = FileChooser.platformInstance.chooseMultiple(
-                path = Path(appSettings.presentationStorageDirectory),
-                filters = listOf(allFilter, pptFilter, keynoteFilter, pdfFilter),
-                title = presentationFileDialogTitle,
-                selectDirectory = false,
-            )
-            files?.forEach { file ->
-                viewModel.addPresentation(file.toFile())
-                RecentPresentationFiles.add(file.toFile().absolutePath)
-            }
+    scope.launch {
+        // The forms PresentationLoader reads: templates and slideshows open like presentations.
+        val allFilter = FileNameExtensionFilter(
+            "All Presentation Files",
+            "pptx", "pptm", "potx", "potm", "ppsx", "ppsm", "ppt", "pps", "pot", "key", "pdf",
+        )
+        val pptFilter = FileNameExtensionFilter(
+            "PowerPoint Files (*.pptx, *.ppt, *.ppsx, *.potx, *.pptm)",
+            "pptx", "pptm", "potx", "potm", "ppsx", "ppsm", "ppt", "pps", "pot",
+        )
+        val keynoteFilter = FileNameExtensionFilter("Keynote Files (*.key)", "key")
+        val pdfFilter = FileNameExtensionFilter("PDF Files (*.pdf)", "pdf")
+        val files = FileChooser.platformInstance.chooseMultiple(
+            path = Path(appSettings.presentationStorageDirectory),
+            filters = listOf(allFilter, pptFilter, keynoteFilter, pdfFilter),
+            title = presentationFileDialogTitle,
+            selectDirectory = false,
+        )
+        files?.forEach { file ->
+            viewModel.addPresentation(file.toFile())
+            RecentPresentationFiles.add(file.toFile().absolutePath)
         }
+    }
 }

@@ -60,7 +60,7 @@ class WallFrameDelayTest {
         var asks = 0
         val d = line {
             asks++
-        0
+            0
         }
         repeat(5) { d.push(it) }
         assertEquals(1, asks)

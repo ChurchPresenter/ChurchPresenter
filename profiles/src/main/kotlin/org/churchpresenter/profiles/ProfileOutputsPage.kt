@@ -294,11 +294,11 @@ private fun OutputTileCard(
         if (mine) {
             Box {
                 Icon(
-                Icons.Filled.CheckCircle,
-                contentDescription = null,
-                tint = scheme.primary,
-                modifier = Modifier.size(18.dp),
-            )
+                    Icons.Filled.CheckCircle,
+                    contentDescription = null,
+                    tint = scheme.primary,
+                    modifier = Modifier.size(18.dp),
+                )
             }
         }
     }

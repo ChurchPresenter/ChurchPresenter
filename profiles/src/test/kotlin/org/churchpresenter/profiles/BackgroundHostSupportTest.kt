@@ -30,9 +30,9 @@ class BackgroundHostSupportTest {
         var deckLinkAsked = 0
         assertTrue(
             canCaptureCamera(ffmpegAvailable = { true }, deckLinkAvailable = {
-            deckLinkAsked++
-        false
-        }),
+                deckLinkAsked++
+                false
+            }),
         )
         assertEquals(0, deckLinkAsked, "ffmpeg answers first")
         assertTrue(canCaptureCamera(ffmpegAvailable = { false }, deckLinkAvailable = { true }))
@@ -73,7 +73,7 @@ class BackgroundHostSupportTest {
                     vlcAvailable = { machine.vlc },
                     probeCapture = {
                         machine.probes.incrementAndGet()
-                    machine.capture
+                        machine.capture
                     },
                 )
             }

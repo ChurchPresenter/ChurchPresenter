@@ -36,7 +36,7 @@ object DumpTiming {
         }
         out.println(
             "=== ${file.name} — ${deck.format}, ${deck.slideCount} slides, " +
-            "${deck.slideWidthPt}x${deck.slideHeightPt}pt ===",
+                "${deck.slideWidthPt}x${deck.slideHeightPt}pt ===",
         )
         for (slide in deck.slides) {
             out.println()
@@ -54,7 +54,7 @@ object DumpTiming {
                 }
                 out.println(
                     "  layer ${layer.id} z=${layer.zIndex} visible=${layer.initiallyVisible} " +
-                    "boundsPt=${layer.boundsPt} $detail",
+                        "boundsPt=${layer.boundsPt} $detail",
                 )
             }
             val timeline = slide.timeline
@@ -66,8 +66,8 @@ object DumpTiming {
                     for (interval in step.intervals) {
                         out.println(
                             "    ${interval.layerId}  ${describe(interval.effect)}  " +
-                            "begin=${interval.beginMs} dur=${interval.durMs} " +
-                            "repeat=${interval.repeat} fill=${interval.fill}",
+                                "begin=${interval.beginMs} dur=${interval.durMs} " +
+                                "repeat=${interval.repeat} fill=${interval.fill}",
                         )
                     }
                 }
@@ -101,8 +101,8 @@ object DumpTiming {
     private fun describe(effect: EffectSpec): String = when (effect) {
         is EffectSpec.Custom ->
             "Custom(${effect.role}, curves=${
-            effect.curves.joinToString { c -> "${c.property}=${c.keyframes}" }
-        })"
+                effect.curves.joinToString { c -> "${c.property}=${c.keyframes}" }
+            })"
         else -> effect.toString()
     }
 }

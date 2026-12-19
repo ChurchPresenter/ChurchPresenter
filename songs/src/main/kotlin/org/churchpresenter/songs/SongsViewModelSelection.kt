@@ -32,16 +32,16 @@ fun SongsViewModel.selectSongByDetails(songNumber: Int, title: String, songbook:
     // number -- so among the songs that share it, the one whose title matches wins, and
     // only then the first.
     val songData = allSongs.filter { songId.isNotBlank() && it.songId == songId }.preferringTitle(title)
-    // 2. Fallback: songbook + number (old saved schedules without songId, and every mirrored
-    // Instance Link schedule item — the wire protocol has no songId field at all, only a plain
-    // Int songNumber). Compare numerically, not as raw strings: a catalog entry's number may be
-    // zero-padded (e.g. "0042") while songNumber is always a plain Int (42) with no way to
-    // recover the original padding, so a string comparison would silently never match.
+        // 2. Fallback: songbook + number (old saved schedules without songId, and every mirrored
+        // Instance Link schedule item — the wire protocol has no songId field at all, only a plain
+        // Int songNumber). Compare numerically, not as raw strings: a catalog entry's number may be
+        // zero-padded (e.g. "0042") while songNumber is always a plain Int (42) with no way to
+        // recover the original padding, so a string comparison would silently never match.
         ?: allSongs.filter {
             it.songbook.equals(songbook, ignoreCase = true) &&
                 (it.number.toIntOrNull()?.let { n -> n == songNumber } ?: (it.number == songNumber.toString()))
         }.preferringTitle(title)
-    // 3. Last resort: title only
+        // 3. Last resort: title only
         ?: allSongs.find { it.title.equals(title, ignoreCase = true) }
 
     if (songData == null) return false

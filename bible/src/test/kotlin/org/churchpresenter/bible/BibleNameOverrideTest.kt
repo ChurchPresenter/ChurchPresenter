@@ -31,7 +31,7 @@ class BibleNameOverrideTest {
     private fun module(name: String, content: String): File =
         File(dir, name).apply {
             parentFile.mkdirs()
-        writeText(content)
+            writeText(content)
         }
 
     private fun loaded(title: String = "King James Version", fileName: String = "kjv.spb"): Bible {

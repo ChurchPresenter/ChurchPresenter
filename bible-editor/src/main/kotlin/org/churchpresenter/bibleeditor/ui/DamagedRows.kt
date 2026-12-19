@@ -184,7 +184,7 @@ private fun ExistingVerse(present: String, target: Int) {
     val type = AppTheme.typography
     Column(
         Modifier.fillMaxWidth().clip(DefaultAppShapes.m).background(colors.well)
-        .padding(horizontal = 10.dp, vertical = 8.dp),
+            .padding(horizontal = 10.dp, vertical = 8.dp),
     ) {
         Caption(
             stringResource(Res.string.bible_editor_damaged_existing, target),

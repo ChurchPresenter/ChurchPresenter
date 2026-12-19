@@ -315,8 +315,8 @@ internal fun BibleViewModel.loadBibles() {
             onBibleFilePathsChanged?.invoke(translationSources.map { it.second.absolutePath })
             if (secondary != null) {
                 secondaryPath?.let {
-                onSecondaryBibleFilePathChanged?.invoke(it.absolutePath)
-            }
+                    onSecondaryBibleFilePathChanged?.invoke(it.absolutePath)
+                }
             }
 
             if (primary != null) {

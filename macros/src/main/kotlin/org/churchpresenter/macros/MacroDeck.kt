@@ -228,7 +228,7 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Box(
                 Modifier.size(7.dp).clip(CircleShape)
-                .background(if (running != null) AppTheme.colors.success else AppTheme.colors.onSurfaceFaint),
+                    .background(if (running != null) AppTheme.colors.success else AppTheme.colors.onSurfaceFaint),
             )
             Text(
                 if (runningMacro != null) {

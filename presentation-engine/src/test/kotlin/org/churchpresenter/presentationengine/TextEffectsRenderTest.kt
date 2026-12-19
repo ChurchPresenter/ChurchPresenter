@@ -92,7 +92,7 @@ class TextEffectsRenderTest {
         assertTrue(
             changed.all { (x, y) ->
                 Color(glowing.getRGB(x, y)).let { it.red + it.green + it.blue } <
-                Color(plain.getRGB(x, y)).let { it.red + it.green + it.blue }
+                    Color(plain.getRGB(x, y)).let { it.red + it.green + it.blue }
             },
             "a black glow only darkens",
         )

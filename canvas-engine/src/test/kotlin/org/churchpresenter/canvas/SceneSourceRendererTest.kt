@@ -135,12 +135,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.TextSource(
-                    id = "t5",
-                    name = "T",
-                    text = "Styled",
-                    bold = true,
-                    italic = true,
-                ),
+                        id = "t5",
+                        name = "T",
+                        text = "Styled",
+                        bold = true,
+                        italic = true,
+                    ),
                 )
             }
         }
@@ -260,9 +260,9 @@ class SceneSourceRendererTest {
                         strokeColor = "#FFFFFF",
                         points = listOf(
                             PathPoint(
-                            0.5f,
-                            0.5f,
-                        ),
+                                0.5f,
+                                0.5f,
+                            ),
                         ),
                     ),
                     modifier = Modifier.testTag("renderer").size(40.dp),

@@ -87,24 +87,24 @@ internal fun projectionTab(
         MaterialTheme {
             var state by remember { mutableStateOf(current) }
             CompositionLocalProvider(LocalPathChooser provides chooser) {
-            ProjectionSettingsTab(
-                settings = state,
-                onSettingsChange = { transform ->
-                    state = transform(state)
-                current = state
-                },
-                serverUrl = "",
-                detectScreens = { screens },
-                ndiStatus = { ndiStatus },
-                ndiReceiverCount = { 0 },
-                omtStatus = { omtStatus },
-                omtReceiverCount = { 0 },
-                omtAddressOf = { "" },
-                ffmpegProbe = { ffmpegStatus },
-                vlcProbe = { vlcInstalled },
-                audioDeviceProbe = { audioDevices },
-                vlcRecheck = { vlcRechecked },
-            )
+                ProjectionSettingsTab(
+                    settings = state,
+                    onSettingsChange = { transform ->
+                        state = transform(state)
+                        current = state
+                    },
+                    serverUrl = "",
+                    detectScreens = { screens },
+                    ndiStatus = { ndiStatus },
+                    ndiReceiverCount = { 0 },
+                    omtStatus = { omtStatus },
+                    omtReceiverCount = { 0 },
+                    omtAddressOf = { "" },
+                    ffmpegProbe = { ffmpegStatus },
+                    vlcProbe = { vlcInstalled },
+                    audioDeviceProbe = { audioDevices },
+                    vlcRecheck = { vlcRechecked },
+                )
             }
         }
     }

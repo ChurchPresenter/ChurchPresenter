@@ -538,7 +538,7 @@ class SceneModelsSerializationTest {
         // instance link both send scene payloads. Dropping a field at its default has to be lossless.
         val terse = Json {
             ignoreUnknownKeys = true
-        encodeDefaults = false
+            encodeDefaults = false
         }
         val sources: List<SceneSource> = listOf(
             SceneSource.ImageSource(id = "1", name = "Image", filePath = "/f"),
@@ -645,7 +645,7 @@ class SceneModelsSerializationTest {
     fun `a scene written by an encoder that omits defaults still reads back the same`() {
         val terse = Json {
             ignoreUnknownKeys = true
-        encodeDefaults = false
+            encodeDefaults = false
         }
         val scene = Scene(
             id = "scene-1",

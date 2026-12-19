@@ -32,7 +32,7 @@ class CrashFeedbackDialogTest {
                     onDismiss = {},
                     onSend = { comment, email ->
                         sentComment = comment
-                    sentEmail = email
+                        sentEmail = email
                     },
                 )
             }

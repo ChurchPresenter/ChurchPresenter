@@ -59,7 +59,7 @@ class PdfExportTest {
     private fun textOf(audience: PdfAudience, settings: PdfExportSettings = PdfExportSettings()): String =
         export(audience, settings).let { (text, document) ->
             document.close()
-        text
+            text
         }
 
     private fun imagesIn(settings: PdfExportSettings): Int = export(PdfAudience.STAFF, settings).let { (_, document) ->

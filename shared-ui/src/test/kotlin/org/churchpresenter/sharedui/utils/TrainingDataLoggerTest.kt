@@ -191,7 +191,7 @@ class TrainingDataLoggerTest {
         val s = useSession("live-one-header")
         repeat(3) {
             TrainingDataLogger.logLiveReference(1, 1, 1, 1, "manual")
-        TrainingDataLogger.flush()
+            TrainingDataLogger.flush()
         }
         val headers = rows("live-references-", s).count { it.str("type") == "session" }
         assertEquals(1, headers, "a re-attached file must not gain a second header")

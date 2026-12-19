@@ -49,7 +49,7 @@ class CCLIReportTablesRowsTest {
         waitForIdle()
         onNodeWithTag(REPORT_CLEAR_ROW_TAG + "Abide").performMouseInput {
             enter(center)
-        moveBy(center)
+            moveBy(center)
         }
         waitForIdle()
         onNodeWithTag(REPORT_CLEAR_ROW_TAG + "Abide").performMouseInput { exit() }

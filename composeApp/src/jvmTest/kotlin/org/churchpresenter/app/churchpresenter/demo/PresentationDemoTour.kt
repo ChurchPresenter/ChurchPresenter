@@ -57,20 +57,20 @@ class PresentationDemoTour {
                 }
                 Box(Modifier.size(400.dp, 720.dp)) {
                     PresentationRemoteDialog(
-                    settings = settings,
-                    onSettingsChange = change,
-                    serverUrl = "http://192.168.1.42:8080",
-                    apiKeyEnabled = true,
-                    apiKey = "sunday-7f3a",
-                    tunnelStatus = TunnelStatus.Idle,
-                    tunnelUrl = "",
-                    presentationDisplayUrl = "",
-                    onPresentationDisplayUrlChanged = {},
-                    onStartTunnel = {},
-                    onStopTunnel = {},
-                    onDismiss = {},
-                    frame = { _, content -> content() },
-                )
+                        settings = settings,
+                        onSettingsChange = change,
+                        serverUrl = "http://192.168.1.42:8080",
+                        apiKeyEnabled = true,
+                        apiKey = "sunday-7f3a",
+                        tunnelStatus = TunnelStatus.Idle,
+                        tunnelUrl = "",
+                        presentationDisplayUrl = "",
+                        onPresentationDisplayUrlChanged = {},
+                        onStartTunnel = {},
+                        onStopTunnel = {},
+                        onDismiss = {},
+                        frame = { _, content -> content() },
+                    )
                 }
             },
         ) { presentationTour() }

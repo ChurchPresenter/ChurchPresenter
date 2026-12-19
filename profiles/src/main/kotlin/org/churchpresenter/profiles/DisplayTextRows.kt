@@ -214,7 +214,7 @@ internal fun PageNote(text: String) {
             Text(
                 text,
                 fontSize = AppTheme.typography.caption.fontSize,
-            color = profilesPalette().faintText,
+                color = profilesPalette().faintText,
             )
         }
     }

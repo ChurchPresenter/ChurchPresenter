@@ -72,21 +72,21 @@ class SongBackgroundPanelScreenshotTest {
                 PinnedFonts {
                     // Thumbnails decode inside the composition's own work, so waitForIdle covers them
                     CompositionLocalProvider(LocalThumbnailContext provides Dispatchers.Unconfined) {
-                    ChurchPresenterTheme(themeMode = mode) {
-                        Surface(color = MaterialTheme.colorScheme.background) {
-                            Box(Modifier.size(SONG_BACKGROUND_PANEL_WIDTH, height)) {
-                                SongBackgroundPanel(
-                                    background = background,
-                                    lowerThirdBackground = lowerThirdBackground,
-                                    onBackgroundChange = {},
-                                    onLowerThirdBackgroundChange = {},
-                                    sampleLine = SAMPLE_LINE,
-                                    onApplyToSongbook = applyToSongbook,
-                                    onDismiss = {},
-                                )
+                        ChurchPresenterTheme(themeMode = mode) {
+                            Surface(color = MaterialTheme.colorScheme.background) {
+                                Box(Modifier.size(SONG_BACKGROUND_PANEL_WIDTH, height)) {
+                                    SongBackgroundPanel(
+                                        background = background,
+                                        lowerThirdBackground = lowerThirdBackground,
+                                        onBackgroundChange = {},
+                                        onLowerThirdBackgroundChange = {},
+                                        sampleLine = SAMPLE_LINE,
+                                        onApplyToSongbook = applyToSongbook,
+                                        onDismiss = {},
+                                    )
+                                }
                             }
                         }
-                    }
                     }
                 }
             }

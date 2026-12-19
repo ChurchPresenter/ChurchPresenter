@@ -17,7 +17,7 @@ class ScheduleWireExtrasTest {
 
     private val json = Json {
         ignoreUnknownKeys = true
-    encodeDefaults = true
+        encodeDefaults = true
     }
 
     // ── index ───────────────────────────────────────────────────────────────────

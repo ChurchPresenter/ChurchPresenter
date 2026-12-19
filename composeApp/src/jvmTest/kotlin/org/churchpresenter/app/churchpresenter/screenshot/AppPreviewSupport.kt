@@ -166,39 +166,39 @@ internal fun appPreview(
                         // Main.kt provides this around the whole window; MediaTab returns early
                         // without it and the tab draws as an empty pane.
                         CompositionLocalProvider(LocalMediaViewModel provides MediaViewModel()) {
-                        MainDesktop(
-                            appSettings = appSettings,
-                            presenterManager = presenterManager,
-                            companionSatelliteViewModel = CompanionSatelliteViewModel(),
-                            qaManager = previewQAManager(),
-                            // MainDesktop renders the STT tab only when this is non-null — with the
-                            // default null the tab is selectable and draws nothing at all. Constructing
-                            // one is inert: STTManager opens no socket until it is told to connect.
-                            sttManager = STTManager(),
-                            theme = mode,
-                            live = LiveOutputCallbacks(
-                                // What Main.kt does: without it nothing ever goes live and the preview
-                                // panel stays on the background.
-                                presenting = { presenterManager.setPresentingMode(it) },
-                                onVerseSelected = { presenterManager.setSelectedVerses(it) },
-                                onSongItemSelected = {
-                                    presenterManager.setLyricSection(it)
-                                    presenterManager.setDisplayedLyricSection(it)
-                                },
-                                onAllSectionsChanged = { presenterManager.setAllLyricSections(it) },
-                                onSectionIndexChanged = { presenterManager.setSongDisplaySectionIndex(it) },
-                                onLineIndexChanged = { presenterManager.setSongDisplayLineIndex(it) },
-                            ),
-                            publish = MainDesktopPublishers(
-                                onScheduleActionsReady = { actions = it },
-                            ),
-                            web = WebAccessState(
-                                // The app treats a non-empty server URL as "the companion server is up" —
-                                // it is what clears the Q&A tab's "server not running" banner and gives the
-                                // remote panels something to show.
-                                serverUrl = "http://192.168.1.42:8080",
-                            ),
-                        )
+                            MainDesktop(
+                                appSettings = appSettings,
+                                presenterManager = presenterManager,
+                                companionSatelliteViewModel = CompanionSatelliteViewModel(),
+                                qaManager = previewQAManager(),
+                                // MainDesktop renders the STT tab only when this is non-null — with the
+                                // default null the tab is selectable and draws nothing at all. Constructing
+                                // one is inert: STTManager opens no socket until it is told to connect.
+                                sttManager = STTManager(),
+                                theme = mode,
+                                live = LiveOutputCallbacks(
+                                    // What Main.kt does: without it nothing ever goes live and the preview
+                                    // panel stays on the background.
+                                    presenting = { presenterManager.setPresentingMode(it) },
+                                    onVerseSelected = { presenterManager.setSelectedVerses(it) },
+                                    onSongItemSelected = {
+                                        presenterManager.setLyricSection(it)
+                                        presenterManager.setDisplayedLyricSection(it)
+                                    },
+                                    onAllSectionsChanged = { presenterManager.setAllLyricSections(it) },
+                                    onSectionIndexChanged = { presenterManager.setSongDisplaySectionIndex(it) },
+                                    onLineIndexChanged = { presenterManager.setSongDisplayLineIndex(it) },
+                                ),
+                                publish = MainDesktopPublishers(
+                                    onScheduleActionsReady = { actions = it },
+                                ),
+                                web = WebAccessState(
+                                    // The app treats a non-empty server URL as "the companion server is up" —
+                                    // it is what clears the Q&A tab's "server not running" banner and gives the
+                                    // remote panels something to show.
+                                    serverUrl = "http://192.168.1.42:8080",
+                                ),
+                            )
                         }
                     }
                 }
@@ -752,304 +752,304 @@ private val HYMNS = listOf(
         "Amazing Grace",
         "John Newton",
         lyrics = listOf(
-        "[Verse 1]",
-        "Amazing grace! how sweet the sound",
-        "That saved a wretch like me!",
-        "I once was lost, but now am found,",
-        "Was blind, but now I see.",
-        "[Verse 2]",
-        "'Twas grace that taught my heart to fear,",
-        "And grace my fears relieved;",
-        "How precious did that grace appear",
-        "The hour I first believed!",
-        "[Verse 3]",
-        "Through many dangers, toils and snares,",
-        "I have already come;",
-        "'Tis grace hath brought me safe thus far,",
-        "And grace will lead me home.",
-        "[Verse 4]",
-        "The Lord has promised good to me,",
-        "His word my hope secures;",
-        "He will my shield and portion be,",
-        "As long as life endures.",
-        "[Verse 5]",
-        "Yea, when this flesh and heart shall fail,",
-        "And mortal life shall cease,",
-        "I shall possess, within the veil,",
-        "A life of joy and peace.",
-        "[Verse 6]",
-        "When we've been there ten thousand years,",
-        "Bright shining as the sun,",
-        "We've no less days to sing God's praise",
-        "Than when we'd first begun.",
-    ),
+            "[Verse 1]",
+            "Amazing grace! how sweet the sound",
+            "That saved a wretch like me!",
+            "I once was lost, but now am found,",
+            "Was blind, but now I see.",
+            "[Verse 2]",
+            "'Twas grace that taught my heart to fear,",
+            "And grace my fears relieved;",
+            "How precious did that grace appear",
+            "The hour I first believed!",
+            "[Verse 3]",
+            "Through many dangers, toils and snares,",
+            "I have already come;",
+            "'Tis grace hath brought me safe thus far,",
+            "And grace will lead me home.",
+            "[Verse 4]",
+            "The Lord has promised good to me,",
+            "His word my hope secures;",
+            "He will my shield and portion be,",
+            "As long as life endures.",
+            "[Verse 5]",
+            "Yea, when this flesh and heart shall fail,",
+            "And mortal life shall cease,",
+            "I shall possess, within the veil,",
+            "A life of joy and peace.",
+            "[Verse 6]",
+            "When we've been there ten thousand years,",
+            "Bright shining as the sun,",
+            "We've no less days to sing God's praise",
+            "Than when we'd first begun.",
+        ),
     ),
     Hymn(
         "45",
         "Be Thou My Vision",
         "Dallan Forgaill",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "Be Thou my vision, O Lord of my heart;",
             "Naught be all else to me, save that Thou art.",
-        "Thou my best thought, by day or by night,",
+            "Thou my best thought, by day or by night,",
             "Waking or sleeping, Thy presence my light.",
-        "[Verse 2]",
+            "[Verse 2]",
             "Be Thou my wisdom, and Thou my true word;",
             "I ever with Thee and Thou with me, Lord.",
-    ),
+        ),
     ),
     Hymn(
         "78",
         "Holy, Holy, Holy",
         "Reginald Heber",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "Holy, holy, holy! Lord God Almighty!",
             "Early in the morning our song shall rise to Thee.",
-        "[Verse 2]",
-        "Holy, holy, holy! all the saints adore Thee,",
-        "Casting down their golden crowns around the glassy sea.",
-    ),
+            "[Verse 2]",
+            "Holy, holy, holy! all the saints adore Thee,",
+            "Casting down their golden crowns around the glassy sea.",
+        ),
     ),
     Hymn(
         "103",
         "How Great Thou Art",
         "Carl Boberg",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "O Lord my God, when I in awesome wonder",
             "Consider all the worlds Thy hands have made.",
-        "[Chorus]",
+            "[Chorus]",
             "Then sings my soul, my Saviour God, to Thee,",
             "How great Thou art, how great Thou art!",
-    ),
+        ),
     ),
     Hymn(
         "115",
         "A Mighty Fortress Is Our God",
         "Martin Luther",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "A mighty fortress is our God,",
             "A bulwark never failing.",
-    ),
+        ),
     ),
     Hymn(
         "131",
         "All Hail The Power Of Jesus' Name",
         "Edward Perronet",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "All hail the power of Jesus' name!",
             "Let angels prostrate fall.",
-    ),
+        ),
     ),
     Hymn(
         "157",
         "Crown Him With Many Crowns",
         "Matthew Bridges",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "Crown Him with many crowns,",
             "The Lamb upon His throne.",
-    ),
+        ),
     ),
     Hymn(
         "178",
         "O Worship The King",
         "Robert Grant",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "O worship the King, all glorious above,",
             "And gratefully sing His power and His love.",
-    ),
+        ),
     ),
     Hymn(
         "204",
         "O For A Thousand Tongues To Sing",
         "Charles Wesley",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "O for a thousand tongues to sing",
             "My great Redeemer's praise.",
-    ),
+        ),
     ),
     Hymn(
         "221",
         "Praise To The Lord, The Almighty",
         "Joachim Neander",
         lyrics = listOf(
-        "[Verse 1]",
-        "Praise to the Lord, the Almighty, the King of creation!",
-        "O my soul, praise Him, for He is thy health and salvation!",
-    ),
+            "[Verse 1]",
+            "Praise to the Lord, the Almighty, the King of creation!",
+            "O my soul, praise Him, for He is thy health and salvation!",
+        ),
     ),
     Hymn(
         "244",
         "Rock Of Ages",
         "Augustus Toplady",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "Rock of Ages, cleft for me,",
             "Let me hide myself in Thee.",
-    ),
+        ),
     ),
     Hymn(
         "267",
         "Just As I Am",
         "Charlotte Elliott",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "Just as I am, without one plea,",
             "But that Thy blood was shed for me.",
-    ),
+        ),
     ),
     Hymn(
         "289",
         "Nearer, My God, To Thee",
         "Sarah F. Adams",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "Nearer, my God, to Thee, nearer to Thee!",
             "E'en though it be a cross that raiseth me.",
-    ),
+        ),
     ),
     Hymn(
         "320",
         "Come Thou Fount Of Every Blessing",
         "Robert Robinson",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "Come, Thou Fount of every blessing,",
             "Tune my heart to sing Thy grace.",
-        "[Verse 2]",
+            "[Verse 2]",
             "Here I raise mine Ebenezer;",
             "Hither by Thy help I'm come.",
-    ),
+        ),
     ),
     Hymn(
         "341",
         "Abide With Me",
         "Henry F. Lyte",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "Abide with me; fast falls the eventide;",
             "The darkness deepens; Lord, with me abide.",
-    ),
+        ),
     ),
     Hymn(
         "367",
         "Great Is Thy Faithfulness",
         "Thomas Chisholm",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "Great is Thy faithfulness, O God my Father,",
             "There is no shadow of turning with Thee.",
-    ),
+        ),
     ),
     Hymn(
         "388",
         "What A Friend We Have In Jesus",
         "Joseph Scriven",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "What a friend we have in Jesus,",
             "All our sins and griefs to bear!",
-    ),
+        ),
     ),
     Hymn(
         "402",
         "Blessed Assurance",
         "Fanny Crosby",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "Blessed assurance, Jesus is mine!",
             "O what a foretaste of glory divine!",
-    ),
+        ),
     ),
     Hymn(
         "419",
         "To God Be The Glory",
         "Fanny Crosby",
         lyrics = listOf(
-        "[Verse 1]",
-        "To God be the glory, great things He hath done,",
-        "So loved He the world that He gave us His Son.",
-    ),
+            "[Verse 1]",
+            "To God be the glory, great things He hath done,",
+            "So loved He the world that He gave us His Son.",
+        ),
     ),
     Hymn(
         "437",
         "Come, Thou Long-Expected Jesus",
         "Charles Wesley",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "Come, Thou long-expected Jesus,",
             "Born to set Thy people free.",
-    ),
+        ),
     ),
     Hymn(
         "455",
         "It Is Well With My Soul",
         "Horatio Spafford",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "When peace like a river attendeth my way,",
             "When sorrows like sea billows roll.",
-        "[Chorus]",
+            "[Chorus]",
             "It is well with my soul,",
             "It is well, it is well with my soul.",
-    ),
+        ),
     ),
     Hymn(
         "472",
         "When I Survey The Wondrous Cross",
         "Isaac Watts",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "When I survey the wondrous cross",
             "On which the Prince of glory died.",
-    ),
+        ),
     ),
     Hymn(
         "488",
         "Joyful, Joyful, We Adore Thee",
         "Henry van Dyke",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "Joyful, joyful, we adore Thee,",
             "God of glory, Lord of love.",
-    ),
+        ),
     ),
     Hymn(
         "501",
         "The Old Rugged Cross",
         "George Bennard",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "On a hill far away stood an old rugged cross,",
             "The emblem of suffering and shame.",
-    ),
+        ),
     ),
     Hymn(
         "519",
         "Love Divine, All Loves Excelling",
         "Charles Wesley",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "Love divine, all loves excelling,",
             "Joy of heaven, to earth come down.",
-    ),
+        ),
     ),
     Hymn(
         "534",
         "Guide Me, O Thou Great Jehovah",
         "William Williams",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "Guide me, O Thou great Jehovah,",
             "Pilgrim through this barren land.",
-    ),
+        ),
     ),
     Hymn(
         "7",
@@ -1057,13 +1057,13 @@ private val HYMNS = listOf(
         "Ralph E. Hudson",
         songbook = "Gospel Songs",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "O for a thousand tongues to sing",
             "The praises of my God and King!",
-        "[Chorus]",
+            "[Chorus]",
             "Blessed be the name, blessed be the name,",
             "Blessed be the name of the Lord.",
-    ),
+        ),
     ),
     Hymn(
         "14",
@@ -1071,10 +1071,10 @@ private val HYMNS = listOf(
         "Annie S. Hawks",
         songbook = "Gospel Songs",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "I need Thee every hour, most gracious Lord;",
             "No tender voice like Thine can peace afford.",
-    ),
+        ),
     ),
     Hymn(
         "22",
@@ -1082,10 +1082,10 @@ private val HYMNS = listOf(
         "William W. Walford",
         songbook = "Gospel Songs",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "Sweet hour of prayer! sweet hour of prayer!",
             "That calls me from a world of care.",
-    ),
+        ),
     ),
     Hymn(
         "31",
@@ -1093,10 +1093,10 @@ private val HYMNS = listOf(
         "R. Kelso Carter",
         songbook = "Gospel Songs",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "Standing on the promises of Christ my King,",
             "Through eternal ages let His praises ring.",
-    ),
+        ),
     ),
     Hymn(
         "44",
@@ -1104,10 +1104,10 @@ private val HYMNS = listOf(
         "Elisha A. Hoffman",
         songbook = "Gospel Songs",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "What a fellowship, what a joy divine,",
             "Leaning on the everlasting arms.",
-    ),
+        ),
     ),
     Hymn(
         "58",
@@ -1115,9 +1115,9 @@ private val HYMNS = listOf(
         "Will L. Thompson",
         songbook = "Gospel Songs",
         lyrics = listOf(
-        "[Verse 1]",
+            "[Verse 1]",
             "Softly and tenderly Jesus is calling,",
             "Calling for you and for me.",
-    ),
+        ),
     ),
 )

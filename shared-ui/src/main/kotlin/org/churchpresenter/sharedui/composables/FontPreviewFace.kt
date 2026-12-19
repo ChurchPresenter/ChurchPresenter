@@ -23,7 +23,7 @@ import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
  */
 val LocalFontPreviewFace = staticCompositionLocalOf<(String) -> FontFamily> {
     {
-        name ->
-            systemFontFamilyOrDefault(name)
-        }
+            name ->
+        systemFontFamilyOrDefault(name)
+    }
 }

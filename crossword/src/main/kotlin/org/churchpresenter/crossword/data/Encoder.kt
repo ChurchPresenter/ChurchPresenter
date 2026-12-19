@@ -86,11 +86,11 @@ fun fromPlaintext(text: String): Triple<Int, String, List<ClueEntry>>? {
                 val m = Regex("""^(\d+)\.\s*(.+?)\s*\|\s*(\S+)$""").matchEntire(line) ?: continue
                 clues.add(
                     ClueEntry(
-                    number = m.groupValues[1].toInt(),
-                    direction = currentDir,
-                    clue = m.groupValues[2].trim(),
-                    answer = m.groupValues[3].trim().uppercase(),
-                ),
+                        number = m.groupValues[1].toInt(),
+                        direction = currentDir,
+                        clue = m.groupValues[2].trim(),
+                        answer = m.groupValues[3].trim().uppercase(),
+                    ),
                 )
             }
         }

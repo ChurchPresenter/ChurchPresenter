@@ -104,7 +104,7 @@ class PicturesViewModelRemoteTest {
             imageCount = 3,
         ) { index ->
             asked.add(index)
-        pngBytes()
+            pngBytes()
         }
 
         awaitUntil("three mirrored images") { vm.images.size == 3 }
@@ -164,7 +164,7 @@ class PicturesViewModelRemoteTest {
         vm.loadPictureFromRemote(folderId = "folder-blocked", folderPath = "/elsewhere/Blocked", imageCount = 1) {
             File(slot, "occupant").apply {
                 parentFile.mkdirs()
-            writeText("x")
+                writeText("x")
             }
             pngBytes()
         }
@@ -262,7 +262,7 @@ class PicturesViewModelRemoteTest {
             imageCount = 2,
         ) {
             fetches++
-        pngBytes()
+            pngBytes()
         }
         awaitUntil("the first download") { first.images.size == 2 }
         assertEquals(2, fetches)
@@ -274,7 +274,7 @@ class PicturesViewModelRemoteTest {
             imageCount = 2,
         ) {
             fetches++
-        pngBytes()
+            pngBytes()
         }
         awaitUntil("the cached folder to reappear") { second.images.size == 2 }
 
@@ -414,7 +414,7 @@ class PicturesViewModelRemoteTest {
             imageCount = 0,
         ) {
             fetches++
-        pngBytes()
+            pngBytes()
         }
 
         awaitUntil("the cache directory to be created") { cacheDir("folder-empty").isDirectory }

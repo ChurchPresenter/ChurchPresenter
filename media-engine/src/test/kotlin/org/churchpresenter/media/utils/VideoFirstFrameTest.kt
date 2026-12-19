@@ -117,7 +117,7 @@ class VideoFirstFrameTest {
         val clip = video()
         VideoFirstFrame.cacheFileFor(clip, cache).also {
             it.parentFile.mkdirs()
-        it.createNewFile()
+            it.createNewFile()
         }
         val ffmpeg = stub("ffmpeg-redo", "for last; do :; done; printf 'jpeg' > \"${'$'}last\"")
 

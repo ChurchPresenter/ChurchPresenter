@@ -118,10 +118,10 @@ internal class BibleSlide(val frame: BibleFrame, val verses: List<SelectedVerse>
         val shadowEnabled = item.textShadow
         val shadow = if (shadowEnabled) {
             scaleElementShadow(
-            item.textShadowColor,
-            item.textShadowSize,
-            item.textShadowOpacity,
-        )
+                item.textShadowColor,
+                item.textShadowSize,
+                item.textShadowOpacity,
+            )
         } else {
             null
         }
@@ -137,10 +137,10 @@ internal class BibleSlide(val frame: BibleFrame, val verses: List<SelectedVerse>
         val shadowEnabled = item.referenceShadow
         val shadow = if (shadowEnabled) {
             scaleElementShadow(
-            item.referenceShadowColor,
-            item.referenceShadowSize,
-            item.referenceShadowOpacity,
-        )
+                item.referenceShadowColor,
+                item.referenceShadowSize,
+                item.referenceShadowOpacity,
+            )
         } else {
             null
         }

@@ -131,31 +131,31 @@ internal fun ColumnScope.BibleBrowserPane(
     footer: @Composable () -> Unit,
 ) {
     val density = LocalDensity.current
-        Row(modifier = Modifier.fillMaxWidth().weight(1f).padding(start = 4.dp, end = 4.dp, bottom = 4.dp)) {
-            leadingColumn?.invoke()
-            BookCard(
-                books = books,
-                filteredBooks = filteredBooks,
-                selectedBookIndex = selectedBookIndex,
-                bookWidthPx = bookWidthPx,
-                onBookWidthChange = onBookWidthChange,
-                onSaveColumnWidths = onSaveColumnWidths,
-                onBookSelected = onBookSelected,
-            )
+    Row(modifier = Modifier.fillMaxWidth().weight(1f).padding(start = 4.dp, end = 4.dp, bottom = 4.dp)) {
+        leadingColumn?.invoke()
+        BookCard(
+            books = books,
+            filteredBooks = filteredBooks,
+            selectedBookIndex = selectedBookIndex,
+            bookWidthPx = bookWidthPx,
+            onBookWidthChange = onBookWidthChange,
+            onSaveColumnWidths = onSaveColumnWidths,
+            onBookSelected = onBookSelected,
+        )
 
-            val chapterCard: @Composable () -> Unit = {
-                ChapterCard(
-                    underHeader = isSplitActive,
-                    filteredChapters = filteredChapters,
-                    selectedChapter = selectedChapter,
-                    chapterWidthPx = chapterWidthPx,
-                    onChapterWidthChange = onChapterWidthChange,
-                    onSaveColumnWidths = onSaveColumnWidths,
-                    onChapterSelected = onChapterSelected,
-                )
-            }
-            val verseArea: @Composable ColumnScope.() -> Unit = {
-                BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth()) {
+        val chapterCard: @Composable () -> Unit = {
+            ChapterCard(
+                underHeader = isSplitActive,
+                filteredChapters = filteredChapters,
+                selectedChapter = selectedChapter,
+                chapterWidthPx = chapterWidthPx,
+                onChapterWidthChange = onChapterWidthChange,
+                onSaveColumnWidths = onSaveColumnWidths,
+                onChapterSelected = onChapterSelected,
+            )
+        }
+        val verseArea: @Composable ColumnScope.() -> Unit = {
+            BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth()) {
                 val maxSplitWidth = maxSplitWidthPx(density, constraints.maxWidth, crossRefsDocked, crossRefWidthPx)
                 val effectiveSplitWidth = if (isSplitActive) splitWidthPx.coerceAtMost(maxSplitWidth) else 0f
                 Row(modifier = Modifier.fillMaxSize()) {
@@ -223,13 +223,13 @@ internal fun ColumnScope.BibleBrowserPane(
                         )
                     }
                 }
-                }
-
-                footer()
             }
 
-            VersePaneLayout(isSplitActive, verseHeader, chapterCard, verseArea)
+            footer()
         }
+
+        VersePaneLayout(isSplitActive, verseHeader, chapterCard, verseArea)
+    }
 }
 
 @OptIn(ExperimentalComposeUiApi::class)
@@ -270,17 +270,17 @@ private fun VerseCard(
 
         Box(
             modifier = Modifier.fillMaxSize()
-            .pointerInput(Unit) {
-                awaitPointerEventScope {
-                    while (true) {
-                        val event = awaitPointerEvent(PointerEventPass.Main)
-                        if (event.type == PointerEventType.Press && event.button?.isSecondary == true) {
-                            val pos = event.changes.first().position
-                            verseContextMenuOffset = with(density) { DpOffset(pos.x.toDp(), pos.y.toDp()) }
+                .pointerInput(Unit) {
+                    awaitPointerEventScope {
+                        while (true) {
+                            val event = awaitPointerEvent(PointerEventPass.Main)
+                            if (event.type == PointerEventType.Press && event.button?.isSecondary == true) {
+                                val pos = event.changes.first().position
+                                verseContextMenuOffset = with(density) { DpOffset(pos.x.toDp(), pos.y.toDp()) }
+                            }
                         }
                     }
-                }
-            },
+                },
         ) {
             BibleVerseColumn(
                 verses = filteredVerses,
@@ -379,7 +379,7 @@ private fun VerseContextMenu(
             emphasized = true,
             onClick = {
                 onGoLive()
-            onDismissRequest()
+                onDismissRequest()
             },
         )
         ContextMenuItem(
@@ -389,7 +389,7 @@ private fun VerseContextMenu(
             shortcut = contextMenuShortcut(ShortcutAction.ADD_TO_SCHEDULE),
             onClick = {
                 onAddToSchedule()
-            onDismissRequest()
+                onDismissRequest()
             },
         )
         ContextMenuItem(
@@ -398,7 +398,7 @@ private fun VerseContextMenu(
             accent = AppTheme.colors.info,
             onClick = {
                 onCopyVerse()
-            onDismissRequest()
+                onDismissRequest()
             },
         )
         if (showCrossRefs && menuVerse != null && refCountFor(menuVerse) > 0) {
@@ -408,7 +408,7 @@ private fun VerseContextMenu(
                 accent = AppTheme.colors.warning,
                 onClick = {
                     onCrossRefs(index)
-                onDismissRequest()
+                    onDismissRequest()
                 },
             )
         }

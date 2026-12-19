@@ -263,13 +263,13 @@ internal fun KeyboardShortcutsDialogContent(
                 savable = conflicts.isEmpty(),
                 onResetAll = {
                     editOverrides { emptyMap() }
-                filter.recording = null
+                    filter.recording = null
                 },
                 onDismiss = onDismiss,
                 onApply = { onSave(currentSettings) },
                 onOk = {
                     onSave(currentSettings)
-                onDismiss()
+                    onDismiss()
                 },
             )
         }

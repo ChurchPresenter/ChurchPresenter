@@ -61,8 +61,8 @@ class Stabilizer(private val clock: () -> Long = System::currentTimeMillis) {
             val e = it.next()
             if (e.value < cutoff) {
                 lastConfidence.remove(e.key)
-            lastEmissionAt.remove(e.key)
-            it.remove()
+                lastEmissionAt.remove(e.key)
+                it.remove()
             }
         }
     }

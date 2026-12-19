@@ -325,18 +325,18 @@ private fun ScheduleAutoRestorePrompt(viewModel: ScheduleViewModel) {
             StandardButton(
                 text = stringResource(Res.string.autosave_restore_confirm),
                 onClick = {
-                viewModel.restoreAutoSave()
-                showAutoRestoreDialog = false
-            },
+                    viewModel.restoreAutoSave()
+                    showAutoRestoreDialog = false
+                },
             )
         },
         dismissButton = {
             StandardButton(
                 text = stringResource(Res.string.autosave_restore_discard),
                 onClick = {
-                viewModel.clearAutoSave()
-                showAutoRestoreDialog = false
-            },
+                    viewModel.clearAutoSave()
+                    showAutoRestoreDialog = false
+                },
                 hierarchy = ButtonHierarchy.Tertiary,
                 intent = ButtonIntent.Neutral,
             )

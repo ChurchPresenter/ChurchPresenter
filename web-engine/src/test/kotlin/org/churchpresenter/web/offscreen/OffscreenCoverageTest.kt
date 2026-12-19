@@ -155,7 +155,7 @@ class OffscreenCoverageTest {
                 null,
                 open = {
                     request = it
-                testPage()
+                    testPage()
                 },
             )
         }

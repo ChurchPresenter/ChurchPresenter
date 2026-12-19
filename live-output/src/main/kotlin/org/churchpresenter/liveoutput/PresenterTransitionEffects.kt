@@ -44,58 +44,58 @@ fun PresenterTransitionEffects(
 // on Go Live, its text swap on a verse, section or line change and its exit on clear are all
 // played from here, so every output — and the live preview — reads one clock and stays in step.
 // A null template means the classic band and the code it had.
-val bibleTemplate by rememberBibleLottieTemplate(lottieBandPath(appSettings, Presenting.BIBLE).orEmpty())
-val songTemplate by rememberBibleLottieTemplate(lottieBandPath(appSettings, Presenting.LYRICS).orEmpty())
+    val bibleTemplate by rememberBibleLottieTemplate(lottieBandPath(appSettings, Presenting.BIBLE).orEmpty())
+    val songTemplate by rememberBibleLottieTemplate(lottieBandPath(appSettings, Presenting.LYRICS).orEmpty())
 // A title slide's own Lottie, on a clock of its own (#971).
-val titleTemplate by rememberBibleLottieTemplate(titleSlideLottiePath(appSettings).orEmpty())
-TitleSlideEffects(presenterManager, titleTemplate)
-val slideContent by presenterManager.slideContent
+    val titleTemplate by rememberBibleLottieTemplate(titleSlideLottiePath(appSettings).orEmpty())
+    TitleSlideEffects(presenterManager, titleTemplate)
+    val slideContent by presenterManager.slideContent
 // Whether the selected line is part of what the song band shows. Outside line mode the band draws
 // the whole section, so picking a different line changes nothing on the output — and a swap driven
 // by it crossfades the section to an identical copy of itself.
-val songBandLineMode =
-    appSettings.operatorSongSettings().lowerThirdDisplayMode == Constants.SONG_DISPLAY_MODE_LINE
-fun templateFor(mode: Presenting): BibleLottieTemplate? = when (mode) {
-    Presenting.BIBLE -> bibleTemplate
-    Presenting.LYRICS -> songTemplate
-    else -> null
-}
+    val songBandLineMode =
+        appSettings.operatorSongSettings().lowerThirdDisplayMode == Constants.SONG_DISPLAY_MODE_LINE
+    fun templateFor(mode: Presenting): BibleLottieTemplate? = when (mode) {
+        Presenting.BIBLE -> bibleTemplate
+        Presenting.LYRICS -> songTemplate
+        else -> null
+    }
 
-val clearRequested by presenterManager.clearDisplayRequested
-LaunchedEffect(clearRequested) {
-    if (clearRequested) {
-        clearDisplay(presenterManager, appSettings, templateFor(presenterManager.slideContent.value), titleTemplate)
+    val clearRequested by presenterManager.clearDisplayRequested
+    LaunchedEffect(clearRequested) {
+        if (clearRequested) {
+            clearDisplay(presenterManager, appSettings, templateFor(presenterManager.slideContent.value), titleTemplate)
+        }
     }
-}
 
-LaunchedEffect(slideContent, bibleTemplate, songTemplate) {
-    val template = templateFor(slideContent)
-    if (template == null) {
-        // A screen locked to the content keeps its band up while the rest of the outputs move on.
-        val locks = presenterManager.screenLocks.value
-        val anyBandLocked = isAnyScreenLockedTo(locks, Presenting.BIBLE) ||
-            isAnyScreenLockedTo(locks, Presenting.LYRICS)
-        if (!anyBandLocked) presenterManager.setLottieBandClock(BibleBandClock(BibleBandPhase.IDLE, 0f))
-        return@LaunchedEffect
-    }
-    when (slideContent) {
-        Presenting.BIBLE -> {
-            presenterManager.setDisplayedVerses(presenterManager.selectedVerses.value)
-            presenterManager.setBibleTransitionAlpha(1f)
+    LaunchedEffect(slideContent, bibleTemplate, songTemplate) {
+        val template = templateFor(slideContent)
+        if (template == null) {
+            // A screen locked to the content keeps its band up while the rest of the outputs move on.
+            val locks = presenterManager.screenLocks.value
+            val anyBandLocked = isAnyScreenLockedTo(locks, Presenting.BIBLE) ||
+                isAnyScreenLockedTo(locks, Presenting.LYRICS)
+            if (!anyBandLocked) presenterManager.setLottieBandClock(BibleBandClock(BibleBandPhase.IDLE, 0f))
+            return@LaunchedEffect
         }
-        Presenting.LYRICS -> {
-            presenterManager.setDisplayedLyricSection(presenterManager.lyricSection.value)
-            presenterManager.setBandSongLineIndex(presenterManager.bandLineIndex(songBandLineMode))
-            presenterManager.setSongTransitionAlpha(1f)
+        when (slideContent) {
+            Presenting.BIBLE -> {
+                presenterManager.setDisplayedVerses(presenterManager.selectedVerses.value)
+                presenterManager.setBibleTransitionAlpha(1f)
+            }
+            Presenting.LYRICS -> {
+                presenterManager.setDisplayedLyricSection(presenterManager.lyricSection.value)
+                presenterManager.setBandSongLineIndex(presenterManager.bandLineIndex(songBandLineMode))
+                presenterManager.setSongTransitionAlpha(1f)
+            }
+            else -> Unit
         }
-        else -> Unit
+        presenterManager.runBandPhase(
+            BibleBandPhase.ENTER,
+            template.segmentMs(BibleLottieTemplate.SEGMENT_BG_IN, BibleLottieTemplate.SEGMENT_TEXT_IN),
+        )
+        presenterManager.setLottieBandClock(BibleBandClock(BibleBandPhase.HOLD, 1f))
     }
-    presenterManager.runBandPhase(
-        BibleBandPhase.ENTER,
-        template.segmentMs(BibleLottieTemplate.SEGMENT_BG_IN, BibleLottieTemplate.SEGMENT_TEXT_IN),
-    )
-    presenterManager.setLottieBandClock(BibleBandClock(BibleBandPhase.HOLD, 1f))
-}
 
 // Both bands are driven by a collector rather than by a content-keyed LaunchedEffect: a swap owns
 // the shared band clock for as long as it runs, and an effect restarting on one of its keys would
@@ -108,60 +108,60 @@ LaunchedEffect(slideContent, bibleTemplate, songTemplate) {
 // words jumping rather than changing. snapshotFlow conflates while the collector is busy and re-reads
 // when it resumes, so a pile-up of changes lands on one crossfade to the newest — the band never
 // walks through every verse an operator skimmed past.
-LaunchedEffect(presenterManager, bibleTemplate) {
-    snapshotFlow {
-        BibleBandTarget(
-            presenterManager.selectedVerses.value,
-            presenterManager.bibleHold.value,
-            presenterManager.isClearing(Presenting.BIBLE),
-        )
-    }.collect { target -> presenterManager.applyBibleTarget(target, bibleTemplate) }
-}
-
-LaunchedEffect(presenterManager, songTemplate, titleTemplate, songBandLineMode) {
-    var applied: SongBandTarget? = null
-    snapshotFlow {
-        SongBandTarget(
-            presenterManager.lyricSection.value,
-            presenterManager.lyricSectionVersion.value,
-            presenterManager.bandLineIndex(songBandLineMode),
-            presenterManager.liveSongPosition(),
-            presenterManager.isClearing(Presenting.LYRICS),
-        )
-    }.collect { target ->
-        // Held while a clear fades the song out; it comes round again when the fade ends or is withdrawn.
-        if (target.clearing) return@collect
-        // A move within what is already displayed -- a line the band does not draw, or the
-        // section list re-sent -- only follows the position: no swap, and no reset of a fade.
-        if (applied?.copy(position = target.position) == target) {
-            presenterManager.setDisplayedSongPosition(target.position)
-        } else {
-            presenterManager.applySongTarget(target, songTemplate, titleTemplate)
-        }
-        applied = target
+    LaunchedEffect(presenterManager, bibleTemplate) {
+        snapshotFlow {
+            BibleBandTarget(
+                presenterManager.selectedVerses.value,
+                presenterManager.bibleHold.value,
+                presenterManager.isClearing(Presenting.BIBLE),
+            )
+        }.collect { target -> presenterManager.applyBibleTarget(target, bibleTemplate) }
     }
-}
 
-LaunchedEffect(selectedImagePath) {
-    animatePictureChange(presenterManager, selectedImagePath, animationType, transitionDuration)
-}
+    LaunchedEffect(presenterManager, songTemplate, titleTemplate, songBandLineMode) {
+        var applied: SongBandTarget? = null
+        snapshotFlow {
+            SongBandTarget(
+                presenterManager.lyricSection.value,
+                presenterManager.lyricSectionVersion.value,
+                presenterManager.bandLineIndex(songBandLineMode),
+                presenterManager.liveSongPosition(),
+                presenterManager.isClearing(Presenting.LYRICS),
+            )
+        }.collect { target ->
+            // Held while a clear fades the song out; it comes round again when the fade ends or is withdrawn.
+            if (target.clearing) return@collect
+            // A move within what is already displayed -- a line the band does not draw, or the
+            // section list re-sent -- only follows the position: no swap, and no reset of a fade.
+            if (applied?.copy(position = target.position) == target) {
+                presenterManager.setDisplayedSongPosition(target.position)
+            } else {
+                presenterManager.applySongTarget(target, songTemplate, titleTemplate)
+            }
+            applied = target
+        }
+    }
 
-LaunchedEffect(Unit) {
-    presenterManager.runPresentationClock()
-}
+    LaunchedEffect(selectedImagePath) {
+        animatePictureChange(presenterManager, selectedImagePath, animationType, transitionDuration)
+    }
 
-LaunchedEffect(selectedSlide) {
-    animateSlideChange(presenterManager, selectedSlide, animationType, transitionDuration)
-}
+    LaunchedEffect(Unit) {
+        presenterManager.runPresentationClock()
+    }
 
-LaunchedEffect(announcementText) {
-    showAnnouncementText(
-        presenterManager,
-        announcementText,
-        appSettings.announcementsSettings,
-        appSettings.projectionSettings.overlayEndClearsDisplay,
-    )
-}
+    LaunchedEffect(selectedSlide) {
+        animateSlideChange(presenterManager, selectedSlide, animationType, transitionDuration)
+    }
+
+    LaunchedEffect(announcementText) {
+        showAnnouncementText(
+            presenterManager,
+            announcementText,
+            appSettings.announcementsSettings,
+            appSettings.projectionSettings.overlayEndClearsDisplay,
+        )
+    }
 }
 
 /**
@@ -189,47 +189,47 @@ private suspend fun animatePictureChange(
     animationType: AnimationType,
     transitionDuration: Int,
 ) {
-        val current = presenterManager.displayedImagePath.value
-        when {
-            current == null || animationType == AnimationType.NONE -> {
-                presenterManager.setDisplayedImagePath(selectedImagePath)
-                presenterManager.setPictureTransitionAlpha(1f)
-                presenterManager.setPreviousDisplayedImagePath(null)
+    val current = presenterManager.displayedImagePath.value
+    when {
+        current == null || animationType == AnimationType.NONE -> {
+            presenterManager.setDisplayedImagePath(selectedImagePath)
+            presenterManager.setPictureTransitionAlpha(1f)
+            presenterManager.setPreviousDisplayedImagePath(null)
+        }
+        animationType == AnimationType.FADE -> {
+            val halfDuration = transitionDuration / 2
+            val anim = Animatable(1f)
+            anim.animateTo(0f, tween(halfDuration)) {
+                presenterManager.setPictureTransitionAlpha(value)
             }
-            animationType == AnimationType.FADE -> {
-                val halfDuration = transitionDuration / 2
-                val anim = Animatable(1f)
-                anim.animateTo(0f, tween(halfDuration)) {
-                    presenterManager.setPictureTransitionAlpha(value)
-                }
-                presenterManager.setDisplayedImagePath(selectedImagePath)
-                anim.animateTo(1f, tween(halfDuration)) {
-                    presenterManager.setPictureTransitionAlpha(value)
-                }
-            }
-            animationType == AnimationType.CROSSFADE -> {
-                presenterManager.setPreviousDisplayedImagePath(current)
-                presenterManager.setDisplayedImagePath(selectedImagePath)
-                presenterManager.setPictureTransitionAlpha(0f)
-                val anim = Animatable(0f)
-                anim.animateTo(1f, tween(transitionDuration)) {
-                    presenterManager.setPictureTransitionAlpha(value)
-                }
-                presenterManager.setPreviousDisplayedImagePath(null)
-            }
-            animationType == AnimationType.SLIDE_LEFT || animationType == AnimationType.SLIDE_RIGHT -> {
-                presenterManager.setPreviousDisplayedImagePath(current)
-                presenterManager.setDisplayedImagePath(selectedImagePath)
-                presenterManager.setPictureTransitionAlpha(1f)
-                presenterManager.setPictureSlideOffset(0f)
-                val anim = Animatable(0f)
-                anim.animateTo(1f, tween(transitionDuration)) {
-                    presenterManager.setPictureSlideOffset(value)
-                }
-                presenterManager.setPreviousDisplayedImagePath(null)
-                presenterManager.setPictureSlideOffset(1f)
+            presenterManager.setDisplayedImagePath(selectedImagePath)
+            anim.animateTo(1f, tween(halfDuration)) {
+                presenterManager.setPictureTransitionAlpha(value)
             }
         }
+        animationType == AnimationType.CROSSFADE -> {
+            presenterManager.setPreviousDisplayedImagePath(current)
+            presenterManager.setDisplayedImagePath(selectedImagePath)
+            presenterManager.setPictureTransitionAlpha(0f)
+            val anim = Animatable(0f)
+            anim.animateTo(1f, tween(transitionDuration)) {
+                presenterManager.setPictureTransitionAlpha(value)
+            }
+            presenterManager.setPreviousDisplayedImagePath(null)
+        }
+        animationType == AnimationType.SLIDE_LEFT || animationType == AnimationType.SLIDE_RIGHT -> {
+            presenterManager.setPreviousDisplayedImagePath(current)
+            presenterManager.setDisplayedImagePath(selectedImagePath)
+            presenterManager.setPictureTransitionAlpha(1f)
+            presenterManager.setPictureSlideOffset(0f)
+            val anim = Animatable(0f)
+            anim.animateTo(1f, tween(transitionDuration)) {
+                presenterManager.setPictureSlideOffset(value)
+            }
+            presenterManager.setPreviousDisplayedImagePath(null)
+            presenterManager.setPictureSlideOffset(1f)
+        }
+    }
 }
 
 /** Moves the output to [selectedSlide] by the configured slide transition. */
@@ -239,47 +239,47 @@ private suspend fun animateSlideChange(
     animationType: AnimationType,
     transitionDuration: Int,
 ) {
-        val current = presenterManager.displayedSlide.value
-        when {
-            current == null || animationType == AnimationType.NONE -> {
-                presenterManager.setDisplayedSlide(selectedSlide)
-                presenterManager.setSlideTransitionAlpha(1f)
-                presenterManager.setPreviousDisplayedSlide(null)
+    val current = presenterManager.displayedSlide.value
+    when {
+        current == null || animationType == AnimationType.NONE -> {
+            presenterManager.setDisplayedSlide(selectedSlide)
+            presenterManager.setSlideTransitionAlpha(1f)
+            presenterManager.setPreviousDisplayedSlide(null)
+        }
+        animationType == AnimationType.FADE -> {
+            val halfDuration = transitionDuration / 2
+            val anim = Animatable(1f)
+            anim.animateTo(0f, tween(halfDuration)) {
+                presenterManager.setSlideTransitionAlpha(value)
             }
-            animationType == AnimationType.FADE -> {
-                val halfDuration = transitionDuration / 2
-                val anim = Animatable(1f)
-                anim.animateTo(0f, tween(halfDuration)) {
-                    presenterManager.setSlideTransitionAlpha(value)
-                }
-                presenterManager.setDisplayedSlide(selectedSlide)
-                anim.animateTo(1f, tween(halfDuration)) {
-                    presenterManager.setSlideTransitionAlpha(value)
-                }
-            }
-            animationType == AnimationType.CROSSFADE -> {
-                presenterManager.setPreviousDisplayedSlide(current)
-                presenterManager.setDisplayedSlide(selectedSlide)
-                presenterManager.setSlideTransitionAlpha(0f)
-                val anim = Animatable(0f)
-                anim.animateTo(1f, tween(transitionDuration)) {
-                    presenterManager.setSlideTransitionAlpha(value)
-                }
-                presenterManager.setPreviousDisplayedSlide(null)
-            }
-            animationType == AnimationType.SLIDE_LEFT || animationType == AnimationType.SLIDE_RIGHT -> {
-                presenterManager.setPreviousDisplayedSlide(current)
-                presenterManager.setDisplayedSlide(selectedSlide)
-                presenterManager.setSlideTransitionAlpha(1f)
-                presenterManager.setSlideSlideOffset(0f)
-                val anim = Animatable(0f)
-                anim.animateTo(1f, tween(transitionDuration)) {
-                    presenterManager.setSlideSlideOffset(value)
-                }
-                presenterManager.setPreviousDisplayedSlide(null)
-                presenterManager.setSlideSlideOffset(1f)
+            presenterManager.setDisplayedSlide(selectedSlide)
+            anim.animateTo(1f, tween(halfDuration)) {
+                presenterManager.setSlideTransitionAlpha(value)
             }
         }
+        animationType == AnimationType.CROSSFADE -> {
+            presenterManager.setPreviousDisplayedSlide(current)
+            presenterManager.setDisplayedSlide(selectedSlide)
+            presenterManager.setSlideTransitionAlpha(0f)
+            val anim = Animatable(0f)
+            anim.animateTo(1f, tween(transitionDuration)) {
+                presenterManager.setSlideTransitionAlpha(value)
+            }
+            presenterManager.setPreviousDisplayedSlide(null)
+        }
+        animationType == AnimationType.SLIDE_LEFT || animationType == AnimationType.SLIDE_RIGHT -> {
+            presenterManager.setPreviousDisplayedSlide(current)
+            presenterManager.setDisplayedSlide(selectedSlide)
+            presenterManager.setSlideTransitionAlpha(1f)
+            presenterManager.setSlideSlideOffset(0f)
+            val anim = Animatable(0f)
+            anim.animateTo(1f, tween(transitionDuration)) {
+                presenterManager.setSlideSlideOffset(value)
+            }
+            presenterManager.setPreviousDisplayedSlide(null)
+            presenterManager.setSlideSlideOffset(1f)
+        }
+    }
 }
 
 /**
@@ -292,50 +292,50 @@ private suspend fun showAnnouncementText(
     annSettings: AnnouncementsSettings,
     overlayEndClearsDisplay: Boolean,
 ) {
-        val isFade = isFadeAnnouncement(annSettings.animationType)
-        val wasEmpty = presenterManager.displayedAnnouncementText.value.isEmpty()
-        val fadeDuration = ANNOUNCEMENT_FADE_MS
-        val loopCount = annSettings.loopCount
+    val isFade = isFadeAnnouncement(annSettings.animationType)
+    val wasEmpty = presenterManager.displayedAnnouncementText.value.isEmpty()
+    val fadeDuration = ANNOUNCEMENT_FADE_MS
+    val loopCount = annSettings.loopCount
 
-        if (isSlidingAnnouncement(annSettings.animationType)) {
-            presenterManager.setDisplayedAnnouncementText(announcementText)
+    if (isSlidingAnnouncement(annSettings.animationType)) {
+        presenterManager.setDisplayedAnnouncementText(announcementText)
+        presenterManager.setAnnouncementTransitionAlpha(1f)
+    } else if (announcementText.isEmpty()) {
+        if (shouldFadeOutAnnouncement(isFade, wasEmpty)) {
+            val anim = Animatable(1f)
+            anim.animateTo(0f, tween(fadeDuration)) {
+                presenterManager.setAnnouncementTransitionAlpha(value)
+            }
+        }
+        presenterManager.setDisplayedAnnouncementText("")
+        presenterManager.setAnnouncementTransitionAlpha(1f)
+    } else {
+        presenterManager.setDisplayedAnnouncementText(announcementText)
+
+        if (isFade) {
+            presenterManager.setAnnouncementTransitionAlpha(0f)
+            val anim = Animatable(0f)
+            anim.animateTo(1f, tween(fadeDuration)) {
+                presenterManager.setAnnouncementTransitionAlpha(value)
+            }
+        } else {
             presenterManager.setAnnouncementTransitionAlpha(1f)
-        } else if (announcementText.isEmpty()) {
-            if (shouldFadeOutAnnouncement(isFade, wasEmpty)) {
+        }
+
+        if (isFiniteAnnouncementLoop(loopCount)) {
+            delay(announcementDisplayMs(annSettings.animationDuration, loopCount))
+
+            if (isFade) {
                 val anim = Animatable(1f)
                 anim.animateTo(0f, tween(fadeDuration)) {
                     presenterManager.setAnnouncementTransitionAlpha(value)
                 }
             }
+            presenterManager.setAnnouncementText("")
             presenterManager.setDisplayedAnnouncementText("")
-            presenterManager.setAnnouncementTransitionAlpha(1f)
-        } else {
-            presenterManager.setDisplayedAnnouncementText(announcementText)
-
-            if (isFade) {
-                presenterManager.setAnnouncementTransitionAlpha(0f)
-                val anim = Animatable(0f)
-                anim.animateTo(1f, tween(fadeDuration)) {
-                    presenterManager.setAnnouncementTransitionAlpha(value)
-                }
-            } else {
-                presenterManager.setAnnouncementTransitionAlpha(1f)
-            }
-
-            if (isFiniteAnnouncementLoop(loopCount)) {
-                delay(announcementDisplayMs(annSettings.animationDuration, loopCount))
-
-                if (isFade) {
-                    val anim = Animatable(1f)
-                    anim.animateTo(0f, tween(fadeDuration)) {
-                        presenterManager.setAnnouncementTransitionAlpha(value)
-                    }
-                }
-                presenterManager.setAnnouncementText("")
-                presenterManager.setDisplayedAnnouncementText("")
-                presenterManager.overlayFinished(Presenting.ANNOUNCEMENTS, overlayEndClearsDisplay)
-            }
+            presenterManager.overlayFinished(Presenting.ANNOUNCEMENTS, overlayEndClearsDisplay)
         }
+    }
 }
 
 /**

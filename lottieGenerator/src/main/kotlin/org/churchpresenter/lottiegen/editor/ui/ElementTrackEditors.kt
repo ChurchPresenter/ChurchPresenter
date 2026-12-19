@@ -92,8 +92,8 @@ internal fun TracksEditor(element: ElementSpec, onChange: (List<AnimTrack>) -> U
         StandardButton(
             text = Strings.editorAddTrack,
             onClick = {
-            onChange(tracks + AnimTrack(AnimProperty.OPACITY, defaultKeyframes(AnimProperty.OPACITY)))
-        },
+                onChange(tracks + AnimTrack(AnimProperty.OPACITY, defaultKeyframes(AnimProperty.OPACITY)))
+            },
             hierarchy = ButtonHierarchy.Tertiary,
         )
     }
@@ -162,8 +162,8 @@ internal fun TrackEditor(track: AnimTrack, onChange: (AnimTrack) -> Unit, onRemo
                 StandardButton(
                     text = "${Strings.editorAddOverride}: ${EditorLabels.align(align)}",
                     onClick = {
-                    onChange(track.copy(alignOverrides = track.alignOverrides + (align to track.keyframes)))
-                },
+                        onChange(track.copy(alignOverrides = track.alignOverrides + (align to track.keyframes)))
+                    },
                     hierarchy = ButtonHierarchy.Tertiary,
                 )
             } else {
@@ -180,8 +180,8 @@ internal fun TrackEditor(track: AnimTrack, onChange: (AnimTrack) -> Unit, onRemo
                     StandardButton(
                         text = Strings.editorRemoveOverride,
                         onClick = {
-                        onChange(track.copy(alignOverrides = track.alignOverrides - align))
-                    },
+                            onChange(track.copy(alignOverrides = track.alignOverrides - align))
+                        },
                         hierarchy = ButtonHierarchy.Tertiary,
                         intent = ButtonIntent.Critical,
                     )
@@ -234,9 +234,9 @@ internal fun KeyframeTable(
                         onCommit = { newValue ->
                             onChange(
                                 keyframes.replaceAt(index) { kf ->
-                                val padded = List(arity) { i -> kf.values.getOrElse(i) { 0.0 } }
-                                kf.copy(values = padded.mapIndexed { i, v -> if (i == valueIndex) newValue else v })
-                            },
+                                    val padded = List(arity) { i -> kf.values.getOrElse(i) { 0.0 } }
+                                    kf.copy(values = padded.mapIndexed { i, v -> if (i == valueIndex) newValue else v })
+                                },
                             )
                         },
                         modifier = Modifier.weight(1f),
@@ -255,10 +255,10 @@ internal fun KeyframeTable(
         StandardButton(
             text = Strings.editorAddKeyframe,
             onClick = {
-            val last = keyframes.lastOrNull()
-            val newKf = SpecKeyframe(100.0, last?.values ?: List(arity) { 0.0 })
-            onChange(keyframes + newKf)
-        },
+                val last = keyframes.lastOrNull()
+                val newKf = SpecKeyframe(100.0, last?.values ?: List(arity) { 0.0 })
+                onChange(keyframes + newKf)
+            },
             hierarchy = ButtonHierarchy.Tertiary,
         )
     }

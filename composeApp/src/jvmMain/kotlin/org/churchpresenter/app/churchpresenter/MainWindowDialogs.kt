@@ -115,7 +115,7 @@ internal fun MainWindowScope.SettingsDialogs() {
             },
             onDismiss = {
                 showKeyboardShortcutsDialog = false
-            dialogDismissSignal++
+                dialogDismissSignal++
             },
         )
         CustomizeThemeDialog(
@@ -144,7 +144,7 @@ internal fun MainWindowScope.SettingsDialogs() {
             },
             onDismiss = {
                 showCustomizeThemeDialog = false
-            dialogDismissSignal++
+                dialogDismissSignal++
             },
             maxUiScale = screenMaxUiScale(window),
         )
@@ -161,7 +161,7 @@ internal fun MainWindowScope.InfoDialogs() {
             statisticsManager = statisticsManager,
             onDismiss = {
                 showStatisticsDialog = false
-            dialogDismissSignal++
+                dialogDismissSignal++
             },
         )
         InstanceLinkDialog(
@@ -193,14 +193,14 @@ internal fun MainWindowScope.InfoDialogs() {
             },
             onDismiss = {
                 showInstanceLinkDialog = false
-            dialogDismissSignal++
+                dialogDismissSignal++
             },
         )
         AboutDialog(
             isVisible = showAboutDialog,
             onDismiss = {
                 showAboutDialog = false
-            dialogDismissSignal++
+                dialogDismissSignal++
             },
             appSettings = appSettings,
             identity = appTelemetryIdentity,
@@ -227,7 +227,7 @@ internal fun MainWindowScope.InfoDialogs() {
             },
             onDismiss = {
                 showStoryPrompt = false
-            dialogDismissSignal++
+                dialogDismissSignal++
             },
         )
     }
@@ -422,7 +422,7 @@ internal fun MainWindowScope.ActivityToasts() {
         RemoteActivityToastHost(
             notifications = remoteActivityNotifications,
             connectedInstanceLinkFollowers =
-                companionServer.connectedInstanceLinkFollowers.collectAsState().value,
+            companionServer.connectedInstanceLinkFollowers.collectAsState().value,
             onDismiss = { n -> remoteActivityNotifications.remove(n) },
             onDismissAll = { remoteActivityNotifications.clear() },
             onBlockForSession = { n ->

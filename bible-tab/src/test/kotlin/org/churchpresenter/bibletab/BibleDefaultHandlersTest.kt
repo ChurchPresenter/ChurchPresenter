@@ -54,7 +54,7 @@ class BibleDefaultHandlersTest {
 
         onNodeWithText("In the beginning", substring = true).performMouseInput {
             click()
-        click()
+            click()
         }
         waitForIdle()
 
@@ -124,7 +124,7 @@ class BibleDefaultHandlersTest {
                 actionButton(BibleLabel.CROSS_REFS_TOGGLE).performClick()
                 onNode(hasText("In the beginning", substring = true)).performMouseInput {
                     click()
-                click()
+                    click()
                 }
                 waitForIdle()
 

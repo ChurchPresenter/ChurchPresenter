@@ -424,11 +424,11 @@ class MainLogicTest {
         assertEquals(
             own,
             withQuickBackground(overridden, null).copy(
-            backgroundSettings = overridden.backgroundSettings.copy(
-                quickBackground = null,
-                quickLowerThirdBackground = null,
+                backgroundSettings = overridden.backgroundSettings.copy(
+                    quickBackground = null,
+                    quickLowerThirdBackground = null,
+                ),
             ),
-        ),
         )
     }
 
@@ -1017,9 +1017,9 @@ class MainLogicTest {
         var minted = false
         assertNull(
             analyticsInstallId(enabled = false) {
-            minted = true
-        "install-abc"
-        },
+                minted = true
+                "install-abc"
+            },
         )
         assertFalse(minted, "the id must not be created only to be thrown away")
     }

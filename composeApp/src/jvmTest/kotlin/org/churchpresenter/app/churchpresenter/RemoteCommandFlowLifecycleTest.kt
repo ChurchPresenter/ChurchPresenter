@@ -132,7 +132,7 @@ class RemoteCommandFlowLifecycleTest {
                 onSelectTab = { tabs += it },
                 pushCurrentSlideIfLive = {
                     yield()
-                pushes++
+                    pushes++
                 },
                 remotePresentationPlayPauseFlow = w.playPause,
                 remotePresentationLoopToggleFlow = w.loop,

@@ -249,30 +249,30 @@ private fun DictionaryPresenterContent(
 
             if (listOf(referenceInCard, wordInCard, definitionInCard, kjvInCard).any { it }) {
                 Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = outerPaddingH, vertical = outerPaddingV)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(cardBgColor.copy(alpha = ds.cardBackgroundOpacity))
-                    .padding(horizontal = innerPaddingH, vertical = innerPaddingV)
-                    .verticalScroll(rememberScrollState()),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(itemSpacing),
-            ) {
-                // Strong's number badge (part of Reference section)
-                if (referenceInCard) NumberPart(1f)
-                // Original word
-                if (wordInCard) WordPart(1f)
-                // Transliteration · pronunciation (part of Reference section)
-                if (referenceInCard && translit.isNotBlank()) TranslitPart(1f)
-                // Definition
-                if (definitionInCard) {
-                    Spacer(Modifier.height((itemSpacing.value / HALF).coerceAtLeast(MIN_DEFINITION_GAP).dp))
-                    DefinitionPart(1f)
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = outerPaddingH, vertical = outerPaddingV)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(cardBgColor.copy(alpha = ds.cardBackgroundOpacity))
+                        .padding(horizontal = innerPaddingH, vertical = innerPaddingV)
+                        .verticalScroll(rememberScrollState()),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(itemSpacing),
+                ) {
+                    // Strong's number badge (part of Reference section)
+                    if (referenceInCard) NumberPart(1f)
+                    // Original word
+                    if (wordInCard) WordPart(1f)
+                    // Transliteration · pronunciation (part of Reference section)
+                    if (referenceInCard && translit.isNotBlank()) TranslitPart(1f)
+                    // Definition
+                    if (definitionInCard) {
+                        Spacer(Modifier.height((itemSpacing.value / HALF).coerceAtLeast(MIN_DEFINITION_GAP).dp))
+                        DefinitionPart(1f)
+                    }
+                    // KJV usage
+                    if (kjvInCard) KjvPart(1f)
                 }
-                // KJV usage
-                if (kjvInCard) KjvPart(1f)
-            }
             }
 
             // Each boxed part in its own box, shrunk to fit it where the box says so.

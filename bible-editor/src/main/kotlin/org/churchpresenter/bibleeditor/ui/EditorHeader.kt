@@ -153,7 +153,7 @@ private fun HistoryToggle(state: BibleEditorState) {
         modifier = if (on) {
             Modifier.border(1.dp, colors.accentLine, ButtonShape).background(
                 colors.accentBg,
-            ButtonShape,
+                ButtonShape,
             )
         } else {
             Modifier

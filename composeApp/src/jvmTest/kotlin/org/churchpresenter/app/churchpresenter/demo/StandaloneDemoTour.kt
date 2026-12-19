@@ -271,9 +271,9 @@ private fun tvImage(slide: String): ImageBitmap? = if (slide.isEmpty()) {
     null
 } else {
     tvImages.getOrPut(slide) {
-    File(MOBILE_ROOT, "screenshots/output/${slide}__dark.png").takeIf { it.isFile }
-        ?.let { ImageIO.read(it).toComposeImageBitmap() }
-}
+        File(MOBILE_ROOT, "screenshots/output/${slide}__dark.png").takeIf { it.isFile }
+            ?.let { ImageIO.read(it).toComposeImageBitmap() }
+    }
 }
 
 private val tvImages = mutableMapOf<String, ImageBitmap?>()

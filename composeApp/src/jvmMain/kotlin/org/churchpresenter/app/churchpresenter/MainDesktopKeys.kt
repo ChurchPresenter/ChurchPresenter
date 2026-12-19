@@ -198,7 +198,7 @@ internal fun handleMainDesktopKey(keyEvent: KeyEvent, context: MainDesktopKeyCon
         }
         shortcutTab != null -> {
             actions.selectTab(shortcutTab)
-        true
+            true
         }
         else -> advanceKeySequences(keyEvent.key, context.sequences, actions)
     }

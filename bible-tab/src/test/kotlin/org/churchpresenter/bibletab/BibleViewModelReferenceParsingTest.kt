@@ -178,13 +178,13 @@ class BibleViewModelReferenceParsingTest {
     private fun detect(verseStart: Int, matchType: String = "explicit") =
         vm.onEngineScripture(
             EngineScripture(
-            bookId = 43,
+                bookId = 43,
                 chapter = 3,
                 verseStart = verseStart,
                 verseEnd = null,
-            verseText = "John three verse $verseStart",
+                verseText = "John three verse $verseStart",
                 matchType = matchType,
-        ),
+            ),
         )
 
     @Test
@@ -243,23 +243,23 @@ class BibleViewModelReferenceParsingTest {
     fun `a chip keeps the first verse text it was given`() {
         vm.onEngineScripture(
             EngineScripture(
-            bookId = 43,
+                bookId = 43,
                 chapter = 3,
                 verseStart = 5,
                 verseEnd = null,
-            verseText = "original",
+                verseText = "original",
                 matchType = "explicit",
-        ),
+            ),
         )
         vm.onEngineScripture(
             EngineScripture(
-            bookId = 43,
+                bookId = 43,
                 chapter = 3,
                 verseStart = 5,
                 verseEnd = null,
-            verseText = "different wording",
+                verseText = "different wording",
                 matchType = "continuation",
-        ),
+            ),
         )
         val chip = vm.detectedReferences.value.single()
         assertTrue(DetectionSource.EXPLICIT in chip.sources)

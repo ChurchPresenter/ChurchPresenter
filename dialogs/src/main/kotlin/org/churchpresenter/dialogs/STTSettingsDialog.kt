@@ -110,29 +110,29 @@ internal fun STTSettingsDialogContent(
     val sttSettings = appSettings.sttSettings
     val engine = appSettings.bibleEngineSettings
 
-        Panel(
-            modifier = Modifier.fillMaxSize(),
-            color = AppTheme.colors.background,
+    Panel(
+        modifier = Modifier.fillMaxSize(),
+        color = AppTheme.colors.background,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(scrollState)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(scrollState)
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                SttStartupFields(sttSettings, onSettingsChange)
-                STTTabViewFields(sttSettings.tab, onSettingsChange)
-                BibleEngineFields(engine, onSettingsChange)
-                Spacer(Modifier.height(4.dp))
-                StandardButton(
-                    text = stringResource(Res.string.close),
-                    onClick = onDismiss,
-                    modifier = Modifier.align(Alignment.CenterHorizontally),
-                )
-            }
+            SttStartupFields(sttSettings, onSettingsChange)
+            STTTabViewFields(sttSettings.tab, onSettingsChange)
+            BibleEngineFields(engine, onSettingsChange)
+            Spacer(Modifier.height(4.dp))
+            StandardButton(
+                text = stringResource(Res.string.close),
+                onClick = onDismiss,
+                modifier = Modifier.align(Alignment.CenterHorizontally),
+            )
         }
     }
+}
 
 /** Captions on startup: connect when the app starts, and then put captions on air. */
 @Composable

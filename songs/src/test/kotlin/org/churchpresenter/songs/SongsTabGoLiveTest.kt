@@ -201,7 +201,7 @@ class SongsTabGoLiveTest {
             songSettings = titleSlideOn,
             titleSlideFor = { song, tuning, settings ->
                 built += song.title
-            fakeTitleSlide(song, tuning, settings)
+                fakeTitleSlide(song, tuning, settings)
             },
         ) { _, reports ->
             clickRow("Amazing Grace")

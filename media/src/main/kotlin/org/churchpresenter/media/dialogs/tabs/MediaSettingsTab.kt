@@ -58,18 +58,18 @@ fun MediaSettingsTab(
             .background(AppTheme.colors.surfaceVariant)
             .padding(8.dp),
     ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .background(AppTheme.colors.surface, AppTheme.shapes.card)
-            .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.3f), AppTheme.shapes.card)
-            .padding(horizontal = 16.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        SlideshowSection(settings, onSettingsChange)
-        TransitionSection(settings, onSettingsChange)
-    }
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .background(AppTheme.colors.surface, AppTheme.shapes.card)
+                .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.3f), AppTheme.shapes.card)
+                .padding(horizontal = 16.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            SlideshowSection(settings, onSettingsChange)
+            TransitionSection(settings, onSettingsChange)
+        }
     }
 }
 

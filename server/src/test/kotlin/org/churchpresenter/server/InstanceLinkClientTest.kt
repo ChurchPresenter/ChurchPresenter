@@ -57,7 +57,7 @@ class InstanceLinkClientTest {
         fun client() = InstanceLinkClient(
             onStatusChanged = {
                 status = it
-            statusHistory.add(it)
+                statusHistory.add(it)
             },
             onScheduleUpdated = { scheduleUpdates++ },
             onLiveStateUpdated = {},
@@ -176,11 +176,11 @@ class InstanceLinkClientTest {
         server.updateSchedule(
             listOf(
                 ScheduleItem.LabelItem(
-            id = "l1",
-            text = "Offering",
-            textColor = "#FFFFFF",
-            backgroundColor = "#000000",
-        ),
+                    id = "l1",
+                    text = "Offering",
+                    textColor = "#FFFFFF",
+                    backgroundColor = "#000000",
+                ),
             ),
         )
         Thread.sleep(200) // a bounded settle window to prove a *negative* — nothing more arrives
@@ -310,7 +310,7 @@ class InstanceLinkClientTest {
             val asked = mutableListOf<String>()
             collecting(server.onRemoveFromSchedule) {
                 asked.add(it.id)
-            it.decision.complete(true)
+                it.decision.complete(true)
             }
             client.sendRemoveFromSchedule("item-9")
             awaitUntil("the operator to be asked") { asked.isNotEmpty() }
@@ -329,7 +329,7 @@ class InstanceLinkClientTest {
             val asked = mutableListOf<ScheduleItem>()
             collecting(server.onProject) {
                 asked.add(it.item)
-            it.decision.complete(true)
+                it.decision.complete(true)
             }
 
             val item = ScheduleItem.LabelItem(
@@ -358,7 +358,7 @@ class InstanceLinkClientTest {
             val asked = mutableListOf<ScheduleItem>()
             collecting(server.onAddToSchedule) {
                 asked.add(it.item)
-            it.decision.complete(true)
+                it.decision.complete(true)
             }
 
             val item = ScheduleItem.LabelItem(
@@ -383,7 +383,7 @@ class InstanceLinkClientTest {
             val asked = mutableListOf<Int?>()
             collecting(server.onAddToSchedule) {
                 asked.add(it.index)
-            it.decision.complete(true)
+                it.decision.complete(true)
             }
 
             client.sendAddToSchedule(ScheduleItem.LabelItem("add-2", "Offering", "#FFFFFF", "#000000"), 2)
@@ -402,7 +402,7 @@ class InstanceLinkClientTest {
             val asked = mutableListOf<ScheduleItem>()
             collecting(server.onAddToSchedule) {
                 asked.add(it.item)
-            it.decision.complete(true)
+                it.decision.complete(true)
             }
 
             client.sendAddToSchedule(
@@ -439,14 +439,14 @@ class InstanceLinkClientTest {
     fun `fetchSongDetail returns the primary's song, sections included`() {
         server.updateSongs(
             listOf(
-            SongItem(
-                number = "42",
-                title = "Amazing Grace",
-                songbook = "Hymnal",
-                author = "Newton",
-                lyrics = listOf("Amazing grace"),
+                SongItem(
+                    number = "42",
+                    title = "Amazing Grace",
+                    songbook = "Hymnal",
+                    author = "Newton",
+                    lyrics = listOf("Amazing grace"),
+                ),
             ),
-        ),
         )
         val (client, _) = connectedClient()
         try {
@@ -617,9 +617,9 @@ class InstanceLinkClientTest {
             awaitUntil("presentation to be published") {
                 runBlocking {
                     client.fetchPresentationSlideBytes(
-                "pres-1",
-                0,
-            )
+                        "pres-1",
+                        0,
+                    )
                 } != null
             }
             val bytes = runBlocking { client.fetchPresentationSlideBytes("pres-1", 0) }

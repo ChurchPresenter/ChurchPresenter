@@ -58,7 +58,7 @@ class BebliaSourceTest {
         <verse number="2">And the earth was without form, and void.</verse>
         </chapter></book></testament>
         </bible>
-""".trimIndent()
+    """.trimIndent()
 
     private fun httpServingBytes(body: ByteArray, status: HttpStatusCode = HttpStatusCode.OK) = HttpClient(
         MockEngine {

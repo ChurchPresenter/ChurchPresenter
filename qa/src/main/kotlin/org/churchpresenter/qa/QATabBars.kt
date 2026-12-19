@@ -216,15 +216,15 @@ internal fun QATabScope.FilterBar() {
 
     // Filter options: 0=All, 1=Incoming(pending only), 2=Approved, 3=Incoming+Approved, 4=Done, 5=Denied
     // History is separate (selectedFilter = FILTER_HISTORY)
-val filterLabels = listOf(
-    stringResource(Res.string.qa_all),
-    stringResource(Res.string.qa_incoming),
-    stringResource(Res.string.qa_approved),
-    stringResource(Res.string.qa_incoming_approved),
-    stringResource(Res.string.qa_done),
-    stringResource(Res.string.qa_denied),
-)
-val filterCounts = listOf(allCount, pendingCount, approvedCount, incomingApprovedCount, doneCount, deniedCount)
+    val filterLabels = listOf(
+        stringResource(Res.string.qa_all),
+        stringResource(Res.string.qa_incoming),
+        stringResource(Res.string.qa_approved),
+        stringResource(Res.string.qa_incoming_approved),
+        stringResource(Res.string.qa_done),
+        stringResource(Res.string.qa_denied),
+    )
+    val filterCounts = listOf(allCount, pendingCount, approvedCount, incomingApprovedCount, doneCount, deniedCount)
 
     val sortLabels = listOf(
         stringResource(Res.string.qa_sort_newest),

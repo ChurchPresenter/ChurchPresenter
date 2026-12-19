@@ -54,11 +54,11 @@ private fun notesLine(text: String, bullet: Boolean): NotesLine {
     val pulls = mutableListOf<Int>()
     var rest = pullUrlPattern.replace(text) { match ->
         pulls += match.groupValues[1].toInt()
-    ""
+        ""
     }
     rest = pullRefPattern.replace(rest) { match ->
         pulls += match.groupValues[1].toInt()
-    ""
+        ""
     }
     return NotesLine(cleanInline(rest), pulls, bullet)
 }

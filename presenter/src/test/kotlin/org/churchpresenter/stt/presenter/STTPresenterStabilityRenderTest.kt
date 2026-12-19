@@ -109,9 +109,9 @@ class STTPresenterStabilityRenderTest {
             val hidden = laidOut.spanStyles.filter { it.item.color == Color.Transparent }
             TOKEN.findAll(laidOut.text).filter { match -> hidden.none { match.range.first in it.start until it.end } }
                 .forEach { match ->
-                val box = layout.getBoundingBox(match.range.first)
-                words[match.value.take(SundayCaptions.KEY_CHARS)] = node.positionInRoot + box.topLeft
-            }
+                    val box = layout.getBoundingBox(match.range.first)
+                    words[match.value.take(SundayCaptions.KEY_CHARS)] = node.positionInRoot + box.topLeft
+                }
         }
         return words
     }

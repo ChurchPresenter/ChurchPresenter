@@ -74,7 +74,7 @@ class BibleEditorAppTest {
                             io = Dispatchers.Unconfined,
                             clock = {
                                 reads++
-                            0L
+                                0L
                             },
                         )
                     }
@@ -92,36 +92,36 @@ class BibleEditorAppTest {
     @Test
     fun `the chapter steps with the arrows, the buttons and a typed number`() =
         withEditor(openMatthew17 = false) { _, _ ->
-        press("Next chapter")
-        assertTrue(isShowing("Matthew 2"))
-        press("Previous chapter")
-        assertTrue(isShowing("Matthew 1"))
-        openChapterPicker()
-        chapterField().performClick()
-        chapterField().performKeyInput { pressKey(Key.DirectionUp) }
-        waitForIdle()
-        assertTrue(isShowing("Matthew 2"))
-        chapterField().performKeyInput { pressKey(Key.DirectionDown) }
-        waitForIdle()
-        assertTrue(isShowing("Matthew 1"))
-        chapterField().performTextReplacement("17")
-        chapterField().performKeyInput { pressKey(Key.Enter) }
-        waitForIdle()
-        assertTrue(isShowing("Matthew 17"))
-        assertFalse(isShowingDescription("Chapter number"), "going to a chapter closes the picker")
-        goToChapter(40)
-        assertTrue(isShowing("Matthew 17"), "a chapter the book does not have is not gone to")
-        chapterField().performTextReplacement("3")
-        chapterField().performKeyInput { pressKey(Key.Escape) }
-        waitForIdle()
-        assertTrue(isShowing("Matthew 17"), "Escape leaves the chapter as it was")
-        assertFalse(isShowingDescription("Chapter number"), "and closes the picker")
-        openChapterPicker()
-        chapterField().performTextReplacement("2")
-        chapterField().performKeyInput { pressKey(Key.Tab) }
-        waitForIdle()
-        assertTrue(isShowing("Matthew 2"), "leaving the field goes to what was typed")
-    }
+            press("Next chapter")
+            assertTrue(isShowing("Matthew 2"))
+            press("Previous chapter")
+            assertTrue(isShowing("Matthew 1"))
+            openChapterPicker()
+            chapterField().performClick()
+            chapterField().performKeyInput { pressKey(Key.DirectionUp) }
+            waitForIdle()
+            assertTrue(isShowing("Matthew 2"))
+            chapterField().performKeyInput { pressKey(Key.DirectionDown) }
+            waitForIdle()
+            assertTrue(isShowing("Matthew 1"))
+            chapterField().performTextReplacement("17")
+            chapterField().performKeyInput { pressKey(Key.Enter) }
+            waitForIdle()
+            assertTrue(isShowing("Matthew 17"))
+            assertFalse(isShowingDescription("Chapter number"), "going to a chapter closes the picker")
+            goToChapter(40)
+            assertTrue(isShowing("Matthew 17"), "a chapter the book does not have is not gone to")
+            chapterField().performTextReplacement("3")
+            chapterField().performKeyInput { pressKey(Key.Escape) }
+            waitForIdle()
+            assertTrue(isShowing("Matthew 17"), "Escape leaves the chapter as it was")
+            assertFalse(isShowingDescription("Chapter number"), "and closes the picker")
+            openChapterPicker()
+            chapterField().performTextReplacement("2")
+            chapterField().performKeyInput { pressKey(Key.Tab) }
+            waitForIdle()
+            assertTrue(isShowing("Matthew 2"), "leaving the field goes to what was typed")
+        }
 
     @Test
     fun `the book picker flags books with missing verses and opens the one picked`() = withEditor { _, _ ->

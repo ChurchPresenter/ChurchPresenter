@@ -57,7 +57,7 @@ class CanvasTabDualLayoutTest {
     fun `a scene has one canvas until Landscape and portrait is ticked`() {
         canvasTab(seed = {
             addScene("One")
-        addSource(box)
+            addSource(box)
         }) { vm, _ ->
             assertEquals(0, canvasCount(main), "one layout is drawn on its own, uncaptioned")
             assertEquals(0, canvasCount(alternate))
@@ -100,7 +100,7 @@ class CanvasTabDualLayoutTest {
     fun `dragging a layer in the portrait canvas leaves the landscape one alone`() {
         canvasTab(seed = {
             dualScene()
-        selectSource(box.id)
+            selectSource(box.id)
         }) { vm, _ ->
             onNodeWithTag(alternate).performMouseInput {
                 moveTo(center)
@@ -122,7 +122,7 @@ class CanvasTabDualLayoutTest {
     fun `the Properties panel follows the canvas pressed`() {
         canvasTab(seed = {
             dualScene()
-        selectSource(box.id)
+            selectSource(box.id)
         }) { vm, _ ->
             onNodeWithTag(alternate).performMouseInput {
                 moveTo(center)
@@ -150,7 +150,7 @@ class CanvasTabDualLayoutTest {
     fun `dragging in the landscape canvas leaves the portrait one alone`() {
         canvasTab(seed = {
             dualScene()
-        selectSource(box.id)
+            selectSource(box.id)
         }) { vm, _ ->
             onNodeWithTag(main).performMouseInput {
                 moveTo(center)

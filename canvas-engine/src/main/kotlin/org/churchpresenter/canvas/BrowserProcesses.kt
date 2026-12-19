@@ -75,12 +75,12 @@ internal object BrowserProcesses {
             listOf("msedge.exe", "chrome.exe")
         } else {
             listOf(
-                        "google-chrome-stable",
-                        "google-chrome",
-                        "chromium-browser",
-                        "chromium",
-                        "microsoft-edge-stable",
-                    )
+                "google-chrome-stable",
+                "google-chrome",
+                "chromium-browser",
+                "chromium",
+                "microsoft-edge-stable",
+            )
         }
         val whichCmd = if (isWindows) "where" else "which"
         return names.firstNotNullOfOrNull { name -> browserOnPath(whichCmd, name) }

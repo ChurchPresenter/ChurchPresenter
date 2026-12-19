@@ -110,7 +110,7 @@ class ScheduleRowThumbnailsTest {
         val asked = mutableListOf<File>()
         val provider = thumbnails { video ->
             asked += video
-        frame
+            frame
         }
         assertNotNull(runBlocking { provider.thumbnail(media(clip.absolutePath, type = "video")) })
         assertEquals(listOf(clip), asked)

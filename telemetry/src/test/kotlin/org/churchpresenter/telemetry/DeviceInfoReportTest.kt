@@ -249,9 +249,9 @@ class DeviceInfoReportTest {
         assertTrue(
             "VLC: unavailable (libvlc not found)" in render(
                 facts(
-            vlcAvailable = false,
-            vlcReason = "libvlc not found",
-        ),
+                    vlcAvailable = false,
+                    vlcReason = "libvlc not found",
+                ),
             ),
         )
     }

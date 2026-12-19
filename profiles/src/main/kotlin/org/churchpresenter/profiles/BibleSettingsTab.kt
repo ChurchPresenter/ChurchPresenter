@@ -256,63 +256,63 @@ private fun TranslationRow(
         }
         .map { fileName -> bibleFileDisplayNames[fileName] ?: fileName }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(ROW_GAP)) {
-        DropdownSettingsField(
-            width = pickerWidth,
-            label = stringResource(Res.string.bible_translation, index + 1),
-            value = bibleFileDisplayNames[translation.fileName] ?: translation.fileName,
-            options = slotOptions,
-            onValueChange = { displayName ->
-                val fileName = if (displayName == noneStr) {
-                    ""
-                } else {
-                    bibleFileDisplayNames.entries.find { it.value == displayName }?.key ?: displayName
-                }
-                onSettingsChange { app ->
-                    // Setting a slot to None takes a translation out of the stack, so it has to
-                    // carry the output selections with it exactly as the delete button does.
-                    // Swapping which bible a slot holds does not: the positions are unchanged.
-                    if (fileName.isEmpty()) {
-                        app.removeBibleTranslation(index)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(ROW_GAP)) {
+            DropdownSettingsField(
+                width = pickerWidth,
+                label = stringResource(Res.string.bible_translation, index + 1),
+                value = bibleFileDisplayNames[translation.fileName] ?: translation.fileName,
+                options = slotOptions,
+                onValueChange = { displayName ->
+                    val fileName = if (displayName == noneStr) {
+                        ""
                     } else {
-                        app.replaceBibleTranslation(index, fileName)
+                        bibleFileDisplayNames.entries.find { it.value == displayName }?.key ?: displayName
                     }
-                }
-            },
-        )
-        // Every row shows both arrows, the end ones disabled, so the buttons form one straight
-        // column; a single translation has nothing to move and shows neither.
-        if (translations.size > 1) {
-            RowIconButton(
-                onClick = { onSettingsChange { app -> app.moveBibleTranslation(index, -1) } },
-                text = stringResource(Res.string.move_translation_up),
-                icon = painterResource(IconRes.drawable.ic_arrow_up),
-                intent = ButtonIntent.Subtle,
-                enabled = index > 0,
+                    onSettingsChange { app ->
+                        // Setting a slot to None takes a translation out of the stack, so it has to
+                        // carry the output selections with it exactly as the delete button does.
+                        // Swapping which bible a slot holds does not: the positions are unchanged.
+                        if (fileName.isEmpty()) {
+                            app.removeBibleTranslation(index)
+                        } else {
+                            app.replaceBibleTranslation(index, fileName)
+                        }
+                    }
+                },
             )
+            // Every row shows both arrows, the end ones disabled, so the buttons form one straight
+            // column; a single translation has nothing to move and shows neither.
+            if (translations.size > 1) {
+                RowIconButton(
+                    onClick = { onSettingsChange { app -> app.moveBibleTranslation(index, -1) } },
+                    text = stringResource(Res.string.move_translation_up),
+                    icon = painterResource(IconRes.drawable.ic_arrow_up),
+                    intent = ButtonIntent.Subtle,
+                    enabled = index > 0,
+                )
+                RowIconButton(
+                    onClick = { onSettingsChange { app -> app.moveBibleTranslation(index, 1) } },
+                    text = stringResource(Res.string.move_translation_down),
+                    icon = painterResource(IconRes.drawable.ic_arrow_down),
+                    intent = ButtonIntent.Subtle,
+                    enabled = index < translations.lastIndex,
+                )
+            }
             RowIconButton(
-                onClick = { onSettingsChange { app -> app.moveBibleTranslation(index, 1) } },
-                text = stringResource(Res.string.move_translation_down),
-                icon = painterResource(IconRes.drawable.ic_arrow_down),
-                intent = ButtonIntent.Subtle,
-                enabled = index < translations.lastIndex,
+                onClick = { onSettingsChange { app -> app.removeBibleTranslation(index) } },
+                text = stringResource(Res.string.remove),
+                icon = painterResource(IconRes.drawable.ic_delete),
+                intent = ButtonIntent.Critical,
             )
+            if (damagedCount > 0) DamagedVersesMark(damagedCount)
         }
-        RowIconButton(
-            onClick = { onSettingsChange { app -> app.removeBibleTranslation(index) } },
-            text = stringResource(Res.string.remove),
-            icon = painterResource(IconRes.drawable.ic_delete),
-            intent = ButtonIntent.Critical,
+        TranslationIdentityRow(
+            index = index,
+            translation = translation,
+            moduleTitle = moduleTitle,
+            storageDirectory = storageDirectory,
+            onSettingsChange = onSettingsChange,
         )
-        if (damagedCount > 0) DamagedVersesMark(damagedCount)
-    }
-    TranslationIdentityRow(
-        index = index,
-        translation = translation,
-        moduleTitle = moduleTitle,
-        storageDirectory = storageDirectory,
-        onSettingsChange = onSettingsChange,
-    )
     }
 }
 

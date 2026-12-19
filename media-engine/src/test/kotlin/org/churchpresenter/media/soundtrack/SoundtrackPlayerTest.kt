@@ -410,7 +410,7 @@ class VlcAudioDeckTest {
         var made = 0
         val deck = VlcAudioDeck {
             made++
-        mp
+            mp
         }
         deck.setOutputDevice("hdmi")
         var ended = 0

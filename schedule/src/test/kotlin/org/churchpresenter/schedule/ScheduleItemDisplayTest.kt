@@ -200,11 +200,11 @@ class ScheduleItemDisplayTest {
             Res.string.songs,
             scheduleItemKindLabel(
                 ScheduleItem.LabelItem(
-                id = "1",
-                text = "l",
-                textColor = "#fff",
-                backgroundColor = "#000",
-            ),
+                    id = "1",
+                    text = "l",
+                    textColor = "#fff",
+                    backgroundColor = "#000",
+                ),
             ),
         )
 
@@ -214,13 +214,13 @@ class ScheduleItemDisplayTest {
         assertEquals(
             "For God so loved",
             scheduleItemDetailText(
-            ScheduleItem.BibleVerseItem(
-                id = "1",
-                bookName = "John",
-                chapter = 3,
-                verseNumber = 16,
-                verseText = "For God so loved",
-            ),
+                ScheduleItem.BibleVerseItem(
+                    id = "1",
+                    bookName = "John",
+                    chapter = 3,
+                    verseNumber = 16,
+                    verseText = "For God so loved",
+                ),
             ),
         )
 
@@ -237,13 +237,13 @@ class ScheduleItemDisplayTest {
         assertEquals(
             "PPTX - /decks/a.pptx",
             scheduleItemDetailText(
-            ScheduleItem.PresentationItem(
-                id = "1",
-                filePath = "/decks/a.pptx",
-                fileName = "a",
-                slideCount = 3,
-                fileType = "pptx",
-            ),
+                ScheduleItem.PresentationItem(
+                    id = "1",
+                    filePath = "/decks/a.pptx",
+                    fileName = "a",
+                    slideCount = 3,
+                    fileType = "pptx",
+                ),
             ),
         )
 
@@ -251,7 +251,7 @@ class ScheduleItemDisplayTest {
         assertEquals(
             "LOCAL - /clips/a.mp4",
             scheduleItemDetailText(
-            ScheduleItem.MediaItem(id = "1", mediaUrl = "/clips/a.mp4", mediaTitle = "a", mediaType = "local"),
+                ScheduleItem.MediaItem(id = "1", mediaUrl = "/clips/a.mp4", mediaTitle = "a", mediaType = "local"),
             ),
         )
 

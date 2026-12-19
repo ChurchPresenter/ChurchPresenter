@@ -28,25 +28,25 @@ class AdjustModelRecompositionTest {
 
     private val pages: Map<CustomizePane, Pair<(AppSettings) -> AppSettings, (AppSettings) -> Map<String, TextBox>>> =
         mapOf(
-        CustomizePane.CAPTIONS to Pair(
-            { s -> s.copy(sttSettings = s.sttSettings.copy(textBoxes = boxes)) }, { s -> s.sttSettings.textBoxes },
-        ),
-        CustomizePane.SUBTITLES to Pair(
-            { s -> s.copy(mediaSettings = s.mediaSettings.copy(textBoxes = boxes)) },
-            { s -> s.mediaSettings.textBoxes },
-        ),
-        CustomizePane.QA to Pair(
-            { s -> s.copy(qaSettings = s.qaSettings.copy(textBoxes = boxes)) }, { s -> s.qaSettings.textBoxes },
-        ),
-        CustomizePane.DICTIONARY to Pair(
-            { s -> s.copy(dictionarySettings = s.dictionarySettings.copy(textBoxes = boxes)) },
-            { s -> s.dictionarySettings.textBoxes },
-        ),
-        CustomizePane.STAGE_MONITOR to Pair(
-            { s -> s.copy(stageMonitorSettings = s.stageMonitorSettings.copy(textBoxes = boxes)) },
-            { s -> s.stageMonitorSettings.textBoxes },
-        ),
-    )
+            CustomizePane.CAPTIONS to Pair(
+                { s -> s.copy(sttSettings = s.sttSettings.copy(textBoxes = boxes)) }, { s -> s.sttSettings.textBoxes },
+            ),
+            CustomizePane.SUBTITLES to Pair(
+                { s -> s.copy(mediaSettings = s.mediaSettings.copy(textBoxes = boxes)) },
+                { s -> s.mediaSettings.textBoxes },
+            ),
+            CustomizePane.QA to Pair(
+                { s -> s.copy(qaSettings = s.qaSettings.copy(textBoxes = boxes)) }, { s -> s.qaSettings.textBoxes },
+            ),
+            CustomizePane.DICTIONARY to Pair(
+                { s -> s.copy(dictionarySettings = s.dictionarySettings.copy(textBoxes = boxes)) },
+                { s -> s.dictionarySettings.textBoxes },
+            ),
+            CustomizePane.STAGE_MONITOR to Pair(
+                { s -> s.copy(stageMonitorSettings = s.stageMonitorSettings.copy(textBoxes = boxes)) },
+                { s -> s.stageMonitorSettings.textBoxes },
+            ),
+        )
 
     private fun writesThroughLatestCallback(pane: CustomizePane) {
         pages.getValue(pane).let { access ->

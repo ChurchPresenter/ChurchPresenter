@@ -256,7 +256,7 @@ class BibleEngineClient(
             emptyList()
         } else {
             (0 until tracksArr.length())
-                         .mapNotNull { tracksArr.optString(it).takeIf { s -> s.isNotEmpty() } }
+                .mapNotNull { tracksArr.optString(it).takeIf { s -> s.isNotEmpty() } }
         }
         onScripture(
             EngineScripture(

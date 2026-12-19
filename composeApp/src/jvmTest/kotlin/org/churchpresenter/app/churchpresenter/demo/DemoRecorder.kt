@@ -225,30 +225,32 @@ internal fun recordTour(
                         Row(Modifier.fillMaxSize().background(Color.Black)) {
                             Box(Modifier.size(APP_W.dp, APP_H.dp)) {
                                 val desktop = @Composable {
-                                MainDesktop(
-                                    appSettings = current,
-                                    onSettingsChange = changeSettings,
-                                    presenterManager = presenter,
-                                    companionSatelliteViewModel = companion
-                                        ?: remember { CompanionSatelliteViewModel() },
-                                    qaManager = previewQAManager(),
-                                    sttManager = demoStt,
-                                    theme = windowTheme,
-                                    statisticsManager = statistics,
-                                    live = liveCallbacks(presenter),
-                                    publish = publish(MainDesktopPublishers(onScheduleActionsReady = { actions = it })),
-                                    flows = flows,
-                                    service = ServicePlanLink(upcomingServiceLoad = demoUpcomingLoad.value),
-                                    web = WebAccessState(
-                                        serverUrl = "http://192.168.1.42:8080",
-                                        // What AppWiring does: Blank Output freezes the slide output.
-                                        presentationFrozen = frozen,
-                                        onFreezeToggle = {
-                                            frozen = !frozen
-                                            presenter.setSlideFrozen(frozen)
-                                        },
-                                    ),
-                                )
+                                    MainDesktop(
+                                        appSettings = current,
+                                        onSettingsChange = changeSettings,
+                                        presenterManager = presenter,
+                                        companionSatelliteViewModel = companion
+                                            ?: remember { CompanionSatelliteViewModel() },
+                                        qaManager = previewQAManager(),
+                                        sttManager = demoStt,
+                                        theme = windowTheme,
+                                        statisticsManager = statistics,
+                                        live = liveCallbacks(presenter),
+                                        publish = publish(
+                                            MainDesktopPublishers(onScheduleActionsReady = { actions = it }),
+                                        ),
+                                        flows = flows,
+                                        service = ServicePlanLink(upcomingServiceLoad = demoUpcomingLoad.value),
+                                        web = WebAccessState(
+                                            serverUrl = "http://192.168.1.42:8080",
+                                            // What AppWiring does: Blank Output freezes the slide output.
+                                            presentationFrozen = frozen,
+                                            onFreezeToggle = {
+                                                frozen = !frozen
+                                                presenter.setSlideFrozen(frozen)
+                                            },
+                                        ),
+                                    )
                                 }
                                 if (appHost != null) appHost(current, changeSettings, desktop) else desktop()
                             }
@@ -291,11 +293,7 @@ internal fun recordTour(
                 ?: File(System.getenv("HOME"), "Downloads/ChurchPresenter Videos"),
             if (heading.second == " Tab") tab else heading.first + tab + heading.second,
         )
-        val suffix = when {
-            failure != null -> "-failed"
-            MAX_FRAMES == null -> ""
-            else -> "-preview"
-        }
+        val suffix = videoSuffix(failure)
         narrator.encodeSegments(out, FPS, File(videos, "churchpresenter-$name-tab$suffix.mp4"), tour.recorded)
         failure?.let { throw it }
     }
@@ -1404,11 +1402,11 @@ internal class DemoTour(
             null
         } else {
             img.getSubimage(
-            (CANVAS_W * d).toInt(),
+                (CANVAS_W * d).toInt(),
                 ((APP_H - PANEL_H) / 2 * d).toInt(),
                 (panelSize.width * d).toInt(),
-            (panelSize.height * d).toInt(),
-        )
+                (panelSize.height * d).toInt(),
+            )
         }
         if (presenter.slideContent.value != Presenting.LOWER_THIRD) projectorStill = null
         return Triple(app, projectorStill ?: projector, panel)
@@ -1479,3 +1477,10 @@ private const val HOVER_FADE_MS = 400L
 
 /** The calendar's next automatic load, as a tour wants the Schedule tab to announce it; none by default. */
 internal val demoUpcomingLoad = androidx.compose.runtime.mutableStateOf<UpcomingLoad?>(null)
+
+/** What a video's name ends in: a tour that failed, or one cut short as a preview. */
+private fun videoSuffix(failure: Throwable?): String = when {
+    failure != null -> "-failed"
+    MAX_FRAMES == null -> ""
+    else -> "-preview"
+}

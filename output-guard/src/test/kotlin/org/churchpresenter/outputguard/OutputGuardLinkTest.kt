@@ -27,10 +27,10 @@ class OutputGuardLinkTest {
 
     private fun link(
         startGuard: (GuardFiles) -> Process? = {
-        starts.incrementAndGet()
-    guard
-    },
-        ) =
+            starts.incrementAndGet()
+            guard
+        },
+    ) =
         OutputGuardLink(
             files,
             startGuard = startGuard,

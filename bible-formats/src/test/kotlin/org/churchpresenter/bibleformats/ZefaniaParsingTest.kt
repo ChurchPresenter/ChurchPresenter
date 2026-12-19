@@ -37,7 +37,7 @@ class ZefaniaParsingTest {
         file.writeText(
             """<?xml version="1.0" encoding="UTF-8"?>
             <XMLBIBLE biblename="$bibleName">$information$books</XMLBIBLE>
-""".trimIndent(),
+            """.trimIndent(),
             Charsets.UTF_8,
         )
         return file

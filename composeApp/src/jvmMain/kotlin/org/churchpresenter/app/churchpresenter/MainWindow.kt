@@ -283,29 +283,29 @@ private fun AppRootState.MainWindow(
                     // Each window says where it is (LocalWickPlace), which picks what its lamp offers.
                     LocalWickCorner provides remember {
                         {
-                            placed: Modifier ->
-                                WickLamp(placed, LocalWickPlace.current)
-                            }
+                                placed: Modifier ->
+                            WickLamp(placed, LocalWickPlace.current)
+                        }
                     },
                     // A window in a module below the helper (the Bible catalogue) wraps itself in this.
                     LocalSpotlightHost provides remember {
                         {
-                            modifier: Modifier, content: @Composable BoxScope.() -> Unit ->
+                                modifier: Modifier, content: @Composable BoxScope.() -> Unit ->
                             GuideSpotlightHost(modifier) { content() }
                         }
                     },
                 ) {
                     GuideSpotlightHost(modifier = Modifier.fillMaxSize(), wick = false) {
-                    MainWindowContent(
-                        frame = this@Window,
-                        bannerModifier = Modifier.align(Alignment.TopCenter),
-                        helperModifier = Modifier.align(Alignment.BottomEnd),
-                        effectiveAppSettings,
-                        calendarSync,
-                        tunnelStatus,
-                        tunnelUrl,
-                        onThemeCustomizationChange,
-                    )
+                        MainWindowContent(
+                            frame = this@Window,
+                            bannerModifier = Modifier.align(Alignment.TopCenter),
+                            helperModifier = Modifier.align(Alignment.BottomEnd),
+                            effectiveAppSettings,
+                            calendarSync,
+                            tunnelStatus,
+                            tunnelUrl,
+                            onThemeCustomizationChange,
+                        )
                     } // end GuideSpotlightHost (window content)
                 }
             }

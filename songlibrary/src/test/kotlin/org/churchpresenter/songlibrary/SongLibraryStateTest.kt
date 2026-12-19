@@ -403,7 +403,7 @@ class SongLibraryStateTest {
         val asked = mutableListOf<String>()
         val measured = SongLibraryState(root) { song ->
             asked += song.title
-        if (song.title == "Rise") 272 else null
+            if (song.title == "Rise") 272 else null
         }
         runBlocking { measured.reloadAsync(Dispatchers.Unconfined) }
 

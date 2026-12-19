@@ -128,7 +128,7 @@ internal fun lyricSlidesOf(
                     slideIndex = slideOfSection++,
                     background = songBackgroundFrom(backgroundFields, SONG_BACKGROUND_PREFIX),
                     lowerThirdBackground =
-                        songBackgroundFrom(backgroundFields, SONG_LOWER_THIRD_BACKGROUND_PREFIX),
+                    songBackgroundFrom(backgroundFields, SONG_LOWER_THIRD_BACKGROUND_PREFIX),
                     // Only when the section actually carries chords — otherwise the stage
                     // monitor's chord zone would just repeat the lyrics zone.
                     chordLines = if (currentChordLines.any { ChordTransposer.hasChords(it) }) {

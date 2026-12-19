@@ -34,7 +34,7 @@ class X11WindowCaptureTest {
         every { lib.XGetWindowAttributes(any(), any(), any()) } answers {
             thirdArg<X11WindowCapture.XWindowAttributes>().apply {
                 this.width = width
-            this.height = height
+                this.height = height
             }
             1
         }
