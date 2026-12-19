@@ -144,7 +144,7 @@ class TextEffectsRenderTest {
                 ppt.pageSize = Dimension(720, 405)
                 val box = ppt.createSlide().createTextBox()
                 box.anchor = Rectangle(40, 20, 640, 80)
-                box.clearText()
+                box.removeAllParagraphs()
                 val paragraph = box.addNewTextParagraph()
                 listOf("Plain words ", "Glow").forEachIndexed { index, text ->
                     val run = paragraph.addNewTextRun()

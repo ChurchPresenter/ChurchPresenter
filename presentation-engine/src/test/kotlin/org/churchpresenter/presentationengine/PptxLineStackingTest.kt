@@ -30,7 +30,7 @@ class PptxLineStackingTest {
         XMLSlideShow().use { ppt ->
             val box = ppt.createSlide().createTextBox()
             box.anchor = Rectangle(0, 0, 600, 400)
-            box.clearText()
+            box.removeAllParagraphs()
             build(box)
             check(box)
         }
@@ -138,7 +138,7 @@ class PptxLineStackingTest {
             val shape = ppt.createSlide().createFreeform()
             shape.path = java.awt.geom.Path2D.Double(Rectangle(0, 0, 600, 400))
             shape.anchor = Rectangle(0, 0, 600, 400)
-            shape.clearText()
+            shape.removeAllParagraphs()
             for (text in listOf("First line", "Second line")) {
                 val run = shape.addNewTextParagraph().addNewTextRun()
                 run.setText(text)

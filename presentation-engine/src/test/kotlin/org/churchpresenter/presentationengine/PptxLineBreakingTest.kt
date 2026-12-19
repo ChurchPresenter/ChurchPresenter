@@ -59,7 +59,7 @@ class PptxLineBreakingTest {
             box.anchor = Rectangle2D.Double(0.0, 0.0, width, 400.0)
             box.leftInset = 0.0
             box.rightInset = 0.0
-            box.clearText()
+            box.removeAllParagraphs()
             val run = box.addNewTextParagraph().addNewTextRun()
             run.setText(text)
             run.fontSize = size
@@ -157,7 +157,7 @@ class PptxLineBreakingTest {
         XMLSlideShow().use { ppt ->
             val box = ppt.createSlide().createTextBox()
             box.anchor = Rectangle(0, 0, 300, 60)
-            box.clearText()
+            box.removeAllParagraphs()
             val run = box.addNewTextParagraph().addNewTextRun()
             run.setText("Linked")
             run.fontSize = size
@@ -206,7 +206,7 @@ class PptxLineBreakingTest {
             XMLSlideShow().use { ppt ->
                 val box = ppt.createSlide().createTextBox()
                 box.anchor = Rectangle(0, 0, 300, 120)
-                box.clearText()
+                box.removeAllParagraphs()
                 repeat(2) {
                     val paragraph = box.addNewTextParagraph()
                     if (on) {

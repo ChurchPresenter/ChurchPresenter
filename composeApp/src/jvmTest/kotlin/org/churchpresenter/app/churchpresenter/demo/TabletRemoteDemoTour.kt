@@ -757,7 +757,7 @@ private fun XSLFSlide.line(
     val box = createTextBox()
     box.anchor = at
     box.clearText()
-    box.addNewTextParagraph().addNewTextRun().apply {
+    box.textParagraphs.first().addNewTextRun().apply {
         setText(text)
         fontSize = size
         setFontColor(color)

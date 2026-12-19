@@ -58,7 +58,6 @@ internal object PowerPointDeckSupport {
             .also { registerEmbeddedFonts(it) }
             .also { show ->
                 (show as? XMLSlideShow)?.let {
-                    stripUnsupportedHighlights(it)
                     addMissingFillRects(it)
                 }
             }
