@@ -186,11 +186,8 @@ internal suspend fun DefaultWebSocketServerSession.sendCommandAck(
                 )
 }
 
-/**
- * Everything a freshly connected client is told up front — catalogues, schedule, live state, and
- * the empty-payload invalidation signals a reconnecting follower needs.
- */
-private suspend fun DefaultWebSocketServerSession.sendConnectSnapshot(
+/** The first part of the connect snapshot: the song and Bible catalogues, then the schedule. */
+private suspend fun DefaultWebSocketServerSession.sendCatalogsAndSchedule(
     server: CompanionServer,
     json: Json,
     toPhone: Boolean,
@@ -231,6 +228,18 @@ private suspend fun DefaultWebSocketServerSession.sendConnectSnapshot(
                 ),
         ),
     )
+}
+
+/**
+ * Everything a freshly connected client is told up front — catalogues, schedule, live state, and
+ * the empty-payload invalidation signals a reconnecting follower needs.
+ */
+private suspend fun DefaultWebSocketServerSession.sendConnectSnapshot(
+    server: CompanionServer,
+    json: Json,
+    toPhone: Boolean,
+) {
+    sendCatalogsAndSchedule(server, json, toPhone)
     val presentationCatalog = server.presentations._presentationCatalog.value
     if (presentationCatalog.presentations.isNotEmpty()) {
         send(

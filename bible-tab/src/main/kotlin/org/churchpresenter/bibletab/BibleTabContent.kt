@@ -76,33 +76,7 @@ internal fun ColumnScope.BibleTabContent(
             )
         }
 
-        // Hide lasts until the app restarts; "never remind me" is saved per file name, per install.
-        var hiddenThisSession by remember { mutableStateOf(false) }
-        val hiddenFiles = appSettings.bibleSettings.hiddenRowWarnings
-        val rowWarnings = viewModel.loadWarnings.value.filter { it.fileName !in hiddenFiles }
-        if (rowWarnings.isNotEmpty() && !hiddenThisSession) {
-            BibleRowWarningBanner(
-                warnings = rowWarnings,
-                // Both remove the button just pressed, so the tab takes the keyboard back or the shortcuts go dead.
-                onHide = {
-                    hiddenThisSession = true
-                    focusRequester.requestFocus()
-                },
-                onNeverRemind = {
-                    focusRequester.requestFocus()
-                    val names = rowWarnings.map { it.fileName }
-                    onSettingsChange { s ->
-                        s.copy(
-                            bibleSettings = s.bibleSettings.copy(
-                            hiddenRowWarnings = (s.bibleSettings.hiddenRowWarnings + names).distinct(),
-                        ),
-                        )
-                    }
-                },
-                modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 4.dp),
-                onFix = onFixDamagedVerses?.let { fix -> { warning -> fix(warning.path) } },
-            )
-        }
+        BibleRowWarnings(viewModel, tab)
 
         val scopeOptions = listOf(
             stringResource(Res.string.entire_bible),
@@ -393,6 +367,11 @@ private fun ColumnScope.BibleBrowser(
     with(tab) {
         val crossRefCountStr = stringResource(Res.string.bible_cross_references_count)
         val crossRefPopoverTitleStr = stringResource(Res.string.bible_cross_references_popover_title)
+        // Calls [action] with where the [index]-th filtered verse sits in the whole chapter, if it does.
+        val onRealVerse = { index: Int, action: (Int) -> Unit ->
+            val realIndex = filteredVerses.getOrNull(index)?.let(verses::indexOf) ?: -1
+            if (realIndex >= 0) action(realIndex)
+        }
 
         BibleKeyboardBanners(
             focusRescue = focusRescue,
@@ -461,24 +440,9 @@ private fun ColumnScope.BibleBrowser(
                     filteredChapters.getOrNull(index)?.toIntOrNull()?.let(viewModel::selectChapter)
                 },
                 onVerseSelected = { index -> clickFilteredVerse(viewModel, index) },
-                onVerseCtrlClicked = { index ->
-                    filteredVerses.getOrNull(index)?.let {
-                        val realIndex = verses.indexOf(it)
-                        if (realIndex >= 0) viewModel.ctrlClickVerse(realIndex)
-                    }
-                },
-                onVerseShiftClicked = { index ->
-                    filteredVerses.getOrNull(index)?.let {
-                        val realIndex = verses.indexOf(it)
-                        if (realIndex >= 0) viewModel.shiftClickVerse(realIndex)
-                    }
-                },
-                onVerseRightClicked = { index ->
-                    filteredVerses.getOrNull(index)?.let {
-                        val realIndex = verses.indexOf(it)
-                        if (realIndex >= 0) viewModel.selectVerse(realIndex)
-                    }
-                },
+                onVerseCtrlClicked = { onRealVerse(it, viewModel::ctrlClickVerse) },
+                onVerseShiftClicked = { onRealVerse(it, viewModel::shiftClickVerse) },
+                onVerseRightClicked = { onRealVerse(it, viewModel::selectVerse) },
                 onVerseDoubleClicked = {
                     goLiveWithHistory(viewModel)
                 focusRequester.requestFocus()
@@ -578,3 +542,37 @@ private fun BibleTabScope.BibleTabHistory(viewModel: BibleViewModel) {
 
 /** The search mode that matches whole words only; 0 is Contains phrase. */
 private const val MODE_EXACT_MATCH = 1
+
+/** The warning that a Bible file has damaged rows, until it is hidden or silenced for that file. */
+@Composable
+private fun BibleRowWarnings(viewModel: BibleViewModel, tab: BibleTabScope) {
+    with(tab) {
+        // Hide lasts until the app restarts; "never remind me" is saved per file name, per install.
+        var hiddenThisSession by remember { mutableStateOf(false) }
+        val hiddenFiles = appSettings.bibleSettings.hiddenRowWarnings
+        val rowWarnings = viewModel.loadWarnings.value.filter { it.fileName !in hiddenFiles }
+        if (rowWarnings.isNotEmpty() && !hiddenThisSession) {
+            BibleRowWarningBanner(
+                warnings = rowWarnings,
+                // Both remove the button just pressed, so the tab takes the keyboard back or the shortcuts go dead.
+                onHide = {
+                    hiddenThisSession = true
+                    focusRequester.requestFocus()
+                },
+                onNeverRemind = {
+                    focusRequester.requestFocus()
+                    val names = rowWarnings.map { it.fileName }
+                    onSettingsChange { s ->
+                        s.copy(
+                            bibleSettings = s.bibleSettings.copy(
+                            hiddenRowWarnings = (s.bibleSettings.hiddenRowWarnings + names).distinct(),
+                        ),
+                        )
+                    }
+                },
+                modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 4.dp),
+                onFix = onFixDamagedVerses?.let { fix -> { warning -> fix(warning.path) } },
+            )
+        }
+    }
+}

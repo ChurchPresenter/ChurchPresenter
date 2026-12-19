@@ -215,35 +215,7 @@ private fun TabRow(
                 if (dragging) Modifier.background(colors.surfaceContainerHighest, AppTheme.shapes.m) else Modifier,
             )
             .hoverable(rowSource)
-            .onPreviewKeyEvent { event ->
-                if (event.type != KeyEventType.KeyDown || !event.isAltPressed) return@onPreviewKeyEvent false
-                when (event.key) {
-                    Key.DirectionUp -> if (canMoveUp) move(-1)
-                    Key.DirectionDown -> if (canMoveDown) move(1)
-                    else -> return@onPreviewKeyEvent false
-                }
-                true
-            }
-            .semantics {
-                customActions = listOfNotNull(
-                    if (!first) {
-                        CustomAccessibilityAction(labels.move.up) {
-                        move(-1)
-                    true
-                    }
-                    } else {
-                        null
-                    },
-                    if (!last) {
-                        CustomAccessibilityAction(labels.move.down) {
-                        move(1)
-                    true
-                    }
-                    } else {
-                        null
-                    },
-                )
-            }
+            .tabMoves(labels, canMoveUp = { canMoveUp }, canMoveDown = { canMoveDown }) { move(it) }
             .padding(start = TabMenuDefaults.RowPadding, end = TabMenuDefaults.RowPadding),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -294,4 +266,39 @@ private fun TabRow(
             colorFilter = ColorFilter.tint(colors.onSurfaceFaint),
         )
     }
+}
+
+/** Moving a tab without the mouse: Alt with the arrows, and the same two moves as accessibility actions. */
+private fun Modifier.tabMoves(
+    labels: TabMenuLabels,
+    canMoveUp: () -> Boolean,
+    canMoveDown: () -> Boolean,
+    move: (Int) -> Unit,
+): Modifier = onPreviewKeyEvent { event ->
+    if (event.type != KeyEventType.KeyDown || !event.isAltPressed) return@onPreviewKeyEvent false
+    when (event.key) {
+        Key.DirectionUp -> if (canMoveUp()) move(-1)
+        Key.DirectionDown -> if (canMoveDown()) move(1)
+        else -> return@onPreviewKeyEvent false
+    }
+    true
+}.semantics {
+    customActions = listOfNotNull(
+        if (canMoveUp()) {
+            CustomAccessibilityAction(labels.move.up) {
+                move(-1)
+                true
+            }
+        } else {
+            null
+        },
+        if (canMoveDown()) {
+            CustomAccessibilityAction(labels.move.down) {
+                move(1)
+                true
+            }
+        } else {
+            null
+        },
+    )
 }

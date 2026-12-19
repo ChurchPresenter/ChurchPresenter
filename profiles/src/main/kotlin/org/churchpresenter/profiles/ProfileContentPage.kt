@@ -19,24 +19,15 @@ import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.changedPaths
 import org.churchpresenter.settings.languageDisplayOrder
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.settings.withBackground
 import org.churchpresenter.settings.withLook
-import org.churchpresenter.settings.withMedia
 import org.churchpresenter.settings.withSlide
-import org.churchpresenter.sharedui.guide.GuideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.utils.songLanguageName
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.background
 import org.churchpresenter.strings.generated.resources.bible
 import org.churchpresenter.strings.generated.resources.content_announcements
-import org.churchpresenter.strings.generated.resources.content_bible_background
-import org.churchpresenter.strings.generated.resources.content_pictures
-import org.churchpresenter.strings.generated.resources.content_songs_background
-import org.churchpresenter.strings.generated.resources.display_lower_third
 import org.churchpresenter.strings.generated.resources.media
-import org.churchpresenter.strings.generated.resources.media_subtitles
 import org.churchpresenter.strings.generated.resources.output_profile_content_all_shown
 import org.churchpresenter.strings.generated.resources.output_profile_content_some_shown
 import org.churchpresenter.strings.generated.resources.output_profile_group_backgrounds
@@ -50,35 +41,17 @@ import org.churchpresenter.strings.generated.resources.profile_announcements_ove
 import org.churchpresenter.strings.generated.resources.profile_captions_over_content
 import org.churchpresenter.strings.generated.resources.profile_content_scripture
 import org.churchpresenter.strings.generated.resources.profile_group_placement
-import org.churchpresenter.strings.generated.resources.profile_lower_third_over_content
 import org.churchpresenter.strings.generated.resources.profile_nav_live_captions
 import org.churchpresenter.strings.generated.resources.profile_show_transpose_controls
 import org.churchpresenter.strings.generated.resources.profile_song_look_ahead
 import org.churchpresenter.strings.generated.resources.profile_source_bible
 import org.churchpresenter.strings.generated.resources.profile_source_songs
-import org.churchpresenter.strings.generated.resources.projection_content_lt_background
-import org.churchpresenter.strings.generated.resources.projection_content_web
 import org.churchpresenter.strings.generated.resources.songs
 import org.churchpresenter.strings.generated.resources.stage_monitor_show_chords
-import org.churchpresenter.strings.generated.resources.tab_canvas
 import org.churchpresenter.strings.generated.resources.tab_dictionary
 import org.churchpresenter.strings.generated.resources.tab_qa
 import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
-
-/** One content switch: its caption, whether it is on, and how to write it onto a profile. */
-private class ContentSwitch(
-    val label: String,
-    val checked: Boolean,
-    /**
-     * Whether this switch shows or hides a kind of content. An option on how content is shown --
-     * over the slide or in place of it -- is not, so the summary and Show all/Hide all leave it be.
-     */
-    val isContent: Boolean = true,
-    /** What the helper's tours call this switch, for one a tour points at. */
-    val guideTarget: GuideTarget? = null,
-    val edit: (OutputProfile, Boolean) -> OutputProfile,
-)
 
 /** The page's four groups of switches, each with its caption. */
 private class ContentGroups(
@@ -89,9 +62,6 @@ private class ContentGroups(
 ) {
     val all: List<ContentSwitch> get() = scripture.second + media.second + overlays.second + backgrounds.second
 }
-
-/** Scripture or songs on or off, stored as the language mode rather than as a flag of their own. */
-private fun languageMode(on: Boolean): String = if (on) Constants.SONG_LANG_BOTH else Constants.SONG_LANG_OFF
 
 /**
  * Every content switch, in the page's four groups.
@@ -132,48 +102,7 @@ private fun contentSwitches(profile: OutputProfile): ContentGroups {
         },
         )
     }
-    val media = buildList {
-        add(
-            ContentSwitch(stringResource(Res.string.content_pictures), profile.look.media.pictures) { p, v ->
-            p.withLook { withMedia { copy(pictures = v) } }
-        },
-        )
-        add(
-            ContentSwitch(stringResource(Res.string.media), profile.look.media.video) { p, v ->
-            p.withLook { withMedia { copy(video = v) } }
-        },
-        )
-        // Whether video carries its subtitle overlay on this output; read by MediaPresenter.
-        add(
-            ContentSwitch(stringResource(Res.string.media_subtitles), profile.look.media.subtitles) { p, v ->
-            p.withLook { withMedia { copy(subtitles = v) } }
-        },
-        )
-        add(
-            ContentSwitch(stringResource(Res.string.projection_content_web), profile.look.slide.web) { p, v ->
-            p.withLook { withSlide { copy(web = v) } }
-        },
-        )
-        add(
-            ContentSwitch(stringResource(Res.string.tab_canvas), profile.look.slide.canvas) { p, v ->
-            p.withLook { withSlide { copy(canvas = v) } }
-        },
-        )
-        add(
-            ContentSwitch(stringResource(Res.string.display_lower_third), profile.look.graphics) { p, v ->
-            p.withLook { copy(graphics = v) }
-        },
-        )
-        // Over the content or in place of it -- offered only while the lower third is shown here.
-        if (profile.look.graphics) {
-            val label = stringResource(Res.string.profile_lower_third_over_content)
-            add(
-                ContentSwitch(label, profile.lowerThirdOverContent, isContent = false) { p, v ->
-                p.copy(lowerThirdOverContent = v)
-            },
-            )
-        }
-    }
+    val media = mediaSwitches(profile)
     val overlays = buildList {
         add(
             ContentSwitch(stringResource(Res.string.content_announcements), profile.look.announcements) { p, v ->
@@ -207,22 +136,7 @@ private fun contentSwitches(profile: OutputProfile): ContentGroups {
             )
         }
     }
-    val backgrounds = listOf(
-        ContentSwitch(
-            stringResource(Res.string.background),
-            profile.look.background.fullscreen,
-        ) { p, v -> p.withLook { withBackground { copy(fullscreen = v) } } },
-        ContentSwitch(
-            stringResource(Res.string.projection_content_lt_background),
-            profile.look.background.lowerThird,
-        ) { p, v -> p.withLook { withBackground { copy(lowerThird = v) } } },
-        ContentSwitch(stringResource(Res.string.content_bible_background), profile.look.background.bible) { p, v ->
-            p.withLook { withBackground { copy(bible = v) } }
-        },
-        ContentSwitch(stringResource(Res.string.content_songs_background), profile.look.background.songs) { p, v ->
-            p.withLook { withBackground { copy(songs = v) } }
-        },
-    )
+    val backgrounds = backgroundSwitches(profile)
     return ContentGroups(
         scripture = stringResource(Res.string.profile_content_scripture) to scripture,
         media = stringResource(Res.string.output_profile_group_media) to media,

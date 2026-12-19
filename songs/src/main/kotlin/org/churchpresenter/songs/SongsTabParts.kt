@@ -291,25 +291,13 @@ private fun SongsTabController.SongListSide(row: RowScope) = with(row) {
             libraryJustLoaded = false
         viewModel.selectSection(it)
         },
-        onToggleFavorite = { songId ->
-            viewModel.toggleFavorite(songId)
-            onSettingsChange { s -> s.copy(songFavorites = viewModel.favorites.value.toList()) }
-        },
-        onClearFavorites = {
-            viewModel.clearFavorites()
-            onSettingsChange { s -> s.copy(songFavorites = emptyList()) }
-        },
+        onToggleFavorite = ::toggleFavorite,
+        onClearFavorites = ::clearFavorites,
         onReloadSongs = { viewModel.loadSongs() },
         onSaveColumnWidths = ::saveColWidths,
         onSaveColumnOrder = { onSettingsChange { s -> s.copy(songColOrder = columns.order) } },
-        onSaveHiddenColumns = {
-            onSettingsChange { s -> s.copy(songColOrder = columns.order, songHiddenCols = columns.hidden) }
-        },
-        onSaveFavPanelHeight = {
-            onSettingsChange { s ->
-                s.copy(songFavoritesPanelHeightDp = with(density) { favPanelHeightPx.toDp().value.toInt() })
-            }
-        },
+        onSaveHiddenColumns = ::saveHiddenColumns,
+        onSaveFavPanelHeight = ::saveFavPanelHeight,
         onFavoritesExpandedChange = { favoritesExpanded = it },
         onFavPanelHeightChange = { favPanelHeightPx = it },
         onAddToSchedule = onAddToSchedule,

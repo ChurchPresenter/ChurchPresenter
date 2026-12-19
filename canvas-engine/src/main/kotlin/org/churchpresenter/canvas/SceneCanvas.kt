@@ -113,9 +113,7 @@ fun SceneCanvas(
                 .onSizeChanged { canvasSize = it }
                 .then(
                     if (isInteractive && activeTool == "select") {
-                        Modifier.pointerInput(Unit) {
-                            detectTapGestures { onSourceSelected(null) }
-                        }
+                        Modifier.pointerInput(Unit) { detectTapGestures { onSourceSelected(null) } }
                     } else if (isInteractive && activeTool != "select") {
                         // Drawing mode pointer input
                         Modifier.pointerInput(activeTool, drawingStrokeColor, drawingFillColor, drawingStrokeWidth) {

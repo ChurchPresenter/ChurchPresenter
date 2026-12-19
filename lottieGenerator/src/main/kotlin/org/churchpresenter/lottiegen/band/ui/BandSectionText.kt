@@ -115,6 +115,13 @@ internal fun TextSection(viewModel: BibleLottieGenViewModel, fontPicker: BandFon
         color = Tokens.HintText,
     )
     Hairline()
+    BandSampleTextFields(viewModel, kind)
+}
+
+/** The sample verse and reference the preview draws, one tab per language the layout has a cell for. */
+@Composable
+private fun BandSampleTextFields(viewModel: BibleLottieGenViewModel, kind: String) {
+    val cfg = viewModel.config
     var lang by remember { mutableStateOf(0) }
     // As many tabs as the layout has cells for -- one for [SlotLayout.SINGLE], up to four for a
     // grid -- so a language whose tab has scrolled out of reach by a layout change is never left

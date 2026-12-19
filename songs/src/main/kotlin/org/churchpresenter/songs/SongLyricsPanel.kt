@@ -326,43 +326,8 @@ private fun LyricsActionBar(
         horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
         verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
     ) {
-        // The install's song languages: their names and the order every output showing more than one
-        // follows. Always here, so a language can be added and named before any song is written in
-        // it -- the selected song's languages, every named one, and any just added to be named.
-        val songLanguages = currentSong?.let { 1 + it.extraTranslations().size } ?: 1
-        val named = songSettings.languageNames.indexOfLast { it.isNotBlank() } + 1
-        var added by remember { mutableIntStateOf(0) }
-        val languages = maxOf(songLanguages, named, added).coerceIn(1, MAX_SONG_TRANSLATIONS)
-        OrderSelector(
-            label = stringResource(Res.string.profile_box_languages),
-            entries = songSettings.languageDisplayOrder()
-                .filter { it < languages }
-                .map { slot ->
-                    OrderEntry(
-                        key = slot.toString(),
-                        name = songSettings.languageLabel(slot),
-                        placeholder = defaultSongLanguageName(slot),
-                        shown = slot !in panelHiddenLanguages,
-                    )
-                },
-            subtitle = stringResource(Res.string.song_language_places_subtitle),
-            moveUpLabel = stringResource(Res.string.move_language_up),
-            moveDownLabel = stringResource(Res.string.move_language_down),
-            onMove = { index, offset -> onMoveLanguage(languages, index, offset) },
-            rename = OrderRename(
-                label = stringResource(Res.string.song_translation_label),
-                hint = stringResource(Res.string.song_language_name_hint),
-                onRename = { key, name -> onRenameLanguage(key.toInt(), name) },
-                addLabel = stringResource(Res.string.song_add_translation),
-                onAdd = { added = languages + 1 }.takeIf { languages < MAX_SONG_TRANSLATIONS },
-            ),
-            shown = OrderShown(
-                label = stringResource(Res.string.song_language_panel_shown),
-                hint = stringResource(Res.string.song_language_panel_hint),
-                onToggle = { key, shown -> onShowLanguageInPanel(key.toInt(), shown) },
-            ),
-            // As tall as the 34dp buttons beside it.
-            modifier = Modifier.widthIn(min = 127.dp, max = 174.dp).height(34.dp),
+        SongLanguageOrder(
+            currentSong, songSettings, panelHiddenLanguages, onMoveLanguage, onRenameLanguage, onShowLanguageInPanel,
         )
 
         if (currentSong != null) {
@@ -792,3 +757,54 @@ private val LyricSectionShape = DefaultAppShapes.section
 
 /** The banners' side inset: the 8dp Back to Live and the lyrics sit in by. */
 private val LYRICS_BANNER_SIDE_PADDING = 8.dp
+
+/**
+ * The install's song languages: their names and the order every output showing more than one
+ * follows. Always here, so a language can be added and named before any song is written in it --
+ * the selected song's languages, every named one, and any just added to be named.
+ */
+@Composable
+private fun SongLanguageOrder(
+    currentSong: SongItem?,
+    songSettings: SongSettings,
+    panelHiddenLanguages: List<Int>,
+    onMoveLanguage: (available: Int, index: Int, offset: Int) -> Unit,
+    onRenameLanguage: (slot: Int, name: String) -> Unit,
+    onShowLanguageInPanel: (slot: Int, shown: Boolean) -> Unit,
+) {
+    val songLanguages = currentSong?.let { 1 + it.extraTranslations().size } ?: 1
+    val named = songSettings.languageNames.indexOfLast { it.isNotBlank() } + 1
+    var added by remember { mutableIntStateOf(0) }
+    val languages = maxOf(songLanguages, named, added).coerceIn(1, MAX_SONG_TRANSLATIONS)
+    OrderSelector(
+        label = stringResource(Res.string.profile_box_languages),
+        entries = songSettings.languageDisplayOrder()
+            .filter { it < languages }
+            .map { slot ->
+                OrderEntry(
+                    key = slot.toString(),
+                    name = songSettings.languageLabel(slot),
+                    placeholder = defaultSongLanguageName(slot),
+                    shown = slot !in panelHiddenLanguages,
+                )
+            },
+        subtitle = stringResource(Res.string.song_language_places_subtitle),
+        moveUpLabel = stringResource(Res.string.move_language_up),
+        moveDownLabel = stringResource(Res.string.move_language_down),
+        onMove = { index, offset -> onMoveLanguage(languages, index, offset) },
+        rename = OrderRename(
+            label = stringResource(Res.string.song_translation_label),
+            hint = stringResource(Res.string.song_language_name_hint),
+            onRename = { key, name -> onRenameLanguage(key.toInt(), name) },
+            addLabel = stringResource(Res.string.song_add_translation),
+            onAdd = { added = languages + 1 }.takeIf { languages < MAX_SONG_TRANSLATIONS },
+        ),
+        shown = OrderShown(
+            label = stringResource(Res.string.song_language_panel_shown),
+            hint = stringResource(Res.string.song_language_panel_hint),
+            onToggle = { key, shown -> onShowLanguageInPanel(key.toInt(), shown) },
+        ),
+        // As tall as the 34dp buttons beside it.
+        modifier = Modifier.widthIn(min = 127.dp, max = 174.dp).height(34.dp),
+    )
+}

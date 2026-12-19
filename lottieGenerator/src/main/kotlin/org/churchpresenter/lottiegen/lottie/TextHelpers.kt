@@ -131,39 +131,7 @@ fun makeTextRevealAnimator(
     posOffset: Double,
     builder: LottieBuilder,
 ): JsonObject {
-    val inFrames = builder.inFrames
-    val holdFrames = builder.holdFrames
-    val outFrames = builder.outFrames
-    val totalOut = inFrames + holdFrames
-    val e = Easing.DEFAULT
-
-    val inKFs = listOf(
-        KeyframeInput(0.0, jsonArrayOf(0.0)),
-        KeyframeInput(startPct, jsonArrayOf(0.0)),
-        KeyframeInput(endPct, jsonArrayOf(100.0)),
-    )
-
-    // Build full keyframe sequence (in + hold + out with reverse)
-    val kfs = mutableListOf<JsonObject>()
-    for (input in inKFs) {
-        kfs.add(kf(pctToFrame(input.pct, inFrames), input.value, e))
-    }
-    // Hold at final value
-    kfs.add(kf(totalOut, jsonArrayOf(FULL_PERCENT_D), e))
-    // Out: reverse (100 → 0, characters re-enter selection and disappear)
-    val reversedIn = inKFs.reversed()
-    for (i in 1 until reversedIn.size) {
-        val pctFromEnd = 100.0 - reversedIn[i].pct
-        val frame = totalOut + pctToFrame(pctFromEnd, outFrames)
-        val isLast = i == reversedIn.size - 1
-        kfs.add(
-            if (isLast) {
-                kf(frame, reversedIn[i].value)
-            } else {
-                kf(frame, reversedIn[i].value, e)
-            },
-        )
-    }
+    val kfs = revealKeyframes(startPct, endPct, builder)
 
     return buildJsonObject {
         put("nm", JsonPrimitive("Reveal"))
@@ -238,6 +206,44 @@ fun makeTextRevealAnimator(
         },
         )
     }
+}
+
+/** The reveal's range selector over the whole timeline: swept in, held, then swept out in reverse. */
+private fun revealKeyframes(startPct: Double, endPct: Double, builder: LottieBuilder): List<JsonObject> {
+    val inFrames = builder.inFrames
+    val holdFrames = builder.holdFrames
+    val outFrames = builder.outFrames
+    val totalOut = inFrames + holdFrames
+    val e = Easing.DEFAULT
+
+    val inKFs = listOf(
+        KeyframeInput(0.0, jsonArrayOf(0.0)),
+        KeyframeInput(startPct, jsonArrayOf(0.0)),
+        KeyframeInput(endPct, jsonArrayOf(100.0)),
+    )
+
+    // Build full keyframe sequence (in + hold + out with reverse)
+    val kfs = mutableListOf<JsonObject>()
+    for (input in inKFs) {
+        kfs.add(kf(pctToFrame(input.pct, inFrames), input.value, e))
+    }
+    // Hold at final value
+    kfs.add(kf(totalOut, jsonArrayOf(FULL_PERCENT_D), e))
+    // Out: reverse (100 → 0, characters re-enter selection and disappear)
+    val reversedIn = inKFs.reversed()
+    for (i in 1 until reversedIn.size) {
+        val pctFromEnd = 100.0 - reversedIn[i].pct
+        val frame = totalOut + pctToFrame(pctFromEnd, outFrames)
+        val isLast = i == reversedIn.size - 1
+        kfs.add(
+            if (isLast) {
+                kf(frame, reversedIn[i].value)
+            } else {
+                kf(frame, reversedIn[i].value, e)
+            },
+        )
+    }
+    return kfs
 }
 
 /**

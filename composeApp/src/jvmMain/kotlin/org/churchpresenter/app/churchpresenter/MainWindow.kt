@@ -17,6 +17,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.awt.ComposeWindow
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -261,50 +262,7 @@ private fun AppRootState.MainWindow(
         LaunchedEffect(uiScale) {
             window.minimumSize = scaledMainWindowMinimum(uiScale, screenMaxUiScale(window))
         }
-        LaunchedEffect(Unit) {
-            // The window exists and its content has been composed once; the frame is still to be drawn.
-            StartupTimeline.mark("main window created, its content composed")
-            // The first frame the operator sees; the startup benchmark's end point (StartupProbe).
-            withFrameNanos { }
-            StartupTimeline.fact("render api the main window drew with", window.renderApi.name)
-            StartupTimeline.finish()
-            StartupArchiveRunner.firstFrameDrawn()
-            StartupProbe.firstFrame(exit = { exitProcess(0) })
-            // UI stalls count from shortly after this: a first launch stalls while it loads.
-            uiStallReporter.firstFrame()
-            // render.api is what was asked for; skiko may draw with another API, or fall back to
-            // drawing in software on a GPU it cannot use, so every report says which it got and a
-            // stall groups on it.
-            CrashReporter.setTag("render.api.actual", window.renderApi.name)
-            // A stall's report names the active window, and says whether the mouse was held or
-            // dragging; stalls count only from a little after this.
-            window.name = UiActivity.MAIN_WINDOW
-            UiActivity.install()
-            uiStallReporter.renderApi(window.renderApi.name)
-            // One more frame, so the first is on the screen before the splash over it goes.
-            withFrameNanos { }
-            mainWindowDrawn = true
-            // Windows only: skiko fell to OpenGL on its own, whose old drivers crash in swapBuffers.
-            val actualApi = window.renderApi.name
-            renderFallbackAfterFirstFrame(
-                osName = System.getProperty("os.name", ""),
-                requested = System.getProperty("skiko.renderApi"),
-                actual = actualApi,
-            )?.let { api ->
-                withContext(Dispatchers.IO) { switchRenderApiAndRelaunch(api, actualApi, AppDataDir.resolve()) }
-            }
-            // Each string's first stringResource reads the jar on this thread; read them all now, off it.
-            withContext(Dispatchers.IO) { warmStrings() }
-            // And each icon's first painterResource reads its file from the jar the same way.
-            withContext(Dispatchers.IO) { warmIcons() }
-            // Then the classes behind the settings pages, profiles, outputs and server, loaded off
-            // it at the lowest priority so their first opening does not read the jar.
-            startClassWarmUp()
-            // Web has been used here before: bring its engine up now, while nothing is on air, rather
-            // than when a web cue goes live and holds the window for the seconds it takes.
-            val webInUse = withContext(Dispatchers.IO) { WebEngineUse.wasUsed(AppDataDir.resolve()) }
-            if (webInUse && presenterManager.liveContent.value.isEmpty()) CefManager.startEarly()
-        }
+        LaunchedEffect(Unit) { afterFirstFrame(window) }
         MacMenuBarActivationFix()
         LanguageProvider(language = currentLanguage) {
             AppWindowRoot(theme = theme) {
@@ -553,4 +511,50 @@ private fun QuitFromWebEngine(requestClose: () -> Unit) {
         CefManager.onQuitRequested = { latestClose.value() }
         onDispose { CefManager.onQuitRequested = null }
     }
+}
+
+/** Run once the main window's content is composed: what waits for the operator's first frame. */
+private suspend fun AppRootState.afterFirstFrame(window: ComposeWindow) {
+    // The window exists and its content has been composed once; the frame is still to be drawn.
+    StartupTimeline.mark("main window created, its content composed")
+    // The first frame the operator sees; the startup benchmark's end point (StartupProbe).
+    withFrameNanos { }
+    StartupTimeline.fact("render api the main window drew with", window.renderApi.name)
+    StartupTimeline.finish()
+    StartupArchiveRunner.firstFrameDrawn()
+    StartupProbe.firstFrame(exit = { exitProcess(0) })
+    // UI stalls count from shortly after this: a first launch stalls while it loads.
+    uiStallReporter.firstFrame()
+    // render.api is what was asked for; skiko may draw with another API, or fall back to
+    // drawing in software on a GPU it cannot use, so every report says which it got and a
+    // stall groups on it.
+    CrashReporter.setTag("render.api.actual", window.renderApi.name)
+    // A stall's report names the active window, and says whether the mouse was held or
+    // dragging; stalls count only from a little after this.
+    window.name = UiActivity.MAIN_WINDOW
+    UiActivity.install()
+    uiStallReporter.renderApi(window.renderApi.name)
+    // One more frame, so the first is on the screen before the splash over it goes.
+    withFrameNanos { }
+    mainWindowDrawn = true
+    // Windows only: skiko fell to OpenGL on its own, whose old drivers crash in swapBuffers.
+    val actualApi = window.renderApi.name
+    renderFallbackAfterFirstFrame(
+        osName = System.getProperty("os.name", ""),
+        requested = System.getProperty("skiko.renderApi"),
+        actual = actualApi,
+    )?.let { api ->
+        withContext(Dispatchers.IO) { switchRenderApiAndRelaunch(api, actualApi, AppDataDir.resolve()) }
+    }
+    // Each string's first stringResource reads the jar on this thread; read them all now, off it.
+    withContext(Dispatchers.IO) { warmStrings() }
+    // And each icon's first painterResource reads its file from the jar the same way.
+    withContext(Dispatchers.IO) { warmIcons() }
+    // Then the classes behind the settings pages, profiles, outputs and server, loaded off
+    // it at the lowest priority so their first opening does not read the jar.
+    startClassWarmUp()
+    // Web has been used here before: bring its engine up now, while nothing is on air, rather
+    // than when a web cue goes live and holds the window for the seconds it takes.
+    val webInUse = withContext(Dispatchers.IO) { WebEngineUse.wasUsed(AppDataDir.resolve()) }
+    if (webInUse && presenterManager.liveContent.value.isEmpty()) CefManager.startEarly()
 }

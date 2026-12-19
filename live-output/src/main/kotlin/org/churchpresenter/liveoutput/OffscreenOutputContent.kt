@@ -104,11 +104,8 @@ fun OffscreenOutputContent(
             // A musician's transpose is a Browser Source feature: its musician page is where it is
             // set. NDI outputs draw the song in the key it is written in.
             val transposes by presenterManager.browserSourceTranspose.collectAsState()
-            val transposeSteps = if (context.kind == OffscreenOutputKind.BROWSER_SOURCE) {
-                transposes[outputIndex] ?: 0
-            } else {
-                0
-            }
+            val fromBrowser = context.kind == OffscreenOutputKind.BROWSER_SOURCE
+            val transposeSteps = transposes[outputIndex].takeIf { fromBrowser } ?: 0
             val isLowerThird = profile.isLowerThird
             val isStageMonitor = profile.displayMode == Constants.DISPLAY_MODE_STAGE_MONITOR
             val outputRole = Constants.OUTPUT_ROLE_NORMAL

@@ -123,6 +123,15 @@ class BibleReports {
     val live: List<SelectedVerse>? get() = selectedVerses.lastOrNull()
 }
 
+/** The two-translation stack a [bibleTab] with a second module is configured with. */
+private fun stackOf(secondContent: String?): List<BibleTranslationSettings> {
+    if (secondContent == null) return emptyList()
+    return listOf(
+        BibleTranslationSettings(fileName = "test.spb"),
+        BibleTranslationSettings(fileName = SECOND_MODULE),
+    )
+}
+
 /**
  * Writes [content] as the primary Bible into a temp folder, builds a real [BibleViewModel] over it,
  * composes `BibleTab`, and runs [block].
@@ -258,14 +267,7 @@ fun bibleTab(
                     storageDirectory = dir.absolutePath,
                     primaryBible = "test.spb",
                     secondaryBible = if (secondContent != null) SECOND_MODULE else "",
-                    translations = if (secondContent == null) {
-                        emptyList()
-                    } else {
-                        listOf(
-                        BibleTranslationSettings(fileName = "test.spb"),
-                        BibleTranslationSettings(fileName = SECOND_MODULE),
-                    )
-                    },
+                    translations = stackOf(secondContent),
                 ),
             ),
         )
