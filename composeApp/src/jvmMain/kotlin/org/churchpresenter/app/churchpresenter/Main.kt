@@ -22,7 +22,6 @@ import org.churchpresenter.app.churchpresenter.utils.WebEngineUse
 import org.churchpresenter.app.churchpresenter.utils.appTelemetryIdentity
 import org.churchpresenter.app.churchpresenter.utils.toleratingDisposedOwnerRace
 import org.churchpresenter.appsettings.AutoStartManager
-import org.churchpresenter.canvas.CameraDeviceCatalog
 import org.churchpresenter.canvas.NetworkInputs
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.diagnostics.EventThreadIoMonitor
@@ -357,9 +356,7 @@ fun main(args: Array<String>) {
     //
     // Its own daemon thread, like the font warm-up above: this shells out to ffmpeg, and on Windows
     // to PowerShell as well, so it must not be on the path that opens the window.
-    Thread {
-        runCatching { runBlocking { CameraDeviceCatalog.refresh() } }
-    }.apply { isDaemon = true }.start()
+    refreshCamerasInBackground()
 
     StartupTimeline.mark("usage ping scheduled")
     val startedAt = System.currentTimeMillis()
@@ -372,10 +369,7 @@ fun main(args: Array<String>) {
 
     CefManager.init(offscreen = offscreenWeb)
     WebEngineUse.markOnFirstClient() // so the next launch can start the web engine early
-    CrashReporter.setTag("jcef.available", CefManager.initialized.toString())
-    CrashReporter.setTag("web.render", if (CefManager.offscreen) "offscreen" else "windowed")
-    if (CefManager.macOsUnsupported) CrashReporter.setTag("jcef.macos_unsupported", "true")
-    if (CefManager.windowsUnsupported) CrashReporter.setTag("jcef.windows_unsupported", "true")
+    tagWebEngine()
 
     StartupTimeline.mark("web engine (CefManager) initialised")
 

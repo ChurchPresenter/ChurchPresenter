@@ -174,11 +174,7 @@ internal fun ScheduleItem.toDto(): ScheduleItemDto = when (this) {
         url = url,
         title = title,
     )
-    is ScheduleItem.SceneItem -> ScheduleItemDto(
-        id = id,
-        type = "scene",
-        displayText = displayText,
-    )
+    is ScheduleItem.SceneItem -> ScheduleItemDto(id = id, type = "scene", displayText = displayText)
     is ScheduleItem.DictionaryItem -> ScheduleItemDto(
         id = id,
         type = "dictionary",

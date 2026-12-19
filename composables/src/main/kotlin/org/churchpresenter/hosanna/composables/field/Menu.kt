@@ -144,13 +144,7 @@ internal fun DropdownMenu(
                         compact = true,
                     )
                 }
-                if (shown.isEmpty() && search != null) {
-                    BasicText(
-                        search.noMatches,
-                        Modifier.padding(MenuDefaults.RowPadding),
-                        style = AppTheme.typography.body.copy(color = AppTheme.colors.onSurfaceFaint),
-                    )
-                }
+                if (shown.isEmpty() && search != null) NoMatches(search.noMatches)
                 Box(Modifier.heightIn(max = MenuDefaults.MaxHeight)) {
                     LazyColumn(state = listState) {
                         itemsIndexed(shown) { index, entry ->

@@ -130,6 +130,34 @@ internal fun MainWindowScope.CalendarAutomationWiring() {
     }
 }
 
+/** The lower third a sequence puts up, and takes down when it has run. */
+@Composable
+private fun MainWindowScope.LowerThirdSequenceWiring() {
+    with(root) {
+        LaunchedEffect(Unit) {
+            LowerThirdSequencer.onShow.collect { req ->
+                presenterManager.setLottieContent(
+                    req.json,
+                    req.pauseAtFrame,
+                    req.pauseFrame,
+                    req.pauseDurationMs,
+                    req.name,
+                )
+                presenterManager.setPresentingMode(Presenting.LOWER_THIRD)
+                presenterManager.setShowPresenterWindow(true)
+            }
+        }
+        val overlayEndClearsDisplay by rememberUpdatedState(appSettings.projectionSettings.overlayEndClearsDisplay)
+        LaunchedEffect(Unit) {
+            // Only while the lower third is still up: the sequence runs on its own clock, and by the
+            // time it ends the operator may have moved on.
+            LowerThirdSequencer.onClear.collect {
+                presenterManager.overlayFinished(Presenting.LOWER_THIRD, overlayEndClearsDisplay)
+            }
+        }
+    }
+}
+
 /** Commands from the Companion server and the lower-third sequencer, applied to the outputs. */
 @Composable
 internal fun MainWindowScope.ServerCommandWiring() {
@@ -202,27 +230,7 @@ internal fun MainWindowScope.ServerCommandWiring() {
             }
         }
 
-        LaunchedEffect(Unit) {
-            LowerThirdSequencer.onShow.collect { req ->
-                presenterManager.setLottieContent(
-                    req.json,
-                    req.pauseAtFrame,
-                    req.pauseFrame,
-                    req.pauseDurationMs,
-                    req.name,
-                )
-                presenterManager.setPresentingMode(Presenting.LOWER_THIRD)
-                presenterManager.setShowPresenterWindow(true)
-            }
-        }
-        val overlayEndClearsDisplay by rememberUpdatedState(appSettings.projectionSettings.overlayEndClearsDisplay)
-        LaunchedEffect(Unit) {
-            // Only while the lower third is still up: the sequence runs on its own clock, and by the
-            // time it ends the operator may have moved on.
-            LowerThirdSequencer.onClear.collect {
-                presenterManager.overlayFinished(Presenting.LOWER_THIRD, overlayEndClearsDisplay)
-            }
-        }
+        LowerThirdSequenceWiring()
         LaunchedEffect(Unit) {
             companionServer.onQADisplay.collect { question ->
                 if (question != null) {

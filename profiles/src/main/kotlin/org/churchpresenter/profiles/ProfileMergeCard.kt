@@ -209,9 +209,7 @@ internal fun ProfileMergeCard(
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                     StandardButton(
                         text = stringResource(Res.string.profile_merge_snap),
-                        onClick = {
-                            onMergeChange(OutputMerge(sideBySide(merge.tiles) { sizes[it]?.first }))
-                        },
+                        onClick = { onMergeChange(OutputMerge(sideBySide(merge.tiles) { sizes[it]?.first })) },
                         hierarchy = ButtonHierarchy.Secondary,
                         intent = ButtonIntent.Neutral,
                     )

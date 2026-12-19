@@ -134,14 +134,7 @@ internal fun PresenterWindows(
     val animationType by presenterManager.animationType
     val transitionDuration by presenterManager.transitionDuration
     val announcementText by presenterManager.announcementText
-    val clearAnnouncementOnFinish = {
-        presenterManager.setAnnouncementText("")
-        presenterManager.setDisplayedAnnouncementText("")
-        presenterManager.overlayFinished(
-            Presenting.ANNOUNCEMENTS,
-            appSettings.projectionSettings.overlayEndClearsDisplay,
-        )
-    }
+    val clearAnnouncementOnFinish = { finishAnnouncement(presenterManager, appSettings) }
 
     val proj = appSettings.projectionSettings
 

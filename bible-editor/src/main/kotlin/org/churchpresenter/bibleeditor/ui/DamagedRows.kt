@@ -93,25 +93,7 @@ internal fun DamagedRowCard(state: BibleEditorState, row: ChapterRow.Damaged) {
                 lineHeight = 22.sp,
                 color = colors.ink,
             )
-            if (present != null) {
-                Column(
-                    Modifier.fillMaxWidth().clip(DefaultAppShapes.m).background(colors.well)
-                    .padding(horizontal = 10.dp, vertical = 8.dp),
-                ) {
-                    Caption(
-                        stringResource(Res.string.bible_editor_damaged_existing, target),
-                        Modifier.padding(bottom = 3.dp),
-                        fontSize = type.micro.fontSize,
-                    )
-                    Text(
-                        present,
-                        fontFamily = ScriptureFamily,
-                        fontSize = type.label.fontSize,
-                        lineHeight = 19.sp,
-                        color = colors.dim,
-                    )
-                }
-            }
+            if (present != null) ExistingVerse(present, target)
             Row(Modifier.heightIn(min = 34.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     stringResource(Res.string.bible_editor_damaged_number),
@@ -191,6 +173,30 @@ private fun DismissedDamagedRow(state: BibleEditorState, row: ChapterRow.Damaged
             tone = ButtonTone.QUIET,
             height = 28.dp,
             fontSize = type.caption.fontSize,
+        )
+    }
+}
+
+/** What the file already has under the number the damaged row would take. */
+@Composable
+private fun ExistingVerse(present: String, target: Int) {
+    val colors = editorColors()
+    val type = AppTheme.typography
+    Column(
+        Modifier.fillMaxWidth().clip(DefaultAppShapes.m).background(colors.well)
+        .padding(horizontal = 10.dp, vertical = 8.dp),
+    ) {
+        Caption(
+            stringResource(Res.string.bible_editor_damaged_existing, target),
+            Modifier.padding(bottom = 3.dp),
+            fontSize = type.micro.fontSize,
+        )
+        Text(
+            present,
+            fontFamily = ScriptureFamily,
+            fontSize = type.label.fontSize,
+            lineHeight = 19.sp,
+            color = colors.dim,
         )
     }
 }

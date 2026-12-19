@@ -67,7 +67,6 @@ internal fun ScreenAssignmentCard(
     val updateProjection: ((ProjectionSettings) -> ProjectionSettings) -> Unit = { change ->
         onSettingsChange { s -> s.copy(projectionSettings = change(s.projectionSettings)) }
     }
-    val langDropdownWidth = OUTPUT_PROFILE_PICKER_WIDTH
 
 SettingsSection(title = stringResource(Res.string.screen_assignment)) {
     // Detected screens info + simulate stepper + Identify button
@@ -147,29 +146,7 @@ SettingsSection(title = stringResource(Res.string.screen_assignment)) {
                 }
             }
 
-            // Profile dropdown (fixed column) — the only thing left to choose per output: which
-            // profile it follows. Everything about how it looks and what it shows lives there now.
-            OutputProfilePicker(
-                profiles = proj.outputProfiles,
-                activeProfileId = assignment.activeProfileId,
-                mergedBy = proj.outputProfiles.mergingProfileOf(
-                    Constants.previewOutputKey(Constants.PREVIEW_OUTPUT_SCREEN, i),
-                    assignment.activeProfileId,
-                ),
-                // The first screen's is the one the helper's display tours point at; each has its own too.
-                modifier = Modifier.width(langDropdownWidth)
-                    .then(if (i == 0) Modifier.guideTarget(GuideTargets.SCREEN_PROFILE_PICKER) else Modifier)
-                    .guideTarget(GuideTargets.outputProfilePicker("screen", i)),
-                onPick = { pickedId ->
-                    updateProjection { it.withAssignment(i, assignment.copy(activeProfileId = pickedId)) }
-                },
-                // Only a row driving a monitor has one to mark unused.
-                onDontUse = assignment.targetScreenKey.takeIf { it.isNotEmpty() }?.let { key ->
-                    {
-                        updateProjection { it.withScreenUnused(key) }
-                    }
-                },
-            )
+            ScreenRowProfilePicker(proj, assignment, i, updateProjection)
 
             if (devWindowedFallback) {
                 SimulatedResolutionCell(assignment, simulated, resolutionCellWidth) { resized ->
@@ -278,3 +255,36 @@ private fun SimulatedResolutionCell(
 }
 
 private val SCREEN_ROW_PADDING = 6.dp
+
+/** Which profile the [i]-th screen follows. */
+@Composable
+private fun ScreenRowProfilePicker(
+    proj: ProjectionSettings,
+    assignment: ScreenAssignment,
+    i: Int,
+    updateProjection: ((ProjectionSettings) -> ProjectionSettings) -> Unit,
+) {
+    // Profile dropdown (fixed column) — the only thing left to choose per output: which
+    // profile it follows. Everything about how it looks and what it shows lives there now.
+    OutputProfilePicker(
+        profiles = proj.outputProfiles,
+        activeProfileId = assignment.activeProfileId,
+        mergedBy = proj.outputProfiles.mergingProfileOf(
+            Constants.previewOutputKey(Constants.PREVIEW_OUTPUT_SCREEN, i),
+            assignment.activeProfileId,
+        ),
+        // The first screen's is the one the helper's display tours point at; each has its own too.
+        modifier = Modifier.width(OUTPUT_PROFILE_PICKER_WIDTH)
+            .then(if (i == 0) Modifier.guideTarget(GuideTargets.SCREEN_PROFILE_PICKER) else Modifier)
+            .guideTarget(GuideTargets.outputProfilePicker("screen", i)),
+        onPick = { pickedId ->
+            updateProjection { it.withAssignment(i, assignment.copy(activeProfileId = pickedId)) }
+        },
+        // Only a row driving a monitor has one to mark unused.
+        onDontUse = assignment.targetScreenKey.takeIf { it.isNotEmpty() }?.let { key ->
+            {
+                updateProjection { it.withScreenUnused(key) }
+            }
+        },
+    )
+}

@@ -174,19 +174,7 @@ fun SceneCanvas(
             val fontScale =
                 if (drawn.canvasWidth > 0 && cw > 0) (cw / density.density) / drawn.canvasWidth.toFloat() else 1f
 
-            // Render sources in order (first = back, last = front)
-            drawn.sources.forEach { source ->
-                if (!source.visible) return@forEach
-                SceneSourceLayer(
-                    source = source,
-                    canvasPx = Size(cw, ch),
-                    fontScale = fontScale,
-                    isSelected = isInteractive && source.id == selectedSourceId,
-                    isInteractive = isInteractive,
-                    activeTool = activeTool,
-                    onSourceSelected = onSourceSelected,
-                )
-            }
+            SceneLayers(drawn, Size(cw, ch), fontScale, selectedSourceId, isInteractive, activeTool, onSourceSelected)
             // The selected layer's grip goes above them all, so a covered layer can still be moved.
             SelectedSourceGrip(
                 drawn.sources,
@@ -671,3 +659,28 @@ internal fun RotateHandle(
 private fun solidHex(hex: String): String = "#%06X".format(parseHexColor(hex).toArgb() and RGB_MASK)
 
 private const val RGB_MASK = 0xFFFFFF
+
+/** Every visible source, in order: first at the back, last at the front. */
+@Composable
+private fun SceneLayers(
+    drawn: Scene,
+    canvasPx: Size,
+    fontScale: Float,
+    selectedSourceId: String?,
+    isInteractive: Boolean,
+    activeTool: String,
+    onSourceSelected: (String?) -> Unit,
+) {
+    drawn.sources.forEach { source ->
+        if (!source.visible) return@forEach
+        SceneSourceLayer(
+            source = source,
+            canvasPx = canvasPx,
+            fontScale = fontScale,
+            isSelected = isInteractive && source.id == selectedSourceId,
+            isInteractive = isInteractive,
+            activeTool = activeTool,
+            onSourceSelected = onSourceSelected,
+        )
+    }
+}

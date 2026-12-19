@@ -56,10 +56,6 @@ import org.churchpresenter.strings.generated.resources.canvas_qr_type_text
 import org.churchpresenter.strings.generated.resources.canvas_qr_type_url
 import org.churchpresenter.strings.generated.resources.canvas_qr_type_vcard
 import org.churchpresenter.strings.generated.resources.canvas_qr_type_wifi
-import org.churchpresenter.strings.generated.resources.canvas_qr_wifi_encryption
-import org.churchpresenter.strings.generated.resources.canvas_qr_wifi_hidden
-import org.churchpresenter.strings.generated.resources.canvas_qr_wifi_password
-import org.churchpresenter.strings.generated.resources.canvas_qr_wifi_ssid
 import org.churchpresenter.strings.generated.resources.canvas_shape_fill_color
 import org.churchpresenter.strings.generated.resources.canvas_shape_show_stroke
 import org.churchpresenter.strings.generated.resources.canvas_shape_stroke_color
@@ -517,24 +513,7 @@ internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (Scene
     )
 
     if (source.contentType == "wifi") {
-        PropertyTextField(stringResource(Res.string.canvas_qr_wifi_ssid), source.wifiSsid) { v ->
-            onUpdate(source.copy(wifiSsid = v))
-        }
-        PropertyTextField(stringResource(Res.string.canvas_qr_wifi_password), source.wifiPassword) { v ->
-            onUpdate(source.copy(wifiPassword = v))
-        }
-        Dropdown(
-            entries = listOf("WPA", "WPA2", "WPA3", "WEP", "None").map { MenuEntry.Item(key = it, label = it) },
-            selectedKey = source.wifiEncryption,
-            onSelect = { onUpdate(source.copy(wifiEncryption = it)) },
-            modifier = Modifier.fillMaxWidth(),
-            label = stringResource(Res.string.canvas_qr_wifi_encryption),
-        )
-        LabeledCheckbox(
-            checked = source.wifiHidden,
-            onCheckedChange = { onUpdate(source.copy(wifiHidden = it)) },
-            label = stringResource(Res.string.canvas_qr_wifi_hidden),
-        )
+        QRCodeWifiFields(source, onUpdate)
     } else {
         PropertyTextField(stringResource(Res.string.canvas_qr_content), source.content) { v ->
             onUpdate(source.copy(content = v))

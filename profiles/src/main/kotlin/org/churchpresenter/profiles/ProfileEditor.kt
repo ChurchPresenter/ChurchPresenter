@@ -90,16 +90,7 @@ internal fun ProfileEditor(
     val songTargets = rememberSongTargets(profile.id, element) { pickedElement = it }
 
     val resolved = remember(settings, profile) { settings.resolvedFor(profile) }
-    val onDraftSettingsChange: ((AppSettings) -> AppSettings) -> Unit = { transform ->
-        val updated = transform(resolved)
-        onProfileChange(profile.withStylingFrom(updated))
-        // Anything the page touched outside the profile-owned fields is genuinely global and goes to
-        // the real document -- as a delta, never as a snapshot: `resolved` is stale the instant
-        // `onProfileChange` above has run, so handing any of it back wholesale reverts that write.
-        if (updated.stockPhotoSettings != resolved.stockPhotoSettings) {
-            onSettingsChange { real -> real.copy(stockPhotoSettings = updated.stockPhotoSettings) }
-        }
-    }
+    val onDraftSettingsChange = draftSettingsChange(resolved, profile, onProfileChange, onSettingsChange)
     val searchIndex = profileSearchIndex(profile)
     val detail = if (settings.profilesAdvanced) SettingsDetail.ADVANCED else SettingsDetail.BASIC
     val scope = if (profile.isLowerThird) OutputStyleScope.LOWER_THIRD else OutputStyleScope.FULL_SCREEN

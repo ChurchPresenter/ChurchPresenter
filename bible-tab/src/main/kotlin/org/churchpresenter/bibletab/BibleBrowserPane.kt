@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -227,22 +228,7 @@ internal fun ColumnScope.BibleBrowserPane(
                 footer()
             }
 
-            if (isSplitActive) {
-                // Split mode leaves the verse card narrow, so the header gets a row of its own
-                // spanning the chapters, the verses and the live pane, without the Verse label.
-                Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
-                    Box(modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).bibleListCard()) {
-                        verseHeader(false)
-                    }
-                    Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                        chapterCard()
-                        Column(modifier = Modifier.weight(1f).fillMaxHeight()) { verseArea() }
-                    }
-                }
-            } else {
-                chapterCard()
-                Column(modifier = Modifier.weight(1f).fillMaxHeight()) { verseArea() }
-            }
+            VersePaneLayout(isSplitActive, verseHeader, chapterCard, verseArea)
         }
 }
 
@@ -556,4 +542,30 @@ private fun maxSplitWidthPx(
     val crossRefReserve = if (crossRefsDocked) crossRefWidthPx + with(density) { 8.dp.toPx() } else 0f
     val verseCardMinPx = with(density) { (100.dp + 6.dp).toPx() }
     return (availablePx - crossRefReserve - verseCardMinPx).coerceAtLeast(0f)
+}
+
+/** The chapters beside the verses; split, the verse header gets a row of its own above them. */
+@Composable
+private fun RowScope.VersePaneLayout(
+    isSplitActive: Boolean,
+    verseHeader: @Composable (showLabel: Boolean) -> Unit,
+    chapterCard: @Composable () -> Unit,
+    verseArea: @Composable ColumnScope.() -> Unit,
+) {
+    if (isSplitActive) {
+        // Split mode leaves the verse card narrow, so the header gets a row of its own
+        // spanning the chapters, the verses and the live pane, without the Verse label.
+        Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
+            Box(modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).bibleListCard()) {
+                verseHeader(false)
+            }
+            Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                chapterCard()
+                Column(modifier = Modifier.weight(1f).fillMaxHeight()) { verseArea() }
+            }
+        }
+    } else {
+        chapterCard()
+        Column(modifier = Modifier.weight(1f).fillMaxHeight()) { verseArea() }
+    }
 }
