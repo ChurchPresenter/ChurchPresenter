@@ -10,11 +10,17 @@ import kotlin.test.assertEquals
 class ServiceMoveTest {
 
     private fun song(id: String) = ScheduleItem.SongItem(
-        id = id, songNumber = 1, title = "Song", songbook = "", songId = "",
+        id = id,
+        songNumber = 1,
+        title = "Song",
+        songbook = "",
+        songId = "",
     )
 
     private fun cue(id: String, absoluteTime: String) = ScheduleItem.CueItem(
-        id = id, action = CueAction.BLANK, absoluteTime = absoluteTime,
+        id = id,
+        action = CueAction.BLANK,
+        absoluteTime = absoluteTime,
     )
 
     private fun service(start: String, items: List<ScheduleItem>, timing: Map<String, RowTiming>) =

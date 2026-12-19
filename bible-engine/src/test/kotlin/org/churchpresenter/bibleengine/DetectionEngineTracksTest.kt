@@ -36,7 +36,11 @@ class DetectionEngineTracksTest {
     }
 
     private val eng = translation(
-        "ENG_KJV", "KJV", "ENG", Script.LATIN, "John",
+        "ENG_KJV",
+        "KJV",
+        "ENG",
+        Script.LATIN,
+        "John",
         mapOf(
             16 to "For God so loved the world that he gave his only begotten Son",
             17 to "For God sent not his Son into the world to condemn the world",
@@ -44,7 +48,11 @@ class DetectionEngineTracksTest {
     )
 
     private val rus = translation(
-        "RUS_RST", "RST", "RUS", Script.CYRILLIC, "Иоанна",
+        "RUS_RST",
+        "RST",
+        "RUS",
+        Script.CYRILLIC,
+        "Иоанна",
         mapOf(
             16 to "Ибо так возлюбил Бог мир что отдал Сына Своего Единородного",
             17 to "Ибо не послал Бог Сына Своего в мир чтобы судить мир",
@@ -127,7 +135,8 @@ class DetectionEngineTracksTest {
 
         val event = assertNotNull(
             engine(eng).processTranscription(
-                "live", "for God so loved the world that he gave his only begotten son",
+                "live",
+                "for God so loved the world that he gave his only begotten son",
             ).firstOrNull(),
         )
 
@@ -154,7 +163,8 @@ class DetectionEngineTracksTest {
         e.processTranscription("live", "turn with me to John chapter 3")
 
         val events: List<ScriptureEvent> = e.processTranscription(
-            "live", "for God sent not his Son into the world to condemn the world",
+            "live",
+            "for God sent not his Son into the world to condemn the world",
         )
 
         assertTrue(events.isNotEmpty(), "expected the chapter-scope scan to find the verse")

@@ -75,10 +75,17 @@ class BackgroundCameraPickerRowTest {
     @Test
     fun `a DeckLink card whose driver lists no inputs or modes offers neither`() {
         val card = CameraDevice(
-            "UltraStudio", "decklink://0", "DeckLink: UltraStudio", isDeckLink = true, deckLinkIndex = 0,
+            "UltraStudio",
+            "decklink://0",
+            "DeckLink: UltraStudio",
+            isDeckLink = true,
+            deckLinkIndex = 0,
         )
         val saved = CameraDeviceRef(
-            devicePath = card.path, deviceName = card.name, isDeckLink = true, deckLinkIndex = 0,
+            devicePath = card.path,
+            deviceName = card.name,
+            isDeckLink = true,
+            deckLinkIndex = 0,
         )
         row(BackgroundConfig(camera = saved), machine = CameraHost(listOf(card), ffmpegAvailable = true)) { _ ->
             onAllNodesWithText("DeckLink: UltraStudio").onLast().assertExists()

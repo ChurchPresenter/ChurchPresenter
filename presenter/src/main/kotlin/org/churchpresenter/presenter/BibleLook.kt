@@ -414,7 +414,8 @@ internal fun BibleLook.rememberBibleFonts(): BibleFonts {
 internal fun BibleLook.rememberBibleColors(isKey: Boolean): BibleColors {
     // Resolve colors — key mode forces white for a proper key signal
     val primaryBibleTextColor = remember(
-        if (isLowerThird) t0.lowerThirdTextColor else t0.textColor, isKey,
+        if (isLowerThird) t0.lowerThirdTextColor else t0.textColor,
+        isKey,
     ) {
         if (isKey) {
             Color.White
@@ -423,7 +424,8 @@ internal fun BibleLook.rememberBibleColors(isKey: Boolean): BibleColors {
         }
     }
     val primaryBibleReferenceTextColor = remember(
-        if (isLowerThird) t0.lowerThirdReferenceColor else t0.referenceColor, isKey,
+        if (isLowerThird) t0.lowerThirdReferenceColor else t0.referenceColor,
+        isKey,
     ) {
         if (isKey) {
             Color.White
@@ -432,7 +434,8 @@ internal fun BibleLook.rememberBibleColors(isKey: Boolean): BibleColors {
         }
     }
     val secondaryBibleTextColor = remember(
-        if (isLowerThird) t1.lowerThirdTextColor else t1.textColor, isKey,
+        if (isLowerThird) t1.lowerThirdTextColor else t1.textColor,
+        isKey,
     ) {
         if (isKey) {
             Color.White
@@ -441,7 +444,8 @@ internal fun BibleLook.rememberBibleColors(isKey: Boolean): BibleColors {
         }
     }
     val secondaryBibleReferenceTextColor = remember(
-        if (isLowerThird) t1.lowerThirdReferenceColor else t1.referenceColor, isKey,
+        if (isLowerThird) t1.lowerThirdReferenceColor else t1.referenceColor,
+        isKey,
     ) {
         if (isKey) {
             Color.White

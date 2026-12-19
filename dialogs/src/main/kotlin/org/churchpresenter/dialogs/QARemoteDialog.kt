@@ -251,8 +251,13 @@ internal fun QARemoteContent(
 
                         TunnelUnprotectedWarning(apiKeyEnabled, apiKey)
                         QaTunnelControls(
-                            tunnelStatus, tunnelUrl, serverUrl, qaDisplayUrl,
-                            onQaDisplayUrlChanged, onStartTunnel, onStopTunnel,
+                            tunnelStatus,
+                            tunnelUrl,
+                            serverUrl,
+                            qaDisplayUrl,
+                            onQaDisplayUrlChanged,
+                            onStartTunnel,
+                            onStopTunnel,
                         )
 
                         Spacer(Modifier.height(16.dp))
@@ -338,7 +343,11 @@ private fun QaTunnelControls(
             TunnelBusyRow(stringResource(Res.string.qa_starting_tunnel))
         }
         is TunnelStatus.Connected -> QaPublicToggle(
-            tunnelUrl, serverUrl, qaDisplayUrl, onQaDisplayUrlChanged, onStopTunnel,
+            tunnelUrl,
+            serverUrl,
+            qaDisplayUrl,
+            onQaDisplayUrlChanged,
+            onStopTunnel,
         )
         is TunnelStatus.Error -> {
             Text(

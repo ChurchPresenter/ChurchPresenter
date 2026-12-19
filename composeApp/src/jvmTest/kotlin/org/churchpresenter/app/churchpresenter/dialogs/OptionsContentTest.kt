@@ -120,8 +120,14 @@ class OptionsContentTest {
     @Test
     fun `every settings tab is shown without an OBS connection`() = dialog {
         listOf(
-            "System", "Bible", "Profiles", "Background", "Projection",
-            "Server", "ATEM", "Companion Satellite",
+            "System",
+            "Bible",
+            "Profiles",
+            "Background",
+            "Projection",
+            "Server",
+            "ATEM",
+            "Companion Satellite",
         ).forEach { tab(it).assertExists() }
         onNodeWithText("OBS").assertDoesNotExist()
     }
@@ -236,7 +242,11 @@ class OptionsContentTest {
     @Test
     fun `every tab renders its own settings content when selected`() = dialog {
         listOf(
-            "System", "Background", "Projection", "Server", "ATEM",
+            "System",
+            "Background",
+            "Projection",
+            "Server",
+            "ATEM",
         ).forEach { label ->
             onNode(hasText(label) and hasClickAction()).performClick()
             onNode(hasText(label) and hasClickAction()).assertIsSelected()

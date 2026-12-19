@@ -30,8 +30,10 @@ class BibleLottieBandTextTest {
     fun `a ticker carries each slot's reference at the head of its own line and empties the reference layer`() {
         val texts = tickerTexts(
             mapOf(
-                "Text1" to verse, "Reference1" to "Genesis 1:1",
-                "Text2" to "The LORD is my shepherd", "Reference2" to "Psalm 23:1",
+                "Text1" to verse,
+                "Reference1" to "Genesis 1:1",
+                "Text2" to "The LORD is my shepherd",
+                "Reference2" to "Psalm 23:1",
                 "Logo" to "Church",
             ),
         )

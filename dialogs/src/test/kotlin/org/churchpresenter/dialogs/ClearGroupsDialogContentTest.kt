@@ -53,7 +53,11 @@ class ClearGroupsDialogContentTest {
             MaterialTheme {
                 Column {
                     ClearLayersMenuItems(
-                        listOf(text), onAir, { seen.cleared += it }, { seen.cleared += it }, CLEARABLE_LAYERS,
+                        listOf(text),
+                        onAir,
+                        { seen.cleared += it },
+                        { seen.cleared += it },
+                        CLEARABLE_LAYERS,
                     ) {
                         seen.edits++
                     }

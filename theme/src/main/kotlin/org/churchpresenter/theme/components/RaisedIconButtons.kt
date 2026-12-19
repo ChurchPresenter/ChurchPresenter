@@ -57,7 +57,12 @@ fun KeyIconButton(
         !enabled && filled -> Modifier.flatDisabled(shape, palette)
         !enabled -> Modifier.clip(shape)
         filled -> Modifier.raised(
-            shape, palette.tinted(colors.containerColor, colors.contentColor), palette, pressed, hovered, lift = 2.dp,
+            shape,
+            palette.tinted(colors.containerColor, colors.contentColor),
+            palette,
+            pressed,
+            hovered,
+            lift = 2.dp,
         )
         hovered || pressed -> Modifier.raised(shape, palette.key, palette, pressed = pressed, lift = 2.dp)
         else -> Modifier.clip(shape)

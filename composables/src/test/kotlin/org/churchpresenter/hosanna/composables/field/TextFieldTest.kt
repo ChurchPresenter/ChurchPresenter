@@ -91,8 +91,11 @@ class TextFieldTest {
         setContent {
             HosannaSurface {
                 TextField(
-                    value, { value = it }, Modifier.width(240.dp),
-                    leadingIcon = testIcon(), clearContentDescription = "Clear search",
+                    value,
+                    { value = it },
+                    Modifier.width(240.dp),
+                    leadingIcon = testIcon(),
+                    clearContentDescription = "Clear search",
                 )
             }
         }
@@ -115,8 +118,13 @@ class TextFieldTest {
         setContent {
             HosannaSurface {
                 TextField(
-                    "Too long name", {}, Modifier.width(240.dp),
-                    helper = "Short name", error = error, maxLength = 10, suffix = "px",
+                    "Too long name",
+                    {},
+                    Modifier.width(240.dp),
+                    helper = "Short name",
+                    error = error,
+                    maxLength = 10,
+                    suffix = "px",
                 )
             }
         }

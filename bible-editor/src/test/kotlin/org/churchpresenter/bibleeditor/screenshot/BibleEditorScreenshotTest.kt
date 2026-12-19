@@ -80,7 +80,8 @@ class BibleEditorScreenshotTest {
         shoot(
             "chapter_checking",
             Shot(
-                history = emptyList(), io = { GateDispatcher(allowed = 2) },
+                history = emptyList(),
+                io = { GateDispatcher(allowed = 2) },
             openMatthew17 = false,
             ),
         ) {
@@ -106,7 +107,8 @@ class BibleEditorScreenshotTest {
         shoot(
             "gap_at_chapter_end",
             Shot(
-                history = emptyList(), rst = EditorFixture.rstShortMark(),
+                history = emptyList(),
+                rst = EditorFixture.rstShortMark(),
             openMatthew17 = false,
             ),
         ) {

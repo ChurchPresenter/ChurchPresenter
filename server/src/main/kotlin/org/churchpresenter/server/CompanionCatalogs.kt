@@ -114,14 +114,18 @@ internal fun buildBibleCatalog(bible: Bible, translation: String): BibleCatalogR
         }
         bookDtos.add(
             BibleBookDto(
-                bookId = bookId, bookName = bookName,
-            chapterTotal = chapterCount, chapters = chapterDtos,
+                bookId = bookId,
+                bookName = bookName,
+            chapterTotal = chapterCount,
+                chapters = chapterDtos,
             ),
         )
     }
     return BibleCatalogResponse(
-        translation = translation, books = bookDtos,
-        bookTotal = bookDtos.size, verseTotal = totalVerses,
+        translation = translation,
+        books = bookDtos,
+        bookTotal = bookDtos.size,
+        verseTotal = totalVerses,
     )
 }
 
@@ -138,8 +142,11 @@ internal fun buildPresentationCatalog(
         )
     }
     val dto = PresentationDto(
-        id = id, fileName = fileName, fileType = fileType,
-        slideTotal = slideCount, slides = slides,
+        id = id,
+        fileName = fileName,
+        fileType = fileType,
+        slideTotal = slideCount,
+        slides = slides,
     )
     return PresentationCatalogResponse(presentations = listOf(dto), total = 1)
 }

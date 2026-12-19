@@ -237,10 +237,12 @@ class SongBackgroundFormatTest {
     @Test
     fun `an opacity out of range is clamped, and a non-numeric one falls back to full`() {
         val over = songBackgroundFrom(
-            mapOf("background" to "color", "background-opacity" to "180"), SONG_BACKGROUND_PREFIX,
+            mapOf("background" to "color", "background-opacity" to "180"),
+            SONG_BACKGROUND_PREFIX,
         )
         val junk = songBackgroundFrom(
-            mapOf("background" to "color", "background-opacity" to "half"), SONG_BACKGROUND_PREFIX,
+            mapOf("background" to "color", "background-opacity" to "half"),
+            SONG_BACKGROUND_PREFIX,
         )
 
         assertEquals(SONG_BACKGROUND_FULL_OPACITY, over.opacity)
@@ -419,7 +421,11 @@ class SongBackgroundFormatTest {
     @Test
     fun `the header and a section directive are written in one vocabulary`() {
         val background = SongBackground(
-            type = SongBackgroundType.GRADIENT, color = "#131a3a", colorEnd = "#3a2352", dim = 25, blur = 3,
+            type = SongBackgroundType.GRADIENT,
+            color = "#131a3a",
+            colorEnd = "#3a2352",
+            dim = 25,
+            blur = 3,
             opacity = 80,
         )
 

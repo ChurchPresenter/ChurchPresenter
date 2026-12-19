@@ -139,7 +139,10 @@ class LivePreviewPanelTest {
         // place it is looked at would be a rename that never arrived.
         val screen = ScreenAssignment(
             targetDisplay = 1,
-            targetBoundsX = 1920, targetBoundsY = 0, targetBoundsW = 1280, targetBoundsH = 720,
+            targetBoundsX = 1920,
+            targetBoundsY = 0,
+            targetBoundsW = 1280,
+            targetBoundsH = 720,
         )
         val settings = AppSettings(
             projectionSettings = ProjectionSettings(screenAssignments = listOf(screen))
@@ -158,7 +161,10 @@ class LivePreviewPanelTest {
     fun `an unnamed monitor keeps its numbered label`() = runComposeUiTest {
         val screen = ScreenAssignment(
             targetDisplay = 1,
-            targetBoundsX = 1920, targetBoundsY = 0, targetBoundsW = 1280, targetBoundsH = 720,
+            targetBoundsX = 1920,
+            targetBoundsY = 0,
+            targetBoundsW = 1280,
+            targetBoundsH = 720,
         )
         val settings = AppSettings(
             projectionSettings = ProjectionSettings(screenAssignments = listOf(screen))
@@ -678,7 +684,10 @@ class LivePreviewPanelTest {
         // that corner is gone and a stack of rows reading "Full Screen" could not be told apart.
         val screen = ScreenAssignment(
             targetDisplay = 1,
-            targetBoundsX = 1920, targetBoundsY = 0, targetBoundsW = 1280, targetBoundsH = 720,
+            targetBoundsX = 1920,
+            targetBoundsY = 0,
+            targetBoundsW = 1280,
+            targetBoundsH = 720,
         )
         val settings = AppSettings(
             projectionSettings = ProjectionSettings(screenAssignments = listOf(screen))

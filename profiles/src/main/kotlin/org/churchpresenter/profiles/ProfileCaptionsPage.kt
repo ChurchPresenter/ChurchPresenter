@@ -316,8 +316,14 @@ private fun ShowSpeedRow(stt: STTSettings, update: ((STTSettings) -> STTSettings
 private val CAPTION_MARGIN_PATHS = listOf("marginTop", "marginBottom", "marginLeft", "marginRight").map { "$STT.$it" }
 
 private val CAPTION_TEXT_PATHS = listOf(
-    "translationTextColor", "translationFontSize", "translationBold", "translationItalic",
-    "transcriptAllCaps", "translationAllCaps", "letterSpacing", "wordSpacing",
+    "translationTextColor",
+    "translationFontSize",
+    "translationBold",
+    "translationItalic",
+    "transcriptAllCaps",
+    "translationAllCaps",
+    "letterSpacing",
+    "wordSpacing",
 ).map { "$STT.$it" }
 
 private val TRANSLATION_SIZE_RANGE = 0..200

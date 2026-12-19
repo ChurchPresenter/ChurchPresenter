@@ -40,21 +40,33 @@ internal enum class DictionaryPart(val showField: String, val names: DictionaryF
     WORD(
         "showWord",
         DictionaryFieldNames(
-            color = "wordColor", size = "wordFontSize", font = "wordFontType", bold = "wordBold",
-            italic = "wordItalic", shadow = "wordShadow", backdrop = "wordBackdrop", outline = "wordOutline",
+            color = "wordColor",
+            size = "wordFontSize",
+            font = "wordFontType",
+            bold = "wordBold",
+            italic = "wordItalic",
+            shadow = "wordShadow",
+            backdrop = "wordBackdrop",
+            outline = "wordOutline",
         ),
     ),
     REFERENCE(
         "showReference",
         DictionaryFieldNames(
-            color = "referenceColor", size = "referenceFontSize", font = "referenceFontType",
-            shadow = "referenceShadow", backdrop = "referenceBackdrop", outline = "referenceOutline",
+            color = "referenceColor",
+            size = "referenceFontSize",
+            font = "referenceFontType",
+            shadow = "referenceShadow",
+            backdrop = "referenceBackdrop",
+            outline = "referenceOutline",
         ),
     ),
     DEFINITION(
         "showDefinition",
         DictionaryFieldNames(
-            color = "definitionColor", size = "definitionFontSize", backdrop = "definitionBackdrop",
+            color = "definitionColor",
+            size = "definitionFontSize",
+            backdrop = "definitionBackdrop",
             outline = "definitionOutline",
         ),
     ),
@@ -99,8 +111,11 @@ internal enum class DictionaryPart(val showField: String, val names: DictionaryF
             shadowOpacity = ds.referenceShadowOpacity, backdrop = ds.referenceBackdrop, outline = ds.referenceOutline,
         )
         DEFINITION -> DictionaryLook(
-            names, ds.definitionColor, ds.definitionFontSize,
-            backdrop = ds.definitionBackdrop, outline = ds.definitionOutline,
+            names,
+            ds.definitionColor,
+            ds.definitionFontSize,
+            backdrop = ds.definitionBackdrop,
+            outline = ds.definitionOutline,
         )
         KJV_USAGE -> DictionaryLook(names, ds.kjvUsageColor, ds.kjvUsageFontSize)
     }
@@ -121,7 +136,8 @@ internal enum class DictionaryPart(val showField: String, val names: DictionaryF
             referenceOutline = l.outline ?: ds.referenceOutline,
         )
         DEFINITION -> ds.copy(
-            definitionColor = l.color, definitionFontSize = l.fontSize,
+            definitionColor = l.color,
+            definitionFontSize = l.fontSize,
             definitionBackdrop = l.backdrop ?: ds.definitionBackdrop,
             definitionOutline = l.outline ?: ds.definitionOutline,
         )

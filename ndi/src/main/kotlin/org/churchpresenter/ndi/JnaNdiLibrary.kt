@@ -103,7 +103,11 @@ internal open class NdiSourceStruct : Structure {
 /** `NDIlib_recv_create_v3_t`. Field order is the ABI and must not be reordered. */
 @Suppress("VariableNaming") // Field names are matched to the C struct by JNA and are the ABI.
 @Structure.FieldOrder(
-    "source_to_connect_to", "color_format", "bandwidth", "allow_video_fields", "p_ndi_recv_name",
+    "source_to_connect_to",
+    "color_format",
+    "bandwidth",
+    "allow_video_fields",
+    "p_ndi_recv_name",
 )
 internal open class NdiRecvCreateStruct : Structure() {
     /** By value, inline in this struct — not a pointer to one. JNA nests a Structure field so. */
@@ -387,7 +391,12 @@ class JnaNdiLibrary internal constructor(private val lib: NdiLibC) : NdiLibrary 
             }
         }
         return NdiVideoFrame(
-            target, native.xres, native.yres, format, native.frame_rate_N, native.frame_rate_D,
+            target,
+            native.xres,
+            native.yres,
+            format,
+            native.frame_rate_N,
+            native.frame_rate_D,
         )
     }
 

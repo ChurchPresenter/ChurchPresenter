@@ -16,12 +16,22 @@ class TextEffectTogglesScreenshotTest {
     private fun Pair(checked: Boolean, enabled: Boolean = true) {
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             TextOutlineToggle(
-                checked, {}, {}, "Outline", "Outline options",
-                color = AppTheme.colors.star, enabled = enabled,
+                checked,
+                {},
+                {},
+                "Outline",
+                "Outline options",
+                color = AppTheme.colors.star,
+                enabled = enabled,
             )
             TextBackingToggle(
-                checked, {}, {}, "Backing", "Backing options",
-                color = AppTheme.colors.star, enabled = enabled,
+                checked,
+                {},
+                {},
+                "Backing",
+                "Backing options",
+                color = AppTheme.colors.star,
+                enabled = enabled,
             )
         }
     }

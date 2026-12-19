@@ -23,7 +23,8 @@ class BibleViewModelParallelTranslationTest {
         dir = Files.createTempDirectory("cp-bible-parallel").toFile()
         SpbFixture.spbFile(dir, name = "test.spb")
         SpbFixture.spbFile(
-            dir, name = "second.spb",
+            dir,
+            name = "second.spb",
             content = SpbFixture.buildContent(
                 title = "Second Bible",
                 books = listOf(SpbFixture.Book(1, "Genesis", 2), SpbFixture.Book(43, "John", 1)),

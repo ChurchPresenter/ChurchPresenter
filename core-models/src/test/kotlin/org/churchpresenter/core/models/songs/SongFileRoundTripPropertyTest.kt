@@ -63,7 +63,12 @@ class SongFileRoundTripPropertyTest {
     }.orNull()
 
     private val song = Arb.bind(
-        title, lyrics, credit, credit, credit, translation,
+        title,
+        lyrics,
+        credit,
+        credit,
+        credit,
+        translation,
     ) { t, l, author, composer, ccli, second ->
         SongItem(
             number = "",

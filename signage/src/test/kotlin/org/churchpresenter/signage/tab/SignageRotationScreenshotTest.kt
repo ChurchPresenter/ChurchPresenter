@@ -63,13 +63,21 @@ class SignageRotationScreenshotTest {
     )
     private val screen = PairedScreen("p", "Lobby", "h", Platform.LINUX_ARM64, "26.0.32", 1920, 1080, 0)
     private val status = PlayerMessage.Status(
-        showingPlaylistId = "folder:", cec = CecState.WORKING,
-        cpuPercent = 23, memoryPercent = 61, temperatureC = 54.5, uptimeSeconds = 270_000,
+        showingPlaylistId = "folder:",
+        cec = CecState.WORKING,
+        cpuPercent = 23,
+        memoryPercent = 61,
+        temperatureC = 54.5,
+        uptimeSeconds = 270_000,
     )
     private val link =
         ScreenLink(
-            "192.168.2.78", 0, "v", session = 1,
-            features = listOf(Features.WEB, Features.WEB_TEST), status = status,
+            "192.168.2.78",
+            0,
+            "v",
+            session = 1,
+            features = listOf(Features.WEB, Features.WEB_TEST),
+            status = status,
         )
 
     @Composable
@@ -103,7 +111,11 @@ class SignageRotationScreenshotTest {
         ScreenSettingsDialog(
             subtitle = "Lobby · Raspberry Pi",
             initial = ScreenSettingsInput(
-                "Lobby", Orientation.PORTRAIT, hasPin = true, touchPlaylists = pages, canTv = true,
+                "Lobby",
+                Orientation.PORTRAIT,
+                hasPin = true,
+                touchPlaylists = pages,
+                canTv = true,
             ),
             onSave = {},
             onAsk = {},
@@ -117,7 +129,10 @@ class SignageRotationScreenshotTest {
                 )
                 HealthGrid(
                     PlayerMessage.Status(
-                        cpuPercent = 23, memoryPercent = 92, temperatureC = 52.0, uptimeSeconds = 3 * 86_400L,
+                        cpuPercent = 23,
+                        memoryPercent = 92,
+                        temperatureC = 52.0,
+                        uptimeSeconds = 3 * 86_400L,
                     ),
                 )
             },

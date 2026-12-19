@@ -86,7 +86,10 @@ private fun AppRootState.readyScheduleRow(item: ScheduleItem): ActionOutcome {
         is ScheduleItem.PictureItem, is ScheduleItem.PresentationItem, is ScheduleItem.MediaItem -> {
             coroutineScope.launch {
                 emitRemoteTabSelection(
-                    item, remoteSelectSongFlow, remoteSelectPictureFlow, remoteSelectPresentationFlow,
+                    item,
+                    remoteSelectSongFlow,
+                    remoteSelectPictureFlow,
+                    remoteSelectPresentationFlow,
                     remoteSelectMediaFlow,
                 )
             }

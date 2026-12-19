@@ -259,22 +259,36 @@ class RemoteEventDialogScreenshotTest {
         const val QUESTION = "How do I join a small group?"
 
         val SONG = ScheduleItem.SongItem(
-            id = "s1", songNumber = 42, title = "Amazing Grace", songbook = "Hymnal",
+            id = "s1",
+            songNumber = 42,
+            title = "Amazing Grace",
+            songbook = "Hymnal",
         )
         val VERSE = ScheduleItem.BibleVerseItem(
-            id = "b1", bookName = "Psalms", chapter = 23, verseNumber = 1,
-            verseText = "The LORD is my shepherd; I shall not want.", verseRange = "1-3",
+            id = "b1",
+            bookName = "Psalms",
+            chapter = 23,
+            verseNumber = 1,
+            verseText = "The LORD is my shepherd; I shall not want.",
+            verseRange = "1-3",
         )
         val PRESENTATION = ScheduleItem.PresentationItem(
-            id = "p1", filePath = "/decks/Sermon.pptx", fileName = "Sermon.pptx",
-            slideCount = 6, fileType = "pptx",
+            id = "p1",
+            filePath = "/decks/Sermon.pptx",
+            fileName = "Sermon.pptx",
+            slideCount = 6,
+            fileType = "pptx",
         )
         val PICTURES = ScheduleItem.PictureItem(
-            id = "i1", folderPath = "/photos/Sunday Service", folderName = "Sunday Service",
+            id = "i1",
+            folderPath = "/photos/Sunday Service",
+            folderName = "Sunday Service",
             imageCount = 12,
         )
         val MEDIA = ScheduleItem.MediaItem(
-            id = "m1", mediaUrl = "/media/Welcome Loop.mp4", mediaTitle = "Welcome Loop",
+            id = "m1",
+            mediaUrl = "/media/Welcome Loop.mp4",
+            mediaTitle = "Welcome Loop",
             mediaType = "local",
         )
     }

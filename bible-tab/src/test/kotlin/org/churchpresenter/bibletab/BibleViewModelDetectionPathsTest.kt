@@ -132,8 +132,14 @@ class BibleViewModelDetectionPathsTest {
     fun `a code the module lacks falls back to what the engine sent`() {
         vm.onEngineScripture(
             EngineScripture(
-            bookId = 43, chapter = 3, verseStart = 17, verseEnd = null, verseText = "spoken",
-            matchType = "chapter-history", canonicalCodeStart = "B043C009V009", canonicalCodeEnd = "B043C009V010",
+            bookId = 43,
+                chapter = 3,
+                verseStart = 17,
+                verseEnd = null,
+                verseText = "spoken",
+            matchType = "chapter-history",
+                canonicalCodeStart = "B043C009V009",
+                canonicalCodeEnd = "B043C009V010",
         ),
         )
         val top = vm.detectedReferences.value.single()

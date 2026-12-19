@@ -18,8 +18,11 @@ class IconsTest {
     @Test
     fun `each topic has its own icon, anything else a bulb`() {
         val topics = listOf(
-            SuggestionIds.SCHEDULE_EMPTY, SuggestionIds.SONGS_EMPTY, SuggestionIds.BIBLE_NONE,
-            SuggestionIds.NO_AUDIENCE, SuggestionIds.OUTPUTS_HIDDEN,
+            SuggestionIds.SCHEDULE_EMPTY,
+            SuggestionIds.SONGS_EMPTY,
+            SuggestionIds.BIBLE_NONE,
+            SuggestionIds.NO_AUDIENCE,
+            SuggestionIds.OUTPUTS_HIDDEN,
         ).map(::topicIcon)
         assertEquals(topics.size, topics.toSet().size)
         topics.forEach { assertNotEquals(topicIcon(null), it) }

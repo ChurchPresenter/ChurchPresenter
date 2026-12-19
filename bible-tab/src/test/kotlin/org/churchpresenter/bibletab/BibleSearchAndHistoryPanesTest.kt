@@ -126,9 +126,13 @@ class BibleSearchAndHistoryPanesTest {
             MaterialTheme {
                 Box(Modifier.size(500.dp, 400.dp)) {
                     BibleHistoryPanel(
-                        entries = entries, expanded = expanded, selectedIndex = 1,
-                        onToggleExpanded = { events += "toggle" }, onClear = { events += "clear" },
-                        onEntryClick = { events += "click $it" }, onEntryDoubleClick = { events += "double $it" },
+                        entries = entries,
+                        expanded = expanded,
+                        selectedIndex = 1,
+                        onToggleExpanded = { events += "toggle" },
+                        onClear = { events += "clear" },
+                        onEntryClick = { events += "click $it" },
+                        onEntryDoubleClick = { events += "double $it" },
                     )
                 }
             }

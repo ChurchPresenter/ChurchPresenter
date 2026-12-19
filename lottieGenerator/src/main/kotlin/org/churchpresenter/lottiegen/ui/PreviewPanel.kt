@@ -202,7 +202,9 @@ private fun PreviewHeader(canvasW: Int, canvasH: Int, durationSeconds: Float, se
         )
         if (canvasW > 0 && canvasH > 0) {
             Text(
-                "$canvasW × $canvasH", fontSize = AppTheme.typography.captionSmall.fontSize, color = Tokens.DimText,
+                "$canvasW × $canvasH",
+                fontSize = AppTheme.typography.captionSmall.fontSize,
+                color = Tokens.DimText,
                 maxLines = 1,
             )
         }

@@ -378,8 +378,13 @@ class BibleTabScreenshotTest {
     ) { vm ->
         vm.onEngineScripture(
             EngineScripture(
-                bookId = 43, chapter = 3, verseStart = 16, verseEnd = null, verseText = "For God so loved the world.",
-                matchType = "explicit", detectedVersion = "NASB 48% / ESV 17% / KJV 11%",
+                bookId = 43,
+                chapter = 3,
+                verseStart = 16,
+                verseEnd = null,
+                verseText = "For God so loved the world.",
+                matchType = "explicit",
+                detectedVersion = "NASB 48% / ESV 17% / KJV 11%",
             ),
         )
         waitForIdle()
@@ -477,7 +482,11 @@ class BibleTabScreenshotTest {
         setDisplayedVerses(
             listOf(
                 SelectedVerse(
-                    bookName = "Esther", chapter = 1, verseNumber = 2, verseText = half, bookId = 17,
+                    bookName = "Esther",
+                    chapter = 1,
+                    verseNumber = 2,
+                    verseText = half,
+                    bookId = 17,
                 ),
             ),
         )
@@ -535,17 +544,23 @@ class BibleTabScreenshotTest {
         verses = listOf(
             SpbFixture.Verse(1, 1, 1, "In the beginning God created the heaven and the earth."),
             SpbFixture.Verse(
-                1, 1, 2,
+                1,
+                1,
+                2,
                 "And the earth was without form, and void; and darkness [was] upon the face of the deep. " +
                     "And the Spirit of God moved upon the face of the waters.",
             ),
             SpbFixture.Verse(1, 1, 3, "And God said, Let there be light: and there was light."),
             SpbFixture.Verse(
-                1, 1, 4,
+                1,
+                1,
+                4,
                 "And God saw the light, that [it was] good: and God divided the light from the darkness.",
             ),
             SpbFixture.Verse(
-                1, 1, 5,
+                1,
+                1,
+                5,
                 "And God called the light Day, and the darkness he called Night. " +
                     "And the evening and the morning were the first day.",
             ),

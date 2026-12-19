@@ -21,7 +21,8 @@ class DetectionLoggerTest {
             Config.logStickyChanges = true
 
             DetectionLogger.logStickyChange(
-                transcript = "и мы читаем", translation = "and we read",
+                transcript = "и мы читаем",
+                translation = "and we read",
                 change = StickyChange(prevBook = 46, prevChapter = 11, newBook = 9, newChapter = 15),
             )
             DetectionLogger.drainForTests()

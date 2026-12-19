@@ -80,8 +80,13 @@ class ShortcutActionDefaultsTest {
 
         assertEquals(
             listOf(
-                Tabs.BIBLE, Tabs.SONGS, Tabs.PICTURES, Tabs.PRESENTATION,
-                Tabs.MEDIA, Tabs.LOWER_THIRD, Tabs.ANNOUNCEMENTS,
+                Tabs.BIBLE,
+                Tabs.SONGS,
+                Tabs.PICTURES,
+                Tabs.PRESENTATION,
+                Tabs.MEDIA,
+                Tabs.LOWER_THIRD,
+                Tabs.ANNOUNCEMENTS,
             ),
             withTab.map { it.targetTab },
         )

@@ -249,7 +249,11 @@ class DamagedRowsTest {
         try {
             val dispatcher = UnconfinedTestDispatcher()
             val state = BibleEditorState(
-                withLate.bibles, listOf(withLate.rst), withLate.store, TestScope(dispatcher), dispatcher,
+                withLate.bibles,
+                listOf(withLate.rst),
+                withLate.store,
+                TestScope(dispatcher),
+                dispatcher,
             ).also {
                 it.start()
                 it.goToChapter(17)
@@ -281,7 +285,11 @@ class DamagedRowsTest {
         try {
             val dispatcher = UnconfinedTestDispatcher()
             val state = BibleEditorState(
-                twice.bibles, listOf(twice.rst), twice.store, TestScope(dispatcher), dispatcher,
+                twice.bibles,
+                listOf(twice.rst),
+                twice.store,
+                TestScope(dispatcher),
+                dispatcher,
             ).also {
                 it.start()
                 it.goToChapter(17)

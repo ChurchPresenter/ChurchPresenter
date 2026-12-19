@@ -139,7 +139,8 @@ class LayeredRenderTest {
             for (y in 0 until before.height) {
                 for (x in 0 until before.width) {
                     assertEquals(
-                        before.getRGB(x, y), after.getRGB(x, y),
+                        before.getRGB(x, y),
+                        after.getRGB(x, y),
                         "pixel ($x,$y) changed after layer rasterization — mutation not restored",
                     )
                 }

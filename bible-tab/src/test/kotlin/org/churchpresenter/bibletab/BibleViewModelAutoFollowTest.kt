@@ -130,8 +130,12 @@ class BibleViewModelAutoFollowTest {
         // A row stamped by the engine at the moment it fired knows better than the running answer.
         vm.onEngineScripture(
             EngineScripture(
-            bookId = 43, chapter = 3, verseStart = 16, verseEnd = null,
-            verseText = "For God so loved the world.", matchType = "explicit",
+            bookId = 43,
+                chapter = 3,
+                verseStart = 16,
+                verseEnd = null,
+            verseText = "For God so loved the world.",
+                matchType = "explicit",
             detectedVersion = "KJV",
         ),
         )
@@ -145,7 +149,8 @@ class BibleViewModelAutoFollowTest {
         vm.onEngineVersion("NASB")
         vm.onEngineVersion(null)
         assertEquals(
-            "NASB", vm.detectedReferences.value.single().detectedVersion,
+            "NASB",
+            vm.detectedReferences.value.single().detectedVersion,
             "history already shown must not be rewritten",
         )
     }
@@ -359,9 +364,14 @@ class BibleViewModelAutoFollowTest {
         // These are the join keys back to the STT transcript and the engine's own detection log.
         vm.onEngineScripture(
             EngineScripture(
-            bookId = 43, chapter = 3, verseStart = 16, verseEnd = null,
-            verseText = "text", matchType = "explicit",
-            segmentId = "seg-42", sessionId = "2026-07-21_100000",
+            bookId = 43,
+                chapter = 3,
+                verseStart = 16,
+                verseEnd = null,
+            verseText = "text",
+                matchType = "explicit",
+            segmentId = "seg-42",
+                sessionId = "2026-07-21_100000",
         ),
         )
         assertEquals("seg-42", vm.lastDetectionSegmentId)
@@ -372,8 +382,14 @@ class BibleViewModelAutoFollowTest {
     fun `a detection without ids leaves the previous ones alone`() {
         vm.onEngineScripture(
             EngineScripture(
-            bookId = 43, chapter = 3, verseStart = 16, verseEnd = null,
-            verseText = "t", matchType = "explicit", segmentId = "seg-1", sessionId = "sess-1",
+            bookId = 43,
+                chapter = 3,
+                verseStart = 16,
+                verseEnd = null,
+            verseText = "t",
+                matchType = "explicit",
+                segmentId = "seg-1",
+                sessionId = "sess-1",
         ),
         )
         detect("continuation", verseStart = 17) // no ids on this one

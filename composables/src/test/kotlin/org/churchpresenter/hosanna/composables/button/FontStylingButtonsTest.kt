@@ -187,8 +187,11 @@ class FontStylingButtonsTest {
         setContent {
             HosannaSurface {
                 TextStyleToggles(
-                    emptyMap(), { toggled += it }, { it.name },
-                    enabled = enabled, disabled = setOf(TextStyleToggle.Italic),
+                    emptyMap(),
+                    { toggled += it },
+                    { it.name },
+                    enabled = enabled,
+                    disabled = setOf(TextStyleToggle.Italic),
                 )
             }
         }
@@ -247,8 +250,14 @@ class FontStylingButtonsTest {
         setContent {
             HosannaSurface {
                 SplitToggleButton(
-                    testIcon(), "Backing", true, { changes++ }, { changes++ }, "Backing options",
-                    indicatorColor = c.star, enabled = false,
+                    testIcon(),
+                    "Backing",
+                    true,
+                    { changes++ },
+                    { changes++ },
+                    "Backing options",
+                    indicatorColor = c.star,
+                    enabled = false,
                 )
             }
         }

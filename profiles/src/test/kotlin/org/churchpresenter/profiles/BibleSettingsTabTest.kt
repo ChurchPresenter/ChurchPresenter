@@ -325,15 +325,18 @@ class BibleSettingsTabTest {
         waitForIdle()
 
         assertEquals(
-            unusedBefore + 1, shown("New International"),
+            unusedBefore + 1,
+            shown("New International"),
             "the menu must offer the bible no slot holds yet",
         )
         assertEquals(
-            synodalBefore, shown("Synodal"),
+            synodalBefore,
+            shown("Synodal"),
             "slot 2 already holds Synodal, so slot 1 must not be offered it too",
         )
         assertEquals(
-            2, harness.current.bibleSettings.translationList().size,
+            2,
+            harness.current.bibleSettings.translationList().size,
             "and nothing was changed by looking",
         )
     }
@@ -423,7 +426,9 @@ class BibleSettingsTabTest {
         assertEquals(3, lefts.size, "one delete button per translation")
         lefts.forEach { left ->
             assertEquals(
-                lefts.first(), left, 0.5f,
+                lefts.first(),
+                left,
+                0.5f,
                 "every delete button must share one left edge, got $lefts",
             )
         }

@@ -256,7 +256,9 @@ class MarkdownToSongConverterTest {
     @Test
     fun `converting one song writes one file named after its title`() {
         val result = MarkdownToSongConverter.convert(
-            "# Amazing Grace\n\nVerse 1\nAmazing grace\n", "src.md", temp,
+            "# Amazing Grace\n\nVerse 1\nAmazing grace\n",
+            "src.md",
+            temp,
         )
         assertEquals(1, result.songsCreated)
         assertTrue(result.errors.isEmpty(), "no errors: ${result.errors}")
@@ -288,7 +290,9 @@ class MarkdownToSongConverterTest {
         // Titles come from arbitrary user documents, so a "/" or ".." in one must not steer the
         // write anywhere but the chosen folder.
         val result = MarkdownToSongConverter.convert(
-            "# ../../evil: name?\n\nVerse 1\nWords\n", "s.md", temp,
+            "# ../../evil: name?\n\nVerse 1\nWords\n",
+            "s.md",
+            temp,
         )
         val file = result.outputFiles.single()
         assertEquals(

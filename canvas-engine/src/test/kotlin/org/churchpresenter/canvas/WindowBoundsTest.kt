@@ -74,7 +74,8 @@ class WindowBoundsTest {
         linuxWindowBoundsFrom("Sermon Notes", runner::run)
 
         assertEquals(
-            1, runner.programs.count { it == "xwininfo" },
+            1,
+            runner.programs.count { it == "xwininfo" },
             "the walk stops at the first match rather than measuring the whole desktop",
         )
     }

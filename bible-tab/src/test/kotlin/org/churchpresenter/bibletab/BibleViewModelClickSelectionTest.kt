@@ -29,7 +29,8 @@ class BibleViewModelClickSelectionTest {
     fun loadBible() {
         dir = Files.createTempDirectory("cp-bible-click-test").toFile()
         SpbFixture.spbFile(
-            dir, name = "test.spb",
+            dir,
+            name = "test.spb",
             content = SpbFixture.buildContent(
             title = "Click Bible",
             books = listOf(SpbFixture.Book(1, "Бытие", 1), SpbFixture.Book(43, "Иоанна", 1)),

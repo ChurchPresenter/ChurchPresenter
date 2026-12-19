@@ -98,9 +98,12 @@ class LyricSectionsTest {
         val sections = vm.getLyricSections(
             song(
                 listOf(
-                    "[Verse 1]", "First verse",
-                    "{Chorus}", "The chorus",
-                    "[Verse 2]", "Second verse",
+                    "[Verse 1]",
+                    "First verse",
+                    "{Chorus}",
+                    "The chorus",
+                    "[Verse 2]",
+                    "Second verse",
                 ),
             ),
         )
@@ -135,10 +138,14 @@ class LyricSectionsTest {
         val sections = vm.getLyricSections(
             song(
                 listOf(
-                    "[Verse 1]", "v1",
-                    "{Chorus}", "chorus one",
-                    "{Chorus 2}", "chorus two",
-                    "[Verse 2]", "v2",
+                    "[Verse 1]",
+                    "v1",
+                    "{Chorus}",
+                    "chorus one",
+                    "{Chorus 2}",
+                    "chorus two",
+                    "[Verse 2]",
+                    "v2",
                 ),
             ),
         )
@@ -160,10 +167,14 @@ class LyricSectionsTest {
         val sections = vm.getLyricSections(
             song(
                 listOf(
-                    "[Verse 1]", "v1",
-                    "[Verse 2]", "v2",
-                    "{Chorus}", "c",
-                    "[Bridge]", "b",
+                    "[Verse 1]",
+                    "v1",
+                    "[Verse 2]",
+                    "v2",
+                    "{Chorus}",
+                    "c",
+                    "[Bridge]",
+                    "b",
                 ),
             ),
         )
@@ -186,10 +197,14 @@ class LyricSectionsTest {
         val sections = vm.getLyricSections(
             song(
                 listOf(
-                    "[Intro]", "i",
-                    "[Pre-Chorus]", "p",
-                    "{Chorus}", "c",
-                    "[Tag]", "t",
+                    "[Intro]",
+                    "i",
+                    "[Pre-Chorus]",
+                    "p",
+                    "{Chorus}",
+                    "c",
+                    "[Tag]",
+                    "t",
                 ),
             ),
         )
@@ -408,7 +423,8 @@ class LyricSectionsTest {
         val sections = asWritten.getLyricSections(
             song(
                 listOf(
-                    "[Verse 1]", "v1",
+                    "[Verse 1]",
+                    "v1",
                     "{Chorus}",
                     "[background: color]",
                     "[background-color: #2a1130]",

@@ -171,12 +171,16 @@ private class BadgeGeometry(builder: LottieBuilder, val cfg: LottieGenConfig) {
     val badgeVerts: List<List<Double>>? = when {
         isCenter -> null
         isRight -> listOf(
-            listOf(badgeBoundaryX, -halfBH), listOf(halfBW, -halfBH),
-            listOf(halfBW, halfBH), listOf(badgeBoundaryX - slashLean, halfBH),
+            listOf(badgeBoundaryX, -halfBH),
+            listOf(halfBW, -halfBH),
+            listOf(halfBW, halfBH),
+            listOf(badgeBoundaryX - slashLean, halfBH),
         )
         else -> listOf(
-            listOf(-halfBW, -halfBH), listOf(badgeBoundaryX + slashLean, -halfBH),
-            listOf(badgeBoundaryX, halfBH), listOf(-halfBW, halfBH),
+            listOf(-halfBW, -halfBH),
+            listOf(badgeBoundaryX + slashLean, -halfBH),
+            listOf(badgeBoundaryX, halfBH),
+            listOf(-halfBW, halfBH),
         )
     }
 
@@ -436,7 +440,8 @@ private fun LottieBuilder.addLogo(g: BadgeGeometry) {
         }
     addImageAsset("logo", cfg.logoData, cfg.logoW, cfg.logoH)
     addImageLayer(
-        "Logo", "logo",
+        "Logo",
+        "logo",
         LottieBuilder.defaultTransform(
             position = LottieBuilder.animatedProp(g.riseKeyframes(BAND_START_PCT, cx, g.bandCY)),
             anchor = LottieBuilder.staticPropArray(cfg.logoW / 2.0, cfg.logoH / 2.0, 0.0),
@@ -494,7 +499,9 @@ private fun LottieBuilder.addTickerBar(g: BadgeGeometry) {
         makeFill(g.accentLottie, g.cfg.accentColorAlpha.toDouble()),
     )
     makeStroke(
-        g.borderLottie, g.borderPx * TICKER_BORDER_FACTOR, g.cfg.borderColorAlpha.toDouble(),
+        g.borderLottie,
+        g.borderPx * TICKER_BORDER_FACTOR,
+        g.cfg.borderColorAlpha.toDouble(),
     )?.let { items.add(it) }
     addShapeLayer(
         "Ticker Bar",
@@ -510,7 +517,9 @@ private fun LottieBuilder.addDetailBar(g: BadgeGeometry) {
         makeFill(g.accentLottie, g.cfg.accentColorAlpha.toDouble()),
     )
     makeStroke(
-        g.borderLottie, g.borderPx * TICKER_BORDER_FACTOR, g.cfg.borderColorAlpha.toDouble(),
+        g.borderLottie,
+        g.borderPx * TICKER_BORDER_FACTOR,
+        g.cfg.borderColorAlpha.toDouble(),
     )?.let { items.add(it) }
     addShapeLayer(
         "Detail Bar",

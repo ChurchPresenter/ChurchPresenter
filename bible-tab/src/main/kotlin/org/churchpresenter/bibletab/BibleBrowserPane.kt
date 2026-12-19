@@ -181,7 +181,9 @@ internal fun ColumnScope.BibleBrowserPane(
                         onCopyVerse = onCopyVerse,
                         onAddToSchedule = onAddToSchedule,
                         menuHeading = VerseMenuHeading(
-                            books.getOrNull(selectedBookIndex).orEmpty(), selectedChapter, translationTitle,
+                            books.getOrNull(selectedBookIndex).orEmpty(),
+                            selectedChapter,
+                            translationTitle,
                         ),
                         header = { if (!isSplitActive) verseHeader(true) },
                         verseScrollAhead = verseScrollAhead, verseDragRow = verseDragRow,
@@ -189,8 +191,14 @@ internal fun ColumnScope.BibleBrowserPane(
 
                     if (crossRefsDocked) {
                         DockedCrossRefs(
-                            crossRefs, crossRefWidthPx, onCrossRefWidthChange, onSaveCrossRefWidth,
-                            onOpenCrossRef, onGoLiveCrossRef, onScheduleCrossRef, onUndockCrossRefs,
+                            crossRefs,
+                            crossRefWidthPx,
+                            onCrossRefWidthChange,
+                            onSaveCrossRefWidth,
+                            onOpenCrossRef,
+                            onGoLiveCrossRef,
+                            onScheduleCrossRef,
+                            onUndockCrossRefs,
                         )
                     }
 

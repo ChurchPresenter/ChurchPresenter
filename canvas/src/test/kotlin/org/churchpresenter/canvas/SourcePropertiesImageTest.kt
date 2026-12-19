@@ -245,7 +245,8 @@ class SourcePropertiesImageTest {
         chooseFromDropdown(showing = "Fit", option = "Fill")
 
         assertEquals(
-            Fixture.image().copy(contentScale = "FILL"), get(),
+            Fixture.image().copy(contentScale = "FILL"),
+            get(),
             "the scale dropdown may write only the scale",
         )
     }

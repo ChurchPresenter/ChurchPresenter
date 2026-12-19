@@ -63,7 +63,9 @@ class TouchSettingsUiTest {
         assertEquals(
             listOf(
                 NewLink(
-                    "signup.example.org", "https://www.signup.example.org/retreat", LinkKind.WEB,
+                    "signup.example.org",
+                    "https://www.signup.example.org/retreat",
+                    LinkKind.WEB,
                     interactive = InteractiveLink(120, listOf("pay.example.com", "maps.example.org")),
                 ),
             ),
@@ -75,7 +77,10 @@ class TouchSettingsUiTest {
     fun aTouchPageOpensWithItsSitesAndCanGoAnywhereAgain() = runComposeUiTest {
         val saved = mutableListOf<NewLink>()
         val page = LinkPlaylist(
-            "link:s", "Sign-up", "https://signup.example.org", LinkKind.WEB,
+            "link:s",
+            "Sign-up",
+            "https://signup.example.org",
+            LinkKind.WEB,
             interactive = InteractiveLink(60, listOf("pay.example.com")),
         )
         show { LinkDialog(onAdd = { saved += it }, onDismiss = {}, initial = page) }
@@ -155,7 +160,9 @@ class TouchSettingsUiTest {
         val tv = mutableListOf<Boolean>()
         settings(
             ScreenSettingsInput("Lobby", Orientation.LANDSCAPE, canPower = true, canTv = true),
-            mutableListOf(), asked, tv,
+            mutableListOf(),
+            asked,
+            tv,
         )
         onNodeWithText("Address: 10.0.0.5").assertExists()
         onNodeWithText("TV off").performClick()

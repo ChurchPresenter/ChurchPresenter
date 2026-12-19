@@ -137,7 +137,11 @@ class ScheduleWiringTest : MainDesktopComposeHarness() {
         val presenter = PresenterManager()
         root(appSettings, presenterManager = presenter) { actions ->
             val row = ScheduleItem.LowerThirdItem(
-                id = "l", presetId = "p", presetLabel = "Pastor", pauseAtFrame = false, pauseDurationMs = 0,
+                id = "l",
+                presetId = "p",
+                presetLabel = "Pastor",
+                pauseAtFrame = false,
+                pauseDurationMs = 0,
             )
             actions.addRow(row, null)
             waitForIdle()

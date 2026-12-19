@@ -455,6 +455,12 @@ fun defaultSections(): List<SectionStyle> = listOf(
 
 /** The colors a section can be given, as the design's swatch row. */
 val SECTION_SWATCHES: List<String> = listOf(
-    "#E8A33D", "#5B9DF5", "#6FD8A8", "#C9A2F0",
-    "#E0757F", "#4FD3E8", "#D4C25A", "#8B9099",
+    "#E8A33D",
+    "#5B9DF5",
+    "#6FD8A8",
+    "#C9A2F0",
+    "#E0757F",
+    "#4FD3E8",
+    "#D4C25A",
+    "#8B9099",
 )

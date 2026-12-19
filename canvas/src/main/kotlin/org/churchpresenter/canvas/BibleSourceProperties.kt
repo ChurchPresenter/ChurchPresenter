@@ -300,11 +300,17 @@ private fun BibleVerseStyle(
     }
     PropertySliderWithInput(
         stringResource(Res.string.canvas_letter_spacing),
-        source.letterSpacing, MIN_LETTER_SPACING, MAX_LETTER_SPACING, "%",
+        source.letterSpacing,
+        MIN_LETTER_SPACING,
+        MAX_LETTER_SPACING,
+        "%",
     ) { v -> onUpdate(source.copy(letterSpacing = v)) }
     PropertySliderWithInput(
         stringResource(Res.string.canvas_text_curve),
-        source.curve, -MAX_TEXT_CURVE, MAX_TEXT_CURVE, "%",
+        source.curve,
+        -MAX_TEXT_CURVE,
+        MAX_TEXT_CURVE,
+        "%",
     ) { v -> onUpdate(source.copy(curve = v)) }
     CanvasColorField(
         color = source.fontColor,

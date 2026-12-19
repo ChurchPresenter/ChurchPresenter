@@ -54,8 +54,10 @@ internal fun MainWindowScope.RemoteAddRequests() {
                 val clientId = pending.clientId
                 val access = remoteAccessDecision(
                     clientId,
-                    remoteClientManager.allowedClients, remoteClientManager.blockedClients,
-                    sessionAllowedClients, sessionBlockedClients,
+                    remoteClientManager.allowedClients,
+                    remoteClientManager.blockedClients,
+                    sessionAllowedClients,
+                    sessionBlockedClients,
                 )
                 val item = pending.item
                 val add: () -> Unit = {
@@ -87,7 +89,9 @@ internal fun MainWindowScope.RemoteAddRequests() {
                     }
                     is RemoteApproval.Ask -> remoteEventQueue.add(
                         Triple(
-                        outcome.event, add, { pending.decision.complete(false) },
+                        outcome.event,
+                            add,
+                            { pending.decision.complete(false) },
                     ),
                     )
                 }
@@ -109,8 +113,10 @@ internal fun MainWindowScope.RemoteEnrollRequests() {
                 val clientId = pending.clientId
                 val access = remoteAccessDecision(
                     clientId,
-                    remoteClientManager.allowedClients, remoteClientManager.blockedClients,
-                    sessionAllowedClients, sessionBlockedClients,
+                    remoteClientManager.allowedClients,
+                    remoteClientManager.blockedClients,
+                    sessionAllowedClients,
+                    sessionBlockedClients,
                 )
                 // Sync off means no relay, so there is nothing to enroll into; a blocked phone is refused.
                 calendarEnrollGate(appSettings.calendarSync.enabled, access)?.let { answer ->
@@ -160,8 +166,10 @@ internal fun MainWindowScope.RemoteRemoveRequests() {
                 val clientId = pending.clientId
                 val access = remoteAccessDecision(
                     clientId,
-                    remoteClientManager.allowedClients, remoteClientManager.blockedClients,
-                    sessionAllowedClients, sessionBlockedClients,
+                    remoteClientManager.allowedClients,
+                    remoteClientManager.blockedClients,
+                    sessionAllowedClients,
+                    sessionBlockedClients,
                 )
                 val remove: () -> Unit = {
                     currentScheduleActions.removeById(pending.id)
@@ -183,7 +191,9 @@ internal fun MainWindowScope.RemoteRemoveRequests() {
                     }
                     is RemoteApproval.Ask -> remoteEventQueue.add(
                         Triple(
-                        outcome.event, remove, { pending.decision.complete(false) },
+                        outcome.event,
+                            remove,
+                            { pending.decision.complete(false) },
                     ),
                     )
                 }
@@ -195,8 +205,10 @@ internal fun MainWindowScope.RemoteRemoveRequests() {
                 val clientId = pending.clientId
                 val access = remoteAccessDecision(
                     clientId,
-                    remoteClientManager.allowedClients, remoteClientManager.blockedClients,
-                    sessionAllowedClients, sessionBlockedClients,
+                    remoteClientManager.allowedClients,
+                    remoteClientManager.blockedClients,
+                    sessionAllowedClients,
+                    sessionBlockedClients,
                 )
                 val addAll: () -> Unit = {
                     UsageEvents.record(UsageEvent.REMOTE_ADDED_TO_SCHEDULE, pending.items.size)
@@ -225,7 +237,9 @@ internal fun MainWindowScope.RemoteRemoveRequests() {
                     }
                     is RemoteApproval.Ask -> remoteEventQueue.add(
                         Triple(
-                        outcome.event, addAll, { pending.decision.complete(false) },
+                        outcome.event,
+                            addAll,
+                            { pending.decision.complete(false) },
                     ),
                     )
                 }
@@ -243,8 +257,10 @@ internal fun MainWindowScope.RemoteProjectRequests() {
                 val clientId = pending.clientId
                 val access = remoteAccessDecision(
                     clientId,
-                    remoteClientManager.allowedClients, remoteClientManager.blockedClients,
-                    sessionAllowedClients, sessionBlockedClients,
+                    remoteClientManager.allowedClients,
+                    remoteClientManager.blockedClients,
+                    sessionAllowedClients,
+                    sessionBlockedClients,
                 )
                 val item = pending.item
                 val project: () -> Unit = {
@@ -266,8 +282,10 @@ internal fun MainWindowScope.RemoteProjectRequests() {
                     )
                     coroutineScope.launch {
                         emitRemoteTabSelection(
-                            shown, remoteSelectSongFlow,
-                            remoteSelectPictureFlow, remoteSelectPresentationFlow,
+                            shown,
+                            remoteSelectSongFlow,
+                            remoteSelectPictureFlow,
+                            remoteSelectPresentationFlow,
                             remoteSelectMediaFlow,
                         )
                     }
@@ -291,7 +309,9 @@ internal fun MainWindowScope.RemoteProjectRequests() {
                     }
                     is RemoteApproval.Ask -> remoteEventQueue.add(
                         Triple(
-                        outcome.event, project, { pending.decision.complete(false) },
+                        outcome.event,
+                            project,
+                            { pending.decision.complete(false) },
                     ),
                     )
                 }
@@ -309,8 +329,10 @@ internal fun MainWindowScope.QaAndPresentationConnectRequests() {
                 val clientId = pending.clientId
                 val access = remoteAccessDecision(
                     clientId,
-                    remoteClientManager.allowedClients, remoteClientManager.blockedClients,
-                    sessionAllowedClients, sessionBlockedClients,
+                    remoteClientManager.allowedClients,
+                    remoteClientManager.blockedClients,
+                    sessionAllowedClients,
+                    sessionBlockedClients,
                 )
                 when (
                     val outcome = remoteApproval(
@@ -342,8 +364,10 @@ internal fun MainWindowScope.QaAndPresentationConnectRequests() {
                 val clientId = pending.clientId
                 val access = remoteAccessDecision(
                     clientId,
-                    remoteClientManager.allowedClients, remoteClientManager.blockedClients,
-                    sessionAllowedClients, sessionBlockedClients,
+                    remoteClientManager.allowedClients,
+                    remoteClientManager.blockedClients,
+                    sessionAllowedClients,
+                    sessionBlockedClients,
                 )
                 when (
                     val outcome = remoteApproval(
@@ -381,8 +405,10 @@ internal fun MainWindowScope.AdminAndMusicianConnectRequests() {
                 val clientId = pending.clientId
                 val access = remoteAccessDecision(
                     clientId,
-                    remoteClientManager.allowedClients, remoteClientManager.blockedClients,
-                    sessionAllowedClients, sessionBlockedClients,
+                    remoteClientManager.allowedClients,
+                    remoteClientManager.blockedClients,
+                    sessionAllowedClients,
+                    sessionBlockedClients,
                 )
                 when (
                     val outcome = remoteApproval(
@@ -414,8 +440,10 @@ internal fun MainWindowScope.AdminAndMusicianConnectRequests() {
                 val clientId = pending.clientId
                 val access = remoteAccessDecision(
                     clientId,
-                    remoteClientManager.allowedClients, remoteClientManager.blockedClients,
-                    sessionAllowedClients, sessionBlockedClients,
+                    remoteClientManager.allowedClients,
+                    remoteClientManager.blockedClients,
+                    sessionAllowedClients,
+                    sessionBlockedClients,
                 )
                 when (
                     val outcome = remoteApproval(

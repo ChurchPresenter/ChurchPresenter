@@ -352,7 +352,10 @@ private fun SlideshowText(
         failure == SmugMugSync.NO_KEY -> stringResource(Res.string.signage_smugmug_no_key)
         failure != null -> stringResource(Res.string.signage_smugmug_failed, failure, photos)
         state?.pickedAtMs != null -> stringResource(
-            Res.string.signage_smugmug_picked, photos, playlist.seconds, timeOf(state.pickedAtMs, clock),
+            Res.string.signage_smugmug_picked,
+            photos,
+            playlist.seconds,
+            timeOf(state.pickedAtMs, clock),
         )
         else -> playlist.detail.orEmpty()
     }

@@ -157,8 +157,12 @@ class RowActionStepFieldsTest {
     @Test
     fun `typed Bible, song and wait steps keep what is typed`() = editor(
         listOf(
-            Action.SearchBible(), Action.ShowPassage(), Action.ShowSong(), Action.WaitUntil(),
-            Action.WaitForOperator(), Action.Repeat(),
+            Action.SearchBible(),
+            Action.ShowPassage(),
+            Action.ShowSong(),
+            Action.WaitUntil(),
+            Action.WaitForOperator(),
+            Action.Repeat(),
         ),
     ) { seen ->
         type("Search", "grace")
@@ -170,8 +174,12 @@ class RowActionStepFieldsTest {
         type("Times (0 = until stopped)", "4")
         assertEquals(
             listOf(
-                Action.SearchBible("grace"), Action.ShowPassage("John 3:16"), Action.ShowSong("12"),
-                Action.WaitUntil("10:30"), Action.WaitForOperator("Ready?"), Action.Repeat(4),
+                Action.SearchBible("grace"),
+                Action.ShowPassage("John 3:16"),
+                Action.ShowSong("12"),
+                Action.WaitUntil("10:30"),
+                Action.WaitForOperator("Ready?"),
+                Action.Repeat(4),
             ),
             save(seen),
         )
@@ -202,7 +210,8 @@ class RowActionStepFieldsTest {
         pick("Animation", "Slide Left")
         assertEquals(
             listOf(
-                Action.OpenPictures("/pics/Easter"), Action.ShowPicture(2),
+                Action.OpenPictures("/pics/Easter"),
+                Action.ShowPicture(2),
                 Action.PlaySlideshow(loop = true, interval = 5.0, transitionMs = 500, animation = "SLIDE_LEFT"),
             ),
             save(seen),
@@ -227,7 +236,9 @@ class RowActionStepFieldsTest {
     @Test
     fun `presentation steps take a deck, a slide, playback, blank and loop`() = editor(
         listOf(
-            Action.OpenPresentation("/decks/talk.pptx"), Action.GoToSlide(), Action.PlayPresentation(),
+            Action.OpenPresentation("/decks/talk.pptx"),
+            Action.GoToSlide(),
+            Action.PlayPresentation(),
             Action.PresentationBlank(on = false),
         ),
     ) { seen ->
@@ -240,8 +251,10 @@ class RowActionStepFieldsTest {
         pick("Loop", "As set in the tab")
         assertEquals(
             listOf(
-                Action.OpenPresentation("/decks/talk.pptx"), Action.GoToSlide(6),
-                Action.PlayPresentation(interval = 2.5), Action.PresentationBlank(on = true),
+                Action.OpenPresentation("/decks/talk.pptx"),
+                Action.GoToSlide(6),
+                Action.PlayPresentation(interval = 2.5),
+                Action.PresentationBlank(on = true),
             ),
             save(seen),
         )
@@ -263,8 +276,11 @@ class RowActionStepFieldsTest {
     @Test
     fun `media steps take a file, a time, a volume, switches and a scale`() = editor(
         listOf(
-            Action.OpenMedia("/media/intro.mp4"), Action.MediaSeek(), Action.MediaVolume(),
-            Action.MediaMute(on = false), Action.MediaSubtitles(on = true),
+            Action.OpenMedia("/media/intro.mp4"),
+            Action.MediaSeek(),
+            Action.MediaVolume(),
+            Action.MediaMute(on = false),
+            Action.MediaSubtitles(on = true),
         ),
     ) { seen ->
         onNodeWithText("/media/intro.mp4").assertExists()
@@ -277,8 +293,11 @@ class RowActionStepFieldsTest {
         flip("Subtitles")
         assertEquals(
             listOf(
-                Action.OpenMedia("/media/intro.mp4"), Action.MediaSeek(90.0), Action.MediaVolume(100),
-                Action.MediaMute(on = true), Action.MediaSubtitles(on = false),
+                Action.OpenMedia("/media/intro.mp4"),
+                Action.MediaSeek(90.0),
+                Action.MediaVolume(100),
+                Action.MediaMute(on = true),
+                Action.MediaSubtitles(on = false),
             ),
             save(seen),
         )
@@ -317,9 +336,14 @@ class RowActionStepFieldsTest {
     @Test
     fun `announcement steps take text, a color, a place, a motion and timings`() = editor(
         listOf(
-            Action.ShowAnnouncement(), Action.AnnouncementTextColor(), Action.AnnouncementPosition(),
-            Action.AnnouncementAlignment(), Action.AnnouncementAnimation(), Action.AnnouncementLoops(),
-            Action.AnnouncementShowFor(), Action.AnnouncementSpeed(),
+            Action.ShowAnnouncement(),
+            Action.AnnouncementTextColor(),
+            Action.AnnouncementPosition(),
+            Action.AnnouncementAlignment(),
+            Action.AnnouncementAnimation(),
+            Action.AnnouncementLoops(),
+            Action.AnnouncementShowFor(),
+            Action.AnnouncementSpeed(),
         ),
     ) { seen ->
         type("Text (blank keeps the tab's)", "Welcome")
@@ -337,10 +361,14 @@ class RowActionStepFieldsTest {
         type("Seconds a pass", "8.5")
         assertEquals(
             listOf(
-                Action.ShowAnnouncement("Welcome"), Action.AnnouncementTextColor(),
-                Action.AnnouncementPosition("Top Left"), Action.AnnouncementAlignment("Right"),
-                Action.AnnouncementAnimation("FADE"), Action.AnnouncementLoops(99),
-                Action.AnnouncementShowFor(30), Action.AnnouncementSpeed(8.5),
+                Action.ShowAnnouncement("Welcome"),
+                Action.AnnouncementTextColor(),
+                Action.AnnouncementPosition("Top Left"),
+                Action.AnnouncementAlignment("Right"),
+                Action.AnnouncementAnimation("FADE"),
+                Action.AnnouncementLoops(99),
+                Action.AnnouncementShowFor(30),
+                Action.AnnouncementSpeed(8.5),
             ),
             save(seen),
         )

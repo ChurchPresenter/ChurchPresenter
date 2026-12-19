@@ -29,7 +29,8 @@ class BibleViewModelSelectedVerseEdgeTest {
         dir = Files.createTempDirectory("cp-bible-edge-test").toFile()
         // Primary John 3: verse 2 is present but blank.
         SpbFixture.spbFile(
-            dir, name = "p.spb",
+            dir,
+            name = "p.spb",
             content = SpbFixture.buildContent(
             title = "Primary",
             books = listOf(SpbFixture.Book(43, "John", 3)),
@@ -43,7 +44,8 @@ class BibleViewModelSelectedVerseEdgeTest {
         )
         // Secondary has all four verses.
         SpbFixture.spbFile(
-            dir, name = "s.spb",
+            dir,
+            name = "s.spb",
             content = SpbFixture.buildContent(
             title = "Secondary",
             books = listOf(SpbFixture.Book(43, "Иоанна", 3)),

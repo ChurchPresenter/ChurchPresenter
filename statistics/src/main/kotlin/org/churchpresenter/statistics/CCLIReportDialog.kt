@@ -215,7 +215,9 @@ fun CCLIReportContent(
             if (pending != null) {
                 ConfirmClearDialog(
                     message = stringResource(
-                        Res.string.stats_clear_item_confirm, pending.label, periodLabel(range.activePeriod),
+                        Res.string.stats_clear_item_confirm,
+                        pending.label,
+                        periodLabel(range.activePeriod),
                     ),
                     onConfirm = {
                         pendingClear = null
@@ -384,16 +386,20 @@ private fun RowScope.ReportExports(
     ExportButton(
         label = stringResource(Res.string.ccli_export_csv),
         file = ExportFile(
-            "ccli_report.csv", "csv",
-            stringResource(Res.string.ccli_file_filter_csv), stringResource(Res.string.ccli_file_chooser_csv),
+            "ccli_report.csv",
+            "csv",
+            stringResource(Res.string.ccli_file_filter_csv),
+            stringResource(Res.string.ccli_file_chooser_csv),
         ),
         onExported = onExported,
     ) { file -> statisticsManager.exportCcliCsv(file, range.fromMs(), range.toMs()) }
     ExportButton(
         label = stringResource(Res.string.ccli_export_xls),
         file = ExportFile(
-            "ccli_report.xls", "xls",
-            stringResource(Res.string.ccli_file_filter_xls), stringResource(Res.string.ccli_file_chooser_xls),
+            "ccli_report.xls",
+            "xls",
+            stringResource(Res.string.ccli_file_filter_xls),
+            stringResource(Res.string.ccli_file_chooser_xls),
         ),
         onExported = onExported,
     ) { file -> statisticsManager.exportFilteredXls(file, range.fromMs(), range.toMs()) }

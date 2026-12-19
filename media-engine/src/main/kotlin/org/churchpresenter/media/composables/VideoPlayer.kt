@@ -105,7 +105,11 @@ fun VideoPlayer(
 ) {
     val component = remember { createMediaPlayerComponent() } ?: return
     EmbeddedPlayback(
-        viewModel, component.mediaPlayer(), audioEnabled, audioDeviceId, release = { component.releasePlayer() },
+        viewModel,
+        component.mediaPlayer(),
+        audioEnabled,
+        audioDeviceId,
+        release = { component.releasePlayer() },
     )
     SwingPanel(factory = { component }, modifier = modifier)
 }

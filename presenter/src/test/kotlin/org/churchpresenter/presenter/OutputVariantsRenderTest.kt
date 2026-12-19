@@ -28,13 +28,21 @@ import kotlin.test.assertTrue
 class OutputVariantsRenderTest {
 
     private val section = LyricSection(
-        header = "[Verse 1]", title = "Amazing Grace", songNumber = 42, type = Constants.SECTION_TYPE_VERSE,
+        header = "[Verse 1]",
+        title = "Amazing Grace",
+        songNumber = 42,
+        type = Constants.SECTION_TYPE_VERSE,
         lines = listOf("Amazing grace how sweet the sound"),
     )
 
     private val verse = SelectedVerse(
-        translationFileName = "kjv.spb", bibleAbbreviation = "KJV", bibleName = "KJV",
-        bookName = "John", chapter = 3, verseNumber = 16, verseText = "For God so loved the world",
+        translationFileName = "kjv.spb",
+        bibleAbbreviation = "KJV",
+        bibleName = "KJV",
+        bookName = "John",
+        chapter = 3,
+        verseNumber = 16,
+        verseText = "For God so loved the world",
     )
 
     private fun ComposeUiTest.shows(text: String, content: @Composable () -> Unit) {

@@ -241,7 +241,10 @@ class TunnelManager {
         _status.value = TunnelStatus.Starting
 
         val pb = ProcessBuilder(
-            binaryFile.absolutePath, "tunnel", "--url", "http://localhost:$localPort",
+            binaryFile.absolutePath,
+            "tunnel",
+            "--url",
+            "http://localhost:$localPort",
         )
         pb.redirectErrorStream(true)
 

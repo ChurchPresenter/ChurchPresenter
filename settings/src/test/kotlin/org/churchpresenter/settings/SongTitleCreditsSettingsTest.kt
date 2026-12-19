@@ -41,7 +41,10 @@ class SongTitleCreditsSettingsTest {
                     capitalizeHolyNames = true,
                     holyNames = listOf("God", "Lamb"),
                     titleCredits = SongTitleCredits(
-                        showAuthor = true, showComposer = true, fontType = "Serif", fontSize = 30,
+                        showAuthor = true,
+                        showComposer = true,
+                        fontType = "Serif",
+                        fontSize = 30,
                     ),
                 ),
             ),

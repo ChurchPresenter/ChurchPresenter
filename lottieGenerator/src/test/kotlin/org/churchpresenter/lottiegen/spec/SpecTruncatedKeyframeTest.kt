@@ -25,7 +25,10 @@ class SpecTruncatedKeyframeTest {
     )
 
     private fun rect(vararg tracks: AnimTrack, paint: PaintSpec = PaintSpec()) = RectElement(
-        id = "r", size = SizeSpec.Em(2.0, 1.0), tracks = tracks.toList(), paint = paint,
+        id = "r",
+        size = SizeSpec.Em(2.0, 1.0),
+        tracks = tracks.toList(),
+        paint = paint,
     )
 
     @Test
@@ -107,10 +110,13 @@ class SpecTruncatedKeyframeTest {
     @Test
     fun `an image whose resolved height is zero draws nothing`() {
         val flat = ImageElement(
-            id = "img", name = "Art",
+            id = "img",
+            name = "Art",
             dataUri = "data:image/png;base64," +
                 "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
-            naturalW = 100, naturalH = 50, size = SizeSpec.Em(2.0, 0.0),
+            naturalW = 100,
+            naturalH = 50,
+            size = SizeSpec.Em(2.0, 0.0),
         )
 
         assertTrue(generate(flat).layers().none { it["ty"]?.jsonPrimitive?.int == 2 })

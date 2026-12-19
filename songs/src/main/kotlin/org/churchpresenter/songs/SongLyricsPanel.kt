@@ -327,7 +327,12 @@ private fun LyricsActionBar(
         verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
     ) {
         SongLanguageOrder(
-            currentSong, songSettings, panelHiddenLanguages, onMoveLanguage, onRenameLanguage, onShowLanguageInPanel,
+            currentSong,
+            songSettings,
+            panelHiddenLanguages,
+            onMoveLanguage,
+            onRenameLanguage,
+            onShowLanguageInPanel,
         )
 
         if (currentSong != null) {
@@ -738,8 +743,11 @@ private fun LyricSectionEntry(
                 panelLanguages.forEach { languageLines ->
                     Column(modifier = Modifier.weight(1f)) {
                         LyricLines(
-                            languageLines, textColor, activeLineIndex,
-                            lineClickHandler, lineDoubleClickHandler,
+                            languageLines,
+                            textColor,
+                            activeLineIndex,
+                            lineClickHandler,
+                            lineDoubleClickHandler,
                         )
                     }
                 }
@@ -747,7 +755,10 @@ private fun LyricSectionEntry(
         } else {
             LyricLines(
                 panelLanguages.first(),
-                textColor, activeLineIndex, lineClickHandler, lineDoubleClickHandler,
+                textColor,
+                activeLineIndex,
+                lineClickHandler,
+                lineDoubleClickHandler,
             )
         }
     }

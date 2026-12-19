@@ -31,7 +31,11 @@ class ScheduleRowThumbnailsCacheTest {
     }
 
     private fun deck(file: File) = ScheduleItem.PresentationItem(
-        id = "d", filePath = file.absolutePath, fileName = file.name, slideCount = 1, fileType = file.extension,
+        id = "d",
+        filePath = file.absolutePath,
+        fileName = file.name,
+        slideCount = 1,
+        fileType = file.extension,
     )
 
     @Test
@@ -61,7 +65,10 @@ class ScheduleRowThumbnailsCacheTest {
         File(folder, "a.png").mkdirs()
         ImageIO.write(BufferedImage(40, 20, BufferedImage.TYPE_INT_RGB), "png", File(folder, "b.png"))
         val item = ScheduleItem.PictureItem(
-            id = "p", folderPath = folder.absolutePath, folderName = "gallery", imageCount = 1,
+            id = "p",
+            folderPath = folder.absolutePath,
+            folderName = "gallery",
+            imageCount = 1,
         )
 
         val thumb = assertNotNull(runBlocking { ScheduleRowThumbnails(deckCacheDir = { dir }).thumbnail(item) })

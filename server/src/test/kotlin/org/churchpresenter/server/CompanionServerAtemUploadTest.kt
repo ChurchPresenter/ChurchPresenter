@@ -135,7 +135,10 @@ class CompanionServerAtemUploadTest {
             // Same again for the clip variant. Every frame is the same size here, which is what lets
             // one expectedTransferBytes serve all of them; assert that rather than trust it.
             val clipVariant = LottieRenderCache.atemVariant(
-                LOTTIE, settings(host = "127.0.0.1", port = 1), clip = true, fps = CLIP_FPS,
+                LOTTIE,
+                settings(host = "127.0.0.1", port = 1),
+                clip = true,
+                fps = CLIP_FPS,
             )
             val cachedClip = runBlocking { LottieRenderCache.prepare(LOTTIE, clipVariant).await() }
             LottieRenderCache.Reader(cachedClip).use { reader ->
@@ -359,7 +362,8 @@ class CompanionServerAtemUploadTest {
             // The commit is the last thing the client sends, so it is the signal the whole clip is up.
             fake.awaitCommandsNamed("SMPC", 1)
             assertEquals(
-                clipFrames, fake.commandsNamed("FTSD").size,
+                clipFrames,
+                fake.commandsNamed("FTSD").size,
                 "one transfer per frame — a clip that stops early plays as a freeze on air",
             )
             val sent = fake.commandsNamed("FTDa").sumOf {

@@ -15,8 +15,12 @@ class TombstoneTest {
     private fun at(minute: Int): Instant = Instant.parse("2026-09-20T09:%02d:00Z".format(minute))
 
     private fun service(id: String, updated: Instant = at(0), version: Long = 0L) = PlannedService(
-        id = id, date = "2026-09-20", name = "Sunday", startTime = "10:00",
-        updatedAt = storedInstant(updated), version = version,
+        id = id,
+        date = "2026-09-20",
+        name = "Sunday",
+        startTime = "10:00",
+        updatedAt = storedInstant(updated),
+        version = version,
     )
 
     @Test
@@ -45,7 +49,9 @@ class TombstoneTest {
     @Test
     fun `a template's content leaves out its sections and its cues`() {
         val template = SavedTemplate(
-            id = "t", name = "Sunday", startTime = "10:00",
+            id = "t",
+            name = "Sunday",
+            startTime = "10:00",
             items = listOf(
                 ScheduleItem.LabelItem("h", "Worship", "#FFFFFF", "#5B9DF5"),
                 ScheduleItem.SongItem("a", 1, "Song", "Hymns", "Hymns::1"),

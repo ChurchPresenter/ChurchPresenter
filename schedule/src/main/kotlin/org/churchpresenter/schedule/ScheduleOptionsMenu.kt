@@ -83,7 +83,9 @@ private val ICON_SIZE_SEGMENT_WIDTH = 90.dp
 
 /** The last button of each toolbar group: view, file, history, extras. */
 private val OPTIONS_GROUP_ENDS = setOf(
-    ScheduleToolbarButton.ZOOM, ScheduleToolbarButton.CLEAR, ScheduleToolbarButton.REDO,
+    ScheduleToolbarButton.ZOOM,
+    ScheduleToolbarButton.CLEAR,
+    ScheduleToolbarButton.REDO,
 )
 
 /**

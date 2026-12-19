@@ -140,20 +140,25 @@ private fun EditorFooter(state: BibleEditorState, now: Long, onClose: () -> Unit
         Text(
             when {
                 unsaved > 0 -> countString(
-                    unsaved, Res.string.bible_editor_unsaved_one,
+                    unsaved,
+                    Res.string.bible_editor_unsaved_one,
                     Res.string.bible_editor_unsaved_other,
                 )
                 lastSaved != null -> stringResource(Res.string.bible_editor_all_saved, stamp(lastSaved.time, now))
                 else -> stringResource(Res.string.bible_editor_no_changes)
             },
-            Modifier.weight(1f), fontSize = AppTheme.typography.caption.fontSize, color = colors.dim,
+            Modifier.weight(1f),
+            fontSize = AppTheme.typography.caption.fontSize,
+            color = colors.dim,
         )
         EditorButton(
-            stringResource(Res.string.bible_editor_discard), onClick = {
+            stringResource(Res.string.bible_editor_discard),
+            onClick = {
                 state.clearEditing()
                 state.history.discardUnsaved()
             },
-            tone = ButtonTone.QUIET, enabled = unsaved > 0,
+            tone = ButtonTone.QUIET,
+            enabled = unsaved > 0,
         )
         Spacer(Modifier.size(10.dp))
         EditorButton(stringResource(Res.string.bible_editor_close), onClose)
@@ -161,13 +166,16 @@ private fun EditorFooter(state: BibleEditorState, now: Long, onClose: () -> Unit
         EditorButton(
             if (unsaved > 0) {
                 countString(
-                    unsaved, Res.string.bible_editor_save_changes_one,
+                    unsaved,
+                    Res.string.bible_editor_save_changes_one,
                 Res.string.bible_editor_save_changes_other,
                 )
             } else {
                 stringResource(Res.string.bible_editor_saved)
             },
-            onClick = state::save, tone = ButtonTone.PRIMARY, enabled = unsaved > 0,
+            onClick = state::save,
+            tone = ButtonTone.PRIMARY,
+            enabled = unsaved > 0,
         )
     }
 }

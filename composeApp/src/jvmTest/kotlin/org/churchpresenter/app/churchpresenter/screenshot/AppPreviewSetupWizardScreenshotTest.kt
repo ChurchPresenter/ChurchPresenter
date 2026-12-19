@@ -57,7 +57,14 @@ class AppPreviewSetupWizardScreenshotTest {
 
     private companion object {
         val STEPS = listOf(
-            "language", "theme", "welcome", "bible", "songs", "projection", "vlc", "ready",
+            "language",
+            "theme",
+            "welcome",
+            "bible",
+            "songs",
+            "projection",
+            "vlc",
+            "ready",
         )
     }
 }

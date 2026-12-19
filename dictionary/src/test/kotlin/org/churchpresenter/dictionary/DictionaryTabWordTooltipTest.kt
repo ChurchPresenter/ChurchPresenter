@@ -74,7 +74,8 @@ class DictionaryTabWordTooltipTest {
             hoverChip("αγαπη")
 
             assertEquals(
-                before + 1, countOf(agape.number),
+                before + 1,
+                countOf(agape.number),
                 "the tooltip adds a second place the entry's number is shown",
             )
             assertTrue(
@@ -117,7 +118,8 @@ class DictionaryTabWordTooltipTest {
             val expected = verbose.definition.take(200) + "…"
             assertTrue(countOf(expected) > 0, "the tooltip shows exactly 200 characters and an ellipsis")
             assertEquals(
-                fullBefore, countOf(verbose.definition),
+                fullBefore,
+                countOf(verbose.definition),
                 "and never the whole thing — the detail pane is where that belongs",
             )
         }

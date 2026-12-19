@@ -168,7 +168,8 @@ class BibleViewModelFollowerTest {
         val vm = follower()
         var downloads = 0
         vm.setInstanceLinkSource(
-            active = true, mode = BibleSyncMode.FULL_REPLICA,
+            active = true,
+            mode = BibleSyncMode.FULL_REPLICA,
             fetchBibleFile = {
                 downloads++
             remoteBible.readBytes()
@@ -180,7 +181,8 @@ class BibleViewModelFollowerTest {
 
         val second = follower()
         second.setInstanceLinkSource(
-            active = true, mode = BibleSyncMode.FULL_REPLICA,
+            active = true,
+            mode = BibleSyncMode.FULL_REPLICA,
             fetchBibleFile = {
                 downloads++
             remoteBible.readBytes()
@@ -198,7 +200,8 @@ class BibleViewModelFollowerTest {
         val vm = follower()
         var attempted = false
         vm.setInstanceLinkSource(
-            active = true, mode = BibleSyncMode.FULL_REPLICA,
+            active = true,
+            mode = BibleSyncMode.FULL_REPLICA,
             fetchBibleFile = {
                 attempted = true
             null
@@ -216,7 +219,8 @@ class BibleViewModelFollowerTest {
         val vm = follower()
         var secondaryFetched = false
         vm.setInstanceLinkSource(
-            active = true, mode = BibleSyncMode.FULL_REPLICA,
+            active = true,
+            mode = BibleSyncMode.FULL_REPLICA,
             fetchBibleFile = { remoteBible.readBytes() },
             fetchSecondaryBibleFile = {
                 secondaryFetched = true
@@ -231,7 +235,8 @@ class BibleViewModelFollowerTest {
     fun `a missing secondary on the primary is not an error`() {
         val vm = follower()
         vm.setInstanceLinkSource(
-            active = true, mode = BibleSyncMode.FULL_REPLICA,
+            active = true,
+            mode = BibleSyncMode.FULL_REPLICA,
             fetchBibleFile = { remoteBible.readBytes() },
             fetchSecondaryBibleFile = { null }, // the primary has no second translation
         )
@@ -244,7 +249,8 @@ class BibleViewModelFollowerTest {
     fun `disconnecting restores the follower's own translation`() {
         val vm = follower()
         vm.setInstanceLinkSource(
-            active = true, mode = BibleSyncMode.FULL_REPLICA,
+            active = true,
+            mode = BibleSyncMode.FULL_REPLICA,
             fetchBibleFile = { remoteBible.readBytes() },
             fetchSecondaryBibleFile = null,
         )
@@ -266,7 +272,8 @@ class BibleViewModelFollowerTest {
         val vm = follower()
         var downloads = 0
         vm.setInstanceLinkSource(
-            active = true, mode = BibleSyncMode.FULL_REPLICA,
+            active = true,
+            mode = BibleSyncMode.FULL_REPLICA,
             fetchBibleFile = {
                 downloads++
             remoteBible.readBytes()
@@ -280,7 +287,8 @@ class BibleViewModelFollowerTest {
 
         vm.invalidateInstanceLinkBibleCache()
         vm.setInstanceLinkSource(
-            active = true, mode = BibleSyncMode.FULL_REPLICA,
+            active = true,
+            mode = BibleSyncMode.FULL_REPLICA,
             fetchBibleFile = {
                 downloads++
             remoteBible.readBytes()
@@ -297,7 +305,8 @@ class BibleViewModelFollowerTest {
         val bilingualDir = Files.createTempDirectory("cp-bible-lookahead-test").toFile()
         try {
             SpbFixture.spbFile(
-                bilingualDir, name = "p.spb",
+                bilingualDir,
+                name = "p.spb",
                 content = SpbFixture.buildContent(
                     title = "Primary",
                     books = listOf(SpbFixture.Book(43, "John", 3)),
@@ -305,7 +314,8 @@ class BibleViewModelFollowerTest {
                 ),
             )
             SpbFixture.spbFile(
-                bilingualDir, name = "s.spb",
+                bilingualDir,
+                name = "s.spb",
                 content = SpbFixture.buildContent(
                     title = "Secondary",
                     books = listOf(SpbFixture.Book(43, "Иоанна", 3)),
@@ -345,7 +355,8 @@ class BibleViewModelFollowerTest {
         val rangeDir = Files.createTempDirectory("cp-bible-range-test").toFile()
         try {
             SpbFixture.spbFile(
-                rangeDir, name = "r.spb",
+                rangeDir,
+                name = "r.spb",
                 content = SpbFixture.buildContent(
                     title = "Range",
                     books = listOf(SpbFixture.Book(43, "John", 3)),

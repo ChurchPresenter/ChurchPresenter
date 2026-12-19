@@ -49,8 +49,12 @@ class LottieBandRenderTest {
         LottieBandTestSupport.writeTemplate(
             dir,
             cfg = BibleLottieGenConfig(
-                canvasW = 1920, canvasH = 194, layout = SlotLayout.SIDE_BY_SIDE,
-                textAnimation = TextAnimation.FADE, textAlign = align, referenceAlign = align,
+                canvasW = 1920,
+                canvasH = 194,
+                layout = SlotLayout.SIDE_BY_SIDE,
+                textAnimation = TextAnimation.FADE,
+                textAlign = align,
+                referenceAlign = align,
             ),
         )
 
@@ -153,8 +157,11 @@ class LottieBandRenderTest {
         val file = LottieBandTestSupport.writeTemplate(
             dir,
             cfg = BibleLottieGenConfig(
-                canvasW = 1920, canvasH = 194, textAnimation = TextAnimation.FADE,
-                textAlign = BandTextAlign.CENTER, referenceAlign = BandTextAlign.CENTER,
+                canvasW = 1920,
+                canvasH = 194,
+                textAnimation = TextAnimation.FADE,
+                textAlign = BandTextAlign.CENTER,
+                referenceAlign = BandTextAlign.CENTER,
             ),
         )
         val settings = AppSettings(

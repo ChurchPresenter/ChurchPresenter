@@ -98,7 +98,9 @@ class TableScreenshotTest {
 
     @Test
     fun headerHovered() = hosannaPopup(
-        section, "headerHovered", keepHover = true,
+        section,
+        "headerHovered",
+        keepHover = true,
         drive = { onNodeWithText("Song Book").performMouseInput { moveTo(center) } },
     ) { Songs() }
 }

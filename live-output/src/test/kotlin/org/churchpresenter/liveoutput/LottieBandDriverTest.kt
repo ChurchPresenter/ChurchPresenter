@@ -28,8 +28,13 @@ class LottieBandDriverTest {
     private val template = LottieBandTestSupport.writeTemplate(
         dir,
         cfg = BibleLottieGenConfig(
-            canvasW = 960, canvasH = 180,
-            bgInSeconds = 0.1f, textInSeconds = 0.1f, holdSeconds = 0.2f, textOutSeconds = 0.1f, bgOutSeconds = 0.1f,
+            canvasW = 960,
+            canvasH = 180,
+            bgInSeconds = 0.1f,
+            textInSeconds = 0.1f,
+            holdSeconds = 0.2f,
+            textOutSeconds = 0.1f,
+            bgOutSeconds = 0.1f,
         ),
     )
     private val verse =
@@ -39,8 +44,11 @@ class LottieBandDriverTest {
 
     /** The phases a band goes through on go live and then one text change. */
     private val enterThenSwap = listOf(
-        BibleBandPhase.IDLE, BibleBandPhase.ENTER, BibleBandPhase.HOLD,
-        BibleBandPhase.TEXT_SWAP, BibleBandPhase.HOLD,
+        BibleBandPhase.IDLE,
+        BibleBandPhase.ENTER,
+        BibleBandPhase.HOLD,
+        BibleBandPhase.TEXT_SWAP,
+        BibleBandPhase.HOLD,
     )
 
     @AfterTest

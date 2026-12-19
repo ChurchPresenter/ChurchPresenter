@@ -304,7 +304,9 @@ class ContinuationEngineTest {
     @Test fun `an expired sticky still resolves from history`() = withChapterHistory {
         val t = fixture(listOf(EngineVerse("9-10-1", 9, 10, 1, "alpha beta gamma delta epsilon zeta", false)))
         val state = stateWithSticky(
-            9, 15, "alpha beta gamma delta epsilon zeta",
+            9,
+            15,
+            "alpha beta gamma delta epsilon zeta",
             expiresAt = System.currentTimeMillis() - 1_000L,
         )
         state.touchChapterHistory(9, 10)

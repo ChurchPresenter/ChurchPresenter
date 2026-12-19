@@ -207,8 +207,11 @@ internal fun migrateStageMonitorZoneNames(raw: String): String {
     val stageMonitor = parseSettingsRoot(raw)?.get("stageMonitorSettings")?.jsonObject ?: return raw
     val root = parseSettingsRoot(raw) ?: return raw
     val slots = mapOf(
-        "TOP_LEFT" to "A", "TOP_RIGHT" to "B",
-        "BOTTOM_LEFT" to "C", "BOTTOM_MIDDLE" to "D", "BOTTOM_RIGHT" to "E",
+        "TOP_LEFT" to "A",
+        "TOP_RIGHT" to "B",
+        "BOTTOM_LEFT" to "C",
+        "BOTTOM_MIDDLE" to "D",
+        "BOTTOM_RIGHT" to "E",
     )
     val zones = stageMonitor["contentZones"]?.jsonObject
     val styles = stageMonitor["zoneStyles"]?.jsonObject
@@ -303,13 +306,18 @@ internal fun migrateProjectionSettings(raw: String): String {
     if ("screenAssignments" in proj) return raw // already new format
 
     val oldKeys = setOf(
-        "screen1Assignment", "screen2Assignment",
-        "screen3Assignment", "screen4Assignment", "numberOfWindows",
+        "screen1Assignment",
+        "screen2Assignment",
+        "screen3Assignment",
+        "screen4Assignment",
+        "numberOfWindows",
     )
     val assignments = buildJsonArray {
         for (key in listOf(
-            "screen1Assignment", "screen2Assignment",
-                           "screen3Assignment", "screen4Assignment",
+            "screen1Assignment",
+            "screen2Assignment",
+                           "screen3Assignment",
+            "screen4Assignment",
         )) {
             val value = proj[key]
             if (value != null) add(value)

@@ -187,87 +187,107 @@ enum class ShortcutAction(
 ) {
     // ── Menu accelerators ────────────────────────────────────────────────────
     NEW_SCHEDULE(
-        ShortcutScope.MENU, Res.string.shortcut_description_new_schedule,
+        ShortcutScope.MENU,
+        Res.string.shortcut_description_new_schedule,
         listOf(KeyChord.of(Key.N, ctrl = true, shift = true)),
     ),
     OPEN_SCHEDULE(
-        ShortcutScope.MENU, Res.string.shortcut_description_open_schedule,
+        ShortcutScope.MENU,
+        Res.string.shortcut_description_open_schedule,
         listOf(KeyChord.of(Key.O, ctrl = true)),
     ),
     SAVE_SCHEDULE(
-        ShortcutScope.MENU, Res.string.shortcut_description_save_schedule,
+        ShortcutScope.MENU,
+        Res.string.shortcut_description_save_schedule,
         listOf(KeyChord.of(Key.S, ctrl = true)),
     ),
     SAVE_SCHEDULE_AS(
-        ShortcutScope.MENU, Res.string.shortcut_description_save_schedule_as,
+        ShortcutScope.MENU,
+        Res.string.shortcut_description_save_schedule_as,
         emptyList(),
     ),
     CLOSE_SCHEDULE(
-        ShortcutScope.MENU, Res.string.shortcut_description_close_schedule,
+        ShortcutScope.MENU,
+        Res.string.shortcut_description_close_schedule,
         listOf(KeyChord.of(Key.W, ctrl = true)),
     ),
     EXIT(
-        ShortcutScope.MENU, Res.string.shortcut_description_exit,
+        ShortcutScope.MENU,
+        Res.string.shortcut_description_exit,
         listOf(KeyChord.of(Key.Q, ctrl = true)),
     ),
     OPEN_SETTINGS(
-        ShortcutScope.MENU, Res.string.shortcut_description_settings,
+        ShortcutScope.MENU,
+        Res.string.shortcut_description_settings,
         listOf(KeyChord.of(Key.T, ctrl = true)),
     ),
     KEYBOARD_SHORTCUTS(
-        ShortcutScope.MENU, Res.string.shortcut_description_f1_keyboard_shortcuts,
+        ShortcutScope.MENU,
+        Res.string.shortcut_description_f1_keyboard_shortcuts,
         listOf(KeyChord.of(Key.F1)),
     ),
     OPEN_SONG_LIBRARY(
-        ShortcutScope.MENU, Res.string.shortcut_description_open_song_library,
+        ShortcutScope.MENU,
+        Res.string.shortcut_description_open_song_library,
         listOf(KeyChord.of(Key.L, ctrl = true, shift = true)),
     ),
     OPEN_CONVERTER(
-        ShortcutScope.MENU, Res.string.shortcut_description_open_converter,
+        ShortcutScope.MENU,
+        Res.string.shortcut_description_open_converter,
         listOf(KeyChord.of(Key.K, ctrl = true, shift = true)),
     ),
     OPEN_CALENDAR_MANAGER(
-        ShortcutScope.MENU, Res.string.shortcut_description_open_calendar_manager,
+        ShortcutScope.MENU,
+        Res.string.shortcut_description_open_calendar_manager,
         listOf(KeyChord.of(Key.D, ctrl = true, shift = true)),
     ),
     ZOOM_IN(
-        ShortcutScope.MENU, Res.string.shortcut_description_zoom_in,
+        ShortcutScope.MENU,
+        Res.string.shortcut_description_zoom_in,
         listOf(KeyChord.of(Key.Equals, ctrl = true)),
     ),
     ZOOM_OUT(
-        ShortcutScope.MENU, Res.string.shortcut_description_zoom_out,
+        ShortcutScope.MENU,
+        Res.string.shortcut_description_zoom_out,
         listOf(KeyChord.of(Key.Minus, ctrl = true)),
     ),
     ADD_TO_SCHEDULE(
-        ShortcutScope.MENU, Res.string.shortcut_description_add_to_schedule,
+        ShortcutScope.MENU,
+        Res.string.shortcut_description_add_to_schedule,
         listOf(KeyChord.of(Key.F2)),
     ),
     REMOVE_FROM_SCHEDULE(
-        ShortcutScope.MENU, Res.string.shortcut_description_remove_from_schedule,
+        ShortcutScope.MENU,
+        Res.string.shortcut_description_remove_from_schedule,
         listOf(KeyChord.of(Key.Delete)),
     ),
 
     // ── Global ───────────────────────────────────────────────────────────────
     CLEAR_OUTPUT(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_escape,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_escape,
         listOf(KeyChord.of(Key.Escape)),
     ),
     CLEAR_TEXT(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_clear_text,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_clear_text,
         listOf(KeyChord.of(Key.F3)),
     ),
     CLEAR_TEXT_AND_BACKGROUND(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_clear_text_and_background,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_clear_text_and_background,
         listOf(KeyChord.of(Key.F4)),
     ),
 
     // ── Every tab with a Go Live button ──────────────────────────────────────
     GO_LIVE(
-        ShortcutScope.TABS, Res.string.shortcut_description_go_live_key,
+        ShortcutScope.TABS,
+        Res.string.shortcut_description_go_live_key,
         listOf(KeyChord.of(Key.Enter), KeyChord.of(Key.NumPadEnter)),
     ),
     SWITCH_SEARCH_LIVE(
-        ShortcutScope.TABS, Res.string.shortcut_description_switch_search_live,
+        ShortcutScope.TABS,
+        Res.string.shortcut_description_switch_search_live,
         listOf(KeyChord.of(Key.Tab, ctrl = true)),
     ),
 
@@ -282,147 +302,187 @@ enum class ShortcutAction(
     SCHEDULE_STEP_PREVIOUS(ShortcutScope.GLOBAL, Res.string.shortcut_description_schedule_step_previous, emptyList()),
     RELEASE_ALL_SCREENS(ShortcutScope.GLOBAL, Res.string.shortcut_description_release_all_screens, emptyList()),
     UNDO(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_undo,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_undo,
         listOf(KeyChord.of(Key.Z, ctrl = true)),
     ),
     REDO(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_redo,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_redo,
         listOf(KeyChord.of(Key.Z, ctrl = true, shift = true)),
     ),
     CLICKER_NEXT(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_clicker_next,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_clicker_next,
         listOf(KeyChord.of(Key.PageDown)),
     ),
     CLICKER_PREVIOUS(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_clicker_prev,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_clicker_prev,
         listOf(KeyChord.of(Key.PageUp)),
     ),
     SWITCH_TO_BIBLE(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_f6_bible,
-        listOf(KeyChord.of(Key.F6)), Tabs.BIBLE,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_f6_bible,
+        listOf(KeyChord.of(Key.F6)),
+        Tabs.BIBLE,
     ),
     SWITCH_TO_SONGS(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_f7_songs,
-        listOf(KeyChord.of(Key.F7)), Tabs.SONGS,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_f7_songs,
+        listOf(KeyChord.of(Key.F7)),
+        Tabs.SONGS,
     ),
     SWITCH_TO_PICTURES(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_f8_pictures,
-        listOf(KeyChord.of(Key.F8)), Tabs.PICTURES,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_f8_pictures,
+        listOf(KeyChord.of(Key.F8)),
+        Tabs.PICTURES,
     ),
     SWITCH_TO_PRESENTATION(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_f9_presentation,
-        listOf(KeyChord.of(Key.F9)), Tabs.PRESENTATION,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_f9_presentation,
+        listOf(KeyChord.of(Key.F9)),
+        Tabs.PRESENTATION,
     ),
     SWITCH_TO_MEDIA(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_f10_media,
-        listOf(KeyChord.of(Key.F10)), Tabs.MEDIA,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_f10_media,
+        listOf(KeyChord.of(Key.F10)),
+        Tabs.MEDIA,
     ),
     SWITCH_TO_LOWER_THIRD(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_f11_lower_third,
-        listOf(KeyChord.of(Key.F11)), Tabs.LOWER_THIRD,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_f11_lower_third,
+        listOf(KeyChord.of(Key.F11)),
+        Tabs.LOWER_THIRD,
     ),
     SWITCH_TO_ANNOUNCEMENTS(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_f12_announcements,
-        listOf(KeyChord.of(Key.F12)), Tabs.ANNOUNCEMENTS,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_f12_announcements,
+        listOf(KeyChord.of(Key.F12)),
+        Tabs.ANNOUNCEMENTS,
     ),
 
     // ── Bible tab ────────────────────────────────────────────────────────────
     BIBLE_PREVIOUS_VERSE(
-        ShortcutScope.BIBLE, Res.string.shortcut_description_prev_verse,
+        ShortcutScope.BIBLE,
+        Res.string.shortcut_description_prev_verse,
         listOf(KeyChord.of(Key.DirectionUp)),
     ),
     BIBLE_NEXT_VERSE(
-        ShortcutScope.BIBLE, Res.string.shortcut_description_next_verse,
+        ShortcutScope.BIBLE,
+        Res.string.shortcut_description_next_verse,
         listOf(KeyChord.of(Key.DirectionDown)),
     ),
     BIBLE_PREVIOUS_CHAPTER(
-        ShortcutScope.BIBLE, Res.string.shortcut_description_prev_chapter,
+        ShortcutScope.BIBLE,
+        Res.string.shortcut_description_prev_chapter,
         listOf(KeyChord.of(Key.DirectionLeft)),
     ),
     BIBLE_NEXT_CHAPTER(
-        ShortcutScope.BIBLE, Res.string.shortcut_description_next_chapter,
+        ShortcutScope.BIBLE,
+        Res.string.shortcut_description_next_chapter,
         listOf(KeyChord.of(Key.DirectionRight)),
     ),
 
     // ── Songs tab ────────────────────────────────────────────────────────────
     SONGS_PREVIOUS_SECTION(
-        ShortcutScope.SONGS, Res.string.shortcut_description_prev_section,
+        ShortcutScope.SONGS,
+        Res.string.shortcut_description_prev_section,
         listOf(KeyChord.of(Key.DirectionUp)),
     ),
     SONGS_NEXT_SECTION(
-        ShortcutScope.SONGS, Res.string.shortcut_description_next_section,
+        ShortcutScope.SONGS,
+        Res.string.shortcut_description_next_section,
         listOf(KeyChord.of(Key.DirectionDown)),
     ),
     SONGS_PREVIOUS(
-        ShortcutScope.SONGS, Res.string.shortcut_description_prev_song,
+        ShortcutScope.SONGS,
+        Res.string.shortcut_description_prev_song,
         listOf(KeyChord.of(Key.DirectionLeft)),
     ),
     SONGS_NEXT(
-        ShortcutScope.SONGS, Res.string.shortcut_description_next_song,
+        ShortcutScope.SONGS,
+        Res.string.shortcut_description_next_song,
         listOf(KeyChord.of(Key.DirectionRight)),
     ),
 
     // ── Pictures tab ─────────────────────────────────────────────────────────
     PICTURES_PREVIOUS(
-        ShortcutScope.PICTURES, Res.string.shortcut_description_prev_image,
+        ShortcutScope.PICTURES,
+        Res.string.shortcut_description_prev_image,
         listOf(KeyChord.of(Key.DirectionLeft)),
     ),
     PICTURES_NEXT(
-        ShortcutScope.PICTURES, Res.string.shortcut_description_next_image,
+        ShortcutScope.PICTURES,
+        Res.string.shortcut_description_next_image,
         listOf(KeyChord.of(Key.DirectionRight)),
     ),
     PICTURES_ROW_UP(
-        ShortcutScope.PICTURES, Res.string.shortcut_description_nav_up,
+        ShortcutScope.PICTURES,
+        Res.string.shortcut_description_nav_up,
         listOf(KeyChord.of(Key.DirectionUp)),
     ),
     PICTURES_ROW_DOWN(
-        ShortcutScope.PICTURES, Res.string.shortcut_description_nav_down,
+        ShortcutScope.PICTURES,
+        Res.string.shortcut_description_nav_down,
         listOf(KeyChord.of(Key.DirectionDown)),
     ),
     PICTURES_PLAY_PAUSE(
-        ShortcutScope.PICTURES, Res.string.shortcut_description_play_pause,
+        ShortcutScope.PICTURES,
+        Res.string.shortcut_description_play_pause,
         listOf(KeyChord.of(Key.Spacebar)),
     ),
     PICTURES_AUDIO_PLAY_PAUSE(
-        ShortcutScope.PICTURES, Res.string.shortcut_description_pictures_audio_play_pause,
+        ShortcutScope.PICTURES,
+        Res.string.shortcut_description_pictures_audio_play_pause,
         listOf(KeyChord.of(Key.Spacebar, shift = true)),
     ),
     PICTURES_AUDIO_MUTE(
-        ShortcutScope.PICTURES, Res.string.shortcut_description_pictures_audio_mute,
+        ShortcutScope.PICTURES,
+        Res.string.shortcut_description_pictures_audio_mute,
         listOf(KeyChord.of(Key.M)),
     ),
 
     // ── Presentation tab ─────────────────────────────────────────────────────
     PRESENTATION_PREVIOUS(
-        ShortcutScope.PRESENTATION, Res.string.shortcut_description_prev_slide,
+        ShortcutScope.PRESENTATION,
+        Res.string.shortcut_description_prev_slide,
         listOf(KeyChord.of(Key.DirectionLeft), KeyChord.of(Key.DirectionUp)),
     ),
     PRESENTATION_NEXT(
-        ShortcutScope.PRESENTATION, Res.string.shortcut_description_next_slide,
+        ShortcutScope.PRESENTATION,
+        Res.string.shortcut_description_next_slide,
         listOf(KeyChord.of(Key.DirectionRight), KeyChord.of(Key.DirectionDown)),
     ),
     PRESENTATION_PLAY_PAUSE(
-        ShortcutScope.PRESENTATION, Res.string.shortcut_description_play_pause,
+        ShortcutScope.PRESENTATION,
+        Res.string.shortcut_description_play_pause,
         listOf(KeyChord.of(Key.Spacebar)),
     ),
     PRESENTATION_BLANK(
-        ShortcutScope.PRESENTATION, Res.string.shortcut_description_blank_output,
+        ShortcutScope.PRESENTATION,
+        Res.string.shortcut_description_blank_output,
         listOf(KeyChord.of(Key.B), KeyChord.of(Key.Period)),
     ),
 
     // ── Media tab ────────────────────────────────────────────────────────────
     MEDIA_PLAY_PAUSE(
-        ShortcutScope.MEDIA, Res.string.shortcut_description_media_play_pause,
+        ShortcutScope.MEDIA,
+        Res.string.shortcut_description_media_play_pause,
         listOf(KeyChord.of(Key.Spacebar)),
     ),
     MEDIA_MUTE(
-        ShortcutScope.MEDIA, Res.string.shortcut_description_mute,
+        ShortcutScope.MEDIA,
+        Res.string.shortcut_description_mute,
         listOf(KeyChord.of(Key.M)),
     ),
 
     // ── Canvas tab ───────────────────────────────────────────────────────────
     CANVAS_DELETE_SOURCE(
-        ShortcutScope.CANVAS, Res.string.shortcut_description_delete_source,
+        ShortcutScope.CANVAS,
+        Res.string.shortcut_description_delete_source,
         listOf(KeyChord.of(Key.Delete), KeyChord.of(Key.Backspace)),
     ),
 
@@ -434,43 +494,53 @@ enum class ShortcutAction(
      * depend on the focus stand-down behaving.
      */
     QUICK_BACKGROUND_RESET(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_quick_background_reset,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_quick_background_reset,
         listOf(KeyChord.of(Key.Zero, ctrl = true)),
     ),
     QUICK_BACKGROUND_1(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_quick_background_1,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_quick_background_1,
         listOf(KeyChord.of(Key.One, ctrl = true)),
     ),
     QUICK_BACKGROUND_2(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_quick_background_2,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_quick_background_2,
         listOf(KeyChord.of(Key.Two, ctrl = true)),
     ),
     QUICK_BACKGROUND_3(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_quick_background_3,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_quick_background_3,
         listOf(KeyChord.of(Key.Three, ctrl = true)),
     ),
     QUICK_BACKGROUND_4(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_quick_background_4,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_quick_background_4,
         listOf(KeyChord.of(Key.Four, ctrl = true)),
     ),
     QUICK_BACKGROUND_5(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_quick_background_5,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_quick_background_5,
         listOf(KeyChord.of(Key.Five, ctrl = true)),
     ),
     QUICK_BACKGROUND_6(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_quick_background_6,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_quick_background_6,
         listOf(KeyChord.of(Key.Six, ctrl = true)),
     ),
     QUICK_BACKGROUND_7(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_quick_background_7,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_quick_background_7,
         listOf(KeyChord.of(Key.Seven, ctrl = true)),
     ),
     QUICK_BACKGROUND_8(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_quick_background_8,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_quick_background_8,
         listOf(KeyChord.of(Key.Eight, ctrl = true)),
     ),
     QUICK_BACKGROUND_9(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_quick_background_9,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_quick_background_9,
         listOf(KeyChord.of(Key.Nine, ctrl = true)),
     ),
 
@@ -480,7 +550,8 @@ enum class ShortcutAction(
      * whoever wants it choose their own in the shortcuts dialog.
      */
     QUICK_BACKGROUND_10(
-        ShortcutScope.GLOBAL, Res.string.shortcut_description_quick_background_10,
+        ShortcutScope.GLOBAL,
+        Res.string.shortcut_description_quick_background_10,
         emptyList(),
     ),
 
@@ -500,7 +571,8 @@ enum class ShortcutAction(
     STOP_MACRO(ShortcutScope.MACROS, Res.string.shortcut_description_stop_macro, macroKey(Key.Period)),
     CONTINUE_MACRO(ShortcutScope.MACROS, Res.string.shortcut_description_continue_macro, macroKey(Key.Enter)),
     OPEN_MACRO_BUILDER(
-        ShortcutScope.MACROS, Res.string.shortcut_description_open_macro_builder,
+        ShortcutScope.MACROS,
+        Res.string.shortcut_description_open_macro_builder,
         listOf(KeyChord.of(Key.M, ctrl = true, shift = true)),
     ),
 

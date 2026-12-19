@@ -79,7 +79,10 @@ internal fun AppRootState.InstanceLinkFollowerWiring() {
         val link = appSettings.instanceLink
         if (shouldAutoConnectInstanceLink(link)) {
             instanceLinkViewModel.connect(
-                link.primaryHost, link.primaryPort, link.apiKey, link.deviceId,
+                link.primaryHost,
+                link.primaryPort,
+                link.apiKey,
+                link.deviceId,
                 link.reconnectDelayMs.toLong(),
             )
         } else if (shouldDisconnectInstanceLink(link)) {
@@ -91,7 +94,9 @@ internal fun AppRootState.InstanceLinkFollowerWiring() {
         instanceLinkViewModel.remoteLiveState.collectLatest { state ->
             if (state == null) return@collectLatest
             applyRemoteLiveState(
-                state, presenterManager, instanceLinkViewModel,
+                state,
+                presenterManager,
+                instanceLinkViewModel,
                 bibleSyncMode = appSettings.instanceLink.bibleSyncMode,
                 localPrimaryBible = primaryBibleForInstanceLink,
                 localScenes = scenesForInstanceLink,
@@ -111,7 +116,8 @@ internal fun AppRootState.InstanceLinkFollowerWiring() {
             val bytes = instanceLinkViewModel.fetchPresentationSlideBytes(slide.id, slide.index)
             if (bytes == null) {
                 InstanceLinkLogger.log(
-                    InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+                    InstanceLinkLogSide.FOLLOWER,
+                    "apply_live_state",
                     mapOf("contentType" to "PRESENTATION", "resolved" to false, "reason" to "fetch_failed"),
                 )
                 return@collectLatest
@@ -122,7 +128,8 @@ internal fun AppRootState.InstanceLinkFollowerWiring() {
             }
             if (bitmap == null) {
                 InstanceLinkLogger.log(
-                    InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+                    InstanceLinkLogSide.FOLLOWER,
+                    "apply_live_state",
                     mapOf("contentType" to "PRESENTATION", "resolved" to false, "reason" to "decode_failed"),
                 )
                 return@collectLatest
@@ -133,7 +140,8 @@ internal fun AppRootState.InstanceLinkFollowerWiring() {
                 presenterManager.setShowPresenterWindow(true)
             }
             InstanceLinkLogger.log(
-                InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+                InstanceLinkLogSide.FOLLOWER,
+                "apply_live_state",
                 mapOf("contentType" to "PRESENTATION", "resolved" to true, "isLive" to slide.isLive),
             )
         }
@@ -175,7 +183,8 @@ internal fun AppRootState.MirroredBackgroundsWiring() {
                 instanceLinkBackgroundCacheDir.listFiles()?.forEach { it.delete() }
             }
             InstanceLinkLogger.log(
-                InstanceLinkLogSide.FOLLOWER, "cache_invalidated",
+                InstanceLinkLogSide.FOLLOWER,
+                "cache_invalidated",
                 mapOf("kind" to "backgrounds", "trigger" to "backgrounds_updated"),
             )
         }

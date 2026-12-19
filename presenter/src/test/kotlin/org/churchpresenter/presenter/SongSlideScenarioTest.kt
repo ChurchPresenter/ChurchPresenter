@@ -170,7 +170,10 @@ class SongSlideScenarioTest {
     @Test
     fun `a line-mode look-ahead fits languages whose translations run short or are missing`() = runComposeUiTest {
         val first = LyricSection(
-            header = "[Verse 1]", title = "Amazing Grace", songNumber = 0, type = Constants.SECTION_TYPE_VERSE,
+            header = "[Verse 1]",
+            title = "Amazing Grace",
+            songNumber = 0,
+            type = Constants.SECTION_TYPE_VERSE,
             lines = listOf("Amazing grace", "how sweet the sound", "that saved a wretch"),
             translations = listOf(SectionTranslation(lines = listOf("uno")), SectionTranslation()),
         )

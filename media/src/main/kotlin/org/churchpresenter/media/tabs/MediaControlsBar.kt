@@ -276,7 +276,12 @@ private fun MediaTabScope.MediaSubtitlesButton(
                             title = subtitleFileTitle,
                             filters = listOf(
                                 FileNameExtensionFilter(
-                                    subtitleFilesLabel, "srt", "vtt", "ass", "ssa", "sub",
+                                    subtitleFilesLabel,
+                                    "srt",
+                                    "vtt",
+                                    "ass",
+                                    "ssa",
+                                    "sub",
                                 ),
                             ),
                             selectDirectory = false,

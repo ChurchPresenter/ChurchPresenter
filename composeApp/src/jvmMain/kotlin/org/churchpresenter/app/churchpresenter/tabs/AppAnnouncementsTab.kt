@@ -34,7 +34,9 @@ fun AppAnnouncementsTab(
         onAddToSchedule = onAddToSchedule,
         onSavePreset = onSavePreset,
         previewOutput = rememberPreviewOutput(
-            appSettings, Constants.PREVIEW_TAB_ANNOUNCEMENTS, Presenting.ANNOUNCEMENTS,
+            appSettings,
+            Constants.PREVIEW_TAB_ANNOUNCEMENTS,
+            Presenting.ANNOUNCEMENTS,
         ),
         stageMonitorScreens = stageMonitorScreenIndices(appSettings.projectionSettings),
         outputPicker = {

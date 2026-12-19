@@ -37,7 +37,11 @@ class ListsScreenshotTest {
         .map { NavigationItem(it.lowercase(), it) }
     private val chapters = (1..6).map { NavigationItem("$it", "$it") }
     private val thumbLabels = ThumbnailLabels(
-        "Go live", "Hide", "Show", "Hidden", "LIVE",
+        "Go live",
+        "Hide",
+        "Show",
+        "Hidden",
+        "LIVE",
         ThumbnailFileLabels("Missing", "Locate", "Offline"),
     )
 
@@ -66,26 +70,34 @@ class ListsScreenshotTest {
             Column {
                 ListRow("Amazing Grace", {}, leading = { ListMeta("42") }, trailing = { ListMeta("Hymnal") })
                 ListRow(
-                    "Lobby", {},
+                    "Lobby",
+                    {},
                     leading = { Checkbox(true, {}, "") },
                     trailing = { Tag("Online", color = ChipColor.Song) },
                 )
                 ListDivider()
                 ListRow(
-                    "Amazing Grace", {}, supporting = "Hymnal · 4 verses",
-                    leading = { ListIconTile(testIcon()) }, trailing = { Tag("Song", color = ChipColor.Song) },
+                    "Amazing Grace",
+                    {},
+                    supporting = "Hymnal · 4 verses",
+                    leading = { ListIconTile(testIcon()) },
+                    trailing = { Tag("Song", color = ChipColor.Song) },
                 )
                 ListDivider()
                 ListRow(
-                    "Sermon.pptx", {}, supporting = "24 slides",
+                    "Sermon.pptx",
+                    {},
+                    supporting = "24 slides",
                     leading = { Thumbnail(testSlide(), {}, thumbLabels, size = ThumbnailSize.Small) },
                 )
                 ListDivider()
                 ListRow(
-                    "06:32  Could you say more about the passage in Romans?", {},
+                    "06:32  Could you say more about the passage in Romans?",
+                    {},
                     supporting = "Asked by a guest · 3 votes. Long questions wrap to two lines here and then end " +
                         "with an ellipsis when they run longer than that.",
-                    threeLine = true, trailing = { Tag("Approved") },
+                    threeLine = true,
+                    trailing = { Tag("Approved") },
                 )
             }
         }

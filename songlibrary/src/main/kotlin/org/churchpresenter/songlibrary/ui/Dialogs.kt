@@ -217,7 +217,11 @@ fun BatchEditDialog(
     val ticked = remember { mutableStateMapOf<SongField, Boolean>() }
     val values = remember { mutableStateMapOf<SongField, String>() }
     val fields = listOf(
-        SongField.SONGBOOK, SongField.AUTHOR, SongField.COMPOSER, SongField.TUNE, SongField.CCLI,
+        SongField.SONGBOOK,
+        SongField.AUTHOR,
+        SongField.COMPOSER,
+        SongField.TUNE,
+        SongField.CCLI,
     )
     val chosen = fields.filter { ticked[it] == true }.associateWith { values[it].orEmpty() }
 

@@ -158,15 +158,19 @@ private class TickerGeometry(builder: LottieBuilder, val cfg: LottieGenConfig) {
         isRight -> {
             val bx = -halfBW + bandW * badgeFrac
             listOf(
-                listOf(-halfBW, -halfBH), listOf(bx, -halfBH),
-                listOf(bx - slantW, halfBH), listOf(-halfBW, halfBH),
+                listOf(-halfBW, -halfBH),
+                listOf(bx, -halfBH),
+                listOf(bx - slantW, halfBH),
+                listOf(-halfBW, halfBH),
             )
         }
         else -> {
             val bx = halfBW - bandW * badgeFrac
             listOf(
-                listOf(bx + slantW, -halfBH), listOf(halfBW, -halfBH),
-                listOf(halfBW, halfBH), listOf(bx, halfBH),
+                listOf(bx + slantW, -halfBH),
+                listOf(halfBW, -halfBH),
+                listOf(halfBW, halfBH),
+                listOf(bx, halfBH),
             )
         }
     }
@@ -382,7 +386,8 @@ private fun LottieBuilder.addLogo(g: TickerGeometry) {
         }
     addImageAsset("logo", cfg.logoData, cfg.logoW, cfg.logoH)
     addImageLayer(
-        "Logo", "logo",
+        "Logo",
+        "logo",
         LottieBuilder.defaultTransform(
             position = LottieBuilder.animatedProp(g.riseKeyframes(BAND_START_PCT, cx, g.bandCY)),
             anchor = LottieBuilder.staticPropArray(cfg.logoW / 2.0, cfg.logoH / 2.0, 0.0),
@@ -426,7 +431,8 @@ private fun LottieBuilder.addStripes(g: TickerGeometry) {
         }
     }
     addShapeLayer(
-        "Stripes", shapes,
+        "Stripes",
+        shapes,
         LottieBuilder.defaultTransform(position = LottieBuilder.animatedProp(g.bandRise())),
     )
 }
@@ -468,7 +474,9 @@ private fun LottieBuilder.addTickerBar(g: TickerGeometry) {
         makeFill(g.accentLottie, alpha),
     )
     makeStroke(
-        g.borderLottie, g.borderPx * TICKER_BORDER_FACTOR, g.cfg.borderColorAlpha.toDouble(),
+        g.borderLottie,
+        g.borderPx * TICKER_BORDER_FACTOR,
+        g.cfg.borderColorAlpha.toDouble(),
     )?.let { items.add(it) }
     addShapeLayer(
         "Ticker Bar",
@@ -488,7 +496,9 @@ private fun LottieBuilder.addDetailBar(g: TickerGeometry) {
         makeFill(g.accentLottie, alpha),
     )
     makeStroke(
-        g.borderLottie, g.borderPx * TICKER_BORDER_FACTOR, g.cfg.borderColorAlpha.toDouble(),
+        g.borderLottie,
+        g.borderPx * TICKER_BORDER_FACTOR,
+        g.cfg.borderColorAlpha.toDouble(),
     )?.let { items.add(it) }
     addShapeLayer(
         "Detail Bar",

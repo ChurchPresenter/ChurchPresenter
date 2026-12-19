@@ -394,7 +394,8 @@ private fun WeekOverview(blocks: List<ScheduleBlock>, colours: ScheduleColours) 
                         Swatch(colour)
                         Spacer(Modifier.width(6.dp))
                         Text(
-                            colours.nameOf(block.action), fontSize = AppTheme.typography.captionSmall.fontSize,
+                            colours.nameOf(block.action),
+                            fontSize = AppTheme.typography.captionSmall.fontSize,
                             color = scheme.onSurfaceVariant,
                         )
                     }

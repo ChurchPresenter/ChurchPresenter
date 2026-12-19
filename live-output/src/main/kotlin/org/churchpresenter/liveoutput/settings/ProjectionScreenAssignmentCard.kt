@@ -72,7 +72,11 @@ internal fun ScreenAssignmentCard(
 SettingsSection(title = stringResource(Res.string.screen_assignment)) {
     // Detected screens info + simulate stepper + Identify button
     ScreenAssignmentInfoRow(
-        detectedScreens, presenterWindowCount, simulationOn, devWindowCount, onIdentifyScreen,
+        detectedScreens,
+        presenterWindowCount,
+        simulationOn,
+        devWindowCount,
+        onIdentifyScreen,
     ) { count -> updateProjection { it.copy(devWindowCount = count) } }
     Spacer(modifier = Modifier.height(4.dp))
 
@@ -84,7 +88,10 @@ SettingsSection(title = stringResource(Res.string.screen_assignment)) {
     val resolutionCellWidth = 108.dp
 
     ScreenAssignmentColumnHeaders(
-        devWindowedFallback, screenLabelWidth, displayDropdownWidth, resolutionCellWidth,
+        devWindowedFallback,
+        screenLabelWidth,
+        displayDropdownWidth,
+        resolutionCellWidth,
     )
 
     HorizontalDivider(color = AppTheme.colors.outlineVariant, thickness = 1.dp)
@@ -259,8 +266,10 @@ private fun SimulatedResolutionCell(
             onChange = { w, h ->
                 onResize(
                     assignment.copy(
-                        devWindowWidth = w, devWindowHeight = h,
-                        simulatedWindowWidth = 0, simulatedWindowHeight = 0,
+                        devWindowWidth = w,
+                        devWindowHeight = h,
+                        simulatedWindowWidth = 0,
+                        simulatedWindowHeight = 0,
                     ),
                 )
             },

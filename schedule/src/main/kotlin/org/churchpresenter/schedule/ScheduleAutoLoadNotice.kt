@@ -187,7 +187,9 @@ private fun timeLeftText(minutes: Long): String {
     return when {
         days > 0 -> stringResource(Res.string.schedule_autoload_days_hours, days.toInt(), hours.toInt())
         hours > 0 -> stringResource(
-            Res.string.schedule_autoload_hours_minutes, hours.toInt(), (minutes % MINUTES_PER_HOUR).toInt(),
+            Res.string.schedule_autoload_hours_minutes,
+            hours.toInt(),
+            (minutes % MINUTES_PER_HOUR).toInt(),
         )
         else -> stringResource(Res.string.schedule_autoload_minutes, minutes.toInt())
     }

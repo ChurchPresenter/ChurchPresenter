@@ -130,7 +130,12 @@ class StartupPromptsTest {
     fun `a new install meets its dialogs every other start`() {
         assertEquals(
             listOf(
-                listOf("ShowSetupWizard"), emptyList(), listOf("update"), emptyList(), listOf("wickIntro"), emptyList(),
+                listOf("ShowSetupWizard"),
+                emptyList(),
+                listOf("update"),
+                emptyList(),
+                listOf("wickIntro"),
+                emptyList(),
             ),
             launches(6),
         )

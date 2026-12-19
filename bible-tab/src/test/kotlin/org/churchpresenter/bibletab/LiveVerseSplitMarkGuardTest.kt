@@ -24,7 +24,8 @@ class LiveVerseSplitMarkGuardTest {
     fun setUp() {
         dir = Files.createTempDirectory("cp-split-mark").toFile()
         SpbFixture.spbFile(
-            dir, name = "test.spb",
+            dir,
+            name = "test.spb",
             content = SpbFixture.buildContent(
                 title = "Split Bible",
                 books = listOf(SpbFixture.Book(17, "Esther", 1)),

@@ -34,16 +34,20 @@ internal fun withPreviewProfile(
     val proj = s.projectionSettings
     val updatedProj = when (outputKind) {
         OutputKind.SCREEN -> proj.withAssignment(
-            screenIndex, proj.getAssignment(screenIndex).copy(activeProfileId = pickedId),
+            screenIndex,
+            proj.getAssignment(screenIndex).copy(activeProfileId = pickedId),
         )
         OutputKind.BROWSER_SOURCE -> proj.withBrowserSourceOutput(
-            screenIndex, proj.getBrowserSourceOutput(screenIndex).copy(activeProfileId = pickedId),
+            screenIndex,
+            proj.getBrowserSourceOutput(screenIndex).copy(activeProfileId = pickedId),
         )
         OutputKind.NDI -> proj.withNdiOutput(
-            screenIndex, proj.getNdiOutput(screenIndex).copy(activeProfileId = pickedId),
+            screenIndex,
+            proj.getNdiOutput(screenIndex).copy(activeProfileId = pickedId),
         )
         OutputKind.OMT -> proj.withOmtOutput(
-            screenIndex, proj.getOmtOutput(screenIndex).copy(activeProfileId = pickedId),
+            screenIndex,
+            proj.getOmtOutput(screenIndex).copy(activeProfileId = pickedId),
         )
     }
     s.copy(projectionSettings = updatedProj)

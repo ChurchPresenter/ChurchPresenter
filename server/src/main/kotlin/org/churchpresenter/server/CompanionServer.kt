@@ -759,7 +759,11 @@ class CompanionServer(
                 infoAndSongRoutes(this@CompanionServer, json, scope)
                 scheduleRoutes(this@CompanionServer, _schedule, json, scope)
                 bibleAndDictionaryRoutes(
-                    this@CompanionServer, _bible, _bibleCatalog, json, scope,
+                    this@CompanionServer,
+                    _bible,
+                    _bibleCatalog,
+                    json,
+                    scope,
                 )
                 presentationRoutes(this@CompanionServer, json, scope)
                 presentationRemoteRoutes(this@CompanionServer, presentations._presentationNotes, scope)
@@ -768,7 +772,8 @@ class CompanionServer(
                 webSocketRoute(this@CompanionServer, json, scope)
                 lowerThirdAndAtemRoutes(this@CompanionServer, json, scope)
                 browserSourceRoutes(
-                    this@CompanionServer, browserSource._browserSourceFrameFlows,
+                    this@CompanionServer,
+                    browserSource._browserSourceFrameFlows,
                     browserSource._browserSourceSessions,
                 )
                 browserSourceTransposeRoutes(this@CompanionServer)
@@ -818,7 +823,8 @@ class CompanionServer(
      *  fetch_result. [status] is the HTTP status code actually sent. */
     internal fun logRest(endpoint: String, status: Int, reason: String? = null) {
         InstanceLinkLogger.log(
-            InstanceLinkLogSide.PRIMARY, "rest_request",
+            InstanceLinkLogSide.PRIMARY,
+            "rest_request",
             mapOf("endpoint" to endpoint, "status" to status, "reason" to reason),
         )
     }

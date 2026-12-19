@@ -65,7 +65,8 @@ class InstanceLinkLoggerTest {
     @Test
     fun `field types are emitted as their JSON equivalents, not all as strings`() {
         InstanceLinkLogger.log(
-            InstanceLinkLogSide.FOLLOWER, "unit_types",
+            InstanceLinkLogSide.FOLLOWER,
+            "unit_types",
             mapOf(
                 "aString" to "text",
                 "anInt" to 42,
@@ -94,7 +95,8 @@ class InstanceLinkLoggerTest {
     @Test
     fun `an unsupported value type is stringified rather than dropped`() {
         InstanceLinkLogger.log(
-            InstanceLinkLogSide.PRIMARY, "unit_other_type",
+            InstanceLinkLogSide.PRIMARY,
+            "unit_other_type",
             mapOf("enumValue" to InstanceLinkLogSide.FOLLOWER, "listValue" to listOf(1, 2)),
         )
         val row = lastRowFor("unit_other_type")
@@ -105,7 +107,8 @@ class InstanceLinkLoggerTest {
     @Test
     fun `quotes backslashes and newlines in values do not corrupt the line`() {
         InstanceLinkLogger.log(
-            InstanceLinkLogSide.FOLLOWER, "unit_escaping",
+            InstanceLinkLogSide.FOLLOWER,
+            "unit_escaping",
             mapOf(
                 "payload" to """a "quoted" value with \backslash and
 a newline""",

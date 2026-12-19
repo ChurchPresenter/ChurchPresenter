@@ -145,7 +145,11 @@ class DialogFramesTest {
             isVisible = true,
             currentTheme = ThemeMode.LIGHT,
             initial = ThemeCustomizationChoice(
-                useCustomColors = false, accentHex = "#3F7FBF", dark = false, fontFamily = "", fontScale = 1f,
+                useCustomColors = false,
+                accentHex = "#3F7FBF",
+                dark = false,
+                fontFamily = "",
+                fontScale = 1f,
             ),
             onApply = {},
             onDismiss = f.dismiss,
@@ -160,8 +164,11 @@ class DialogFramesTest {
             MaterialTheme {
                 RemoteEventDialog(
                     event = RemoteEvent(type = RemoteEventType.ADD_TO_SCHEDULE, title = "Amazing Grace"),
-                    onAllow = {}, onAllowForSession = {}, onAllowPermanently = {},
-                    onBlockForSession = {}, onBlockPermanently = {},
+                    onAllow = {},
+                    onAllowForSession = {},
+                    onAllowPermanently = {},
+                    onBlockForSession = {},
+                    onBlockPermanently = {},
                     onDeny = frames.dismiss,
                     frame = frames.frame,
                 )
@@ -207,7 +214,10 @@ class DialogFramesTest {
     @Test
     fun `the contact dialog`() = opens("Contact Us", resizable = false) { f ->
         ContactUsDialog(
-            true, f.dismiss, identity = TEST_IDENTITY, frame = f.frame,
+            true,
+            f.dismiss,
+            identity = TEST_IDENTITY,
+            frame = f.frame,
             submit = { _, _, _, _, _ -> SendStatus.Idle },
         )
     }
@@ -219,7 +229,10 @@ class DialogFramesTest {
         setContent {
             MaterialTheme {
                 ContactUsDialog(
-                    true, frames.dismiss, initialTypeKey = "bugReport", identity = TEST_IDENTITY,
+                    true,
+                    frames.dismiss,
+                    initialTypeKey = "bugReport",
+                    identity = TEST_IDENTITY,
                     frame = frames.frame,
                     submit = { type, name, _, message, _ ->
                         sent = listOf(type, name, message)
@@ -244,7 +257,10 @@ class DialogFramesTest {
         setContent {
             MaterialTheme {
                 ContactUsDialog(
-                    true, frames.dismiss, identity = TEST_IDENTITY, frame = frames.frame,
+                    true,
+                    frames.dismiss,
+                    identity = TEST_IDENTITY,
+                    frame = frames.frame,
                     submit = { type, _, email, _, _ ->
                         sent = listOf(type, email)
                         SendStatus.Error("held open")
@@ -267,7 +283,10 @@ class DialogFramesTest {
         setContent {
             MaterialTheme {
                 ContactUsDialog(
-                    true, frames.dismiss, identity = TEST_IDENTITY, frame = frames.frame,
+                    true,
+                    frames.dismiss,
+                    identity = TEST_IDENTITY,
+                    frame = frames.frame,
                     submit = { _, _, _, _, texts -> SendStatus.Error(texts.network) },
                 )
             }
@@ -291,8 +310,14 @@ class DialogFramesTest {
             AboutDialog(false, f.dismiss, AppSettings(), TEST_IDENTITY, frame = f.frame)
             ContactUsDialog(false, f.dismiss, identity = TEST_IDENTITY, frame = f.frame)
             RemoteEventDialog(
-                event = null, onAllow = {}, onAllowForSession = {}, onAllowPermanently = {},
-                onBlockForSession = {}, onBlockPermanently = {}, onDeny = {}, frame = f.frame,
+                event = null,
+                onAllow = {},
+                onAllowForSession = {},
+                onAllowPermanently = {},
+                onBlockForSession = {},
+                onBlockPermanently = {},
+                onDeny = {},
+                frame = f.frame,
             )
         }
     }

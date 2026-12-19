@@ -80,7 +80,8 @@ class BibleViewModelSelectionEdgeTest {
     fun `a split verse looks ahead to its own second half first`() {
         val long = (1..80).joinToString(" ") { "word$it" }
         SpbFixture.spbFile(
-            dir, name = "long.spb",
+            dir,
+            name = "long.spb",
             content = SpbFixture.buildContent(
                 title = "Long",
                 books = listOf(SpbFixture.Book(1, "Genesis", 1)),

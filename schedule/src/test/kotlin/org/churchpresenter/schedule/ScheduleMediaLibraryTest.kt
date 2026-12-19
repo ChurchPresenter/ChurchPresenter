@@ -28,13 +28,19 @@ class ScheduleMediaLibraryTest {
     }
 
     private fun clip(path: File, subtitle: File? = null) = ScheduleItem.MediaItem(
-        id = path.name, mediaUrl = path.absolutePath, mediaTitle = path.name,
-        mediaType = Constants.MEDIA_TYPE_LOCAL, subtitleUrl = subtitle?.absolutePath.orEmpty(),
+        id = path.name,
+        mediaUrl = path.absolutePath,
+        mediaTitle = path.name,
+        mediaType = Constants.MEDIA_TYPE_LOCAL,
+        subtitleUrl = subtitle?.absolutePath.orEmpty(),
     )
 
     private fun folderRow(dir: File, image: File? = null) = ScheduleItem.PictureItem(
-        id = dir.name + (image?.name ?: ""), folderPath = dir.absolutePath, folderName = dir.name,
-        imageCount = 2, imagePath = image?.absolutePath.orEmpty(),
+        id = dir.name + (image?.name ?: ""),
+        folderPath = dir.absolutePath,
+        folderName = dir.name,
+        imageCount = 2,
+        imagePath = image?.absolutePath.orEmpty(),
     )
 
     private fun run(vararg items: ScheduleItem): List<ScheduleItem> {

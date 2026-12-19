@@ -551,7 +551,9 @@ class SetupWizardContentTest {
         }
         onNodeWithText(Label.step(3)).assertExists()
         for ((card, step) in listOf(
-            "Scripture on screen" to 4, "Your song library" to 5, "Every screen covered" to 6,
+            "Scripture on screen" to 4,
+            "Your song library" to 5,
+            "Every screen covered" to 6,
         )) {
             onNodeWithText(card).performScrollTo().performClick()
             waitForIdle()

@@ -29,8 +29,12 @@ class ListRowTest {
     @Composable
     private fun Row(name: String, selected: Boolean = false, keep: Boolean = false, enabled: Boolean = true) {
         ListRow(
-            name, { events += name }, Modifier.width(420.dp),
-            selected = selected, keepActions = keep, enabled = enabled,
+            name,
+            { events += name },
+            Modifier.width(420.dp),
+            selected = selected,
+            keepActions = keep,
+            enabled = enabled,
             actions = { RowAction(testIcon(), "Delete $name", { events += "delete $name" }, destructive = true) },
         )
     }

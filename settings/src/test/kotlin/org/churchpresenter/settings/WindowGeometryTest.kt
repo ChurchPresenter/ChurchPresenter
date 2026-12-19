@@ -13,7 +13,12 @@ class WindowGeometryTest {
     @Test
     fun `a floating window remembers where and how big it was`() {
         val saved = AppSettings().withWindowGeometry(
-            placement = "floating", isFloating = true, width = 1280, height = 800, x = 120, y = 64,
+            placement = "floating",
+            isFloating = true,
+            width = 1280,
+            height = 800,
+            x = 120,
+            y = 64,
         )
 
         assertEquals("floating", saved.windowPlacement)
@@ -28,7 +33,12 @@ class WindowGeometryTest {
         val previous = AppSettings().copy(windowWidth = 1280, windowHeight = 800)
 
         val saved = previous.withWindowGeometry(
-            placement = "maximized", isFloating = false, width = 3840, height = 2160, x = 0, y = 0,
+            placement = "maximized",
+            isFloating = false,
+            width = 3840,
+            height = 2160,
+            x = 0,
+            y = 0,
         )
 
         assertEquals(1280, saved.windowWidth, "storing the screen size loses the user's layout for good")
@@ -39,7 +49,12 @@ class WindowGeometryTest {
     @Test
     fun `a non-floating window clears its position rather than storing the screen origin`() {
         val saved = AppSettings().copy(windowX = 120, windowY = 64).withWindowGeometry(
-            placement = "fullscreen", isFloating = false, width = 3840, height = 2160, x = 0, y = 0,
+            placement = "fullscreen",
+            isFloating = false,
+            width = 3840,
+            height = 2160,
+            x = 0,
+            y = 0,
         )
 
         assertEquals(NO_SAVED_POSITION, saved.windowX, "0,0 may be a screen that is no longer attached")
@@ -49,7 +64,12 @@ class WindowGeometryTest {
     @Test
     fun `the cleared position is what the launch path treats as absent`() {
         val saved = AppSettings().withWindowGeometry(
-            placement = "maximized", isFloating = false, width = 100, height = 100, x = 5, y = 5,
+            placement = "maximized",
+            isFloating = false,
+            width = 100,
+            height = 100,
+            x = 5,
+            y = 5,
         )
 
         // Main.kt restores a saved position only when windowX >= 0.
@@ -61,7 +81,12 @@ class WindowGeometryTest {
         val before = AppSettings().copy(language = "de", theme = "STUDIO", setupWizardShown = true)
 
         val after = before.withWindowGeometry(
-            placement = "floating", isFloating = true, width = 800, height = 600, x = 10, y = 10,
+            placement = "floating",
+            isFloating = true,
+            width = 800,
+            height = 600,
+            x = 10,
+            y = 10,
         )
 
         assertEquals("de", after.language)

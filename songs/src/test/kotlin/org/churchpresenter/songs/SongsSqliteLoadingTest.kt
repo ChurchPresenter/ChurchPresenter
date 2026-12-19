@@ -217,7 +217,8 @@ class SongsSqliteLoadingTest {
         // verse. Here the stored text is already the running order, so repeating it would double it.
         val songs = loadSqlite(
             Row(
-                number = "1", title = "With chorus",
+                number = "1",
+                title = "With chorus",
                 songText = "Verse 1\nFirst verse\n\nChorus\nHallelujah\n\nVerse 2\nSecond verse",
             ),
         )

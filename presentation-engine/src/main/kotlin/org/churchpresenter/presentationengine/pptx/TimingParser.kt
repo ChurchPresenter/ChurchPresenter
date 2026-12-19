@@ -64,7 +64,8 @@ internal object TimingParser {
             "set" -> behaviorNode((obj as CTTLSetBehavior).cBhvr) { cBhvr, dur, delay ->
                 TimingBehavior.SetValue(
                     target = target(cBhvr.tgtEl),
-                    durMs = dur, delayMs = delay,
+                    durMs = dur,
+                    delayMs = delay,
                     attribute = firstAttrName(cBhvr),
                     toValue = obj.to?.strVal?.`val`,
                 )
@@ -72,7 +73,8 @@ internal object TimingParser {
             "animEffect" -> behaviorNode((obj as CTTLAnimateEffectBehavior).cBhvr) { cBhvr, dur, delay ->
                 TimingBehavior.AnimEffect(
                     target = target(cBhvr.tgtEl),
-                    durMs = dur, delayMs = delay,
+                    durMs = dur,
+                    delayMs = delay,
                     transition = obj.transition?.toString() ?: "in",
                     filter = if (obj.isSetFilter) obj.filter else null,
                 )
@@ -80,7 +82,8 @@ internal object TimingParser {
             "anim" -> behaviorNode((obj as CTTLAnimateBehavior).cBhvr) { cBhvr, dur, delay ->
                 TimingBehavior.AnimateValue(
                     target = target(cBhvr.tgtEl),
-                    durMs = dur, delayMs = delay,
+                    durMs = dur,
+                    delayMs = delay,
                     attribute = firstAttrName(cBhvr),
                     from = if (obj.isSetFrom) obj.from else null,
                     to = if (obj.isSetTo) obj.to else null,
@@ -91,14 +94,16 @@ internal object TimingParser {
             "animMotion" -> behaviorNode((obj as CTTLAnimateMotionBehavior).cBhvr) { cBhvr, dur, delay ->
                 TimingBehavior.AnimateMotion(
                     target = target(cBhvr.tgtEl),
-                    durMs = dur, delayMs = delay,
+                    durMs = dur,
+                    delayMs = delay,
                     path = if (obj.isSetPath) obj.path else null,
                 )
             }
             "animRot" -> behaviorNode((obj as CTTLAnimateRotationBehavior).cBhvr) { cBhvr, dur, delay ->
                 TimingBehavior.AnimateRotation(
                     target = target(cBhvr.tgtEl),
-                    durMs = dur, delayMs = delay,
+                    durMs = dur,
+                    delayMs = delay,
                     fromDeg = if (obj.isSetFrom) obj.from / 60000.0 else null,
                     toDeg = if (obj.isSetTo) obj.to / 60000.0 else null,
                     byDeg = if (obj.isSetBy) obj.by / 60000.0 else null,
@@ -119,7 +124,8 @@ internal object TimingParser {
             "cmd" -> behaviorNode((obj as CTTLCommandBehavior).cBhvr) { cBhvr, dur, delay ->
                 TimingBehavior.Command(
                     target = target(cBhvr.tgtEl),
-                    durMs = dur, delayMs = delay,
+                    durMs = dur,
+                    delayMs = delay,
                     verb = if (obj.isSetCmd) obj.cmd else "",
                 )
             }

@@ -13,16 +13,34 @@ class SongGridSortTest {
 
     private val songs = listOf(
         SongItem(
-            number = "10", title = "Bravo", songbook = "Kids", secondaryTitle = "Zulu",
-            author = "Bailey", composer = "Bishop", tune = "BETA", ccliNumber = "200",
+            number = "10",
+            title = "Bravo",
+            songbook = "Kids",
+            secondaryTitle = "Zulu",
+            author = "Bailey",
+            composer = "Bishop",
+            tune = "BETA",
+            ccliNumber = "200",
         ),
         SongItem(
-            number = "2", title = "Alpha", songbook = "Hymnal", secondaryTitle = "Yankee",
-            author = "Adams", composer = "Archer", tune = "ALPHA", ccliNumber = "100",
+            number = "2",
+            title = "Alpha",
+            songbook = "Hymnal",
+            secondaryTitle = "Yankee",
+            author = "Adams",
+            composer = "Archer",
+            tune = "ALPHA",
+            ccliNumber = "100",
         ),
         SongItem(
-            number = "", title = "Charlie", songbook = "Hymnal", secondaryTitle = "Xray",
-            author = "Clark", composer = "Chase", tune = "GAMMA", ccliNumber = "300",
+            number = "",
+            title = "Charlie",
+            songbook = "Hymnal",
+            secondaryTitle = "Xray",
+            author = "Clark",
+            composer = "Chase",
+            tune = "GAMMA",
+            ccliNumber = "300",
         ),
     )
 

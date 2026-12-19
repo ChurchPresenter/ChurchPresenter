@@ -55,7 +55,11 @@ class ToolWindowFramesTest {
     @Test
     fun `the bible editor`() = opens("ChurchPresenter Bible Editor", DpSize(1240.dp, 820.dp)) { f ->
         BibleEditorWindow(
-            ThemeMode.LIGHT, bibleFolder = "", preferred = emptyList(), onClose = { f.closed++ }, frame = f.frame,
+            ThemeMode.LIGHT,
+            bibleFolder = "",
+            preferred = emptyList(),
+            onClose = { f.closed++ },
+            frame = f.frame,
         )
     }
 

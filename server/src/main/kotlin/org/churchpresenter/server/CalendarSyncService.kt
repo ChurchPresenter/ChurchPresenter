@@ -115,7 +115,14 @@ class CalendarSyncService(
     private val lock = Mutex()
     private val relay =
         CalendarRelayAccess(
-            folder, songFolder, settings, saveSettings, transport, watcher::savedHere, typicalSeconds, endpoints,
+            folder,
+            songFolder,
+            settings,
+            saveSettings,
+            transport,
+            watcher::savedHere,
+            typicalSeconds,
+            endpoints,
         )
 
     /** The other computers on this calendar -- see [CalendarComputers]. */
@@ -266,7 +273,11 @@ class CalendarSyncService(
         if (current.nextRotationAt(at) != null) return false
         saveSettings(
             current.copy(
-                instanceId = "", desktopToken = "", instanceKey = "", cursor = 0L, lastSyncAt = "",
+                instanceId = "",
+                desktopToken = "",
+                instanceKey = "",
+                cursor = 0L,
+                lastSyncAt = "",
                 rotatedAt = at.toString(),
             ),
         )

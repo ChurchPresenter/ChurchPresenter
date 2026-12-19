@@ -41,8 +41,12 @@ class LinearProgressScreenshotTest {
         Column(width, verticalArrangement = Arrangement.spacedBy(20.dp)) {
             listOf(ButtonState.Rest, ButtonState.Hovered, ButtonState.Pressed, ButtonState.Focused).forEach { state ->
                 LinearProgress(
-                    0.62f, label = "Downloading NIV", status = ProgressStatus.Failed, statusText = "Failed",
-                    retryText = "Retry", retryInteractionSource = remember { frozenSource(state) },
+                    0.62f,
+                    label = "Downloading NIV",
+                    status = ProgressStatus.Failed,
+                    statusText = "Failed",
+                    retryText = "Retry",
+                    retryInteractionSource = remember { frozenSource(state) },
                 )
             }
         }

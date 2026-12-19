@@ -44,7 +44,12 @@ class ContactReporterPayloadTest {
         context: String = "",
         company: String = "",
     ) = ContactReporter.ContactRequest(
-        type = type, name = name, message = message, email = email, context = context, company = company,
+        type = type,
+        name = name,
+        message = message,
+        email = email,
+        context = context,
+        company = company,
     )
 
     // ── What gets posted ────────────────────────────────────────────────────────

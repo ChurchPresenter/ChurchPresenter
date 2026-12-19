@@ -61,7 +61,8 @@ internal fun EditorHeader(state: BibleEditorState, openMissing: Int) {
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Text(
-            stringResource(Res.string.bible_editor_title), color = colors.ink,
+            stringResource(Res.string.bible_editor_title),
+            color = colors.ink,
             fontSize = AppTheme.typography.title.fontSize,
             fontWeight = FontWeight.Bold,
         )
@@ -75,7 +76,9 @@ internal fun EditorHeader(state: BibleEditorState, openMissing: Int) {
             onClick = { state.missingOpen = true },
             leading = {
                 Icon(
-                    painterResource(IconRes.drawable.ic_check), null, tint = colors.good,
+                    painterResource(IconRes.drawable.ic_check),
+                    null,
+                    tint = colors.good,
                     modifier = Modifier.size(14.dp),
                 )
             },
@@ -104,13 +107,19 @@ private fun IssueButtons(state: BibleEditorState) {
         horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         EditorIconButton(
-            painterResource(IconRes.drawable.ic_arrow_up), stringResource(Res.string.bible_editor_previous_issue),
-            onClick = @DontMemoize { state.goToIssue(IssueStep.PREVIOUS) }, size = 28.dp, iconSize = 12.dp,
+            painterResource(IconRes.drawable.ic_arrow_up),
+            stringResource(Res.string.bible_editor_previous_issue),
+            onClick = @DontMemoize { state.goToIssue(IssueStep.PREVIOUS) },
+            size = 28.dp,
+            iconSize = 12.dp,
             enabled = any,
         )
         EditorIconButton(
-            painterResource(IconRes.drawable.ic_arrow_down), stringResource(Res.string.bible_editor_next_issue),
-            onClick = @DontMemoize { state.goToIssue(IssueStep.NEXT) }, size = 28.dp, iconSize = 12.dp,
+            painterResource(IconRes.drawable.ic_arrow_down),
+            stringResource(Res.string.bible_editor_next_issue),
+            onClick = @DontMemoize { state.goToIssue(IssueStep.NEXT) },
+            size = 28.dp,
+            iconSize = 12.dp,
             enabled = any,
         )
     }
@@ -125,7 +134,9 @@ private fun CountBadge(count: Int) {
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            count.toString(), color = colors.shell, fontSize = AppTheme.typography.captionSmall.fontSize,
+            count.toString(),
+            color = colors.shell,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
             fontWeight = FontWeight.ExtraBold,
         )
     }
@@ -149,7 +160,9 @@ private fun HistoryToggle(state: BibleEditorState) {
         },
         leading = {
             Icon(
-                Icons.Filled.History, null, tint = if (on) colors.accent else colors.ink,
+                Icons.Filled.History,
+                null,
+                tint = if (on) colors.accent else colors.ink,
                 modifier = Modifier.size(15.dp),
             )
         },

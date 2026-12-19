@@ -147,10 +147,18 @@ class TitleBarsTest {
     fun `only a window made displayable is one to paint`() {
         val panel = JPanel()
         val shown = HierarchyEvent(
-            panel, HierarchyEvent.HIERARCHY_CHANGED, panel, null, HierarchyEvent.SHOWING_CHANGED.toLong(),
+            panel,
+            HierarchyEvent.HIERARCHY_CHANGED,
+            panel,
+            null,
+            HierarchyEvent.SHOWING_CHANGED.toLong(),
         )
         val madeDisplayable = HierarchyEvent(
-            panel, HierarchyEvent.HIERARCHY_CHANGED, panel, null, HierarchyEvent.DISPLAYABILITY_CHANGED.toLong(),
+            panel,
+            HierarchyEvent.HIERARCHY_CHANGED,
+            panel,
+            null,
+            HierarchyEvent.DISPLAYABILITY_CHANGED.toLong(),
         )
         assertNull(madeTitledWindow(shown), "not a displayability change")
         assertNull(madeTitledWindow(madeDisplayable), "a panel, not a window")

@@ -53,8 +53,12 @@ class SslKeystoreMigrationTest {
         val name = X500Name("CN=Old CA")
         val now = Instant.now()
         val holder = JcaX509v3CertificateBuilder(
-            name, BigInteger.valueOf(now.toEpochMilli()), Date.from(now.minus(1, ChronoUnit.DAYS)),
-            Date.from(notAfter), name, keys.public,
+            name,
+            BigInteger.valueOf(now.toEpochMilli()),
+            Date.from(now.minus(1, ChronoUnit.DAYS)),
+            Date.from(notAfter),
+            name,
+            keys.public,
         ).build(JcaContentSignerBuilder(algorithm).build(keys.private))
         return JcaX509CertificateConverter().getCertificate(holder)
     }
@@ -81,7 +85,9 @@ class SslKeystoreMigrationTest {
     fun `an RSA CA from an older release is replaced by an EC one`() {
         val rsa = rsaKeyPair()
         writeKeyStore(
-            File(baseDir, "ca.jks"), caAlias, rsa,
+            File(baseDir, "ca.jks"),
+            caAlias,
+            rsa,
             selfSigned(rsa, Instant.now().plus(900, ChronoUnit.DAYS), "SHA256withRSA"),
         )
 
@@ -106,7 +112,9 @@ class SslKeystoreMigrationTest {
     fun `a CA keystore holding only a certificate is regenerated`() {
         val ec = ecKeyPair()
         writeKeyStore(
-            File(baseDir, "ca.jks"), caAlias, null,
+            File(baseDir, "ca.jks"),
+            caAlias,
+            null,
             selfSigned(ec, Instant.now().plus(900, ChronoUnit.DAYS), "SHA256withECDSA"),
         )
 
@@ -121,7 +129,9 @@ class SslKeystoreMigrationTest {
         serverChain("10.0.0.7")
         val rsa = rsaKeyPair()
         writeKeyStore(
-            File(baseDir, "server.jks"), serverAlias, rsa,
+            File(baseDir, "server.jks"),
+            serverAlias,
+            rsa,
             selfSigned(rsa, Instant.now().plus(900, ChronoUnit.DAYS), "SHA256withRSA"),
         )
 
@@ -136,7 +146,9 @@ class SslKeystoreMigrationTest {
         serverChain("10.0.0.8")
         val ec = ecKeyPair()
         writeKeyStore(
-            File(baseDir, "server.jks"), "someone-else", ec,
+            File(baseDir, "server.jks"),
+            "someone-else",
+            ec,
             selfSigned(ec, Instant.now().plus(900, ChronoUnit.DAYS), "SHA256withECDSA"),
         )
 

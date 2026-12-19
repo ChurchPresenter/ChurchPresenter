@@ -30,7 +30,13 @@ class SpsSqliteTest {
         songbookTitle: String? = "Hymns of Grace",
         songs: List<Array<String?>> = listOf(
             arrayOf(
-                "1", "Amazing Grace", "cat", "New Britain", "John Newton", "Traditional", "Amazing grace how sweet",
+                "1",
+                "Amazing Grace",
+                "cat",
+                "New Britain",
+                "John Newton",
+                "Traditional",
+                "Amazing grace how sweet",
             ),
         ),
     ): File {

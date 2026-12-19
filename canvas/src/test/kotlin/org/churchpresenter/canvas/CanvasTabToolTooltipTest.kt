@@ -49,7 +49,8 @@ class CanvasTabToolTooltipTest {
             hover("Select")
 
             assertEquals(
-                beforeRectangle, countOf("Rectangle"),
+                beforeRectangle,
+                countOf("Rectangle"),
                 "only the hovered tool's tooltip should be drawn",
             )
         }

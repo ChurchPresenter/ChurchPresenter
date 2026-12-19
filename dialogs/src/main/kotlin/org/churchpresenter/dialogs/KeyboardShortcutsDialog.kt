@@ -239,7 +239,11 @@ internal fun KeyboardShortcutsDialogContent(
                             verticalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
                             ShortcutRows(
-                                filter, visible, shortcuts, conflicts, ::editOverrides,
+                                filter,
+                                visible,
+                                shortcuts,
+                                conflicts,
+                                ::editOverrides,
                                 macroOwners = macroOwners(currentSettings.macros),
                             )
                         }

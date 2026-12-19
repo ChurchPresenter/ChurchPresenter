@@ -62,7 +62,8 @@ return remember(screenDevicesAll, noneLabel, proj.screenNames, proj.unusedScreen
     val opts = mutableListOf(
         DisplayOption(
             label = noneLabel,
-        targetDisplay = Constants.KEY_TARGET_NONE, targetType = Constants.TARGET_TYPE_SCREEN,
+        targetDisplay = Constants.KEY_TARGET_NONE,
+            targetType = Constants.TARGET_TYPE_SCREEN,
         ),
     )
     // Numbered among every non-primary display, so an unused one left out keeps its number.
@@ -74,7 +75,8 @@ return remember(screenDevicesAll, noneLabel, proj.screenNames, proj.unusedScreen
             DisplayOption(
             label = displayLabel(named, keyDisplayNum, screen),
             shortLabel = displayShortLabel(named, keyDisplayNum, screen),
-            targetDisplay = screen.index, targetType = Constants.TARGET_TYPE_SCREEN,
+            targetDisplay = screen.index,
+                targetType = Constants.TARGET_TYPE_SCREEN,
             boundsX = screen.boundsX,
             boundsY = screen.boundsY,
             boundsW = screen.boundsW,
@@ -88,7 +90,8 @@ return remember(screenDevicesAll, noneLabel, proj.screenNames, proj.unusedScreen
                 DisplayOption(
                 label = "DeckLink ${di + 1}: ${device.name}",
                 shortLabel = "DK${di + 1}: ${device.name}",
-                targetDisplay = device.index, targetType = Constants.TARGET_TYPE_DECKLINK,
+                targetDisplay = device.index,
+                    targetType = Constants.TARGET_TYPE_DECKLINK,
             ),
             )
         }

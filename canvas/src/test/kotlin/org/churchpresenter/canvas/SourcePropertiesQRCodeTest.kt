@@ -44,7 +44,8 @@ class SourcePropertiesQRCodeTest {
         Triple("phone", "Phone", "tel:+1234567890"),
         Triple("sms", "SMS", "smsto:+1234567890:Message"),
         Triple(
-            "vcard", "vCard",
+            "vcard",
+            "vCard",
             "BEGIN:VCARD\nVERSION:3.0\nFN:Name\nTEL:+1234567890\nEMAIL:name@example.com\nEND:VCARD",
         ),
     )
@@ -71,8 +72,10 @@ class SourcePropertiesQRCodeTest {
     @Test
     fun `every stored value is shown by the control that owns it`() {
         val configured = Fixture.qr().copy(
-            content = "https://church.example", foregroundColor = "#003366",
-            backgroundColor = "#EEEEEE", errorCorrection = "Q",
+            content = "https://church.example",
+            foregroundColor = "#003366",
+            backgroundColor = "#EEEEEE",
+            errorCorrection = "Q",
         )
         sourcePanel(configured) { _ ->
             assertFieldShows("https://church.example", "the content field")
@@ -145,7 +148,8 @@ class SourcePropertiesQRCodeTest {
             val source = get() as SceneSource.QRCodeSource
             assertEquals("wifi", source.contentType)
             assertEquals(
-                "https://keep.me", source.content,
+                "https://keep.me",
+                source.content,
                 "WiFi is the one type whose content is not overwritten",
             )
         }
@@ -158,7 +162,8 @@ class SourcePropertiesQRCodeTest {
         typeField(Field.CONTENT, "https://church.example/give")
 
         assertEquals(
-            Fixture.qr().copy(content = "https://church.example/give"), get(),
+            Fixture.qr().copy(content = "https://church.example/give"),
+            get(),
             "the content box may write only the content",
         )
         assertFieldShows("https://church.example/give", "the content field after typing")
@@ -239,7 +244,8 @@ class SourcePropertiesQRCodeTest {
         toggleCheckbox(Check.WIFI_HIDDEN)
 
         assertEquals(
-            wifi().copy(wifiHidden = true), get(),
+            wifi().copy(wifiHidden = true),
+            get(),
             "ticking the box may change only that flag",
         )
         checkboxes()[Check.WIFI_HIDDEN].assertIsOn()
@@ -296,7 +302,8 @@ class SourcePropertiesQRCodeTest {
             clearColor(fromHex = "#FFFFFF")
 
             assertEquals(
-                Fixture.qr().copy(transparentBackground = true), get(),
+                Fixture.qr().copy(transparentBackground = true),
+                get(),
                 "None may change only the transparency flag",
             )
             assertFieldShows("None", "the background field")
@@ -333,7 +340,8 @@ class SourcePropertiesQRCodeTest {
                 chooseFromDropdown(showing = "M", option = level)
 
                 assertEquals(
-                    Fixture.qr().copy(errorCorrection = level), get(),
+                    Fixture.qr().copy(errorCorrection = level),
+                    get(),
                     "choosing \"$level\" may write only the error correction level",
                 )
             }

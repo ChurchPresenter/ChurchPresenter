@@ -216,7 +216,9 @@ class SongPresenterTitleSlideRenderTest {
         var title = 0f
         var lyric = 0f
         val song = SongSettings(
-            titleFontSize = 20, lyricsFontSize = 70, lyricsFontSizeAutoFit = false,
+            titleFontSize = 20,
+            lyricsFontSize = 70,
+            lyricsFontSizeAutoFit = false,
             titleSlideShowSongNumber = false,
         )
         present(settings(song)) {

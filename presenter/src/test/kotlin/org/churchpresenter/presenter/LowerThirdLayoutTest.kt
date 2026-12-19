@@ -166,7 +166,10 @@ class LowerThirdLayoutTest {
             ),
         )
         val (above, _) = render(
-            Presenting.LOWER_THIRD, lowerThird, withPicture, content = null,
+            Presenting.LOWER_THIRD,
+            lowerThird,
+            withPicture,
+            content = null,
             awaitAbove = { it.blue < 0.1f && it.green > 0.9f },
         )
         assertRgb(Color.Yellow, above, "the picture must be drawn above the band")

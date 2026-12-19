@@ -194,7 +194,8 @@ class ControlHubTest {
                     outputs = listOf(
                         ControlOutput("o1", OutputEvents.GO_LIVE, OutMessage(TriggerKinds.MIDI_NOTE, number = 36)),
                         ControlOutput(
-                            "o2", OutputEvents.CLEAR,
+                            "o2",
+                            OutputEvents.CLEAR,
                             OutMessage(TriggerKinds.OSC, address = "/cleared", argument = "2"),
                         ),
                     ),
@@ -253,7 +254,10 @@ class ControlSettingsTest {
             oscOutPort = 8000,
             mappings = listOf(
                 ControlMapping(
-                    "m1", "Walk in", Trigger(TriggerKinds.MIDI_CC, 3, 7, 64, "/a", "5"), listOf(Action.ClearAll),
+                    "m1",
+                    "Walk in",
+                    Trigger(TriggerKinds.MIDI_CC, 3, 7, 64, "/a", "5"),
+                    listOf(Action.ClearAll),
                 ),
             ),
             outputs = listOf(

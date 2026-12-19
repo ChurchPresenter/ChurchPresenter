@@ -241,7 +241,8 @@ class Bible {
             }
         } catch (e: Exception) {
             recordLoadFailure(
-                e, resourcePath,
+                e,
+                resourcePath,
                 parsedAnything = operatorBible.isNotEmpty() || state.headerOrder.isNotEmpty(),
             )
         }

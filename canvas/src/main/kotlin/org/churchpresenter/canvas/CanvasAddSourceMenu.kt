@@ -105,12 +105,16 @@ internal fun CanvasSourceNames.newSourceGroups(): List<NewSourceGroup> = listOf(
         listOf(
             NewSourceItem(strImage, IconRes.drawable.ic_layer_image) { id ->
                 SceneSource.ImageSource(
-                    id = id, name = strImage, filePath = "", transform = SourceTransform(width = HALF, height = HALF),
+                    id = id,
+                    name = strImage,
+                    filePath = "",
+                    transform = SourceTransform(width = HALF, height = HALF),
                 )
             },
             NewSourceItem(strText, IconRes.drawable.ic_layer_text) { id ->
                 SceneSource.TextSource(
-                    id = id, name = strText,
+                    id = id,
+                    name = strText,
                     transform = SourceTransform(x = QUARTER, y = TEXT_TOP, width = HALF, height = TEXT_HEIGHT),
                 )
             },
@@ -127,23 +131,30 @@ internal fun CanvasSourceNames.newSourceGroups(): List<NewSourceGroup> = listOf(
         listOf(
             NewSourceItem(strTimer, IconRes.drawable.ic_layer_clock) { id ->
                 SceneSource.ClockSource(
-                    id = id, name = strTimer, transform = SourceTransform(width = TIMER_WIDTH, height = TIMER_HEIGHT),
+                    id = id,
+                    name = strTimer,
+                    transform = SourceTransform(width = TIMER_WIDTH, height = TIMER_HEIGHT),
                 )
             },
             NewSourceItem(strQrCode, IconRes.drawable.ic_layer_qr) { id ->
                 SceneSource.QRCodeSource(
-                    id = id, name = strQrCode, transform = SourceTransform(width = QR_SIDE, height = QR_SIDE),
+                    id = id,
+                    name = strQrCode,
+                    transform = SourceTransform(width = QR_SIDE, height = QR_SIDE),
                 )
             },
             NewSourceItem(strBible, IconRes.drawable.ic_layer_bible) { id ->
                 SceneSource.BibleSource(
-                    id = id, name = strBible,
+                    id = id,
+                    name = strBible,
                     transform = SourceTransform(x = INSET, y = BIBLE_TOP, width = WIDE, height = BIBLE_HEIGHT),
                 )
             },
             NewSourceItem(strBrowser, IconRes.drawable.ic_layer_browser) { id ->
                 SceneSource.BrowserSource(
-                    id = id, name = strBrowser, url = "http://www.",
+                    id = id,
+                    name = strBrowser,
+                    url = "http://www.",
                     transform = SourceTransform(x = INSET, y = INSET, width = WIDE, height = WIDE),
                 )
             },

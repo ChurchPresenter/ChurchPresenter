@@ -204,8 +204,12 @@ class STTManager {
 
         /** Every event the manager listens for. */
         val SOCKET_EVENTS = listOf(
-            Socket.EVENT_CONNECT, Socket.EVENT_DISCONNECT, Socket.EVENT_CONNECT_ERROR,
-            TRANSCRIPTION_UPDATE, TRANSLATION_UPDATE, WORD_HIGHLIGHTING_UPDATE,
+            Socket.EVENT_CONNECT,
+            Socket.EVENT_DISCONNECT,
+            Socket.EVENT_CONNECT_ERROR,
+            TRANSCRIPTION_UPDATE,
+            TRANSLATION_UPDATE,
+            WORD_HIGHLIGHTING_UPDATE,
         )
     }
 }

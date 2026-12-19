@@ -34,7 +34,8 @@ class StyleModelSettersTest {
                     .filter { it != element to target }
                 others.forEach { (e, t) ->
                     assertEquals(
-                        BibleTranslationSettings().elementStyle(e, t), written.elementStyle(e, t),
+                        BibleTranslationSettings().elementStyle(e, t),
+                        written.elementStyle(e, t),
                         "writing $element $target left $e $t alone",
                     )
                 }

@@ -37,7 +37,11 @@ class RowSubtitlesTest {
     @Test
     fun `a long verse is cut down to a second line`() {
         val verse = ScheduleItem.BibleVerseItem(
-            id = "v", bookName = "John", chapter = 3, verseNumber = 16, verseText = "x".repeat(200),
+            id = "v",
+            bookName = "John",
+            chapter = 3,
+            verseNumber = 16,
+            verseText = "x".repeat(200),
         )
 
         assertEquals(60, verse.subtitle().length)

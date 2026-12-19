@@ -94,8 +94,11 @@ class CompanionServerPresentationRenderTest {
             server.updateSchedule(
                 listOf(
                     ScheduleItem.PresentationItem(
-                        id = "warm-up", filePath = warmUp.absolutePath,
-                        fileName = warmUp.nameWithoutExtension, slideCount = 1, fileType = "pdf",
+                        id = "warm-up",
+                        filePath = warmUp.absolutePath,
+                        fileName = warmUp.nameWithoutExtension,
+                        slideCount = 1,
+                        fileType = "pdf",
                     ),
                 ),
             )
@@ -238,19 +241,26 @@ class CompanionServerPresentationRenderTest {
         server.updateSchedule(
             listOf(
                 ScheduleItem.PresentationItem(
-                    id = "gone", filePath = missing.absolutePath,
-                    fileName = missing.nameWithoutExtension, slideCount = 4, fileType = "pdf",
+                    id = "gone",
+                    filePath = missing.absolutePath,
+                    fileName = missing.nameWithoutExtension,
+                    slideCount = 4,
+                    fileType = "pdf",
                 ),
                 ScheduleItem.PresentationItem(
-                    id = "here", filePath = real.absolutePath,
-                    fileName = real.nameWithoutExtension, slideCount = 1, fileType = "pdf",
+                    id = "here",
+                    filePath = real.absolutePath,
+                    fileName = real.nameWithoutExtension,
+                    slideCount = 1,
+                    fileType = "pdf",
                 ),
             ),
         )
 
         awaitDeck("here")
         assertEquals(
-            HttpStatusCode.NotFound, deck("gone").first,
+            HttpStatusCode.NotFound,
+            deck("gone").first,
             "a deck whose file vanished must not be advertised to the phone",
         )
     }

@@ -54,7 +54,12 @@ class SongsViewModel(
         enableFolderWatcher: Boolean = true,
         remoteSyncLog: (event: String, fields: Map<String, Any?>) -> Unit = { _, _ -> },
     ) : this(
-        mutableStateOf(appSettings), onSongsLoaded, dispatcher, ioDispatcher, enableFolderWatcher, remoteSyncLog,
+        mutableStateOf(appSettings),
+        onSongsLoaded,
+        dispatcher,
+        ioDispatcher,
+        enableFolderWatcher,
+        remoteSyncLog,
     )
 
     /** The app's settings as they are now. */

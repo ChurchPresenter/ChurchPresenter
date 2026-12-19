@@ -470,7 +470,8 @@ private fun SongNumberOffsetControls(
                     onSettingsChange { s ->
                         s.copy(
                             songSettings = s.songSettings.withNumberOffset(
-                                target.isLowerThird, offset.copy(xPercent = value),
+                                target.isLowerThird,
+                                offset.copy(xPercent = value),
                             ),
                         )
                     }
@@ -487,7 +488,8 @@ private fun SongNumberOffsetControls(
                     onSettingsChange { s ->
                         s.copy(
                             songSettings = s.songSettings.withNumberOffset(
-                                target.isLowerThird, offset.copy(yPercent = value),
+                                target.isLowerThird,
+                                offset.copy(yPercent = value),
                             ),
                         )
                     }

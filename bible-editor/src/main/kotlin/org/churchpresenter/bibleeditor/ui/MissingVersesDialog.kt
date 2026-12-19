@@ -106,24 +106,29 @@ internal fun MissingVersesDialog(state: BibleEditorState) {
                     Text(
                         stringResource(Res.string.bible_editor_missing_title),
                         fontSize = AppTheme.typography.reading.fontSize,
-                        fontWeight = FontWeight.Bold, color = colors.ink,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.ink,
                     )
                     Text(
                         when {
                             all == null -> stringResource(Res.string.bible_editor_checking)
                             else -> stringResource(
-                                Res.string.bible_editor_matched, state.selected?.title.orEmpty(),
+                                Res.string.bible_editor_matched,
+                                state.selected?.title.orEmpty(),
                                 numberingName(state.numberingHere ?: Numbering.KJV),
                                 bible?.getBookCount() ?: 0,
                             )
                         },
-                        Modifier.padding(top = 3.dp), fontSize = AppTheme.typography.caption.fontSize,
+                        Modifier.padding(top = 3.dp),
+                        fontSize = AppTheme.typography.caption.fontSize,
                             color = colors.dim,
                     )
                 }
                 EditorIconButton(
                     painterResource(IconRes.drawable.ic_close),
-                    stringResource(Res.string.bible_editor_close), close, iconSize = 11.dp,
+                    stringResource(Res.string.bible_editor_close),
+                    close,
+                    iconSize = 11.dp,
                 )
             }
             MissingStats(open.size, restored.size, all.orEmpty().map { it.book to it.chapter }.toSet().size)
@@ -155,7 +160,8 @@ private fun MissingStats(open: Int, restored: Int, chapters: Int) {
     ) {
         listOf(
             Triple(
-                open, stringResource(Res.string.bible_editor_stat_missing),
+                open,
+                stringResource(Res.string.bible_editor_stat_missing),
                 if (open > 0) colors.warn else colors.good,
             ),
             Triple(restored, stringResource(Res.string.bible_editor_stat_restored), colors.good),
@@ -173,11 +179,15 @@ private fun MissingStats(open: Int, restored: Int, chapters: Int) {
                 ),
             ) {
                 Text(
-                    n.toString(), fontSize = AppTheme.typography.headline.fontSize, fontWeight = FontWeight.Bold,
+                    n.toString(),
+                    fontSize = AppTheme.typography.headline.fontSize,
+                    fontWeight = FontWeight.Bold,
                     color = ink,
                 )
                 Text(
-                    label, Modifier.padding(top = 1.dp), fontSize = AppTheme.typography.captionSmall.fontSize,
+                    label,
+                    Modifier.padding(top = 1.dp),
+                    fontSize = AppTheme.typography.captionSmall.fontSize,
                     color = colors.dim,
                 )
             }
@@ -196,7 +206,9 @@ private fun MissingList(state: BibleEditorState, shown: List<MissingVerse>) {
                 Caption(
                     name,
                     Modifier.padding(
-                        start = 2.dp, end = 2.dp, top = 12.dp,
+                        start = 2.dp,
+                        end = 2.dp,
+                        top = 12.dp,
                 bottom = 6.dp,
                     ),
                 )
@@ -212,9 +224,11 @@ private fun MissingList(state: BibleEditorState, shown: List<MissingVerse>) {
                 ) {
                     Dot(if (fixed) colors.good else colors.warn, size = 8.dp)
                     Text(
-                        "$name ${verse.chapter}:${verse.verse}", Modifier.weight(1f),
+                        "$name ${verse.chapter}:${verse.verse}",
+                        Modifier.weight(1f),
                         fontSize = AppTheme.typography.body.fontSize,
-                        fontWeight = FontWeight.SemiBold, color = colors.ink,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.ink,
                     )
                     Text(
                         stringResource(
@@ -224,13 +238,15 @@ private fun MissingList(state: BibleEditorState, shown: List<MissingVerse>) {
                                 Res.string.bible_editor_state_missing
                             },
                         ),
-                        fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold,
+                        fontSize = AppTheme.typography.captionSmall.fontSize,
+                        fontWeight = FontWeight.Bold,
                         color = if (fixed) colors.good else colors.warn,
                     )
                     val typeIt = !fixed
                     EditorButton(
                         stringResource(if (typeIt) Res.string.bible_editor_type_it else Res.string.bible_editor_view),
-                        onClick = { openVerse(state, verse, typeIt) }, height = 28.dp,
+                        onClick = { openVerse(state, verse, typeIt) },
+                        height = 28.dp,
                             fontSize = AppTheme.typography.caption.fontSize,
                         contentPadding = PaddingValues(horizontal = 11.dp),
                     )
@@ -267,11 +283,16 @@ private fun MissingEmpty(nothingMissing: Boolean, tab: MissingTab) {
             Icon(painterResource(IconRes.drawable.ic_check), null, Modifier.size(18.dp), tint = colors.good)
         }
         Text(
-            stringResource(title), Modifier.padding(top = 10.dp), fontSize = AppTheme.typography.subtitle.fontSize,
-            fontWeight = FontWeight.SemiBold, color = colors.ink,
+            stringResource(title),
+            Modifier.padding(top = 10.dp),
+            fontSize = AppTheme.typography.subtitle.fontSize,
+            fontWeight = FontWeight.SemiBold,
+            color = colors.ink,
         )
         Text(
-            stringResource(body), Modifier.padding(top = 3.dp), fontSize = AppTheme.typography.caption.fontSize,
+            stringResource(body),
+            Modifier.padding(top = 3.dp),
+            fontSize = AppTheme.typography.caption.fontSize,
             color = colors.dim,
         )
     }
@@ -298,7 +319,8 @@ private fun MissingFooter(state: BibleEditorState, open: List<MissingVerse>) {
         Spacer(Modifier.weight(1f))
         open.firstOrNull()?.let { next ->
             EditorButton(
-                stringResource(Res.string.bible_editor_type_next), onClick = { openVerse(state, next, typeIt = true) },
+                stringResource(Res.string.bible_editor_type_next),
+                onClick = { openVerse(state, next, typeIt = true) },
                 tone = ButtonTone.PRIMARY,
             )
         }

@@ -11,7 +11,11 @@ import kotlin.test.assertTrue
 class BandPhaseTest {
 
     private val cfg = BibleLottieGenConfig(
-        bgInSeconds = 1f, textInSeconds = 0.5f, holdSeconds = 2f, textOutSeconds = 0.5f, bgOutSeconds = 1f,
+        bgInSeconds = 1f,
+        textInSeconds = 0.5f,
+        holdSeconds = 2f,
+        textOutSeconds = 0.5f,
+        bgOutSeconds = 1f,
     )
     private val timeline = BandTimeline.from(cfg)
 

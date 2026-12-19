@@ -29,7 +29,8 @@ class BibleSplitVerseTest {
     fun createDir() {
         dir = Files.createTempDirectory("cp-bible-split-verse").toFile()
         write(
-            "ua.spb", "Test UA",
+            "ua.spb",
+            "Test UA",
             """
             B044C019V039 | 44 | 19 | 39 | UA-39
             B044C019V040 | 44 | 19 | 40 | UA-A
@@ -40,7 +41,8 @@ class BibleSplitVerseTest {
             """,
         )
         write(
-            "en.spb", "Test EN",
+            "en.spb",
+            "Test EN",
             """
             B044C019V039 | 44 | 19 | 39 | EN-39
             B044C019V040 | 44 | 19 | 40 | EN-A
@@ -154,8 +156,12 @@ class BibleSplitVerseTest {
         val vm = viewModel("ua.spb", "en.spb")
         val onAir = listOf(
             SelectedVerse(
-                translationFileName = "en.spb", bookName = "Acts", chapter = 19, verseNumber = 41,
-                verseText = "EN-B", bookId = 44,
+                translationFileName = "en.spb",
+                bookName = "Acts",
+                chapter = 19,
+                verseNumber = 41,
+                verseText = "EN-B",
+                bookId = 44,
             ),
         )
 
@@ -170,8 +176,12 @@ class BibleSplitVerseTest {
         val vm = viewModel("ua.spb", "en.spb")
         val onAir = listOf(
             SelectedVerse(
-                translationFileName = "ua.spb", bookName = "Revelation", chapter = 12, verseNumber = 17,
-                verseText = "UA-12:17", bookId = 66,
+                translationFileName = "ua.spb",
+                bookName = "Revelation",
+                chapter = 12,
+                verseNumber = 17,
+                verseText = "UA-12:17",
+                bookId = 66,
             ),
         )
         File(dir, "en.spb").writeText("##Title: Test EN\n66 Revelation 13\n-----\nB066C013V001\t66\t13\t1\tEN-13:1\n")
@@ -188,8 +198,13 @@ class BibleSplitVerseTest {
         val vm = viewModel("en.spb", "ua.spb")
         val onAir = listOf(
             SelectedVerse(
-                translationFileName = "ua.spb", bookName = "Revelation", chapter = 12, verseNumber = 18,
-                verseText = "UA-12:18 UA-13:1", verseRange = "18-13:1", bookId = 66,
+                translationFileName = "ua.spb",
+                bookName = "Revelation",
+                chapter = 12,
+                verseNumber = 18,
+                verseText = "UA-12:18 UA-13:1",
+                verseRange = "18-13:1",
+                bookId = 66,
             ),
         )
 

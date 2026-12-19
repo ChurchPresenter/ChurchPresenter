@@ -69,7 +69,8 @@ class CameraReportFactsTest {
 
         assertEquals("present", tags["camera.ffmpeg"])
         assertEquals(
-            "pnp_fallback", tags["camera.enumerator"],
+            "pnp_fallback",
+            tags["camera.enumerator"],
             "the fallback runs only when ffmpeg listed nothing, so this alone proves the dshow count was zero",
         )
     }
@@ -102,7 +103,8 @@ class CameraReportFactsTest {
         )
 
         assertEquals(
-            "no", tags["camera.device_listed"],
+            "no",
+            tags["camera.device_listed"],
             "a settings file carried from another machine, or a camera unplugged since the picker was opened",
         )
     }
@@ -113,7 +115,8 @@ class CameraReportFactsTest {
 
         assertEquals("not_run", tags["camera.enumerator"])
         assertEquals(
-            "not_enumerated", tags["camera.device_listed"],
+            "not_enumerated",
+            tags["camera.device_listed"],
             "the presenter restore path can capture without any picker having been opened",
         )
     }
@@ -128,7 +131,10 @@ class CameraReportFactsTest {
     @Test
     fun `each report goes once, whatever the saved index now holds`() {
         val source = SceneSource.CameraSource(
-            id = "cam-1", name = "Cam 1", devicePath = "avfoundation://0", deviceName = "Studio Cam",
+            id = "cam-1",
+            name = "Cam 1",
+            devicePath = "avfoundation://0",
+            deviceName = "Studio Cam",
         )
         listOf("", "Capture screen 0", "Other Cam").forEach { refused ->
             val gate = ReportOnce()

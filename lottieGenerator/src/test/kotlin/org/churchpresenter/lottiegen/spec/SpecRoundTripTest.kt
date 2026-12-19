@@ -103,8 +103,12 @@ class SpecRoundTripTest {
                         stroke = StrokeSpec(ColorRole.ACCENT, StrokeWidthSpec.Em(0.12), dashEm = 0.2),
                     ),
                     repeat = RepeatSpec(
-                        copies = 4, offsetXEm = 0.8, rotationDeg = 10.0, scalePct = 90.0,
-                        fadeOut = true, fitWidthTo = WidthBasis.NAME,
+                        copies = 4,
+                        offsetXEm = 0.8,
+                        rotationDeg = 10.0,
+                        scalePct = 90.0,
+                        fadeOut = true,
+                        fitWidthTo = WidthBasis.NAME,
                     ),
                     fitWidthTo = WidthBasis.TEXT_BLOCK,
                     tracks = listOf(

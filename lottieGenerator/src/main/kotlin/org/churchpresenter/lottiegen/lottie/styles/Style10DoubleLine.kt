@@ -78,13 +78,25 @@ private class DoubleLineGeometry(builder: LottieBuilder, val cfg: LottieGenConfi
     val infoSizePx = emToPx(cfg.infoSize.toDouble(), baseSize)
     val detailSizePx = emToPx(cfg.detailSize.toDouble(), baseSize)
     val nameM = TextMeasurer.measure(
-        cfg.nameText, cfg.fontFamily, nameSizePx.toFloat(), cfg.nameWeight, cfg.nameTransform,
+        cfg.nameText,
+        cfg.fontFamily,
+        nameSizePx.toFloat(),
+        cfg.nameWeight,
+        cfg.nameTransform,
     )
     val infoM = TextMeasurer.measure(
-        cfg.infoText, cfg.fontFamily, infoSizePx.toFloat(), cfg.infoWeight, cfg.infoTransform,
+        cfg.infoText,
+        cfg.fontFamily,
+        infoSizePx.toFloat(),
+        cfg.infoWeight,
+        cfg.infoTransform,
     )
     val detailM = TextMeasurer.measure(
-        cfg.detailText, cfg.fontFamily, detailSizePx.toFloat(), cfg.detailWeight, cfg.detailTransform,
+        cfg.detailText,
+        cfg.fontFamily,
+        detailSizePx.toFloat(),
+        cfg.detailWeight,
+        cfg.detailTransform,
     )
 
     private val paddingX = emToPx(PAD_X_EM, baseSize)
@@ -361,7 +373,8 @@ private fun LottieBuilder.addLogo(g: DoubleLineGeometry) {
     )
     addImageAsset("logo", cfg.logoData, cfg.logoW, cfg.logoH)
     addImageLayer(
-        "Logo", "logo",
+        "Logo",
+        "logo",
         LottieBuilder.defaultTransform(
             position = LottieBuilder.staticPropArray(cx, (g.topLineCY + g.bottomLineCY) / 2, 0.0),
             anchor = LottieBuilder.staticPropArray(cfg.logoW / 2.0, cfg.logoH / 2.0, 0.0),

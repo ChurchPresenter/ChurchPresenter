@@ -65,7 +65,8 @@ internal suspend fun applyRemoteLiveState(
     val mode = runCatching { Presenting.valueOf(state.contentType) }.getOrNull()
     if (mode == null) {
         InstanceLinkLogger.log(
-            InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+            InstanceLinkLogSide.FOLLOWER,
+            "apply_live_state",
             mapOf("contentType" to state.contentType, "resolved" to false, "reason" to "unknown_content_type"),
         )
         return
@@ -120,7 +121,8 @@ private suspend fun applyRemoteContent(
             )
         } else {
             InstanceLinkLogger.log(
-                InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+                InstanceLinkLogSide.FOLLOWER,
+                "apply_live_state",
                 mapOf("contentType" to "LYRICS", "resolved" to false, "reason" to "no_song_title_in_state"),
             )
         }
@@ -135,7 +137,8 @@ private suspend fun applyRemoteContent(
                 )
             } else {
                 InstanceLinkLogger.log(
-                    InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+                    InstanceLinkLogSide.FOLLOWER,
+                    "apply_live_state",
                     mapOf("contentType" to "ANNOUNCEMENTS", "resolved" to false, "reason" to "no_text_in_state"),
                 )
             }
@@ -144,7 +147,8 @@ private suspend fun applyRemoteContent(
             state.websiteUrl?.let { presenterManager.setWebsiteUrl(it) }
             state.websiteTitle?.let { presenterManager.setWebPageTitle(it) }
             InstanceLinkLogger.log(
-                InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+                InstanceLinkLogSide.FOLLOWER,
+                "apply_live_state",
                 mapOf("contentType" to "WEBSITE", "resolved" to (state.websiteUrl != null)),
             )
         }
@@ -161,7 +165,8 @@ private suspend fun applyRemoteContent(
             // presentation: mirrored via its own dedicated broadcast (remotePresentationSlide
             // collector); stt: no caption feed exists to mirror. Mode still switches below.
             InstanceLinkLogger.log(
-                InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+                InstanceLinkLogSide.FOLLOWER,
+                "apply_live_state",
                 mapOf("contentType" to mode.name, "resolved" to false, "reason" to "mode_only_no_feed"),
             )
         }
@@ -202,14 +207,18 @@ private fun applyRemoteBible(
                 ),
             )
             InstanceLinkLogger.log(
-                InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+                InstanceLinkLogSide.FOLLOWER,
+                "apply_live_state",
                 mapOf("contentType" to "BIBLE", "resolved" to true, "mode" to "reference_only"),
             )
         } else {
             InstanceLinkLogger.log(
-                InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+                InstanceLinkLogSide.FOLLOWER,
+                "apply_live_state",
                 mapOf(
-                    "contentType" to "BIBLE", "resolved" to false, "mode" to "reference_only",
+                    "contentType" to "BIBLE",
+                    "resolved" to false,
+                    "mode" to "reference_only",
                     "reason" to if (localPrimaryBible == null) "no_local_bible_loaded" else "verse_code_not_found",
                 ),
             )
@@ -232,12 +241,14 @@ private fun applyRemoteBible(
             ),
         )
         InstanceLinkLogger.log(
-            InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+            InstanceLinkLogSide.FOLLOWER,
+            "apply_live_state",
             mapOf("contentType" to "BIBLE", "resolved" to true, "mode" to "full_replica"),
         )
     } else {
         InstanceLinkLogger.log(
-            InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+            InstanceLinkLogSide.FOLLOWER,
+            "apply_live_state",
             mapOf("contentType" to "BIBLE", "resolved" to false, "reason" to "no_book_name_in_state"),
         )
     }
@@ -263,7 +274,8 @@ private suspend fun applyRemotePictures(
         )
     } else {
         InstanceLinkLogger.log(
-            InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+            InstanceLinkLogSide.FOLLOWER,
+            "apply_live_state",
             mapOf("contentType" to "PICTURES", "resolved" to false, "reason" to "missing_folder_id_or_index"),
         )
     }
@@ -286,7 +298,8 @@ private suspend fun applyRemoteMedia(
             onPlayRemoteMedia(mediaUrl, mediaType)
             presenterManager.setCurrentMedia(mediaUrl, mediaType)
             InstanceLinkLogger.log(
-                InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+                InstanceLinkLogSide.FOLLOWER,
+                "apply_live_state",
                 mapOf("contentType" to "MEDIA", "resolved" to true, "source" to "url", "positionSync" to false),
             )
         }
@@ -295,12 +308,14 @@ private suspend fun applyRemoteMedia(
             onPlayRemoteMedia(streamUrl, type)
             presenterManager.setCurrentMedia(streamUrl, type)
             InstanceLinkLogger.log(
-                InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+                InstanceLinkLogSide.FOLLOWER,
+                "apply_live_state",
                 mapOf("contentType" to "MEDIA", "resolved" to true, "source" to "stream", "positionSync" to false),
             )
         }
         else -> InstanceLinkLogger.log(
-            InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+            InstanceLinkLogSide.FOLLOWER,
+            "apply_live_state",
             // Media launched outside the primary's schedule has no stream mapping
             // (LiveStateDto.mediaId comes from its schedule-item → path map).
             mapOf("contentType" to "MEDIA", "resolved" to false, "reason" to "no_media_id"),
@@ -318,8 +333,11 @@ private suspend fun applyRemoteLowerThird(
         val bytes = instanceLinkViewModel.fetchLowerThirdJson(name)
         if (bytes != null) {
             presenterManager.setLottieContent(
-                String(bytes, Charsets.UTF_8), pauseAtFrame = false, pauseFrame = -1f,
-                pauseDurationMs = 2000L, presetName = name,
+                String(bytes, Charsets.UTF_8),
+                pauseAtFrame = false,
+                pauseFrame = -1f,
+                pauseDurationMs = 2000L,
+                presetName = name,
             )
             InstanceLinkLogger.log(
                 InstanceLinkLogSide.FOLLOWER,
@@ -328,13 +346,15 @@ private suspend fun applyRemoteLowerThird(
             )
         } else {
             InstanceLinkLogger.log(
-                InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+                InstanceLinkLogSide.FOLLOWER,
+                "apply_live_state",
                 mapOf("contentType" to "LOWER_THIRD", "resolved" to false, "reason" to "fetch_failed"),
             )
         }
     } else {
         InstanceLinkLogger.log(
-            InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+            InstanceLinkLogSide.FOLLOWER,
+            "apply_live_state",
             mapOf("contentType" to "LOWER_THIRD", "resolved" to false, "reason" to "no_name_in_state"),
         )
     }
@@ -349,17 +369,21 @@ private fun applyRemoteCanvas(
     if (scene != null) {
         presenterManager.setActiveScene(scene)
         InstanceLinkLogger.log(
-            InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+            InstanceLinkLogSide.FOLLOWER,
+            "apply_live_state",
             mapOf("contentType" to "CANVAS", "resolved" to true),
         )
     } else {
         // Id-match only: scene content isn't fetchable over the link — mirroring works
         // when the same scenes.json exists on both instances. Mode still switches.
         InstanceLinkLogger.log(
-            InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+            InstanceLinkLogSide.FOLLOWER,
+            "apply_live_state",
             mapOf(
-                "contentType" to "CANVAS", "resolved" to false,
-                "reason" to "scene_not_found_locally", "sceneName" to state.sceneName,
+                "contentType" to "CANVAS",
+                "resolved" to false,
+                "reason" to "scene_not_found_locally",
+                "sceneName" to state.sceneName,
             ),
         )
     }
@@ -387,7 +411,8 @@ private fun applyRemoteQa(
         )
     } else {
         InstanceLinkLogger.log(
-            InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+            InstanceLinkLogSide.FOLLOWER,
+            "apply_live_state",
             mapOf("contentType" to "QA", "resolved" to false, "reason" to "no_question_in_state"),
         )
     }
@@ -414,12 +439,14 @@ private fun applyRemoteDictionary(
                 StrongsEntry(number = "", word = word, transliteration = "", pronunciation = "", definition = ""),
             )
             InstanceLinkLogger.log(
-                InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+                InstanceLinkLogSide.FOLLOWER,
+                "apply_live_state",
                 mapOf("contentType" to "DICTIONARY", "resolved" to true, "partial" to true),
             )
         }
         else -> InstanceLinkLogger.log(
-            InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+            InstanceLinkLogSide.FOLLOWER,
+            "apply_live_state",
             mapOf("contentType" to "DICTIONARY", "resolved" to false, "reason" to "no_word_in_state"),
         )
     }
@@ -435,7 +462,8 @@ private suspend fun cachePictureImage(
     val bytes = instanceLinkViewModel.fetchPictureImageBytes(folderId, index)
     if (bytes == null) {
         InstanceLinkLogger.log(
-            InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+            InstanceLinkLogSide.FOLLOWER,
+            "apply_live_state",
             mapOf("contentType" to "PICTURES", "resolved" to false, "reason" to "fetch_failed"),
         )
         return false
@@ -448,7 +476,8 @@ private suspend fun cachePictureImage(
     if (!tmp.renameTo(cacheFile)) tmp.delete()
     if (cacheFile.exists()) return true
     InstanceLinkLogger.log(
-        InstanceLinkLogSide.FOLLOWER, "apply_live_state",
+        InstanceLinkLogSide.FOLLOWER,
+        "apply_live_state",
         mapOf("contentType" to "PICTURES", "resolved" to false, "reason" to "cache_write_failed"),
     )
     return false

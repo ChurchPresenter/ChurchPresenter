@@ -12,8 +12,14 @@ import kotlin.test.assertTrue
 class RemoteSongCatalogTest {
 
     private fun detail(vararg sections: SongSectionDto) = SongDetailDto(
-        number = "1", title = "Grace", songbook = "Hymnal", tune = "", author = "", composer = "",
-        sectionTotal = sections.size, sections = sections.toList(),
+        number = "1",
+        title = "Grace",
+        songbook = "Hymnal",
+        tune = "",
+        author = "",
+        composer = "",
+        sectionTotal = sections.size,
+        sections = sections.toList(),
     )
 
     @Test
@@ -21,7 +27,8 @@ class RemoteSongCatalogTest {
         val catalog = SongCatalogResponse(
             songBook = listOf(
                 SongbookEntry(
-                    "Hymnal", 2,
+                    "Hymnal",
+                    2,
                     listOf(
                         SongDto(number = "1", title = "Grace", tune = "Amazing", author = "Newton"),
                         SongDto(number = "2", title = "Vision"),
@@ -29,7 +36,8 @@ class RemoteSongCatalogTest {
                 ),
                 SongbookEntry("Choruses", 1, listOf(SongDto(number = "7", title = "Shine"))),
             ),
-            songBooks = 2, total = 3,
+            songBooks = 2,
+            total = 3,
         )
 
         val items = catalog.toSongItems()

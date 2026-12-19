@@ -35,8 +35,12 @@ class MenuTest {
                     MenuItem("Cut", { picked = "cut" }, supporting = "Removes the text", selected = true)
                     MenuDivider()
                     MenuItem(
-                        "Paste", { picked = "paste" }, supporting = "Long words", supportingLines = 3,
-                        leading = { BasicText("L") }, trailing = { BasicText("T") },
+                        "Paste",
+                        { picked = "paste" },
+                        supporting = "Long words",
+                        supportingLines = 3,
+                        leading = { BasicText("L") },
+                        trailing = { BasicText("T") },
                     )
                 }
             }

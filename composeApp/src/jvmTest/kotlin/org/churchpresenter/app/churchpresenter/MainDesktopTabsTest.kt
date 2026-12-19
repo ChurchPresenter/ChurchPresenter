@@ -188,8 +188,13 @@ class MainDesktopTabsTest {
             hasCompanionTabConnections = false,
         )
         val shortcutTabs = listOf(
-            Tabs.BIBLE, Tabs.SONGS, Tabs.PICTURES, Tabs.PRESENTATION,
-            Tabs.MEDIA, Tabs.LOWER_THIRD, Tabs.ANNOUNCEMENTS,
+            Tabs.BIBLE,
+            Tabs.SONGS,
+            Tabs.PICTURES,
+            Tabs.PRESENTATION,
+            Tabs.MEDIA,
+            Tabs.LOWER_THIRD,
+            Tabs.ANNOUNCEMENTS,
         )
 
         shortcutTabs.forEach { tab ->

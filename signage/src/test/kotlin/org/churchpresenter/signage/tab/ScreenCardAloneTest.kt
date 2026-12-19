@@ -151,7 +151,11 @@ class ScreenCardAloneTest {
     @Test
     fun everyTouchscreenAndDeviceControlHandsBackItsScreen() {
         val touch = LinkPlaylist(
-            "link:t", "Sign-up", "https://signup.example.org", LinkKind.WEB, interactive = InteractiveLink(),
+            "link:t",
+            "Sign-up",
+            "https://signup.example.org",
+            LinkKind.WEB,
+            interactive = InteractiveLink(),
         )
         val withTouch = folder.copy(
             playlists = folder.playlists + PlaylistSummary("link:t", "Sign-up", kind = SourceKind.WEB),

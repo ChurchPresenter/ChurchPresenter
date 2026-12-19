@@ -36,13 +36,21 @@ class TopNavigationBarScreenshotTest {
         actions: Boolean = true,
     ) {
         TopNavigationBar(
-            tabs(), "songs", {}, Modifier.width(width.dp), style, sources,
+            tabs(),
+            "songs",
+            {},
+            Modifier.width(width.dp),
+            style,
+            sources,
             actions = if (actions) {
                 {
                     listOf("Background", "Settings").forEach { name ->
                         IconButton(
-                            testIcon(), name, {},
-                            hierarchy = ButtonHierarchy.Tertiary, intent = ButtonIntent.Neutral,
+                            testIcon(),
+                            name,
+                            {},
+                            hierarchy = ButtonHierarchy.Tertiary,
+                            intent = ButtonIntent.Neutral,
                         )
                     }
                 }

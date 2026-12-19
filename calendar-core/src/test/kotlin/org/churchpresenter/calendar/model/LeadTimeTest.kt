@@ -28,7 +28,11 @@ class LeadTimeTest {
 
     private fun service(start: String = "10:00", items: List<ScheduleItem> = listOf(song("a"))) =
         PlannedService(
-            id = "svc", date = today.toString(), name = "Sunday Morning", startTime = start, items = items,
+            id = "svc",
+            date = today.toString(),
+            name = "Sunday Morning",
+            startTime = start,
+            items = items,
         )
 
     private fun song(id: String) = ScheduleItem.SongItem(id, 1, "Song", "Hymns", "Hymns::1")

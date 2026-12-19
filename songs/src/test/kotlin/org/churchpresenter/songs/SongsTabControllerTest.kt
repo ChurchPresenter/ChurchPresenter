@@ -218,8 +218,13 @@ class SongsTabControllerTest {
     @Test
     fun `column widths the table has are written as dp`() {
         val all = listOf(
-            SongColumnId.NUMBER, SongColumnId.TITLE, SongColumnId.SONGBOOK, SongColumnId.TUNE,
-            SongColumnId.PLAY_COUNT, SongColumnId.AUTHOR, SongColumnId.COMPOSER,
+            SongColumnId.NUMBER,
+            SongColumnId.TITLE,
+            SongColumnId.SONGBOOK,
+            SongColumnId.TUNE,
+            SongColumnId.PLAY_COUNT,
+            SongColumnId.AUTHOR,
+            SongColumnId.COMPOSER,
         ).associateWith { 77f }
         val c = controller(widths = all)
         c.saveColWidths()

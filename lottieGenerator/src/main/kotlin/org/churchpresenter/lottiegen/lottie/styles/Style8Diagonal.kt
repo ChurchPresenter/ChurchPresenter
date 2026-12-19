@@ -247,7 +247,10 @@ class Style8Diagonal : StyleGenerator {
 /** A line whose letters rise into view as the bar arrives under them. */
 private fun LottieBuilder.addRevealedLine(g: DiagonalGeometry, line: DiagonalLine) {
     val animator = makeTextRevealAnimator(
-        line.revealFrom, line.revealTo, -line.sizePx * REVEAL_RISE_FACTOR, this,
+        line.revealFrom,
+        line.revealTo,
+        -line.sizePx * REVEAL_RISE_FACTOR,
+        this,
     )
     val data = makeTextDataWithAnimators(
         TextRun(line.text, g.cfg.fontFamily, line.sizePx, line.weight, line.color, line.transform, g.justify),
@@ -255,7 +258,8 @@ private fun LottieBuilder.addRevealedLine(g: DiagonalGeometry, line: DiagonalLin
     )
     addFont(g.cfg.fontFamily, line.weight)
     addTextLayer(
-        line.layerName, data,
+        line.layerName,
+        data,
         LottieBuilder.defaultTransform(
             opacity = LottieBuilder.staticProp(line.alpha),
             position = LottieBuilder.animatedProp(g.risingTextKeyframes(line.relY)),

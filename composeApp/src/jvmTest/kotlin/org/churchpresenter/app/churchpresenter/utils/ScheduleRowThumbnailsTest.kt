@@ -45,14 +45,22 @@ class ScheduleRowThumbnailsTest {
     }
 
     private fun picture(folder: File, imagePath: String = "") = ScheduleItem.PictureItem(
-        id = "p", folderPath = folder.absolutePath, folderName = folder.name, imageCount = 1, imagePath = imagePath,
+        id = "p",
+        folderPath = folder.absolutePath,
+        folderName = folder.name,
+        imageCount = 1,
+        imagePath = imagePath,
     )
 
     private fun media(path: String, type: String = "local") =
         ScheduleItem.MediaItem(id = "m", mediaUrl = path, mediaTitle = "clip", mediaType = type)
 
     private fun deck(file: File) = ScheduleItem.PresentationItem(
-        id = "d", filePath = file.absolutePath, fileName = file.name, slideCount = 1, fileType = file.extension,
+        id = "d",
+        filePath = file.absolutePath,
+        fileName = file.name,
+        slideCount = 1,
+        fileType = file.extension,
     )
 
     @Test

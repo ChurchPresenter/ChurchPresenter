@@ -72,7 +72,8 @@ internal fun MacroBuilderSteps(model: MacroBuilderModel, rows: List<ScheduleItem
         HorizontalDivider(color = AppTheme.colors.outlineVariant)
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                stringResource(Res.string.macro_builder_steps), fontSize = AppTheme.typography.subtitle.fontSize,
+                stringResource(Res.string.macro_builder_steps),
+                fontSize = AppTheme.typography.subtitle.fontSize,
                 fontWeight = FontWeight.Bold,
             )
             Spacer(Modifier.weight(1f))
@@ -165,7 +166,8 @@ private fun StepRow(
                     .background(AppTheme.colors.surfaceContainerHigh),
             ) {
                 Text(
-                    (index + 1).toString(), fontSize = AppTheme.typography.captionSmall.fontSize,
+                    (index + 1).toString(),
+                    fontSize = AppTheme.typography.captionSmall.fontSize,
                 fontWeight = FontWeight.Bold,
                 )
             }
@@ -229,7 +231,9 @@ private fun UndoBar(text: String, onUndo: () -> Unit) {
             .padding(start = 12.dp, end = 4.dp),
     ) {
         Text(
-            text, fontSize = AppTheme.typography.caption.fontSize, color = AppTheme.colors.onSurface,
+            text,
+            fontSize = AppTheme.typography.caption.fontSize,
+            color = AppTheme.colors.onSurface,
             modifier = Modifier.weight(1f),
         )
         StandardButton(

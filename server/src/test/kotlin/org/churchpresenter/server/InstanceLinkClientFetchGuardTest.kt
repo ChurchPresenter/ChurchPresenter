@@ -120,7 +120,9 @@ class InstanceLinkClientFetchGuardTest {
         primary.updateSongs(
             listOf(
                 SongItem(
-                    number = "42", title = "Amazing Grace", songbook = "Hymns",
+                    number = "42",
+                    title = "Amazing Grace",
+                    songbook = "Hymns",
                     lyrics = listOf("[Verse 1]", "Amazing grace", "2>How sweet"),
                 ),
             ),
@@ -130,8 +132,11 @@ class InstanceLinkClientFetchGuardTest {
 
         val client = client()
         client.connect(
-            host = "127.0.0.1", port = primaryPort, apiKey = "s3cret",
-            deviceId = "follower", reconnectDelayMs = 60_000,
+            host = "127.0.0.1",
+            port = primaryPort,
+            apiKey = "s3cret",
+            deviceId = "follower",
+            reconnectDelayMs = 60_000,
         )
         awaitUntil("the bible to be fetchable with the key") {
             runBlocking { client.fetchBibleFile() } != null
@@ -172,8 +177,11 @@ class InstanceLinkClientFetchGuardTest {
 
         val client = client()
         client.connect(
-            host = "127.0.0.1", port = primaryPort, apiKey = "s3cret",
-            deviceId = "follower", reconnectDelayMs = 60_000,
+            host = "127.0.0.1",
+            port = primaryPort,
+            apiKey = "s3cret",
+            deviceId = "follower",
+            reconnectDelayMs = 60_000,
         )
         awaitUntil("the bible to be fetchable with the key") {
             runBlocking { client.fetchBibleFile() } != null
@@ -201,8 +209,11 @@ class InstanceLinkClientFetchGuardTest {
 
         val client = client()
         client.connect(
-            host = "127.0.0.1", port = primaryPort, apiKey = "",
-            deviceId = "follower", reconnectDelayMs = 60_000,
+            host = "127.0.0.1",
+            port = primaryPort,
+            apiKey = "",
+            deviceId = "follower",
+            reconnectDelayMs = 60_000,
         )
 
         assertNull(
@@ -216,8 +227,11 @@ class InstanceLinkClientFetchGuardTest {
     fun `a fetch against a primary that is not listening fails without throwing`() = runBlocking {
         val client = client()
         client.connect(
-            host = "127.0.0.1", port = 1, apiKey = "",
-            deviceId = "follower", reconnectDelayMs = 60_000,
+            host = "127.0.0.1",
+            port = 1,
+            apiKey = "",
+            deviceId = "follower",
+            reconnectDelayMs = 60_000,
         )
 
         assertNull(client.fetchBibleFile())
@@ -233,8 +247,11 @@ class InstanceLinkClientFetchGuardTest {
 
         val client = client()
         client.connect(
-            host = "127.0.0.1", port = primaryPort, apiKey = "",
-            deviceId = "follower", reconnectDelayMs = 60_000,
+            host = "127.0.0.1",
+            port = primaryPort,
+            apiKey = "",
+            deviceId = "follower",
+            reconnectDelayMs = 60_000,
         )
 
         assertNull(
@@ -249,8 +266,11 @@ class InstanceLinkClientFetchGuardTest {
 
         val client = client()
         client.connect(
-            host = "127.0.0.1", port = primaryPort, apiKey = "",
-            deviceId = "follower", reconnectDelayMs = 60_000,
+            host = "127.0.0.1",
+            port = primaryPort,
+            apiKey = "",
+            deviceId = "follower",
+            reconnectDelayMs = 60_000,
         )
 
         runBlocking {
@@ -265,8 +285,11 @@ class InstanceLinkClientFetchGuardTest {
 
         val client = client()
         client.connect(
-            host = "127.0.0.1", port = primaryPort, apiKey = "",
-            deviceId = "follower", reconnectDelayMs = 60_000,
+            host = "127.0.0.1",
+            port = primaryPort,
+            apiKey = "",
+            deviceId = "follower",
+            reconnectDelayMs = 60_000,
         )
 
         assertNull(runBlocking { client.fetchPresentationSlideBytes("no-such-deck", 0) })
@@ -278,8 +301,11 @@ class InstanceLinkClientFetchGuardTest {
 
         val client = client()
         client.connect(
-            host = "127.0.0.1", port = primaryPort, apiKey = "",
-            deviceId = "follower", reconnectDelayMs = 60_000,
+            host = "127.0.0.1",
+            port = primaryPort,
+            apiKey = "",
+            deviceId = "follower",
+            reconnectDelayMs = 60_000,
         )
 
         assertNull(runBlocking { client.fetchSecondaryBibleFile() })
@@ -293,8 +319,11 @@ class InstanceLinkClientFetchGuardTest {
 
         val client = client()
         client.connect(
-            host = "127.0.0.1", port = primaryPort, apiKey = "s3cret",
-            deviceId = "follower", reconnectDelayMs = 60_000,
+            host = "127.0.0.1",
+            port = primaryPort,
+            apiKey = "s3cret",
+            deviceId = "follower",
+            reconnectDelayMs = 60_000,
         )
 
         val mirrored = assertNotNull(runBlocking { client.fetchBackgroundSettings() })
@@ -308,8 +337,11 @@ class InstanceLinkClientFetchGuardTest {
 
         val client = client()
         client.connect(
-            host = "127.0.0.1", port = primaryPort, apiKey = "",
-            deviceId = "follower", reconnectDelayMs = 60_000,
+            host = "127.0.0.1",
+            port = primaryPort,
+            apiKey = "",
+            deviceId = "follower",
+            reconnectDelayMs = 60_000,
         )
 
         runBlocking {

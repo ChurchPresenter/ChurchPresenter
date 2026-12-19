@@ -39,13 +39,17 @@ enum class ScheduleToolbarIconSize(val buttonSize: Dp, val iconSize: Dp) {
 /** The file group, the history group, the extras group — what the two pill dividers separate. */
 private val TOOLBAR_GROUPS = listOf(
     listOf(
-        ScheduleToolbarButton.NEW, ScheduleToolbarButton.OPEN,
-        ScheduleToolbarButton.SAVE, ScheduleToolbarButton.CLEAR,
+        ScheduleToolbarButton.NEW,
+        ScheduleToolbarButton.OPEN,
+        ScheduleToolbarButton.SAVE,
+        ScheduleToolbarButton.CLEAR,
     ),
     listOf(ScheduleToolbarButton.UNDO, ScheduleToolbarButton.REDO),
     listOf(
-        ScheduleToolbarButton.ADD_LABEL, ScheduleToolbarButton.PLANNING_CENTER,
-        ScheduleToolbarButton.CALENDAR, ScheduleToolbarButton.RESET_PROGRESS,
+        ScheduleToolbarButton.ADD_LABEL,
+        ScheduleToolbarButton.PLANNING_CENTER,
+        ScheduleToolbarButton.CALENDAR,
+        ScheduleToolbarButton.RESET_PROGRESS,
     ),
 )
 

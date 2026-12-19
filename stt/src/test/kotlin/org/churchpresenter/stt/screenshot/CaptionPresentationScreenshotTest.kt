@@ -73,8 +73,11 @@ class CaptionPresentationScreenshotTest {
     fun `the languages interleaved, translation in its own look`() = shoot(
         "interleaved",
         card.copy(
-            displayMode = "both", layout = "interleaved", maxLines = 6,
-            translationTextColor = "#FFD966", translationItalic = true,
+            displayMode = "both",
+            layout = "interleaved",
+            maxLines = 6,
+            translationTextColor = "#FFD966",
+            translationItalic = true,
         ),
         translated = true,
     )

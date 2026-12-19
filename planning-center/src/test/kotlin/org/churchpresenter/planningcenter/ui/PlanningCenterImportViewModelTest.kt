@@ -73,8 +73,11 @@ class PlanningCenterImportViewModelTest {
     private fun writeSong(number: String, title: String, ccli: String) {
         SongFileParser().writeSongFile(
             SongItem(
-                number = number, title = title, songbook = "Hymnal",
-                ccliNumber = ccli, lyrics = listOf("[Verse 1]", "a line"),
+                number = number,
+                title = title,
+                songbook = "Hymnal",
+                ccliNumber = ccli,
+                lyrics = listOf("[Verse 1]", "a line"),
             ),
             File(File(songDir, "Hymnal"), "$number - $title.song").absolutePath,
         )
@@ -113,8 +116,13 @@ class PlanningCenterImportViewModelTest {
         description: String = "",
         sequence: Int = 0,
     ) = PlanningCenterClient.PlanItem(
-        id = id, title = title, description = description, itemType = itemType,
-        sequence = sequence, songTitle = songTitle, songCcliNumber = ccli,
+        id = id,
+        title = title,
+        description = description,
+        itemType = itemType,
+        sequence = sequence,
+        songTitle = songTitle,
+        songCcliNumber = ccli,
     )
 
     /** Stubs the plan-items call and loads them into [vm]. */

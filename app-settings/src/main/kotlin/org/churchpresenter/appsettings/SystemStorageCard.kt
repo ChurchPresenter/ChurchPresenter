@@ -224,11 +224,15 @@ private fun storageFolders(
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ): List<StorageFolder> = listOf(
     StorageFolder(
-        stringResource(Res.string.bible), IconRes.drawable.ic_storage_bible, AppTheme.colors.bible,
+        stringResource(Res.string.bible),
+        IconRes.drawable.ic_storage_bible,
+        AppTheme.colors.bible,
         settings.bibleSettings.storageDirectory,
     ) { dir -> onSettingsChange { s -> s.copy(bibleSettings = s.bibleSettings.copy(storageDirectory = dir)) } },
     StorageFolder(
-        stringResource(Res.string.songs), IconRes.drawable.ic_storage_songs, AppTheme.colors.song,
+        stringResource(Res.string.songs),
+        IconRes.drawable.ic_storage_songs,
+        AppTheme.colors.song,
         settings.songSettings.storageDirectory,
     ) { dir -> onSettingsChange { s -> s.copy(songSettings = s.songSettings.copy(storageDirectory = dir)) } },
     StorageFolder(
@@ -238,23 +242,32 @@ private fun storageFolders(
         settings.pictureSettings.storageDirectory,
     ) { dir -> onSettingsChange { s -> s.copy(pictureSettings = s.pictureSettings.copy(storageDirectory = dir)) } },
     StorageFolder(
-        stringResource(Res.string.display_lower_third), IconRes.drawable.ic_storage_lower_third,
-        AppTheme.colors.lowerThird, settings.streamingSettings.lowerThirdFolder,
+        stringResource(Res.string.display_lower_third),
+        IconRes.drawable.ic_storage_lower_third,
+        AppTheme.colors.lowerThird,
+        settings.streamingSettings.lowerThirdFolder,
     ) { dir -> onSettingsChange { s -> s.copy(streamingSettings = s.streamingSettings.copy(lowerThirdFolder = dir)) } },
     StorageFolder(
-        stringResource(Res.string.presentation), IconRes.drawable.ic_storage_presentation,
-        AppTheme.colors.presentation, settings.presentationStorageDirectory,
+        stringResource(Res.string.presentation),
+        IconRes.drawable.ic_storage_presentation,
+        AppTheme.colors.presentation,
+        settings.presentationStorageDirectory,
     ) { dir -> onSettingsChange { s -> s.copy(presentationStorageDirectory = dir) } },
     StorageFolder(
-        stringResource(Res.string.media), IconRes.drawable.ic_storage_media, AppTheme.colors.media,
+        stringResource(Res.string.media),
+        IconRes.drawable.ic_storage_media,
+        AppTheme.colors.media,
         settings.mediaStorageDirectory,
     ) { dir -> onSettingsChange { s -> s.copy(mediaStorageDirectory = dir) } },
     StorageFolder(
-        stringResource(Res.string.schedule_storage), IconRes.drawable.ic_storage_schedule,
-        AppTheme.colors.schedule, settings.scheduleStorageDirectory,
+        stringResource(Res.string.schedule_storage),
+        IconRes.drawable.ic_storage_schedule,
+        AppTheme.colors.schedule,
+        settings.scheduleStorageDirectory,
     ) { dir -> onSettingsChange { s -> s.copy(scheduleStorageDirectory = dir) } },
     StorageFolder(
-        stringResource(Res.string.calendar_storage), IconRes.drawable.ic_storage_calendar,
+        stringResource(Res.string.calendar_storage),
+        IconRes.drawable.ic_storage_calendar,
         AppTheme.colors.calendar,
         // The chosen folder, or the machine's app data folder — which the picture prints, so a test
         // can pin the fallback through [LocalDefaultCalendarFolder]. Null, which is what the app
@@ -269,7 +282,8 @@ private fun storageFolders(
         onUseDefault = { onSettingsChange { s -> s.copy(calendarStorageDirectory = "") } },
     ) { dir -> onSettingsChange { s -> s.copy(calendarStorageDirectory = dir) } },
     StorageFolder(
-        stringResource(Res.string.signage_storage), IconRes.drawable.ic_storage_signage,
+        stringResource(Res.string.signage_storage),
+        IconRes.drawable.ic_storage_signage,
         AppTheme.colors.media,
         // As the calendar's: the app data folder's own `signage` folder, pinned under test.
         LocalDefaultCalendarFolder.current.let { pinned ->

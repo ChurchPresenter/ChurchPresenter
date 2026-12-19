@@ -73,6 +73,7 @@ internal open class BandShapes(protected val b: SlotBox) {
 
     /** An ellipse centred on the bottom edge, so its upper half stands as an arch; [grow] widens it for a ring. */
     protected fun arch(role: BandColorRole, grow: Double): BandPiece = BandPiece.Shaped(
-        role, makeEllipse(w * (ARCH_W + grow * 2), h * (ARCH_H + grow) * 2, listOf(b.centerX, bottom)),
+        role,
+        makeEllipse(w * (ARCH_W + grow * 2), h * (ARCH_H + grow) * 2, listOf(b.centerX, bottom)),
     )
 }

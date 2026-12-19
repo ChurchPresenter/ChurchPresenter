@@ -115,7 +115,8 @@ suspend fun ScheduleViewModel.openScheduleFile(file: Path): Boolean {
         val decoded = decodeSchedule(jsonText)
         replaceSchedule(decoded, filePath = file.absolutePathString())
         CrashReporter.breadcrumb(
-            "Schedule opened (${file.fileName}, ${decoded.items.size} items)", category = "schedule",
+            "Schedule opened (${file.fileName}, ${decoded.items.size} items)",
+            category = "schedule",
         )
         true
     } catch (e: CancellationException) {

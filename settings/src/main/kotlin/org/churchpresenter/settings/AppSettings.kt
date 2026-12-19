@@ -167,8 +167,12 @@ data class AppSettings(
      */
     val songPanelHiddenLanguages: List<Int> = emptyList(),
     val songHiddenCols: Set<String> = setOf(
-        SongColumnId.TUNE, SongColumnId.PLAY_COUNT, SongColumnId.AUTHOR, SongColumnId.COMPOSER,
-        SongColumnId.ORDER, SongColumnId.ALIAS,
+        SongColumnId.TUNE,
+        SongColumnId.PLAY_COUNT,
+        SongColumnId.AUTHOR,
+        SongColumnId.COMPOSER,
+        SongColumnId.ORDER,
+        SongColumnId.ALIAS,
     ),
     val setupWizardShown: Boolean = false,
     val analyticsReportingEnabled: Boolean = true,

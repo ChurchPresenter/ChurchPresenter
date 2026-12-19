@@ -313,7 +313,8 @@ class PresentationViewModelRemoteTest {
         val uhdVm = viewModel(
             AppSettings(
                 projectionSettings = ProjectionSettings().withAssignment(
-                    0, ScreenAssignment(targetBoundsW = 3840, targetBoundsH = 2160),
+                    0,
+                    ScreenAssignment(targetBoundsW = 3840, targetBoundsH = 2160),
                 ),
             ),
         )

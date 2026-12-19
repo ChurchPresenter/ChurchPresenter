@@ -182,7 +182,11 @@ class CaptionBodyTest {
             .map { first.text.substring(it.start, it.end) }
         assertEquals(listOf("Gracia y paz.", "Oremos."), italic, "the translation carries its own look")
         val inverse = interleavedCaption(
-            side(english.take(1), "And"), side(spanish, "Y"), look, translationFirst = true, s,
+            side(english.take(1), "And"),
+            side(spanish, "Y"),
+            look,
+            translationFirst = true,
+            s,
         )
         assertEquals("Gracia y paz.\nGrace and peace.\nY\nAnd", inverse.text)
     }

@@ -81,7 +81,9 @@ class ScheduleTabActionsDefaultsTest {
             val vm = ScheduleViewModel(mediaFolder = { media.absolutePath }, picturesFolder = { "" })
             vm.addOrPush(
                 ScheduleItem.MediaItem(
-                    id = "clip", mediaUrl = clip.absolutePath, mediaTitle = "clip",
+                    id = "clip",
+                    mediaUrl = clip.absolutePath,
+                    mediaTitle = "clip",
                     mediaType = org.churchpresenter.settings.utils.Constants.MEDIA_TYPE_LOCAL,
                 ),
             )

@@ -27,20 +27,31 @@ class ScreenTargetsTest {
     private val options = listOf(none, left, right, port0, port1)
 
     private fun screen(index: Int, x: Int) = DisplayOption(
-        "Screen $index", targetDisplay = index, targetType = Constants.TARGET_TYPE_SCREEN,
-        boundsX = x, boundsY = 0, boundsW = 1920, boundsH = 1080,
+        "Screen $index",
+        targetDisplay = index,
+        targetType = Constants.TARGET_TYPE_SCREEN,
+        boundsX = x,
+        boundsY = 0,
+        boundsW = 1920,
+        boundsH = 1080,
     )
 
     private fun showing(option: DisplayOption) = ScreenAssignment(
-        targetDisplay = option.targetDisplay, targetType = option.targetType,
-        targetBoundsX = option.boundsX, targetBoundsY = option.boundsY,
-        targetBoundsW = option.boundsW, targetBoundsH = option.boundsH,
+        targetDisplay = option.targetDisplay,
+        targetType = option.targetType,
+        targetBoundsX = option.boundsX,
+        targetBoundsY = option.boundsY,
+        targetBoundsW = option.boundsW,
+        targetBoundsH = option.boundsH,
     )
 
     private fun ScreenAssignment.keyingTo(option: DisplayOption) = copy(
-        keyTargetDisplay = option.targetDisplay, keyTargetType = option.targetType,
-        keyTargetBoundsX = option.boundsX, keyTargetBoundsY = option.boundsY,
-        keyTargetBoundsW = option.boundsW, keyTargetBoundsH = option.boundsH,
+        keyTargetDisplay = option.targetDisplay,
+        keyTargetType = option.targetType,
+        keyTargetBoundsX = option.boundsX,
+        keyTargetBoundsY = option.boundsY,
+        keyTargetBoundsW = option.boundsW,
+        keyTargetBoundsH = option.boundsH,
     )
 
     private fun proj(vararg slots: ScreenAssignment) = ProjectionSettings(screenAssignments = slots.toList())

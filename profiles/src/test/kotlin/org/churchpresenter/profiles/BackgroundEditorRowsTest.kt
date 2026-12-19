@@ -47,7 +47,11 @@ class BackgroundEditorRowsTest {
                         BackgroundSurfaceRows(scope, settings, { edit -> settings = edit(settings) }, includeLottie)
                     } else {
                         BackgroundSurfaceRows(
-                            scope, settings, { edit -> settings = edit(settings) }, includeLottie, lottiePickerHere,
+                            scope,
+                            settings,
+                            { edit -> settings = edit(settings) },
+                            includeLottie,
+                            lottiePickerHere,
                         )
                     }
                 }

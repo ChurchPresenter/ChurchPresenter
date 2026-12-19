@@ -281,14 +281,20 @@ private fun readSegments(markers: JsonArray?, totalFrames: Float): Map<String, L
         name to LottieSegment(tm, dr)
     }.toMap()
     val required = listOf(
-        BibleLottieTemplate.SEGMENT_BG_IN, BibleLottieTemplate.SEGMENT_TEXT_IN, BibleLottieTemplate.SEGMENT_HOLD,
-        BibleLottieTemplate.SEGMENT_TEXT_OUT, BibleLottieTemplate.SEGMENT_BG_OUT,
+        BibleLottieTemplate.SEGMENT_BG_IN,
+        BibleLottieTemplate.SEGMENT_TEXT_IN,
+        BibleLottieTemplate.SEGMENT_HOLD,
+        BibleLottieTemplate.SEGMENT_TEXT_OUT,
+        BibleLottieTemplate.SEGMENT_BG_OUT,
     )
     if (required.all { it in named }) return named
     val fifth = totalFrames * FALLBACK_SEGMENT_FRACTION
     val order = listOf(
-        BibleLottieTemplate.SEGMENT_BG_IN, BibleLottieTemplate.SEGMENT_TEXT_IN, BibleLottieTemplate.SEGMENT_HOLD,
-        BibleLottieTemplate.SEGMENT_TEXT_OUT, BibleLottieTemplate.SEGMENT_BG_OUT,
+        BibleLottieTemplate.SEGMENT_BG_IN,
+        BibleLottieTemplate.SEGMENT_TEXT_IN,
+        BibleLottieTemplate.SEGMENT_HOLD,
+        BibleLottieTemplate.SEGMENT_TEXT_OUT,
+        BibleLottieTemplate.SEGMENT_BG_OUT,
     )
     return order.mapIndexed { i, name -> name to LottieSegment(fifth * i, fifth) }.toMap()
 }

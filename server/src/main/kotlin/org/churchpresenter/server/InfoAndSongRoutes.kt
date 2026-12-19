@@ -48,7 +48,12 @@ private fun Route.infoRoutes(
                     val bibleNames = server._bibleCatalog.value?.translation?.let { listOf(it) } ?: emptyList()
                     val songbookNames = server._catalog.value.songBook.map { it.bookName }
                     val exposedEndpoints = listOf(
-                        "songs", "bible", "schedule", "presentations", "pictures", "status",
+                        "songs",
+                        "bible",
+                        "schedule",
+                        "presentations",
+                        "pictures",
+                        "status",
                     )
                     call.response.headers.append(Constants.HEADER_SERVER_VERSION, server.appVersion)
                     val clientId = call.request.headers[Constants.HEADER_DEVICE_ID].orEmpty()

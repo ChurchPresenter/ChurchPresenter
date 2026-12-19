@@ -34,7 +34,8 @@ class SharedCameraFrameCacheRefCountTest {
         val second = SharedCameraFrameCache.acquire(source)
         assertSame(first.frame, second.frame, "both holders read the one capture")
         assertSame(
-            first.error, SharedCameraFrameCache.liveFailures[SharedCameraFrameCache.keyFor(source)],
+            first.error,
+            SharedCameraFrameCache.liveFailures[SharedCameraFrameCache.keyFor(source)],
             "and its failures are listed under its key",
         )
 

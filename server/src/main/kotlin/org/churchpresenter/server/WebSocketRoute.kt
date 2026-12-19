@@ -55,7 +55,8 @@ internal fun Route.webSocketRoute(
                     // blocked instance never appears in the connected-followers count either.
                     if (server.isClientBlocked(wsClientId)) {
                         InstanceLinkLogger.log(
-                            InstanceLinkLogSide.PRIMARY, "follower_unauthorized",
+                            InstanceLinkLogSide.PRIMARY,
+                            "follower_unauthorized",
                             mapOf("reason" to "blocked", "deviceId" to wsClientId),
                         )
                         send(Frame.Text("{\"error\":\"Blocked\"}"))
@@ -119,14 +120,16 @@ internal fun Route.webSocketRoute(
                             guardFrame(wsClientId) {
                                 val msg = json.decodeFromString(WebSocketMessage.serializer(), frame.readText())
                                 InstanceLinkLogger.log(
-                                    InstanceLinkLogSide.PRIMARY, "ws_command_received",
+                                    InstanceLinkLogSide.PRIMARY,
+                                    "ws_command_received",
                                     mapOf("type" to msg.type, "deviceId" to wsClientId),
                                 )
                                 // Blocked *during* this session — the handshake check above cannot
                                 // see a decision the operator makes while the socket is already open.
                                 if (server.isClientBlocked(wsClientId)) {
                                     InstanceLinkLogger.log(
-                                        InstanceLinkLogSide.PRIMARY, "ws_command_refused",
+                                        InstanceLinkLogSide.PRIMARY,
+                                        "ws_command_refused",
                                         mapOf("type" to msg.type, "deviceId" to wsClientId, "reason" to "blocked"),
                                     )
                                     sendCommandAck(msg.commandId, ok = false, reason = "blocked", json = json)
@@ -181,7 +184,8 @@ internal suspend fun DefaultWebSocketServerSession.sendCommandAck(
                     // session already closing — the follower's timeout covers this
                 }
                 InstanceLinkLogger.log(
-                    InstanceLinkLogSide.PRIMARY, "command_ack",
+                    InstanceLinkLogSide.PRIMARY,
+                    "command_ack",
                     mapOf("commandId" to commandId, "ok" to ok, "reason" to reason),
                 )
 }
@@ -339,7 +343,8 @@ private suspend fun guardFrame(wsClientId: String, handle: suspend () -> Unit) {
 
 private fun frameRefused(wsClientId: String, e: Exception) {
     InstanceLinkLogger.log(
-        InstanceLinkLogSide.PRIMARY, "ws_frame_malformed",
+        InstanceLinkLogSide.PRIMARY,
+        "ws_frame_malformed",
         mapOf("deviceId" to wsClientId, "reason" to e.message),
     )
 }

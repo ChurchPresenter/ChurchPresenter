@@ -92,7 +92,8 @@ class PresenterManagerPresentationStepTest {
         pm.presentationShowSlide(deck, slideIndex = 0) // same slide, visible -> idempotent
 
         assertSame(
-            player, pm.playback.presentationPlayer,
+            player,
+            pm.playback.presentationPlayer,
             "the live slide's animation must not be torn down and restarted",
         )
         verify(exactly = 0) { player.close() }

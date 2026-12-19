@@ -1230,14 +1230,22 @@ class StageMonitorScreenshotTest {
         /** The same verse in two translations, primary first. */
         val TWO_TRANSLATIONS = listOf(
             SelectedVerse(
-                translationFileName = "kjv.spb", bibleAbbreviation = "KJV", bibleName = "KJV",
-                bookName = "John", chapter = 3, verseNumber = 16,
+                translationFileName = "kjv.spb",
+                bibleAbbreviation = "KJV",
+                bibleName = "KJV",
+                bookName = "John",
+                chapter = 3,
+                verseNumber = 16,
                 verseText = "For God so loved the world, that he gave his only begotten Son, that " +
                     "whosoever believeth in him should not perish, but have everlasting life.",
             ),
             SelectedVerse(
-                translationFileName = "rst.spb", bibleAbbreviation = "RST", bibleName = "RST",
-                bookName = "John", chapter = 3, verseNumber = 16,
+                translationFileName = "rst.spb",
+                bibleAbbreviation = "RST",
+                bibleName = "RST",
+                bookName = "John",
+                chapter = 3,
+                verseNumber = 16,
                 verseText = "Ибо так возлюбил Бог мир, что отдал Сына Своего Единородного, дабы " +
                     "всякий верующий в Него, не погиб, но имел жизнь вечную.",
             ),

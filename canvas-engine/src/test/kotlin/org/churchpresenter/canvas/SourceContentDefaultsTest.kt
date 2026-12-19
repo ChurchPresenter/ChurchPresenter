@@ -30,13 +30,20 @@ class SourceContentDefaultsTest {
                 )
                 BibleSourceContent(
                     SceneSource.BibleSource(
-                        id = "b", name = "B", verseText = "In the beginning", referenceText = "Gen 1:1",
+                        id = "b",
+                        name = "B",
+                        verseText = "In the beginning",
+                        referenceText = "Gen 1:1",
                     ),
                     Modifier.size(200.dp),
                 )
                 ClockSourceContent(
                     SceneSource.ClockSource(
-                        id = "c", name = "C", mode = ClockModes.COUNTDOWN, targetMinute = 2, showHours = false,
+                        id = "c",
+                        name = "C",
+                        mode = ClockModes.COUNTDOWN,
+                        targetMinute = 2,
+                        showHours = false,
                     ),
                     Modifier.size(200.dp),
                 )

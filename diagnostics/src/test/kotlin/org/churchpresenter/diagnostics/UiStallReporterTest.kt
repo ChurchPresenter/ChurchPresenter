@@ -134,7 +134,10 @@ class UiStallReporterTest {
     fun `a stall loading code or a string for the first time groups as one issue`() {
         val classLoad = StackTraceElement("java.lang.ClassLoader", "defineClass1", null, -2)
         val resource = StackTraceElement(
-            "org.jetbrains.compose.resources.ResourceState_blockingKt", "rememberResourceState", null, 15,
+            "org.jetbrains.compose.resources.ResourceState_blockingKt",
+            "rememberResourceState",
+            null,
+            15,
         )
 
         val loaded = eventOf(Stall(600, 100, listOf(classLoad, appFrame)), live = false)

@@ -15,9 +15,13 @@ internal fun currentPrimaryOption(options: List<DisplayOption>, assignment: Scre
     matchOption(
         options,
         DisplayOption(
-            label = "", targetDisplay = assignment.targetDisplay, targetType = assignment.targetType,
-            boundsX = assignment.targetBoundsX, boundsY = assignment.targetBoundsY,
-            boundsW = assignment.targetBoundsW, boundsH = assignment.targetBoundsH,
+            label = "",
+            targetDisplay = assignment.targetDisplay,
+            targetType = assignment.targetType,
+            boundsX = assignment.targetBoundsX,
+            boundsY = assignment.targetBoundsY,
+            boundsW = assignment.targetBoundsW,
+            boundsH = assignment.targetBoundsH,
         ),
     )
 
@@ -26,9 +30,13 @@ internal fun currentKeyOption(options: List<DisplayOption>, assignment: ScreenAs
     matchOption(
         options,
         DisplayOption(
-            label = "", targetDisplay = assignment.keyTargetDisplay, targetType = assignment.keyTargetType,
-            boundsX = assignment.keyTargetBoundsX, boundsY = assignment.keyTargetBoundsY,
-            boundsW = assignment.keyTargetBoundsW, boundsH = assignment.keyTargetBoundsH,
+            label = "",
+            targetDisplay = assignment.keyTargetDisplay,
+            targetType = assignment.keyTargetType,
+            boundsX = assignment.keyTargetBoundsX,
+            boundsY = assignment.keyTargetBoundsY,
+            boundsW = assignment.keyTargetBoundsW,
+            boundsH = assignment.keyTargetBoundsH,
         ),
     )
 

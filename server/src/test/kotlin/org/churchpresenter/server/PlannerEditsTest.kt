@@ -21,8 +21,12 @@ class PlannerEditsTest {
         ScheduleItem.SongItem(id = id, songNumber = 5, title = "Song $id", songbook = "Hymns")
     private val cue = ScheduleItem.CueItem(id = "c", action = CueAction.BLANK)
     private val service = PlannedService(
-        id = "svc", date = "2026-09-20", name = "Sunday", startTime = "10:00",
-        items = listOf(song("a"), song("b"), cue), seriesId = "s",
+        id = "svc",
+        date = "2026-09-20",
+        name = "Sunday",
+        startTime = "10:00",
+        items = listOf(song("a"), song("b"), cue),
+        seriesId = "s",
     )
     private val doc = CalendarDocument(
         services = listOf(service, service.copy(id = "next", date = "2026-09-27")),

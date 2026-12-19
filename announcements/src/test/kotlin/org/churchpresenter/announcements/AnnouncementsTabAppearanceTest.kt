@@ -112,17 +112,23 @@ class AnnouncementsTabAppearanceTest {
      */
     @Test
     fun `the top row of positions is honored by the static preview`() = walkPositions(
-        "Top Left", "Top Center", "Top Right",
+        "Top Left",
+        "Top Center",
+        "Top Right",
     )
 
     @Test
     fun `the middle row of positions is honored by the static preview`() = walkPositions(
-        "Center Left", AnnouncementLabel.CENTER, "Center Right",
+        "Center Left",
+        AnnouncementLabel.CENTER,
+        "Center Right",
     )
 
     @Test
     fun `the bottom row of positions is honored by the static preview`() = walkPositions(
-        "Bottom Left", "Bottom Center", "Bottom Right",
+        "Bottom Left",
+        "Bottom Center",
+        "Bottom Right",
     )
 
     private fun walkPositions(vararg labels: String) =

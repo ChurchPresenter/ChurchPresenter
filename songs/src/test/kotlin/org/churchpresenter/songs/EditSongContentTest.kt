@@ -406,7 +406,11 @@ class EditSongContentTest {
 
         assertEquals(
             listOf(
-                "[Verse 1]", "first verse", "{Chorus}", "[background: color]", "[background-color: #000000]",
+                "[Verse 1]",
+                "first verse",
+                "{Chorus}",
+                "[background: color]",
+                "[background-color: #000000]",
                 "the chorus",
             ),
             saved.song?.lyrics,

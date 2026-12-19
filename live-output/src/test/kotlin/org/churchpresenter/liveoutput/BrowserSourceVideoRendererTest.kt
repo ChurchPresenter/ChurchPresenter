@@ -173,7 +173,9 @@ class BrowserSourceVideoRendererTest {
         val src = IntArray(srcWidth * 4) { it }
 
         val cropped = BrowserSourceVideoRenderer.cropPixels(
-            src, srcWidth, BrowserSourceVideoRenderer.DirtyRect(x = 1, y = 1, w = 2, h = 2),
+            src,
+            srcWidth,
+            BrowserSourceVideoRenderer.DirtyRect(x = 1, y = 1, w = 2, h = 2),
         )
 
         assertEquals(listOf(5, 6, 9, 10), cropped.toList())
@@ -204,7 +206,10 @@ class BrowserSourceVideoRendererTest {
         val intBuf = solid(2, 2, 1)
 
         val decision = BrowserSourceVideoRenderer.decideTick(
-            intBuf, previous = null, width = 2, height = 2,
+            intBuf,
+            previous = null,
+            width = 2,
+            height = 2,
             reseedDue = false,
         )
 
@@ -219,7 +224,10 @@ class BrowserSourceVideoRendererTest {
         val buf = solid(2, 2, 7)
 
         val decision = BrowserSourceVideoRenderer.decideTick(
-            buf, previous = buf.copyOf(), width = 2, height = 2,
+            buf,
+            previous = buf.copyOf(),
+            width = 2,
+            height = 2,
             reseedDue = false,
         )
 
@@ -233,7 +241,10 @@ class BrowserSourceVideoRendererTest {
         current[4] = 1
 
         val decision = BrowserSourceVideoRenderer.decideTick(
-            current, previous, width = 3, height = 3,
+            current,
+            previous,
+            width = 3,
+            height = 3,
             reseedDue = false,
         )
 
@@ -248,7 +259,10 @@ class BrowserSourceVideoRendererTest {
         val buf = solid(2, 2, 7)
 
         val decision = BrowserSourceVideoRenderer.decideTick(
-            buf, previous = buf.copyOf(), width = 2, height = 2,
+            buf,
+            previous = buf.copyOf(),
+            width = 2,
+            height = 2,
             reseedDue = true,
         )
 
@@ -265,13 +279,19 @@ class BrowserSourceVideoRendererTest {
         assertTrue(BrowserSourceVideoRenderer.isPeriodicReseedDue(elapsedMs = 5_000L, lastFullFrameAtMs = 0L))
 
         val notYetDue = BrowserSourceVideoRenderer.decideTick(
-            buf, previous = buf.copyOf(), width = 2, height = 2,
+            buf,
+            previous = buf.copyOf(),
+            width = 2,
+            height = 2,
             reseedDue = false,
         )
         assertNull(notYetDue)
 
         val due = BrowserSourceVideoRenderer.decideTick(
-            buf, previous = buf.copyOf(), width = 2, height = 2,
+            buf,
+            previous = buf.copyOf(),
+            width = 2,
+            height = 2,
             reseedDue = true,
         )
 
@@ -288,7 +308,10 @@ class BrowserSourceVideoRendererTest {
         current[0] = 1
 
         val decision = BrowserSourceVideoRenderer.decideTick(
-            current, previous, width = 2, height = 2,
+            current,
+            previous,
+            width = 2,
+            height = 2,
             reseedDue = true,
         )
 
@@ -309,15 +332,19 @@ class BrowserSourceVideoRendererTest {
         assertEquals(
             2000,
             BrowserSourceVideoRenderer.crossfadeDurationMs(
-                bibleCrossfadeEnabled = true, bibleTransitionDurationMs = 2000,
-                songCrossfadeEnabled = true, songTransitionDurationMs = 500,
+                bibleCrossfadeEnabled = true,
+                bibleTransitionDurationMs = 2000,
+                songCrossfadeEnabled = true,
+                songTransitionDurationMs = 500,
             ),
         )
         assertEquals(
             300,
             BrowserSourceVideoRenderer.crossfadeDurationMs(
-                bibleCrossfadeEnabled = false, bibleTransitionDurationMs = 9000,
-                songCrossfadeEnabled = true, songTransitionDurationMs = 300,
+                bibleCrossfadeEnabled = false,
+                bibleTransitionDurationMs = 9000,
+                songCrossfadeEnabled = true,
+                songTransitionDurationMs = 300,
             ),
         )
     }
@@ -326,14 +353,18 @@ class BrowserSourceVideoRendererTest {
     fun `isScreenCrossfadeActive requires at least one crossfade enabled`() {
         assertFalse(
             BrowserSourceVideoRenderer.isScreenCrossfadeActive(
-                bibleCrossfadeEnabled = false, songCrossfadeEnabled = false,
-                currentMode = Presenting.BIBLE, previousMode = Presenting.LYRICS,
+                bibleCrossfadeEnabled = false,
+                songCrossfadeEnabled = false,
+                currentMode = Presenting.BIBLE,
+                previousMode = Presenting.LYRICS,
             ),
         )
         assertTrue(
             BrowserSourceVideoRenderer.isScreenCrossfadeActive(
-                bibleCrossfadeEnabled = true, songCrossfadeEnabled = false,
-                currentMode = Presenting.BIBLE, previousMode = Presenting.LYRICS,
+                bibleCrossfadeEnabled = true,
+                songCrossfadeEnabled = false,
+                currentMode = Presenting.BIBLE,
+                previousMode = Presenting.LYRICS,
             ),
         )
     }
@@ -342,20 +373,26 @@ class BrowserSourceVideoRendererTest {
     fun `isScreenCrossfadeActive requires neither mode to be NONE`() {
         assertFalse(
             BrowserSourceVideoRenderer.isScreenCrossfadeActive(
-                bibleCrossfadeEnabled = true, songCrossfadeEnabled = true,
-                currentMode = Presenting.NONE, previousMode = Presenting.LYRICS,
+                bibleCrossfadeEnabled = true,
+                songCrossfadeEnabled = true,
+                currentMode = Presenting.NONE,
+                previousMode = Presenting.LYRICS,
             ),
         )
         assertFalse(
             BrowserSourceVideoRenderer.isScreenCrossfadeActive(
-                bibleCrossfadeEnabled = true, songCrossfadeEnabled = true,
-                currentMode = Presenting.BIBLE, previousMode = Presenting.NONE,
+                bibleCrossfadeEnabled = true,
+                songCrossfadeEnabled = true,
+                currentMode = Presenting.BIBLE,
+                previousMode = Presenting.NONE,
             ),
         )
         assertTrue(
             BrowserSourceVideoRenderer.isScreenCrossfadeActive(
-                bibleCrossfadeEnabled = true, songCrossfadeEnabled = true,
-                currentMode = Presenting.BIBLE, previousMode = Presenting.LYRICS,
+                bibleCrossfadeEnabled = true,
+                songCrossfadeEnabled = true,
+                currentMode = Presenting.BIBLE,
+                previousMode = Presenting.LYRICS,
             ),
         )
     }

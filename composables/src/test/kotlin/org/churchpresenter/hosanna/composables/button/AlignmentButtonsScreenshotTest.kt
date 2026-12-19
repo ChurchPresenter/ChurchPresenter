@@ -68,9 +68,11 @@ class AlignmentButtonsScreenshotTest {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             listOf(false, true).forEach { compact ->
                 LayerAlignmentButtons(
-                    {}, { it.name },
+                    {},
+                    { it.name },
                     interactionSources = frozen ?: layerSources(ButtonState.Rest),
-                    compact = compact, enabled = enabled,
+                    compact = compact,
+                    enabled = enabled,
                 )
             }
         }

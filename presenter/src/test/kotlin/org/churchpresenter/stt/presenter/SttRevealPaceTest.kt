@@ -198,7 +198,11 @@ class SttRevealPaceTest {
     fun `phrases end at punctuation and never on a short word`() {
         assertEquals(
             listOf(
-                "Blessed are the peacemakers,", "for they shall", "be called the children", "of God,", "and the meek",
+                "Blessed are the peacemakers,",
+                "for they shall",
+                "be called the children",
+                "of God,",
+                "and the meek",
             ),
             phrases("Blessed are the peacemakers, for they shall be called the children of God, and the meek"),
         )

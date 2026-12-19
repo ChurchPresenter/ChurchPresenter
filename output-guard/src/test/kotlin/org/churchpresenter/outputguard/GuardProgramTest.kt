@@ -21,7 +21,9 @@ class GuardProgramTest {
     private val relaunched = mutableListOf<List<String>>()
     private val exits = AtomicInteger()
     private val program = GuardProgram(
-        files, state, APP,
+        files,
+        state,
+        APP,
         appAlive = { alive },
         relaunch = { relaunched += it },
         clock = { now },
@@ -129,7 +131,9 @@ class GuardProgramTest {
     fun `started, it looks at the app on its own until told to leave`() {
         appHasOneOutput()
         val running = GuardProgram(
-            files, state, APP,
+            files,
+            state,
+            APP,
             appAlive = { true },
             relaunch = { },
             exit = { exits.incrementAndGet() },

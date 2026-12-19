@@ -397,7 +397,10 @@ fun main(args: Array<String>) {
     StartupTimeline.mark("lower-third render cache ready")
     exitIfSystemFontsUnavailable(olderThanWindows10 = CefManager.windowsUnsupported)
     runApplication(
-        startupSettings, coroutineExceptionHandler, relaunchedByGuard = RELAUNCHED_ARGUMENT in args, libraryTally,
+        startupSettings,
+        coroutineExceptionHandler,
+        relaunchedByGuard = RELAUNCHED_ARGUMENT in args,
+        libraryTally,
     )
 }
 
@@ -456,7 +459,10 @@ private fun ApplicationScope.ChurchPresenterApp(
     val application = this
     val root = remember {
         AppRootState(
-            application, coroutineScope, settingsManager = settingsManager, libraryTally = libraryTally,
+            application,
+            coroutineScope,
+            settingsManager = settingsManager,
+            libraryTally = libraryTally,
         ).also { StartupTimeline.mark("app state built (view models created)") }
     }
     with(root) {

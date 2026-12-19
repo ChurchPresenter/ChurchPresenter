@@ -101,7 +101,8 @@ fun outputsShowing(
     // Mirrors LivePreviewPanel's own dev-fallback detection, so the picker lists exactly what
     // Main.kt actually opens on this machine, dev fallback windows included.
     val simulatedCount = simulatedOutputCount(
-        realWindowCount, proj.devWindowCount,
+        realWindowCount,
+        proj.devWindowCount,
         developmentFallback = LocalDevelopmentBuild.current || DevFlags.forceDevWindow,
         simulateMissing = LocalSimulateMissingOutputs.current,
     )

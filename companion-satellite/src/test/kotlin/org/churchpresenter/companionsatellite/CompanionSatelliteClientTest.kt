@@ -206,8 +206,13 @@ class CompanionSatelliteClientTest {
             // Field set, encodings and the "page/row/column" LOCATION form are what the real
             // Companion sent; "Prog\nCAM1" is a real label from the captured instance.
             fake.sendKeyState(
-                DEVICE, controlId = 1, text = "Prog\nCAM1", color = "#ff0000",
-                page = 1, row = 0, column = 1,
+                DEVICE,
+                controlId = 1,
+                text = "Prog\nCAM1",
+                color = "#ff0000",
+                page = 1,
+                row = 0,
+                column = 1,
             )
             waitFor("button update") { events.buttons.isNotEmpty() }
 

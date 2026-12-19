@@ -45,8 +45,10 @@ fun File.writeBytesAtomically(bytes: ByteArray) {
         }
         try {
             Files.move(
-                scratch.toPath(), toPath(),
-                StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING,
+                scratch.toPath(),
+                toPath(),
+                StandardCopyOption.ATOMIC_MOVE,
+                StandardCopyOption.REPLACE_EXISTING,
             )
         } catch (_: AtomicMoveNotSupportedException) {
             // Some network and FUSE filesystems cannot promise atomicity. A plain replace is still

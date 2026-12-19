@@ -356,8 +356,12 @@ internal fun ScheduleItemRow(
             }
 
             ScheduleRowFooter(
-                RowNote(note, noteExpanded, noteText), { noteText = it }, onNoteChanged, { noteExpanded = it },
-                if (LocalShowControlEnabled.current) actions else emptyList(), rows,
+                RowNote(note, noteExpanded, noteText),
+                { noteText = it },
+                onNoteChanged,
+                { noteExpanded = it },
+                if (LocalShowControlEnabled.current) actions else emptyList(),
+                rows,
                 onEditActions = { editingActions = true },
             )
         }

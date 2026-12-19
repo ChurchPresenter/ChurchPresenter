@@ -182,7 +182,8 @@ object XdgFileChooser : FileChooser() {
 
                 requestPaths(
                     request,
-                    uniqueNameOf { conn.uniqueName }, Random.nextULong().toString(HEX_RADIX),
+                    uniqueNameOf { conn.uniqueName },
+                    Random.nextULong().toString(HEX_RADIX),
                 ) { options, requestPath ->
                     conn.addGenericSigHandler(responseMatchRule(requestPath)) { signal ->
                         response.complete(parseResponse(signal.parameters))

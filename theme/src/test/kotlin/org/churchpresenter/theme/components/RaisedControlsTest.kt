@@ -115,7 +115,9 @@ class RaisedControlsTest {
                     RaisedSwitch(checked = on, onCheckedChange = { on = it }, modifier = Modifier.testTag("switch"))
                     RaisedSwitch(checked = true, onCheckedChange = null, modifier = Modifier.testTag("readonly"))
                     RaisedSwitch(
-                        checked = false, onCheckedChange = { on = true }, enabled = false,
+                        checked = false,
+                        onCheckedChange = { on = true },
+                        enabled = false,
                         modifier = Modifier.testTag("disabled"),
                     )
                 }
@@ -217,16 +219,23 @@ class RaisedControlsTest {
             MaterialTheme(colorScheme = colorSchemeFor(ThemeMode.LIGHT)) {
                 Column {
                     RaisedFilterChip(
-                        selected = true, onClick = { clicks++ }, label = { Text("On") },
-                        leadingIcon = { Text("<") }, trailingIcon = { Text(">") },
+                        selected = true,
+                        onClick = { clicks++ },
+                        label = { Text("On") },
+                        leadingIcon = { Text("<") },
+                        trailingIcon = { Text(">") },
                     )
                     RaisedFilterChip(selected = false, onClick = { clicks++ }, label = { Text("Off") })
                     RaisedFilterChip(
-                        selected = true, onClick = { clicks++ }, label = { Text("Warn") },
+                        selected = true,
+                        onClick = { clicks++ },
+                        label = { Text("Warn") },
                         selectedContainerColor = Color.Red,
                     )
                     RaisedChip(
-                        onClick = { clicks++ }, fill = elevationPalette().key, label = { Text("Word") },
+                        onClick = { clicks++ },
+                        fill = elevationPalette().key,
+                        label = { Text("Word") },
                         enabled = false,
                     )
                 }
@@ -244,7 +253,8 @@ class RaisedControlsTest {
                 SegmentTrack {
                     listOf("a", "b").forEach { option ->
                         SegmentTrackItem(
-                            selected = picked == option, onClick = { picked = option },
+                            selected = picked == option,
+                            onClick = { picked = option },
                             modifier = Modifier.size(40.dp, 24.dp).testTag(option),
                         ) { Text(option) }
                     }

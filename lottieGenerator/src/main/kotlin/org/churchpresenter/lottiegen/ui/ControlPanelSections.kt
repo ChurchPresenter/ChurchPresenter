@@ -90,9 +90,12 @@ internal fun CanvasSection(viewModel: LottieGenState) {
             )
         }
         SliderWithLabel(
-            Strings.scale, cfg.scaleFactor,
+            Strings.scale,
+            cfg.scaleFactor,
             { viewModel.updateConfig { c -> c.copy(scaleFactor = it) } },
-            0.5f..3f, unit = "×", format = { "%.2f".format(it) },
+            0.5f..3f,
+            unit = "×",
+            format = { "%.2f".format(it) },
         )
     }
 }
@@ -188,14 +191,19 @@ internal fun ShapeSection(viewModel: LottieGenState) {
     // ═══ Shape ═══
     CollapsibleSection(Strings.sectionShape) {
         SliderWithLabel(
-            Strings.corners, cfg.corners,
+            Strings.corners,
+            cfg.corners,
             { viewModel.updateConfig { c -> c.copy(corners = it) } },
-            0f..2f, unit = "em", format = { "%.2f".format(it) },
+            0f..2f,
+            unit = "em",
+            format = { "%.2f".format(it) },
         )
         SliderWithLabel(
-            Strings.borderThickness, cfg.borderThickness,
+            Strings.borderThickness,
+            cfg.borderThickness,
             { viewModel.updateConfig { c -> c.copy(borderThickness = it) } },
-            0f..5f, format = { "%.2f".format(it) },
+            0f..5f,
+            format = { "%.2f".format(it) },
         )
         Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
             FieldRow {
@@ -281,9 +289,11 @@ internal fun LogoSection(viewModel: LottieGenState) {
         )
 
         SliderWithLabel(
-            Strings.logoSize, cfg.logoSize,
+            Strings.logoSize,
+            cfg.logoSize,
             { viewModel.updateConfig { c -> c.copy(logoSize = it) } },
-            2f..6f, unit = "em",
+            2f..6f,
+            unit = "em",
         )
     }
 }
@@ -337,19 +347,26 @@ internal fun PositionSection(viewModel: LottieGenState) {
     // ═══ Position ═══
     CollapsibleSection(Strings.sectionPosition) {
         SliderWithLabel(
-            Strings.marginH, cfg.marginH,
+            Strings.marginH,
+            cfg.marginH,
             { viewModel.updateConfig { c -> c.copy(marginH = it) } },
-            0f..10f, unit = "rem",
+            0f..10f,
+            unit = "rem",
         )
         SliderWithLabel(
-            Strings.marginV, cfg.marginV,
+            Strings.marginV,
+            cfg.marginV,
             { viewModel.updateConfig { c -> c.copy(marginV = it) } },
-            0f..10f, unit = "rem",
+            0f..10f,
+            unit = "rem",
         )
         SliderWithLabel(
-            Strings.lineSpacing, cfg.lineSpacing,
+            Strings.lineSpacing,
+            cfg.lineSpacing,
             { viewModel.updateConfig { c -> c.copy(lineSpacing = it) } },
-            MIN_NUDGE_EM..MAX_NUDGE_EM, unit = "em", format = { "%.2f".format(it) },
+            MIN_NUDGE_EM..MAX_NUDGE_EM,
+            unit = "em",
+            format = { "%.2f".format(it) },
         )
     }
 }
@@ -423,9 +440,12 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
                     )
                 } else {
                     StandardButton(
-                        Strings.saveAllLowerThirds, {
+                        Strings.saveAllLowerThirds,
+                        {
                         SwingUtilities.invokeLater { pickers.openDirectory()?.let { viewModel.batchDownloadAll(it) } }
-                    }, hierarchy = ButtonHierarchy.Secondary, intent = ButtonIntent.Neutral,
+                    },
+                        hierarchy = ButtonHierarchy.Secondary,
+                        intent = ButtonIntent.Neutral,
                     )
                 }
             }
@@ -444,7 +464,9 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            preset.name, fontSize = AppTheme.typography.caption.fontSize, color = Tokens.PrimaryText,
+                            preset.name,
+                            fontSize = AppTheme.typography.caption.fontSize,
+                            color = Tokens.PrimaryText,
                             maxLines = 1,
                         )
                         Text(

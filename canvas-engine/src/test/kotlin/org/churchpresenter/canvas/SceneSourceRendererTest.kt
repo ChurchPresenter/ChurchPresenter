@@ -116,8 +116,11 @@ class SceneSourceRendererTest {
                     MaterialTheme {
                         SceneSourceRenderer(
                             SceneSource.TextSource(
-                                id = "t4", name = "T", text = "Aligned",
-                                horizontalAlignment = h, verticalAlignment = v,
+                                id = "t4",
+                                name = "T",
+                                text = "Aligned",
+                                horizontalAlignment = h,
+                                verticalAlignment = v,
                             ),
                         )
                     }
@@ -184,8 +187,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ColorSource(
-                        id = "c3", name = "C", isGradient = true,
-                        color = "#FF0000", gradientColor2 = "#0000FF", gradientAngle = 0f,
+                        id = "c3",
+                        name = "C",
+                        isGradient = true,
+                        color = "#FF0000",
+                        gradientColor2 = "#0000FF",
+                        gradientAngle = 0f,
                     ),
                     modifier = Modifier.testTag("renderer").size(60.dp),
                 )
@@ -205,8 +212,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ShapeSource(
-                        id = "s1", name = "S", shapeType = "rectangle",
-                        fillColor = "#0000FF", fillOpacity = 1f, showStroke = false,
+                        id = "s1",
+                        name = "S",
+                        shapeType = "rectangle",
+                        fillColor = "#0000FF",
+                        fillOpacity = 1f,
+                        showStroke = false,
                     ),
                     modifier = Modifier.testTag("renderer").size(40.dp),
                 )
@@ -223,8 +234,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ShapeSource(
-                        id = "s2", name = "S", shapeType = "ellipse",
-                        fillColor = "#00FF00", fillOpacity = 1f, showStroke = false,
+                        id = "s2",
+                        name = "S",
+                        shapeType = "ellipse",
+                        fillColor = "#00FF00",
+                        fillOpacity = 1f,
+                        showStroke = false,
                     ),
                     modifier = Modifier.testTag("renderer").size(40.dp),
                 )
@@ -240,7 +255,9 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ShapeSource(
-                        id = "s3", name = "S", shapeType = "freehand",
+                        id = "s3",
+                        name = "S",
+                        shapeType = "freehand",
                         strokeColor = "#FFFFFF",
                         points = listOf(
                             PathPoint(
@@ -307,8 +324,13 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ShapeSource(
-                        id = "s6", name = "S", shapeType = "rectangle", isGradient = true,
-                        fillColor = "#FF0000", gradientColor2 = "#0000FF", fillOpacity = 1f,
+                        id = "s6",
+                        name = "S",
+                        shapeType = "rectangle",
+                        isGradient = true,
+                        fillColor = "#FF0000",
+                        gradientColor2 = "#0000FF",
+                        fillOpacity = 1f,
                     ),
                     modifier = Modifier.testTag("renderer"),
                 )
@@ -323,8 +345,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ShapeSource(
-                        id = "s7", name = "S", shapeType = "rectangle",
-                        fillColor = "#FF0000", fillOpacity = 0f, showStroke = false,
+                        id = "s7",
+                        name = "S",
+                        shapeType = "rectangle",
+                        fillColor = "#FF0000",
+                        fillOpacity = 0f,
+                        showStroke = false,
                     ),
                     modifier = Modifier.testTag("renderer").size(40.dp),
                 )
@@ -332,7 +358,8 @@ class SceneSourceRendererTest {
         }
         val pixel = onNodeWithTag("renderer").captureToImage().toPixelMap()[20, 20]
         assertEquals(
-            0f, pixel.alpha,
+            0f,
+            pixel.alpha,
             "fillOpacity overrides the fill color's own alpha, so 0 must draw no fill brush at all",
         )
     }
@@ -343,8 +370,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ShapeSource(
-                        id = "s8", name = "S", shapeType = "ellipse",
-                        strokeColor = "#FFFFFF", showStroke = true, fillOpacity = 0f,
+                        id = "s8",
+                        name = "S",
+                        shapeType = "ellipse",
+                        strokeColor = "#FFFFFF",
+                        showStroke = true,
+                        fillOpacity = 0f,
                     ),
                     modifier = Modifier.testTag("renderer"),
                 )
@@ -417,8 +448,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.TextSource(
-                        id = "t-tracked", name = "T", text = "Welcome",
-                        letterSpacing = 40f, underline = true, strikethrough = true,
+                        id = "t-tracked",
+                        name = "T",
+                        text = "Welcome",
+                        letterSpacing = 40f,
+                        underline = true,
+                        strikethrough = true,
                     ),
                 )
             }
@@ -455,9 +490,14 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-countdown-1", name = "Clock", mode = "countdown",
-                        targetHour = 1, targetMinute = 2, targetSecond = 3,
-                        showHours = true, showSeconds = true,
+                        id = "clock-countdown-1",
+                        name = "Clock",
+                        mode = "countdown",
+                        targetHour = 1,
+                        targetMinute = 2,
+                        targetSecond = 3,
+                        showHours = true,
+                        showSeconds = true,
                     ),
                 )
             }
@@ -472,9 +512,14 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-countdown-2", name = "Clock", mode = "countdown",
-                        targetHour = 0, targetMinute = 1, targetSecond = 30,
-                        showHours = false, showSeconds = true,
+                        id = "clock-countdown-2",
+                        name = "Clock",
+                        mode = "countdown",
+                        targetHour = 0,
+                        targetMinute = 1,
+                        targetSecond = 30,
+                        showHours = false,
+                        showSeconds = true,
                     ),
                 )
             }
@@ -489,9 +534,14 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-countdown-3", name = "Clock", mode = "countdown",
-                        targetHour = 1, targetMinute = 2, targetSecond = 3,
-                        showHours = true, showSeconds = false,
+                        id = "clock-countdown-3",
+                        name = "Clock",
+                        mode = "countdown",
+                        targetHour = 1,
+                        targetMinute = 2,
+                        targetSecond = 3,
+                        showHours = true,
+                        showSeconds = false,
                     ),
                 )
             }
@@ -507,9 +557,14 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = id, name = "Clock", mode = "countdown",
-                        targetHour = 0, targetMinute = 0, targetSecond = 5,
-                        showHours = false, showSeconds = true,
+                        id = id,
+                        name = "Clock",
+                        mode = "countdown",
+                        targetHour = 0,
+                        targetMinute = 0,
+                        targetSecond = 5,
+                        showHours = false,
+                        showSeconds = true,
                     ),
                 )
             }
@@ -531,8 +586,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = id, name = "Clock", mode = "countdown",
-                        targetSecond = 1, showHours = false, showSeconds = true,
+                        id = id,
+                        name = "Clock",
+                        mode = "countdown",
+                        targetSecond = 1,
+                        showHours = false,
+                        showSeconds = true,
                         expiredText = "Time's up!",
                     ),
                 )
@@ -555,8 +614,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = id, name = "Clock", mode = "countdown",
-                        targetSecond = 1, showHours = false, showSeconds = true,
+                        id = id,
+                        name = "Clock",
+                        mode = "countdown",
+                        targetSecond = 1,
+                        showHours = false,
+                        showSeconds = true,
                     ),
                 )
             }
@@ -576,8 +639,11 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = id, name = "Clock", mode = ClockModes.COUNT_UP,
-                        showHours = false, showSeconds = true,
+                        id = id,
+                        name = "Clock",
+                        mode = ClockModes.COUNT_UP,
+                        showHours = false,
+                        showSeconds = true,
                     ),
                 )
             }
@@ -599,8 +665,11 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = id, name = "Clock", mode = ClockModes.COUNT_UP,
-                        showHours = false, showSeconds = true,
+                        id = id,
+                        name = "Clock",
+                        mode = ClockModes.COUNT_UP,
+                        showHours = false,
+                        showSeconds = true,
                     ),
                 )
             }
@@ -620,8 +689,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-target-1", name = "Clock", mode = ClockModes.TARGET_TIME,
-                        targetTimeHour = 0, targetTimeMinute = 0, targetTimeSecond = 0,
+                        id = "clock-target-1",
+                        name = "Clock",
+                        mode = ClockModes.TARGET_TIME,
+                        targetTimeHour = 0,
+                        targetTimeMinute = 0,
+                        targetTimeSecond = 0,
                     ),
                 )
             }
@@ -644,8 +717,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-live-2", name = "Clock", mode = "clock",
-                        showHours = false, showSeconds = false, timeFormat = "12h",
+                        id = "clock-live-2",
+                        name = "Clock",
+                        mode = "clock",
+                        showHours = false,
+                        showSeconds = false,
+                        timeFormat = "12h",
                     ),
                 )
             }
@@ -666,8 +743,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-live-3", name = "Clock", mode = "clock",
-                        showHours = true, showSeconds = false, timeFormat = "12h",
+                        id = "clock-live-3",
+                        name = "Clock",
+                        mode = "clock",
+                        showHours = true,
+                        showSeconds = false,
+                        timeFormat = "12h",
                     ),
                 )
             }
@@ -688,8 +769,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-countdown-4", name = "Clock", mode = "countdown",
-                        targetSecond = 1, showHours = false, bold = false,
+                        id = "clock-countdown-4",
+                        name = "Clock",
+                        mode = "countdown",
+                        targetSecond = 1,
+                        showHours = false,
+                        bold = false,
                     ),
                 )
             }
@@ -728,8 +813,13 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.QRCodeSource(
-                        id = "q3", name = "Q", contentType = "wifi",
-                        wifiSsid = "MyNetwork", wifiPassword = "secret", wifiEncryption = "WPA2", wifiHidden = true,
+                        id = "q3",
+                        name = "Q",
+                        contentType = "wifi",
+                        wifiSsid = "MyNetwork",
+                        wifiPassword = "secret",
+                        wifiEncryption = "WPA2",
+                        wifiHidden = true,
                     ),
                 )
             }
@@ -746,8 +836,12 @@ class SceneSourceRendererTest {
                 MaterialTheme {
                     SceneSourceRenderer(
                         SceneSource.QRCodeSource(
-                            id = "q3b", name = "Q", contentType = "wifi",
-                            wifiSsid = "Net", wifiEncryption = encryption, wifiHidden = false,
+                            id = "q3b",
+                            name = "Q",
+                            contentType = "wifi",
+                            wifiSsid = "Net",
+                            wifiEncryption = encryption,
+                            wifiHidden = false,
                         ),
                     )
                 }
@@ -776,8 +870,11 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.QRCodeSource(
-                        id = "q5", name = "Q", content = "hi",
-                        transparentBackground = false, backgroundColor = "#00FF00",
+                        id = "q5",
+                        name = "Q",
+                        content = "hi",
+                        transparentBackground = false,
+                        backgroundColor = "#00FF00",
                     ),
                     modifier = Modifier.testTag("renderer").size(60.dp),
                 )
@@ -857,8 +954,11 @@ class SceneSourceRendererTest {
                     MaterialTheme {
                         SceneSourceRenderer(
                             SceneSource.BibleSource(
-                                id = "b4", name = "B", verseText = "Verse",
-                                horizontalAlignment = h, verticalAlignment = v,
+                                id = "b4",
+                                name = "B",
+                                verseText = "Verse",
+                                horizontalAlignment = h,
+                                verticalAlignment = v,
                             ),
                         )
                     }
@@ -874,8 +974,14 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.BibleSource(
-                        id = "b5", name = "B", verseText = "Verse", referenceText = "Ref",
-                        bold = true, italic = true, referenceBold = true, referenceItalic = true,
+                        id = "b5",
+                        name = "B",
+                        verseText = "Verse",
+                        referenceText = "Ref",
+                        bold = true,
+                        italic = true,
+                        referenceBold = true,
+                        referenceItalic = true,
                     ),
                 )
             }
@@ -1012,8 +1118,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-italic", name = "Clock", mode = ClockModes.COUNTDOWN,
-                        targetMinute = 2, showHours = false, italic = true,
+                        id = "clock-italic",
+                        name = "Clock",
+                        mode = ClockModes.COUNTDOWN,
+                        targetMinute = 2,
+                        showHours = false,
+                        italic = true,
                     ),
                 )
             }
@@ -1027,8 +1137,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-curved", name = "Clock", mode = ClockModes.COUNTDOWN,
-                        targetMinute = 2, showHours = false, curve = 40f,
+                        id = "clock-curved",
+                        name = "Clock",
+                        mode = ClockModes.COUNTDOWN,
+                        targetMinute = 2,
+                        showHours = false,
+                        curve = 40f,
                     ),
                 )
             }
@@ -1043,8 +1157,11 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-zero", name = "Clock", mode = ClockModes.COUNTDOWN,
-                        showHours = false, expiredText = "Time's up!",
+                        id = "clock-zero",
+                        name = "Clock",
+                        mode = ClockModes.COUNTDOWN,
+                        showHours = false,
+                        expiredText = "Time's up!",
                     ),
                 )
             }
@@ -1060,8 +1177,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.ClockSource(
-                        id = "clock-target-late", name = "Clock", mode = ClockModes.TARGET_TIME,
-                        targetTimeHour = 23, targetTimeMinute = 59, targetTimeSecond = 59,
+                        id = "clock-target-late",
+                        name = "Clock",
+                        mode = ClockModes.TARGET_TIME,
+                        targetTimeHour = 23,
+                        targetTimeMinute = 59,
+                        targetTimeSecond = 59,
                     ),
                 )
             }
@@ -1081,7 +1202,12 @@ class SceneSourceRendererTest {
             MaterialTheme {
                 SceneSourceRenderer(
                     SceneSource.TextSource(
-                        id = "t-curved-styled", name = "T", text = "Welcome", curve = -30f, bold = true, italic = true,
+                        id = "t-curved-styled",
+                        name = "T",
+                        text = "Welcome",
+                        curve = -30f,
+                        bold = true,
+                        italic = true,
                     ),
                 )
             }

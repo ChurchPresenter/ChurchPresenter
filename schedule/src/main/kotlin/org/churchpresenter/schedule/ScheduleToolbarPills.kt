@@ -146,7 +146,9 @@ internal fun ScheduleFileButtons(
 ) {
     if (ScheduleToolbarButton.NEW.shownIn(hiddenButtons)) {
         ToolbarButton(
-            painterResource(IconRes.drawable.ic_add), stringResource(Res.string.tooltip_new_schedule), onNewSchedule,
+            painterResource(IconRes.drawable.ic_add),
+            stringResource(Res.string.tooltip_new_schedule),
+            onNewSchedule,
             size = size,
             modifier = Modifier.guideTarget(GuideTargets.SCHEDULE_NEW),
         )
@@ -162,7 +164,9 @@ internal fun ScheduleFileButtons(
     }
     if (ScheduleToolbarButton.SAVE.shownIn(hiddenButtons)) {
         ToolbarButton(
-            painterResource(IconRes.drawable.ic_save), stringResource(Res.string.tooltip_save_schedule), onSaveSchedule,
+            painterResource(IconRes.drawable.ic_save),
+            stringResource(Res.string.tooltip_save_schedule),
+            onSaveSchedule,
             size = size,
             modifier = Modifier.guideTarget(GuideTargets.SCHEDULE_SAVE),
         )
@@ -241,7 +245,9 @@ internal fun SchedulePlanningButtons(
 ) {
     if (ScheduleToolbarButton.ADD_LABEL.shownIn(hiddenButtons)) {
         ToolbarButton(
-            painterResource(IconRes.drawable.ic_label), stringResource(Res.string.add_label), onAddLabel,
+            painterResource(IconRes.drawable.ic_label),
+            stringResource(Res.string.add_label),
+            onAddLabel,
             size = size,
         )
     }

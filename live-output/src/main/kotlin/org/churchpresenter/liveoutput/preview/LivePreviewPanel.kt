@@ -95,7 +95,8 @@ fun LivePreviewPanel(
     // Mirror Main.kt's dev-fallback: with no real output, preview the dev fallback window(s) so the
     // right-pane preview matches what's actually opened. devWindowCount lets several be previewed.
     val simulatedCount = simulatedOutputCount(
-        realWindowCount, proj.devWindowCount,
+        realWindowCount,
+        proj.devWindowCount,
         developmentFallback = !isRelease || DevFlags.forceDevWindow,
         simulateMissing = LocalSimulateMissingOutputs.current,
     )

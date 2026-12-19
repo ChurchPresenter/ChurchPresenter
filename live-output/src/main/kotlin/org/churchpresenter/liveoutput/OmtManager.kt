@@ -73,7 +73,11 @@ object OmtManager {
         screenAssignmentState: State<ScreenAssignment>,
         name: String,
     ): OmtVideoRenderer? = registry.createRenderer(
-        index, assignment, context, screenAssignmentState, name,
+        index,
+        assignment,
+        context,
+        screenAssignmentState,
+        name,
         product = Constants.SERVER_APP_NAME,
         version = context.appVersion,
     )

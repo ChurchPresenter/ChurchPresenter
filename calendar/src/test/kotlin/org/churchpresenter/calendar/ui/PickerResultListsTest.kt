@@ -53,8 +53,12 @@ class PickerResultListsTest {
             val added = mutableListOf<ScheduleItem>()
             show {
                 SongResults(
-                    library, songsLoaded = true, songBook = null, query = "John 3:16",
-                    onAdd = { added += it }, onEditSong = null,
+                    library,
+                    songsLoaded = true,
+                    songBook = null,
+                    query = "John 3:16",
+                    onAdd = { added += it },
+                    onEditSong = null,
                 )
             }
             assertTrue(!shows("Nothing matches that"))
@@ -108,8 +112,13 @@ class PickerResultListsTest {
 
     @Composable
     private fun ministry(title: String, duration: String, added: MutableList<ScheduleItem>) = MinistryResults(
-        title = title, onTitle = {}, detail = " the choir ", onDetail = {},
-        duration = duration, onDuration = {}, onAdd = { added += it },
+        title = title,
+        onTitle = {},
+        detail = " the choir ",
+        onDetail = {},
+        duration = duration,
+        onDuration = {},
+        onAdd = { added += it },
     )
 
     @Test

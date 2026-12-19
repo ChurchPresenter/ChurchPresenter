@@ -134,7 +134,8 @@ class SongsTest {
     fun `verses are separated by a blank line`() {
         val songs = load(
             row(
-                "1", "Two verses",
+                "1",
+                "Two verses",
                 lyrics = lyrics(
                 listOf("Verse 1", "First line"),
                 listOf("Verse 2", "Second line"),
@@ -152,7 +153,8 @@ class SongsTest {
     fun `the chorus is repeated after every verse`() {
         val songs = load(
             row(
-                "1", "With chorus",
+                "1",
+                "With chorus",
                 lyrics = lyrics(
                 listOf("Verse 1", "First verse line"),
                 listOf("Chorus", "Chorus line"),
@@ -177,7 +179,8 @@ class SongsTest {
     fun `the chorus is not left where it was written`() {
         val songs = load(
             row(
-                "1", "With chorus",
+                "1",
+                "With chorus",
                 lyrics = lyrics(
                 listOf("Chorus", "Chorus line"),
                 listOf("Verse 1", "Verse line"),
@@ -250,7 +253,8 @@ class SongsTest {
     fun `a song with two choruses keeps only the last -- known gap`() {
         val songs = load(
             row(
-                "1", "Two choruses",
+                "1",
+                "Two choruses",
                 lyrics = lyrics(
                 listOf("Verse 1", "a"),
                 listOf("Chorus", "first chorus"),
@@ -269,7 +273,8 @@ class SongsTest {
     fun `russian section headers are recognised`() {
         val songs = load(
             row(
-                "1", "Russian",
+                "1",
+                "Russian",
                 lyrics = lyrics(
                 listOf("Куплет 1", "первая строка"),
                 listOf("Припев", "припев строка"),

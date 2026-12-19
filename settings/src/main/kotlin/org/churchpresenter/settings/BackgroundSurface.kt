@@ -34,9 +34,14 @@ enum class BackgroundSurface {
 val BackgroundSurface.fieldKeys: Set<String>
     get() = when (this) {
         BackgroundSurface.DEFAULT -> setOf(
-            "defaultBackgroundColor", "defaultBackgroundImage", "defaultBackgroundVideo",
-            "defaultBackgroundType", "defaultBackgroundOpacity", "defaultBackgroundDim",
-            "defaultBackgroundBlur", "defaultBackgroundCamera",
+            "defaultBackgroundColor",
+            "defaultBackgroundImage",
+            "defaultBackgroundVideo",
+            "defaultBackgroundType",
+            "defaultBackgroundOpacity",
+            "defaultBackgroundDim",
+            "defaultBackgroundBlur",
+            "defaultBackgroundCamera",
         )
         BackgroundSurface.DEFAULT_LOWER_THIRD -> setOf(
             "defaultLowerThirdBackgroundColor", "defaultLowerThirdBackgroundImage",

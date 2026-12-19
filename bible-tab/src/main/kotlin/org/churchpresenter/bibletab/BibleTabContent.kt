@@ -394,7 +394,9 @@ private fun ColumnScope.BibleBrowser(
                 selectedBookIndex = selectedBookIndex,
                 selectedChapter = selectedChapter,
                 selectedVerseIndices = filteredSelectionIndices(
-                    viewModel.selectedVerseIndices, verses, filteredVerses,
+                    viewModel.selectedVerseIndices,
+                    verses,
+                    filteredVerses,
                 ),
                 selectedVerseInFiltered = if (filteredVerses.isEmpty()) {
                     -1
@@ -530,7 +532,10 @@ private fun BibleTabScope.BibleTabHistory(viewModel: BibleViewModel) {
                 selectedHistoryIdx = idx
                 viewModel.history.getOrNull(idx)?.let {
                     viewModel.selectVerseByDetails(
-                        it.bookName, it.chapter, it.verseNumber, it.verseRange,
+                        it.bookName,
+                        it.chapter,
+                        it.verseNumber,
+                        it.verseRange,
                         goLiveSource = "history",
                     )
                 }

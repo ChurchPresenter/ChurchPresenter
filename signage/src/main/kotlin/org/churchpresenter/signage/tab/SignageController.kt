@@ -240,7 +240,12 @@ class SignageController(
         val zone = ZoneId.systemDefault().id
         hub.registry.screens.value.forEach { screen ->
             val (manifest, files) = buildManifest(
-                screen, hub.registry.ownerId, settings, hashed, zone, diagnostics.value,
+                screen,
+                hub.registry.ownerId,
+                settings,
+                hashed,
+                zone,
+                diagnostics.value,
                 features = features.of(screen.id),
             )
             hub.publish(screen.id, manifest, files)

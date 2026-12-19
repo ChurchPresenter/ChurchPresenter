@@ -50,8 +50,12 @@ class STTManagerSocketEventsTest {
     fun `listening covers every event the manager handles`() {
         assertEquals(
             setOf(
-                Socket.EVENT_CONNECT, Socket.EVENT_DISCONNECT, Socket.EVENT_CONNECT_ERROR,
-                "transcription_update", "translation_update", "word_highlighting_update",
+                Socket.EVENT_CONNECT,
+                Socket.EVENT_DISCONNECT,
+                Socket.EVENT_CONNECT_ERROR,
+                "transcription_update",
+                "translation_update",
+                "word_highlighting_update",
             ),
             STTManager.SOCKET_EVENTS.toSet(),
         )

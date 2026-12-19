@@ -63,9 +63,14 @@ class LottieBandPortraitOverrideTest {
     private fun sideBySideTemplate(): File = LottieBandTestSupport.writeTemplate(
         dir,
         cfg = BibleLottieGenConfig(
-            canvasW = 1920, canvasH = 194, layout = SlotLayout.SIDE_BY_SIDE,
-            bgInSeconds = 0.1f, textInSeconds = 0.1f, holdSeconds = 0.2f,
-            textOutSeconds = 0.1f, bgOutSeconds = 0.1f,
+            canvasW = 1920,
+            canvasH = 194,
+            layout = SlotLayout.SIDE_BY_SIDE,
+            bgInSeconds = 0.1f,
+            textInSeconds = 0.1f,
+            holdSeconds = 0.2f,
+            textOutSeconds = 0.1f,
+            bgOutSeconds = 0.1f,
         ),
     )
 

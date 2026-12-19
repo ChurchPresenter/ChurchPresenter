@@ -121,7 +121,12 @@ class BibleEditorStateTest {
         val twoRows = EditorFixture(EditorFixture.rst().trimEnd() + "\nB040C017V0120 40 17 12 and more words\n")
         try {
             val state = BibleEditorState(
-                twoRows.bibles, listOf(twoRows.rst), twoRows.store, scope, dispatcher, clock = { NOW },
+                twoRows.bibles,
+                listOf(twoRows.rst),
+                twoRows.store,
+                scope,
+                dispatcher,
+                clock = { NOW },
             ).also { it.start() }
             state.openMatthew17()
             val twelve = state.chapterRows()[11] as ChapterRow.Verse

@@ -70,8 +70,14 @@ class PlanningCenterSongPrefillTest {
         songId: String? = null,
         arrangementId: String? = null,
     ) = PlanningCenterClient.PlanItem(
-        id = id, title = "A Song", description = description, htmlDetails = htmlDetails,
-        itemType = "song", sequence = 0, songId = songId, arrangementId = arrangementId,
+        id = id,
+        title = "A Song",
+        description = description,
+        htmlDetails = htmlDetails,
+        itemType = "song",
+        sequence = 0,
+        songId = songId,
+        arrangementId = arrangementId,
     )
 
     @Test

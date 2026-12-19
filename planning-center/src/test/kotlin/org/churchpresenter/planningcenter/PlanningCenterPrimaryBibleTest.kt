@@ -51,7 +51,8 @@ class PlanningCenterPrimaryBibleTest {
     }
 
     private fun writePsalmsBible(dir: File): File = SpbFixture.spbFile(
-        dir, name = "test.spb",
+        dir,
+        name = "test.spb",
         content = SpbFixture.buildContent(
             title = "Test Bible",
             books = listOf(SpbFixture.Book(19, "Psalms", 1)),

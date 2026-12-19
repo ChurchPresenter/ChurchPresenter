@@ -11,7 +11,12 @@ object Secrets {
     const val MASK = "<redacted>"
 
     private val QUERY_PARAMS = listOf(
-        "apiKey", "password", "token", "access_token", "refresh_token", "client_secret",
+        "apiKey",
+        "password",
+        "token",
+        "access_token",
+        "refresh_token",
+        "client_secret",
     )
 
     private val queryParam = Regex(

@@ -137,8 +137,11 @@ class ScheduleTabRowLayoutTest {
                 // Compact, where the card is barely taller than the buttons themselves.
                 val card = onNodeWithTag(SCHEDULE_ROW_CARD_TAG).fetchSemanticsNode().boundsInRoot
                 listOf(
-                    ScheduleLabel.MOVE_UP, ScheduleLabel.MOVE_DOWN, ScheduleLabel.NOTE,
-                    ScheduleLabel.REMOVE, ScheduleLabel.GO_LIVE,
+                    ScheduleLabel.MOVE_UP,
+                    ScheduleLabel.MOVE_DOWN,
+                    ScheduleLabel.NOTE,
+                    ScheduleLabel.REMOVE,
+                    ScheduleLabel.GO_LIVE,
                 ).forEach { label ->
                     val button = onNodeWithContentDescription(label).fetchSemanticsNode().boundsInRoot
                     assertTrue(

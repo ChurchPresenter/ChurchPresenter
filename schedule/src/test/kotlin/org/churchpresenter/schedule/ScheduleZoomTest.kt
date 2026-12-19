@@ -22,8 +22,11 @@ class ScheduleZoomTest {
     @Test fun `the ladder runs smallest to largest, with the original three unmoved`() {
         assertEquals(
             listOf(
-                ScheduleDensity.EXTRA_COMPACT, ScheduleDensity.COMPACT, ScheduleDensity.NORMAL,
-                ScheduleDensity.DETAILED, ScheduleDensity.EXTRA_DETAILED,
+                ScheduleDensity.EXTRA_COMPACT,
+                ScheduleDensity.COMPACT,
+                ScheduleDensity.NORMAL,
+                ScheduleDensity.DETAILED,
+                ScheduleDensity.EXTRA_DETAILED,
             ),
             ScheduleDensity.entries,
             "scheduleZoomIn/Out walk the ladder by ordinal, so the declared order IS the step order",

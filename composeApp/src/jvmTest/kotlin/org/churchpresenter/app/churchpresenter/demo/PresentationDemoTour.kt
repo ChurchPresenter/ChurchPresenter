@@ -124,7 +124,10 @@ class PresentationDemoTour {
             press(
                 if (i == 0) "Play the next animation" else "And the next",
                 "Each press of → plays one step",
-                area, Key.DirectionRight, "→", live = true,
+                area,
+                Key.DirectionRight,
+                "→",
+                live = true,
             ) { settle() }
             say("built-$which")
             showLive(

@@ -111,8 +111,13 @@ class SongHolyNamesAndOverridesTest {
     fun `bold, italic, underline, shadow, alignment and auto fit are written to both layouts`() {
         val out = SongSettings().withTextOverrides(
             SongTextOverrides(
-                bold = true, italic = true, underline = true, shadow = true,
-                alignment = SongTextOverrides.ALIGN_RIGHT, autoSize = false, outline = true,
+                bold = true,
+                italic = true,
+                underline = true,
+                shadow = true,
+                alignment = SongTextOverrides.ALIGN_RIGHT,
+                autoSize = false,
+                outline = true,
             ),
         )
         assertTrue(out.lyricsBold && out.lyricsLowerThirdBold)

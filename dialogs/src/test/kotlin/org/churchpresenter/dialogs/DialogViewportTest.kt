@@ -113,7 +113,10 @@ class DialogViewportTest {
     @Test
     fun `About content fits its 420x490 window`() = fits(ABOUT_DIALOG_WIDTH, ABOUT_DIALOG_HEIGHT) {
         AboutDialogContent(
-            onDismiss = {}, appSettings = AppSettings(), identity = TEST_IDENTITY, theme = ThemeMode.LIGHT,
+            onDismiss = {},
+            appSettings = AppSettings(),
+            identity = TEST_IDENTITY,
+            theme = ThemeMode.LIGHT,
         )
     }
 
@@ -186,7 +189,10 @@ class DialogViewportTest {
     @Test
     fun `About content still fits when its text grows`() = fitsWhenTextGrows(ABOUT_DIALOG_WIDTH, ABOUT_DIALOG_HEIGHT) {
         AboutDialogContent(
-            onDismiss = {}, appSettings = AppSettings(), identity = TEST_IDENTITY, theme = ThemeMode.LIGHT,
+            onDismiss = {},
+            appSettings = AppSettings(),
+            identity = TEST_IDENTITY,
+            theme = ThemeMode.LIGHT,
         )
     }
 

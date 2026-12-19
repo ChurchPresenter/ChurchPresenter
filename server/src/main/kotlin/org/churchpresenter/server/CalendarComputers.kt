@@ -170,8 +170,14 @@ class CalendarComputers internal constructor(
     fun leave() {
         saveSettings(
             settings().copy(
-                instanceId = "", instanceKey = "", role = "", computerId = "", computerToken = "",
-                mainName = "", cursor = 0L, lastSyncAt = "",
+                instanceId = "",
+                instanceKey = "",
+                role = "",
+                computerId = "",
+                computerToken = "",
+                mainName = "",
+                cursor = 0L,
+                lastSyncAt = "",
             ),
         )
         _list.value = emptyList()

@@ -41,8 +41,11 @@ class ProfileListTest {
             outputProfiles = listOf(
                 OutputProfile(id = "main", name = "Sanctuary"),
                 OutputProfile(
-                    id = "youth", name = "Youth night", parentId = "main",
-                        overrides = setOf("look.slide.qa"), look = OutputLook(slide = SlideLook(qa = false)),
+                    id = "youth",
+                    name = "Youth night",
+                    parentId = "main",
+                        overrides = setOf("look.slide.qa"),
+                    look = OutputLook(slide = SlideLook(qa = false)),
                 ),
                 OutputProfile(id = "stream", name = "Livestream"),
                 OutputProfile(id = "spare", name = "Spare"),

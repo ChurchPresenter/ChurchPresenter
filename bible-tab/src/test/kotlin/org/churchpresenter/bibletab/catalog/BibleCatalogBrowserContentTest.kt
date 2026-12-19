@@ -164,7 +164,9 @@ class BibleCatalogBrowserContentTest {
         block: ComposeUiTest.(selectSecondTab: ComposeUiTest.() -> Unit) -> Unit,
     ) {
         fun vm(outcome: BibleCatalogOutcome) = BibleCatalogViewModel(
-            FakeSource(outcome, writesInstalledFile = true), dir.absolutePath, dispatcher = Dispatchers.Unconfined,
+            FakeSource(outcome, writesInstalledFile = true),
+            dir.absolutePath,
+            dispatcher = Dispatchers.Unconfined,
         ).also { created.add(it) }
 
         val models = listOf(vm(firstTab), vm(secondTab))
@@ -442,12 +444,18 @@ class BibleCatalogBrowserContentTest {
     private val twoLanguages = BibleCatalogOutcome.Success(
         listOf(
             module(
-                identifier = "ACV", displayName = "A Conservative Version",
-                language = "ENG", languageName = "English", fileStem = "ENG_ACV",
+                identifier = "ACV",
+                displayName = "A Conservative Version",
+                language = "ENG",
+                languageName = "English",
+                fileStem = "ENG_ACV",
             ),
             module(
-                identifier = "RVA", displayName = "Reina Valera",
-                language = "SPA", languageName = "Spanish", fileStem = "SPA_RVA",
+                identifier = "RVA",
+                displayName = "Reina Valera",
+                language = "SPA",
+                languageName = "Spanish",
+                fileStem = "SPA_RVA",
             ),
         ),
     )
@@ -549,8 +557,12 @@ class BibleCatalogBrowserContentTest {
         catalogOutcome = BibleCatalogOutcome.Success(
             listOf(
                 module(
-                    identifier = "SYN", displayName = "Synodal", language = "RUS",
-                    languageName = "Russian", languageNativeName = "русский", fileStem = "RUS_SYN",
+                    identifier = "SYN",
+                    displayName = "Synodal",
+                    language = "RUS",
+                    languageName = "Russian",
+                    languageNativeName = "русский",
+                    fileStem = "RUS_SYN",
                 ),
             ),
         ),
@@ -565,9 +577,13 @@ class BibleCatalogBrowserContentTest {
         catalogOutcome = BibleCatalogOutcome.Success(
             listOf(
                 module(
-                    identifier = "ZAM", displayName = "Zamenhof", language = "EPO",
+                    identifier = "ZAM",
+                    displayName = "Zamenhof",
+                    language = "EPO",
                     // Differing only in case still counts as the same name.
-                    languageName = "Esperanto", languageNativeName = "esperanto", fileStem = "EPO_ZAM",
+                    languageName = "Esperanto",
+                    languageNativeName = "esperanto",
+                    fileStem = "EPO_ZAM",
                 ),
             ),
         ),
@@ -582,12 +598,19 @@ class BibleCatalogBrowserContentTest {
         catalogOutcome = BibleCatalogOutcome.Success(
             listOf(
                 module(
-                    identifier = "ACV", displayName = "A Conservative Version", language = "ENG",
-                    languageName = "English", fileStem = "ENG_ACV",
+                    identifier = "ACV",
+                    displayName = "A Conservative Version",
+                    language = "ENG",
+                    languageName = "English",
+                    fileStem = "ENG_ACV",
                 ),
                 module(
-                    identifier = "SYN", displayName = "Synodal", language = "RUS",
-                    languageName = "Russian", languageNativeName = "русский", fileStem = "RUS_SYN",
+                    identifier = "SYN",
+                    displayName = "Synodal",
+                    language = "RUS",
+                    languageName = "Russian",
+                    languageNativeName = "русский",
+                    fileStem = "RUS_SYN",
                 ),
             ),
         ),
@@ -690,7 +713,9 @@ class BibleCatalogBrowserContentTest {
     @Test
     fun `a third archive gets its own tab, listing its own translations`() {
         fun vm(outcome: BibleCatalogOutcome) = BibleCatalogViewModel(
-            FakeSource(outcome, writesInstalledFile = true), dir.absolutePath, dispatcher = Dispatchers.Unconfined,
+            FakeSource(outcome, writesInstalledFile = true),
+            dir.absolutePath,
+            dispatcher = Dispatchers.Unconfined,
         ).also { created.add(it) }
 
         val models = listOf(

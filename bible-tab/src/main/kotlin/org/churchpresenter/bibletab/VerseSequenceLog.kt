@@ -49,7 +49,8 @@ internal data class VerseSequenceFile(
  */
 class VerseSequenceLog(
     private val file: File = File(
-        System.getProperty("user.home"), ".churchpresenter/verse_sequences.json",
+        System.getProperty("user.home"),
+        ".churchpresenter/verse_sequences.json",
     ),
     private val clock: () -> Long = System::currentTimeMillis,
 ) {

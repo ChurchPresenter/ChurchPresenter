@@ -224,8 +224,13 @@ internal fun PresentationRemoteDialogContent(
                     Spacer(Modifier.height(8.dp))
                     TunnelUnprotectedWarning(apiKeyEnabled, apiKey)
                     PresentationTunnelControls(
-                        tunnelStatus, tunnelUrl, serverUrl, presentationDisplayUrl,
-                        onPresentationDisplayUrlChanged, onStartTunnel, onStopTunnel,
+                        tunnelStatus,
+                        tunnelUrl,
+                        serverUrl,
+                        presentationDisplayUrl,
+                        onPresentationDisplayUrlChanged,
+                        onStartTunnel,
+                        onStopTunnel,
                     )
                 } else {
                     Spacer(Modifier.height(12.dp))
@@ -329,7 +334,11 @@ private fun PresentationTunnelControls(
             TunnelBusyRow(stringResource(Res.string.qa_starting_tunnel))
         }
         is TunnelStatus.Connected -> PresentationPublicToggle(
-            tunnelUrl, serverUrl, presentationDisplayUrl, onPresentationDisplayUrlChanged, onStopTunnel,
+            tunnelUrl,
+            serverUrl,
+            presentationDisplayUrl,
+            onPresentationDisplayUrlChanged,
+            onStopTunnel,
         )
         is TunnelStatus.Error -> {
             Text(

@@ -55,7 +55,10 @@ class SettingsTextFieldTest {
         setContent {
             MaterialTheme {
                 SettingsTextField(
-                    value = value, onValueChange = { value = it }, label = "Hex", placeholder = { Text("#RRGGBB") },
+                    value = value,
+                    onValueChange = { value = it },
+                    label = "Hex",
+                    placeholder = { Text("#RRGGBB") },
                 )
                 SettingsTextField(value = value, onValueChange = { value = it }, placeholder = { Text("plain hint") })
             }
@@ -72,8 +75,13 @@ class SettingsTextFieldTest {
         setContent {
             MaterialTheme {
                 SettingsTextField(
-                    value = "x", onValueChange = { }, label = "With extras", enabled = false, isError = true,
-                    trailingIcon = { Text("swatch") }, supportingText = { Text("must be six digits") },
+                    value = "x",
+                    onValueChange = { },
+                    label = "With extras",
+                    enabled = false,
+                    isError = true,
+                    trailingIcon = { Text("swatch") },
+                    supportingText = { Text("must be six digits") },
                 )
                 SettingsTextField(value = "y", onValueChange = { }, trailingIcon = { Text("plain swatch") })
             }
@@ -90,12 +98,20 @@ class SettingsTextFieldTest {
         setContent {
             MaterialTheme {
                 SettingsTextField(
-                    value = "one", onValueChange = { }, label = "Single", fillWidth = true,
+                    value = "one",
+                    onValueChange = { },
+                    label = "Single",
+                    fillWidth = true,
                     modifier = Modifier.testTag("single"),
                 )
                 SettingsTextField(
-                    value = "one\ntwo\nthree\nfour", onValueChange = { }, label = "Multi", singleLine = false,
-                    fillWidth = true, containerColor = Color.Red, modifier = Modifier.testTag("multi"),
+                    value = "one\ntwo\nthree\nfour",
+                    onValueChange = { },
+                    label = "Multi",
+                    singleLine = false,
+                    fillWidth = true,
+                    containerColor = Color.Red,
+                    modifier = Modifier.testTag("multi"),
                 )
             }
         }

@@ -638,8 +638,12 @@ class InstanceLinkClientTest {
         var reconnectDelay: Long? = null
         val client = InstanceLinkClient(
             onStatusChanged = { statusHistory.add(it) },
-            onScheduleUpdated = {}, onLiveStateUpdated = {}, onDisplayCleared = {}, onSongSectionSelected = {},
-            onPresentationSlideChanged = { _, _, _, _, _ -> }, onSongsUpdated = {},
+            onScheduleUpdated = {},
+            onLiveStateUpdated = {},
+            onDisplayCleared = {},
+            onSongSectionSelected = {},
+            onPresentationSlideChanged = { _, _, _, _, _ -> },
+            onSongsUpdated = {},
             onReconnectScheduled = { reconnectDelay = it },
         )
         try {

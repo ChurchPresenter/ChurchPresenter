@@ -70,7 +70,10 @@ class PositionPickerScreenshotTest {
     @Test
     fun focused() = hosannaComponent(section, "focused") {
         PositionPicker(
-            ScreenPosition.BottomCenter, {}, label, ::name,
+            ScreenPosition.BottomCenter,
+            {},
+            label,
+            ::name,
             interactionSource = remember { frozenSource(ButtonState.Focused) },
         )
     }

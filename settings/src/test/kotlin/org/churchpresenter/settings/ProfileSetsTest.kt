@@ -30,7 +30,11 @@ class ProfileSetsTest {
         assertEquals("Sunday", set.name)
         assertEquals(
             mapOf(
-                "screen:0" to "fs", "screen:1" to "vert", "browserSource:0" to "ltd", "ndi:0" to "ltd", "omt:0" to "fs",
+                "screen:0" to "fs",
+                "screen:1" to "vert",
+                "browserSource:0" to "ltd",
+                "ndi:0" to "ltd",
+                "omt:0" to "fs",
             ),
             set.profiles,
         )

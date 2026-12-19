@@ -96,25 +96,30 @@ private val FEATURE_TIPS = listOf(
     ),
     Tip(helperText(Res.string.helper_tip_quick_background)),
     Tip(
-        helperText(Res.string.helper_tip_profiles), HelperAction.OpenSettings(SettingsPage.PROFILES),
+        helperText(Res.string.helper_tip_profiles),
+        HelperAction.OpenSettings(SettingsPage.PROFILES),
         pages = setOf(SettingsPage.PROFILES),
     ),
     Tip(helperText(Res.string.helper_tip_auto_fit), pages = setOf(SettingsPage.PROFILES)),
     Tip(helperText(Res.string.helper_tip_schedule_drag)),
     Tip(helperText(Res.string.helper_tip_verse_typing), tabs = setOf(Tabs.BIBLE)),
     Tip(
-        helperText(Res.string.helper_tip_remote), HelperAction.OpenSettings(SettingsPage.SERVER),
+        helperText(Res.string.helper_tip_remote),
+        HelperAction.OpenSettings(SettingsPage.SERVER),
         pages = setOf(SettingsPage.SERVER),
     ),
     Tip(helperText(Res.string.helper_tip_calendar), HelperAction.OpenCalendar()),
     Tip(helperText(Res.string.helper_tip_presets), HelperAction.OpenCalendar()),
     Tip(
-        helperText(Res.string.helper_tip_lottie_background), HelperAction.OpenSettings(SettingsPage.BACKGROUND),
+        helperText(Res.string.helper_tip_lottie_background),
+        HelperAction.OpenSettings(SettingsPage.BACKGROUND),
         pages = setOf(SettingsPage.BACKGROUND, SettingsPage.PROFILES),
     ),
     Tip(
-        helperText(Res.string.helper_tip_two_translations), HelperAction.OpenSettings(SettingsPage.PROFILES),
-        tabs = setOf(Tabs.BIBLE, Tabs.SONGS), pages = setOf(SettingsPage.PROFILES),
+        helperText(Res.string.helper_tip_two_translations),
+        HelperAction.OpenSettings(SettingsPage.PROFILES),
+        tabs = setOf(Tabs.BIBLE, Tabs.SONGS),
+        pages = setOf(SettingsPage.PROFILES),
     ),
     // Shows where: the eye is on a thumbnail, so with no pictures yet the tour starts at choosing them.
     Tip(
@@ -137,7 +142,8 @@ private val FEATURE_TIPS = listOf(
     Tip(helperText(Res.string.helper_tip_stt), HelperAction.SelectTab(Tabs.STT), tabs = setOf(Tabs.STT)),
     Tip(helperText(Res.string.helper_tip_song_library), HelperAction.OpenSongLibrary(), tabs = setOf(Tabs.SONGS)),
     Tip(
-        helperText(Res.string.helper_tip_compare_translations), HelperAction.OpenSongLibrary(compare = true),
+        helperText(Res.string.helper_tip_compare_translations),
+        HelperAction.OpenSongLibrary(compare = true),
         tabs = setOf(Tabs.SONGS),
     ),
     // Shows where: the song editor's Tempo, reached through the Songs tab and Edit Song.

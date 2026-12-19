@@ -76,7 +76,10 @@ private suspend fun DefaultWebSocketServerSession.presentCommand(
                         scope.launch {
                             server.onInstantAction.emit(
                                 CompanionServer.RemoteInstantAction(
-                                "present", RemoteLabel.Text(folderName), imageLabel, wsClientId,
+                                "present",
+                                    RemoteLabel.Text(folderName),
+                                    imageLabel,
+                                    wsClientId,
                             ),
                             )
                         }
@@ -88,7 +91,10 @@ private suspend fun DefaultWebSocketServerSession.presentCommand(
                         scope.launch {
                             server.onInstantAction.emit(
                                 CompanionServer.RemoteInstantAction(
-                                "present", RemoteLabel.Song(req.number), RemoteLabel.Section(req.section), wsClientId,
+                                "present",
+                                    RemoteLabel.Song(req.number),
+                                    RemoteLabel.Section(req.section),
+                                    wsClientId,
                             ),
                             )
                         }
@@ -103,7 +109,10 @@ private suspend fun DefaultWebSocketServerSession.presentCommand(
                         scope.launch {
                             server.onInstantAction.emit(
                                 CompanionServer.RemoteInstantAction(
-                                "present", RemoteLabel.Text(presName), RemoteLabel.Slide(req.index + 1), wsClientId,
+                                "present",
+                                    RemoteLabel.Text(presName),
+                                    RemoteLabel.Slide(req.index + 1),
+                                    wsClientId,
                             ),
                             )
                         }

@@ -79,7 +79,9 @@ internal val SONG_TEXT_OVERRIDE_KEYS =
     )
 
 private val ALIGNMENTS = listOf(
-    SongTextOverrides.ALIGN_LEFT, SongTextOverrides.ALIGN_CENTER, SongTextOverrides.ALIGN_RIGHT,
+    SongTextOverrides.ALIGN_LEFT,
+    SongTextOverrides.ALIGN_CENTER,
+    SongTextOverrides.ALIGN_RIGHT,
 )
 
 private val HEX_COLOR = Regex("^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$")

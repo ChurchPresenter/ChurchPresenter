@@ -79,7 +79,12 @@ class PreviewPanelsTest {
         var json: String? by mutableStateOf(null)
         showDark(900.dp, 700.dp) {
             PreviewPanel(
-                json, 16f / 9f, "status line", 1920, 1080, 7f,
+                json,
+                16f / 9f,
+                "status line",
+                1920,
+                1080,
+                7f,
                 guides = listOf(PreviewGuide(0.1f, 0.1f, 0.5f, 0.2f)),
             )
         }
@@ -99,8 +104,13 @@ class PreviewPanelsTest {
             val json = Json.encodeToString(JsonObject.serializer(), LottieGenerator.generate(LottieGenConfig()))
             showDark(900.dp, 700.dp) {
                 PreviewPanel(
-                    json, 16f / 9f, "", canvasW = 1920, canvasH = 0,
-                    guides = listOf(PreviewGuide(0f, 0f, 1f, 1f)), guideWindow = 0.9f..1f,
+                    json,
+                    16f / 9f,
+                    "",
+                    canvasW = 1920,
+                    canvasH = 0,
+                    guides = listOf(PreviewGuide(0f, 0f, 1f, 1f)),
+                    guideWindow = 0.9f..1f,
                 )
             }
             assertFalse(hasNode("1920 × 0"))

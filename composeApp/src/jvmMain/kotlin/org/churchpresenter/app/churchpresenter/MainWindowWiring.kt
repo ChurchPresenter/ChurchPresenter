@@ -205,7 +205,11 @@ internal fun MainWindowScope.ServerCommandWiring() {
         LaunchedEffect(Unit) {
             LowerThirdSequencer.onShow.collect { req ->
                 presenterManager.setLottieContent(
-                    req.json, req.pauseAtFrame, req.pauseFrame, req.pauseDurationMs, req.name,
+                    req.json,
+                    req.pauseAtFrame,
+                    req.pauseFrame,
+                    req.pauseDurationMs,
+                    req.name,
                 )
                 presenterManager.setPresentingMode(Presenting.LOWER_THIRD)
                 presenterManager.setShowPresenterWindow(true)

@@ -72,13 +72,19 @@ class EditSongContentResetTest {
             MaterialTheme {
                 val hidden = song("1", "Hidden")
                 EditSongDialog(
-                    isVisible = false, song = hidden, backgroundButton = testBackgroundButton,
-                    theme = ThemeMode.LIGHT, onDismiss = {},
+                    isVisible = false,
+                    song = hidden,
+                    backgroundButton = testBackgroundButton,
+                    theme = ThemeMode.LIGHT,
+                    onDismiss = {},
                     onSave = { _, _ -> },
                 )
                 EditSongDialog(
-                    isVisible = true, song = null, backgroundButton = testBackgroundButton,
-                    theme = ThemeMode.LIGHT, onDismiss = {},
+                    isVisible = true,
+                    song = null,
+                    backgroundButton = testBackgroundButton,
+                    theme = ThemeMode.LIGHT,
+                    onDismiss = {},
                     onSave = { _, _ -> },
                 )
             }

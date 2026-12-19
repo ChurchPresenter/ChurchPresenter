@@ -70,7 +70,10 @@ class SecondVoiceRenderTest {
         val file = LottieBandTestSupport.writeTemplate(
             dir,
             cfg = BibleLottieGenConfig(
-                canvasW = 1920, canvasH = 194, layout = SlotLayout.SINGLE, textAnimation = TextAnimation.FADE,
+                canvasW = 1920,
+                canvasH = 194,
+                layout = SlotLayout.SINGLE,
+                textAnimation = TextAnimation.FADE,
             ),
         )
         return BackgroundSettings(

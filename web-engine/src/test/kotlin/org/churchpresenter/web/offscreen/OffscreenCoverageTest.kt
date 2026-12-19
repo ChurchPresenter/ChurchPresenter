@@ -147,7 +147,12 @@ class OffscreenCoverageTest {
         val titles = mutableListOf<String>()
         setContent {
             OwnOffscreenPage(
-                "https://example.org/", Modifier.size(100.dp), { urls += it }, { titles += it }, nav, null,
+                "https://example.org/",
+                Modifier.size(100.dp),
+                { urls += it },
+                { titles += it },
+                nav,
+                null,
                 open = {
                     request = it
                 testPage()

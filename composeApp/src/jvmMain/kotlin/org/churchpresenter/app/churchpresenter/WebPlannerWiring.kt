@@ -55,8 +55,10 @@ internal fun MainWindowScope.WebPlannerWiring() {
                 val clientId = pending.clientId
                 val access = remoteAccessDecision(
                     clientId,
-                    remoteClientManager.allowedClients, remoteClientManager.blockedClients,
-                    sessionAllowedClients, sessionBlockedClients,
+                    remoteClientManager.allowedClients,
+                    remoteClientManager.blockedClients,
+                    sessionAllowedClients,
+                    sessionBlockedClients,
                 )
                 val label = remoteClientManager.getLabel(clientId).ifBlank { pending.deviceName }
                 val allow = {

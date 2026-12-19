@@ -27,7 +27,9 @@ class DetectionEventsTest {
     private val kjv = translation("ENG_KJV", "KJV", Script.LATIN, johnVerses, EngineBook(43, "John", 21))
 
     private val rst = translation(
-        "RUS_RST", "RST", Script.CYRILLIC,
+        "RUS_RST",
+        "RST",
+        Script.CYRILLIC,
         listOf(EngineVerse("B043C003V016", 43, 3, 16, "Ибо так возлюбил Бог мир", false)),
         EngineBook(43, "Иоанна", 21),
     )

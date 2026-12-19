@@ -149,7 +149,8 @@ class SpecPort12Test {
             val actualLayers = actual["layers"]!!.jsonArray.map { it.jsonObject }
 
             assertEquals(
-                expectedLayers.map { it.name() }, actualLayers.map { it.name() },
+                expectedLayers.map { it.name() },
+                actualLayers.map { it.name() },
                 "layer names/order [$label]",
             )
 
@@ -220,7 +221,11 @@ class SpecPort12Test {
         transform: String,
         scaledBase: Int,
     ): Double = TextMeasurer.measure(
-        text, cfg.fontFamily, sizeEm * scaledBase, weight, transform,
+        text,
+        cfg.fontFamily,
+        sizeEm * scaledBase,
+        weight,
+        transform,
     ).width.toDouble()
 
     private fun JsonObject.name(): String = this["nm"]!!.jsonPrimitive.content

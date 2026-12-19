@@ -222,6 +222,9 @@ class BibleLottieGenViewModel(
 
 /** The design without its words and pictures: what a thumbnail is made from, and what it is keyed on. */
 private fun thumbnailConfig(cfg: BibleLottieGenConfig): BibleLottieGenConfig = cfg.copy(
-    previewText1 = "", previewReference1 = "", previewText2 = "", previewReference2 = "",
+    previewText1 = "",
+    previewReference1 = "",
+    previewText2 = "",
+    previewReference2 = "",
     images = emptyMap(),
 )

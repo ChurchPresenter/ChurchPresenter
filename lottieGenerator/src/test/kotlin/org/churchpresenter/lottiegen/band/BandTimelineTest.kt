@@ -22,7 +22,11 @@ class BandTimelineTest {
     fun `seconds become frames at sixty per second, never fewer than one`() {
         val t = BandTimeline.from(
             BibleLottieGenConfig(
-                bgInSeconds = 0.5f, textInSeconds = 0.25f, holdSeconds = 0f, textOutSeconds = 0.001f, bgOutSeconds = 1f,
+                bgInSeconds = 0.5f,
+                textInSeconds = 0.25f,
+                holdSeconds = 0f,
+                textOutSeconds = 0.001f,
+                bgOutSeconds = 1f,
             ),
         )
         assertEquals(30, t.bgInFrames)
@@ -40,8 +44,11 @@ class BandTimelineTest {
         val doc = builder.toJson()
         assertEquals(
             mapOf(
-                "bg_in" to (0 to 10), "text_in" to (10 to 20), "hold" to (30 to 30),
-                "text_out" to (60 to 40), "bg_out" to (100 to 50),
+                "bg_in" to (0 to 10),
+                "text_in" to (10 to 20),
+                "hold" to (30 to 30),
+                "text_out" to (60 to 40),
+                "bg_out" to (100 to 50),
             ),
             BandJson.markers(doc),
         )

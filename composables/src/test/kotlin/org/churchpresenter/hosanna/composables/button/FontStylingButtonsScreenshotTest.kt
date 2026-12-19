@@ -87,7 +87,9 @@ class FontStylingButtonsScreenshotTest {
     @Test
     fun shownSubset() = hosannaComponent(section, "shown_subset") {
         TextStyleToggles(
-            mixedStates, {}, { it.name },
+            mixedStates,
+            {},
+            { it.name },
             shown = setOf(TextStyleToggle.Bold, TextStyleToggle.Italic, TextStyleToggle.Underline),
         )
     }
@@ -95,7 +97,9 @@ class FontStylingButtonsScreenshotTest {
     @Test
     fun withOutline() = hosannaComponent(section, "with_outline") {
         TextStyleToggles(
-            mixedStates + (TextStyleToggle.Outline to ToggleableState.On), {}, { it.name },
+            mixedStates + (TextStyleToggle.Outline to ToggleableState.On),
+            {},
+            { it.name },
             shown = TextStyleToggle.entries.toSet(),
         )
     }

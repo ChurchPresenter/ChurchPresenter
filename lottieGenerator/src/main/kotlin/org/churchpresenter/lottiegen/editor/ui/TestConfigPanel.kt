@@ -92,8 +92,11 @@ private fun TestLogoFields(state: EditorState) {
                 LogoStorage.loadLogoData(LogoStorage.getLogoFile(name))?.let { data ->
                     state.updateTestConfig {
                         it.copy(
-                            logoEnabled = true, logoData = data.dataUrl,
-                            logoW = data.width, logoH = data.height, logoSelect = name,
+                            logoEnabled = true,
+                            logoData = data.dataUrl,
+                            logoW = data.width,
+                            logoH = data.height,
+                            logoSelect = name,
                         )
                     }
                 }

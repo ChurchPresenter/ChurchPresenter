@@ -74,7 +74,8 @@ internal suspend fun downloadMirroredBackgroundSettings(
             val bytes = instanceLinkViewModel.fetchBackgroundAsset(slot, isVideo)
             if (bytes == null) {
                 InstanceLinkLogger.log(
-                    InstanceLinkLogSide.FOLLOWER, "background_asset_fetch_failed",
+                    InstanceLinkLogSide.FOLLOWER,
+                    "background_asset_fetch_failed",
                     mapOf("slot" to slot, "isVideo" to isVideo),
                 )
                 return ""

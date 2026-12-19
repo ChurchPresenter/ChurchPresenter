@@ -56,7 +56,10 @@ class ServerUiStatesTest {
                 CalendarSyncCardContent(
                     settings = AppSettings(
                         calendarSync = CalendarSyncSettings(
-                            enabled = true, instanceId = "inst-1", desktopToken = "tok", instanceKey = "k".repeat(43),
+                            enabled = true,
+                            instanceId = "inst-1",
+                            desktopToken = "tok",
+                            instanceKey = "k".repeat(43),
                         ),
                     ),
                     onSettingsChange = {},
@@ -113,7 +116,10 @@ class ServerUiStatesTest {
                 CalendarSyncCardContent(
                     settings = AppSettings(
                         calendarSync = CalendarSyncSettings(
-                            enabled = true, relayUrl = relay, instanceId = "inst-1", desktopToken = "tok",
+                            enabled = true,
+                            relayUrl = relay,
+                            instanceId = "inst-1",
+                            desktopToken = "tok",
                             instanceKey = "k".repeat(43),
                         ),
                     ),

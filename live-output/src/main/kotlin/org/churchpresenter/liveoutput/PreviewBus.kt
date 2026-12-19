@@ -16,8 +16,12 @@ import java.io.File
 /** The content that goes through Preview while preview mode is on; everything else still goes straight to air. */
 internal val CUEABLE_MODES =
     setOf(
-        Presenting.BIBLE, Presenting.LYRICS, Presenting.PICTURES, Presenting.PRESENTATION,
-        Presenting.LOWER_THIRD, Presenting.ANNOUNCEMENTS,
+        Presenting.BIBLE,
+        Presenting.LYRICS,
+        Presenting.PICTURES,
+        Presenting.PRESENTATION,
+        Presenting.LOWER_THIRD,
+        Presenting.ANNOUNCEMENTS,
     )
 
 /**

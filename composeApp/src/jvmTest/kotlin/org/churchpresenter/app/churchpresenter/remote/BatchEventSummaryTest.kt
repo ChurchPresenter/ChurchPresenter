@@ -21,13 +21,22 @@ import kotlin.test.assertTrue
 class BatchEventSummaryTest {
 
     private fun song(number: Int = 42, title: String = "Amazing Grace") = ScheduleItem.SongItem(
-        id = "s$number", songNumber = number, title = title, songbook = "Hymnal", songId = "sid",
+        id = "s$number",
+        songNumber = number,
+        title = title,
+        songbook = "Hymnal",
+        songId = "sid",
     )
 
     private fun bibleVerse(book: String = "John", chapter: Int = 3, verse: Int = 16) =
         ScheduleItem.BibleVerseItem(
-            id = "b$verse", bookName = book, chapter = chapter, verseNumber = verse,
-            verseText = "For God so loved the world", verseRange = "16-18", bookId = 43,
+            id = "b$verse",
+            bookName = book,
+            chapter = chapter,
+            verseNumber = verse,
+            verseText = "For God so loved the world",
+            verseRange = "16-18",
+            bookId = 43,
         )
 
     private fun announcement(text: String = "Service starts at 10") =
@@ -37,7 +46,11 @@ class BatchEventSummaryTest {
         ScheduleItem.WebsiteItem(id = "w", url = "https://example.org", title = title)
 
     private fun dictionary() = ScheduleItem.DictionaryItem(
-        id = "d", number = "G5485", word = "charis", transliteration = "charis", definition = "grace",
+        id = "d",
+        number = "G5485",
+        word = "charis",
+        transliteration = "charis",
+        definition = "grace",
     )
 
     // ── The title ───────────────────────────────────────────────────────────────

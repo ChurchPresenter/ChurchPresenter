@@ -34,8 +34,13 @@ class BibleViewModelOnAirTest {
     private val longSecond = content("Second", long2, "second two", "second three")
 
     private fun verse(file: String, text: String, number: Int = 1, range: String = "", id: Int = 1) = SelectedVerse(
-        translationFileName = file, bookName = "Genesis", chapter = 1, verseNumber = number,
-        verseText = text, verseRange = range, bookId = id,
+        translationFileName = file,
+        bookName = "Genesis",
+        chapter = 1,
+        verseNumber = number,
+        verseText = text,
+        verseRange = range,
+        bookId = id,
     )
 
     private fun BibleViewModel.read(onAir: List<SelectedVerse>) = runBlocking { versesOnAirInStackOrder(onAir) }

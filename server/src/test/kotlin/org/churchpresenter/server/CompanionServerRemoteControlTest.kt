@@ -1506,7 +1506,10 @@ class CompanionServerRemoteControlTest {
             server.updateSchedule(
                 listOf(
                     ScheduleItem.MediaItem(
-                        id = "media-1", mediaUrl = clip.absolutePath, mediaTitle = "Baptism video", mediaType = "local",
+                        id = "media-1",
+                        mediaUrl = clip.absolutePath,
+                        mediaTitle = "Baptism video",
+                        mediaType = "local",
                     ),
                 ),
             )
@@ -1528,7 +1531,10 @@ class CompanionServerRemoteControlTest {
             server.updateSchedule(
                 listOf(
                     ScheduleItem.MediaItem(
-                        id = "media-1", mediaUrl = clip.absolutePath, mediaTitle = "Baptism video", mediaType = "local",
+                        id = "media-1",
+                        mediaUrl = clip.absolutePath,
+                        mediaTitle = "Baptism video",
+                        mediaType = "local",
                     ),
                 ),
             )
@@ -1563,7 +1569,10 @@ class CompanionServerRemoteControlTest {
             server.updateSchedule(
                 listOf(
                     ScheduleItem.MediaItem(
-                        id = "media-1", mediaUrl = clip.absolutePath, mediaTitle = "Clip", mediaType = "local",
+                        id = "media-1",
+                        mediaUrl = clip.absolutePath,
+                        mediaTitle = "Clip",
+                        mediaType = "local",
                     ),
                 ),
             )
@@ -1746,7 +1755,8 @@ class CompanionServerRemoteControlTest {
         )
 
         assertEquals(
-            RemoteLabel.Text("unknown-folder"), action.title,
+            RemoteLabel.Text("unknown-folder"),
+            action.title,
             "an id reads badly but tells the operator more than a blank",
         )
     }

@@ -212,7 +212,8 @@ class ProfileMergeCardTest {
             sideBySide,
             proj = {
                 ProjectionSettings(
-                    screenAssignments = listOf(display(0)), ndiOutputs = listOf(ndi(), ndi()),
+                    screenAssignments = listOf(display(0)),
+                    ndiOutputs = listOf(ndi(), ndi()),
                 outputProfiles = listOf(it),
                 )
             },

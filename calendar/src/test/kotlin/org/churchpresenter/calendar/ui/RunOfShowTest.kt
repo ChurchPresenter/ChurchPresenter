@@ -23,7 +23,11 @@ class RunOfShowTest {
         song("a", "Amazing Grace"),
         ScheduleItem.MediaItem(id = "m", mediaUrl = "/clips/welcome.mp4", mediaTitle = "Welcome", mediaType = "local"),
         ScheduleItem.AnnouncementItem(
-            id = "t", text = "", isTimer = true, timerMode = TimerModes.DURATION, timerMinutes = 5,
+            id = "t",
+            text = "",
+            isTimer = true,
+            timerMode = TimerModes.DURATION,
+            timerMinutes = 5,
         ),
     )
 

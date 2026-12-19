@@ -125,7 +125,9 @@ class SongsTabScheduleSelectionTest {
         val version = mutableStateOf(0)
         val action = mutableStateOf(ScheduleSongAction.OPEN)
         songsTab(
-            isPresenting = true, scheduleSelection = selection, scheduleSelectionVersion = version,
+            isPresenting = true,
+            scheduleSelection = selection,
+            scheduleSelectionVersion = version,
             scheduleAction = action,
         ) { vm, reports ->
             waitForIdle()
@@ -150,7 +152,9 @@ class SongsTabScheduleSelectionTest {
         val version = mutableStateOf(0)
         val action = mutableStateOf(ScheduleSongAction.OPEN)
         songsTab(
-            isPresenting = true, scheduleSelection = selection, scheduleSelectionVersion = version,
+            isPresenting = true,
+            scheduleSelection = selection,
+            scheduleSelectionVersion = version,
             scheduleAction = action,
         ) { vm, reports ->
             waitForIdle()
@@ -189,7 +193,9 @@ class SongsTabScheduleSelectionTest {
         val version = mutableStateOf(0)
         val action = mutableStateOf(ScheduleSongAction.GO_LIVE)
         songsTab(
-            isPresenting = true, scheduleSelection = selection, scheduleSelectionVersion = version,
+            isPresenting = true,
+            scheduleSelection = selection,
+            scheduleSelectionVersion = version,
             scheduleAction = action,
         ) { vm, reports ->
             waitForIdle()

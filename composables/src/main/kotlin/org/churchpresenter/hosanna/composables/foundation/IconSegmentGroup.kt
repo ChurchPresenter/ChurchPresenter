@@ -211,13 +211,27 @@ internal fun IconSegment(
     val shape = RoundedCornerShape(IconSegmentDefaults.SegmentRadius)
     val click = when (role) {
         SegmentRole.Radio -> Modifier.selectable(
-            value == ToggleableState.On, interactionSource, null, enabled, Role.RadioButton, onClick,
+            value == ToggleableState.On,
+            interactionSource,
+            null,
+            enabled,
+            Role.RadioButton,
+            onClick,
         )
         SegmentRole.Toggle -> Modifier.triStateToggleable(
-            value, interactionSource, null, enabled, Role.Checkbox, onClick,
+            value,
+            interactionSource,
+            null,
+            enabled,
+            Role.Checkbox,
+            onClick,
         )
         SegmentRole.Action -> Modifier.clickable(
-            interactionSource, null, enabled, role = Role.Button, onClick = onClick,
+            interactionSource,
+            null,
+            enabled,
+            role = Role.Button,
+            onClick = onClick,
         )
     }
     Box(

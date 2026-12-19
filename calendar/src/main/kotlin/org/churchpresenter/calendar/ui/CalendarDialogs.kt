@@ -149,14 +149,22 @@ internal fun CalendarDialogs(
             currentCount = host.currentSchedule().size,
             onReplace = {
                 host.loadIntoSchedule(
-                    service.rowsForSchedule(), service.timingForSchedule(), true, service.armed, service.startTime,
+                    service.rowsForSchedule(),
+                    service.timingForSchedule(),
+                    true,
+                    service.armed,
+                    service.startTime,
                 )
                 dialogs.loadConfirmFor = null
                 onLoaded()
             },
             onAppend = {
                 host.loadIntoSchedule(
-                    service.rowsForSchedule(), service.timingForSchedule(), false, service.armed, service.startTime,
+                    service.rowsForSchedule(),
+                    service.timingForSchedule(),
+                    false,
+                    service.armed,
+                    service.startTime,
                 )
                 dialogs.loadConfirmFor = null
                 onLoaded()

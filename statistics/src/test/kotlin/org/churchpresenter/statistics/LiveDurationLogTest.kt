@@ -132,7 +132,10 @@ class LiveDurationLogTest {
     @Test
     fun `items with no stable identity are not learnt about`() {
         val heading = ScheduleItem.LabelItem(
-            id = "label", text = "Worship", textColor = "#FFFFFF", backgroundColor = "#000000",
+            id = "label",
+            text = "Worship",
+            textColor = "#FFFFFF",
+            backgroundColor = "#000000",
         )
         val log = log()
 
@@ -179,7 +182,10 @@ class LiveDurationLogTest {
             "media:/clips/welcome.mp4",
             key(
                 ScheduleItem.MediaItem(
-                    id = "a", mediaUrl = "/clips/welcome.mp4", mediaTitle = "Welcome", mediaType = "video",
+                    id = "a",
+                    mediaUrl = "/clips/welcome.mp4",
+                    mediaTitle = "Welcome",
+                    mediaType = "video",
                 ),
             ),
         )
@@ -191,8 +197,11 @@ class LiveDurationLogTest {
             "deck:/decks/sermon.pptx",
             key(
                 ScheduleItem.PresentationItem(
-                    id = "c", filePath = "/decks/sermon.pptx", fileName = "sermon.pptx",
-                    slideCount = 9, fileType = "pptx",
+                    id = "c",
+                    filePath = "/decks/sermon.pptx",
+                    fileName = "sermon.pptx",
+                    slideCount = 9,
+                    fileType = "pptx",
                 ),
             ),
         )
@@ -202,7 +211,11 @@ class LiveDurationLogTest {
             "lower:lt1",
             key(
                 ScheduleItem.LowerThirdItem(
-                    id = "f", presetId = "lt1", presetLabel = "Name", pauseAtFrame = false, pauseDurationMs = 0L,
+                    id = "f",
+                    presetId = "lt1",
+                    presetLabel = "Name",
+                    pauseAtFrame = false,
+                    pauseDurationMs = 0L,
                 ),
             ),
         )

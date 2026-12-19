@@ -120,7 +120,8 @@ class PresentationTabRecentFilesTest {
         presentationTab { _, _ ->
             waitForIdle()
             assertEquals(
-                1, renderedText().count { it == "Every Week.pdf" },
+                1,
+                renderedText().count { it == "Every Week.pdf" },
                 "the same deck twice in the bar is two chips that do the same thing",
             )
         }

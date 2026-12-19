@@ -162,7 +162,8 @@ internal fun ProfileMergeCard(
             }
             if (note != null) {
                 Text(
-                    stringResource(note), fontSize = AppTheme.typography.captionSmall.fontSize,
+                    stringResource(note),
+                    fontSize = AppTheme.typography.captionSmall.fontSize,
                     color = profilesPalette().faintText,
                 )
             }

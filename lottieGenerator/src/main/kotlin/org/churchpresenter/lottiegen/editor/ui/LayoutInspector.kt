@@ -43,7 +43,8 @@ fun LayoutInspector(state: EditorState) {
     CollapsibleSection(Strings.editorSectionLayout, initiallyExpanded = true) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             NumberField(
-                Strings.editorBlockHeight, layout.blockHeightEm,
+                Strings.editorBlockHeight,
+                layout.blockHeightEm,
                 onCommit = { new -> update { it.copy(blockHeightEm = new) } },
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -147,19 +148,22 @@ private fun SlotEditor(
         )
         if (slot.kind == SlotKind.FIXED) {
             NumberField(
-                Strings.editorWidthEm, slot.widthEm,
+                Strings.editorWidthEm,
+                slot.widthEm,
                 onCommit = { onChange(slot.copy(widthEm = it)) },
                 modifier = Modifier.fillMaxWidth(),
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             NumberField(
-                Strings.editorGapBefore, slot.gapBeforeEm,
+                Strings.editorGapBefore,
+                slot.gapBeforeEm,
                 onCommit = { onChange(slot.copy(gapBeforeEm = it)) },
                 modifier = Modifier.weight(1f),
             )
             NumberField(
-                Strings.editorGapAfter, slot.gapAfterEm,
+                Strings.editorGapAfter,
+                slot.gapAfterEm,
                 onCommit = { onChange(slot.copy(gapAfterEm = it)) },
                 modifier = Modifier.weight(1f),
             )

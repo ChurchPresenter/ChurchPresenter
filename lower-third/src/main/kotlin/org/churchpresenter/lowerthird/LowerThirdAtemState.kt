@@ -174,7 +174,9 @@ internal class LowerThirdAtemState(
                     client.uploadStillEncoded(toSlot, frame, presetName, onProgress = report)
                 } else {
                     client.uploadClipEncoded(
-                        toSlot, reader.frameCount, presetName,
+                        toSlot,
+                        reader.frameCount,
+                        presetName,
                         nextFrame = { reader.nextAtemFrame(rasterW, rasterH) },
                         onProgress = report,
                     )

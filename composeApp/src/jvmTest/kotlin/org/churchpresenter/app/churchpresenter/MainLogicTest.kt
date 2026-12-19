@@ -285,7 +285,9 @@ class MainLogicTest {
     @Test
     fun `a verse reference is resolved through the loaded bible`() {
         val code = liveVerseCode(
-            bookName = "John", chapter = 3, verseNumber = 16,
+            bookName = "John",
+            chapter = 3,
+            verseNumber = 16,
             bookIdByName = { 43 },
             codeReference = { bookId, chapter, verse -> Triple(bookId, chapter, verse) },
         )
@@ -296,7 +298,9 @@ class MainLogicTest {
     fun `a half-filled verse has no reference rather than a wrong one`() {
         // Mid-selection the book can still be empty; resolving that would name the wrong passage.
         val code = liveVerseCode(
-            bookName = "", chapter = 3, verseNumber = 16,
+            bookName = "",
+            chapter = 3,
+            verseNumber = 16,
             bookIdByName = { error("must not be consulted without a book") },
             codeReference = { _, _, _ -> error("must not be consulted") },
         )
@@ -306,7 +310,9 @@ class MainLogicTest {
     @Test
     fun `a book the loaded bible does not know has no reference`() {
         val code = liveVerseCode(
-            bookName = "Some Other Book", chapter = 1, verseNumber = 1,
+            bookName = "Some Other Book",
+            chapter = 1,
+            verseNumber = 1,
             bookIdByName = { null },
             codeReference = { _, _, _ -> error("must not be consulted for an unknown book") },
         )
@@ -1130,7 +1136,10 @@ class MainLogicTest {
         assertEquals(
             2,
             primaryOutputScreenIndex(
-                matchedByBounds = 2, savedDisplay = 0, screenCount = 3, positionalFallback = 1,
+                matchedByBounds = 2,
+                savedDisplay = 0,
+                screenCount = 3,
+                positionalFallback = 1,
             ),
         )
     }
@@ -1140,7 +1149,10 @@ class MainLogicTest {
         assertEquals(
             1,
             primaryOutputScreenIndex(
-                matchedByBounds = null, savedDisplay = 1, screenCount = 3, positionalFallback = 2,
+                matchedByBounds = null,
+                savedDisplay = 1,
+                screenCount = 3,
+                positionalFallback = 2,
             ),
         )
     }
@@ -1151,7 +1163,10 @@ class MainLogicTest {
         assertEquals(
             2,
             primaryOutputScreenIndex(
-                matchedByBounds = null, savedDisplay = 9, screenCount = 3, positionalFallback = 2,
+                matchedByBounds = null,
+                savedDisplay = 9,
+                screenCount = 3,
+                positionalFallback = 2,
             ),
         )
     }
@@ -1160,7 +1175,10 @@ class MainLogicTest {
     fun `an output with nothing usable left opens no window`() {
         assertNull(
             primaryOutputScreenIndex(
-                matchedByBounds = null, savedDisplay = 9, screenCount = 3, positionalFallback = null,
+                matchedByBounds = null,
+                savedDisplay = 9,
+                screenCount = 3,
+                positionalFallback = null,
             ),
         )
     }
@@ -1172,8 +1190,11 @@ class MainLogicTest {
         assertEquals(
             1280 to 800,
             startupWindowSize(
-                isFloating = true, savedWidth = 1280, savedHeight = 800,
-                primaryWidth = 3840, primaryHeight = 2160,
+                isFloating = true,
+                savedWidth = 1280,
+                savedHeight = 800,
+                primaryWidth = 3840,
+                primaryHeight = 2160,
             ),
         )
     }
@@ -1184,8 +1205,11 @@ class MainLogicTest {
         assertEquals(
             3840 to 2160,
             startupWindowSize(
-                isFloating = false, savedWidth = 1280, savedHeight = 800,
-                primaryWidth = 3840, primaryHeight = 2160,
+                isFloating = false,
+                savedWidth = 1280,
+                savedHeight = 800,
+                primaryWidth = 3840,
+                primaryHeight = 2160,
             ),
         )
     }
@@ -1197,8 +1221,11 @@ class MainLogicTest {
         assertEquals(
             1920 to 1080,
             startupWindowSize(
-                isFloating = true, savedWidth = 3840, savedHeight = 2160,
-                primaryWidth = 1920, primaryHeight = 1080,
+                isFloating = true,
+                savedWidth = 3840,
+                savedHeight = 2160,
+                primaryWidth = 1920,
+                primaryHeight = 1080,
             ),
         )
     }
@@ -1210,8 +1237,11 @@ class MainLogicTest {
         assertEquals(
             MIN_MAIN_WINDOW_WIDTH to MIN_MAIN_WINDOW_HEIGHT,
             startupWindowSize(
-                isFloating = true, savedWidth = 20, savedHeight = 10,
-                primaryWidth = 1920, primaryHeight = 1080,
+                isFloating = true,
+                savedWidth = 20,
+                savedHeight = 10,
+                primaryWidth = 1920,
+                primaryHeight = 1080,
             ),
         )
     }
@@ -1223,8 +1253,11 @@ class MainLogicTest {
         assertEquals(
             MIN_MAIN_WINDOW_WIDTH to MIN_MAIN_WINDOW_HEIGHT,
             startupWindowSize(
-                isFloating = true, savedWidth = 100, savedHeight = 100,
-                primaryWidth = 640, primaryHeight = 480,
+                isFloating = true,
+                savedWidth = 100,
+                savedHeight = 100,
+                primaryWidth = 640,
+                primaryHeight = 480,
             ),
         )
     }
@@ -1234,8 +1267,11 @@ class MainLogicTest {
         assertEquals(
             1600 to 900,
             startupWindowSize(
-                isFloating = true, savedWidth = 1600, savedHeight = 900,
-                primaryWidth = 1920, primaryHeight = 1080,
+                isFloating = true,
+                savedWidth = 1600,
+                savedHeight = 900,
+                primaryWidth = 1920,
+                primaryHeight = 1080,
             ),
         )
     }
@@ -1245,7 +1281,11 @@ class MainLogicTest {
         assertEquals(
             120 to 60,
             startupWindowPosition(
-                restoreGeometry = true, savedX = 120, savedY = 60, primaryX = -1920, primaryY = 0,
+                restoreGeometry = true,
+                savedX = 120,
+                savedY = 60,
+                primaryX = -1920,
+                primaryY = 0,
             ),
         )
     }
@@ -1256,7 +1296,11 @@ class MainLogicTest {
         assertEquals(
             -1920 to 0,
             startupWindowPosition(
-                restoreGeometry = false, savedX = 120, savedY = 60, primaryX = -1920, primaryY = 0,
+                restoreGeometry = false,
+                savedX = 120,
+                savedY = 60,
+                primaryX = -1920,
+                primaryY = 0,
             ),
         )
     }

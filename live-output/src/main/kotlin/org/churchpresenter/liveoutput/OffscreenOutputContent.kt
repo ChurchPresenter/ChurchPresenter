@@ -135,8 +135,10 @@ fun OffscreenOutputContent(
                 ) {
                     // Mode-to-mode crossfade, as the real output windows do it.
                     val modeCrossfadeDuration = BrowserSourceVideoRenderer.crossfadeDurationMs(
-                        appSettings.bibleSettings.crossfade, appSettings.bibleSettings.transitionDuration.toInt(),
-                        appSettings.songSettings.crossfade, appSettings.songSettings.transitionDuration.toInt(),
+                        appSettings.bibleSettings.crossfade,
+                        appSettings.bibleSettings.transitionDuration.toInt(),
+                        appSettings.songSettings.crossfade,
+                        appSettings.songSettings.transitionDuration.toInt(),
                     )
                     val screenCrossfadeActive = rememberScreenCrossfadeActive(appSettings, effectiveMode)
                     val modeContent: @Composable (Presenting) -> Unit = { mode ->
@@ -190,8 +192,10 @@ fun OffscreenOutputContent(
 private fun rememberScreenCrossfadeActive(appSettings: AppSettings, effectiveMode: Presenting): Boolean {
     var prevEffectiveMode by remember { mutableStateOf(effectiveMode) }
     val active = BrowserSourceVideoRenderer.isScreenCrossfadeActive(
-        appSettings.bibleSettings.crossfade, appSettings.songSettings.crossfade,
-        effectiveMode, prevEffectiveMode,
+        appSettings.bibleSettings.crossfade,
+        appSettings.songSettings.crossfade,
+        effectiveMode,
+        prevEffectiveMode,
     )
     if (effectiveMode != prevEffectiveMode) prevEffectiveMode = effectiveMode
     return active

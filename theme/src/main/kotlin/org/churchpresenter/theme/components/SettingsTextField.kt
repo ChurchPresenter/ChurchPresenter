@@ -62,10 +62,19 @@ fun SettingsTextField(
     /** The fill of the sunken well behind the text; unspecified is the theme's own well. */
     containerColor: Color = Color.Unspecified,
 ) = SettingsTextFieldBody(
-    FieldValue.Plain(value, onValueChange), modifier, label, isError, supportingText, fillWidth, containerColor,
+    FieldValue.Plain(value, onValueChange),
+    modifier,
+    label,
+    isError,
+    supportingText,
+    fillWidth,
+    containerColor,
     FieldOptions(
         FieldInput(enabled, readOnly, keyboardOptions, keyboardActions, visualTransformation),
-        singleLine, maxLines, placeholder, trailingIcon,
+        singleLine,
+        maxLines,
+        placeholder,
+        trailingIcon,
     ),
 )
 
@@ -87,10 +96,19 @@ fun SettingsTextField(
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     fillWidth: Boolean = false,
 ) = SettingsTextFieldBody(
-    FieldValue.Rich(value, onValueChange), modifier, label, isError, supportingText, fillWidth, Color.Unspecified,
+    FieldValue.Rich(value, onValueChange),
+    modifier,
+    label,
+    isError,
+    supportingText,
+    fillWidth,
+    Color.Unspecified,
     FieldOptions(
         FieldInput(enabled, false, keyboardOptions, KeyboardActions.Default, VisualTransformation.None),
-        singleLine, if (singleLine) 1 else Int.MAX_VALUE, placeholder, null,
+        singleLine,
+        if (singleLine) 1 else Int.MAX_VALUE,
+        placeholder,
+        null,
     ),
 )
 

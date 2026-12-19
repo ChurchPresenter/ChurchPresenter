@@ -27,7 +27,14 @@ import org.churchpresenter.settings.ResolvedMerge
 import org.churchpresenter.settings.TestPattern
 
 private val BARS = listOf(
-    Color.White, Color.Yellow, Color.Cyan, Color.Green, Color.Magenta, Color.Red, Color.Blue, Color.Black,
+    Color.White,
+    Color.Yellow,
+    Color.Cyan,
+    Color.Green,
+    Color.Magenta,
+    Color.Red,
+    Color.Blue,
+    Color.Black,
 )
 private const val GRID_UNITS = 100
 private const val RULER_TEN = 10
@@ -58,7 +65,8 @@ internal fun WallTestCard(merge: ResolvedMerge, output: String) {
     val progress = if (merge.testPattern == TestPattern.MOVING_BAR) {
         val t = rememberInfiniteTransition(label = "wall-test-bar")
         val v by t.animateFloat(
-            0f, 1f,
+            0f,
+            1f,
             infiniteRepeatable(tween(BAR_SECONDS, easing = LinearEasing), RepeatMode.Restart),
             label = "bar",
         )
@@ -96,7 +104,8 @@ private fun DrawScope.movingBar(progress: Float) {
 
 private fun DrawScope.outline(r: DisplayRect, scale: Float, color: Color, width: Float) {
     drawRect(
-        color, Offset(r.x * scale, r.y * scale),
+        color,
+        Offset(r.x * scale, r.y * scale),
         Size(r.width * scale, r.height * scale),
         style = Stroke(width),
     )

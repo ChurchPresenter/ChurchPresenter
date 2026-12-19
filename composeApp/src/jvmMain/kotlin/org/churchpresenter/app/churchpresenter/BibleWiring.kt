@@ -38,8 +38,12 @@ internal fun MainDesktopScope.BibleWiring() {
     // corpus that is built once at start and never rebuilt. engineBibles does not cover it, being
     // file NAMES: move to another folder holding the same names and the set never changes.
     LaunchedEffect(
-        sttConnected, bibleEngineSettings.enabled, bibleEngineSettings.runLocal,
-        bibleEngineSettings.host, bibleEngineSettings.port, engineBibles,
+        sttConnected,
+        bibleEngineSettings.enabled,
+        bibleEngineSettings.runLocal,
+        bibleEngineSettings.host,
+        bibleEngineSettings.port,
+        engineBibles,
         appSettings.bibleSettings.storageDirectory,
     ) {
         if (shouldRunBibleEngine(sttConnected, bibleEngineSettings.enabled, engineBibles)) {

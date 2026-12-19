@@ -180,8 +180,10 @@ internal class WindowsArchiveTrust(
             return false
         }
         val grants = listOf(
-            "*${Sids.SYSTEM}:(OI)(CI)F", "*${Sids.ADMINISTRATORS}:(OI)(CI)F",
-            "*$sid:(OI)(CI)M", "*${Sids.USERS}:(OI)(CI)RX",
+            "*${Sids.SYSTEM}:(OI)(CI)F",
+            "*${Sids.ADMINISTRATORS}:(OI)(CI)F",
+            "*$sid:(OI)(CI)M",
+            "*${Sids.USERS}:(OI)(CI)RX",
         )
         return runCatching {
             val process = ProcessBuilder(icacls + folder.path + "/inheritance:r" + "/grant:r" + grants)

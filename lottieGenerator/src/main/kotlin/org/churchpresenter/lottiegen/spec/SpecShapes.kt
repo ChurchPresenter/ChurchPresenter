@@ -206,7 +206,8 @@ internal class SpecShapes(
         val gradient = fill.gradient ?: return makeFill(color, alpha)
         val flow = layout.flowSign(element.placement)
         return makeGradientFill(
-            color, alpha,
+            color,
+            alpha,
             listOf(layout.em(gradient.startXEm) * flow, layout.em(gradient.startYEm)),
             listOf(layout.em(gradient.endXEm) * flow, layout.em(gradient.endYEm)),
         )

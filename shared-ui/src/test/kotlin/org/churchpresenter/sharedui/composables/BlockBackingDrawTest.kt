@@ -59,7 +59,11 @@ class BlockBackingDrawTest {
         val image = draw(
             Rect(50f, 50f, 51f, 51f),
             TextBackdrop(
-                border = true, borderColor = red, borderOpacity = 100, borderWidth = 40, borderPadding = -20,
+                border = true,
+                borderColor = red,
+                borderOpacity = 100,
+                borderWidth = 40,
+                borderPadding = -20,
             ),
         )
         assertEquals(0f, image.at(50, 50).alpha)

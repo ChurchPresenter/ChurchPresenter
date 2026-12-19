@@ -254,16 +254,20 @@ fun soakChart(samples: List<SoakSample>, budgetMs: Double): String {
         append("<rect width='100%' height='100%' fill='white'/>")
         append(
             panel(
-                MARGIN, "Memory, MB",
+                MARGIN,
+                "Memory, MB",
                 listOf("heap after GC" to samples.map { it.heapMb }, "resident" to samples.map { it.rssMb }),
-                listOf("#2b6cb0", "#805ad5"), null,
+                listOf("#2b6cb0", "#805ad5"),
+                null,
             ),
         )
         append(
             panel(
-                MARGIN + PANEL_HEIGHT + GAP, "Frame time, ms",
+                MARGIN + PANEL_HEIGHT + GAP,
+                "Frame time, ms",
                 listOf("p99" to samples.map { it.p99Ms }, "worst" to samples.map { it.maxMs }),
-                listOf("#2f855a", "#dd6b20"), budgetMs,
+                listOf("#2f855a", "#dd6b20"),
+                budgetMs,
             ),
         )
         append("<text x='$MARGIN' y='${height - 12}' font-size='12'>minutes 0 to ${fmt(lastMinute)}</text>")

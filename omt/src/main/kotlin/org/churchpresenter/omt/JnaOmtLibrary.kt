@@ -346,8 +346,14 @@ class JnaOmtLibrary internal constructor(private val lib: OmtLibC) : OmtLibrary 
             ?.takeIf { tag == wantedTag && native.CompressedLength > 0 }
             ?.getByteArray(0, native.CompressedLength)
         return OmtCompressedFrame(
-            tag, data, native.Width, native.Height, native.Flags, native.ColorSpace,
-            native.FrameRateN, native.FrameRateD,
+            tag,
+            data,
+            native.Width,
+            native.Height,
+            native.Flags,
+            native.ColorSpace,
+            native.FrameRateN,
+            native.FrameRateD,
         )
     }
 

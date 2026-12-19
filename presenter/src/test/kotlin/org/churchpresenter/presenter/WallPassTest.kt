@@ -32,7 +32,9 @@ import kotlin.test.assertTrue
 class WallPassTest {
 
     private fun spec(c: TileCorrection, x: Int = 0, trailing: EdgeBlend = EdgeBlend()) = WallTileSpec(
-        DisplayRect(x, 0, 100, 100), DisplayRect(x, 0, 100, 100), TileDraw(c, true, trailingX = trailing),
+        DisplayRect(x, 0, 100, 100),
+        DisplayRect(x, 0, 100, 100),
+        TileDraw(c, true, trailingX = trailing),
     )
 
     @Test
@@ -62,7 +64,8 @@ class WallPassTest {
             blank = true,
             mask = TileMask(
                 listOf(UnitPoint(0f, 0f), UnitPoint(1f, 0f), UnitPoint(1f, 1f)),
-                featherPx = 6, invert = true,
+                featherPx = 6,
+                invert = true,
             ),
         )
         val d = WallPassData(listOf(spec(c, trailing = EdgeBlend(8))), scale = 2f, lutSize = 17)
@@ -134,7 +137,8 @@ class WallPassTest {
         val whole = DisplayRect(0, 0, 100, 100)
         val left = WallTileSpec(whole, whole, TileDraw(TileCorrection(), true, trailingX = blend))
         val right = WallTileSpec(
-            DisplayRect(100, 0, 100, 100), DisplayRect(90, 0, 100, 100),
+            DisplayRect(100, 0, 100, 100),
+            DisplayRect(90, 0, 100, 100),
             TileDraw(TileCorrection(blendX = blend), true),
         )
         val b = render(listOf(left, right), 200, 100) { clear(Color.WHITE) }
@@ -175,10 +179,14 @@ class WallPassTest {
     fun `a surface draws the tiles it is given, the whole desktop for the window's host`() {
         val draw = TileDraw(TileCorrection(rotation = 90), true)
         val merge = ResolvedMerge(
-            "p", MergeKind.REAL_DISPLAY, 200, 100,
+            "p",
+            MergeKind.REAL_DISPLAY,
+            200,
+            100,
             tiles = mapOf("a" to DisplayRect(0, 0, 100, 100), "b" to DisplayRect(100, 0, 100, 100)),
             desktop = DisplayRect(0, 0, 200, 100),
-            draws = mapOf("a" to draw, "b" to draw), windowHost = "a",
+            draws = mapOf("a" to draw, "b" to draw),
+            windowHost = "a",
         )
         assertEquals(2, wallSpecs(merge, "a", wholeDesktop = true).size)
         assertEquals(1, wallSpecs(merge, "a", wholeDesktop = false).size)

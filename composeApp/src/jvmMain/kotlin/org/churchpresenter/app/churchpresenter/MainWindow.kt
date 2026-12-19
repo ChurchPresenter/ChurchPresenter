@@ -162,13 +162,17 @@ internal fun AppRootState.AppWindows(
     val isFloating = savedPlacement == WindowPlacement.Floating
     val (startX, startY) = startupWindowPosition(
         restoreGeometry = shouldRestoreWindowGeometry(isFloating, appSettings.windowX),
-        savedX = appSettings.windowX, savedY = appSettings.windowY,
-        primaryX = primaryBounds.x, primaryY = primaryBounds.y,
+        savedX = appSettings.windowX,
+        savedY = appSettings.windowY,
+        primaryX = primaryBounds.x,
+        primaryY = primaryBounds.y,
     )
     val (startWidth, startHeight) = startupWindowSize(
         isFloating = isFloating,
-        savedWidth = appSettings.windowWidth, savedHeight = appSettings.windowHeight,
-        primaryWidth = primaryBounds.width, primaryHeight = primaryBounds.height,
+        savedWidth = appSettings.windowWidth,
+        savedHeight = appSettings.windowHeight,
+        primaryWidth = primaryBounds.width,
+        primaryHeight = primaryBounds.height,
     )
     val state = rememberWindowState(
         placement = savedPlacement,

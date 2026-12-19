@@ -432,7 +432,9 @@ class RemoteCommandEffectsTest {
         emit(
             flows.selectVerse,
             SelectBibleVerseRequest(
-                bookName = "John", chapter = 3, verseNumber = 16,
+                bookName = "John",
+                chapter = 3,
+                verseNumber = 16,
                 verseText = "For God so loved the world",
             ),
         )
@@ -450,8 +452,11 @@ class RemoteCommandEffectsTest {
         emit(
             flows.selectVerse,
             SelectBibleVerseRequest(
-                bookName = "John", chapter = 3, verseNumber = 16,
-                verseText = "…", verseRange = "16-18",
+                bookName = "John",
+                chapter = 3,
+                verseNumber = 16,
+                verseText = "…",
+                verseRange = "16-18",
             ),
         )
 
@@ -493,7 +498,11 @@ class RemoteCommandEffectsTest {
         val flows = Flows()
         effects(flows)
         val item = ScheduleItem.PresentationItem(
-            id = "1", filePath = "/decks/sermon.pptx", fileName = "sermon.pptx", slideCount = 3, fileType = "pptx",
+            id = "1",
+            filePath = "/decks/sermon.pptx",
+            fileName = "sermon.pptx",
+            slideCount = 3,
+            fileType = "pptx",
         )
 
         emit(flows.selectPresentation, item)
@@ -513,7 +522,10 @@ class RemoteCommandEffectsTest {
         val flows = Flows()
         effects(flows)
         val item = ScheduleItem.MediaItem(
-            id = "1", mediaUrl = "/clips/welcome.mp4", mediaTitle = "welcome", mediaType = "local",
+            id = "1",
+            mediaUrl = "/clips/welcome.mp4",
+            mediaTitle = "welcome",
+            mediaType = "local",
         )
 
         emit(flows.selectMedia, item)

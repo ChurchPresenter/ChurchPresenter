@@ -34,7 +34,9 @@ internal fun BandSection(viewModel: BibleLottieGenViewModel, pickImage: (suspend
             Caption(Strings.bandColors, Modifier.weight(1f))
             Text(
                 cfg.roles().joinToString(" · ") { roleLabel(it) },
-                fontSize = AppTheme.typography.micro.fontSize, color = Tokens.HintText, maxLines = 1,
+                fontSize = AppTheme.typography.micro.fontSize,
+                color = Tokens.HintText,
+                maxLines = 1,
             )
         }
         cfg.roles().forEach { role -> ColorRoleRow(viewModel, role, pickImage) }
@@ -44,7 +46,9 @@ internal fun BandSection(viewModel: BibleLottieGenViewModel, pickImage: (suspend
     if (cfg.borderThickness > 0) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HexAlphaField(
-                Strings.bandBorderColor, cfg.borderColor, cfg.borderAlpha,
+                Strings.bandBorderColor,
+                cfg.borderColor,
+                cfg.borderAlpha,
                 onChange = { c, a -> viewModel.updateConfig { it.copy(borderColor = c, borderAlpha = a) } },
                 modifier = Modifier.weight(1f),
             )
@@ -58,7 +62,9 @@ internal fun BandSection(viewModel: BibleLottieGenViewModel, pickImage: (suspend
             if (cfg.bandStyle.usesGradient) {
                 add(
                     GridSlider(
-                        Strings.bandGradientPosition, cfg.gradientPosition, MAX_ALPHA_PCT,
+                        Strings.bandGradientPosition,
+                        cfg.gradientPosition,
+                        MAX_ALPHA_PCT,
                         unit = Strings.bandUnitPercent,
                     ) { v -> viewModel.updateConfig { it.copy(gradientPosition = v) } },
                 )

@@ -115,8 +115,10 @@ internal fun ColumnScope.BibleSearchResults(
                                 .hoverable(hover)
                                 .initialPassClickable { onResultChosen(result) }
                                 .padding(
-                                    start = rowPad(12.dp), top = rowPad(8.dp),
-                                    end = rowPad(10.dp), bottom = rowPad(8.dp),
+                                    start = rowPad(12.dp),
+                                    top = rowPad(8.dp),
+                                    end = rowPad(10.dp),
+                                    bottom = rowPad(8.dp),
                                 ),
                         ) {
                             SearchResultText(result, query, italicBrackets, showMatchOnly)

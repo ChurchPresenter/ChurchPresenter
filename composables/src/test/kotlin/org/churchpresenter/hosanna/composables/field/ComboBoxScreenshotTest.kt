@@ -25,14 +25,21 @@ class ComboBoxScreenshotTest {
     @Test
     fun rest() = hosannaComponent(section, "rest") {
         ComboBox(
-            "All languages", languages, {}, labels, Modifier.width(260.dp), label = "Language",
-            leadingIcon = testIcon(), onClear = {},
+            "All languages",
+            languages,
+            {},
+            labels,
+            Modifier.width(260.dp),
+            label = "Language",
+            leadingIcon = testIcon(),
+            onClear = {},
         )
     }
 
     @Test
     fun open() = hosannaPopup(
-        section, "open",
+        section,
+        "open",
         drive = { onNodeWithContentDescription("Show list").performClick() },
     ) {
         Box(Modifier.size(300.dp, 420.dp)) {

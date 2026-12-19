@@ -28,13 +28,20 @@ class ToggleMenuScreenshotTest {
                 val file = MaterialTheme.semantic.success
                 ToggleMenuItem("New Schedule", true, {}, icon = painterResource(Res.drawable.ic_add), accent = file)
                 ToggleMenuItem(
-                    "Open Schedule", false, {}, icon = painterResource(Res.drawable.ic_folder), accent = file,
+                    "Open Schedule",
+                    false,
+                    {},
+                    icon = painterResource(Res.drawable.ic_folder),
+                    accent = file,
                 )
                 ToggleMenuItem("Save Schedule", true, {}, icon = painterResource(Res.drawable.ic_save), accent = file)
                 ContextMenuDivider()
                 ToggleMenuItem(
-                    "Clear Schedule", true, {},
-                    icon = painterResource(Res.drawable.ic_delete), accent = MaterialTheme.colorScheme.error,
+                    "Clear Schedule",
+                    true,
+                    {},
+                    icon = painterResource(Res.drawable.ic_delete),
+                    accent = MaterialTheme.colorScheme.error,
                 )
             }
         }
@@ -60,7 +67,12 @@ class ToggleMenuScreenshotTest {
                 val accent = MaterialTheme.semantic.contentBible
                 ToggleMenuItem("Number", true, {}, icon = painterResource(Res.drawable.ic_add), accent = accent)
                 ToggleMenuItem(
-                    "Title", true, {}, icon = painterResource(Res.drawable.ic_save), accent = accent, locked = true,
+                    "Title",
+                    true,
+                    {},
+                    icon = painterResource(Res.drawable.ic_save),
+                    accent = accent,
+                    locked = true,
                 )
                 ToggleMenuItem("Author", false, {}, icon = painterResource(Res.drawable.ic_folder), accent = accent)
             }

@@ -137,7 +137,8 @@ class SourcePropertiesDeviceListingTest {
     @Test
     fun `a fractional v4l2 frame rate is truncated to whole frames`() {
         assertEquals(
-            29, parseV4l2Formats("Raw: 1920x1080 (29.97 fps)").single().fps,
+            29,
+            parseV4l2Formats("Raw: 1920x1080 (29.97 fps)").single().fps,
             "29.97 is stored as 29 — the encoded value has no room for a fraction",
         )
     }
@@ -145,7 +146,8 @@ class SourcePropertiesDeviceListingTest {
     @Test
     fun `numbers too small to be a resolution are not read as one`() {
         assertEquals(
-            emptyList(), parseV4l2Formats("Raw: 16x9 aspect"),
+            emptyList(),
+            parseV4l2Formats("Raw: 16x9 aspect"),
             "the pattern needs at least three digits a side, so an aspect ratio cannot match",
         )
     }
@@ -188,7 +190,8 @@ class SourcePropertiesDeviceListingTest {
     @Test
     fun `a v4l2-ctl size with no rates beneath it contributes nothing`() {
         assertEquals(
-            emptyList(), parseV4l2CtlFormats("	Size: Discrete 1920x1080"),
+            emptyList(),
+            parseV4l2CtlFormats("	Size: Discrete 1920x1080"),
             "a size alone cannot be opened — the rate is what completes it",
         )
     }
@@ -214,7 +217,8 @@ class SourcePropertiesDeviceListingTest {
 
         assertEquals(listOf(1920, 1280), formats.map { it.width })
         assertEquals(
-            listOf(60, 30), formats.map { it.fps },
+            listOf(60, 30),
+            formats.map { it.fps },
             "each mode runs at the top of the range ffmpeg printed for it",
         )
     }
@@ -271,7 +275,8 @@ class SourcePropertiesDeviceListingTest {
         )
 
         assertEquals(
-            listOf("Integrated Webcam"), devices.map { it.name },
+            listOf("Integrated Webcam"),
+            devices.map { it.name },
             "names under the audio header must not be offered as cameras",
         )
     }
@@ -284,7 +289,8 @@ class SourcePropertiesDeviceListingTest {
         )
 
         assertEquals(
-            listOf("Integrated Webcam"), devices.map { it.name },
+            listOf("Integrated Webcam"),
+            devices.map { it.name },
             "a PnP friendly name is not a DirectShow filter name — ffmpeg enumerates every filter " +
                 "it can open, so a device missing from its listing cannot be opened by name, and " +
                 "offering it produces \"could not find video device\" reported as an unplugged camera",
@@ -299,7 +305,8 @@ class SourcePropertiesDeviceListingTest {
         )
 
         assertEquals(
-            listOf("Integrated Webcam", "Surface Camera Front"), devices.map { it.name },
+            listOf("Integrated Webcam", "Surface Camera Front"),
+            devices.map { it.name },
             "which in practice means ffmpeg is not installed: the names are unopenable either way, " +
                 "and exist so the operator sees their camera beside the hint saying what to install",
         )
@@ -310,7 +317,8 @@ class SourcePropertiesDeviceListingTest {
         val devices = parseWindowsCameras(dshowOutput = "", pnpOutput = "Surface Camera Front")
 
         assertEquals(
-            listOf("dshow://:dshow-vdev=Surface Camera Front"), devices.map { it.path },
+            listOf("dshow://:dshow-vdev=Surface Camera Front"),
+            devices.map { it.path },
             "the fallback changes which names are offered, not the shape of the path they carry",
         )
     }
@@ -320,7 +328,8 @@ class SourcePropertiesDeviceListingTest {
         val devices = parseWindowsCameras("\"Integrated Webcam\" (video)", "INTEGRATED WEBCAM")
 
         assertEquals(
-            listOf("Integrated Webcam"), devices.map { it.name },
+            listOf("Integrated Webcam"),
+            devices.map { it.name },
             "ffmpeg's spelling is the one that must be kept, and here it wins by being the only " +
                 "listing consulted at all",
         )
@@ -331,7 +340,8 @@ class SourcePropertiesDeviceListingTest {
         val devices = parseWindowsCameras("", "Surface Camera Front\nSURFACE CAMERA FRONT")
 
         assertEquals(
-            listOf("Surface Camera Front"), devices.map { it.name },
+            listOf("Surface Camera Front"),
+            devices.map { it.name },
             "dedupe is case-insensitive on the fallback path too",
         )
     }
@@ -368,7 +378,8 @@ class SourcePropertiesDeviceListingTest {
 
         assertEquals(listOf("FaceTime HD Camera", "Studio Display Camera"), devices.map { it.name })
         assertEquals(
-            listOf("avfoundation://0", "avfoundation://1"), devices.map { it.path },
+            listOf("avfoundation://0", "avfoundation://1"),
+            devices.map { it.path },
             "with no ffmpeg there is no index to read, and no capture either — these entries exist " +
                 "so the operator sees their camera named beside the hint telling them to install it",
         )
@@ -392,7 +403,8 @@ class SourcePropertiesDeviceListingTest {
         )
 
         assertEquals(
-            "avfoundation://2", devices.single { it.name == "USB3 Video" }.path,
+            "avfoundation://2",
+            devices.single { it.name == "USB3 Video" }.path,
             "numbering the card by its position in system_profiler would address it as 0, " +
                 "which is a virtual camera nobody is feeding — that is issue #431",
         )
@@ -440,7 +452,8 @@ class SourcePropertiesDeviceListingTest {
 
         assertEquals(listOf("FaceTime HD Camera", "OBS Virtual Camera"), devices.map { it.name })
         assertEquals(
-            listOf("avfoundation://0", "avfoundation://1"), devices.map { it.path },
+            listOf("avfoundation://0", "avfoundation://1"),
+            devices.map { it.path },
             "this listing prints no index, so position within it is the address — " +
                 "counting on from system_profiler's total would offset every device",
         )
@@ -460,7 +473,8 @@ class SourcePropertiesDeviceListingTest {
         )
 
         assertEquals(
-            listOf("FaceTime HD Camera", "OBS Virtual Camera"), devices.map { it.name },
+            listOf("FaceTime HD Camera", "OBS Virtual Camera"),
+            devices.map { it.name },
             "devices under the audio header must not be offered as cameras",
         )
         assertEquals(listOf("avfoundation://0", "avfoundation://1"), devices.map { it.path })
@@ -488,7 +502,8 @@ class SourcePropertiesDeviceListingTest {
         )
 
         assertEquals(
-            listOf("FaceTime HD Camera"), devices.map { it.name },
+            listOf("FaceTime HD Camera"),
+            devices.map { it.name },
             "ffmpeg lists everything AVFoundation will open, so a name it omits has no address " +
                 "and could only be offered with an invented one",
         )
@@ -512,7 +527,8 @@ class SourcePropertiesDeviceListingTest {
         val devices = listLinuxCameras(dev, sys)
 
         assertEquals(
-            listOf("Integrated Camera", "video1"), devices.map { it.name },
+            listOf("Integrated Camera", "video1"),
+            devices.map { it.name },
             "only video* nodes count; one is named by the kernel, the other falls back to its node",
         )
         assertEquals("Integrated Camera (video0)", devices.first().displayName)

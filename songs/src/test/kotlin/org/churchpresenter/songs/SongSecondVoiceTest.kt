@@ -317,8 +317,14 @@ class SongSecondVoiceTest {
         title = "Grace",
         songbook = "Hymnal",
         lyrics = listOf(
-            "[Verse 1]", "Amazing grace", "2>That saved", "I once was lost",
-            "[Verse 2]", "One", "[voice: 2]", "Two",
+            "[Verse 1]",
+            "Amazing grace",
+            "2>That saved",
+            "I once was lost",
+            "[Verse 2]",
+            "One",
+            "[voice: 2]",
+            "Two",
         ),
         textOverrides = SongTextOverrides(sizePercent = 120),
     )

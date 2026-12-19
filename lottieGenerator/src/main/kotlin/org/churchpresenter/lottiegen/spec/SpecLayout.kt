@@ -61,13 +61,25 @@ class SpecLayoutContext(private val spec: StyleSpec, private val cfg: LottieGenC
     // All three fields are always measured — hiding a line must not shrink the block
     // (classic-style behavior, see Style1Bar).
     val nameMeasured = TextMeasurer.measure(
-        cfg.nameText, cfg.fontFamily, nameSizePx.toFloat(), cfg.nameWeight, cfg.nameTransform,
+        cfg.nameText,
+        cfg.fontFamily,
+        nameSizePx.toFloat(),
+        cfg.nameWeight,
+        cfg.nameTransform,
     )
     val infoMeasured = TextMeasurer.measure(
-        cfg.infoText, cfg.fontFamily, infoSizePx.toFloat(), cfg.infoWeight, cfg.infoTransform,
+        cfg.infoText,
+        cfg.fontFamily,
+        infoSizePx.toFloat(),
+        cfg.infoWeight,
+        cfg.infoTransform,
     )
     val detailMeasured = TextMeasurer.measure(
-        cfg.detailText, cfg.fontFamily, detailSizePx.toFloat(), cfg.detailWeight, cfg.detailTransform,
+        cfg.detailText,
+        cfg.fontFamily,
+        detailSizePx.toFloat(),
+        cfg.detailWeight,
+        cfg.detailTransform,
     )
 
     private val marginHPx = remToPx(cfg.marginH.toDouble(), baseSize)

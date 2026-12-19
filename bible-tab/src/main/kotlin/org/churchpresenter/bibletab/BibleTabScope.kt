@@ -247,7 +247,9 @@ internal class BibleTabScope(
             viewModel.logGoLiveCorrection(viewModel.selectedBookIndex.value, primaryVerse.chapter, verseStart)
 
             viewModel.canonicalRefForDisplay(
-                viewModel.selectedBookIndex.value, primaryVerse.chapter, verseStart,
+                viewModel.selectedBookIndex.value,
+                primaryVerse.chapter,
+                verseStart,
             )?.let { (book, chapter, verse) ->
                 if (verse != null) {
                     verseSequenceLog?.recordGoLive(book, chapter, verse)
@@ -325,7 +327,9 @@ internal class BibleTabScope(
                 return true
             }
             val nextVerseNum = nextLiveVerseNumber(
-                liveChapterVerses, refVerse, moveUp = movingUp,
+                liveChapterVerses,
+                refVerse,
+                moveUp = movingUp,
             )
             if (nextVerseNum != null) {
                 viewModel.publishLandingPage(liveVerseText(nextVerseNum), fromBehind = movingUp)

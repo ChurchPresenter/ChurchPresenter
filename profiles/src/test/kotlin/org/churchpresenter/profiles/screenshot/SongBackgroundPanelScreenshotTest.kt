@@ -193,7 +193,11 @@ class SongBackgroundPanelScreenshotTest {
 
         val NAVY = SongBackground(type = SongBackgroundType.COLOR, color = "#0d1b2a", dim = 25, blur = 3)
         val DUSK = SongBackground(
-            type = SongBackgroundType.GRADIENT, color = "#131a3a", colorEnd = "#3a2352", dim = 45, blur = 6,
+            type = SongBackgroundType.GRADIENT,
+            color = "#131a3a",
+            colorEnd = "#3a2352",
+            dim = 45,
+            blur = 6,
         )
         val BAND = SongBackground(type = SongBackgroundType.COLOR, color = "#2a1130", dim = 65)
     }

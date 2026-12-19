@@ -45,7 +45,12 @@ class EngineAdditionsTest {
         builder.setDuration(1, 1, 1)
         val matte = builder.addShapeLayer("M", buildJsonArray { }, LottieBuilder.defaultTransform(), td = 1)
         builder.addShapeLayer(
-            "S", buildJsonArray { }, LottieBuilder.defaultTransform(), tt = 1, tp = matte, hidden = true,
+            "S",
+            buildJsonArray { },
+            LottieBuilder.defaultTransform(),
+            tt = 1,
+            tp = matte,
+            hidden = true,
         )
         builder.addImageLayer("I", "a", LottieBuilder.defaultTransform(), tt = 1, tp = matte)
         builder.addTextLayer("T", makeTextData(run()), LottieBuilder.defaultTransform())

@@ -139,12 +139,16 @@ private fun STTPresenterContent(
     val transcriptInk = CaptionInk(textColor, highlights, spaceTrackingEm)
     val translationInk = CaptionInk(translationColor, highlights, spaceTrackingEm)
     val transcriptSide = CaptionSide(
-        keptTranscription, inProgressText.takeIf { sttSettings.showInProgress && !ticker }, transcriptInk,
+        keptTranscription,
+        inProgressText.takeIf { sttSettings.showInProgress && !ticker },
+        transcriptInk,
         sttSettings.transcriptAllCaps,
     )
     val translationSide = CaptionSide(
-        keptTranslation, inProgressTranslation.takeIf { sttSettings.showTranslationInProgress && !ticker },
-        translationInk, sttSettings.translationAllCaps,
+        keptTranslation,
+        inProgressTranslation.takeIf { sttSettings.showTranslationInProgress && !ticker },
+        translationInk,
+        sttSettings.translationAllCaps,
     )
     val transcriptionText = shownCaption(transcript, transcriptSide, reading, sttSettings.maxSegments, ticker)
     val translationText = shownCaption(translation, translationSide, reading, sttSettings.maxSegments, ticker)
@@ -450,7 +454,10 @@ internal fun captionText(side: CaptionSide, flashWords: Int, reading: CaptionRea
     withReadingAids(
         buildDisplayText(
             captionBody(side.segments, side.inProgress, reading, side.allCaps),
-            side.segments.isNotEmpty(), reading, side.ink,
+            side.segments.isNotEmpty(),
+            reading,
+            side.ink,
         ),
-        flashWords, reading,
+        flashWords,
+        reading,
     )

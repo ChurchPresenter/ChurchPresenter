@@ -89,8 +89,10 @@ internal class WallPassData(specs: List<WallTileSpec>, scale: Float, val lutSize
         }
         meshInfo.set(
             i,
-            mesh?.columns?.toFloat() ?: 0f, mesh?.rows?.toFloat() ?: 0f,
-            if (mesh != null) 1f else 0f, if (c.blank) 1f else 0f,
+            mesh?.columns?.toFloat() ?: 0f,
+            mesh?.rows?.toFloat() ?: 0f,
+            if (mesh != null) 1f else 0f,
+            if (c.blank) 1f else 0f,
         )
         mesh?.nodes?.forEachIndexed { n, node ->
             val slot = (n / mesh.columns) * MESH_STRIDE + n % mesh.columns
@@ -104,8 +106,10 @@ internal class WallPassData(specs: List<WallTileSpec>, scale: Float, val lutSize
         val d = spec.draw
         edgePx.set(
             i,
-            c.blendX.overlapPx * scale, d.trailingX.overlapPx * scale,
-            c.blendY.overlapPx * scale, d.trailingY.overlapPx * scale,
+            c.blendX.overlapPx * scale,
+            d.trailingX.overlapPx * scale,
+            c.blendY.overlapPx * scale,
+            d.trailingY.overlapPx * scale,
         )
         edgeParams(edgeH, i, c.blendX.takeIf { it.isActive } ?: d.trailingX)
         edgeParams(edgeV, i, c.blendY.takeIf { it.isActive } ?: d.trailingY)

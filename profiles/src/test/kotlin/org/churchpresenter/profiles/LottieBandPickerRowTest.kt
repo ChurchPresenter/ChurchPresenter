@@ -28,7 +28,10 @@ class LottieBandPickerRowTest {
                 setContent {
                     MaterialTheme {
                         LottieBandPickerRow(
-                            path = path, onPathChange = { path = it }, templatesDir = folder, onGenerate = null,
+                            path = path,
+                            onPathChange = { path = it },
+                            templatesDir = folder,
+                            onGenerate = null,
                         )
                     }
                 }
@@ -50,7 +53,9 @@ class LottieBandPickerRowTest {
                 setContent {
                     MaterialTheme {
                         LottieBandPickerRow(
-                            path = path, onPathChange = { path = it }, templatesDir = folder,
+                            path = path,
+                            onPathChange = { path = it },
+                            templatesDir = folder,
                             onGenerate = { generated++ },
                         )
                     }

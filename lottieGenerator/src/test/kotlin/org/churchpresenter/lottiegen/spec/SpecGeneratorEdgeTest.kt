@@ -15,7 +15,8 @@ class SpecGeneratorEdgeTest {
 
     private fun render(vararg elements: ElementSpec, cfg: LottieGenConfig = LottieGenConfig()): String =
         LottieGenerator.generate(
-            cfg, SpecStyleGenerator(StyleSpec(id = "90", name = "Edge", elements = elements.toList())),
+            cfg,
+            SpecStyleGenerator(StyleSpec(id = "90", name = "Edge", elements = elements.toList())),
         )
             .toString()
 
@@ -47,7 +48,10 @@ class SpecGeneratorEdgeTest {
             listOf(SpecKeyframe(0.0, emptyList()), SpecKeyframe(100.0, listOf(1.0))),
         )
         val text = TextElement(
-            "t", "Name", field = TextFieldRef.NAME, maskReveal = MaskRevealSpec(tracks = listOf(slide)),
+            "t",
+            "Name",
+            field = TextFieldRef.NAME,
+            maskReveal = MaskRevealSpec(tracks = listOf(slide)),
         )
         val still = text.copy(maskReveal = MaskRevealSpec())
         assertTrue(render(text) != render(still))
@@ -59,7 +63,14 @@ class SpecGeneratorEdgeTest {
         val builder = LottieBuilder(w = 100, h = 100)
         builder.addTextLayer("plain", buildJsonObject {}, buildJsonObject {})
         builder.addTextLayer(
-            "all", buildJsonObject {}, buildJsonObject {}, td = 1, tt = 1, parent = 1, tp = 1, hidden = true,
+            "all",
+            buildJsonObject {},
+            buildJsonObject {},
+            td = 1,
+            tt = 1,
+            parent = 1,
+            tp = 1,
+            hidden = true,
         )
         val layers = builder.toJson()["layers"] as JsonArray
         val all = layers.map { it as JsonObject }.first { (it["nm"] as JsonPrimitive).content == "all" }

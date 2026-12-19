@@ -30,7 +30,9 @@ import kotlin.test.assertTrue
 class PresenterModeBackgroundOverrideTest {
 
     private val verse = SelectedVerse(
-        bookName = "John", chapter = 3, verseNumber = 16,
+        bookName = "John",
+        chapter = 3,
+        verseNumber = 16,
         verseText = "For God so loved the world",
     )
 

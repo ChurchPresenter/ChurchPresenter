@@ -78,8 +78,11 @@ object PresentationLoader {
                         slideWidthPt = meta.pageWidthPt,
                         slideHeightPt = meta.pageHeightPt,
                         slides = staticSlides(
-                            meta.pageCount, meta.pageWidthPt, meta.pageHeightPt,
-                            notes = emptyList(), fidelity = Fidelity.NATIVE,
+                            meta.pageCount,
+                            meta.pageWidthPt,
+                            meta.pageHeightPt,
+                            notes = emptyList(),
+                            fidelity = Fidelity.NATIVE,
                         ),
                         source = DeckSource.Pdf(file),
                     ),
@@ -242,13 +245,17 @@ object PresentationLoader {
                 slideWidthPt = 720.0,
                 slideHeightPt = 405.0,
                 slides = staticSlides(
-                    analysis.orderedThumbnailEntries.size, FALLBACK_SLIDE_W_PT, FALLBACK_SLIDE_H_PT,
+                    analysis.orderedThumbnailEntries.size,
+                    FALLBACK_SLIDE_W_PT,
+                    FALLBACK_SLIDE_H_PT,
                     notes = analysis.notes,
                     fidelity = Fidelity.STATIC_FALLBACK,
                 ),
                 warnings = warnings,
                 source = DeckSource.KeynoteStatic(
-                    file, KeynoteStaticStrategy.THUMBNAILS, analysis.orderedThumbnailEntries,
+                    file,
+                    KeynoteStaticStrategy.THUMBNAILS,
+                    analysis.orderedThumbnailEntries,
                 ),
             ),
         )
@@ -280,7 +287,8 @@ object PresentationLoader {
                     slideHeightPt = meta.metadata.pageHeightPt,
                     slides = staticSlides(
                         meta.metadata.pageCount,
-                        meta.metadata.pageWidthPt, meta.metadata.pageHeightPt,
+                        meta.metadata.pageWidthPt,
+                        meta.metadata.pageHeightPt,
                         notes = analysis.notes,
                         fidelity = Fidelity.STATIC_FALLBACK,
                     ),

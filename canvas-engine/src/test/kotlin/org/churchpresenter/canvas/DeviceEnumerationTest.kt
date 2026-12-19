@@ -43,7 +43,8 @@ class DeviceEnumerationTest {
         cameraDevicesFor("windows 11", runner::run)
 
         assertEquals(
-            listOf("ffmpeg", "powershell"), runner.programs,
+            listOf("ffmpeg", "powershell"),
+            runner.programs,
             "the PnP query is the fallback, and an empty ffmpeg listing is what calls for it",
         )
     }
@@ -77,7 +78,8 @@ class DeviceEnumerationTest {
 
         assertEquals(listOf("ffmpeg", "powershell"), runner.programs)
         assertEquals(
-            listOf("Surface Camera Front"), devices.map { it.name },
+            listOf("Surface Camera Front"),
+            devices.map { it.name },
             "the operator still sees their camera named, beside the hint saying to install ffmpeg",
         )
     }
@@ -89,7 +91,8 @@ class DeviceEnumerationTest {
         cameraDevicesFor("windows 11", runner::run)
 
         assertEquals(
-            listOf(10L, 15L), runner.timeouts,
+            listOf(10L, 15L),
+            runner.timeouts,
             "both used to wait forever, so a DirectShow filter or a slow WMI query hung the caller",
         )
     }
@@ -134,7 +137,8 @@ class DeviceEnumerationTest {
 
         assertEquals(0, facts.ffmpegListedCount)
         assertEquals(
-            0, facts.fallbackListedCount,
+            0,
+            facts.fallbackListedCount,
             "a machine with no camera must be distinguishable from one whose cameras cannot be opened",
         )
     }
@@ -186,7 +190,8 @@ class DeviceEnumerationTest {
         val runner = FakeCommandRunner.alwaysReturning("")
 
         assertEquals(
-            false, enumerateCameras("windows 11", runner::run).facts.ffmpegAvailable,
+            false,
+            enumerateCameras("windows 11", runner::run).facts.ffmpegAvailable,
             "that is the impure caller's to fill in, which is what keeps this function drivable from a fake",
         )
     }

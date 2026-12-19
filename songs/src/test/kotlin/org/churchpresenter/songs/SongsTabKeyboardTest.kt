@@ -454,8 +454,10 @@ class SongsTabKeyboardTest {
         val cleared = ShortcutMap.from(
             KeyboardShortcutSettings(
                 overrides = listOf(
-                    ShortcutAction.SONGS_PREVIOUS, ShortcutAction.SONGS_NEXT,
-                    ShortcutAction.SONGS_PREVIOUS_SECTION, ShortcutAction.SONGS_NEXT_SECTION,
+                    ShortcutAction.SONGS_PREVIOUS,
+                    ShortcutAction.SONGS_NEXT,
+                    ShortcutAction.SONGS_PREVIOUS_SECTION,
+                    ShortcutAction.SONGS_NEXT_SECTION,
                 ).associate { it.name to emptyList<KeyChord>() },
             ),
         )

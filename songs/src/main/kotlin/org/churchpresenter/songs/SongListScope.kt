@@ -90,7 +90,9 @@ internal class SongListScope(
     // NOTE: operates on visibleCols (set after state vars), returns index within visibleCols
     fun computeNewIdx(draggedId: String, accumX: Float, visibleCols: List<String>): Int =
         draggedColumnIndex(
-            draggedId, accumX, visibleCols,
+            draggedId,
+            accumX,
+            visibleCols,
             columnWidthPx = ::colWidth,
             handleWidthPx = with(density) { 6.dp.toPx() },
         )

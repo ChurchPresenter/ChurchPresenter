@@ -32,10 +32,14 @@ import kotlin.test.assertNull
 class EditSongOrderTest {
 
     private val lyrics = listOf(
-        "[Verse 1]", "Amazing grace how sweet the sound",
-        "{Chorus}", "Praise the Lord",
-        "[Verse 2]", "Twas grace that taught my heart",
-        "[Bridge]", "Through many dangers",
+        "[Verse 1]",
+        "Amazing grace how sweet the sound",
+        "{Chorus}",
+        "Praise the Lord",
+        "[Verse 2]",
+        "Twas grace that taught my heart",
+        "[Bridge]",
+        "Through many dangers",
     )
 
     private val song = SongItem(number = "12", title = "Amazing Grace", lyrics = lyrics)

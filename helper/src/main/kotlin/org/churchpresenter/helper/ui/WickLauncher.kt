@@ -202,12 +202,14 @@ private fun launcherMotion(): LauncherMotion {
     val ring = infiniteRepeatable<Float>(tween(RING_MS, easing = EaseOut))
     val ringA = transition.animateFloat(0f, 1f, ring, label = "ringA")
     val ringB = transition.animateFloat(
-        0f, 1f,
+        0f,
+        1f,
         infiniteRepeatable(tween(RING_MS, easing = EaseOut), initialStartOffset = StartOffset(RING_MS / 2)),
         label = "ringB",
     )
     val bobY = transition.animateFloat(
-        0f, 0f,
+        0f,
+        0f,
         infiniteRepeatable(
             keyframes {
                 durationMillis = BOB_MS
@@ -220,7 +222,8 @@ private fun launcherMotion(): LauncherMotion {
         label = "bobY",
     )
     val bobTurn = transition.animateFloat(
-        0f, 0f,
+        0f,
+        0f,
         infiniteRepeatable(
             keyframes {
                 durationMillis = BOB_MS

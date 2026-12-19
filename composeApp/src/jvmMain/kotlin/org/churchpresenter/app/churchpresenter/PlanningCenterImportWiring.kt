@@ -42,7 +42,12 @@ internal fun MainDesktopScope.PlanningCenterImport(isVisible: Boolean, onDismiss
         PlanningCenterImportSink(scheduleViewModel, onSettingsChange)
     }
     PlanningCenterImportPane(
-        isVisible, theme, appSettings.planningCenterSettings, sink, onDismiss, appSettings = appSettings,
+        isVisible,
+        theme,
+        appSettings.planningCenterSettings,
+        sink,
+        onDismiss,
+        appSettings = appSettings,
     )
 }
 

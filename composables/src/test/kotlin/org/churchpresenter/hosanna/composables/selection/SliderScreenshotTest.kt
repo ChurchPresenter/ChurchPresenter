@@ -28,8 +28,14 @@ class SliderScreenshotTest {
         ) {
             Slider(60.0, {}, "Opacity", width, remember { frozenSource(state) }, valueText = "60%", enabled = enabled)
             Slider(
-                3.0, {}, "Rating", width, remember { frozenSource(state) },
-                range = NumberRange(0.0, 5.0), valueText = "3", enabled = enabled,
+                3.0,
+                {},
+                "Rating",
+                width,
+                remember { frozenSource(state) },
+                range = NumberRange(0.0, 5.0),
+                valueText = "3",
+                enabled = enabled,
             )
             Slider(
                 -2.0, {}, "Transpose", width, remember { frozenSource(state) },

@@ -40,17 +40,33 @@ class StandardButtonScreenshotTest {
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         StandardButton(
-                            label(intent), {}, interactionSource = remember { frozenSource(state) },
-                            hierarchy = hierarchy, intent = intent, enabled = enabled, loading = loading,
+                            label(intent),
+                            {},
+                            interactionSource = remember { frozenSource(state) },
+                            hierarchy = hierarchy,
+                            intent = intent,
+                            enabled = enabled,
+                            loading = loading,
                         )
                         StandardButton(
-                            label(intent), {}, interactionSource = remember { frozenSource(state) },
-                            hierarchy = hierarchy, intent = intent, icon = testIcon(),
-                            enabled = enabled, loading = loading,
+                            label(intent),
+                            {},
+                            interactionSource = remember { frozenSource(state) },
+                            hierarchy = hierarchy,
+                            intent = intent,
+                            icon = testIcon(),
+                            enabled = enabled,
+                            loading = loading,
                         )
                         StandardButton(
-                            testIcon(), label(intent), {}, interactionSource = remember { frozenSource(state) },
-                            hierarchy = hierarchy, intent = intent, enabled = enabled, loading = loading,
+                            testIcon(),
+                            label(intent),
+                            {},
+                            interactionSource = remember { frozenSource(state) },
+                            hierarchy = hierarchy,
+                            intent = intent,
+                            enabled = enabled,
+                            loading = loading,
                         )
                     }
                 }

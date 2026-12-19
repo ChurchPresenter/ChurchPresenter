@@ -437,8 +437,13 @@ class BibleEngineClientMessageTest {
         val c = client()
         c.start(
             EngineStart(
-            sttUrl = "http://127.0.0.1:9999", bibleRoot = "", bibleFiles = emptyList(),
-            runLocal = true, host = "127.0.0.1", port = 0, level = "off",
+            sttUrl = "http://127.0.0.1:9999",
+                bibleRoot = "",
+                bibleFiles = emptyList(),
+            runLocal = true,
+                host = "127.0.0.1",
+                port = 0,
+                level = "off",
         ),
         )
         awaitUntil("the failed start to be reported") { c.startFailed.value }
@@ -450,8 +455,13 @@ class BibleEngineClientMessageTest {
         val c = client()
         c.start(
             EngineStart(
-            sttUrl = "http://127.0.0.1:9999", bibleRoot = "", bibleFiles = emptyList(),
-            runLocal = true, host = "127.0.0.1", port = 0, level = "off",
+            sttUrl = "http://127.0.0.1:9999",
+                bibleRoot = "",
+                bibleFiles = emptyList(),
+            runLocal = true,
+                host = "127.0.0.1",
+                port = 0,
+                level = "off",
         ),
         )
         awaitUntil("the failed start to be reported") { c.startFailed.value }
@@ -480,8 +490,13 @@ class BibleEngineClientMessageTest {
         ).also { created.add(it) }
         c.start(
             EngineStart(
-            sttUrl = "", bibleRoot = "unused", bibleFiles = emptyList(),
-            runLocal = true, host = "127.0.0.1", port = ENGINE_PORT, level = "off",
+            sttUrl = "",
+                bibleRoot = "unused",
+                bibleFiles = emptyList(),
+            runLocal = true,
+                host = "127.0.0.1",
+                port = ENGINE_PORT,
+                level = "off",
         ),
         )
         assertTrue(started.await(5, TimeUnit.SECONDS), "the engine was started")
@@ -512,8 +527,13 @@ class BibleEngineClientMessageTest {
             },
         ).also { created.add(it) }
         val start = EngineStart(
-            sttUrl = "", bibleRoot = "unused", bibleFiles = emptyList(),
-            runLocal = true, host = "127.0.0.1", port = ENGINE_PORT, level = "off",
+            sttUrl = "",
+            bibleRoot = "unused",
+            bibleFiles = emptyList(),
+            runLocal = true,
+            host = "127.0.0.1",
+            port = ENGINE_PORT,
+            level = "off",
         )
         c.start(start)
         awaitUntil("the first engine to start") { synchronized(starts) { starts.size == 1 } }

@@ -175,7 +175,11 @@ class RemoteCommandFlowLifecycleTest {
             picture = flowOf(ScheduleItem.PictureItem(id = "p", folderPath = "/x", folderName = "x", imageCount = 0)),
             presentation = flowOf(
                 ScheduleItem.PresentationItem(
-                    id = "d", filePath = "/d", fileName = "d", slideCount = 0, fileType = "pdf",
+                    id = "d",
+                    filePath = "/d",
+                    fileName = "d",
+                    slideCount = 0,
+                    fileType = "pdf",
                 ),
             ),
             media = flowOf(ScheduleItem.MediaItem(id = "m", mediaUrl = "u", mediaTitle = "t", mediaType = "local")),
@@ -247,7 +251,10 @@ class RemoteCommandFlowLifecycleTest {
                 Wired(
                     verse = flowOf(
                         SelectBibleVerseRequest(
-                            bookName = "John", chapter = 3, verseNumber = 16, verseText = "For God",
+                            bookName = "John",
+                            chapter = 3,
+                            verseNumber = 16,
+                            verseText = "For God",
                         ),
                     ),
                 )
@@ -295,7 +302,11 @@ class RemoteCommandFlowLifecycleTest {
             picture = later(ScheduleItem.PictureItem(id = "p", folderPath = "/x", folderName = "x", imageCount = 0)),
             presentation = later(
                 ScheduleItem.PresentationItem(
-                    id = "d", filePath = "/d", fileName = "d", slideCount = 0, fileType = "pdf",
+                    id = "d",
+                    filePath = "/d",
+                    fileName = "d",
+                    slideCount = 0,
+                    fileType = "pdf",
                 ),
             ),
             media = later(ScheduleItem.MediaItem(id = "m", mediaUrl = "u", mediaTitle = "t", mediaType = "local")),

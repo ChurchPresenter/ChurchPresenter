@@ -138,7 +138,10 @@ class CompanionServerScheduleMappingTest {
     fun `a single verse is sent without a range, a passage with one`() {
         val single = push(
             ScheduleItem.BibleVerseItem(
-                id = "b1", bookName = "John", chapter = 3, verseNumber = 16,
+                id = "b1",
+                bookName = "John",
+                chapter = 3,
+                verseNumber = 16,
                 verseText = "For God so loved the world.",
             ),
         )
@@ -153,8 +156,12 @@ class CompanionServerScheduleMappingTest {
 
         val passage = push(
             ScheduleItem.BibleVerseItem(
-                id = "b2", bookName = "Psalms", chapter = 23, verseNumber = 1,
-                verseText = "The LORD is my shepherd.", verseRange = "1-3",
+                id = "b2",
+                bookName = "Psalms",
+                chapter = 23,
+                verseNumber = 1,
+                verseText = "The LORD is my shepherd.",
+                verseRange = "1-3",
             ),
         )
         assertEquals("1-3", passage.str("verseRange"))
@@ -165,7 +172,10 @@ class CompanionServerScheduleMappingTest {
     fun `a label carries its colours, because it is drawn rather than read`() {
         val dto = push(
             ScheduleItem.LabelItem(
-                id = "l1", text = "Welcome", textColor = "#FFFFFF", backgroundColor = "#203040",
+                id = "l1",
+                text = "Welcome",
+                textColor = "#FFFFFF",
+                backgroundColor = "#203040",
             ),
         )
 
@@ -179,8 +189,10 @@ class CompanionServerScheduleMappingTest {
     fun `a media item carries the url a client would play`() {
         val dto = push(
             ScheduleItem.MediaItem(
-                id = "m1", mediaUrl = "https://example.org/clip.mp4",
-                mediaTitle = "Bumper", mediaType = "youtube",
+                id = "m1",
+                mediaUrl = "https://example.org/clip.mp4",
+                mediaTitle = "Bumper",
+                mediaType = "youtube",
             ),
         )
 
@@ -194,8 +206,11 @@ class CompanionServerScheduleMappingTest {
     fun `a lower third carries the preset, not the animation`() {
         val dto = push(
             ScheduleItem.LowerThirdItem(
-                id = "lt1", presetId = "preset-7", presetLabel = "Speaker Name",
-                pauseAtFrame = true, pauseDurationMs = 2000,
+                id = "lt1",
+                presetId = "preset-7",
+                presetLabel = "Speaker Name",
+                pauseAtFrame = true,
+                pauseDurationMs = 2000,
             ),
         )
 
@@ -208,9 +223,13 @@ class CompanionServerScheduleMappingTest {
     fun `an announcement carries its styling and animation`() {
         val dto = push(
             ScheduleItem.AnnouncementItem(
-                id = "a1", text = "Service starts soon", textColor = "#EEEEEE",
-                backgroundColor = "#111111", fontSize = 64,
-                animationType = "slide", animationDuration = 500,
+                id = "a1",
+                text = "Service starts soon",
+                textColor = "#EEEEEE",
+                backgroundColor = "#111111",
+                fontSize = 64,
+                animationType = "slide",
+                animationDuration = 500,
             ),
         )
 
@@ -228,9 +247,13 @@ class CompanionServerScheduleMappingTest {
         // these have to survive: without them it would show a static, wrong number.
         val dto = push(
             ScheduleItem.AnnouncementItem(
-                id = "a2", text = "", isTimer = true,
+                id = "a2",
+                text = "",
+                isTimer = true,
                 timerMode = Constants.TIMER_MODE_DURATION,
-                timerHours = 0, timerMinutes = 5, timerSeconds = 30,
+                timerHours = 0,
+                timerMinutes = 5,
+                timerSeconds = 30,
                 timerExpiredText = "Starting now",
             ),
         )
@@ -256,8 +279,11 @@ class CompanionServerScheduleMappingTest {
         // A dictionary entry has no dedicated fields — it is flattened into one readable line.
         val dictionary = push(
             ScheduleItem.DictionaryItem(
-                id = "d1", number = "G26", word = "ἀγάπη",
-                transliteration = "agape", definition = "love",
+                id = "d1",
+                number = "G26",
+                word = "ἀγάπη",
+                transliteration = "agape",
+                definition = "love",
             ),
         )
         assertEquals("dictionary", dictionary.str("type"))
@@ -276,7 +302,10 @@ class CompanionServerScheduleMappingTest {
 
             val dto = push(
                 ScheduleItem.PictureItem(
-                    id = "p1", folderPath = folder.absolutePath, folderName = "Slides", imageCount = 2,
+                    id = "p1",
+                    folderPath = folder.absolutePath,
+                    folderName = "Slides",
+                    imageCount = 2,
                 ),
             )
 
@@ -430,8 +459,11 @@ class CompanionServerScheduleMappingTest {
             val deck = java.io.File(dir, "Sermon.pptx").apply { writeBytes(byteArrayOf(1)) }
             val slides = (0..2).map { java.io.File(dir, "slide$it.jpg").apply { writeBytes(byteArrayOf(it.toByte())) } }
             server.updatePresentation(
-                id = "deck-1", filePath = deck.absolutePath,
-                fileName = "Sermon", fileType = "pptx", slideFiles = slides,
+                id = "deck-1",
+                filePath = deck.absolutePath,
+                fileName = "Sermon",
+                fileType = "pptx",
+                slideFiles = slides,
             )
             awaitCatalog("deck-1")
 
@@ -456,8 +488,11 @@ class CompanionServerScheduleMappingTest {
             val deck = java.io.File(dir, "Notices.pdf").apply { writeBytes(byteArrayOf(1)) }
             val slides = listOf(java.io.File(dir, "slide0.jpg").apply { writeBytes(byteArrayOf(7)) })
             server.updatePresentation(
-                id = "deck-2", filePath = deck.absolutePath,
-                fileName = "Notices", fileType = "pdf", slideFiles = slides,
+                id = "deck-2",
+                filePath = deck.absolutePath,
+                fileName = "Notices",
+                fileType = "pdf",
+                slideFiles = slides,
             )
             awaitCatalog("deck-2")
 
@@ -484,7 +519,11 @@ class CompanionServerScheduleMappingTest {
         server.updateSchedule(
             listOf(
                 ScheduleItem.PresentationItem(
-                    id = "sched-9", filePath = path, fileName = "Unopened", slideCount = 12, fileType = "pptx",
+                    id = "sched-9",
+                    filePath = path,
+                    fileName = "Unopened",
+                    slideCount = 12,
+                    fileType = "pptx",
                 ),
             ),
         )

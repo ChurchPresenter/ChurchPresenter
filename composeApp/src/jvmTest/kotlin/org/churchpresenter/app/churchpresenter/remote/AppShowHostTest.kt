@@ -209,9 +209,14 @@ class AppShowHostTest {
         run(Action.Retreat)
         assertEquals(
             listOf(
-                "song:Advance(forward=true)", "song:Advance(forward=false)",
-                "slide:Advance(forward=true)", "slide:Advance(forward=false)",
-                "live:s2x1", "actions:s2@0", "live:s1x1", "actions:s1@0",
+                "song:Advance(forward=true)",
+                "song:Advance(forward=false)",
+                "slide:Advance(forward=true)",
+                "slide:Advance(forward=false)",
+                "live:s2x1",
+                "actions:s2@0",
+                "live:s1x1",
+                "actions:s1@0",
             ),
             done,
         )

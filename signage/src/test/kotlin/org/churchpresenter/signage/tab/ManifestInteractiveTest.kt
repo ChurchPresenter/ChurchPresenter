@@ -20,8 +20,13 @@ import kotlin.test.assertTrue
 class ManifestInteractiveTest {
     private val screen = PairedScreen("p", "Lobby", "h", Platform.LINUX_ARM64, "26.0.41", 1920, 1080, 0)
     private val signup = LinkPlaylist(
-        "link:s", "Sign-up", "https://signup.example.org", LinkKind.WEB,
-        refreshMinutes = 10, smooth = true, interactive = InteractiveLink(5, listOf("pay.example.com")),
+        "link:s",
+        "Sign-up",
+        "https://signup.example.org",
+        LinkKind.WEB,
+        refreshMinutes = 10,
+        smooth = true,
+        interactive = InteractiveLink(5, listOf("pay.example.com")),
     )
     private val rotation = RotationPlaylist("rotation:r", "Mornings", listOf(RotationStep("link:s", 30)))
 
@@ -59,7 +64,9 @@ class ManifestInteractiveTest {
     fun aTouchPagesReloadsGoOnlyToAPlayerThatReloadsWhileNobodyUsesIt() {
         val reloads = signup.copy(
             interactive = InteractiveLink(
-                90, idleUrl = "https://photos.example.org/show", idleRefreshMinutes = 30,
+                90,
+                idleUrl = "https://photos.example.org/show",
+                idleRefreshMinutes = 30,
             ),
         )
         fun page(features: List<String>) = buildManifest(

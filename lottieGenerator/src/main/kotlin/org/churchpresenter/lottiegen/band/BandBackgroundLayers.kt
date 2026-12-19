@@ -103,18 +103,36 @@ private fun fillPieces(cfg: BibleLottieGenConfig, band: SlotBox): List<BandPiece
     val rampEnd = stopAlpha(cfg.gradientPosition)
     val gradient = when (cfg.bandStyle) {
         BandStyle.GRADIENT_BAR -> makeGradientFillStops(
-            pair, FULL, listOf(band.centerX, band.y), listOf(band.centerX, band.bottom), pairAlphas, rampEnd,
+            pair,
+            FULL,
+            listOf(band.centerX, band.y),
+            listOf(band.centerX, band.bottom),
+            pairAlphas,
+            rampEnd,
         )
         BandStyle.GRADIENT_HORIZONTAL -> makeGradientFillStops(
-            pair, FULL, listOf(band.x, band.centerY), listOf(band.right, band.centerY), pairAlphas, rampEnd,
+            pair,
+            FULL,
+            listOf(band.x, band.centerY),
+            listOf(band.right, band.centerY),
+            pairAlphas,
+            rampEnd,
         )
         BandStyle.GRADIENT_ANGLED -> makeGradientFillStops(
-            pair, FULL, listOf(band.x, band.y), listOf(band.right, band.bottom), pairAlphas, rampEnd,
+            pair,
+            FULL,
+            listOf(band.x, band.y),
+            listOf(band.right, band.bottom),
+            pairAlphas,
+            rampEnd,
         )
         BandStyle.GRADIENT_TRIO -> makeGradientFillStops(
-            listOf(palette.bg, palette.second, palette.tertiary), FULL,
-            listOf(band.x, band.centerY), listOf(band.right, band.centerY),
-            pairAlphas + stopAlpha(cfg.tertiaryAlpha), rampEnd,
+            listOf(palette.bg, palette.second, palette.tertiary),
+            FULL,
+            listOf(band.x, band.centerY),
+            listOf(band.right, band.centerY),
+            pairAlphas + stopAlpha(cfg.tertiaryAlpha),
+            rampEnd,
         )
         else -> null
     }
@@ -161,8 +179,11 @@ private class BandPieceEmitter(
 
     private fun shapeLayer(name: String, group: JsonObject) {
         builder.addShapeLayer(
-            name, buildJsonArray { add(group) }, motion.transform(),
-            tt = if (wipeMatte != null) 1 else null, tp = wipeMatte,
+            name,
+            buildJsonArray { add(group) },
+            motion.transform(),
+            tt = if (wipeMatte != null) 1 else null,
+            tp = wipeMatte,
         )
     }
 
@@ -185,21 +206,27 @@ private class BandPieceEmitter(
             builder.addImageAsset(assetId, embedded.data, embedded.width, embedded.height)
         }
         val matte = builder.addShapeLayer(
-            "${name}Matte", buildJsonArray { add(makeGroup(listOf(shape, makeFill(WHITE)))) }, motion.transform(),
-            td = 1, tt = if (wipeMatte != null) 1 else null, tp = wipeMatte,
+            "${name}Matte",
+            buildJsonArray { add(makeGroup(listOf(shape, makeFill(WHITE)))) },
+            motion.transform(),
+            td = 1,
+            tt = if (wipeMatte != null) 1 else null,
+            tp = wipeMatte,
         )
         val scale = cover * FULL * (image.scalePercent / FULL)
         val offsetX = band.w * (image.offsetXPercent / FULL)
         val offsetY = band.h * (image.offsetYPercent / FULL)
         builder.addImageLayer(
-            "${name}Image", assetId,
+            "${name}Image",
+            assetId,
             motion.transform(
                 anchorOverride = listOf(image.width / 2.0, image.height / 2.0),
                 positionOverride = listOf(band.centerX + offsetX, band.centerY + offsetY),
                 scalePercent = scale,
                 rotationDegrees = image.rotationDegrees.toDouble(),
             ),
-            tt = 1, tp = matte,
+            tt = 1,
+            tp = matte,
         )
     }
 }
@@ -278,7 +305,10 @@ private class BandDecorations(private val cfg: BibleLottieGenConfig, b: SlotBox)
         poly(BandColorRole.ACCENT, x to y, fx(TRI_1) to y, fx(TRI_1 - SLANT) to bottom, x to bottom),
         poly(
             BandColorRole.SECOND,
-            fx(TRI_1) to y, fx(TRI_2) to y, fx(TRI_2 - SLANT) to bottom, fx(TRI_1 - SLANT) to bottom,
+            fx(TRI_1) to y,
+            fx(TRI_2) to y,
+            fx(TRI_2 - SLANT) to bottom,
+            fx(TRI_1 - SLANT) to bottom,
         ),
         poly(BandColorRole.TERTIARY, fx(TRI_2) to y, right to y, right to bottom, fx(TRI_2 - SLANT) to bottom),
     )
@@ -288,7 +318,10 @@ private class BandDecorations(private val cfg: BibleLottieGenConfig, b: SlotBox)
         slant(BandColorRole.TERTIARY, THIRD_LEFT, THIRD_LEFT + DIVIDER_W),
         poly(
             BandColorRole.SECOND,
-            fx(THIRD_RIGHT) to y, right to y, right to bottom, fx(THIRD_RIGHT - SLANT) to bottom,
+            fx(THIRD_RIGHT) to y,
+            right to y,
+            right to bottom,
+            fx(THIRD_RIGHT - SLANT) to bottom,
         ),
         poly(BandColorRole.ACCENT, x to y, fx(SLANT) to y, x to bottom),
     )
@@ -297,8 +330,10 @@ private class BandDecorations(private val cfg: BibleLottieGenConfig, b: SlotBox)
         slant(BandColorRole.ACCENT, CROSS_START, CROSS_START + CROSS_W),
         poly(
             BandColorRole.SECOND,
-            fx(CROSS_START - SLANT) to y, fx(CROSS_START + CROSS_W - SLANT) to y,
-            fx(CROSS_START + CROSS_W) to bottom, fx(CROSS_START) to bottom,
+            fx(CROSS_START - SLANT) to y,
+            fx(CROSS_START + CROSS_W - SLANT) to y,
+            fx(CROSS_START + CROSS_W) to bottom,
+            fx(CROSS_START) to bottom,
         ),
     )
 
@@ -310,7 +345,10 @@ private class BandDecorations(private val cfg: BibleLottieGenConfig, b: SlotBox)
                 listOf(
                     makeRect(w * SPOT_W, h, 0.0, listOf(fx(SPOT_W / 2), b.centerY)),
                     makeGradientFill(
-                        p.accent, p.alpha(BandColorRole.ACCENT), listOf(x, b.centerY), listOf(fx(SPOT_W), b.centerY),
+                        p.accent,
+                        p.alpha(BandColorRole.ACCENT),
+                        listOf(x, b.centerY),
+                        listOf(fx(SPOT_W), b.centerY),
                     ),
                 ),
             ),
@@ -320,8 +358,10 @@ private class BandDecorations(private val cfg: BibleLottieGenConfig, b: SlotBox)
     private fun diagonalSplit(): List<BandPiece> = listOf(
         poly(
             BandColorRole.ACCENT,
-            fx(SPLIT_TOP) - RULE_PX to y, fx(SPLIT_TOP) + RULE_PX to y,
-            fx(SPLIT_BOTTOM) + RULE_PX to bottom, fx(SPLIT_BOTTOM) - RULE_PX to bottom,
+            fx(SPLIT_TOP) - RULE_PX to y,
+            fx(SPLIT_TOP) + RULE_PX to y,
+            fx(SPLIT_BOTTOM) + RULE_PX to bottom,
+            fx(SPLIT_BOTTOM) - RULE_PX to bottom,
         ),
         tertiary(x, bottom - RULE_PX, w * SPLIT_BOTTOM, RULE_PX),
         poly(BandColorRole.SECOND, fx(SPLIT_TOP) to y, right to y, right to bottom, fx(SPLIT_BOTTOM) to bottom),
@@ -333,8 +373,11 @@ private class BandDecorations(private val cfg: BibleLottieGenConfig, b: SlotBox)
             tertiary(x, y + h * FOLD_BAND_Y, w * FOLD_W, h * FOLD_BAND_H),
             poly(
                 BandColorRole.SECOND,
-                x to y, fx(FOLD_W) to y, fx(FOLD_W) to foldY,
-                fx(FOLD_W / 2) to y + h * (FOLD_H - FOLD_NOTCH), x to foldY,
+                x to y,
+                fx(FOLD_W) to y,
+                fx(FOLD_W) to foldY,
+                fx(FOLD_W / 2) to y + h * (FOLD_H - FOLD_NOTCH),
+                x to foldY,
             ),
             poly(BandColorRole.ACCENT, fx(FOLD_W) to y, fx(FOLD_W + FOLD_TAIL) to y, fx(FOLD_W) to y + w * FOLD_TAIL),
         )
@@ -349,12 +392,20 @@ private class BandDecorations(private val cfg: BibleLottieGenConfig, b: SlotBox)
         return listOf(
             poly(
                 BandColorRole.SECOND,
-                x to y, fx(CHEVRON_W) to y, fx(tip) to mid, fx(CHEVRON_W) to bottom, x to bottom,
+                x to y,
+                fx(CHEVRON_W) to y,
+                fx(tip) to mid,
+                fx(CHEVRON_W) to bottom,
+                x to bottom,
             ),
             poly(
                 BandColorRole.TERTIARY,
-                fx(echo) to y, fx(echoOuter) to y, fx(echoOuter + CHEVRON_POINT) to mid,
-                fx(echoOuter) to bottom, fx(echo) to bottom, fx(echo + CHEVRON_POINT) to mid,
+                fx(echo) to y,
+                fx(echoOuter) to y,
+                fx(echoOuter + CHEVRON_POINT) to mid,
+                fx(echoOuter) to bottom,
+                fx(echo) to bottom,
+                fx(echo + CHEVRON_POINT) to mid,
             ),
         )
     }

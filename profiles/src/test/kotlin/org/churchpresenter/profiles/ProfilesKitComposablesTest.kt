@@ -99,7 +99,10 @@ class ProfilesKitComposablesTest {
     fun `the song background panel sits under its chip when there is room`() {
         val anchor = IntRect(left = 300, top = 100, right = 400, bottom = 130)
         val at = SongBackgroundPanelPosition.calculatePosition(
-            anchor, IntSize(1000, 900), LayoutDirection.Ltr, IntSize(250, 300),
+            anchor,
+            IntSize(1000, 900),
+            LayoutDirection.Ltr,
+            IntSize(250, 300),
         )
         assertEquals(400 - 250, at.x)
         assertEquals(130 + 6, at.y)
@@ -109,7 +112,10 @@ class ProfilesKitComposablesTest {
     fun `the song background panel is pulled back on screen and lifted above a chip near the bottom`() {
         val anchor = IntRect(left = 0, top = 700, right = 100, bottom = 730)
         val at = SongBackgroundPanelPosition.calculatePosition(
-            anchor, IntSize(1000, 900), LayoutDirection.Ltr, IntSize(250, 300),
+            anchor,
+            IntSize(1000, 900),
+            LayoutDirection.Ltr,
+            IntSize(250, 300),
         )
         assertEquals(12, at.x, "pulled right to the edge pad")
         assertEquals(900 - 300 - 12, at.y, "lifted, but no higher than it needs to be to fit")
@@ -119,7 +125,10 @@ class ProfilesKitComposablesTest {
     fun `a panel taller than the window keeps to the top pad`() {
         val anchor = IntRect(left = 500, top = 50, right = 600, bottom = 80)
         val at = SongBackgroundPanelPosition.calculatePosition(
-            anchor, IntSize(700, 200), LayoutDirection.Ltr, IntSize(800, 400),
+            anchor,
+            IntSize(700, 200),
+            LayoutDirection.Ltr,
+            IntSize(800, 400),
         )
         assertEquals(12, at.x)
         assertEquals(12, at.y)

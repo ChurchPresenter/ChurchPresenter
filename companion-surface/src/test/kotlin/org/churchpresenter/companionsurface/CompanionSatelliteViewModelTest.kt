@@ -385,7 +385,8 @@ class CompanionSatelliteViewModelTest {
         resetButtons(vm, slot(CompanionSurfacePlacement.TAB), 4)
 
         updateButton(
-            vm, slot(CompanionSurfacePlacement.TAB),
+            vm,
+            slot(CompanionSurfacePlacement.TAB),
             CompanionButtonUpdate(
                 index = 2,
                 text = "Go Live",
@@ -412,7 +413,8 @@ class CompanionSatelliteViewModelTest {
         val size = 2
         val red = ByteArray(size * size * 3) { if (it % 3 == 0) 0xFF.toByte() else 0 }
         updateButton(
-            vm, slot(CompanionSurfacePlacement.TAB),
+            vm,
+            slot(CompanionSurfacePlacement.TAB),
             CompanionButtonUpdate(index = 0, bitmapRgb = red, bitmapSize = size),
         )
 

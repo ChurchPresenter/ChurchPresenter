@@ -37,8 +37,10 @@ class InlineMessagesTest {
         setContent {
             HosannaSurface {
                 Banner(
-                    "Start a session so people can send questions.", Modifier.width(640.dp),
-                    intent = MessageIntent.Warning, title = "No session running",
+                    "Start a session so people can send questions.",
+                    Modifier.width(640.dp),
+                    intent = MessageIntent.Warning,
+                    title = "No session running",
                     action = MessageAction("Start session") { pressed += "start" },
                     otherActions = listOf(MessageAction("Learn more") { pressed += "learn" }),
                 ) { BasicText("Code 4821") }
@@ -60,7 +62,9 @@ class InlineMessagesTest {
                 Column {
                     MessageIntent.entries.forEach { intent ->
                         Banner(
-                            intent.name, Modifier.width(640.dp), intent,
+                            intent.name,
+                            Modifier.width(640.dp),
+                            intent,
                             dismiss = MessageAction("Dismiss") { dismissed++ },
                         )
                     }

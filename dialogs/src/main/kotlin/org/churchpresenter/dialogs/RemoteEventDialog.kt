@@ -292,7 +292,8 @@ fun RemoteEventDialogContent(
                     if (event.detail.isNotBlank()) {
                         Spacer(Modifier.height(4.dp))
                         Text(
-                            event.detail, style = AppTheme.typography.body,
+                            event.detail,
+                            style = AppTheme.typography.body,
                             color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
                         )
                     }
@@ -518,7 +519,8 @@ private fun RemoteClientIdentity(
                         isClientKnownBlocked -> AppTheme.colors.error
                         else -> AppTheme.colors.onSurface
                     },
-                    maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
             // Raw device ID always shown (smaller when label present)
@@ -531,7 +533,8 @@ private fun RemoteClientIdentity(
                     isClientKnownBlocked -> AppTheme.colors.error
                     else -> AppTheme.colors.onSurface.copy(alpha = 0.7f)
                 },
-                maxLines = 1, overflow = TextOverflow.Ellipsis,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
         if (isClientKnownAllowed) {
@@ -553,7 +556,8 @@ private fun RemoteClientIdentity(
             Spacer(Modifier.width(4.dp))
             Text(
                 stringResource(Res.string.instance_link_follower_badge),
-                style = AppTheme.typography.captionSmall, fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.captionSmall,
+                fontWeight = FontWeight.SemiBold,
                 color = AppTheme.colors.primary,
             )
         }

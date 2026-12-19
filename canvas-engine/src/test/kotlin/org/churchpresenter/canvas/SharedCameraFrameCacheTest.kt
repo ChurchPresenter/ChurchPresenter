@@ -34,8 +34,13 @@ class SharedCameraFrameCacheTest {
         isDeckLink: Boolean = false,
         deckLinkIndex: Int = -1,
     ) = SceneSource.CameraSource(
-        id = "cam", name = "Camera", devicePath = devicePath, videoFormat = videoFormat,
-        videoConnection = videoConnection, isDeckLink = isDeckLink, deckLinkIndex = deckLinkIndex,
+        id = "cam",
+        name = "Camera",
+        devicePath = devicePath,
+        videoFormat = videoFormat,
+        videoConnection = videoConnection,
+        isDeckLink = isDeckLink,
+        deckLinkIndex = deckLinkIndex,
     )
 
     @Test
@@ -162,8 +167,14 @@ class SharedCameraFrameCacheTest {
     fun `bgra bytes are repacked as opaque argb pixels`() {
         // ffmpeg emits B,G,R,A per pixel; the canvas wants 0xAARRGGBB.
         val frame = byteArrayOf(
-            0x10, 0x20, 0x30, 0xFF.toByte(), // b=10 g=20 r=30 a=FF
-            0x01, 0x02, 0x03, 0x80.toByte(), // b=01 g=02 r=03 a=80
+            0x10,
+            0x20,
+            0x30,
+            0xFF.toByte(), // b=10 g=20 r=30 a=FF
+            0x01,
+            0x02,
+            0x03,
+            0x80.toByte(), // b=01 g=02 r=03 a=80
         )
         val pixels = IntArray(2)
         bgraBytesToArgbPixels(frame, pixels)

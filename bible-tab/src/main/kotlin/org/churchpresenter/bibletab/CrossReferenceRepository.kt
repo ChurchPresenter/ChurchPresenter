@@ -81,7 +81,8 @@ class CrossReferenceRepository(
             if (loaded) return
             withContext(Dispatchers.IO) {
                 val file = json.decodeFromString(
-                    CrossReferenceFile.serializer(), loader().decodeToString(),
+                    CrossReferenceFile.serializer(),
+                    loader().decodeToString(),
                 )
                 val parsed = HashMap<Int, List<CrossRef>>(file.refs.size)
                 for ((key, targets) in file.refs) {

@@ -136,7 +136,10 @@ internal fun DropdownMenu(
             MenuSurface(menuWidth) {
                 if (searchable) {
                     SearchField(
-                        query, { query = it }, search.placeholder, search.clearContentDescription,
+                        query,
+                        { query = it },
+                        search.placeholder,
+                        search.clearContentDescription,
                         Modifier.fillMaxWidth().padding(bottom = MenuDefaults.Padding),
                         compact = true,
                     )

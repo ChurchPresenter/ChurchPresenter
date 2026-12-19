@@ -145,8 +145,12 @@ class RowActionsDialogContentTest {
     @Test
     fun `scenes, presets, groups and layers are picked from what is on offer`() = editor(
         listOf(
-            Action.ObsScene("Wide"), Action.LowerThird("Pastor"), Action.ClearGroup("Clear text"),
-            Action.Clear("SLIDE"), Action.Media(MediaCommand.PLAY), Action.RunMacro("Walk in"),
+            Action.ObsScene("Wide"),
+            Action.LowerThird("Pastor"),
+            Action.ClearGroup("Clear text"),
+            Action.Clear("SLIDE"),
+            Action.Media(MediaCommand.PLAY),
+            Action.RunMacro("Walk in"),
         ),
     ) { seen ->
         pick("Scene", "Band")
@@ -156,8 +160,12 @@ class RowActionsDialogContentTest {
         // A media step is a play, a pause or a stop by its kind, with nothing to pick: it is saved as it was.
         assertEquals(
             listOf(
-                Action.ObsScene("Band"), Action.LowerThird("Guest"), Action.ClearGroup("Clear graphics"),
-                Action.Clear("PROPS"), Action.Media(MediaCommand.PLAY), Action.RunMacro("Walk in"),
+                Action.ObsScene("Band"),
+                Action.LowerThird("Guest"),
+                Action.ClearGroup("Clear graphics"),
+                Action.Clear("PROPS"),
+                Action.Media(MediaCommand.PLAY),
+                Action.RunMacro("Walk in"),
             ),
             save(seen),
         )

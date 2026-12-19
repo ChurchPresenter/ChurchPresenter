@@ -140,7 +140,10 @@ class SongBandSlotsTest {
             title = "Amazing Grace",
             translations = listOf(SectionTranslation(title = "Sublime Gracia")),
             songNumber = 12,
-            author = "John Newton", composer = "Traditional", ccli = "22025", bpm = 84,
+            author = "John Newton",
+            composer = "Traditional",
+            ccli = "22025",
+            bpm = 84,
         )
         val settings = lineMode.copy(titleSlideShowCcli = true, titleSlideShowTempo = true)
         val pages = listOf(titleSlide, verse)
@@ -315,7 +318,12 @@ class SongBandSlotsTest {
         // Text1 and Text2 but only Reference1 -- a hand-made file (#1017).
         val page = SongBandPage(titleSlide, listOf(titleSlide, verse), 0, 0)
         val band = songBandSlots(
-            page, lineMode, listOf(0), availableSlots = 2, isKey = false, referenceSlots = 1,
+            page,
+            lineMode,
+            listOf(0),
+            availableSlots = 2,
+            isKey = false,
+            referenceSlots = 1,
         )
         assertEquals("John Newton  ·  Traditional", band.text(REFERENCE_1))
         assertEquals("", band.text(REFERENCE_2))

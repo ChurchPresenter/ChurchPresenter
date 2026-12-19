@@ -133,8 +133,12 @@ class DropdownTest {
         setContent {
             HosannaSurface {
                 Dropdown(
-                    many, "b1", {}, width,
-                    label = "Bible", search = MenuSearch("Search Bibles", "Clear", "Nothing matches"),
+                    many,
+                    "b1",
+                    {},
+                    width,
+                    label = "Bible",
+                    search = MenuSearch("Search Bibles", "Clear", "Nothing matches"),
                 )
             }
         }

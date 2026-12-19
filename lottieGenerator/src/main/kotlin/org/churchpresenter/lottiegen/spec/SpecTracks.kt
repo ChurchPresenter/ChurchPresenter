@@ -38,7 +38,11 @@ internal class SpecTracks(
         val keyframes = track.alignOverrides[cfg.align] ?: track.keyframes
         val inputs = keyframes.map { KeyframeInput(it.pct, toValue(it.values)) }
         return buildKeyframes(
-            inputs, builder.inFrames, builder.holdFrames, builder.outFrames, easingOf(track.easing),
+            inputs,
+            builder.inFrames,
+            builder.holdFrames,
+            builder.outFrames,
+            easingOf(track.easing),
         )
     }
 

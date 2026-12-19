@@ -129,7 +129,8 @@ class SpecPort9Test {
             val actualLayers = actual["layers"]!!.jsonArray.map { it.jsonObject }
 
             assertEquals(
-                expectedLayers.map { mappedName(it.name()) }, actualLayers.map { it.name() },
+                expectedLayers.map { mappedName(it.name()) },
+                actualLayers.map { it.name() },
                 "layer names/order [$label]",
             )
 
@@ -159,12 +160,22 @@ class SpecPort9Test {
                     exp["td"]?.jsonPrimitive?.int == 1 -> {
                         val expectClear = exp.name().startsWith("Accent")
                         assertMaskRestState(
-                            expectedLayers[i], expectedLayers[i + 1], cfg, inFrames, scaledBase,
-                            expectClear, "compiled $layerLabel",
+                            expectedLayers[i],
+                            expectedLayers[i + 1],
+                            cfg,
+                            inFrames,
+                            scaledBase,
+                            expectClear,
+                            "compiled $layerLabel",
                         )
                         assertMaskRestState(
-                            actualLayers[i], actualLayers[i + 1], cfg, inFrames, scaledBase,
-                            expectClear, "port $layerLabel",
+                            actualLayers[i],
+                            actualLayers[i + 1],
+                            cfg,
+                            inFrames,
+                            scaledBase,
+                            expectClear,
+                            "port $layerLabel",
                         )
                     }
 

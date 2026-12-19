@@ -144,7 +144,11 @@ fun RangeSlider(
                 val colors = AppTheme.colors.sliderColors(state)
                 val x = xOf(if (which == RangeThumb.Start) startF else endF)
                 SliderThumb(
-                    x, thumb, colors, state, enabled,
+                    x,
+                    thumb,
+                    colors,
+                    state,
+                    enabled,
                     Modifier.rangeThumb(
                         value = value,
                         description = if (which == RangeThumb.Start) startDescription else endDescription,

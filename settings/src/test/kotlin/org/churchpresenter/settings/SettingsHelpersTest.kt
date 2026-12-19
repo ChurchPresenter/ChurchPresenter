@@ -474,15 +474,18 @@ class BibleTranslationListTest {
         val order = settings.translationList().map { it.fileName }
 
         assertEquals(
-            order, settings.moveTranslation(0, -1).translationList().map { it.fileName },
+            order,
+            settings.moveTranslation(0, -1).translationList().map { it.fileName },
             "the first cannot move up",
         )
         assertEquals(
-            order, settings.moveTranslation(2, 1).translationList().map { it.fileName },
+            order,
+            settings.moveTranslation(2, 1).translationList().map { it.fileName },
             "nor the last move down",
         )
         assertEquals(
-            order, settings.moveTranslation(7, -1).translationList().map { it.fileName },
+            order,
+            settings.moveTranslation(7, -1).translationList().map { it.fileName },
             "and a row that is not there moves nothing",
         )
         assertEquals(order, settings.moveTranslation(-1, 1).translationList().map { it.fileName })

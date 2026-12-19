@@ -241,7 +241,10 @@ private fun DrawScope.drawDropOutline(primary: Color) {
     val radius = CornerRadius(AppRadius.L.toPx())
     drawRoundRect(primary.copy(alpha = DROP_FILL_ALPHA), Offset(inset, inset), size, radius)
     drawRoundRect(
-        primary.copy(alpha = DROP_BORDER_ALPHA), Offset(inset, inset), size, radius,
+        primary.copy(alpha = DROP_BORDER_ALPHA),
+        Offset(inset, inset),
+        size,
+        radius,
         style = Stroke(
             width = DROP_STROKE.toPx(),
             pathEffect = PathEffect.dashPathEffect(floatArrayOf(DROP_DASH.dp.toPx(), DROP_GAP.dp.toPx())),

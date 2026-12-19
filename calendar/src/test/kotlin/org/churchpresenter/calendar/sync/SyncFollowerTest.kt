@@ -286,8 +286,14 @@ class SyncFollowerTest {
             }
         }
         val main = SyncCoordinator(
-            store, null, RelayClient("https://relay.example", "inst", "install-M", replying), sealing, "install-M",
-            songs = { emptyList() }, today = { today }, now = { now },
+            store,
+            null,
+            RelayClient("https://relay.example", "inst", "install-M", replying),
+            sealing,
+            "install-M",
+            songs = { emptyList() },
+            today = { today },
+            now = { now },
         )
 
         main.sync(TOKEN, cursor = 0)

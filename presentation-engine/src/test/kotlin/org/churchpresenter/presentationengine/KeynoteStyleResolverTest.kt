@@ -176,14 +176,16 @@ class KeynoteStyleResolverTest {
         }
         val index = index(
             Triple(
-                20L, F.TYPE_TSWP_CHARACTER_STYLE,
+                20L,
+                F.TYPE_TSWP_CHARACTER_STYLE,
                 charStyle(21L) {
                 stringField(F.CHAR_PROPS_FONT_NAME, "Avenir")
                 varintField(F.CHAR_PROPS_ITALIC, 1)
             },
             ),
             Triple(
-                21L, F.TYPE_TSWP_CHARACTER_STYLE,
+                21L,
+                F.TYPE_TSWP_CHARACTER_STYLE,
                 charStyle(22L) {
                 stringField(F.CHAR_PROPS_FONT_NAME, "Ignored")
                 floatField(F.CHAR_PROPS_FONT_SIZE, 36f)

@@ -37,7 +37,8 @@ class ChapterStatusTest {
         assertEquals(ChapterStatus.MISSING, state.chapterStatus(17))
         assertTrue(state.bookHasMissing)
         state.history.commit(
-            VerseAddress("rst.spb", MATTHEW, 17, 11), VerseChange(text = KJV_17[10], added = true),
+            VerseAddress("rst.spb", MATTHEW, 17, 11),
+            VerseChange(text = KJV_17[10], added = true),
             null,
         )
         assertEquals(ChapterStatus.RESTORED, state.chapterStatus(17))

@@ -63,7 +63,8 @@ internal fun TextSection(viewModel: LottieGenState, controlTag: ControlTag = NoC
             } else {
                 null
             },
-            modifier = Modifier.fillMaxWidth().then(controlTag(GuidedControl.NAME)), singleLine = true,
+            modifier = Modifier.fillMaxWidth().then(controlTag(GuidedControl.NAME)),
+            singleLine = true,
         )
         LottieTextField(
             value = cfg.infoText,
@@ -74,7 +75,8 @@ internal fun TextSection(viewModel: LottieGenState, controlTag: ControlTag = NoC
             } else {
                 null
             },
-            modifier = Modifier.fillMaxWidth().then(controlTag(GuidedControl.INFO)), singleLine = true,
+            modifier = Modifier.fillMaxWidth().then(controlTag(GuidedControl.INFO)),
+            singleLine = true,
         )
         LottieTextField(
             value = cfg.detailText,
@@ -85,7 +87,8 @@ internal fun TextSection(viewModel: LottieGenState, controlTag: ControlTag = NoC
             } else {
                 null
             },
-            modifier = Modifier.fillMaxWidth(), singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
         )
     }
 }
@@ -114,7 +117,9 @@ private fun TextShapingRow(viewModel: LottieGenState) {
         modifier = Modifier.fillMaxWidth(),
     )
     Text(
-        Strings.textShapingHint, fontSize = AppTheme.typography.overline.fontSize, lineHeight = 14.sp,
+        Strings.textShapingHint,
+        fontSize = AppTheme.typography.overline.fontSize,
+        lineHeight = 14.sp,
         color = Tokens.UnitText,
     )
 }
@@ -268,13 +273,17 @@ internal fun ColorsSection(viewModel: LottieGenState) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             FieldRow {
                 ColorPickerRow(
-                    Strings.colorNameText, cfg.nameColor, cfg.nameColorAlpha,
+                    Strings.colorNameText,
+                    cfg.nameColor,
+                    cfg.nameColorAlpha,
                     { viewModel.updateConfig { c -> c.copy(nameColor = it) } },
                     { viewModel.updateConfig { c -> c.copy(nameColorAlpha = it) } },
                     modifier = Modifier.weight(1f),
                 )
                 ColorPickerRow(
-                    Strings.colorInfoText, cfg.infoColor, cfg.infoColorAlpha,
+                    Strings.colorInfoText,
+                    cfg.infoColor,
+                    cfg.infoColorAlpha,
                     { viewModel.updateConfig { c -> c.copy(infoColor = it) } },
                     { viewModel.updateConfig { c -> c.copy(infoColorAlpha = it) } },
                     modifier = Modifier.weight(1f),
@@ -282,13 +291,17 @@ internal fun ColorsSection(viewModel: LottieGenState) {
             }
             FieldRow {
                 ColorPickerRow(
-                    Strings.colorDetailText, cfg.detailColor, cfg.detailColorAlpha,
+                    Strings.colorDetailText,
+                    cfg.detailColor,
+                    cfg.detailColorAlpha,
                     { viewModel.updateConfig { c -> c.copy(detailColor = it) } },
                     { viewModel.updateConfig { c -> c.copy(detailColorAlpha = it) } },
                     modifier = Modifier.weight(1f),
                 )
                 ColorPickerRow(
-                    Strings.colorAccent, cfg.accentColor, cfg.accentColorAlpha,
+                    Strings.colorAccent,
+                    cfg.accentColor,
+                    cfg.accentColorAlpha,
                     { viewModel.updateConfig { c -> c.copy(accentColor = it) } },
                     { viewModel.updateConfig { c -> c.copy(accentColorAlpha = it) } },
                     modifier = Modifier.weight(1f),
@@ -296,13 +309,17 @@ internal fun ColorsSection(viewModel: LottieGenState) {
             }
             FieldRow {
                 ColorPickerRow(
-                    Strings.colorBackground, cfg.bgColor, cfg.bgColorAlpha,
+                    Strings.colorBackground,
+                    cfg.bgColor,
+                    cfg.bgColorAlpha,
                     { viewModel.updateConfig { c -> c.copy(bgColor = it) } },
                     { viewModel.updateConfig { c -> c.copy(bgColorAlpha = it) } },
                     modifier = Modifier.weight(1f),
                 )
                 ColorPickerRow(
-                    Strings.colorBorder, cfg.borderColor, cfg.borderColorAlpha,
+                    Strings.colorBorder,
+                    cfg.borderColor,
+                    cfg.borderColorAlpha,
                     { viewModel.updateConfig { c -> c.copy(borderColor = it) } },
                     { viewModel.updateConfig { c -> c.copy(borderColorAlpha = it) } },
                     modifier = Modifier.weight(1f),

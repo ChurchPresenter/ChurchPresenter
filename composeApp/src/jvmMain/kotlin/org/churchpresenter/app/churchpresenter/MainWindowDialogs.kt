@@ -176,7 +176,10 @@ internal fun MainWindowScope.InfoDialogs() {
                 appSettings = appSettings.copy(instanceLink = link)
                 settingsManager.saveSettings(appSettings)
                 instanceLinkViewModel.connect(
-                    link.primaryHost, link.primaryPort, link.apiKey, link.deviceId,
+                    link.primaryHost,
+                    link.primaryPort,
+                    link.apiKey,
+                    link.deviceId,
                     link.reconnectDelayMs.toLong(),
                 )
             },

@@ -120,7 +120,8 @@ internal class SpecBuild(
         val rest = layout.resolve(element.placement)
 
         builder.addImageLayer(
-            element.name, assetId,
+            element.name,
+            assetId,
             LottieBuilder.defaultTransform(
                 opacity = tracks.opacityProp(element, restOpacity = 100.0),
                 rotation = tracks.rotationProp(element),
@@ -179,7 +180,8 @@ internal class SpecBuild(
             )
         }
         builder.addImageLayer(
-            element.name, assetId,
+            element.name,
+            assetId,
             LottieBuilder.defaultTransform(
                 opacity = tracks.opacityProp(element, restOpacity = 100.0 * element.alphaFactor),
                 rotation = tracks.rotationProp(element),
@@ -245,11 +247,17 @@ internal class SpecBuild(
         } else {
             val animatorJson = when (animator.kind) {
                 TextAnimatorKind.SEQUENTIAL_REVEAL -> makeTextRevealAnimator(
-                    animator.startPct, animator.endPct, layout.em(animator.posOffsetEm), builder,
+                    animator.startPct,
+                    animator.endPct,
+                    layout.em(animator.posOffsetEm),
+                    builder,
                 )
                 TextAnimatorKind.RANDOM_FADE -> makeRandomFadeAnimator(
-                    animator.startPct, animator.endPct,
-                    builder.inFrames, builder.holdFrames, builder.outFrames,
+                    animator.startPct,
+                    animator.endPct,
+                    builder.inFrames,
+                    builder.holdFrames,
+                    builder.outFrames,
                 )
             }
             makeTextDataWithAnimators(
@@ -259,7 +267,8 @@ internal class SpecBuild(
         }
 
         builder.addTextLayer(
-            element.name, textData,
+            element.name,
+            textData,
             LottieBuilder.defaultTransform(
                 opacity = tracks.opacityProp(element, restOpacity = alpha),
                 rotation = tracks.rotationProp(element),

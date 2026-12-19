@@ -65,8 +65,13 @@ class SectionNamingAcrossFormatsTest {
     fun `every Russian section name SongBeamer writes is recognised`() {
         val labels = labelsOf(
             sng(
-                "Куплет 1\nпервый\n", "Припев\nвторой\n", "Хор\nтретий\n", "Мост\nчетвёртый\n",
-                "Окончание\nпятый\n", "Конец\nшестой\n", "Вступление\nседьмой\n",
+                "Куплет 1\nпервый\n",
+                "Припев\nвторой\n",
+                "Хор\nтретий\n",
+                "Мост\nчетвёртый\n",
+                "Окончание\nпятый\n",
+                "Конец\nшестой\n",
+                "Вступление\nседьмой\n",
             ),
         )
         assertEquals(

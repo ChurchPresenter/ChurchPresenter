@@ -35,7 +35,8 @@ class MainDesktopPanelRenderWidthTest {
     @Test
     fun `a spring undershooting below zero still renders a legal width`() {
         assertEquals(
-            0, panelRenderWidthPx(requestedPx = 340f, capPx = 600f, visibleFraction = -0.05f),
+            0,
+            panelRenderWidthPx(requestedPx = 340f, capPx = 600f, visibleFraction = -0.05f),
             "a negative width is not a legal measurement constraint",
         )
     }

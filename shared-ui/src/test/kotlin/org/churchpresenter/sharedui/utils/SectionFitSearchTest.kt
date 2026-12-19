@@ -50,7 +50,10 @@ class SectionFitSearchTest {
     ): (Int) -> Boolean = { size ->
         val sized = style.copy(fontSize = size.sp)
         fun measure(text: AnnotatedString) = measurer.measure(
-            text = text, style = sized, constraints = Constraints(), density = Density(1f),
+            text = text,
+            style = sized,
+            constraints = Constraints(),
+            density = Density(1f),
         ).size.also { plainMeasures++ }
         sections.all { section ->
             section.allLanguageLines().filter { it.isNotEmpty() }.all { lines ->
@@ -76,7 +79,10 @@ class SectionFitSearchTest {
     ): (Int) -> Boolean = { size ->
         val sized = style.copy(fontSize = size.sp)
         fun layout(text: AnnotatedString) = measurer.measure(
-            text = text, style = sized, constraints = Constraints(maxWidth = width), density = Density(1f),
+            text = text,
+            style = sized,
+            constraints = Constraints(maxWidth = width),
+            density = Density(1f),
         )
         sections.all { section ->
             section.allLanguageLines().filter { it.isNotEmpty() }.all { lines ->
@@ -228,8 +234,10 @@ class SectionFitSearchTest {
     @Test
     fun `a song is fitted with a fraction of the plain search's measuring`() {
         val verse = listOf(
-            "Amazing grace how sweet the sound", "That saved a wretch like me",
-            "I once was lost but now am found", "Was blind but now I see",
+            "Amazing grace how sweet the sound",
+            "That saved a wretch like me",
+            "I once was lost but now am found",
+            "Was blind but now I see",
         )
         val chorus = listOf("My chains are gone", "I've been set free", "My God my Savior has ransomed me")
         val sections = List(4) { i -> LyricSection(lines = verse.map { "$it $i" }) } +
@@ -317,7 +325,9 @@ class SectionFitSearchTest {
     @Test
     fun `a break inside a word is a split and a break at a space or a hyphen is not`() {
         fun layout(text: String, width: Int) = measurer.measure(
-            text = text, style = TextStyle(fontSize = 40.sp), constraints = Constraints(maxWidth = width),
+            text = text,
+            style = TextStyle(fontSize = 40.sp),
+            constraints = Constraints(maxWidth = width),
             density = Density(1f),
         )
         val narrow = layout("Hallelujah", 60)

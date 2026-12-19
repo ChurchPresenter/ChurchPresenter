@@ -44,7 +44,9 @@ class BackgroundScopesTest {
     @Test
     fun `a camera survives being written to a surface and read back`() {
         val camera = CameraDeviceRef(
-            devicePath = "avfoundation://1", deviceName = "Logitech BRIO", videoFormat = "1920x1080@30",
+            devicePath = "avfoundation://1",
+            deviceName = "Logitech BRIO",
+            videoFormat = "1920x1080@30",
         )
         val config = BackgroundConfig(backgroundType = Constants.BACKGROUND_CAMERA, camera = camera)
 

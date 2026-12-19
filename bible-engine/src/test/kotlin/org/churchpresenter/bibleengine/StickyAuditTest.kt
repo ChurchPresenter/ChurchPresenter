@@ -25,9 +25,12 @@ class StickyAuditTest {
         translation: String = "",
     ) = StickyRow(
         ts = "a-recorded-moment",
-        prevBook = prevBook, prevChapter = prevChapter,
-        newBook = newBook, newChapter = newChapter,
-        transcript = transcript, translation = translation,
+        prevBook = prevBook,
+        prevChapter = prevChapter,
+        newBook = newBook,
+        newChapter = newChapter,
+        transcript = transcript,
+        translation = translation,
     )
 
     @Test fun `an ordinal numbered-book citation is explained, not flagged (real session trace)`() {

@@ -491,7 +491,9 @@ class ProfilesTabScreenshotTest {
         val base = library()
         val bible = base.bibleSettings
         val youth = OutputProfile(
-            id = "youth", name = "Youth night", parentId = "main",
+            id = "youth",
+            name = "Youth night",
+            parentId = "main",
             bibleSettings = bible.copy(
                 translations = bible.translations.map {
                     if (it.fileName == "kjv.spb") it.copy(textFontSize = 50) else it

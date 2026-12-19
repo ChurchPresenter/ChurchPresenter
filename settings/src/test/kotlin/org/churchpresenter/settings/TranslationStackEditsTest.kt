@@ -153,7 +153,8 @@ class TranslationStackEditsTest {
         assertEquals(listOf("kjv1769.spb"), first.stack())
         assertEquals("/bibles", first.bibleSettings.storageDirectory)
         assertEquals(
-            listOf("kjv1769.spb"), first.bibleSettings.translations.map { it.fileName },
+            listOf("kjv1769.spb"),
+            first.bibleSettings.translations.map { it.fileName },
             "the stack itself has to hold it -- translationList() would report it either way, " +
                 "because it falls back to the legacy pair",
         )

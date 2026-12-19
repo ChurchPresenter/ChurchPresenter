@@ -229,7 +229,9 @@ class SongsTabEditorTest {
             runOnIdle {
                 request.onSave(
                     SongItem(
-                        number = "50", title = "Fresh Song", songbook = "Hymnal",
+                        number = "50",
+                        title = "Fresh Song",
+                        songbook = "Hymnal",
                         lyrics = listOf("[Verse 1]", "fresh"),
                     ),
                     SongTuning(),
@@ -250,7 +252,10 @@ class SongsTabEditorTest {
         songsTab(songEditor = spy.slot) { _, reports ->
             clickAction("New Song")
             val song = SongItem(
-                number = "51", title = "Tempo Song", songbook = "Hymnal", lyrics = listOf("[Verse 1]", "x"),
+                number = "51",
+                title = "Tempo Song",
+                songbook = "Hymnal",
+                lyrics = listOf("[Verse 1]", "x"),
             )
             runOnIdle { spy.new!!.onSave(song, SongTuning(bpm = 120)) }
             waitForIdle()

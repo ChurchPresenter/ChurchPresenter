@@ -31,15 +31,24 @@ object ZefaniaSource : BibleSource {
         XmlToSpbConverter.parse(xmlFile)
     } catch (e: IOException) {
         BibleInstallSupport.reported(
-            "Zefania module could not be parsed (${module.fileStem})", e, installTags(module), null,
+            "Zefania module could not be parsed (${module.fileStem})",
+            e,
+            installTags(module),
+            null,
         )
     } catch (e: SAXException) {
         BibleInstallSupport.reported(
-            "Zefania module could not be parsed (${module.fileStem})", e, installTags(module), null,
+            "Zefania module could not be parsed (${module.fileStem})",
+            e,
+            installTags(module),
+            null,
         )
     } catch (e: IllegalArgumentException) {
         BibleInstallSupport.reported(
-            "Zefania module could not be parsed (${module.fileStem})", e, installTags(module), null,
+            "Zefania module could not be parsed (${module.fileStem})",
+            e,
+            installTags(module),
+            null,
         )
     }
 

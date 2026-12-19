@@ -33,7 +33,8 @@ class DuplicateFinderEdgeCasesTest {
 
     private fun song(folder: String, fileName: String, title: String, vararg lyrics: String): File =
         write(
-            folder, fileName,
+            folder,
+            fileName,
             buildString {
                 appendLine("[Primary]")
                 appendLine("title: $title")
@@ -160,7 +161,8 @@ class DuplicateFinderEdgeCasesTest {
     @Test
     fun `a second title line is ignored rather than overwriting the first`() {
         val file = write(
-            "titles", "two-titles",
+            "titles",
+            "two-titles",
             """
             [Primary]
             title: The Real Title
@@ -182,7 +184,8 @@ class DuplicateFinderEdgeCasesTest {
     @Test
     fun `everything from the secondary language on is left out`() {
         val file = write(
-            "bilingual", "two-languages",
+            "bilingual",
+            "two-languages",
             """
             [Primary]
             title: Bilingual
@@ -202,7 +205,8 @@ class DuplicateFinderEdgeCasesTest {
     @Test
     fun `section headers before the primary marker do not open a section`() {
         val file = write(
-            "early", "header-first",
+            "early",
+            "header-first",
             """
             [Verse 1]
             A line that belongs to nothing
@@ -221,7 +225,8 @@ class DuplicateFinderEdgeCasesTest {
     @Test
     fun `chord and structural lines are not lyrics`() {
         val file = write(
-            "markers", "structural",
+            "markers",
+            "structural",
             """
             [Primary]
             title: With Markers
@@ -287,7 +292,8 @@ class DuplicateFinderEdgeCasesTest {
         // `author:` and `tune:` can hold Cyrillic names with the same lookalikes, but rewriting a
         // metadata line would change a field the rest of the app matches on.
         val file = write(
-            "glyphs", "metadata",
+            "glyphs",
+            "metadata",
             """
             ---
             author: Cлава

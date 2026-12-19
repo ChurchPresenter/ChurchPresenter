@@ -45,7 +45,11 @@ class SourcePropertiesShapeTest {
     fun `the section is headed and every control of an enclosing shape captioned`() =
         sourcePanel(Fixture.shape()) { _ ->
             listOf(
-                "Show Stroke", "STROKE", "FILL", "Stroke Width", "Gradient",
+                "Show Stroke",
+                "STROKE",
+                "FILL",
+                "Stroke Width",
+                "Gradient",
             ).forEach { caption ->
                 onNodeWithText(caption).assertExists("\"$caption\" must caption a control on the shape panel")
             }
@@ -117,7 +121,8 @@ class SourcePropertiesShapeTest {
             toggleCheckbox(0)
 
             assertEquals(
-                Fixture.shape().copy(showStroke = false), get(),
+                Fixture.shape().copy(showStroke = false),
+                get(),
                 "unticking the box may change only that flag",
             )
             checkboxes()[0].assertIsOff()
@@ -248,7 +253,8 @@ class SourcePropertiesShapeTest {
         toggleCheckbox(1)
 
         assertEquals(
-            Fixture.shape().copy(isGradient = true), get(),
+            Fixture.shape().copy(isGradient = true),
+            get(),
             "ticking the box may change only that flag",
         )
         checkboxes()[1].assertIsOn()
@@ -273,7 +279,8 @@ class SourcePropertiesShapeTest {
             commitField(Field.GRADIENT_POSITION, "30")
 
             assertEquals(
-                0.3f, (get() as SceneSource.ShapeSource).gradientPosition,
+                0.3f,
+                (get() as SceneSource.ShapeSource).gradientPosition,
                 "the input reads 0–100 but the model stores 0–1",
             )
         }

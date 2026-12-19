@@ -110,7 +110,8 @@ internal class BandDecorationsMore(private val cfg: BibleLottieGenConfig, b: Slo
         BandStyle.SPLIT_VERTICAL -> listOf(second(x + w * HALF, y, w * HALF, h))
         BandStyle.QUARTER_ARCH -> listOf(
             BandPiece.Shaped(
-                BandColorRole.SECOND, makeEllipse(w * ARCH_QUARTER_W, h * ARCH_QUARTER_H, listOf(x, bottom)),
+                BandColorRole.SECOND,
+                makeEllipse(w * ARCH_QUARTER_W, h * ARCH_QUARTER_H, listOf(x, bottom)),
             ),
         )
         BandStyle.TWIN_RULES -> listOf(
@@ -122,7 +123,9 @@ internal class BandDecorationsMore(private val cfg: BibleLottieGenConfig, b: Slo
         BandStyle.PENNANT -> listOf(
             poly(
                 BandColorRole.ACCENT,
-                x to y + h * PENNANT_INNER_Y, fx(PENNANT_INNER_W) to b.centerY, x to bottom - h * PENNANT_INNER_Y,
+                x to y + h * PENNANT_INNER_Y,
+                fx(PENNANT_INNER_W) to b.centerY,
+                x to bottom - h * PENNANT_INNER_Y,
             ),
             poly(BandColorRole.SECOND, x to y, fx(PENNANT_W) to b.centerY, x to bottom),
         )
@@ -152,7 +155,11 @@ internal class BandDecorationsMore(private val cfg: BibleLottieGenConfig, b: Slo
             accent(left, y, w * BOOKMARK_STRIPE, h * (1 - BOOKMARK_NOTCH)),
             poly(
                 BandColorRole.SECOND,
-                left to y, rightEdge to y, rightEdge to bottom, mid to bottom - h * BOOKMARK_NOTCH, left to bottom,
+                left to y,
+                rightEdge to y,
+                rightEdge to bottom,
+                mid to bottom - h * BOOKMARK_NOTCH,
+                left to bottom,
             ),
         )
     }
@@ -162,9 +169,12 @@ internal class BandDecorationsMore(private val cfg: BibleLottieGenConfig, b: Slo
         val armW = w * BRACKET_ARM_W
         val armH = h * BRACKET_ARM_H
         return listOf(
-            accent(x, y, armW, BRACKET_PX), accent(x, y, BRACKET_PX, armH),
-            accent(right - armW, y, armW, BRACKET_PX), accent(right - BRACKET_PX, y, BRACKET_PX, armH),
-            accent(x, bottom - BRACKET_PX, armW, BRACKET_PX), accent(x, bottom - armH, BRACKET_PX, armH),
+            accent(x, y, armW, BRACKET_PX),
+            accent(x, y, BRACKET_PX, armH),
+            accent(right - armW, y, armW, BRACKET_PX),
+            accent(right - BRACKET_PX, y, BRACKET_PX, armH),
+            accent(x, bottom - BRACKET_PX, armW, BRACKET_PX),
+            accent(x, bottom - armH, BRACKET_PX, armH),
             accent(right - armW, bottom - BRACKET_PX, armW, BRACKET_PX),
             accent(right - BRACKET_PX, bottom - armH, BRACKET_PX, armH),
         )
@@ -214,7 +224,10 @@ internal class BandDecorationsMore(private val cfg: BibleLottieGenConfig, b: Slo
         return listOf(
             poly(
                 BandColorRole.TERTIARY,
-                edge - cut - stripe to y, edge - cut to y, edge to y + cut, edge - stripe to y + cut,
+                edge - cut - stripe to y,
+                edge - cut to y,
+                edge to y + cut,
+                edge - stripe to y + cut,
             ),
             poly(BandColorRole.SECOND, x to y, edge - cut to y, edge to y + cut, edge to bottom, x to bottom),
         )

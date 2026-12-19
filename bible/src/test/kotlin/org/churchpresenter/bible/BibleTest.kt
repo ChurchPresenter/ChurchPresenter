@@ -264,8 +264,13 @@ class BibleTest {
             books = listOf(SpbFixture.Book(19, "Псалтирь", 1)),
             verses = listOf(
                 SpbFixture.Verse(
-                    book = 19, chapter = 22, verse = 1, text = "Господь — Пастырь мой",
-                    codeBook = 19, codeChapter = 23, codeVerse = 1,
+                    book = 19,
+                    chapter = 22,
+                    verse = 1,
+                    text = "Господь — Пастырь мой",
+                    codeBook = 19,
+                    codeChapter = 23,
+                    codeVerse = 1,
                 ),
             ),
         )

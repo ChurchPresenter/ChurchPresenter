@@ -261,12 +261,14 @@ internal fun PlacementEditor(state: EditorState, element: ElementSpec, onChange:
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             NumberField(
-                Strings.editorOffsetX, placement.offsetXEm,
+                Strings.editorOffsetX,
+                placement.offsetXEm,
                 onCommit = { onChange(placement.copy(offsetXEm = it)) },
                 modifier = Modifier.weight(1f),
             )
             NumberField(
-                Strings.editorOffsetY, placement.offsetYEm,
+                Strings.editorOffsetY,
+                placement.offsetYEm,
                 onCommit = { onChange(placement.copy(offsetYEm = it)) },
                 modifier = Modifier.weight(1f),
             )
@@ -281,12 +283,14 @@ internal fun PlacementEditor(state: EditorState, element: ElementSpec, onChange:
         if (element.hasPivot) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 NumberField(
-                    Strings.editorPivotX, placement.pivotXEm,
+                    Strings.editorPivotX,
+                    placement.pivotXEm,
                     onCommit = { onChange(placement.copy(pivotXEm = it)) },
                     modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    Strings.editorPivotY, placement.pivotYEm,
+                    Strings.editorPivotY,
+                    placement.pivotYEm,
                     onCommit = { onChange(placement.copy(pivotYEm = it)) },
                     modifier = Modifier.weight(1f),
                 )
@@ -354,14 +358,16 @@ private fun AlignOverrides(placement: Placement, onChange: (Placement) -> Unit) 
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     NumberField(
-                        Strings.editorOffsetX, override.offsetXEm ?: placement.offsetXEm,
+                        Strings.editorOffsetX,
+                        override.offsetXEm ?: placement.offsetXEm,
                         onCommit = { new ->
                             onChange(placement.withOverride(align) { it.copy(offsetXEm = new) })
                         },
                         modifier = Modifier.weight(1f),
                     )
                     NumberField(
-                        Strings.editorOffsetY, override.offsetYEm ?: placement.offsetYEm,
+                        Strings.editorOffsetY,
+                        override.offsetYEm ?: placement.offsetYEm,
                         onCommit = { new ->
                             onChange(placement.withOverride(align) { it.copy(offsetYEm = new) })
                         },
@@ -386,8 +392,10 @@ internal fun SizeEditor(size: SizeSpec, onChange: (SizeSpec) -> Unit) {
         OptionDropdown(
             label = Strings.editorSizeType,
             options = listOf(
-                Strings.editorSizeEm, Strings.editorSizeContent,
-                Strings.editorSizeTextWrap, Strings.editorSizeCanvasWidth,
+                Strings.editorSizeEm,
+                Strings.editorSizeContent,
+                Strings.editorSizeTextWrap,
+                Strings.editorSizeCanvasWidth,
             ),
             selected = when (size) {
                 is SizeSpec.Em -> Strings.editorSizeEm
@@ -410,22 +418,30 @@ internal fun SizeEditor(size: SizeSpec, onChange: (SizeSpec) -> Unit) {
         when (size) {
             is SizeSpec.Em -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 NumberField(
-                    Strings.editorWidthEm, size.wEm,
-                    onCommit = { onChange(size.copy(wEm = it)) }, modifier = Modifier.weight(1f),
+                    Strings.editorWidthEm,
+                    size.wEm,
+                    onCommit = { onChange(size.copy(wEm = it)) },
+                    modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    Strings.editorHeightEm, size.hEm,
-                    onCommit = { onChange(size.copy(hEm = it)) }, modifier = Modifier.weight(1f),
+                    Strings.editorHeightEm,
+                    size.hEm,
+                    onCommit = { onChange(size.copy(hEm = it)) },
+                    modifier = Modifier.weight(1f),
                 )
             }
             is SizeSpec.ContentDerived -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 NumberField(
-                    Strings.editorPadX, size.padXEm,
-                    onCommit = { onChange(size.copy(padXEm = it)) }, modifier = Modifier.weight(1f),
+                    Strings.editorPadX,
+                    size.padXEm,
+                    onCommit = { onChange(size.copy(padXEm = it)) },
+                    modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    Strings.editorPadY, size.padYEm,
-                    onCommit = { onChange(size.copy(padYEm = it)) }, modifier = Modifier.weight(1f),
+                    Strings.editorPadY,
+                    size.padYEm,
+                    onCommit = { onChange(size.copy(padYEm = it)) },
+                    modifier = Modifier.weight(1f),
                 )
             }
             is SizeSpec.TextWrap -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -438,18 +454,24 @@ internal fun SizeEditor(size: SizeSpec, onChange: (SizeSpec) -> Unit) {
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     NumberField(
-                        Strings.editorPadX, size.padXEm,
-                        onCommit = { onChange(size.copy(padXEm = it)) }, modifier = Modifier.weight(1f),
+                        Strings.editorPadX,
+                        size.padXEm,
+                        onCommit = { onChange(size.copy(padXEm = it)) },
+                        modifier = Modifier.weight(1f),
                     )
                     NumberField(
-                        Strings.editorPadY, size.padYEm,
-                        onCommit = { onChange(size.copy(padYEm = it)) }, modifier = Modifier.weight(1f),
+                        Strings.editorPadY,
+                        size.padYEm,
+                        onCommit = { onChange(size.copy(padYEm = it)) },
+                        modifier = Modifier.weight(1f),
                     )
                 }
             }
             is SizeSpec.CanvasWidth -> NumberField(
-                Strings.editorHeightEm, size.hEm,
-                onCommit = { onChange(size.copy(hEm = it)) }, modifier = Modifier.fillMaxWidth(),
+                Strings.editorHeightEm,
+                size.hEm,
+                onCommit = { onChange(size.copy(hEm = it)) },
+                modifier = Modifier.fillMaxWidth(),
             )
         }
     }
@@ -479,12 +501,16 @@ internal fun CornerEditor(corner: CornerSpec, onChange: (CornerSpec) -> Unit) {
         )
         when (corner) {
             is CornerSpec.FromConfig -> NumberField(
-                Strings.editorCornerFactor, corner.factor,
-                onCommit = { onChange(corner.copy(factor = it)) }, modifier = Modifier.fillMaxWidth(),
+                Strings.editorCornerFactor,
+                corner.factor,
+                onCommit = { onChange(corner.copy(factor = it)) },
+                modifier = Modifier.fillMaxWidth(),
             )
             is CornerSpec.Em -> NumberField(
-                Strings.editorCornerRadius, corner.em,
-                onCommit = { onChange(corner.copy(em = it)) }, modifier = Modifier.fillMaxWidth(),
+                Strings.editorCornerRadius,
+                corner.em,
+                onCommit = { onChange(corner.copy(em = it)) },
+                modifier = Modifier.fillMaxWidth(),
             )
             is CornerSpec.None -> Unit
         }

@@ -151,8 +151,10 @@ private fun SimpleSongFields(
                 emphasis = true,
             )
             FieldCard(
-                stringResource(Res.string.song_number), state.number,
-                { v -> if (v.all { it.isDigit() }) state.number = v }, weight = 0.7f,
+                stringResource(Res.string.song_number),
+                state.number,
+                { v -> if (v.all { it.isDigit() }) state.number = v },
+                weight = 0.7f,
             )
             SongbookCard(
                 songbook = state.songbook,

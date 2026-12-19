@@ -59,7 +59,11 @@ class ClassWarmUpTest {
             val jar = File(dir, "a.jar")
             JarOutputStream(jar.outputStream()).use { out ->
                 listOf(
-                    "p/q/A.class", "p/q/A\$1.class", "p/q/r/B.class", "p/Other.class", "p/q/data.txt",
+                    "p/q/A.class",
+                    "p/q/A\$1.class",
+                    "p/q/r/B.class",
+                    "p/Other.class",
+                    "p/q/data.txt",
                     "p/q/module-info.class",
                 )
                     .forEach {

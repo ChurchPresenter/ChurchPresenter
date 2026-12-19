@@ -30,7 +30,8 @@ class BibleViewModelLookAheadTest {
         dir = Files.createTempDirectory("cp-bible-lookahead-test").toFile()
         // Genesis: 2 chapters x 2 verses; Exodus: 1 chapter x 2 verses.
         SpbFixture.spbFile(
-            dir, name = "test.spb",
+            dir,
+            name = "test.spb",
             content = SpbFixture.buildContent(
             title = "Look-ahead Bible",
             books = listOf(SpbFixture.Book(1, "Genesis", 2), SpbFixture.Book(2, "Exodus", 1)),

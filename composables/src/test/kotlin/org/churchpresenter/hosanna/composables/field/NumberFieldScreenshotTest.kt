@@ -36,12 +36,24 @@ class NumberFieldScreenshotTest {
                 interactionSource = remember { frozenSource(state) }, helper = "0 = loop forever", enabled = enabled,
             )
             NumberField(
-                24.0, {}, "Photos", NumberRange(1.0, 200.0), actions, width,
-                interactionSource = remember { frozenSource(state) }, enabled = enabled,
+                24.0,
+                {},
+                "Photos",
+                NumberRange(1.0, 200.0),
+                actions,
+                width,
+                interactionSource = remember { frozenSource(state) },
+                enabled = enabled,
             )
             NumberField(
-                1920.0, {}, "Width", NumberRange(1.0, 7680.0), actions, width,
-                interactionSource = remember { frozenSource(state) }, enabled = enabled,
+                1920.0,
+                {},
+                "Width",
+                NumberRange(1.0, 7680.0),
+                actions,
+                width,
+                interactionSource = remember { frozenSource(state) },
+                enabled = enabled,
             )
         }
     }
@@ -50,16 +62,28 @@ class NumberFieldScreenshotTest {
     private fun Units(state: ButtonState = ButtonState.Rest, enabled: Boolean = true) {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             UnitField(
-                70.0, {}, "%", NumberRange(0.0, 100.0),
-                interactionSource = remember { frozenSource(state) }, enabled = enabled,
+                70.0,
+                {},
+                "%",
+                NumberRange(0.0, 100.0),
+                interactionSource = remember { frozenSource(state) },
+                enabled = enabled,
             )
             UnitField(
-                -45.0, {}, "°", NumberRange(-180.0, 180.0),
-                interactionSource = remember { frozenSource(state) }, enabled = enabled,
+                -45.0,
+                {},
+                "°",
+                NumberRange(-180.0, 180.0),
+                interactionSource = remember { frozenSource(state) },
+                enabled = enabled,
             )
             UnitField(
-                2.5, {}, "sec", NumberRange(0.0, 30.0, step = 0.5, decimals = 1),
-                interactionSource = remember { frozenSource(state) }, enabled = enabled,
+                2.5,
+                {},
+                "sec",
+                NumberRange(0.0, 30.0, step = 0.5, decimals = 1),
+                interactionSource = remember { frozenSource(state) },
+                enabled = enabled,
             )
         }
     }

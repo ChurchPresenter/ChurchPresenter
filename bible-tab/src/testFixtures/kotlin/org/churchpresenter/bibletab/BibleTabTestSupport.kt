@@ -286,8 +286,14 @@ fun bibleTab(
                     // instance, has to reach BibleViewModel.updateSettings to reload anything.
                     var appSettings by remember { mutableStateOf(initialSettings) }
                     AppSideOfTheStack(
-                        vm, appSettings, { appSettings = it }, settingsEdit,
-                        followStack, presenter, isPresenting, reports,
+                        vm,
+                        appSettings,
+                        { appSettings = it },
+                        settingsEdit,
+                        followStack,
+                        presenter,
+                        isPresenting,
+                        reports,
                     )
                     ThemedForTest(themeMode) {
                         Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {

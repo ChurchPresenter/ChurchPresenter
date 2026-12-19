@@ -146,7 +146,10 @@ fun PresenterOutputContent(
                     ) {
                         var prevEffectiveMode by remember { mutableStateOf(effectiveMode) }
                         val screenCrossfadeActive = isScreenCrossfadeActive(
-                        outputSettings.bibleSettings, outputSettings.songSettings, effectiveMode, prevEffectiveMode,
+                        outputSettings.bibleSettings,
+                            outputSettings.songSettings,
+                            effectiveMode,
+                            prevEffectiveMode,
                     )
                         if (effectiveMode != prevEffectiveMode) prevEffectiveMode = effectiveMode
                         val modeContent: @Composable (Presenting) -> Unit = { mode ->

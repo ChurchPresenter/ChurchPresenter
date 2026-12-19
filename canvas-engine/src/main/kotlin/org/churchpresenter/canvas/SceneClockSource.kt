@@ -59,8 +59,12 @@ internal fun ClockSourceContent(source: SceneSource.ClockSource, modifier: Modif
             // A bent line is drawn glyph by glyph rather than laid out as text, so there is no line
             // box to band and no block to box: the backdrop is skipped rather than misplaced.
             CurvedText(
-                displayText, source.curve, style, Modifier.fillMaxSize(),
-                outline = source.outline, outlineScale = fontScale,
+                displayText,
+                source.curve,
+                style,
+                Modifier.fillMaxSize(),
+                outline = source.outline,
+                outlineScale = fontScale,
             )
         } else {
             val painter = rememberTextBackdropPainter(source.backdrop, fontScale)
@@ -131,8 +135,11 @@ private fun countUpText(source: SceneSource.ClockSource): String {
 private fun targetTimeText(source: SceneSource.ClockSource): String {
     var text by remember { mutableStateOf("") }
     LaunchedEffect(
-        source.targetTimeHour, source.targetTimeMinute, source.targetTimeSecond,
-        source.showHours, source.showSeconds,
+        source.targetTimeHour,
+        source.targetTimeMinute,
+        source.targetTimeSecond,
+        source.showHours,
+        source.showSeconds,
     ) {
         while (isActive) {
             val remaining =

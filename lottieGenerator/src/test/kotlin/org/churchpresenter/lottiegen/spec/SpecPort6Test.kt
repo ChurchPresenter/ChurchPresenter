@@ -137,7 +137,8 @@ class SpecPort6Test {
             val actualLayers = actual["layers"]!!.jsonArray.map { it.jsonObject }
 
             assertEquals(
-                expectedLayers.map { it.name() }, actualLayers.map { it.name() },
+                expectedLayers.map { it.name() },
+                actualLayers.map { it.name() },
                 "layer names/order [$label]",
             )
 
@@ -157,7 +158,8 @@ class SpecPort6Test {
                         assertTrue(actAnimators.isNotEmpty(), "text animators missing $layerLabel")
                     }
                     assertEquals(
-                        expAnimators.isEmpty(), actAnimators.isEmpty(),
+                        expAnimators.isEmpty(),
+                        actAnimators.isEmpty(),
                         "text animator presence $layerLabel",
                     )
                 }

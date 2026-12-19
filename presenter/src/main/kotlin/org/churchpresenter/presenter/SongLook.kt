@@ -298,6 +298,12 @@ internal fun rememberSongLookResources(
         systemFontFamilyOrDefault(if (isLowerThird) ss.lowerThirdLookAheadNextFontType else ss.lookAheadNextFontType)
     }
     return SongLookResources(
-        titleFontFamily, lyricsFontFamily, titleColor, lyricsColor, chordColor, laColor, laFontFamily,
+        titleFontFamily,
+        lyricsFontFamily,
+        titleColor,
+        lyricsColor,
+        chordColor,
+        laColor,
+        laFontFamily,
     )
 }

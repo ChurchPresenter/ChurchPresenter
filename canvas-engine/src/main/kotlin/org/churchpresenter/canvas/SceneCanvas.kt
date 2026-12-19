@@ -151,7 +151,9 @@ fun SceneCanvas(
                                         val shape = drawnShape(
                                             tool = activeTool,
                                             stroke = ShapeStroke(
-                                                drawingStrokeColor, drawingFillColor, drawingStrokeWidth,
+                                                drawingStrokeColor,
+                                                drawingFillColor,
+                                                drawingStrokeWidth,
                                             ),
                                             start = drawStartNorm,
                                             end = drawCurrentNorm,
@@ -187,7 +189,10 @@ fun SceneCanvas(
             }
             // The selected layer's grip goes above them all, so a covered layer can still be moved.
             SelectedSourceGrip(
-                drawn.sources, selectedSourceId.takeIf { isInteractive }, Size(cw, ch), activeTool,
+                drawn.sources,
+                selectedSourceId.takeIf { isInteractive },
+                Size(cw, ch),
+                activeTool,
                 onTransformChanged,
             ) { activeSnapLines = it }
 
@@ -231,7 +236,8 @@ internal fun drawnShape(
                 val maxX = maxOf(start.x, end.x)
                 val maxY = maxOf(start.y, end.y)
                 SourceTransform(
-                    x = minX, y = minY,
+                    x = minX,
+                    y = minY,
                     width = (maxX - minX).coerceAtLeast(MIN_SHAPE_EXTENT),
                     height = (maxY - minY).coerceAtLeast(MIN_SHAPE_EXTENT),
                 )
@@ -242,7 +248,8 @@ internal fun drawnShape(
                 val maxX = freehand.maxOf { it.x }
                 val maxY = freehand.maxOf { it.y }
                 SourceTransform(
-                    x = minX, y = minY,
+                    x = minX,
+                    y = minY,
                     width = (maxX - minX).coerceAtLeast(MIN_SHAPE_EXTENT),
                     height = (maxY - minY).coerceAtLeast(MIN_SHAPE_EXTENT),
                 )

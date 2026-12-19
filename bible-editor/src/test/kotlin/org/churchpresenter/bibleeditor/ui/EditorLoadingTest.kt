@@ -64,7 +64,12 @@ class EditorLoadingTest {
         withEditor(
             listOf(
                 EditEntry(
-                    1, EditorFixture.NOW, "gone.spb", MATTHEW, 17, 2,
+                    1,
+                    EditorFixture.NOW,
+                    "gone.spb",
+                    MATTHEW,
+                    17,
+                    2,
             after = VerseChange(text = "x"),
                 ),
             ),

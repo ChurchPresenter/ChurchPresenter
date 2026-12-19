@@ -238,8 +238,11 @@ class SystemSettingsTabTest {
         val settings = statefulSystemTab(AppSettings(tabLabelMargin = TabLabelMargin.SMALL))
         val names = listOf("Medium-small", "Normal", "Medium-large", "Large", "Small")
         val expected = listOf(
-            TabLabelMargin.SMALL_NORMAL, TabLabelMargin.NORMAL, TabLabelMargin.NORMAL_LARGE,
-            TabLabelMargin.LARGE, TabLabelMargin.SMALL,
+            TabLabelMargin.SMALL_NORMAL,
+            TabLabelMargin.NORMAL,
+            TabLabelMargin.NORMAL_LARGE,
+            TabLabelMargin.LARGE,
+            TabLabelMargin.SMALL,
         )
 
         onNode(hasText("Small") and hasClickAction()).assertExists()

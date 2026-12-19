@@ -52,7 +52,9 @@ class ProfileLinkUiTest {
 
     private fun doc(extraYouthOverrides: Map<String, (OutputProfile) -> OutputProfile> = emptyMap()): AppSettings {
         var youth = OutputProfile(
-            id = "youth", name = "Youth night", parentId = "main",
+            id = "youth",
+            name = "Youth night",
+            parentId = "main",
             bibleSettings = bible.copy(
                 translations = bible.translations.map {
                     if (it.fileName == "kjv.spb") it.copy(textFontSize = 50) else it
@@ -182,7 +184,11 @@ class ProfileLinkUiTest {
     fun `a long list of differences shows six, then the rest on asking`() = profilesTab(
         doc(
             listOf(
-                "look.media.pictures", "look.media.video", "look.slide.web", "look.slide.canvas", "look.graphics",
+                "look.media.pictures",
+                "look.media.video",
+                "look.slide.web",
+                "look.slide.canvas",
+                "look.graphics",
             ).associateWith { path ->
                 {
                     p: OutputProfile ->

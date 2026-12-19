@@ -62,7 +62,11 @@ class WindowPlacementSettingsTest {
     fun `a floating window round-trips its geometry through settings`() {
         val saved = AppSettings().withWindowGeometry(
             placement = windowPlacementToSettings(WindowPlacement.Floating),
-            isFloating = true, width = 1024, height = 768, x = 33, y = 44,
+            isFloating = true,
+            width = 1024,
+            height = 768,
+            x = 33,
+            y = 44,
         )
 
         assertEquals(WindowPlacement.Floating, windowPlacementFromSettings(saved.windowPlacement))

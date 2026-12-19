@@ -185,7 +185,9 @@ private fun IntroHero(onSkip: () -> Unit, animate: Boolean) {
             .drawBehind {
                 drawRect(
                     Brush.radialGradient(
-                        0f to HeroTop, HERO_MID_STOP to HeroMid, 1f to HeroEdge,
+                        0f to HeroTop,
+                        HERO_MID_STOP to HeroMid,
+                        1f to HeroEdge,
                         center = Offset(size.width / 2f, size.height * HERO_LIGHT_FROM_TOP),
                         radius = size.width * HERO_REACH,
                     ),
@@ -249,7 +251,8 @@ private fun heroMotion(): HeroMotion {
     val easeInOut = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)
     val ringA = transition.animateFloat(0f, 1f, infiniteRepeatable(tween(RING_MS, easing = easeOut)), label = "a")
     val ringB = transition.animateFloat(
-        0f, 1f,
+        0f,
+        1f,
         infiniteRepeatable(tween(RING_MS, easing = easeOut), initialStartOffset = StartOffset(RING_MS / 2)),
         label = "b",
     )
