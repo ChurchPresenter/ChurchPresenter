@@ -112,8 +112,7 @@ performance:
 #     HTML/JS where the indentation is load-bearing; ArgumentListWrapping 5084; Wrapping 3027;
 #   ImportOrdering 1352; MultiLineIfElse 1049; NoMultipleSpaces 1032 (aligned tables and comments);
 #   ParameterListWrapping 141; AnnotationOnSeparateLine 108; TrailingCommaOnCallSite and
-#   TrailingCommaOnDeclarationSite; Filename 4 (each needs a rename);
-#   MaximumLineLength -- detekt's own MaxLineLength (style:) is the one in force.
+#   TrailingCommaOnDeclarationSite; Filename 4 (each needs a rename).
 formatting:
   active: true
   autoCorrect: true
@@ -138,8 +137,6 @@ formatting:
   TrailingCommaOnDeclarationSite:
     active: false
   Filename:
-    active: false
-  MaximumLineLength:
     active: false
   FinalNewline:
     active: true

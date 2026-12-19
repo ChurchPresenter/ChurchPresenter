@@ -218,7 +218,10 @@ class ProfileLinkUiTest {
     @Test
     fun `a master's card lists its followers, and one click opens a follower`() = profilesTab(doc()) { _ ->
         onNodeWithText("Linked profiles").assertExists()
-        onAllNodes(hasTextExactly("Youth night") and hasAnyAncestor(hasTestTag(CONTEXT_CARD_TAG)), useUnmergedTree = true)[0]
+        onAllNodes(
+            hasTextExactly("Youth night") and hasAnyAncestor(hasTestTag(CONTEXT_CARD_TAG)),
+            useUnmergedTree = true,
+        )[0]
             .performClick()
         waitForIdle()
         assertShown("Linked to Sanctuary")
