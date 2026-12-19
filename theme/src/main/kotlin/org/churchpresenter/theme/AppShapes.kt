@@ -68,18 +68,6 @@ object AppRadius {
     fun nested(inner: Dp, padding: Dp): Dp = if (inner == 0.dp) 0.dp else inner + padding
 }
 
-/**
- * The corners of what the outputs draw. [ROUNDNESS] does not apply: restyling the app must not change
- * what is projected.
- */
-object OutputRadius {
-    /** The cards behind dictionary entries, captions and subtitles. */
-    val Card: Dp = 16.dp
-
-    /** The Q&A question and QR panels. */
-    val Panel: Dp = 24.dp
-}
-
 @Immutable
 data class AppShapes(
     val xs: Shape,

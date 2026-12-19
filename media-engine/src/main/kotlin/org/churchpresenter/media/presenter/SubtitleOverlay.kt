@@ -37,7 +37,7 @@ import org.churchpresenter.sharedui.presenter.rectIn
 import org.churchpresenter.sharedui.presenter.sttPositionToAlignment
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
-import org.churchpresenter.theme.OutputRadius
+import org.churchpresenter.theme.AppRadius
 
 /**
  * Draws the app-parsed subtitle cue for a video, styled per [mediaSettings].
@@ -154,7 +154,7 @@ fun SubtitleOverlay(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(OutputRadius.Card * scaleFactor))
+                            .clip(RoundedCornerShape(AppRadius.XL * scaleFactor))
                             .background(cardBg)
                             .padding((CARD_PADDING_DP * scaleFactor).dp),
                     ) {

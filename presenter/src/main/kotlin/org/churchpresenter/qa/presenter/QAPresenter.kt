@@ -60,7 +60,7 @@ import org.churchpresenter.sharedui.utils.generateQRCodeBitmap
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.qa_qr_message_default
 import org.churchpresenter.strings.generated.resources.qr_code
-import org.churchpresenter.theme.OutputRadius
+import org.churchpresenter.theme.AppRadius
 import org.jetbrains.compose.resources.stringResource
 
 /** The card the question is drawn in, and so the space auto-fit measures against. */
@@ -162,7 +162,7 @@ private fun QAPresenterContent(
             Box(
                 modifier = Modifier
                     .padding(CARD_PADDING)
-                    .clip(RoundedCornerShape(OutputRadius.Panel))
+                    .clip(RoundedCornerShape(AppRadius.XL))
                     .background(cardBg)
                     .padding(CARD_INNER_PADDING),
                 contentAlignment = Alignment.Center,
@@ -243,7 +243,7 @@ fun QAQRCodePresenter(
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
-                .clip(RoundedCornerShape(OutputRadius.Panel * unit))
+                .clip(RoundedCornerShape(AppRadius.XL * unit))
                 .background(bgColor)
                 .padding((QR_CARD_PADDING * unit).dp),
         ) {
@@ -342,7 +342,7 @@ private fun BoxedQuestion(
     BoxedItem(rect, box, qaSettings.horizontalAlignment, textBoxKey(QA_QUESTION_BOX, false)) {
         Box(
             modifier = Modifier
-                .clip(RoundedCornerShape(OutputRadius.Panel))
+                .clip(RoundedCornerShape(AppRadius.XL))
                 .background(cardBg)
                 .padding(CARD_INNER_PADDING),
             contentAlignment = Alignment.Center,
