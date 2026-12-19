@@ -204,7 +204,9 @@ object CrosswordLayoutEngine {
 
     private fun placeWord(
         grid: MutableMap<Pair<Int, Int>, Char>,
-        word: String, row: Int, col: Int,
+        word: String,
+        row: Int,
+        col: Int,
         dir: CrosswordDirection,
     ) {
         word.forEachIndexed { i, ch ->
@@ -265,7 +267,9 @@ object CrosswordLayoutEngine {
 
     internal fun isValid(
         grid: Map<Pair<Int, Int>, Char>,
-        word: String, row: Int, col: Int,
+        word: String,
+        row: Int,
+        col: Int,
         dir: CrosswordDirection,
     ): Boolean {
         // Cells immediately before and after the word must be empty
@@ -284,7 +288,8 @@ object CrosswordLayoutEngine {
 
     private fun blocksLetter(
         grid: Map<Pair<Int, Int>, Char>,
-        r: Int, c: Int,
+        r: Int,
+        c: Int,
         letter: Char,
         dir: CrosswordDirection,
     ): Boolean {
@@ -297,7 +302,8 @@ object CrosswordLayoutEngine {
     }
 
     internal fun renderGrid(
-        level: Int, title: String,
+        level: Int,
+        title: String,
         placed: List<PlacedEntry>,
         grid: Map<Pair<Int, Int>, Char>,
         originalClues: List<CrosswordClue>,

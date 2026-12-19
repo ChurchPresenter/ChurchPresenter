@@ -111,7 +111,7 @@ performance:
 #   Indentation 6430 -- most of it the server's route files, whose bodies sit around raw-string
 #     HTML/JS where the indentation is load-bearing; ArgumentListWrapping 5084; Wrapping 3027;
 #   ImportOrdering 1352; MultiLineIfElse 1049; NoMultipleSpaces 1032 (aligned tables and comments);
-#   ParameterListWrapping 141; TrailingCommaOnCallSite.
+#   TrailingCommaOnCallSite.
 formatting:
   active: true
   autoCorrect: true
@@ -128,7 +128,7 @@ formatting:
   NoMultipleSpaces:
     active: false
   ParameterListWrapping:
-    active: false
+    active: true
   TrailingCommaOnCallSite:
     active: false
   TrailingCommaOnDeclarationSite:

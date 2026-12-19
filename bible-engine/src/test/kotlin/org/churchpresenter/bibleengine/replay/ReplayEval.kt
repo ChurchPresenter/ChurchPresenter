@@ -38,7 +38,11 @@ object ReplayEval {
      * number Psalms differently), so they are matched the old way.
      */
     data class GroundTruth(
-        val tsMs: Long, val book: Int, val chapter: Int, val verse: Int, val canonical: Boolean = false,
+        val tsMs: Long,
+        val book: Int,
+        val chapter: Int,
+        val verse: Int,
+        val canonical: Boolean = false,
     )
 
     /** `BxxxCyyyVzzz` → book/chapter/verse, the numbering every module agrees on. */

@@ -116,9 +116,12 @@ internal sealed interface TimingBehavior {
         override val target: BehaviorTarget?,
         override val durMs: Long?,
         override val delayMs: Long,
-        val fromX: Double?, val fromY: Double?,
-        val toX: Double?, val toY: Double?,
-        val byX: Double?, val byY: Double?,
+        val fromX: Double?,
+        val fromY: Double?,
+        val toX: Double?,
+        val toY: Double?,
+        val byX: Double?,
+        val byY: Double?,
     ) : TimingBehavior
 
     /**

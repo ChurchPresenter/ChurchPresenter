@@ -49,7 +49,11 @@ class CompiledStyleMatrixTest {
 
     /** One point in the option matrix. */
     private data class Combo(
-        val style: String, val align: LottieAlignment, val detail: Boolean, val logo: Boolean, val bg: Boolean,
+        val style: String,
+        val align: LottieAlignment,
+        val detail: Boolean,
+        val logo: Boolean,
+        val bg: Boolean,
     ) {
         fun config(): LottieGenConfig {
             var c = LottieGenConfig(style = style, align = align.id, bgEnabled = bg)

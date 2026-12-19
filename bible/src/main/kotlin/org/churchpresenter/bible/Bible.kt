@@ -632,8 +632,11 @@ class Bible {
      * Returns: (bookName, verseText, verseId, displayChapter, displayVerse)
      */
     data class CodeLookupResult(
-        val bookName: String, val verseText: String, val verseId: String,
-        val displayChapter: Int, val displayVerse: Int,
+        val bookName: String,
+        val verseText: String,
+        val verseId: String,
+        val displayChapter: Int,
+        val displayVerse: Int,
     )
 
     fun getVerseDetailsByCode(codeBook: Int, codeChapter: Int, codeVerse: Int): CodeLookupResult? {

@@ -16,8 +16,11 @@ import androidx.compose.ui.test.performScrollToIndex
 /** The History panel: empty, every kind of change, one verse, and its three scopes. */
 class BibleEditorHistoryScreenshotTest {
 
-    private fun shoot(name: String, shot: Shot = Shot(history = EditorFixture.everyKind()),
-        drive: ComposeUiTest.() -> Unit = {},) =
+    private fun shoot(
+        name: String,
+        shot: Shot = Shot(history = EditorFixture.everyKind()),
+        drive: ComposeUiTest.() -> Unit = {},
+    ) =
         shootEditor(SECTION, name, shot, drive)
 
     @Test
