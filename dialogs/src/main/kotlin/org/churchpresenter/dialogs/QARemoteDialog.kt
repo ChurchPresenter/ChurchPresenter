@@ -158,7 +158,7 @@ fun QARemoteDialog(
                     copyText = { text ->
                         SystemClipboard.copy(text)
                     },
-                    onDismiss = onDismiss
+                    onDismiss = onDismiss,
                 )
             }
         }
@@ -199,20 +199,20 @@ internal fun QARemoteContent(
 
     Panel(
         modifier = Modifier.fillMaxSize(),
-        color = AppTheme.colors.background
+        color = AppTheme.colors.background,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
                 .padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
                 text = stringResource(Res.string.qa_remote_dialog_description),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
 
             if (submissionUrl.isNotEmpty()) {
@@ -220,7 +220,7 @@ internal fun QARemoteContent(
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     // ── Left: Submission QR ──────────────────────────
                     QaQrColumn(
@@ -238,14 +238,14 @@ internal fun QARemoteContent(
                             stringResource(Res.string.qa_public_access),
                             style = AppTheme.typography.subtitle,
                             fontWeight = FontWeight.Bold,
-                            color = AppTheme.colors.onSurface
+                            color = AppTheme.colors.onSurface,
                         )
                         Spacer(Modifier.height(4.dp))
                         Text(
                             stringResource(Res.string.qa_public_access_description),
                             style = AppTheme.typography.caption,
                             color = AppTheme.colors.onSurfaceVariant,
-                            textAlign = TextAlign.Center
+                            textAlign = TextAlign.Center,
                         )
                         Spacer(Modifier.height(8.dp))
 
@@ -285,7 +285,7 @@ internal fun QARemoteContent(
                     stringResource(Res.string.qa_server_hint),
                     style = AppTheme.typography.caption,
                     color = AppTheme.colors.onSurfaceVariant,
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
                 )
             }
 
@@ -346,7 +346,7 @@ private fun QaTunnelControls(
                 color = AppTheme.colors.error,
                 style = AppTheme.typography.caption,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(bottom = 4.dp)
+                modifier = Modifier.padding(bottom = 4.dp),
             )
             StandardButton(
                 text = stringResource(Res.string.qa_retry),
@@ -372,7 +372,7 @@ private fun QaQrColumn(
             title,
             style = AppTheme.typography.subtitle,
             fontWeight = FontWeight.Bold,
-            color = AppTheme.colors.onSurface
+            color = AppTheme.colors.onSurface,
         )
         if (description != null) {
             Spacer(Modifier.height(4.dp))
@@ -380,7 +380,7 @@ private fun QaQrColumn(
                 description,
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
         Spacer(Modifier.height(8.dp))
@@ -394,7 +394,7 @@ private fun QaQrColumn(
                 shownUrl,
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.primary,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
         Spacer(Modifier.height(8.dp))
@@ -418,7 +418,7 @@ Column(modifier = modifier) {
     Text(
         stringResource(Res.string.qa_qr_message_label),
         style = AppTheme.typography.captionSmall,
-        color = AppTheme.colors.onSurface
+        color = AppTheme.colors.onSurface,
     )
     Spacer(Modifier.height(4.dp))
     TextField(
@@ -456,13 +456,13 @@ private fun QaPublicToggle(
 Text(
     stringResource(Res.string.qa_qr_code_shows),
     style = AppTheme.typography.captionSmall,
-    color = AppTheme.colors.onSurfaceVariant
+    color = AppTheme.colors.onSurfaceVariant,
 )
 Spacer(Modifier.height(4.dp))
 
 Row(
     horizontalArrangement = Arrangement.spacedBy(6.dp),
-    modifier = Modifier.fillMaxWidth()
+    modifier = Modifier.fillMaxWidth(),
 ) {
     val isLocal = qaDisplayUrl.isEmpty() || qaDisplayUrl == serverUrl
     StandardButton(
@@ -526,7 +526,7 @@ private fun QaAdminPasswordField(
         Text(
             stringResource(Res.string.qa_admin_password_label),
             style = AppTheme.typography.captionSmall,
-            color = AppTheme.colors.onSurface
+            color = AppTheme.colors.onSurface,
         )
         Spacer(Modifier.height(4.dp))
         TextField(
@@ -541,7 +541,7 @@ private fun QaAdminPasswordField(
                 IconButton(
                     icon = if (shown) Icons.Default.VisibilityOff else Icons.Default.Visibility,
                     contentDescription = stringResource(
-                        if (shown) Res.string.qa_hide_password else Res.string.qa_show_password
+                        if (shown) Res.string.qa_hide_password else Res.string.qa_show_password,
                     ),
                     onClick = { shown = !shown },
                     size = IconButtonSize.Compact,
@@ -553,7 +553,7 @@ private fun QaAdminPasswordField(
         Text(
             stringResource(Res.string.qa_admin_password_hint),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }

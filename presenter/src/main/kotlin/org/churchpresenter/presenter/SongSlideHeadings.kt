@@ -56,7 +56,7 @@ internal fun SongSlide.NumberPart(
             spacingEm(numberStyleProfile.wordSpacing, numberStyleProfile.fontSize),
         ),
         color = songNumberColor,
-        style = songNumberTextStyleScaled
+        style = songNumberTextStyleScaled,
     )
 }
 
@@ -150,7 +150,7 @@ private fun SongSlide.TitleText(
             spacingEm(titleProfileHere.wordSpacing, titleProfileHere.fontSize),
         ),
         color = titleColorHere,
-        style = titleTextStyleHere
+        style = titleTextStyleHere,
     )
 }
 

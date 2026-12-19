@@ -81,7 +81,7 @@ class EasyWorshipConverterTest {
     @Test
     fun `several authors in one field are separated however the person typing separated them`() {
         val songs = EasyWorshipConverter.parse(
-            library(songs = listOf(arrayOf("Hymn", "John Newton/Edwin Excell", "", "")))
+            library(songs = listOf(arrayOf("Hymn", "John Newton/Edwin Excell", "", ""))),
         )
         assertEquals("John Newton, Edwin Excell", songs.single().author)
     }
@@ -128,23 +128,23 @@ class EasyWorshipConverterTest {
             c.createStatement().use { statement ->
                 statement.executeUpdate(
                     "CREATE TABLE presentation (title TEXT, author TEXT, copyright TEXT, " +
-                        "reference_number TEXT, presentation_type INTEGER)"
+                        "reference_number TEXT, presentation_type INTEGER)",
                 )
                 statement.executeUpdate("CREATE TABLE slide (presentation_id INTEGER, order_index INTEGER)")
                 statement.executeUpdate(
                     "CREATE TABLE element (slide_id INTEGER, foreground_resource_id INTEGER, " +
-                        "element_type INTEGER, element_style_type INTEGER)"
+                        "element_type INTEGER, element_style_type INTEGER)",
                 )
                 statement.executeUpdate("CREATE TABLE resource_text (resource_id INTEGER, rtf TEXT)")
                 statement.executeUpdate(
-                    "INSERT INTO presentation VALUES ('Be Thou My Vision', 'Dallan Forgaill', '', '30639', 6)"
+                    "INSERT INTO presentation VALUES ('Be Thou My Vision', 'Dallan Forgaill', '', '30639', 6)",
                 )
                 statement.executeUpdate("INSERT INTO slide (rowid, presentation_id, order_index) VALUES (1, 1, 0)")
                 statement.executeUpdate("INSERT INTO slide (rowid, presentation_id, order_index) VALUES (2, 1, 1)")
                 statement.executeUpdate("INSERT INTO element VALUES (1, 1, 6, 4)")
                 statement.executeUpdate("INSERT INTO element VALUES (2, 2, 6, 4)")
                 statement.executeUpdate(
-                    "INSERT INTO resource_text VALUES (1, '${rtf("Be Thou my vision\\par O Lord of my heart")}')"
+                    "INSERT INTO resource_text VALUES (1, '${rtf("Be Thou my vision\\par O Lord of my heart")}')",
                 )
                 statement.executeUpdate("INSERT INTO resource_text VALUES (2, '${rtf("Naught be all else to me")}')")
             }

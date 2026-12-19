@@ -92,7 +92,7 @@ internal fun QATabScope.EmptyNotice() {
                     else -> ""
                 },
                 style = AppTheme.typography.reading,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
     }
@@ -151,7 +151,7 @@ internal fun QATabScope.HistoryActions(session: QASession) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Dropdown(
             entries = options.map { MenuEntry.Item(key = it.first, label = it.second) },
@@ -204,7 +204,7 @@ private fun QATabScope.exportQuestions(toExport: List<Question>) {
             location = null,
             suggestedName = "questions.txt",
             filters = listOf(FileNameExtensionFilter("Text files", "txt")),
-            title = strExportTitle
+            title = strExportTitle,
         ) ?: return@launch
         val export = toExport.joinToString("\n") { q ->
             val status = q.status.name.lowercase().replaceFirstChar { it.uppercase() }
@@ -226,7 +226,7 @@ private fun QATabScope.importQuestions() {
             path = null,
             filters = listOf(FileNameExtensionFilter("Text files", "txt")),
             title = strImportTitle,
-            selectDirectory = false
+            selectDirectory = false,
         ) ?: return@launch
         val lines = try {
             withContext(Dispatchers.IO) { path.toFile().readLines() }
@@ -303,7 +303,7 @@ internal fun QATabScope.QuestionList(filteredQuestions: List<Question>) {
                 onDelete = {
                     qaManager.deleteQuestion(question.id)
                     takeDownIfDisplayed()
-                }
+                },
             )
         }
     }
@@ -345,7 +345,7 @@ internal fun QATabScope.ClearAllDialog() {
                             location = null,
                             suggestedName = "questions.txt",
                             filters = listOf(FileNameExtensionFilter("Text files", "txt")),
-                            title = strExportTitle
+                            title = strExportTitle,
                         )
                         // Cancelling the save dialog aborts the clear — never delete unexported questions
                         if (path != null) {
@@ -356,7 +356,7 @@ internal fun QATabScope.ClearAllDialog() {
                                             val time = SimpleDateFormat("HH:mm", Locale.getDefault())
                                                 .format(Date(q.timestamp))
                                             "[$time] [${q.status}] ${encodeQuestionLine(q.text)}"
-                                        }
+                                        },
                                     )
                                 }
                             } catch (e: IOException) {
@@ -369,13 +369,13 @@ internal fun QATabScope.ClearAllDialog() {
                             presenting(Presenting.NONE)
                         }
                     }
-                })
+                },)
                 StandardButton(
                     text = stringResource(Res.string.cancel),
                     onClick = { showClearConfirm = false },
                     hierarchy = ButtonHierarchy.Tertiary,
                 )
             }
-        }
+        },
     )
 }

@@ -96,7 +96,7 @@ internal fun CanvasTabScope.CanvasCenterPanel(sceneViewModel: SceneViewModel, mo
             .padding(vertical = 4.dp)
             .bibleListCard()
             .padding(8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         val currentScene = sceneViewModel.currentScene
         if (currentScene != null) {
@@ -110,13 +110,13 @@ internal fun CanvasTabScope.CanvasCenterPanel(sceneViewModel: SceneViewModel, mo
         } else {
             Box(
                 modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
                         stringResource(Res.string.canvas_no_scene_selected),
                         style = AppTheme.typography.reading,
-                        color = AppTheme.colors.onSurfaceVariant
+                        color = AppTheme.colors.onSurfaceVariant,
                     )
                     Spacer(Modifier.height(8.dp))
                     StandardButton(
@@ -155,7 +155,7 @@ private fun CanvasTabScope.CanvasDrawingTools() {
     // Drawing tools (left)
     Row(
         horizontalArrangement = Arrangement.spacedBy(2.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         data class ToolDef(val id: String, val label: String, val icon: ImageVector)
         val tools = listOf(
@@ -188,7 +188,7 @@ private fun CanvasTabScope.CanvasDrawingTools() {
 private fun CanvasTabScope.CanvasDrawingColors() {
     Row(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         CanvasColorField(
             color = drawingStrokeColor,
@@ -213,7 +213,7 @@ private fun CanvasTabScope.CanvasSceneActions(currentScene: Scene) {
     // Action buttons (right)
     Row(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         if (onSavePreset != null) {
             val saveName = stringResource(Res.string.save_preset)
@@ -280,16 +280,16 @@ private fun CanvasTabScope.CanvasAspectWarning(sceneViewModel: SceneViewModel, c
                 .background(AppTheme.colors.errorContainer, AppTheme.shapes.tag)
                 .padding(horizontal = 8.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
                 stringResource(
                     Res.string.canvas_aspect_ratio_warning,
                     formatAspectRatio(usedLayout.canvasWidth, usedLayout.canvasHeight),
-                    formatAspectRatio(displayW, displayH)
+                    formatAspectRatio(displayW, displayH),
                 ),
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.onErrorContainer
+                color = AppTheme.colors.onErrorContainer,
             )
             StandardButton(
                 text = stringResource(Res.string.canvas_fix_aspect_ratio),
@@ -323,7 +323,7 @@ private fun CanvasTabScope.CanvasOutsideLayers(
                 .background(AppTheme.colors.errorContainer, AppTheme.shapes.tag)
                 .padding(horizontal = 8.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
                 if (outsideLayers.size == 1) {
@@ -332,7 +332,7 @@ private fun CanvasTabScope.CanvasOutsideLayers(
                     stringResource(Res.string.canvas_layers_outside, outsideLayers.size)
                 },
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.onErrorContainer
+                color = AppTheme.colors.onErrorContainer,
             )
             StandardButton(
                 text = stringResource(Res.string.canvas_bring_into_view),
@@ -366,7 +366,7 @@ private fun CanvasTabScope.CanvasEditorArea(
     // the width (ultra-wide) does not run into the edges of the area it sits in.
     Box(
         modifier = modifier,
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         if (canvasLayouts.size == 1) {
             EditorCanvas(
@@ -432,7 +432,7 @@ internal fun CanvasTabScope.CanvasPropertiesPanel(sceneViewModel: SceneViewModel
             .width(with(density) { rightPanelPx.toDp() })
             .fillMaxHeight()
             .padding(end = 4.dp, top = 4.dp, bottom = 4.dp)
-            .bibleListCard()
+            .bibleListCard(),
     ) {
         val selectedSource = sceneViewModel.selectedSource
         if (selectedSource != null) {
@@ -447,17 +447,17 @@ internal fun CanvasTabScope.CanvasPropertiesPanel(sceneViewModel: SceneViewModel
                     ?: IntSize(DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT),
                 onSourceUpdate = { updatedSource ->
                     sceneViewModel.updateSource(updatedSource.id) { updatedSource }
-                }
+                },
             )
         } else {
             Box(
                 modifier = Modifier.fillMaxSize().padding(16.dp),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Text(
                     stringResource(Res.string.canvas_select_source),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.onSurfaceVariant
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
         }

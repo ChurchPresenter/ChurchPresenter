@@ -112,7 +112,7 @@ class RemoteApprovalTest {
                 title = "another question",
                 clientId = "phone-9",
                 clientLabel = "Alex's phone",
-            )
+            ),
         ).event
 
         assertNotEquals(a, b)

@@ -150,7 +150,7 @@ object SslCertificateManager {
         CrashReporter.reportWarning(
             "SSL: Existing CA keystore unreadable, regenerating",
             throwable = e,
-            tags = mapOf("subsystem" to "ssl")
+            tags = mapOf("subsystem" to "ssl"),
         )
         return null
     }
@@ -185,14 +185,14 @@ object SslCertificateManager {
                 Date.from(now),
                 Date.from(now.plus(3650, ChronoUnit.DAYS)),
                 subject,
-                caKeyPair.public
+                caKeyPair.public,
             ).apply {
                 addExtension(Extension.basicConstraints, true, BasicConstraints(0))
                 addExtension(Extension.keyUsage, true, KeyUsage(KeyUsage.keyCertSign or KeyUsage.cRLSign))
                 addExtension(Extension.subjectKeyIdentifier, false,
-                    JcaX509ExtensionUtils().createSubjectKeyIdentifier(caKeyPair.public))
+                    JcaX509ExtensionUtils().createSubjectKeyIdentifier(caKeyPair.public),)
             },
-            caKeyPair.private
+            caKeyPair.private,
         )
 
         val ks = newKeyStore()
@@ -228,7 +228,7 @@ object SslCertificateManager {
 
         val sanList = mutableListOf(
             GeneralName(GeneralName.dNSName, "localhost"),
-            ipSan("127.0.0.1")
+            ipSan("127.0.0.1"),
         )
         if (isIpAddress(serverHost)) {
             sanList += ipSan(serverHost)
@@ -243,23 +243,23 @@ object SslCertificateManager {
                 Date.from(now),
                 Date.from(now.plus(825, ChronoUnit.DAYS)), // ~2 years (Apple max)
                 X500Name("CN=ChurchPresenter, O=ChurchPresenter, C=US"),
-                serverKeyPair.public
+                serverKeyPair.public,
             ).apply {
                 addExtension(Extension.basicConstraints, false, BasicConstraints(false))
                 // ECDSA uses digitalSignature only; keyEncipherment is only for RSA key-exchange
                 // which is non-forward-secret and disabled on modern TLS stacks.
                 addExtension(Extension.keyUsage, true,
-                    KeyUsage(KeyUsage.digitalSignature))
+                    KeyUsage(KeyUsage.digitalSignature),)
                 addExtension(Extension.extendedKeyUsage, false,
-                    ExtendedKeyUsage(arrayOf(KeyPurposeId.id_kp_serverAuth)))
+                    ExtendedKeyUsage(arrayOf(KeyPurposeId.id_kp_serverAuth)),)
                 addExtension(Extension.subjectAlternativeName, false,
-                    GeneralNames(sanList.toTypedArray()))
+                    GeneralNames(sanList.toTypedArray()),)
                 addExtension(Extension.authorityKeyIdentifier, false,
-                    JcaX509ExtensionUtils().createAuthorityKeyIdentifier(caCert))
+                    JcaX509ExtensionUtils().createAuthorityKeyIdentifier(caCert),)
                 addExtension(Extension.subjectKeyIdentifier, false,
-                    JcaX509ExtensionUtils().createSubjectKeyIdentifier(serverKeyPair.public))
+                    JcaX509ExtensionUtils().createSubjectKeyIdentifier(serverKeyPair.public),)
             },
-            caKey
+            caKey,
         )
 
         val ks = newKeyStore()
@@ -284,7 +284,7 @@ private fun generateEcKeyPair(): KeyPair =
 private fun sign(builder: JcaX509v3CertificateBuilder, key: PrivateKey): X509Certificate =
     JcaX509CertificateConverter().setProvider("BC")
         .getCertificate(
-            builder.build(JcaContentSignerBuilder("SHA256withECDSA").setProvider("BC").build(key))
+            builder.build(JcaContentSignerBuilder("SHA256withECDSA").setProvider("BC").build(key)),
         )
 
 private fun newKeyStore() = KeyStore.getInstance("JKS").also { it.load(null, PASSWORD) }

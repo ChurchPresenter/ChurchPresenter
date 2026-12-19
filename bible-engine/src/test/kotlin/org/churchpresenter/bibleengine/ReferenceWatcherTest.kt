@@ -144,7 +144,7 @@ class ReferenceWatcherTest {
         // "Десятая глава, девятый-десятой стихи" → 10:9-10 (sticky book from previous line)
         val r = run("послание к римлянам.", "Десятая глава, девятый-десятой стихи.")
         assertTrue(r.any { it.bookNum == 45 && it.chapter == 10 && it.verseStart == 9 && it.verseEnd == 10 },
-            "expected Romans 10:9-10, got $r")
+            "expected Romans 10:9-10, got $r",)
     }
 
     // ── Sticky verse-by-verse reading (the Daniel 6 chain) ──────────────────────
@@ -167,7 +167,7 @@ class ReferenceWatcherTest {
     @Test fun `book then chapter verse next utterance`() {
         val r = run("...Павла к римлянам, 6 глава, несколько стихов.", "Четвертый стих.")
         assertTrue(r.any { it.bookNum == 45 && it.chapter == 6 && it.verseStart == 4 },
-            "expected Romans 6:4, got $r")
+            "expected Romans 6:4, got $r",)
     }
 
     @Test fun `book plus chapter with no verse yet does not emit, but still primes the sticky`() {
@@ -182,7 +182,7 @@ class ReferenceWatcherTest {
 
         val afterTangent = ReferenceWatcher.process("23 стих.", sticky, now = 1_000L)
         assertTrue(afterTangent.any { it.triple() == Triple(46, 11, 23) },
-            "expected 1 Corinthians 11:23 once the verse is read, got $afterTangent")
+            "expected 1 Corinthians 11:23 once the verse is read, got $afterTangent",)
     }
 
     // ── Precision (must NOT emit) ───────────────────────────────────────────────
@@ -355,7 +355,7 @@ class ReferenceWatcherTest {
 
         val verseOnly = ReferenceWatcher.process("22 стих.", sticky, now = 1_000L)
         assertTrue(verseOnly.any { it.triple() == Triple(9, 15, 22) },
-            "expected 1 Samuel 15:22 once the verse is finally spoken, got $verseOnly")
+            "expected 1 Samuel 15:22 once the verse is finally spoken, got $verseOnly",)
     }
 
     @Test fun `bare numbered book with a marker but no ordinal stays unresolved`() {
@@ -477,7 +477,7 @@ class ReferenceWatcherTest {
             assertTrue(refs.isEmpty(), "book+chapter with no verse must not emit for book $book, got $refs")
             assertEquals(book, sticky.watchBook, "book should stay $book")
             assertEquals(chapter, sticky.watchChapter,
-                "chapter $chapter must survive the trailing same-book re-mention for book $book")
+                "chapter $chapter must survive the trailing same-book re-mention for book $book",)
         }
     }
 
@@ -522,7 +522,7 @@ class ReferenceWatcherTest {
                 sticky.watchChapter = 3
                 ReferenceWatcher.process(sentence, sticky, now = 1_000L)
                 assertEquals(45, sticky.watchBook,
-                    "bare \"$word\" with no corroboration must not hijack the sticky to book $book: \"$sentence\"")
+                    "bare \"$word\" with no corroboration must not hijack the sticky to book $book: \"$sentence\"",)
             }
         }
     }
@@ -948,7 +948,7 @@ class ReferenceWatcherTest {
         // uncorrupted sticky.
         val late = ReferenceWatcher.process("31 стих.", "", sticky, now = 1_000L)
         assertTrue(late.any { it.bookNum == 9 && it.chapter == 15 && it.verseStart == 31 },
-            "expected sticky continuation into 1 Samuel 15:31, got $late")
+            "expected sticky continuation into 1 Samuel 15:31, got $late",)
     }
 
     @Test fun `transcript book wins over mistranslated translation book (Lamentations not Jeremiah)`() {
@@ -959,7 +959,7 @@ class ReferenceWatcherTest {
             sticky, now = 1_000L,
         )
         assertTrue(refs.any { it.bookNum == 25 && it.chapter == 3 },
-            "expected Lamentations 3 from the transcript, got $refs")
+            "expected Lamentations 3 from the transcript, got $refs",)
         assertEquals(25, sticky.watchBook, "sticky must not be corrupted to Jeremiah (24)")
     }
 
@@ -979,7 +979,7 @@ class ReferenceWatcherTest {
         // A later bare verse (transcript only, translation empty/lagging) resolves against it.
         val late = ReferenceWatcher.process("23 стих.", "", sticky, now = 1_000L)
         assertTrue(late.any { it.bookNum == 46 && it.chapter == 11 && it.verseStart == 23 },
-            "expected 1 Corinthians 11:23 via the translation-primed sticky, got $late")
+            "expected 1 Corinthians 11:23 via the translation-primed sticky, got $late",)
     }
 
     @Test fun `agreeing tracks still combine normally`() {
@@ -989,7 +989,7 @@ class ReferenceWatcherTest {
             TestSticky(), now = 1_000L,
         )
         assertTrue(refs.any { it.bookNum == 45 && it.chapter == 6 && it.verseStart == 4 },
-            "expected Romans 6:4 when both tracks agree, got $refs")
+            "expected Romans 6:4 when both tracks agree, got $refs",)
     }
 
     // ── Music precision gate ─────────────────────────────────────────────────────
@@ -1007,7 +1007,7 @@ class ReferenceWatcherTest {
         // Same text as normal speech does emit — proves the gate, not the parser, suppressed it.
         val spoken = ReferenceWatcher.process("Матфея 7 глава 21 стих.", TestSticky(), now = 1_000L)
         assertTrue(spoken.any { it.triple() == Triple(40, 7, 21) },
-            "spoken reference should emit Matthew 7:21, got $spoken")
+            "spoken reference should emit Matthew 7:21, got $spoken",)
     }
 
     @Test fun `music gate can be disabled via Config`() {
@@ -1047,10 +1047,10 @@ class ReferenceWatcherTest {
         try {
             Config.applyLevel("balanced")
             assertTrue(run(line).none { it.triple() == Triple(40, 3, 14) },
-                "balanced should not infer a trailing book, got ${run(line)}")
+                "balanced should not infer a trailing book, got ${run(line)}",)
             Config.applyLevel("aggressive")
             assertTrue(run(line).any { it.triple() == Triple(40, 3, 14) },
-                "aggressive should infer Matthew 3:14, got ${run(line)}")
+                "aggressive should infer Matthew 3:14, got ${run(line)}",)
         } finally {
             Config.applyLevel("balanced")
         }
@@ -1070,7 +1070,7 @@ class ReferenceWatcherTest {
                 for (n in negatives) {
                     assertTrue(run(n).isEmpty(), "level=$level should not emit on \"$n\", got ${run(n)}")
                     assertTrue(withSticky(n).isEmpty(),
-                        "level=$level should not bind \"$n\" to sticky, got ${withSticky(n)}")
+                        "level=$level should not bind \"$n\" to sticky, got ${withSticky(n)}",)
                 }
             }
         } finally {
@@ -1141,12 +1141,12 @@ class ReferenceWatcherTest {
         val ru = run("Исайя 26.3 написано так.")
         assertTrue(
             ru.any { it.bookNum == 23 && it.chapter == 26 && it.verseStart == 3 && it.tier == 1 },
-            "Исайя 26.3 + prose should stay an explicit tier-1 ref, got $ru"
+            "Исайя 26.3 + prose should stay an explicit tier-1 ref, got $ru",
         )
         val en = run("Isaiah 26:3 says so.")
         assertTrue(
             en.any { it.bookNum == 23 && it.chapter == 26 && it.verseStart == 3 && it.tier == 1 },
-            "Isaiah 26:3 + prose should stay an explicit tier-1 ref, got $en"
+            "Isaiah 26:3 + prose should stay an explicit tier-1 ref, got $en",
         )
     }
 
@@ -1154,7 +1154,7 @@ class ReferenceWatcherTest {
         val refs = run("Псалом 118.105")
         assertTrue(
             refs.any { it.bookNum == 19 && it.chapter == 118 && it.verseStart == 105 },
-            "Псалом 118.105 should resolve as chapter:verse, got $refs"
+            "Псалом 118.105 should resolve as chapter:verse, got $refs",
         )
     }
 
@@ -1164,7 +1164,7 @@ class ReferenceWatcherTest {
         val refs = run("Матфея 3 глава, 5 причин.")
         assertTrue(
             refs.none { it.verseStart == 5 },
-            "count after keyword-bound chapter must not become verse 5, got $refs"
+            "count after keyword-bound chapter must not become verse 5, got $refs",
         )
     }
 
@@ -1176,12 +1176,12 @@ class ReferenceWatcherTest {
         val withApostrophe = run("Об'явлення 3 глава 12 вірш.")
         assertTrue(
             withApostrophe.any { it.bookNum == 66 && it.chapter == 3 && it.verseStart == 12 },
-            "Об'явлення 3:12 should resolve, got $withApostrophe"
+            "Об'явлення 3:12 should resolve, got $withApostrophe",
         )
         val without = run("Обявлення 3 глава 12 вірш.")
         assertTrue(
             without.any { it.bookNum == 66 && it.chapter == 3 && it.verseStart == 12 },
-            "Обявлення 3:12 should resolve, got $without"
+            "Обявлення 3:12 should resolve, got $without",
         )
     }
 
@@ -1190,7 +1190,7 @@ class ReferenceWatcherTest {
         val refs = run("Матфёя 5 глава 3 стих.")
         assertTrue(
             refs.any { it.bookNum == 40 && it.chapter == 5 && it.verseStart == 3 },
-            "ё-spelled Матфёя should fold to Матфея and resolve, got $refs"
+            "ё-spelled Матфёя should fold to Матфея and resolve, got $refs",
         )
     }
 
@@ -1201,7 +1201,7 @@ class ReferenceWatcherTest {
         val refs = run("Матфея глава 26 стих 3.")
         assertTrue(
             refs.any { it.bookNum == 40 && it.chapter == 26 && it.verseStart == 3 },
-            "глава 26 стих 3 must parse as 26:3, got $refs"
+            "глава 26 стих 3 must parse as 26:3, got $refs",
         )
     }
 
@@ -1210,7 +1210,7 @@ class ReferenceWatcherTest {
         val refs = run("Job chapter 3 verse 2.")
         assertTrue(
             refs.any { it.bookNum == 18 && it.chapter == 3 && it.verseStart == 2 },
-            "Job chapter 3 verse 2 must parse as 3:2, got $refs"
+            "Job chapter 3 verse 2 must parse as 3:2, got $refs",
         )
     }
 
@@ -1218,7 +1218,7 @@ class ReferenceWatcherTest {
         val refs = run("Матфея 26 глава 3 стих.")
         assertTrue(
             refs.any { it.bookNum == 40 && it.chapter == 26 && it.verseStart == 3 },
-            "26 глава 3 стих must still parse as 26:3, got $refs"
+            "26 глава 3 стих must still parse as 26:3, got $refs",
         )
     }
 
@@ -1245,7 +1245,7 @@ class ReferenceWatcherTest {
         val refs = run("Плача Иеремия, 3 глава, 24 стих.")
         assertTrue(
             refs.any { it.triple() == Triple(25, 3, 24) },
-            "Плача Иеремия 3:24 must resolve to Lamentations, got $refs"
+            "Плача Иеремия 3:24 must resolve to Lamentations, got $refs",
         )
         assertTrue(refs.none { it.bookNum == 24 }, "must not also emit Jeremiah, got $refs")
     }
@@ -1274,7 +1274,7 @@ class ReferenceWatcherTest {
         assertTrue(refs.none { it.bookNum == 24 }, "must never emit Jeremiah, got $refs")
         assertTrue(
             refs.any { it.bookNum == 25 && it.chapter == 3 && it.verseStart == 22 },
-            "с 22 стиха must read as Lamentations 3:22, got $refs"
+            "с 22 стиха must read as Lamentations 3:22, got $refs",
         )
     }
 
@@ -1284,7 +1284,7 @@ class ReferenceWatcherTest {
         val refs = run("Иеремия 33 глава 3 стих.")
         assertTrue(
             refs.any { it.triple() == Triple(24, 33, 3) },
-            "explicit Jeremiah 33:3 must still resolve, got $refs"
+            "explicit Jeremiah 33:3 must still resolve, got $refs",
         )
     }
 
@@ -1332,7 +1332,7 @@ class ReferenceWatcherTest {
                 }
                 assertEquals(
                     book, BookResolver.resolveStemPhrase(mangled),
-                    "re-inflected \"${mangled.joinToString(" ")}\" must still name book $book"
+                    "re-inflected \"${mangled.joinToString(" ")}\" must still name book $book",
                 )
             }
         }
@@ -1355,7 +1355,7 @@ class ReferenceWatcherTest {
             val refs = run("$form 3 глава 5 стих.")
             assertTrue(
                 refs.any { it.triple() == Triple(26, 3, 5) },
-                "$form 3:5 must resolve to Ezekiel, got $refs"
+                "$form 3:5 must resolve to Ezekiel, got $refs",
             )
         }
     }
@@ -1369,7 +1369,7 @@ class ReferenceWatcherTest {
             val refs = run("книга $form 3 глава 5 стих.")
             assertTrue(
                 refs.any { it.triple() == Triple(5, 3, 5) },
-                "$form 3:5 must resolve to Deuteronomy, got $refs"
+                "$form 3:5 must resolve to Deuteronomy, got $refs",
             )
         }
     }
@@ -1380,7 +1380,7 @@ class ReferenceWatcherTest {
         val refs = run("Матфея вторая глава пятый стих.")
         assertTrue(
             refs.any { it.triple() == Triple(40, 2, 5) },
-            "spelled ordinals must still parse as chapter 2 verse 5, got $refs"
+            "spelled ordinals must still parse as chapter 2 verse 5, got $refs",
         )
     }
 
@@ -1396,7 +1396,7 @@ class ReferenceWatcherTest {
             val refs = run("$alias 3 глава 5 стих.")
             assertTrue(
                 refs.any { it.chapter == 3 && it.verseStart == 5 },
-                "alias \"$alias\" resolved to no book in an explicit citation"
+                "alias \"$alias\" resolved to no book in an explicit citation",
             )
         }
     }
@@ -1410,7 +1410,7 @@ class ReferenceWatcherTest {
             val cited = run("книга $form 3 глава 5 стих.")
             assertTrue(
                 cited.any { it.triple() == Triple(book, 3, 5) },
-                "книга $form 3:5 must resolve to book $book, got $cited"
+                "книга $form 3:5 must resolve to book $book, got $cited",
             )
             val sticky = TestSticky()
             ReferenceWatcher.process("и тогда $form сказал это своему другу", sticky, 1_000L)

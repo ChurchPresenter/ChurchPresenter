@@ -36,7 +36,7 @@ private const val HEX_RADIX = 16
  * `IllegalStateException` anyway, which said the app had broken when it had not.
  */
 internal class PortalUnavailableException : IllegalStateException(
-    "The D-Bus session connection has no unique name; the desktop portal is unreachable"
+    "The D-Bus session connection has no unique name; the desktop portal is unreachable",
 )
 
 /**
@@ -62,7 +62,7 @@ object XdgFileChooser : FileChooser() {
             val request = DialogRequest(path, filters, title, selectDirectory = selectDirectory, multiple = multiple)
             openFileChooser(request, DBusFileChooser::OpenFile)
         },
-        fallback = { SwingFileChooser.fallbackChoose(path, filters, title, selectDirectory, multiple) }
+        fallback = { SwingFileChooser.fallbackChoose(path, filters, title, selectDirectory, multiple) },
     )
 
     override suspend fun saveImpl(
@@ -76,11 +76,11 @@ object XdgFileChooser : FileChooser() {
             saveSelection(
                 openFileChooser(
                     DialogRequest(location, filters, title, suggestedName = suggestedName),
-                    DBusFileChooser::SaveFile
-                )
+                    DBusFileChooser::SaveFile,
+                ),
             )
         },
-        fallback = { SwingFileChooser.fallbackSave(location, suggestedName, filters, title) }
+        fallback = { SwingFileChooser.fallbackSave(location, suggestedName, filters, title) },
     )
 
     /**
@@ -159,8 +159,8 @@ object XdgFileChooser : FileChooser() {
     ): List<Path>? = toPaths(
         ask(
             buildOptions(request, token),
-            requestPath(uniqueName, token)
-        )
+            requestPath(uniqueName, token),
+        ),
     )
 
     private suspend inline fun openFileChooser(
@@ -177,12 +177,12 @@ object XdgFileChooser : FileChooser() {
                 val fileChooser = conn.getRemoteObject(
                     Constants.DBus.DESKTOP_OBJECT_NAME,
                     Constants.DBus.DESKTOP_OBJECT_PATH,
-                    DBusFileChooser::class.java
+                    DBusFileChooser::class.java,
                 )
 
                 requestPaths(
                     request,
-                    uniqueNameOf { conn.uniqueName }, Random.nextULong().toString(HEX_RADIX)
+                    uniqueNameOf { conn.uniqueName }, Random.nextULong().toString(HEX_RADIX),
                 ) { options, requestPath ->
                     conn.addGenericSigHandler(responseMatchRule(requestPath)) { signal ->
                         response.complete(parseResponse(signal.parameters))
@@ -252,7 +252,7 @@ internal fun toDBusFilters(filters: List<FileNameExtensionFilter>): Array<XdgFil
             filter.description,
             filter.extensions.map { ext ->
                 XdgFileChooser.DBusFilter.Pattern(UInt32(0), "*.${ext.asAnyCaseRegex()}")
-            }.toTypedArray()
+            }.toTypedArray(),
         )
     }.toTypedArray()
 

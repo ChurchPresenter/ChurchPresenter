@@ -30,7 +30,7 @@ import kotlin.test.assertTrue
 class SpecEditOpsTest {
 
     private fun spec(vararg ids: String) = StyleSpec(
-        elements = ids.map { RectElement(id = it, name = "Element $it") }
+        elements = ids.map { RectElement(id = it, name = "Element $it") },
     )
 
     // ── withCommon ────────────────────────────────────────────────────────────

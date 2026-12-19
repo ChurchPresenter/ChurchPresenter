@@ -248,8 +248,8 @@ class KeynoteDeckParserTest {
                     Triple(2L, 2, showNoSize),
                     Triple(100L, 4, slideNode(200L)),
                     Triple(200L, 5, slide()),
-                )
-            )
+                ),
+            ),
         )
     }
 
@@ -263,8 +263,8 @@ class KeynoteDeckParserTest {
                     Triple(2L, 2, show(0f, 1080f, listOf(100L))),
                     Triple(100L, 4, slideNode(200L)),
                     Triple(200L, 5, slide()),
-                )
-            )
+                ),
+            ),
         )
     }
 
@@ -272,8 +272,8 @@ class KeynoteDeckParserTest {
     fun `a deck with no slides at all yields nothing`() {
         assertNull(
             KeynoteDeckParser.parse(
-                deck(Triple(1L, 1, document(2L)), Triple(2L, 2, show(1920f, 1080f, emptyList())))
-            )
+                deck(Triple(1L, 1, document(2L)), Triple(2L, 2, show(1920f, 1080f, emptyList()))),
+            ),
         )
     }
 
@@ -286,8 +286,8 @@ class KeynoteDeckParserTest {
                     Triple(2L, 2, show(1920f, 1080f, listOf(100L))),
                     Triple(100L, 4, slideNode(200L, skipped = true)),
                     Triple(200L, 5, slide()),
-                )
-            )
+                ),
+            ),
         )
     }
 
@@ -440,8 +440,8 @@ class KeynoteDeckParserTest {
                     Triple(100L, 4, slidelessParent),
                     Triple(101L, 4, slideNode(200L)),
                     Triple(200L, 5, slide()),
-                )
-            )
+                ),
+            ),
         )
         assertEquals(1, scene.slides.size)
     }
@@ -481,8 +481,8 @@ class KeynoteDeckParserTest {
                     Triple(280L, 9, styleWithFill),
                     Triple(290L, 9, styleWithoutProps),
                     Triple(300L, 2011, textShape(10f, 10f, 200f, 50f, null)),
-                )
-            )
+                ),
+            ),
         )
         for (slide in scene.slides) {
             assertEquals(listOf(270L, 300L), slide.drawables.map { it.id })

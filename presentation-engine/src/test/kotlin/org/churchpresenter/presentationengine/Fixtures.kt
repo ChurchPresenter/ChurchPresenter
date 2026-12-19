@@ -263,7 +263,7 @@ object Fixtures {
                         </p:par></p:childTnLst>
                       </p:cTn></p:par></p:childTnLst>
                     </p:cTn></p:par>
-                    """.trimIndent()
+                    """.trimIndent(),
                 )
             }
         }

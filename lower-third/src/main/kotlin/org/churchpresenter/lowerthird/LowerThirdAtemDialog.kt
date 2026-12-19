@@ -87,15 +87,15 @@ internal fun LowerThirdTabScope.LowerThirdAtemDialog() {
                                 add(
                                     stringResource(
                                         Res.string.atem_clip_capacity_info,
-                                        atemClipFramesNeeded, atemSlotCapacity, secs
-                                    )
+                                        atemClipFramesNeeded, atemSlotCapacity, secs,
+                                    ),
                                 )
                             }
                         }
                         Text(
                             "ATEM: ${parts.joinToString(", ")}",
                             style = AppTheme.typography.captionSmall,
-                            color = AppTheme.colors.onSurface.copy(alpha = 0.6f)
+                            color = AppTheme.colors.onSurface.copy(alpha = 0.6f),
                         )
                     }
                     if (atemClipTooLong) {
@@ -103,10 +103,10 @@ internal fun LowerThirdTabScope.LowerThirdAtemDialog() {
                         Text(
                             stringResource(
                                 Res.string.atem_clip_too_long,
-                                atemClipFramesNeeded, atemSlot + 1, atemSlotCapacity, maxSecs
+                                atemClipFramesNeeded, atemSlot + 1, atemSlotCapacity, maxSecs,
                             ),
                             style = AppTheme.typography.captionSmall,
-                            color = AppTheme.colors.error
+                            color = AppTheme.colors.error,
                         )
                     }
                 }
@@ -130,7 +130,7 @@ internal fun LowerThirdTabScope.LowerThirdAtemDialog() {
                 hierarchy = ButtonHierarchy.Tertiary,
                 enabled = !atemBusy,
             )
-        }
+        },
     )
 }
 
@@ -138,7 +138,7 @@ internal fun LowerThirdTabScope.LowerThirdAtemDialog() {
 private fun LowerThirdTabScope.AtemUploadModeRow() {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     ) {
         LabeledRadioButton(
             selected = !atemIsClip,
@@ -173,10 +173,10 @@ private fun LowerThirdTabScope.AtemFrameWarnings() {
             Text(
                 stringResource(
                     Res.string.atem_aspect_mismatch,
-                    "$cw×$ch", "${s.renderWidth}×${s.renderHeight}"
+                    "$cw×$ch", "${s.renderWidth}×${s.renderHeight}",
                 ),
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.warning
+                color = AppTheme.colors.warning,
             )
         }
         val fitScale = minOf(s.renderWidth.toFloat() / cw, s.renderHeight.toFloat() / ch)
@@ -186,10 +186,10 @@ private fun LowerThirdTabScope.AtemFrameWarnings() {
                     Res.string.atem_upscale_notice,
                     "$cw×$ch",
                     String.format(java.util.Locale.US, "%.1f", fitScale),
-                    "${s.renderWidth}×${s.renderHeight}"
+                    "${s.renderWidth}×${s.renderHeight}",
                 ),
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.warning
+                color = AppTheme.colors.warning,
             )
         }
     }
@@ -233,7 +233,7 @@ private fun LowerThirdTabScope.AtemSlotPicker() {
                     Text(
                         stringResource(Res.string.atem_slots_error, slotsErr),
                         style = AppTheme.typography.captionSmall,
-                        color = AppTheme.colors.error
+                        color = AppTheme.colors.error,
                     )
                 }
             }
@@ -258,7 +258,7 @@ private fun LowerThirdTabScope.AtemUploadProgress() {
             Text(
                 stringResource(Res.string.atem_ready),
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.success
+                color = AppTheme.colors.success,
             )
         }
     }
@@ -267,7 +267,7 @@ private fun LowerThirdTabScope.AtemUploadProgress() {
         Text(
             stringResource(Res.string.atem_upload_error, e),
             style = AppTheme.typography.captionSmall,
-            color = AppTheme.colors.error
+            color = AppTheme.colors.error,
         )
     }
 }

@@ -361,13 +361,13 @@ class RemoteEventContentTest {
             presentationFor(
                 RemoteEvent(type = RemoteEventType.ADD_TO_SCHEDULE, title = "x"),
                 isClientKnownAllowed = true,
-            ).showAllowPermanently
+            ).showAllowPermanently,
         )
         assertFalse(
             presentationFor(
                 RemoteEvent(type = RemoteEventType.ADD_TO_SCHEDULE, title = "x"),
                 isClientKnownBlocked = true,
-            ).showAllowPermanently
+            ).showAllowPermanently,
         )
     }
 }

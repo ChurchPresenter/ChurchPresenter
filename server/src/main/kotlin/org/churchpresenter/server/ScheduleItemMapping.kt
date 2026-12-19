@@ -18,7 +18,7 @@ fun RemoteItemDto.toScheduleItem(): ScheduleItem? {
                 id = safeId,
                 songNumber = songNumber,
                 title = title ?: "",
-                songbook = songbook ?: ""
+                songbook = songbook ?: "",
             )
         // Bible verse — must have bookName + chapter + verseNumber
         bookName != null && chapter != null && verseNumber != null ->
@@ -33,7 +33,7 @@ fun RemoteItemDto.toScheduleItem(): ScheduleItem? {
                 filePath = filePath,
                 fileName = fileName ?: filePath,
                 slideCount = slideCount ?: 0,
-                fileType = fileType ?: ""
+                fileType = fileType ?: "",
             )
         // Media — must have mediaUrl
         mediaUrl != null ->
@@ -41,7 +41,7 @@ fun RemoteItemDto.toScheduleItem(): ScheduleItem? {
                 id = safeId,
                 mediaUrl = mediaUrl,
                 mediaTitle = mediaTitle ?: mediaUrl,
-                mediaType = mediaType ?: "local"
+                mediaType = mediaType ?: "local",
             )
         // Dictionary (Strong's) — must have strongsNumber
         strongsNumber != null ->
@@ -50,7 +50,7 @@ fun RemoteItemDto.toScheduleItem(): ScheduleItem? {
                 number = strongsNumber,
                 word = title ?: "",
                 transliteration = transliteration ?: "",
-                definition = definition ?: ""
+                definition = definition ?: "",
             )
         // Announcement / timer — must have announcementText (may be "")
         announcementText != null -> toAnnouncementItem(safeId, announcementText)
@@ -59,7 +59,7 @@ fun RemoteItemDto.toScheduleItem(): ScheduleItem? {
             ScheduleItem.WebsiteItem(
                 id = safeId,
                 url = url,
-                title = websiteTitle ?: url
+                title = websiteTitle ?: url,
             )
         else -> null
     }
@@ -85,7 +85,7 @@ private fun RemoteItemDto.toAnnouncementItem(safeId: String, text: String): Sche
         targetHour = targetHour ?: 0,
         targetMinute = targetMinute ?: 0,
         targetSecond = targetSecond ?: 0,
-        liveClockFormat = liveClockFormat ?: "HH:mm:ss"
+        liveClockFormat = liveClockFormat ?: "HH:mm:ss",
     )
 
 /**
@@ -100,17 +100,17 @@ private fun RemoteItemDto.toAnnouncementItem(safeId: String, text: String): Sche
 internal fun ScheduleItem.toDto(): ScheduleItemDto = when (this) {
     is ScheduleItem.SongItem -> ScheduleItemDto(
         id = id, type = "song", displayText = displayText,
-        songNumber = songNumber, title = title, songbook = songbook
+        songNumber = songNumber, title = title, songbook = songbook,
     )
     is ScheduleItem.BibleVerseItem -> ScheduleItemDto(
         id = id, type = "bible", displayText = displayText,
         bookName = bookName, chapter = chapter, verseNumber = verseNumber,
         verseRange = verseRange.ifEmpty { null },
-        text = verseText
+        text = verseText,
     )
     is ScheduleItem.LabelItem -> ScheduleItemDto(
         id = id, type = "label", displayText = displayText,
-        text = text, textColor = textColor, backgroundColor = backgroundColor
+        text = text, textColor = textColor, backgroundColor = backgroundColor,
     )
     is ScheduleItem.PictureItem -> ScheduleItemDto(
         id = id, type = "picture", displayText = displayText,
@@ -120,15 +120,15 @@ internal fun ScheduleItem.toDto(): ScheduleItemDto = when (this) {
     is ScheduleItem.PresentationItem -> ScheduleItemDto(
         id = id, type = "presentation", displayText = displayText,
         filePath = filePath, fileName = fileName,
-        slideCount = slideCount, fileType = fileType
+        slideCount = slideCount, fileType = fileType,
     )
     is ScheduleItem.MediaItem -> ScheduleItemDto(
         id = id, type = "media", displayText = displayText,
-        mediaUrl = mediaUrl, mediaTitle = mediaTitle, mediaType = mediaType
+        mediaUrl = mediaUrl, mediaTitle = mediaTitle, mediaType = mediaType,
     )
     is ScheduleItem.LowerThirdItem -> ScheduleItemDto(
         id = id, type = "lower_third", displayText = displayText,
-        presetId = presetId, presetLabel = presetLabel
+        presetId = presetId, presetLabel = presetLabel,
     )
     is ScheduleItem.AnnouncementItem -> ScheduleItemDto(
         id = id, type = "announcement", displayText = displayText,
@@ -138,24 +138,24 @@ internal fun ScheduleItem.toDto(): ScheduleItemDto = when (this) {
         timerMode = timerMode, timerHours = timerHours,
         timerMinutes = timerMinutes, timerSeconds = timerSeconds,
         timerExpiredText = timerExpiredText, targetHour = targetHour,
-        targetMinute = targetMinute, liveClockFormat = liveClockFormat
+        targetMinute = targetMinute, liveClockFormat = liveClockFormat,
     )
     is ScheduleItem.WebsiteItem -> ScheduleItemDto(
         id = id, type = "website", displayText = displayText,
-        url = url, title = title
+        url = url, title = title,
     )
     is ScheduleItem.SceneItem -> ScheduleItemDto(
-        id = id, type = "scene", displayText = displayText
+        id = id, type = "scene", displayText = displayText,
     )
     is ScheduleItem.DictionaryItem -> ScheduleItemDto(
         id = id, type = "dictionary", displayText = displayText,
-        text = "$word ($transliteration): $definition"
+        text = "$word ($transliteration): $definition",
     )
     is ScheduleItem.CueItem -> ScheduleItemDto(
-        id = id, type = "cue", displayText = displayText, text = absoluteTime
+        id = id, type = "cue", displayText = displayText, text = absoluteTime,
     )
     is ScheduleItem.MinistryItem -> ScheduleItemDto(
-        id = id, type = "ministry", displayText = displayText, text = detail
+        id = id, type = "ministry", displayText = displayText, text = detail,
     )
 }
 

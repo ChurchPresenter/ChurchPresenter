@@ -261,7 +261,7 @@ private fun SongRow(
                 Box(
                     Modifier.width(2.dp)
                         .height(LibraryMetrics.rowHeight)
-                        .background(if (checked) scheme.primary else Color.Transparent)
+                        .background(if (checked) scheme.primary else Color.Transparent),
                 )
                 Box(Modifier.width(TICK_WIDTH - 2.dp), contentAlignment = Alignment.Center) {
                     val selectSong = stringResource(Res.string.select_song, song.title)

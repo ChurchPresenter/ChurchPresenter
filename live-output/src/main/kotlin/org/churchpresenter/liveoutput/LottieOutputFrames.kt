@@ -236,13 +236,13 @@ internal suspend fun openUnlessBlank(
         tags = mapOf(
             "subsystem" to "lower_third",
             "lottie.clip" to variant.clip.toString(),
-            "lottie.empty_cache_file" to (file.length() == 0L).toString()
+            "lottie.empty_cache_file" to (file.length() == 0L).toString(),
         ),
         extras = mapOf(
             "variant" to "${variant.width}x${variant.height} " +
                 "@${variant.fps}fps, ${variant.frameCount} frames",
-            "cacheFileBytes" to file.length().toString()
-        )
+            "cacheFileBytes" to file.length().toString(),
+        ),
     )
     return false
 }

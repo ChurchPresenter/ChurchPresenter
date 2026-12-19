@@ -171,7 +171,7 @@ class CompanionServerPresentationRemoteUploadTest {
         val saved = uploaded.single()
         assertTrue(
             saved.absolutePath.startsWith(tempHome.absolutePath),
-            "must be written under the isolated user.home, not the developer's real one"
+            "must be written under the isolated user.home, not the developer's real one",
         )
         assertEquals("sermon.pdf", saved.name)
         assertEquals(bytes.toList(), saved.readBytes().toList())
@@ -195,7 +195,7 @@ class CompanionServerPresentationRemoteUploadTest {
         awaitUntil("all four uploads") { uploaded.size == 4 }
         assertEquals(
             listOf("apple.key", "deck.pptx", "notes.pdf", "old.ppt"),
-            uploaded.map { it.name }.sorted()
+            uploaded.map { it.name }.sorted(),
         )
     }
 
@@ -224,7 +224,7 @@ class CompanionServerPresentationRemoteUploadTest {
 
         assertEquals(
             HttpStatusCode.OK,
-            upload(body("../../../evil.pdf", dataUri("nope".toByteArray()))).status
+            upload(body("../../../evil.pdf", dataUri("nope".toByteArray()))).status,
         )
 
         awaitUntil("the upload") { uploaded.isNotEmpty() }

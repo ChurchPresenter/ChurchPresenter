@@ -83,7 +83,7 @@ fun <T> SegmentedButton(
             fontSize = fontSize,
             contentPadding = contentPadding,
             maxLines = maxLines,
-            modifier = modifier
+            modifier = modifier,
         )
     } else {
         BoxWithConstraints(modifier = modifier) {
@@ -98,7 +98,7 @@ fun <T> SegmentedButton(
                 buttonHeight = buttonHeight,
                 fontSize = fontSize,
                 contentPadding = contentPadding,
-                maxLines = maxLines
+                maxLines = maxLines,
             )
         }
     }
@@ -129,7 +129,7 @@ private fun <T> SegmentedButtonGrid(
     val style = SegmentStyle(fontSize, contentPadding, maxLines)
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         items.chunked(columns).forEach { rowItems ->
             Row(
@@ -196,7 +196,7 @@ private fun <T> Segment(
                     hovered -> Modifier.drawShiftedY(-SEGMENT_HOVER_SHIFT)
                         .clip(segmentShape).background(ink.copy(alpha = SEGMENT_HOVER_ALPHA))
                     else -> Modifier.clip(segmentShape)
-                }
+                },
             )
             .hoverable(interaction)
             .tabSelect(
@@ -204,12 +204,12 @@ private fun <T> Segment(
                 interactionSource = interaction,
                 wash = false,
                 role = Role.RadioButton,
-                onClick = onClick
+                onClick = onClick,
             )
             .then(item.testTag?.let { Modifier.testTag(it) } ?: Modifier)
             .then(item.guideTarget?.let { Modifier.guideTarget(it) } ?: Modifier)
             .padding(style.contentPadding),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         CompositionLocalProvider(
             LocalTextStyle provides LocalTextStyle.current.merge(AppTheme.typography.label),
@@ -219,7 +219,7 @@ private fun <T> Segment(
                     imageVector = item.icon,
                     contentDescription = item.label,
                     tint = ink,
-                    modifier = Modifier.size(style.fontSize.value.dp * ICON_SCALE)
+                    modifier = Modifier.size(style.fontSize.value.dp * ICON_SCALE),
                 )
             } else {
                 Text(
@@ -242,7 +242,7 @@ private fun <T> Segment(
                     // its label used to cut it mid-glyph, which reads as a
                     // rendering fault rather than as a label that does not fit.
                     overflow = TextOverflow.Ellipsis,
-                    maxLines = style.maxLines
+                    maxLines = style.maxLines,
                 )
             }
         }
@@ -257,7 +257,7 @@ private fun SegmentDivider(visible: Boolean, height: Dp) {
             Box(
                 Modifier
                     .size(DIVIDER_WIDTH, height * DIVIDER_HEIGHT_FRACTION)
-                    .background(elevationPalette().wellBorder)
+                    .background(elevationPalette().wellBorder),
             )
         }
     }

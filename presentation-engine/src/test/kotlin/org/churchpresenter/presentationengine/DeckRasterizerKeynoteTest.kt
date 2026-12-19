@@ -232,7 +232,7 @@ class DeckRasterizerKeynoteTest {
                 objects = nativeObjects(gated = true, slides = 2),
                 thumbnailColors = listOf(Color.GREEN, Color.BLUE),
                 name = "mixed",
-            )
+            ),
         )
         assertEquals(Fidelity.NATIVE, deck.slides[0].fidelity)
         assertEquals(Fidelity.STATIC_FALLBACK, deck.slides[1].fidelity)
@@ -260,7 +260,7 @@ class DeckRasterizerKeynoteTest {
                 objects = nativeObjects(gated = true, slides = 1),
                 thumbnailColors = listOf(Color.GREEN, Color.BLUE),
                 name = "unaligned",
-            )
+            ),
         )
         DeckRasterizer(deck, targetWidthPx = 120).use { rasterizer ->
             val frame = rasterizer.renderFinalFrame(0)

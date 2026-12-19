@@ -64,7 +64,7 @@ object SlideFontRegistry {
         "trebuchet ms" to listOf("Verdana", "Open Sans"),
         "century gothic" to listOf("Avant Garde", "Poppins", "Open Sans"),
         "gill sans" to listOf("Gill Sans MT", "Open Sans"),
-        "impact" to listOf("Haettenschweiler", "Anton", "Open Sans")
+        "impact" to listOf("Haettenschweiler", "Anton", "Open Sans"),
     )
 
     /**
@@ -93,17 +93,17 @@ object SlideFontRegistry {
                 "/System/Library/Fonts",
                 "/System/Library/Fonts/Supplemental",
                 "/Library/Fonts",
-                "$home/Library/Fonts"
+                "$home/Library/Fonts",
             )
             os.contains("win") -> listOf(
                 (System.getenv("WINDIR") ?: "C:\\Windows") + "\\Fonts",
-                "$home\\AppData\\Local\\Microsoft\\Windows\\Fonts"
+                "$home\\AppData\\Local\\Microsoft\\Windows\\Fonts",
             )
             else -> listOf(
                 "/usr/share/fonts",
                 "/usr/local/share/fonts",
                 "$home/.fonts",
-                "$home/.local/share/fonts"
+                "$home/.local/share/fonts",
             )
         }.map(::File)
     }

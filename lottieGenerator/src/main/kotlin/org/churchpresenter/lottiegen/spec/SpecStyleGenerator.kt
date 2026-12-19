@@ -126,8 +126,8 @@ internal class SpecBuild(
                 rotation = tracks.rotationProp(element),
                 position = tracks.positionProp(element, rest, w, h),
                 anchor = LottieBuilder.staticPropArray(cfg.logoW / 2.0, cfg.logoH / 2.0, 0.0),
-                scale = tracks.scaleProp(element, baseScale)
-            )
+                scale = tracks.scaleProp(element, baseScale),
+            ),
         )
     }
 
@@ -166,16 +166,16 @@ internal class SpecBuild(
                         makeGroup(
                             listOf(
                                 makeRect(w, h, layout.paint.cornerPx(element.corner)),
-                                makeFill(listOf(1.0, 1.0, 1.0))
-                            )
-                        )
+                                makeFill(listOf(1.0, 1.0, 1.0)),
+                            ),
+                        ),
                     )
                 },
                 LottieBuilder.defaultTransform(
                     rotation = tracks.rotationProp(element),
-                    position = tracks.positionProp(element, rest, w, h)
+                    position = tracks.positionProp(element, rest, w, h),
                 ),
-                td = 1
+                td = 1,
             )
         }
         builder.addImageLayer(
@@ -185,9 +185,9 @@ internal class SpecBuild(
                 rotation = tracks.rotationProp(element),
                 position = tracks.positionProp(element, rest, w, h),
                 anchor = LottieBuilder.staticPropArray(element.naturalW / 2.0, element.naturalH / 2.0, 0.0),
-                scale = tracks.scalePropXY(element, baseX * PERCENT_SCALE, baseY * PERCENT_SCALE)
+                scale = tracks.scalePropXY(element, baseX * PERCENT_SCALE, baseY * PERCENT_SCALE),
             ),
-            tt = if (matted) 1 else null
+            tt = if (matted) 1 else null,
         )
     }
 
@@ -245,11 +245,11 @@ internal class SpecBuild(
         } else {
             val animatorJson = when (animator.kind) {
                 TextAnimatorKind.SEQUENTIAL_REVEAL -> makeTextRevealAnimator(
-                    animator.startPct, animator.endPct, layout.em(animator.posOffsetEm), builder
+                    animator.startPct, animator.endPct, layout.em(animator.posOffsetEm), builder,
                 )
                 TextAnimatorKind.RANDOM_FADE -> makeRandomFadeAnimator(
                     animator.startPct, animator.endPct,
-                    builder.inFrames, builder.holdFrames, builder.outFrames
+                    builder.inFrames, builder.holdFrames, builder.outFrames,
                 )
             }
             makeTextDataWithAnimators(
@@ -263,9 +263,9 @@ internal class SpecBuild(
             LottieBuilder.defaultTransform(
                 opacity = tracks.opacityProp(element, restOpacity = alpha),
                 rotation = tracks.rotationProp(element),
-                position = tracks.positionProp(element, rest, w, h)
+                position = tracks.positionProp(element, rest, w, h),
             ),
-            tt = if (mask != null) 1 else null
+            tt = if (mask != null) 1 else null,
         )
     }
 
@@ -299,13 +299,13 @@ internal class SpecBuild(
                     listOf(-maskW / 2 + skewPx, -maskH / 2),
                     listOf(maskW / 2 + skewPx, -maskH / 2),
                     listOf(maskW / 2 - skewPx, maskH / 2),
-                    listOf(-maskW / 2 - skewPx, maskH / 2)
-                )
+                    listOf(-maskW / 2 - skewPx, maskH / 2),
+                ),
             )
         }
         val maskRest = SpecPoint(
             extentCenterX + layout.em(mask.offsetXEm) * flow,
-            rest.y + sizePx * mask.yOffsetFactor + layout.em(mask.offsetYEm)
+            rest.y + sizePx * mask.yOffsetFactor + layout.em(mask.offsetYEm),
         )
         val positionTrack = mask.tracks.firstOrNull { it.property == AnimProperty.POSITION_OFFSET }
         val position = if (positionTrack == null) {
@@ -325,7 +325,7 @@ internal class SpecBuild(
                 add(makeGroup(listOf(maskShape, makeFill(listOf(1.0, 1.0, 1.0)))))
             },
             LottieBuilder.defaultTransform(position = position),
-            td = 1
+            td = 1,
         )
     }
 

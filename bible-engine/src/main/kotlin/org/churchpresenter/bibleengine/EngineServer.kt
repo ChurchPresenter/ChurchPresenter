@@ -120,7 +120,7 @@ object EngineServer {
                         """{"type":"version_detected","version":"${jsonEscape(verdict.label)}",""" +
                         """"versionId":"${jsonEscape(verdict.id)}","confidence":${verdict.confidence},""" +
                         """"shares":[${verdict.shares.joinToString(",")}]}"""
-                    }
+                    },
                 )
             },
         )
@@ -171,7 +171,7 @@ object EngineServer {
                 if (sttUrl.isNotBlank()) {
                     SttSocketClient(
                         sttUrl, detectionEngine, broadcaster, detectionScope,
-                        onSttStatus = { connected -> broadcaster.broadcastStatus(statusJson(connected)) }
+                        onSttStatus = { connected -> broadcaster.broadcastStatus(statusJson(connected)) },
                     ).also { it.connect() }
                 } else {
                     null

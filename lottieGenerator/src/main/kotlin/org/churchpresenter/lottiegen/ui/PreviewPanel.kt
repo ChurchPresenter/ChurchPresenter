@@ -98,8 +98,8 @@ private fun CheckerBoard(modifier: Modifier = Modifier) {
                         topLeft = Offset(x, y),
                         size = Size(
                             minOf(cell, size.width - x),
-                            minOf(cell, size.height - y)
-                        )
+                            minOf(cell, size.height - y),
+                        ),
                     )
                 }
                 x += cell; col++
@@ -159,7 +159,7 @@ fun PreviewPanel(
                 fontSize = AppTheme.typography.captionSmall.fontSize,
                 color = Tokens.DimText,
                 textAlign = TextAlign.Center,
-                maxLines = 2
+                maxLines = 2,
             )
         }
         Divider()
@@ -186,18 +186,18 @@ private fun PreviewHeader(canvasW: Int, canvasH: Int, durationSeconds: Float, se
             .height(Tokens.HeaderHeight)
             .padding(horizontal = 18.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Text(
             Strings.previewLabel,
             fontSize = AppTheme.typography.captionSmall.fontSize,
             fontWeight = FontWeight.Bold,
             letterSpacing = 0.99.sp,
-            color = Tokens.HintText
+            color = Tokens.HintText,
         )
         if (canvasW > 0 && canvasH > 0) {
             Text("$canvasW × $canvasH", fontSize = AppTheme.typography.captionSmall.fontSize, color = Tokens.DimText,
-                maxLines = 1)
+                maxLines = 1,)
         }
         Spacer(Modifier.weight(1f))
         if (durationSeconds > 0f) {
@@ -208,14 +208,14 @@ private fun PreviewHeader(canvasW: Int, canvasH: Int, durationSeconds: Float, se
                     .border(1.dp, Tokens.BadgeBorder, Tokens.ChipShape)
                     .padding(horizontal = 9.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Box(Modifier.size(6.dp).clip(CircleShape).background(Tokens.LiveDot))
                 Text(
                     "%.1fs / %.1fs".format(seekValue * durationSeconds, durationSeconds),
                     fontSize = AppTheme.typography.captionSmall.fontSize,
                     color = Tokens.ValueText,
-                    maxLines = 1
+                    maxLines = 1,
                 )
             }
         }
@@ -241,7 +241,7 @@ private fun PreviewCanvas(
                 .fillMaxSize()
                 .clip(AppTheme.shapes.panel)
                 .border(1.dp, Tokens.CardBorder, AppTheme.shapes.panel),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             CheckerBoard(Modifier.fillMaxSize())
             if (jsonString == null) {
@@ -254,7 +254,7 @@ private fun PreviewCanvas(
             val progress by animateLottieCompositionAsState(
                 composition = composition,
                 isPlaying = isPlaying,
-                iterations = Int.MAX_VALUE
+                iterations = Int.MAX_VALUE,
             )
             LaunchedEffect(progress) {
                 if (isPlaying) onProgress(progress)
@@ -272,7 +272,7 @@ private fun PreviewCanvas(
                     ),
                     contentDescription = null,
                     contentScale = ContentScale.Fit,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
                 )
             }
             // The box is the canvas's own aspect, so a fraction of it is a fraction of the canvas.
@@ -295,7 +295,7 @@ private fun TransportBar(
             .fillMaxWidth()
             .padding(start = 18.dp, end = 18.dp, top = 13.dp, bottom = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp)
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         PlayButton(isPlaying, onPlayPause)
         LottieSlider(

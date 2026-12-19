@@ -260,7 +260,7 @@ class BibleViewModel(
 
     internal val _textMatchLevel = mutableStateOf(
         runCatching { TextMatchLevel.valueOf(appSettings.bibleEngineSettings.textMatchLevel.uppercase()) }
-            .getOrDefault(TextMatchLevel.OFF)
+            .getOrDefault(TextMatchLevel.OFF),
     )
 
     val textMatchLevel: State<TextMatchLevel> = _textMatchLevel
@@ -274,7 +274,7 @@ class BibleViewModel(
 
     internal val _continuationSpeed = mutableStateOf(
         runCatching { ContinuationSpeed.valueOf(appSettings.bibleEngineSettings.continuationSpeed.uppercase()) }
-            .getOrDefault(ContinuationSpeed.BALANCED)
+            .getOrDefault(ContinuationSpeed.BALANCED),
     )
 
     val continuationSpeed: State<ContinuationSpeed> = _continuationSpeed
@@ -369,7 +369,7 @@ class BibleViewModel(
             "matthew", "mark", "luke", "john", "acts", "romans",
             "1 corinthians", "2 corinthians", "galatians", "ephesians", "philippians", "colossians",
             "1 thessalonians", "2 thessalonians", "1 timothy", "2 timothy", "titus", "philemon",
-            "hebrews", "james", "1 peter", "2 peter", "1 john", "2 john", "3 john", "jude", "revelation"
+            "hebrews", "james", "1 peter", "2 peter", "1 john", "2 john", "3 john", "jude", "revelation",
         )
     }
 
@@ -420,7 +420,7 @@ class BibleViewModel(
 
     internal val remoteBibleCacheDir = File(
         System.getProperty("user.home"),
-        ".churchpresenter/instance-link/cache/bibles"
+        ".churchpresenter/instance-link/cache/bibles",
     )
 
     internal val actedDetectionKeys = HashSet<String>()

@@ -722,7 +722,7 @@ class PlatformFileChooserTest {
             listOf(
                 FileNameExtensionFilter("PowerPoint", "pptx", "ppt"),
                 FileNameExtensionFilter("PDF", "pdf"),
-            )
+            ),
         )
 
         assertEquals(listOf("pptx", "ppt", "pdf"), extensions)
@@ -734,7 +734,7 @@ class PlatformFileChooserTest {
             listOf(
                 FileNameExtensionFilter("Presentations", "pptx", "pdf"),
                 FileNameExtensionFilter("Documents", "pdf", "docx"),
-            )
+            ),
         )
 
         assertEquals(listOf("pptx", "pdf", "docx"), extensions, "a repeated extension would be offered twice")
@@ -957,7 +957,7 @@ class PlatformFileChooserTest {
     @Test
     fun `a cancelled native picker reads as cancelled`() = runBlocking {
         assertNull(
-            FileKitFileChooser.openWith(dir.toPath(), emptyList(), false, false) { _, _, _ -> null }
+            FileKitFileChooser.openWith(dir.toPath(), emptyList(), false, false) { _, _, _ -> null },
         )
         assertNull(
             FileKitFileChooser.openWith(dir.toPath(), emptyList(), false, true) { _, _, _ -> emptyList() },

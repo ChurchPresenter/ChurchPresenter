@@ -97,7 +97,7 @@ internal class PictureThumbnails(
         CrashReporter.reportWarning(
             "Pictures: thumbnails could not be decoded",
             tags = mapOf("subsystem" to "pictures", "failed.count" to diagnostics.size.toString()),
-            extras = mapOf("files" to diagnostics.take(MAX_REPORTED_FAILURES).joinToString("\n"))
+            extras = mapOf("files" to diagnostics.take(MAX_REPORTED_FAILURES).joinToString("\n")),
         )
     }
 

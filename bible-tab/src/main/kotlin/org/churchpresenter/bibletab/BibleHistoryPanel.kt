@@ -71,19 +71,19 @@ internal fun BibleHistoryPanel(
                 modifier = Modifier.fillMaxWidth()
                     .clickable(onClick = onToggleExpanded)
                     .padding(horizontal = 8.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
                     painterResource(if (expanded) IconRes.drawable.ic_arrow_down else IconRes.drawable.ic_arrow_up),
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
-                    tint = AppTheme.colors.onSurfaceVariant
+                    tint = AppTheme.colors.onSurfaceVariant,
                 )
                 Text(
                     text = stringResource(Res.string.bible_history),
                     style = AppTheme.typography.captionStrong,
                     color = AppTheme.colors.onSurface,
-                    modifier = Modifier.padding(start = 4.dp)
+                    modifier = Modifier.padding(start = 4.dp),
                 )
                 Spacer(modifier = Modifier.weight(1f))
                 Tooltip(text = stringResource(Res.string.bible_history_clear)) {
@@ -107,8 +107,8 @@ internal fun BibleHistoryPanel(
                                     withStyle(
                                         SpanStyle(
                                             fontWeight = FontWeight.SemiBold,
-                                            color = AppTheme.colors.primary
-                                        )
+                                            color = AppTheme.colors.primary,
+                                        ),
                                     ) { append(entry.displayText) }
                                     append("  ${entry.verseText}")
                                 },
@@ -123,7 +123,7 @@ internal fun BibleHistoryPanel(
                                             AppTheme.colors.surface
                                         } else {
                                             AppTheme.colors.surfaceVariant.copy(alpha = 0.5f)
-                                        }
+                                        },
                                     )
                                     .drawBehind {
                                         if (idx == selectedIndex) {
@@ -132,16 +132,16 @@ internal fun BibleHistoryPanel(
                                     }
                                     .initialPassCombinedClickable(
                                         onClick = { onEntryClick(idx) },
-                                        onDoubleClick = { onEntryDoubleClick(idx) }
+                                        onDoubleClick = { onEntryDoubleClick(idx) },
                                     )
                                     .padding(horizontal = 8.dp, vertical = 4.dp),
-                                overflow = TextOverflow.Ellipsis
+                                overflow = TextOverflow.Ellipsis,
                             )
                         }
                     }
                     VerticalScrollbar(
                         modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-                        adapter = rememberScrollbarAdapter(scrollState = historyListState)
+                        adapter = rememberScrollbarAdapter(scrollState = historyListState),
                     )
                 }
             }

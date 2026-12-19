@@ -76,7 +76,7 @@ internal fun AttachmentThumbnail(thumbnailUrl: String, viewModel: PlanningCenter
                 bitmap = loadedBitmap,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
             )
         } else {
             ProgressSpinner(size = ProgressSpinnerSize.Small)

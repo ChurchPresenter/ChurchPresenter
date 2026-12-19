@@ -180,13 +180,13 @@ class AppPreviewStatisticsScreenshotTest {
                 json.encodeToString(
                     DisplayStatistics.serializer(),
                     DisplayStatistics(songDisplayCounts = songCounts, verseDisplayCounts = verseCounts),
-                )
+                ),
             )
             File(dir, "play_log.json").writeText(
                 json.encodeToString(
                     PlayEventLog.serializer(),
                     PlayEventLog(songEvents = songEvents, verseEvents = verseEvents),
-                )
+                ),
             )
         }
 

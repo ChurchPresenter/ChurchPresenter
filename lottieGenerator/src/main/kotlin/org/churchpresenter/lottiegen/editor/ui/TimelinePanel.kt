@@ -76,17 +76,17 @@ fun TimelinePanel(
     Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
                 Strings.editorTimeline,
                 style = AppTheme.typography.subtitle,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
             Text(
                 Strings.editorTimelineNote,
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
 
@@ -105,7 +105,7 @@ fun TimelinePanel(
                                 AppTheme.colors.onSurfaceVariant
                             },
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
@@ -115,13 +115,13 @@ fun TimelinePanel(
             Column(modifier = Modifier.weight(1f)) {
                 Row(
                     modifier = Modifier.fillMaxWidth().height(RowHeight),
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     for (label in listOf("0%", "25%", "50%", "75%", "100%")) {
                         Text(
                             label,
                             style = AppTheme.typography.captionSmall,
-                            color = AppTheme.colors.onSurfaceVariant
+                            color = AppTheme.colors.onSurfaceVariant,
                         )
                     }
                 }
@@ -137,7 +137,7 @@ fun TimelinePanel(
                             inFraction,
                             state,
                             Scrub(onSeekChange, onPlayingChange),
-                        )
+                        ),
                 ) {
                     drawGrid(elements.size, rowHeightPx)
                     elements.forEachIndexed { rowIndex, element ->

@@ -291,7 +291,7 @@ class SlideDiskCache(
                 format = format,
                 slideCount = entries.size,
                 renderWidthPx = renderWidthPx,
-                slides = entries.toList()
+                slides = entries.toList(),
             )
             File(dir, "manifest.json").writeText(json.encodeToString(Manifest.serializer(), manifest))
         }

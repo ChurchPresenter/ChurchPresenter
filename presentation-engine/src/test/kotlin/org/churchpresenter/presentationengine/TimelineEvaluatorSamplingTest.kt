@@ -63,7 +63,7 @@ class TimelineEvaluatorSamplingTest {
     @Test
     fun `a custom curve interpolates linearly between its keyframes`() {
         val effect = custom(
-            PropertyCurve(LayerProperty.TRANSLATE_X, listOf(0.0 to 0.0, 1.0 to 100.0))
+            PropertyCurve(LayerProperty.TRANSLATE_X, listOf(0.0 to 0.0, 1.0 to 100.0)),
         )
         assertEquals(0.0, stateAt(effect, 0).translateXPt, 1e-9)
         assertEquals(25.0, stateAt(effect, 250).translateXPt, 1e-9)
@@ -75,7 +75,7 @@ class TimelineEvaluatorSamplingTest {
         // Keyframes covering only the middle of the interval: the value must not extrapolate out
         // past either end, or a shape jumps as the interval starts and again as it finishes.
         val effect = custom(
-            PropertyCurve(LayerProperty.ROTATION, listOf(0.25 to 90.0, 0.75 to 180.0))
+            PropertyCurve(LayerProperty.ROTATION, listOf(0.25 to 90.0, 0.75 to 180.0)),
         )
         assertEquals(90.0, stateAt(effect, 0).rotationDeg, 1e-9)
         assertEquals(90.0, stateAt(effect, 100).rotationDeg, 1e-9)
@@ -88,7 +88,7 @@ class TimelineEvaluatorSamplingTest {
         // A zero-width segment is what a source file gives when two keys share a time. The value
         // has to stay finite — the earlier key wins, which is arbitrary but not NaN.
         val effect = custom(
-            PropertyCurve(LayerProperty.SCALE_X, listOf(0.0 to 1.0, 0.5 to 2.0, 0.5 to 3.0, 1.0 to 3.0))
+            PropertyCurve(LayerProperty.SCALE_X, listOf(0.0 to 1.0, 0.5 to 2.0, 0.5 to 3.0, 1.0 to 3.0)),
         )
         val atStep = stateAt(effect, 500).scaleX
         assertTrue(atStep.isFinite(), "a zero-width segment must not produce NaN, got $atStep")
@@ -109,7 +109,7 @@ class TimelineEvaluatorSamplingTest {
     @Test
     fun `an alpha curve is clamped to the drawable range`() {
         val effect = custom(
-            PropertyCurve(LayerProperty.ALPHA, listOf(0.0 to -2.0, 1.0 to 4.0))
+            PropertyCurve(LayerProperty.ALPHA, listOf(0.0 to -2.0, 1.0 to 4.0)),
         )
         assertEquals(0.0, stateAt(effect, 0).alpha, 1e-9)
         assertEquals(1.0, stateAt(effect, 1000).alpha, 1e-9)

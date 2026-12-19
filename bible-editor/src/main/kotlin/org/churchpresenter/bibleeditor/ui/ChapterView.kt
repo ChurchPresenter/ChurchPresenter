@@ -127,7 +127,7 @@ private fun ChapterTitle(state: BibleEditorState, rows: List<ChapterRow>) {
             if (here > 0) {
                 StatusChip(
                     countString(here, Res.string.bible_editor_chapter_changes_one,
-                        Res.string.bible_editor_chapter_changes_other),
+                        Res.string.bible_editor_chapter_changes_other,),
                     colors.accentBg, colors.accent, dot = false,
                 )
             }
@@ -192,6 +192,6 @@ private fun ChapterRowView(state: BibleEditorState, row: ChapterRow, now: Long) 
 internal fun VerseNumber(number: Int, color: Color, top: Int = 4) {
     Box(Modifier.width(44.dp).padding(top = top.dp, end = 12.dp), contentAlignment = Alignment.TopEnd) {
         Text(number.toString(), color = color, fontSize = AppTheme.typography.caption.fontSize,
-            fontWeight = FontWeight.Bold)
+            fontWeight = FontWeight.Bold,)
     }
 }

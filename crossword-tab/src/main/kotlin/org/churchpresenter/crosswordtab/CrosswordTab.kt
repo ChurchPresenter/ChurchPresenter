@@ -224,7 +224,7 @@ internal fun CrosswordCellBox(
         Box(
             modifier = modifier
                 .size(CELL_SIZE)
-                .background(AppTheme.colors.onPaper)
+                .background(AppTheme.colors.onPaper),
         )
         return
     }
@@ -237,7 +237,7 @@ internal fun CrosswordCellBox(
             .size(CELL_SIZE)
             .border(
                 width = if (isFocused) 2.dp else 1.dp,
-                color = if (isFocused) AppTheme.colors.paperMarker else AppTheme.colors.paperLine
+                color = if (isFocused) AppTheme.colors.paperMarker else AppTheme.colors.paperLine,
             )
             .background(if (isFocused) AppTheme.colors.paperMarkerContainer else AppTheme.colors.paper)
             .focusRequester(focusRequester)
@@ -257,7 +257,7 @@ internal fun CrosswordCellBox(
                 }
             }
             .focusable(),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         if (cell.clueNumber != null) {
             Text(
@@ -266,13 +266,13 @@ internal fun CrosswordCellBox(
                 color = AppTheme.colors.onPaper,
                 modifier = Modifier
                     .align(Alignment.TopStart)
-                    .padding(1.dp)
+                    .padding(1.dp),
             )
         }
         Text(
             text = inputChar?.toString() ?: "",
             style = AppTheme.typography.body.copy(fontWeight = FontWeight.Bold),
-            color = AppTheme.colors.onPaper
+            color = AppTheme.colors.onPaper,
         )
     }
 }

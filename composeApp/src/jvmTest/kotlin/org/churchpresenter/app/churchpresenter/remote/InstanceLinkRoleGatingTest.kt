@@ -41,7 +41,7 @@ class InstanceLinkRoleGatingTest {
                 assertEquals(
                     expected,
                     shouldUseRemoteContent(status, role),
-                    "shouldUseRemoteContent($status, $role)"
+                    "shouldUseRemoteContent($status, $role)",
                 )
             }
         }
@@ -52,7 +52,7 @@ class InstanceLinkRoleGatingTest {
         for (status in InstanceLinkStatus.entries) {
             assertFalse(
                 shouldUseRemoteContent(status, InstanceLinkRole.CONTROLLER),
-                "a Controller must keep its own content while $status"
+                "a Controller must keep its own content while $status",
             )
         }
     }
@@ -61,14 +61,14 @@ class InstanceLinkRoleGatingTest {
     fun `backgrounds are mirrored only on an explicit opt-in`() {
         assertTrue(
             shouldMirrorRemoteBackgrounds(
-                InstanceLinkStatus.CONNECTED, InstanceLinkRole.CONTROLLED, mirrorBackgrounds = true
-            )
+                InstanceLinkStatus.CONNECTED, InstanceLinkRole.CONTROLLED, mirrorBackgrounds = true,
+            ),
         )
         // Off by default — backgrounds are usually venue-specific, so a follower keeps its own.
         assertFalse(
             shouldMirrorRemoteBackgrounds(
-                InstanceLinkStatus.CONNECTED, InstanceLinkRole.CONTROLLED, mirrorBackgrounds = false
-            )
+                InstanceLinkStatus.CONNECTED, InstanceLinkRole.CONTROLLED, mirrorBackgrounds = false,
+            ),
         )
     }
 
@@ -80,7 +80,7 @@ class InstanceLinkRoleGatingTest {
                 assertEquals(
                     expected,
                     shouldMirrorRemoteBackgrounds(status, role, mirrorBackgrounds = true),
-                    "shouldMirrorRemoteBackgrounds($status, $role, opted in)"
+                    "shouldMirrorRemoteBackgrounds($status, $role, opted in)",
                 )
             }
         }

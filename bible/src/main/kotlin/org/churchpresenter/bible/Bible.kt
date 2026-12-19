@@ -186,7 +186,7 @@ class Bible {
                 book = name,
                 bookId = b.toString(),
                 chapterCount = parsedChapterCounts[b] ?: 0,
-                abbreviation = generateAbbreviation(name)
+                abbreviation = generateAbbreviation(name),
             ))
         }
     }
@@ -381,7 +381,7 @@ class Bible {
                 book = name,
                 bookId = b.toString(),
                 chapterCount = state.bookChapterMap[b]?.maxOrNull() ?: 0,
-                abbreviation = generateAbbreviation(name)
+                abbreviation = generateAbbreviation(name),
             ))
         }
     }

@@ -147,9 +147,9 @@ class DictionaryTabWordTooltipTest {
                     InterlinearVerse(
                         ref = "043003016",
                         words = listOf(InterlinearWord(text = "ξενον", strongsNumber = unknown)),
-                    )
-                )
-            )
+                    ),
+                ),
+            ),
         ) { _, _ ->
             open(agape)
             assertTrue(countOf("ξενον") > 0, "the untagged word is still part of the verse")

@@ -123,7 +123,7 @@ class RunOfShowTest {
 
     @Test
     fun `an empty run of show asks for something to be added`() = withCalendar(
-        documentWith(service(items = emptyList(), planned = emptyMap()))
+        documentWith(service(items = emptyList(), planned = emptyMap())),
     ) {
         awaitText("Sunday Morning")
 

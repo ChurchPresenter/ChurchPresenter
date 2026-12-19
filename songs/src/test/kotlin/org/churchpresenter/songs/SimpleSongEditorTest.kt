@@ -431,7 +431,7 @@ class SimpleSongEditorTest {
         onNodeWithText("OK").performClick()
         val look = assertNotNull(out.saved).textOverrides
         assertEquals(listOf<Boolean?>(false, false, false, false),
-            listOf(look.italic, look.underline, look.shadow, look.outline))
+            listOf(look.italic, look.underline, look.shadow, look.outline),)
     }
 
     @Test

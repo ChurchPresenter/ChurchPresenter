@@ -132,7 +132,7 @@ class TimelineCompilerTest {
     fun `a group with no click condition merges into the previous step`() {
         // Some exporters emit onEnd chains as plain siblings; they continue the same click.
         val result = assertNotNull(
-            compiler().compile(slide(clickGroup(effect()), node(TimeNodeKind.PAR, children = listOf(effect()))))
+            compiler().compile(slide(clickGroup(effect()), node(TimeNodeKind.PAR, children = listOf(effect())))),
         )
         assertEquals(1, result.timeline.stepCount, "the second group did not need its own click")
         assertEquals(2, result.timeline.steps.single().intervals.size, "but both effects are present")
@@ -145,8 +145,8 @@ class TimelineCompilerTest {
                 slide(
                     clickGroup(effect(behaviors = listOf(animEffect(durMs = 400)))),
                     node(TimeNodeKind.PAR, children = listOf(effect(behaviors = listOf(animEffect(durMs = 400))))),
-                )
-            )
+                ),
+            ),
         )
         val intervals = result.timeline.steps.single().intervals.sortedBy { it.beginMs }
         assertEquals(0L, intervals.first().beginMs)
@@ -161,9 +161,9 @@ class TimelineCompilerTest {
                     clickGroup(
                         effect(behaviors = listOf(animEffect(1L))),
                         effect(behaviors = listOf(animEffect(2L))),
-                    )
-                )
-            )
+                    ),
+                ),
+            ),
         )
         val intervals = result.timeline.steps.single().intervals
         assertEquals(2, intervals.size)
@@ -183,7 +183,7 @@ class TimelineCompilerTest {
         // The length comes from the *behavior*, not from the effect node wrapping it — PowerPoint
         // puts the real timing on the behavior and the effect node's own dur is often absent.
         val result = assertNotNull(
-            compiler().compile(slide(clickGroup(effect(durMs = 700, behaviors = listOf(animEffect(durMs = 700))))))
+            compiler().compile(slide(clickGroup(effect(durMs = 700, behaviors = listOf(animEffect(durMs = 700)))))),
         )
         val interval = result.timeline.steps.single().intervals.single()
         assertEquals("shape-1", interval.layerId)
@@ -194,7 +194,7 @@ class TimelineCompilerTest {
     @Test
     fun `the behavior's duration wins over the effect node's`() {
         val result = assertNotNull(
-            compiler().compile(slide(clickGroup(effect(durMs = 9999, behaviors = listOf(animEffect(durMs = 300))))))
+            compiler().compile(slide(clickGroup(effect(durMs = 9999, behaviors = listOf(animEffect(durMs = 300)))))),
         )
         assertEquals(300L, result.timeline.steps.single().intervals.single().durMs)
     }
@@ -203,7 +203,7 @@ class TimelineCompilerTest {
     fun `an effect with no duration gets a sane default rather than zero`() {
         // A zero-length effect would flash rather than animate.
         val result = assertNotNull(
-            compiler().compile(slide(clickGroup(effect(durMs = null, behaviors = listOf(animEffect(durMs = null))))))
+            compiler().compile(slide(clickGroup(effect(durMs = null, behaviors = listOf(animEffect(durMs = null)))))),
         )
         assertTrue(result.timeline.steps.single().intervals.single().durMs > 0)
     }
@@ -217,7 +217,7 @@ class TimelineCompilerTest {
     @Test
     fun `an emphasis preset class produces an emphasis role`() {
         val result = assertNotNull(
-            compiler().compile(slide(clickGroup(effect(presetClass = "emph", presetId = 26))))
+            compiler().compile(slide(clickGroup(effect(presetClass = "emph", presetId = 26)))),
         )
         assertEquals(EffectSpec.Role.EMPHASIS, result.timeline.steps.single().intervals.single().effect.role)
     }
@@ -225,7 +225,7 @@ class TimelineCompilerTest {
     @Test
     fun `a wipe filter becomes a wipe with its direction`() {
         val result = assertNotNull(
-            compiler().compile(slide(clickGroup(effect(behaviors = listOf(animEffect(filter = "wipe(down)"))))))
+            compiler().compile(slide(clickGroup(effect(behaviors = listOf(animEffect(filter = "wipe(down)")))))),
         )
         val effect = result.timeline.steps.single().intervals.single().effect
         assertIs<EffectSpec.Wipe>(effect)
@@ -236,7 +236,7 @@ class TimelineCompilerTest {
     fun `an unknown filter degrades to a fade and says so`() {
         val warnings = mutableListOf<String>()
         val result = assertNotNull(
-            compiler(warnings).compile(slide(clickGroup(effect(behaviors = listOf(animEffect(filter = "sparkle"))))))
+            compiler(warnings).compile(slide(clickGroup(effect(behaviors = listOf(animEffect(filter = "sparkle")))))),
         )
         assertIs<EffectSpec.Fade>(result.timeline.steps.single().intervals.single().effect)
         assertTrue(warnings.any { it.contains("sparkle") }, "the degrade is recorded: $warnings")
@@ -273,8 +273,8 @@ class TimelineCompilerTest {
         )
         val result = assertNotNull(
             compiler().compile(
-                slide(clickGroup(effect(presetClass = "emph", presetId = 8, behaviors = listOf(behavior))))
-            )
+                slide(clickGroup(effect(presetClass = "emph", presetId = 8, behaviors = listOf(behavior)))),
+            ),
         )
         assertNotNull(result.timeline.steps.single().intervals.single().effect)
     }
@@ -284,7 +284,7 @@ class TimelineCompilerTest {
     @Test
     fun `an indefinite repeat is carried onto the interval`() {
         val result = assertNotNull(
-            compiler().compile(slide(clickGroup(effect(presetClass = "emph", presetId = 26, repeatCount = -1.0))))
+            compiler().compile(slide(clickGroup(effect(presetClass = "emph", presetId = 26, repeatCount = -1.0)))),
         )
         assertEquals(RepeatSpec.Indefinite, result.timeline.steps.single().intervals.single().repeat)
     }
@@ -321,7 +321,7 @@ class TimelineCompilerTest {
     @Test
     fun `a layer that only ever pulses starts visible`() {
         val result = assertNotNull(
-            compiler().compile(slide(clickGroup(effect(presetClass = "emph", presetId = 26))))
+            compiler().compile(slide(clickGroup(effect(presetClass = "emph", presetId = 26)))),
         )
         assertTrue("shape-1" !in result.initiallyHiddenLayerIds)
     }
@@ -333,8 +333,8 @@ class TimelineCompilerTest {
                 slide(
                     clickGroup(effect(presetClass = "entr", behaviors = listOf(animEffect(1L)))),
                     clickGroup(effect(presetClass = "entr", behaviors = listOf(animEffect(2L)))),
-                )
-            )
+                ),
+            ),
         )
         assertTrue("shape-2" in result.initiallyHiddenLayerIds, "it appears on click two, so it starts hidden")
     }
@@ -364,7 +364,7 @@ class TimelineCompilerTest {
                 node(
                     TimeNodeKind.SEQ, nodeType = "interactiveSeq",
                     children = listOf(
-                        node(TimeNodeKind.PAR, children = listOf(effect(behaviors = listOf(animEffect(2L)))))
+                        node(TimeNodeKind.PAR, children = listOf(effect(behaviors = listOf(animEffect(2L))))),
                     ),
                 ),
             ),
@@ -393,8 +393,8 @@ class TimelineCompilerTest {
                 slide(
                     clickGroup(effect(repeatCount = 3.0, behaviors = listOf(animEffect(durMs = 200)))),
                     node(TimeNodeKind.PAR, children = listOf(effect(behaviors = listOf(animEffect(2L))))),
-                )
-            )
+                ),
+            ),
         )
         assertEquals(600L, result.timeline.steps.single().intervals.single { it.layerId == "shape-2" }.beginMs)
     }
@@ -406,8 +406,8 @@ class TimelineCompilerTest {
                 slide(
                     clickGroup(effect(repeatCount = -1.0, behaviors = listOf(animEffect(durMs = 200)))),
                     node(TimeNodeKind.PAR, children = listOf(effect(behaviors = listOf(animEffect(2L))))),
-                )
-            )
+                ),
+            ),
         )
         assertEquals(200L, result.timeline.steps.single().intervals.single { it.layerId == "shape-2" }.beginMs)
     }
@@ -423,8 +423,8 @@ class TimelineCompilerTest {
                 slide(
                     clickGroup(effect(behaviors = listOf(untargeted))),
                     node(TimeNodeKind.PAR, children = listOf(effect())),
-                )
-            )
+                ),
+            ),
         )
         assertEquals(0L, result.timeline.steps.single().intervals.single().beginMs)
     }

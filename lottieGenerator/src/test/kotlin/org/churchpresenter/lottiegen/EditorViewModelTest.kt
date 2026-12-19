@@ -270,7 +270,7 @@ class EditorViewModelTest {
                 RectElement(
                     id = "r1",
                     tracks = listOf(AnimTrack(AnimProperty.OPACITY, listOf(SpecKeyframe(-5.0, listOf(0.0))))),
-                )
+                ),
             ),
         )
         assertTrue(ExportIssue.BAD_KEYFRAMES in validating(bad).validateForExport())
@@ -287,9 +287,9 @@ class EditorViewModelTest {
                         AnimTrack(
                             AnimProperty.OPACITY,
                             listOf(SpecKeyframe(80.0, listOf(0.0)), SpecKeyframe(20.0, listOf(1.0))),
-                        )
+                        ),
                     ),
-                )
+                ),
             ),
         )
         assertTrue(ExportIssue.BAD_KEYFRAMES in validating(bad).validateForExport())
@@ -382,7 +382,7 @@ class EditorViewModelTest {
                 RectElement(
                     id = "r1",
                     tracks = listOf(AnimTrack(AnimProperty.TRIM, listOf(SpecKeyframe(0.0, emptyList())))),
-                )
+                ),
             ),
         )
         val vm = EditorViewModel(scope, broken)

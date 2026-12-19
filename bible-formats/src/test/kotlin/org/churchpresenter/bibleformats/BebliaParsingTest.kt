@@ -87,7 +87,7 @@ class BebliaParsingTest {
     fun `the first non-blank spelling wins when a file carries more than one`() {
         val file = write(
             "both.xml",
-            genesis("""<bible translation="Preferred" name="Ignored" status="Rights" info="Ignored">""")
+            genesis("""<bible translation="Preferred" name="Ignored" status="Rights" info="Ignored">"""),
         )
         val parsed = XmlToSpbConverter.parse(file)
         assertEquals("Preferred", parsed.name)
@@ -112,7 +112,7 @@ class BebliaParsingTest {
             "flat.xml",
             """<?xml version="1.0" encoding="UTF-8"?>
             <bible translation="English KJV"><book number="1"><chapter number="1">
-            <verse number="1">In the beginning</verse></chapter></book></bible>"""
+            <verse number="1">In the beginning</verse></chapter></book></bible>""",
         )
         assertEquals(listOf(1), XmlToSpbConverter.parse(file).books.map { it.number })
     }
@@ -125,7 +125,7 @@ class BebliaParsingTest {
             <bible translation="Greek Stephanus NT 1550"><testament name="New">
             <book number="40"><chapter number="1"><verse number="1">Matthew</verse></chapter></book>
             <book number="66"><chapter number="1"><verse number="1">Revelation</verse></chapter></book>
-            </testament></bible>"""
+            </testament></bible>""",
         )
         val parsed = XmlToSpbConverter.parse(file)
         assertContentEquals(listOf(40, 66), parsed.books.map { it.number })
@@ -143,7 +143,7 @@ class BebliaParsingTest {
             <book number="nonsense"><chapter number="1"><verse number="1">junk</verse></chapter></book>
             <book><chapter number="1"><verse number="1">unnumbered</verse></chapter></book>
             <book number="5"><chapter number="1"><verse number="1">kept</verse></chapter></book>
-            </bible>"""
+            </bible>""",
         )
         assertContentEquals(listOf(5), XmlToSpbConverter.parse(file).books.map { it.number })
     }
@@ -181,11 +181,11 @@ class BebliaParsingTest {
             "amharic.xml",
             """<?xml version="1.0" encoding="UTF-8"?>
             <bible translation="Amharic 2024"><book number="1"><chapter number="1">
-            <verse number="1">በመጀመሪያ እግዜአብሔር ሰማይና ምድርን ፈጠረ።</verse></chapter></book></bible>"""
+            <verse number="1">በመጀመሪያ እግዜአብሔር ሰማይና ምድርን ፈጠረ።</verse></chapter></book></bible>""",
         )
         assertEquals(
             "በመጀመሪያ እግዜአብሔር ሰማይና ምድርን ፈጠረ።",
-            XmlToSpbConverter.parse(file).books.single().chapters.single().verses.single().text
+            XmlToSpbConverter.parse(file).books.single().chapters.single().verses.single().text,
         )
     }
 
@@ -248,7 +248,7 @@ class BebliaParsingTest {
             "untitled.xml",
             """<?xml version="1.0" encoding="UTF-8"?>
             <bible status="Public Domain"><book number="1"><chapter number="1">
-            <verse number="1">text</verse></chapter></book></bible>"""
+            <verse number="1">text</verse></chapter></book></bible>""",
         )
         assertEquals("Unknown", XmlToSpbConverter.parse(file).name)
     }
@@ -269,7 +269,7 @@ class BebliaParsingTest {
     fun `converting end to end produces a readable module carrying its copyright and source`() {
         val file = write(
             "e2e.xml",
-            genesis("""<bible translation="English KJV" status="Public Domain" link="https://example.org">""")
+            genesis("""<bible translation="English KJV" status="Public Domain" link="https://example.org">"""),
         )
         val out = File(temp, "e2e.spb")
         XmlToSpbConverter.convert(file, out)
@@ -290,7 +290,7 @@ class BebliaParsingTest {
             """<?xml version="1.0" encoding="UTF-8"?>
             <XMLBIBLE biblename="Zefania Module"><INFORMATION><language>ENG</language></INFORMATION>
             <BIBLEBOOK bnumber="1" bname="Genesis"><CHAPTER cnumber="1">
-            <VERS vnumber="1">In the beginning</VERS></CHAPTER></BIBLEBOOK></XMLBIBLE>"""
+            <VERS vnumber="1">In the beginning</VERS></CHAPTER></BIBLEBOOK></XMLBIBLE>""",
         )
         val parsed = XmlToSpbConverter.parse(file)
         assertEquals("Zefania Module", parsed.name)
@@ -301,7 +301,7 @@ class BebliaParsingTest {
     fun `a bible root with no recognised title attribute is not claimed by this parser`() {
         val file = write(
             "unclaimed.xml",
-            """<?xml version="1.0" encoding="UTF-8"?><bible revision="1"><book number="1"/></bible>"""
+            """<?xml version="1.0" encoding="UTF-8"?><bible revision="1"><book number="1"/></bible>""",
         )
         // Falls through to the Zefania parser, which finds no BIBLEBOOK elements.
         assertTrue(XmlToSpbConverter.parse(file).books.isEmpty())

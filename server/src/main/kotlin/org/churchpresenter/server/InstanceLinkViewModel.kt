@@ -150,6 +150,6 @@ internal class InstanceLinkState {
         },
         onCommandNoAck = {
             _commandFailures.tryEmit(InstanceLinkCommandFailure(commandType = "", reason = null, soft = true))
-        }
+        },
     )
 }

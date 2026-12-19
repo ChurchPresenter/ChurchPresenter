@@ -168,7 +168,7 @@ internal class AtemBridge(private val json: Json) {
         call.respondText(
             """{"status":"started","name":${jsonStr(file.nameWithoutExtension)},"durationMs":$durationMs,""" +
                 """"totalMs":${if (autoEnd) totalMs else -1},"keyError":${keyError?.let { jsonStr(it) } ?: "null"}}""",
-            ContentType.Application.Json
+            ContentType.Application.Json,
         )
     }
 
@@ -202,7 +202,7 @@ internal class AtemBridge(private val json: Json) {
             val target = if (useDsk) """"dsk":${keyer + 1}""" else """"me":${mixEffect + 1},"key":${keyer + 1}"""
             call.respondText(
                 """{"status":"${if (onAir) "on" else "off"}",$target}""",
-                ContentType.Application.Json
+                ContentType.Application.Json,
             )
         } catch (e: CancellationException) {
             throw e

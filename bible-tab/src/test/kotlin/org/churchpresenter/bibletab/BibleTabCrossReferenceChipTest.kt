@@ -36,7 +36,7 @@ class BibleTabCrossReferenceChipTest {
             bibleSettings = settings.bibleSettings.copy(
                 crossReferencesEnabled = false,
                 crossReferencesPanel = true,
-            )
+            ),
         )
 
     private fun chip(count: Int) = "Cross references: $count"

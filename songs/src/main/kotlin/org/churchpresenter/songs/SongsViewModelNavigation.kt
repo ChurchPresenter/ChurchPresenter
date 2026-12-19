@@ -24,7 +24,7 @@ fun SongsViewModel.getSelectedSong(): LyricSection? {
         // configuration rather than words, and putting one on screen is never right.
         lines = presentableSongLines(song.lyrics),
         translations = song.presentableTranslations(),
-        type = Constants.SECTION_TYPE_SONG
+        type = Constants.SECTION_TYPE_SONG,
     ).withBackgroundsOf(song).withTextOverridesOf(song).withAliasOf(song)
 }
 

@@ -492,7 +492,7 @@ internal fun BoxScope.PresenterBackgroundLayers(
                 // showing as a light border down each side.
                 .graphicsLayer { scaleX = BACKGROUND_BLUR_OVERSCAN; scaleY = BACKGROUND_BLUR_OVERSCAN }
                 .blur(blurRadius)
-                .then(backgroundModifier)
+                .then(backgroundModifier),
         )
     }
     if (background.usesVideo) {

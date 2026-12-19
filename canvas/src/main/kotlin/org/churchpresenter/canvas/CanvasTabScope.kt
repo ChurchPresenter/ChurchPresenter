@@ -109,7 +109,7 @@ internal fun rememberCanvasSourceNames(): CanvasSourceNames {
     val strBible = stringResource(Res.string.canvas_source_bible)
     return remember(
         strImage, strText, strColor, strVideo, strTimer, strQrCode, strCamera, strScreenCapture, strNdi, strOmt,
-        strBrowser, strBible
+        strBrowser, strBible,
     ) {
         CanvasSourceNames(
             strImage = strImage,
@@ -165,7 +165,7 @@ internal fun rememberCanvasTabState(
     val focusRequester = remember { FocusRequester() }
     return remember(
         leftPanelPx, rightPanelPx, renamingSceneId, confirmSingleLayoutSceneId, renameText, activeTool,
-        drawingStrokeColor, drawingFillColor, drawingStrokeWidth, focusRequester
+        drawingStrokeColor, drawingFillColor, drawingStrokeWidth, focusRequester,
     ) {
         CanvasTabState(
             leftPanelPx = leftPanelPx,

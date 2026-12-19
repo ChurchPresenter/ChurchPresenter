@@ -93,7 +93,7 @@ object AppDataDir {
         } else {
             listOfNotNull(
                 env("XDG_DATA_HOME"),
-                homeDir?.let { File(it, ".local/share").path }
+                homeDir?.let { File(it, ".local/share").path },
             )
         }
         val fallbacks = (platform + listOfNotNull(tempDir)).map { File(it, APP_FOLDER) }

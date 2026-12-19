@@ -211,6 +211,6 @@ internal fun DisplayAlignmentRow(alignment: String, onAlignment: (String) -> Uni
 internal fun PageNote(text: String) {
     SettingsGroup("", key = "note") {
         SettingsWideRow { Text(text, fontSize = AppTheme.typography.caption.fontSize,
-            color = profilesPalette().faintText) }
+            color = profilesPalette().faintText,) }
     }
 }

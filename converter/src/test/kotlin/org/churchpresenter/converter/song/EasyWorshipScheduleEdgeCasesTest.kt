@@ -120,7 +120,7 @@ class EasyWorshipScheduleEdgeCasesTest {
                     entry += stride
                 }
                 bytes
-            }
+            },
         )
     }
 
@@ -135,7 +135,7 @@ class EasyWorshipScheduleEdgeCasesTest {
                     entry += stride
                 }
                 bytes
-            }
+            },
         )
     }
 
@@ -150,7 +150,7 @@ class EasyWorshipScheduleEdgeCasesTest {
                     entry += stride
                 }
                 bytes
-            }
+            },
         )
     }
 
@@ -165,7 +165,7 @@ class EasyWorshipScheduleEdgeCasesTest {
                     entry += stride
                 }
                 bytes
-            }
+            },
         )
     }
 
@@ -183,7 +183,7 @@ class EasyWorshipScheduleEdgeCasesTest {
                     entry += stride
                 }
                 bytes
-            }
+            },
         )
     }
 
@@ -200,7 +200,7 @@ class EasyWorshipScheduleEdgeCasesTest {
                     entry += stride
                 }
                 bytes
-            }
+            },
         )
     }
 

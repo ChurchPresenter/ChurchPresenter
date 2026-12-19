@@ -50,7 +50,7 @@ class VideoPlayerTest {
     fun `a subtitle path with spaces is passed whole`() {
         assertEquals(
             listOf(":sub-file=/My Media/Sunday Sermon.srt"),
-            subtitleMediaOptions("/My Media/Sunday Sermon.srt").toList()
+            subtitleMediaOptions("/My Media/Sunday Sermon.srt").toList(),
         )
     }
 

@@ -109,21 +109,21 @@ fun AtemSettingsTab(
         modifier = Modifier
             .fillMaxSize()
             .background(AppTheme.colors.surfaceVariant)
-            .padding(12.dp)
+            .padding(12.dp),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
                 .padding(end = SettingsScrollbarGutter),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             AtemConnectionCard(atem, update)
 
             // ── Lower Third Uploads + Background Uploads, side by side ──────
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 AtemLowerThirdUploadsCard(atem, update, Modifier.weight(1f))
                 AtemBackgroundUploadsCard(atem, update, Modifier.weight(1f))
@@ -139,19 +139,19 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
     var hostText by remember(atem.host) { mutableStateOf(atem.host) }
     SettingsSection(
         title = stringResource(Res.string.atem_section_connection),
-        modifier = Modifier.fillMaxWidth().widthIn(max = 600.dp)
+        modifier = Modifier.fillMaxWidth().widthIn(max = 600.dp),
     ) {
         Text(
             text = stringResource(Res.string.atem_description),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
+            color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
         )
         Spacer(Modifier.height(12.dp))
 
         SettingRow(label = Res.string.atem_host) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.widthIn(max = 350.dp)
+                modifier = Modifier.widthIn(max = 350.dp),
             ) {
                 TextField(
                     value = hostText,
@@ -160,7 +160,7 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
                         update { copy(host = it) }
                     },
                     placeholder = stringResource(Res.string.atem_host_hint),
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
                 AtemNumberField(
                     atem.port, "", PORT_RANGE, Modifier.width(110.dp),
@@ -173,12 +173,12 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
         Text(
             text = stringResource(Res.string.atem_render_resolution),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
+            color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
         )
         Spacer(Modifier.height(6.dp))
         Row(
             modifier = Modifier.widthIn(max = 350.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             AtemNumberField(
                 atem.renderWidth, stringResource(Res.string.atem_render_width), RENDER_SIZE_RANGE,
@@ -210,7 +210,7 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
         Text(
             stringResource(Res.string.atem_test_connection_hint),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.primary.copy(alpha = 0.8f)
+            color = AppTheme.colors.primary.copy(alpha = 0.8f),
         )
         Spacer(Modifier.height(8.dp))
 
@@ -224,7 +224,7 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
                     detectedUnassignedFrames = state.unassignedFrames,
                     detectedMixEffects = state.mixEffectCount,
                     detectedKeyersPerMe = state.keyersPerMe,
-                    detectedDownstreamKeyers = state.downstreamKeyers
+                    detectedDownstreamKeyers = state.downstreamKeyers,
                 )
             }
         }
@@ -244,7 +244,7 @@ private fun AtemTestConnectionRow(host: String, port: Int, onDetected: (AtemStat
     val scope = rememberCoroutineScope()
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         StandardButton(
             text = if (isTesting) {
@@ -308,7 +308,7 @@ private fun AtemTestConnectionRow(host: String, port: Int, onDetected: (AtemStat
             Text(
                 stringResource(Res.string.atem_detected_video_mode, detectedMode),
                 style = AppTheme.typography.caption,
-                color = AppTheme.colors.success
+                color = AppTheme.colors.success,
             )
         }
     }
@@ -323,11 +323,11 @@ private fun AtemLowerThirdUploadsCard(
 ) {
     SettingsSection(
         title = stringResource(Res.string.atem_section_lower_third_uploads),
-        modifier = modifier
+        modifier = modifier,
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             AtemSlotField(
                 stringResource(Res.string.atem_default_still_slot),
@@ -378,7 +378,7 @@ private fun AtemClipCapacity(atem: AtemSettings) {
                 Res.string.atem_capacity_mixed,
                 banks.size,
                 distinct.joinToString(" / "),
-                fpsLabel
+                fpsLabel,
             )
         }
         val suffix = if (atem.detectedUnassignedFrames > 0) {
@@ -389,13 +389,13 @@ private fun AtemClipCapacity(atem: AtemSettings) {
         Text(
             base + suffix,
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
+            color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
         )
     } else {
         Text(
             stringResource(Res.string.atem_capacity_unknown),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurface.copy(alpha = 0.5f)
+            color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
         )
     }
 }
@@ -413,7 +413,7 @@ private fun AtemKeyFields(atem: AtemSettings, update: (AtemSettings.() -> AtemSe
     val keyersOnMe = atem.detectedKeyersPerMe.getOrNull(atem.keyMixEffect) ?: 0
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (atem.useDownstreamKey) {
             AtemSlotField(
@@ -455,13 +455,13 @@ private fun AtemDetectedKeyers(atem: AtemSettings) {
         Text(
             stringResource(Res.string.atem_detected_keyers, perMe),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
+            color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
         )
     } else {
         Text(
             stringResource(Res.string.atem_detected_keyers_unknown),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurface.copy(alpha = 0.5f)
+            color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
         )
     }
 }
@@ -513,11 +513,11 @@ private fun AtemBackgroundUploadsCard(
 ) {
     SettingsSection(
         title = stringResource(Res.string.atem_section_background_uploads),
-        modifier = modifier
+        modifier = modifier,
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             AtemSlotField(
                 stringResource(Res.string.atem_background_slot_1),

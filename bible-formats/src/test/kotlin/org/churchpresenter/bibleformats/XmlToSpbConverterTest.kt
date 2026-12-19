@@ -32,7 +32,7 @@ class XmlToSpbConverterTest {
         source: String = "",
         description: String = "",
         books: List<BibleBook> = listOf(
-            BibleBook(1, "Genesis", listOf(BibleChapter(1, listOf(BibleVerse(1, "In the beginning")))))
+            BibleBook(1, "Genesis", listOf(BibleChapter(1, listOf(BibleVerse(1, "In the beginning"))))),
         ),
     ) = ParsedBible(name, description, language, books, rights = rights, source = source)
 
@@ -93,8 +93,8 @@ class XmlToSpbConverterTest {
                         ),
                     ),
                     BibleBook(40, "Matthew", listOf(BibleChapter(1, listOf(BibleVerse(1, "c"))))),
-                )
-            )
+                ),
+            ),
         )
         assertTrue(lines.contains("1\tGenesis\t2"))
         assertTrue(lines.contains("40\tMatthew\t1"))
@@ -118,8 +118,8 @@ class XmlToSpbConverterTest {
                 bible(
                     books = listOf(BibleBook(19, "Psalms", listOf(BibleChapter(119, listOf(BibleVerse(176, "x")))))),
                     language = "ENG",
-                )
-            )
+                ),
+            ),
         )
         assertTrue(rows.single().startsWith("B019C119V176"), "was ${rows.single()}")
     }
@@ -134,8 +134,8 @@ class XmlToSpbConverterTest {
                     books = listOf(
                         BibleBook(19, "Psalms", listOf(BibleChapter(chapter, listOf(BibleVerse(verse, text))))),
                     ),
-                )
-            )
+                ),
+            ),
         )
         return rows.single().substringBefore('\t')
     }
@@ -161,8 +161,8 @@ class XmlToSpbConverterTest {
                 bible(
                     language = "RUS",
                     books = listOf(BibleBook(19, "Psalms", listOf(BibleChapter(22, listOf(BibleVerse(1, "text")))))),
-                )
-            )
+                ),
+            ),
         )
         val columns = rows.single().split('\t')
         assertEquals("B019C023V001", columns[0], "the code is Hebrew-numbered for cross-referencing")
@@ -176,8 +176,8 @@ class XmlToSpbConverterTest {
                 bible(
                     language = "RUS",
                     books = listOf(BibleBook(1, "Бытие", listOf(BibleChapter(22, listOf(BibleVerse(1, "text")))))),
-                )
-            )
+                ),
+            ),
         )
         assertTrue(rows.single().startsWith("B001C022V001"), "Genesis 22 stays Genesis 22")
     }
@@ -261,7 +261,7 @@ class XmlToSpbConverterTest {
                 books = listOf(
                     BibleBook(1, "Genesis", listOf(BibleChapter(1, listOf(BibleVerse(1, "a"))))),
                     BibleBook(2, "Exodus", listOf(BibleChapter(1, listOf(BibleVerse(1, "b"))))),
-                )
+                ),
             ),
             File(temp, "progress.spb"),
         ) { reported.add(it) }

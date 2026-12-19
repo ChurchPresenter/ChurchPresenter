@@ -53,7 +53,7 @@ class SttSocketClient(
             transcriptionUpdate(payload)?.let { u ->
                 detectionScope.launch {
                     detectionEngine.processTranscription(
-                        "live", u.text, u.speechType, u.segmentId, u.startTime, u.sessionId
+                        "live", u.text, u.speechType, u.segmentId, u.startTime, u.sessionId,
                     ).forEach { broadcaster.broadcast(it) }
                 }
             }
@@ -64,7 +64,7 @@ class SttSocketClient(
             translationUpdate(payload)?.let { u ->
                 detectionScope.launch {
                     detectionEngine.processTranslation(
-                        "live", u.text, u.speechType, u.segmentId, u.startTime, u.sessionId
+                        "live", u.text, u.speechType, u.segmentId, u.startTime, u.sessionId,
                     ).forEach { broadcaster.broadcast(it) }
                 }
             }

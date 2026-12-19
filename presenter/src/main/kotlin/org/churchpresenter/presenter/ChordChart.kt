@@ -48,7 +48,7 @@ fun ChordChart(
 ) {
     val flats = remember(lines, steps) {
         ChordTransposer.prefersFlats(
-            (ChordTransposer.pitchOf(ChordTransposer.detectKey(lines.joinToString("\n"))) ?: 0) + steps
+            (ChordTransposer.pitchOf(ChordTransposer.detectKey(lines.joinToString("\n"))) ?: 0) + steps,
         )
     }
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {

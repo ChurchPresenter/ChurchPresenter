@@ -81,7 +81,7 @@ fun ProjectionSettings.addPreviewMember(id: String, key: String): ProjectionSett
                 group.id == id -> group.copy(members = group.members.filterNot { it == key } + key)
                 else -> group.copy(members = group.members.filterNot { it == key })
             }
-        }
+        },
     )
 
 /** [key] taken out of the group with [id]. */
@@ -118,9 +118,9 @@ fun ProjectionSettings.shiftPreviewMembers(kind: String, removedIndex: Int): Pro
                         parsed.second > removedIndex -> Constants.previewOutputKey(kind, parsed.second - 1)
                         else -> key
                     }
-                }
+                },
             )
-        }
+        },
     )
 
 /** The kind and index a key from `Constants.previewOutputKey` was built from, or null if it is not one. */

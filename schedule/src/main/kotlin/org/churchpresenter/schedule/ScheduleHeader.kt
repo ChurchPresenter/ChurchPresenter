@@ -107,19 +107,19 @@ internal fun ScheduleHeader(
             // Flush against the splitter on the right, like every other panel's cards.
             .topBarCard(end = 0.dp)
             .padding(10.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
-            itemVerticalAlignment = Alignment.CenterVertically
+            itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = stringResource(Res.string.schedule),
                 style = AppTheme.typography.title,
                 fontWeight = FontWeight.Bold,
-                color = AppTheme.colors.onSurface
+                color = AppTheme.colors.onSurface,
             )
 
             if (ScheduleToolbarButton.ITEM_COUNT.shownIn(hiddenButtons)) {
@@ -132,7 +132,7 @@ internal fun ScheduleHeader(
                     maxLines = 1,
                     modifier = Modifier
                         .sunken(CircleShape, elevationPalette())
-                        .padding(horizontal = 5.dp, vertical = 2.dp)
+                        .padding(horizontal = 5.dp, vertical = 2.dp),
                 )
             }
             Spacer(modifier = Modifier.weight(1f))
@@ -160,7 +160,7 @@ internal fun ScheduleHeader(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
-            itemVerticalAlignment = Alignment.CenterVertically
+            itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             PillGroup {
                 ScheduleFileButtons(
@@ -192,7 +192,7 @@ internal fun PillGroup(content: @Composable () -> Unit) {
             .padding(2.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
         itemVerticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(1.dp)
+        horizontalArrangement = Arrangement.spacedBy(1.dp),
     ) { content() }
 }
 
@@ -201,7 +201,7 @@ internal fun PillDivider() {
     VerticalDivider(
         modifier = Modifier.height(14.dp).padding(horizontal = 2.dp),
         color = AppTheme.colors.outlineVariant,
-        thickness = 1.dp
+        thickness = 1.dp,
     )
 }
 
@@ -224,29 +224,29 @@ internal fun ScheduleRowActionButton(
             TooltipPlacement.ComponentRect(
                 anchor = Alignment.BottomCenter,
                 alignment = Alignment.BottomCenter,
-                offset = DpOffset(0.dp, TOOLTIP_GAP_DP.dp)
+                offset = DpOffset(0.dp, TOOLTIP_GAP_DP.dp),
             )
         } else {
             TooltipPlacement.ComponentRect(
                 anchor = Alignment.CenterStart,
                 alignment = Alignment.CenterStart,
-                offset = DpOffset((-MENU_OFFSET_DP).dp, 0.dp)
+                offset = DpOffset((-MENU_OFFSET_DP).dp, 0.dp),
             )
         },
         tooltip = {
             Panel(
                 color = AppTheme.colors.inverseSurface,
                 shape = AppTheme.shapes.xs,
-                tonalElevation = 4.dp
+                tonalElevation = 4.dp,
             ) {
                 Text(
                     text = text,
                     color = AppTheme.colors.inverseOnSurface,
                     style = AppTheme.typography.caption,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                 )
             }
-        }
+        },
     ) {
         IconButton(
             icon = painter,
@@ -292,28 +292,28 @@ internal fun ScheduleAddFilesButton(onClick: () -> Unit, modifier: Modifier = Mo
                     color = borderColor,
                     style = Stroke(
                         width = strokeWidthPx,
-                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(DASH_ON_PX, DASH_OFF_PX))
+                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(DASH_ON_PX, DASH_OFF_PX)),
                     ),
-                    cornerRadius = CornerRadius(cornerRadiusPx)
+                    cornerRadius = CornerRadius(cornerRadiusPx),
                 )
             }
             .keyboardFocusRing(shape)
             .clickable(interactionSource = interactionSource, indication = null, onClick = onClick),
         horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             painter = painterResource(IconRes.drawable.ic_add),
             contentDescription = null,
             tint = contentColor,
-            modifier = Modifier.size(11.dp)
+            modifier = Modifier.size(11.dp),
         )
         Spacer(modifier = Modifier.width(7.dp))
         Text(
             text = stringResource(Res.string.schedule_add_files),
             color = contentColor,
             style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.SemiBold
+            fontWeight = FontWeight.SemiBold,
         )
     }
 }

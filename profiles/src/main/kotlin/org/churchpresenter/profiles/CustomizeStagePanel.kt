@@ -220,7 +220,7 @@ private fun BackgroundStage(
                     Modifier
                         .fillMaxWidth()
                         .weight(1f - band)
-                        .then(if (above != null && !checker) Modifier.background(above) else Modifier)
+                        .then(if (above != null && !checker) Modifier.background(above) else Modifier),
                 ) {
                     if (checker) PreviewCheckerboard(Modifier.fillMaxSize())
                 }

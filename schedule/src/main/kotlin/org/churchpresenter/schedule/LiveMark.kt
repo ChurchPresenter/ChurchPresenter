@@ -95,7 +95,7 @@ internal fun ScheduleLeftOffBar() {
             modifier = Modifier
                 .weight(1f)
                 .height(2.dp)
-                .background(tone, AppTheme.shapes.hairline)
+                .background(tone, AppTheme.shapes.hairline),
         )
     }
 }

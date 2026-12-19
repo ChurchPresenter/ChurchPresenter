@@ -96,8 +96,8 @@ class CompanionServerPresentationRenderTest {
                     ScheduleItem.PresentationItem(
                         id = "warm-up", filePath = warmUp.absolutePath,
                         fileName = warmUp.nameWithoutExtension, slideCount = 1, fileType = "pdf",
-                    )
-                )
+                    ),
+                ),
             )
             val warmed = runBlocking {
                 withTimeoutOrNull(60_000) {
@@ -163,8 +163,8 @@ class CompanionServerPresentationRenderTest {
                     fileName = file.nameWithoutExtension,
                     slideCount = pages,
                     fileType = "pdf",
-                )
-            )
+                ),
+            ),
         )
     }
 
@@ -178,7 +178,7 @@ class CompanionServerPresentationRenderTest {
      */
     private fun deck(scheduleItemId: String): Pair<HttpStatusCode, String> = runBlocking {
         val response = http().get(
-            "http://127.0.0.1:$boundPort${Constants.ENDPOINT_PRESENTATIONS}/$scheduleItemId"
+            "http://127.0.0.1:$boundPort${Constants.ENDPOINT_PRESENTATIONS}/$scheduleItemId",
         )
         response.status to response.bodyAsText()
     }
@@ -245,13 +245,13 @@ class CompanionServerPresentationRenderTest {
                     id = "here", filePath = real.absolutePath,
                     fileName = real.nameWithoutExtension, slideCount = 1, fileType = "pdf",
                 ),
-            )
+            ),
         )
 
         awaitDeck("here")
         assertEquals(
             HttpStatusCode.NotFound, deck("gone").first,
-            "a deck whose file vanished must not be advertised to the phone"
+            "a deck whose file vanished must not be advertised to the phone",
         )
     }
 

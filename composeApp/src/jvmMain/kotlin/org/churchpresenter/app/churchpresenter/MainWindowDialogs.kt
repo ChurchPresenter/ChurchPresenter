@@ -78,18 +78,18 @@ internal fun MainWindowScope.SettingsDialogs() {
                 companionServer.preloadData(
                     songStorageDir = updated.songSettings.storageDirectory,
                     bibleStorageDir = updated.bibleSettings.storageDirectory,
-                    primaryBibleFileName = updated.bibleSettings.primaryBible
+                    primaryBibleFileName = updated.bibleSettings.primaryBible,
                 )
                 companionServer.updateApiKey(
                     enabled = updated.serverSettings.apiKeyEnabled,
-                    key = updated.serverSettings.apiKey
+                    key = updated.serverSettings.apiKey,
                 )
                 companionServer.updateFileUploadEnabled(updated.serverSettings.fileUploadEnabled)
                 companionServer.scheduleViewEnabled = updated.serverSettings.scheduleViewEnabled
                 companionServer.updateMaxMediaUploadMb(updated.serverSettings.maxMediaUploadMb)
                 companionServer.updateAtemConfig(
                     updated.atemSettings,
-                    updated.streamingSettings.lowerThirdFolder
+                    updated.streamingSettings.lowerThirdFolder,
                 )
             },
             onIdentifyScreen = ::identifyScreens,
@@ -103,7 +103,7 @@ internal fun MainWindowScope.SettingsDialogs() {
                 presenterManager.identifyOmtOutput(index)
             },
             obsManager = obsManager,
-            companionSatelliteViewModel = companionSatelliteViewModel
+            companionSatelliteViewModel = companionSatelliteViewModel,
         )
         KeyboardShortcutsDialog(
             isVisible = showKeyboardShortcutsDialog,
@@ -113,7 +113,7 @@ internal fun MainWindowScope.SettingsDialogs() {
                 appSettings = updated
                 settingsManager.saveSettings(updated)
             },
-            onDismiss = { showKeyboardShortcutsDialog = false; dialogDismissSignal++ }
+            onDismiss = { showKeyboardShortcutsDialog = false; dialogDismissSignal++ },
         )
         CustomizeThemeDialog(
             isVisible = showCustomizeThemeDialog,
@@ -153,7 +153,7 @@ internal fun MainWindowScope.InfoDialogs() {
             isVisible = showStatisticsDialog,
             theme = theme,
             statisticsManager = statisticsManager,
-            onDismiss = { showStatisticsDialog = false; dialogDismissSignal++ }
+            onDismiss = { showStatisticsDialog = false; dialogDismissSignal++ },
         )
         InstanceLinkDialog(
             isVisible = showInstanceLinkDialog,
@@ -168,7 +168,7 @@ internal fun MainWindowScope.InfoDialogs() {
                 settingsManager.saveSettings(appSettings)
                 instanceLinkViewModel.connect(
                     link.primaryHost, link.primaryPort, link.apiKey, link.deviceId,
-                    link.reconnectDelayMs.toLong()
+                    link.reconnectDelayMs.toLong(),
                 )
             },
             onSave = { edited ->
@@ -179,14 +179,14 @@ internal fun MainWindowScope.InfoDialogs() {
                 setInstanceLinkEnabled(false)
                 instanceLinkViewModel.disconnect()
             },
-            onDismiss = { showInstanceLinkDialog = false; dialogDismissSignal++ }
+            onDismiss = { showInstanceLinkDialog = false; dialogDismissSignal++ },
         )
         AboutDialog(
             isVisible = showAboutDialog,
             onDismiss = { showAboutDialog = false; dialogDismissSignal++ },
             appSettings = appSettings,
             identity = appTelemetryIdentity,
-            theme = theme
+            theme = theme,
         )
         ContactUsDialog(
             isVisible = showContactDialog,
@@ -207,7 +207,7 @@ internal fun MainWindowScope.InfoDialogs() {
                 contactDialogInitialType = CONTACT_TYPE_TESTIMONIAL
                 showContactDialog = true
             },
-            onDismiss = { showStoryPrompt = false; dialogDismissSignal++ }
+            onDismiss = { showStoryPrompt = false; dialogDismissSignal++ },
         )
     }
 }
@@ -237,7 +237,7 @@ internal fun MainWindowScope.ToolWindows() {
                 // What it writes lands in the songs folder, which SongsViewModel
                 // already watches -- so the list behind this window reloads on
                 // its own rather than on close.
-                onClose = { showSongLibraryWindow = false }
+                onClose = { showSongLibraryWindow = false },
             )
         }
     }
@@ -268,7 +268,7 @@ internal fun MainWindowScope.MoreToolWindows() {
             isVisible = showMemoryMonitorWindow,
             theme = theme,
             raiseKey = memoryMonitorRaise,
-            onClose = { showMemoryMonitorWindow = false }
+            onClose = { showMemoryMonitorWindow = false },
         )
         if (showBibleEditorWindow) {
             BibleEditorWindow(
@@ -297,7 +297,7 @@ internal fun MainWindowScope.MoreToolWindows() {
             StyleEditorWindow(
                 theme = theme,
                 raiseKey = styleEditorRaise,
-                onClose = { showStyleEditorWindow = false }
+                onClose = { showStyleEditorWindow = false },
             )
         }
         UpdateAvailableDialog(
@@ -320,7 +320,7 @@ internal fun MainWindowScope.MoreToolWindows() {
                 appSettings = appSettings.copy(skippedUpdateVersion = version)
                 settingsManager.saveSettings(appSettings)
             },
-            onDismiss = { pendingUpdateResult = null }
+            onDismiss = { pendingUpdateResult = null },
         )
     }
 }
@@ -385,7 +385,7 @@ internal fun MainWindowScope.RemoteApprovalDialog() {
                 if (currentRemote != null) UsageEvents.record(UsageEvent.REMOTE_DENIED)
                 currentRemote?.third?.invoke()
                 if (remoteEventQueue.isNotEmpty()) remoteEventQueue.removeAt(0)
-            }
+            },
         )
     }
 }
@@ -396,7 +396,7 @@ internal fun MainWindowScope.ActivityToasts() {
     with(root) {
         InstanceLinkToastHost(
             failures = instanceLinkCommandFailures,
-            onDismiss = { failure -> instanceLinkCommandFailures.remove(failure) }
+            onDismiss = { failure -> instanceLinkCommandFailures.remove(failure) },
         )
         RemoteActivityToastHost(
             notifications = remoteActivityNotifications,
@@ -411,7 +411,7 @@ internal fun MainWindowScope.ActivityToasts() {
                     sessionAllowedClients.remove(cid)
                 }
                 remoteActivityNotifications.removeAll { it.clientId == cid }
-            }
+            },
         )
     }
 }

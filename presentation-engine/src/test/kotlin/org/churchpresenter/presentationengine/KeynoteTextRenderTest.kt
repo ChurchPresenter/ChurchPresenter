@@ -78,7 +78,7 @@ class KeynoteTextRenderTest {
                     paragraphBuiltDrawableIds = emptySet(),
                     transition = null,
                     gateReason = null,
-                )
+                ),
             ),
         )
     }
@@ -193,7 +193,7 @@ class KeynoteTextRenderTest {
     fun `paragraphs stack downward`() {
         val one = checkNotNull(inkRows(render(scene(paragraph("First")))))
         val three = checkNotNull(
-            inkRows(render(scene(paragraph("First"), paragraph("Second"), paragraph("Third"))))
+            inkRows(render(scene(paragraph("First"), paragraph("Second"), paragraph("Third")))),
         )
         assertTrue(three.last > one.last, "three lines reach further down than one: $three vs $one")
     }
@@ -202,7 +202,7 @@ class KeynoteTextRenderTest {
     fun `a blank paragraph still takes a line's worth of space`() {
         val without = checkNotNull(inkRows(render(scene(paragraph("First"), paragraph("Second")))))
         val withBlank = checkNotNull(
-            inkRows(render(scene(paragraph("First"), paragraph("   "), paragraph("Second"))))
+            inkRows(render(scene(paragraph("First"), paragraph("   "), paragraph("Second")))),
         )
         assertTrue(
             withBlank.last > without.last,
@@ -288,7 +288,7 @@ class KeynoteTextRenderTest {
         val overflowing = checkNotNull(inkRows(render(scene(*lines, boxH = boxH))))
         val fitted = checkNotNull(inkRows(render(scene(*lines, boxH = boxH, shrinkToFit = true))))
         val shrunk = checkNotNull(
-            inkRows(render(scene(paragraph("Joy to the world", sizePt = 10.0), boxH = boxH, shrinkToFit = true)))
+            inkRows(render(scene(paragraph("Joy to the world", sizePt = 10.0), boxH = boxH, shrinkToFit = true))),
         )
 
         assertTrue(fitted.last - fitted.first < overflowing.last - overflowing.first, "the text got smaller")
@@ -324,7 +324,7 @@ class KeynoteTextRenderTest {
     fun `a soft return at the end opens an empty line that alignment counts`() {
         val plain = checkNotNull(inkRows(render(scene(paragraph("Grace"), boxH = 400.0, verticalAlignment = 1))))
         val trailing = checkNotNull(
-            inkRows(render(scene(paragraph("Grace\u2028"), boxH = 400.0, verticalAlignment = 1)))
+            inkRows(render(scene(paragraph("Grace\u2028"), boxH = 400.0, verticalAlignment = 1))),
         )
         assertTrue(trailing.first < plain.first, "the empty line below lifts the centred text: $trailing vs $plain")
     }

@@ -190,7 +190,7 @@ fun SongsViewModel.addCurrentSongToSchedule(
         song.number.toIntOrNull() ?: 0,
         song.title,
         song.songbook,
-        song.songId
+        song.songId,
     )
     return true
 }

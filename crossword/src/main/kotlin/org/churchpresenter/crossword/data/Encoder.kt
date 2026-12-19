@@ -88,7 +88,7 @@ fun fromPlaintext(text: String): Triple<Int, String, List<ClueEntry>>? {
                     number = m.groupValues[1].toInt(),
                     direction = currentDir,
                     clue = m.groupValues[2].trim(),
-                    answer = m.groupValues[3].trim().uppercase()
+                    answer = m.groupValues[3].trim().uppercase(),
                 ))
             }
         }

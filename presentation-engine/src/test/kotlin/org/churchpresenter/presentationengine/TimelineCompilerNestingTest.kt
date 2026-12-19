@@ -37,7 +37,7 @@ class TimelineCompilerNestingTest {
                 TimelineCompiler.LayerIdWithBounds(
                     layerId = if (paragraph == null) "shape-$shapeId" else "shape-$shapeId-p$paragraph",
                     boundsPt = bounds,
-                )
+                ),
             )
         },
         warnings = warnings,

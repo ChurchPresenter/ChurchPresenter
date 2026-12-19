@@ -38,8 +38,8 @@ class IwaWireEdgeTest {
                     varintField(1, 6)
                     fixed32Field(1, 7)
                     bytesField(1, bytes(9, 0x80))
-                }.toByteArray()
-            )
+                }.toByteArray(),
+            ),
         )
         assertEquals(listOf(5L, 6L, 9L), message.varints(1))
     }

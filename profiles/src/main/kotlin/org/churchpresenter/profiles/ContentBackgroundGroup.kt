@@ -234,7 +234,7 @@ private fun ComesFromStrip(
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         Text(stringResource(Res.string.profile_bg_comes_from), fontSize = AppTheme.typography.captionSmall.fontSize,
-            color = palette.faintText)
+            color = palette.faintText,)
         listOf(app, profileDefault, own).forEachIndexed { index, text ->
             if (index > 0) {
                 Icon(

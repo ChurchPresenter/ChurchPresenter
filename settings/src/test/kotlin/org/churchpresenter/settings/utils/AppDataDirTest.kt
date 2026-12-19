@@ -59,7 +59,7 @@ class AppDataDirTest {
             homeDir = unusableHome(),
             osName = "Windows 11",
             tempDir = scratch.path,
-            env = { name -> if (name == "LOCALAPPDATA") localAppData.path else null }
+            env = { name -> if (name == "LOCALAPPDATA") localAppData.path else null },
         )
 
         assertEquals(File(localAppData, "ChurchPresenter").canonicalFile, resolved.canonicalFile)
@@ -74,7 +74,7 @@ class AppDataDirTest {
             homeDir = unusableHome(),
             osName = "Linux",
             tempDir = scratch.path,
-            env = { name -> if (name == "XDG_DATA_HOME") xdg.path else null }
+            env = { name -> if (name == "XDG_DATA_HOME") xdg.path else null },
         )
 
         assertEquals(File(xdg, "ChurchPresenter").canonicalFile, resolved.canonicalFile)
@@ -86,7 +86,7 @@ class AppDataDirTest {
             homeDir = unusableHome(),
             osName = "Windows 11",
             tempDir = scratch.path,
-            env = { null }
+            env = { null },
         )
 
         assertEquals(File(scratch, "ChurchPresenter").canonicalFile, resolved.canonicalFile)

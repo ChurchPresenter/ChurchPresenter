@@ -26,7 +26,7 @@ class AngularStyleGeometryTest {
         for (entry in StyleRegistry.load().entries.filter { it.id in angularIds }) {
             val spec = SpecJson.decode(
                 javaClass.getResourceAsStream(entry.resource)!!
-                    .bufferedReader(Charsets.UTF_8).use { it.readText() }
+                    .bufferedReader(Charsets.UTF_8).use { it.readText() },
             )
 
             val spans = spec.elements.mapNotNull { el ->
@@ -62,7 +62,7 @@ class AngularStyleGeometryTest {
         for (entry in StyleRegistry.load().entries.filter { it.id in angularIds }) {
             val spec = SpecJson.decode(
                 javaClass.getResourceAsStream(entry.resource)!!
-                    .bufferedReader(Charsets.UTF_8).use { it.readText() }
+                    .bufferedReader(Charsets.UTF_8).use { it.readText() },
             )
             val shapes = spec.elements.filter {
                 it is PolygonElement || it is PathElement || it is RectElement ||
@@ -71,12 +71,12 @@ class AngularStyleGeometryTest {
             assertTrue(
                 shapes.size == 2,
                 "style ${spec.id} (${spec.name}) has ${shapes.size} shapes " +
-                    "(${shapes.joinToString { it.name }}), expected exactly 2"
+                    "(${shapes.joinToString { it.name }}), expected exactly 2",
             )
             assertTrue(
                 shapes.all { it is PolygonElement },
                 "style ${spec.id} (${spec.name}) must be built from polygons only — " +
-                    "a rect or background element reintroduces the rectangular panel"
+                    "a rect or background element reintroduces the rectangular panel",
             )
         }
     }

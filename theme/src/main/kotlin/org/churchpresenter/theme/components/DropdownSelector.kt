@@ -96,7 +96,7 @@ fun DropdownSelector(
                         letterSpacing = 0.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
                     )
                     Spacer(Modifier.height(1.dp))
                 }
@@ -105,11 +105,11 @@ fun DropdownSelector(
                     style = MaterialTheme.typography.bodySmall.copy(
                         fontSize = if (compact) 11.sp else 13.sp,
                         lineHeight = if (compact) 12.sp else 14.sp,
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.Medium,
                     ),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
             Spacer(Modifier.width(4.dp))
@@ -117,13 +117,13 @@ fun DropdownSelector(
                 imageVector = DropdownArrow,
                 contentDescription = null,
                 modifier = Modifier.size(14.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         AppDropdownMenu(
             containerColor = MaterialTheme.colorScheme.surface,
             expanded = expanded,
-            onDismissRequest = { expanded = false }
+            onDismissRequest = { expanded = false },
         ) {
             val items: @Composable () -> Unit = {
                 options.forEachIndexed { index, (key, display) ->
@@ -186,7 +186,7 @@ fun DropdownSelector(
                     expanded.value = true
                 }
                 .padding(start = 11.dp, end = 11.dp, top = 4.dp, bottom = 4.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(verticalArrangement = Arrangement.Center) {
                 if (label.isNotEmpty()) {
@@ -198,7 +198,7 @@ fun DropdownSelector(
                         letterSpacing = 0.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
                     )
                     Spacer(Modifier.height(1.dp))
                 }
@@ -207,7 +207,7 @@ fun DropdownSelector(
                     style = MaterialTheme.typography.bodySmall.copy(
                         fontSize = 13.sp,
                         lineHeight = 14.sp,
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.Medium,
                     ),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -218,13 +218,13 @@ fun DropdownSelector(
                 imageVector = DropdownArrow,
                 contentDescription = null,
                 modifier = Modifier.size(14.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         AppDropdownMenu(
             containerColor = MaterialTheme.colorScheme.surface,
             expanded = expanded.value,
-            onDismissRequest = { expanded.value = false }
+            onDismissRequest = { expanded.value = false },
         ) {
             items.forEach { item ->
                 DropdownMenuItem(
@@ -232,7 +232,7 @@ fun DropdownSelector(
                     onClick = {
                         onSelectedChange(item)
                         expanded.value = false
-                    }
+                    },
                 )
             }
         }

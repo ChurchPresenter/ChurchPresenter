@@ -44,7 +44,7 @@ internal fun MainDesktopScope.ContentPublishWiring() {
             id,
             presentationViewModel.selectedSlideIndex,
             presentationViewModel.slideFiles.size,
-            presentationViewModel.isPlaying
+            presentationViewModel.isPlaying,
         )
         publish.onPresentationSlidesLoaded?.invoke(
             id,
@@ -52,7 +52,7 @@ internal fun MainDesktopScope.ContentPublishWiring() {
             f.nameWithoutExtension,
             f.extension.lowercase(),
             presentationViewModel.slideFiles.toList(),
-            presentationViewModel.slideNotes.toList()
+            presentationViewModel.slideNotes.toList(),
         )
     }
 

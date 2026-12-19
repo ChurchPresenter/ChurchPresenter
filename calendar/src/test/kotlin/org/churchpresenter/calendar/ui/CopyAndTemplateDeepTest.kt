@@ -51,7 +51,7 @@ class CopyAndTemplateDeepTest {
         assertEquals(2, copies.size)
         assertEquals(TODAY.plusWeeks(1).toString(), copies.last().date)
         assertTrue(copies.last().items.map { it.id }.none { it in copies.first().items.map { row -> row.id } },
-            "the copy is re-keyed, or the two services would share their estimates")
+            "the copy is re-keyed, or the two services would share their estimates",)
     }
 
     @Test

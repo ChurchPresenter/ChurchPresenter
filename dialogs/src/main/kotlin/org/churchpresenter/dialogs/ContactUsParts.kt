@@ -44,7 +44,7 @@ internal fun ContactUsStatus(status: SendStatus, sentText: String) {
     when (status) {
         is SendStatus.Sending -> StatusLine(
             stringResource(Res.string.contact_sending),
-            AppTheme.colors.onSurfaceVariant
+            AppTheme.colors.onSurfaceVariant,
         )
         is SendStatus.Sent -> StatusLine(sentText, AppTheme.colors.primary)
         is SendStatus.Error -> StatusLine(status.message, AppTheme.colors.error)
@@ -106,6 +106,6 @@ private fun StatusLine(text: String, color: Color) {
         text = text,
         modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
         style = AppTheme.typography.caption,
-        color = color
+        color = color,
     )
 }

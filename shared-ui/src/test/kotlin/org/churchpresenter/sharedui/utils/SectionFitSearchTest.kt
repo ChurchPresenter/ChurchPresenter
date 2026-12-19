@@ -228,7 +228,7 @@ class SectionFitSearchTest {
     @Test
     fun `a song is fitted with a fraction of the plain search's measuring`() {
         val verse = listOf("Amazing grace how sweet the sound", "That saved a wretch like me",
-            "I once was lost but now am found", "Was blind but now I see")
+            "I once was lost but now am found", "Was blind but now I see",)
         val chorus = listOf("My chains are gone", "I've been set free", "My God my Savior has ransomed me")
         val sections = List(4) { i -> LyricSection(lines = verse.map { "$it $i" }) } +
             List(4) { LyricSection(lines = chorus) }

@@ -175,7 +175,7 @@ fun lowerThirdTab(
                             settings(
                                 AppSettings(
                                     streamingSettings = StreamingSettings(
-                                        lowerThirdFolder = folder?.absolutePath ?: ""
+                                        lowerThirdFolder = folder?.absolutePath ?: "",
                                     ),
                                     atemSettings = if (atemReachable) {
                                         AtemSettings(
@@ -188,8 +188,8 @@ fun lowerThirdTab(
                                     } else {
                                         AtemSettings()
                                     },
-                                )
-                            )
+                                ),
+                            ),
                         )
                     }
                     val onSettingsChange: ((AppSettings) -> AppSettings) -> Unit = { transform ->

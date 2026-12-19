@@ -166,7 +166,7 @@ private fun CrossReferenceCard(
                     )
                     } else {
                         Modifier
-                    }
+                    },
                 )
                 .padding(start = rowPad(9.dp), top = rowPad(7.dp), bottom = rowPad(7.dp), end = 4.dp),
             verticalArrangement = Arrangement.spacedBy(rowPad(3.dp)),
@@ -178,7 +178,7 @@ private fun CrossReferenceCard(
                 if (showLearnedDot) {
                     Box(
                         modifier = Modifier.size(4.dp)
-                            .background(AppTheme.colors.secondary, CircleShape)
+                            .background(AppTheme.colors.secondary, CircleShape),
                     )
                 }
                 Text(

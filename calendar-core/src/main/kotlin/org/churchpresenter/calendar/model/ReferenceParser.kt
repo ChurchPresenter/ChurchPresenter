@@ -19,7 +19,7 @@ import java.util.UUID
 private val REFERENCE = Regex(
     // An optional leading ordinal (1 John), the book name in any script, the chapter, and an
     // optional verse or verse range.
-    """^\s*(\d?\s*[\p{L}][\p{L}.\s]*?)\s+(\d{1,3})(?::(\d{1,3})(?:\s*-\s*(\d{1,3}))?)?\s*$"""
+    """^\s*(\d?\s*[\p{L}][\p{L}.\s]*?)\s+(\d{1,3})(?::(\d{1,3})(?:\s*-\s*(\d{1,3}))?)?\s*$""",
 )
 
 /** Which capture group of [REFERENCE] holds what. */

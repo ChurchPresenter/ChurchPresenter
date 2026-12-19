@@ -32,7 +32,7 @@ object X11WindowCapture {
         "byte_order", "bitmap_unit", "bitmap_bit_order", "bitmap_pad",
         "depth", "bytes_per_line", "bits_per_pixel",
         "red_mask", "green_mask", "blue_mask",
-        "obdata", "f")
+        "obdata", "f",)
     open class XImage : Structure() {
         @JvmField var width: Int = 0
 
@@ -73,7 +73,7 @@ object X11WindowCapture {
         "root", "clazz", "bit_gravity", "win_gravity", "backing_store",
         "backing_planes", "backing_pixel", "save_under", "colormap",
         "map_installed", "map_state", "all_event_masks", "your_event_mask",
-        "do_not_propagate_mask", "override_redirect", "screen")
+        "do_not_propagate_mask", "override_redirect", "screen",)
     open class XWindowAttributes : Structure() {
         @JvmField var x: Int = 0
 

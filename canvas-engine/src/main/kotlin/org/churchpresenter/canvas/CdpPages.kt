@@ -27,7 +27,7 @@ internal object CdpPages {
             Log.warn("BrowserSource", "CDP did not become ready in time")
             CrashReporter.reportWarning(
                 "BrowserSource: CDP did not become ready in time",
-                tags = mapOf("subsystem" to "browser-source")
+                tags = mapOf("subsystem" to "browser-source"),
             )
             entry.error.value = "Browser failed to start"
             return null
@@ -42,7 +42,7 @@ internal object CdpPages {
             Log.warn("BrowserSource", "Could not get page WebSocket URL")
             CrashReporter.reportWarning(
                 "BrowserSource: Could not get page WebSocket URL",
-                tags = mapOf("subsystem" to "browser-source")
+                tags = mapOf("subsystem" to "browser-source"),
             )
             return null
         }
@@ -53,7 +53,7 @@ internal object CdpPages {
             Log.warn("BrowserSource", "WebSocket connection failed")
             CrashReporter.reportWarning(
                 "BrowserSource: WebSocket connection to CDP failed",
-                tags = mapOf("subsystem" to "browser-source")
+                tags = mapOf("subsystem" to "browser-source"),
             )
             return null
         }
@@ -108,7 +108,7 @@ internal object CdpPages {
                     put(
                         "expression",
                         "document.documentElement.style.background='transparent';" +
-                            "document.body.style.background='transparent';"
+                            "document.body.style.background='transparent';",
                     )
                 })
             }
@@ -117,7 +117,7 @@ internal object CdpPages {
                     put(
                         "expression",
                         "var s=document.createElement('style');" +
-                            "s.textContent='${escapeForJsStringLiteral(customCss)}';document.head.appendChild(s);"
+                            "s.textContent='${escapeForJsStringLiteral(customCss)}';document.head.appendChild(s);",
                     )
                 })
             }

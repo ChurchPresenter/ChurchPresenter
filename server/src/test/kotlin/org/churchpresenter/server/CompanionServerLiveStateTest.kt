@@ -144,7 +144,7 @@ class CompanionServerLiveStateTest {
                         frame == null -> done = true
                         obj?.get("type")?.jsonPrimitive?.content == Constants.WS_EVENT_LIVE_STATE_CHANGED -> {
                             payload = json.parseToJsonElement(
-                                obj["payload"]!!.jsonPrimitive.content
+                                obj["payload"]!!.jsonPrimitive.content,
                             ) as JsonObject
                             done = true
                         }

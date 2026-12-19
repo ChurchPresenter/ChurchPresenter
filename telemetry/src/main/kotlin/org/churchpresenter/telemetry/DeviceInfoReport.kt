@@ -128,10 +128,10 @@ object DeviceInfoReport {
         appendLine("-- System --")
         appendLine(
             "OS: ${System.getProperty("os.name", "unknown")} ${System.getProperty("os.version", "")} " +
-                "(${System.getProperty("os.arch", "unknown")})"
+                "(${System.getProperty("os.arch", "unknown")})",
         )
         appendLine(
-            "Java: ${System.getProperty("java.version", "unknown")} (${System.getProperty("java.vendor", "unknown")})"
+            "Java: ${System.getProperty("java.version", "unknown")} (${System.getProperty("java.vendor", "unknown")})",
         )
         appendLine("Renderer: ${facts.renderApi}")
         // Beside the renderer, because the pair is the question a GPU fault asks: which
@@ -183,7 +183,7 @@ object DeviceInfoReport {
         appendLine("VLC: $vlcStatus")
         appendLine(
             "Web browser (JCEF): ${if (facts.jcefInitialized) "initialized" else "not initialized"}" +
-                if (facts.jcefMacUnsupported) " (macOS version too old)" else ""
+                if (facts.jcefMacUnsupported) " (macOS version too old)" else "",
         )
         appendLine()
 

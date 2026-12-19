@@ -161,7 +161,7 @@ fun GhostButton(
                     // A faint wash under the pointer -- no outline, which read as a stray border.
                     hovered -> Modifier.background(ink.copy(alpha = GHOST_HOVER_ALPHA))
                     else -> Modifier
-                }
+                },
             )
             .then(if (border != null) Modifier.border(border, shape) else Modifier)
             .clickable(
@@ -214,7 +214,7 @@ private fun RaisedButtonSurface(
                     Modifier.raised(shape, fill, palette, pressed, hovered)
                 } else {
                     Modifier.flatDisabled(shape, palette)
-                }
+                },
             )
             .then(if (border != null) Modifier.border(border, shape) else Modifier)
             .clickable(
@@ -265,7 +265,7 @@ fun RaisedSwitch(
             pressed -> KNOB_PRESS_SCALE
             hovered -> KNOB_HOVER_SCALE
             else -> 1f
-        }
+        },
     )
     // A switch inside a toggle row has no handler of its own but shares the row's hover.
     val lit = if (hovered && enabled) TRACK_HOVER_BRIGHTEN else 0f
@@ -302,8 +302,8 @@ fun RaisedSwitch(
                                     listOf(
                                         lerp(palette.accent.bottom, Color.White, lit),
                                         lerp(palette.accent.top, Color.White, lit),
-                                    )
-                                )
+                                    ),
+                                ),
                             )
                             .border(1.dp, palette.wellBorder, trackShape)
                     } else {
@@ -312,7 +312,7 @@ fun RaisedSwitch(
                             palette,
                             fill = if (lit > 0f) lerp(palette.wellBottom, Color.White, lit) else Color.Unspecified,
                         )
-                    }
+                    },
                 ),
             contentAlignment = Alignment.CenterStart,
         ) {
@@ -324,7 +324,7 @@ fun RaisedSwitch(
                         scaleX = knobScale
                         scaleY = knobScale
                     }
-                    .raised(CircleShape, knobFill(palette, checked), palette, lift = 2.dp)
+                    .raised(CircleShape, knobFill(palette, checked), palette, lift = 2.dp),
             )
         }
     }

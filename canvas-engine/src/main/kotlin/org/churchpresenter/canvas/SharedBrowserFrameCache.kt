@@ -141,7 +141,7 @@ object SharedBrowserFrameCache {
                         put(
                             "expression",
                             "document.documentElement.style.background='transparent';" +
-                                "document.body.style.background='transparent';"
+                                "document.body.style.background='transparent';",
                         )
                     })
                 } else {
@@ -150,7 +150,7 @@ object SharedBrowserFrameCache {
                     cdp.sendAsync("Runtime.evaluate", buildJsonObject {
                         put(
                             "expression",
-                            "document.documentElement.style.background='';document.body.style.background='';"
+                            "document.documentElement.style.background='';document.body.style.background='';",
                         )
                     })
                 }
@@ -187,7 +187,7 @@ object SharedBrowserFrameCache {
                         put(
                             "expression",
                             "document.documentElement.style.background='transparent';" +
-                                "document.body.style.background='transparent';"
+                                "document.body.style.background='transparent';",
                         )
                     })
                 }
@@ -196,7 +196,7 @@ object SharedBrowserFrameCache {
                         put(
                             "expression",
                             "var s=document.createElement('style');" +
-                                "s.textContent='${escapeForJsStringLiteral(customCss)}';document.head.appendChild(s);"
+                                "s.textContent='${escapeForJsStringLiteral(customCss)}';document.head.appendChild(s);",
                         )
                     })
                 }
@@ -237,7 +237,7 @@ object SharedBrowserFrameCache {
             Log.warn("BrowserSource", "No Chrome or Edge browser found on system")
             CrashReporter.reportWarning(
                 "BrowserSource: No Chrome or Edge browser found on system",
-                tags = mapOf("subsystem" to "browser-source")
+                tags = mapOf("subsystem" to "browser-source"),
             )
             entry.error.value = "Chrome or Edge not found. Install a Chromium browser to use Browser sources."
             return
@@ -257,7 +257,7 @@ object SharedBrowserFrameCache {
 
         Log.info(
             "BrowserSource",
-            "Launching headless browser: $browserPath on port $port (userData=$userDataDir)"
+            "Launching headless browser: $browserPath on port $port (userData=$userDataDir)",
         )
 
         val command = buildBrowserLaunchCommand(
@@ -375,7 +375,7 @@ object SharedBrowserFrameCache {
                     override fun onError(webSocket: WebSocket, error: Throwable) {
                         Log.warn(
                             "BrowserSource",
-                            "WebSocket error: ${error::class.simpleName}: ${error.message}"
+                            "WebSocket error: ${error::class.simpleName}: ${error.message}",
                         )
                         pending.values.forEach { it.complete(null) }
                     }
@@ -570,7 +570,7 @@ internal fun buildBrowserLaunchCommand(
     "--mute-audio",
     "--window-size=$renderWidth,$renderHeight",
     "--window-position=-32000,-32000",
-    "about:blank"
+    "about:blank",
 )
 
 /** Escapes text for safe interpolation into a single-quoted JS string literal injected via CDP. */

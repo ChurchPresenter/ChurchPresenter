@@ -51,8 +51,8 @@ class AppConfigTest {
                 stt.server.url=http://localhost:5000
                 bible.root=/tmp/bibles
                 output.port=9999
-                """
-            )
+                """,
+            ),
         )
         assertEquals("http://localhost:5000", Config.sttServerUrl)
         assertEquals("/tmp/bibles", Config.bibleRoot)

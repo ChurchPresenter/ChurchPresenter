@@ -182,14 +182,14 @@ internal class SongsTabController(
                     songNumber = song.number.toIntOrNull() ?: 0,
                     title = song.title,
                     songbook = song.songbook,
-                    songId = song.songId
-                )
+                    songId = song.songId,
+                ),
             )
         } else {
             onInstanceLinkSendSongSection?.invoke(
                 song.number,
                 viewModel.selectedSectionIndex.value,
-                viewModel.selectedLineIndex.value
+                viewModel.selectedLineIndex.value,
             )
         }
     }

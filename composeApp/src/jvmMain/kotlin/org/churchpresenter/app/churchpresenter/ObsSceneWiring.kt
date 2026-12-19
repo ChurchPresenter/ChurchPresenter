@@ -28,13 +28,13 @@ internal fun ObsSceneWiring(
         appSettings.obsSettings.enabled,
         appSettings.obsSettings.host,
         appSettings.obsSettings.port,
-        appSettings.obsSettings.password
+        appSettings.obsSettings.password,
     ) {
         if (shouldConnectObs(appSettings.obsSettings)) {
             obsManager.connect(
                 appSettings.obsSettings.host,
                 appSettings.obsSettings.port,
-                appSettings.obsSettings.password
+                appSettings.obsSettings.password,
             )
         } else {
             obsManager.disconnect()
@@ -54,7 +54,7 @@ internal fun ObsSceneWiring(
         appSettings.serverSettings.apiKey,
         appSettings.qaSettings.adminPassword,
         appSettings.qaSettings.rateLimitCooldownSeconds,
-        appSettings.qaSettings.votingEnabled
+        appSettings.qaSettings.votingEnabled,
     ) {
         companionServer.qaAdminPassword = appSettings.qaSettings.effectiveAdminPassword(appSettings.serverSettings)
         companionServer.qaAdminPasswordTrusted = appSettings.qaSettings.adminPassword.isNotEmpty()

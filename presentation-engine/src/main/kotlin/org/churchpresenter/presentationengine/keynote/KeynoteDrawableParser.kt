@@ -85,7 +85,7 @@ internal object KeynoteDrawableParser {
             fill = style?.fill,
             strokeColor = style?.strokeColor,
             strokeWidthPt = style?.strokeWidthPt ?: 0.0,
-            opacity = style?.opacity ?: 1.0
+            opacity = style?.opacity ?: 1.0,
         )
     }
 
@@ -151,7 +151,7 @@ internal object KeynoteDrawableParser {
             h = size?.float(F.SIZE_HEIGHT)?.toDouble() ?: 0.0,
             angle = angle,
             hFlip = false,
-            vFlip = false
+            vFlip = false,
         )
     }
 
@@ -188,7 +188,7 @@ internal object KeynoteDrawableParser {
                     result.curveTo(
                         points[0].first, points[0].second,
                         points[1].first, points[1].second,
-                        points[2].first, points[2].second
+                        points[2].first, points[2].second,
                     )
                     hasContent = true
                 }

@@ -34,7 +34,7 @@ fun PaneTabRow(
             .padding(2.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalAlignment = Alignment.CenterVertically,
-        content = content
+        content = content,
     )
 }
 

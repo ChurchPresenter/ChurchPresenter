@@ -65,7 +65,7 @@ class CompanionServerHelpersTest {
         val address = localIpAddress()
         assertTrue(
             address == "localhost" || Regex("""^\d{1,3}(\.\d{1,3}){3}$""").matches(address),
-            "expected an IPv4 address or \"localhost\", got \"$address\""
+            "expected an IPv4 address or \"localhost\", got \"$address\"",
         )
     }
 }

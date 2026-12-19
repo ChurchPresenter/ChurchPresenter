@@ -112,14 +112,14 @@ internal fun STTSettingsDialogContent(
 
         Panel(
             modifier = Modifier.fillMaxSize(),
-            color = AppTheme.colors.background
+            color = AppTheme.colors.background,
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(scrollState)
                     .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 SttStartupFields(sttSettings, onSettingsChange)
                 STTTabViewFields(sttSettings.tab, onSettingsChange)
@@ -178,7 +178,7 @@ private fun ColumnScope.BibleEngineFields(
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         LabeledCheckbox(
             checked = engine.enabled,
@@ -223,7 +223,7 @@ private fun ColumnScope.BibleEngineFields(
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             TextField(
                 value = engine.host,

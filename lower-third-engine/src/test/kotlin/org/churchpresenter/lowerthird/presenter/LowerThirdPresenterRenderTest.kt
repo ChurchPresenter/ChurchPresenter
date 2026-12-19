@@ -30,7 +30,7 @@ import kotlin.test.assertEquals
 class LowerThirdPresenterRenderTest {
 
     private val emptyComposition = LottieComposition.Companion.parse(
-        """{"v":"5.5.2","fr":30,"ip":0,"op":30,"w":100,"h":100,"nm":"test","ddd":0,"assets":[],"layers":[]}"""
+        """{"v":"5.5.2","fr":30,"ip":0,"op":30,"w":100,"h":100,"nm":"test","ddd":0,"assets":[],"layers":[]}""",
     )
 
     private fun solidFrame(argb: Int, size: Int = 4): ImageBitmap {

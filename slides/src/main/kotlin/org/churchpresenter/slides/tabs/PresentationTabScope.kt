@@ -138,7 +138,7 @@ internal fun PresentationTabScope.PresentationLoadEffects(viewModel: Presentatio
                     scheduleItemId = item.id,
                     filePath = item.filePath,
                     slideCount = item.slideCount,
-                    fetchBytes = { index -> instanceLinkFetchPresentationSlideBytes(item.id, index) }
+                    fetchBytes = { index -> instanceLinkFetchPresentationSlideBytes(item.id, index) },
                 )
                 focusRequester.requestFocus()
             }

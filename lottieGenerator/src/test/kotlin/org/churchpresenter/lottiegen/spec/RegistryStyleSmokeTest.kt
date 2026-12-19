@@ -41,7 +41,7 @@ class RegistryStyleSmokeTest {
         assertEquals(ids.distinct(), ids, "registry ids must be unique")
         assertTrue(
             ids.none { it in compiledIds },
-            "registry must add new ids, not replace compiled styles: ${ids.filter { it in compiledIds }}"
+            "registry must add new ids, not replace compiled styles: ${ids.filter { it in compiledIds }}",
         )
         assertEquals((13..60).map { it.toString() }, ids.sortedBy { it.toInt() })
     }
@@ -62,7 +62,7 @@ class RegistryStyleSmokeTest {
             val label = StyleCatalog.labelFor(entry.id)
             assertEquals(
                 Strings.styleLabel(entry.id), label,
-                "style ${entry.id} must use its style_<id> bundle key, not the fallback format"
+                "style ${entry.id} must use its style_<id> bundle key, not the fallback format",
             )
             assertTrue(label.contains(entry.id), "label '$label' should carry the style number")
         }
@@ -82,7 +82,7 @@ class RegistryStyleSmokeTest {
         for (entry in registry) {
             val spec = SpecJson.decode(
                 javaClass.getResourceAsStream(entry.resource)!!
-                    .bufferedReader(Charsets.UTF_8).use { it.readText() }
+                    .bufferedReader(Charsets.UTF_8).use { it.readText() },
             )
             val layerNames = listOf(true, false).flatMap { hideDetail ->
                 val generator = SpecStyleGenerator(spec)
@@ -96,9 +96,9 @@ class RegistryStyleSmokeTest {
                         logoData = STUB_LOGO,
                         logoW = 64,
                         logoH = 64,
-                        hideDetail = hideDetail
+                        hideDetail = hideDetail,
                     ),
-                    generator
+                    generator,
                 )
                 json["layers"]!!.jsonArray.map { it.jsonObject["nm"]!!.jsonPrimitive.content }
             }.toSet()
@@ -106,7 +106,7 @@ class RegistryStyleSmokeTest {
                 assertTrue(
                     element.name in layerNames,
                     "${entry.resource}: element '${element.name}' (${element.id}) built no layer in " +
-                        "either hideDetail state; layers were $layerNames"
+                        "either hideDetail state; layers were $layerNames",
                 )
             }
         }
@@ -118,7 +118,7 @@ class RegistryStyleSmokeTest {
         for (entry in registry) {
             val stream = assertNotNull(
                 javaClass.getResourceAsStream(entry.resource),
-                "missing spec resource ${entry.resource} for style ${entry.id}"
+                "missing spec resource ${entry.resource} for style ${entry.id}",
             )
             val spec = SpecJson.decode(stream.bufferedReader(Charsets.UTF_8).use { it.readText() })
             assertEquals(entry.id, spec.id, "${entry.resource}: spec id must match its registry id")
@@ -138,9 +138,9 @@ class RegistryStyleSmokeTest {
                                 // would make the logo=true half of this matrix vacuous.
                                 logoData = if (logo) STUB_LOGO else null,
                                 logoW = if (logo) 64 else 0,
-                                logoH = if (logo) 64 else 0
+                                logoH = if (logo) 64 else 0,
                             ),
-                            generator
+                            generator,
                         )
                         val where = "${entry.resource} [align=$align logo=$logo bg=$bg]"
                         assertTrue(json["layers"]!!.jsonArray.isNotEmpty(), "$where produced no layers")
@@ -154,7 +154,7 @@ class RegistryStyleSmokeTest {
                 val generator = SpecStyleGenerator(spec)
                 val json = LottieGenerator.generate(
                     LottieGenConfig(style = entry.id, hideName = hideName, hideInfo = hideInfo),
-                    generator
+                    generator,
                 )
                 val where = "${entry.resource} [hideName=$hideName hideInfo=$hideInfo]"
                 assertTrue(json["layers"]!!.jsonArray.isNotEmpty(), "$where produced no layers")
@@ -167,7 +167,7 @@ class RegistryStyleSmokeTest {
                 val generator = SpecStyleGenerator(spec)
                 val json = LottieGenerator.generate(
                     LottieGenConfig(style = entry.id, hideDetail = false, detailText = "Detail line"),
-                    generator
+                    generator,
                 )
                 val where = "${entry.resource} [hideDetail=false]"
                 assertTrue(json["layers"]!!.jsonArray.isNotEmpty(), "$where produced no layers")

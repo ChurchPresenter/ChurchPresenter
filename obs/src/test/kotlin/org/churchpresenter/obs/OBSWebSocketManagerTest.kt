@@ -150,7 +150,7 @@ class OBSWebSocketManagerTest {
 
     private fun FakeObs.nextFrame(timeoutSeconds: Long = 10): JsonObject =
         Json.parseToJsonElement(
-            received.poll(timeoutSeconds, TimeUnit.SECONDS) ?: throw AssertionError("OBS was sent nothing")
+            received.poll(timeoutSeconds, TimeUnit.SECONDS) ?: throw AssertionError("OBS was sent nothing"),
         ).jsonObject
 
     /** Connects [this] to [obs] and waits for the handshake to complete. */

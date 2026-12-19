@@ -119,7 +119,7 @@ class AtemClient(
         /** Client hello packet, verbatim from sofie-atem-connection (COMMAND_CONNECT_HELLO). */
         private val CONNECT_HELLO = byteArrayOf(
             0x10, 0x14, 0x53, 0xAB.toByte(), 0x00, 0x00, 0x00, 0x00, 0x00, 0x3A, 0x00, 0x00,
-            0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+            0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
         )
 
         /** Commands worth buffering when received while waiting for something else. */
@@ -348,7 +348,7 @@ class AtemClient(
             sendCommandAndWait(
                 "CKOn",
                 byteArrayOf(mixEffect.toByte(), keyer.toByte(), if (onAir) 1 else 0, 0),
-                expectedResponse = null
+                expectedResponse = null,
             )
         }
     }
@@ -363,7 +363,7 @@ class AtemClient(
             sendCommandAndWait(
                 "CDsL",
                 byteArrayOf(keyer.toByte(), if (onAir) 1 else 0, 0, 0),
-                expectedResponse = null
+                expectedResponse = null,
             )
         }
     }
@@ -377,7 +377,7 @@ class AtemClient(
             sendCommandAndWait(
                 "MAct",
                 byteArrayOf((index shr BITS_PER_BYTE).toByte(), index.toByte(), MACRO_RUN, 0),
-                expectedResponse = null
+                expectedResponse = null,
             )
         }
     }
@@ -540,14 +540,14 @@ class AtemClient(
                 "LOCK",
                 buildLockPayload(storeId, locked = true),
                 "LKOB",
-                timeout = commandTimeoutMs
+                timeout = commandTimeoutMs,
             )
             try {
                 // Clear the clip slot before uploading new frames
                 sendCommandAndWait(
                     "CMPC",
                     ByteArray(CMPC_PAYLOAD_SIZE).also { it[0] = slot.toByte() },
-                    expectedResponse = null
+                    expectedResponse = null,
                 )
 
                 for (frameIdx in 0 until frameCount) {
@@ -718,7 +718,7 @@ class AtemClient(
      */
     private fun sendRaw(bytes: ByteArray) {
         val sock = socket ?: error(
-            "ATEM connection to $host:$port is closed — connect() first (or the keepalive dropped it)"
+            "ATEM connection to $host:$port is closed — connect() first (or the keepalive dropped it)",
         )
         sock.send(DatagramPacket(bytes, bytes.size, address, port))
     }

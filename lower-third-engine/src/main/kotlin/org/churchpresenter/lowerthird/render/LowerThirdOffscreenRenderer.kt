@@ -135,7 +135,7 @@ class LowerThirdOffscreenRenderer(
                     contentDescription = null,
                     contentScale = ContentScale.Fit,
                     alignment = Alignment.BottomCenter,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
                 )
             }
         }

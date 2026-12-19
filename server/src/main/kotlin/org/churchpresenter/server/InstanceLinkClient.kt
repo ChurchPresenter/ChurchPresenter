@@ -165,12 +165,12 @@ class InstanceLinkClient(
                         "failure_kind" to failureKind,
                         "exception" to e.javaClass.name,
                     ),
-                    extras = mapOf("reason" to ConnectFailures.describeConnectFailure(e))
+                    extras = mapOf("reason" to ConnectFailures.describeConnectFailure(e)),
                 )
             }
             InstanceLinkLogger.log(
                 InstanceLinkLogSide.FOLLOWER, "connect_result",
-                mapOf("success" to false, "host" to host, "port" to port, "reason" to reason)
+                mapOf("success" to false, "host" to host, "port" to port, "reason" to reason),
             )
         }
         // Exponential reconnect backoff (1s doubling to MAX_RECONNECT_DELAY_MS, ±20% jitter so
@@ -181,7 +181,7 @@ class InstanceLinkClient(
             onStatusChanged(InstanceLinkStatus.CONNECTING)
             InstanceLinkLogger.log(
                 InstanceLinkLogSide.FOLLOWER, "connect_attempt",
-                mapOf("host" to host, "port" to port)
+                mapOf("host" to host, "port" to port),
             )
             try {
                 httpClient.webSocket(
@@ -193,7 +193,7 @@ class InstanceLinkClient(
                         if (apiKey.isNotEmpty()) header(Constants.HEADER_API_KEY, apiKey)
                         header(Constants.HEADER_DEVICE_ID, deviceId)
                         header(Constants.HEADER_CLIENT_ROLE, Constants.CLIENT_ROLE_INSTANCE_LINK)
-                    }
+                    },
                 ) {
                     if (generation != myGeneration) return@webSocket
                     // Read timeout pairs with the plugin's ping interval: a half-open link (NAT
@@ -209,8 +209,8 @@ class InstanceLinkClient(
                         InstanceLinkLogSide.FOLLOWER, "connect_result",
                         mapOf(
                             "success" to true, "host" to host, "port" to port,
-                            "pingIntervalMs" to WS_PING_INTERVAL_MS, "timeoutMs" to WS_TIMEOUT_MS
-                        )
+                            "pingIntervalMs" to WS_PING_INTERVAL_MS, "timeoutMs" to WS_TIMEOUT_MS,
+                        ),
                     )
                     for (frame in incoming) {
                         if (generation != myGeneration) break
@@ -242,7 +242,7 @@ class InstanceLinkClient(
             attempt++
             InstanceLinkLogger.log(
                 InstanceLinkLogSide.FOLLOWER, "reconnect_backoff",
-                mapOf("host" to host, "port" to port, "attempt" to attempt, "delayMs" to delayMs)
+                mapOf("host" to host, "port" to port, "attempt" to attempt, "delayMs" to delayMs),
             )
             onReconnectScheduled(delayMs)
             delay(delayMs)
@@ -255,7 +255,7 @@ class InstanceLinkClient(
         if (decoded == null) {
             InstanceLinkLogger.log(
                 InstanceLinkLogSide.FOLLOWER, "ws_message_decode_failed",
-                mapOf("context" to context)
+                mapOf("context" to context),
             )
         }
         return decoded
@@ -308,7 +308,7 @@ class InstanceLinkClient(
     override fun sendAddToSchedule(item: ScheduleItem, index: Int?) {
         sendCommand(
             Constants.WS_CMD_ADD_TO_SCHEDULE,
-            json.encodeToString(AddToScheduleRequest.serializer(), AddToScheduleRequest(item, index))
+            json.encodeToString(AddToScheduleRequest.serializer(), AddToScheduleRequest(item, index)),
         )
     }
 
@@ -321,7 +321,7 @@ class InstanceLinkClient(
     override fun sendRemoveFromSchedule(id: String) {
         sendCommand(
             Constants.WS_CMD_REMOVE_FROM_SCHEDULE,
-            json.encodeToString(RemoveFromScheduleRequest.serializer(), RemoveFromScheduleRequest(id))
+            json.encodeToString(RemoveFromScheduleRequest.serializer(), RemoveFromScheduleRequest(id)),
         )
     }
 
@@ -335,7 +335,7 @@ class InstanceLinkClient(
         if (activeSession == null) {
             InstanceLinkLogger.log(
                 InstanceLinkLogSide.FOLLOWER, "ws_command_dropped",
-                mapOf("type" to type, "reason" to "not_connected")
+                mapOf("type" to type, "reason" to "not_connected"),
             )
             onCommandFailed(type, "not_connected")
             return
@@ -346,14 +346,14 @@ class InstanceLinkClient(
         scope.launch {
             InstanceLinkLogger.log(
                 InstanceLinkLogSide.FOLLOWER, "ws_command_sent",
-                mapOf("type" to type, "commandId" to commandId)
+                mapOf("type" to type, "commandId" to commandId),
             )
             val sent = runCatching {
                 activeSession.send(
                     Frame.Text(json.encodeToString(
                         WebSocketMessage.serializer(),
-                        WebSocketMessage(type = type, payload = payload, commandId = commandId)
-                    ))
+                        WebSocketMessage(type = type, payload = payload, commandId = commandId),
+                    )),
                 )
             }.isSuccess
             if (!sent) {
@@ -367,7 +367,7 @@ class InstanceLinkClient(
                 ack == null -> {
                     InstanceLinkLogger.log(
                         InstanceLinkLogSide.FOLLOWER, "command_ack_timeout",
-                        mapOf("type" to type, "commandId" to commandId)
+                        mapOf("type" to type, "commandId" to commandId),
                     )
                     if (!ackTimeoutNotified) {
                         ackTimeoutNotified = true
@@ -376,12 +376,12 @@ class InstanceLinkClient(
                 }
                 ack.ok -> InstanceLinkLogger.log(
                     InstanceLinkLogSide.FOLLOWER, "command_ack",
-                    mapOf("type" to type, "commandId" to commandId, "ok" to true, "reason" to ack.reason)
+                    mapOf("type" to type, "commandId" to commandId, "ok" to true, "reason" to ack.reason),
                 )
                 else -> {
                     InstanceLinkLogger.log(
                         InstanceLinkLogSide.FOLLOWER, "command_ack",
-                        mapOf("type" to type, "commandId" to commandId, "ok" to false, "reason" to ack.reason)
+                        mapOf("type" to type, "commandId" to commandId, "ok" to false, "reason" to ack.reason),
                     )
                     onCommandFailed(type, ack.reason)
                 }
@@ -424,8 +424,8 @@ class InstanceLinkClient(
             Constants.WS_CMD_SELECT_BIBLE_VERSE,
             json.encodeToString(
                 SelectBibleVerseRequest.serializer(),
-                SelectBibleVerseRequest(bookName, chapter, verseNumber, verseText, verseRange)
-            )
+                SelectBibleVerseRequest(bookName, chapter, verseNumber, verseText, verseRange),
+            ),
         )
     }
 
@@ -433,7 +433,7 @@ class InstanceLinkClient(
     override fun sendSelectPicture(folderId: String, index: Int, fileName: String?) {
         sendCommand(
             Constants.WS_CMD_SELECT_PICTURE,
-            json.encodeToString(SelectPictureRequest.serializer(), SelectPictureRequest(folderId, index, fileName))
+            json.encodeToString(SelectPictureRequest.serializer(), SelectPictureRequest(folderId, index, fileName)),
         )
     }
 
@@ -445,8 +445,8 @@ class InstanceLinkClient(
             Constants.WS_CMD_SELECT_SONG_SECTION,
             json.encodeToString(
                 SelectSongSectionRequest.serializer(),
-                SelectSongSectionRequest(number, section, lineIndex)
-            )
+                SelectSongSectionRequest(number, section, lineIndex),
+            ),
         )
     }
 
@@ -455,7 +455,7 @@ class InstanceLinkClient(
     override fun sendSelectSlide(id: String, index: Int) {
         sendCommand(
             Constants.WS_CMD_SELECT_SLIDE,
-            json.encodeToString(SelectSlideRequest.serializer(), SelectSlideRequest(id, index))
+            json.encodeToString(SelectSlideRequest.serializer(), SelectSlideRequest(id, index)),
         )
     }
 

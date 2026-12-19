@@ -345,7 +345,7 @@ class CanvasTabScreenshotTest {
                 maximizedLayout = it.maximizedLayout.copy(
                     canvasLeftPanelWidthDp = 320,
                     canvasRightPanelWidthDp = 380,
-                )
+                ),
             )
         },
         seed = { addSource(SceneSource.TextSource(id = "s1", name = "Welcome", text = "Welcome")) },
@@ -364,7 +364,7 @@ class CanvasTabScreenshotTest {
                 text = "9:00 and 10:30",
                 transform = SourceTransform(x = 0.1f, y = 0.82f, width = 0.8f, height = 0.12f),
                 fontSize = 32,
-            )
+            ),
         )
     }
 

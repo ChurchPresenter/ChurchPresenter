@@ -98,8 +98,8 @@ fun PresenterScreen(
                     .blur(backgroundBlurRadius(bgBlur, outputWidth))
                 } else {
                     Modifier
-                }
-            )
+                },
+            ),
         ) {
         // Background layer — black when backgrounds disabled (transparent in Browser Source scenes)
         if (!showBackground) {
@@ -114,13 +114,13 @@ fun PresenterScreen(
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .then(Modifier.background(Color.Black))
+                                .then(Modifier.background(Color.Black)),
                         ) {
                             Image(
                                 painter = BitmapPainter(bitmap),
                                 contentDescription = null,
                                 contentScale = ContentScale.Crop,
-                                modifier = Modifier.fillMaxSize().alpha(bgOpacity)
+                                modifier = Modifier.fillMaxSize().alpha(bgOpacity),
                             )
                         }
                     } else {
@@ -130,7 +130,7 @@ fun PresenterScreen(
                 Constants.BACKGROUND_VIDEO -> {
                     LoopingVideoBackground(
                         videoPath = bgVideoPath,
-                        modifier = Modifier.fillMaxSize().alpha(bgOpacity)
+                        modifier = Modifier.fillMaxSize().alpha(bgOpacity),
                     )
                 }
                 // This layer is what shows while nothing is live — Pictures, Media, Canvas or an
@@ -139,7 +139,7 @@ fun PresenterScreen(
                 Constants.BACKGROUND_CAMERA -> {
                     CameraBackground(
                         camera = card.camera,
-                        modifier = Modifier.fillMaxSize().alpha(bgOpacity)
+                        modifier = Modifier.fillMaxSize().alpha(bgOpacity),
                     )
                 }
                 Constants.BACKGROUND_TRANSPARENT -> {

@@ -98,7 +98,7 @@ internal fun BibleProperties(
     Text(
         stringResource(Res.string.canvas_source_bible),
         style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
 
     if (bibleOptions.isNotEmpty()) {
@@ -162,7 +162,7 @@ private fun BibleVersePicker(
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Dropdown(
                 entries = books.map { it to it }.map { MenuEntry.Item(key = it.first, label = it.second) },
@@ -229,7 +229,7 @@ private fun BibleVersePicker(
         Text(
             stringResource(Res.string.bible_no_primary_title),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -246,7 +246,7 @@ private fun BibleTextFields(source: SceneSource.BibleSource, onUpdate: (SceneSou
         },
         label = stringResource(Res.string.canvas_bible_verse_text),
         multiline = true,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     )
 
     var refTextValue by remember(source.referenceText) { mutableStateOf(source.referenceText) }
@@ -272,13 +272,13 @@ private fun BibleVerseStyle(
     Text(
         stringResource(Res.string.canvas_verse_style),
         style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     // Half the line each: with less, the size's label wraps in the narrow panel.
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         FontSettingsDropdown(
             label = stringResource(Res.string.canvas_font),
@@ -289,35 +289,35 @@ private fun BibleVerseStyle(
             // the font preview quotes that rather than whatever the main window happens to have open.
             previewLines = remember(bible) { previewLinesFrom(listOfNotNull(bible)) },
             onValueChange = { onUpdate(source.copy(fontFamily = it)) },
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         PropertyIntField(
             stringResource(Res.string.canvas_clock_font_size),
             source.fontSize,
             MIN_FONT_SIZE..MAX_FONT_SIZE,
-            Modifier.weight(1f)
+            Modifier.weight(1f),
         ) { onUpdate(source.copy(fontSize = it)) }
     }
     PropertySliderWithInput(
         stringResource(Res.string.canvas_letter_spacing),
-        source.letterSpacing, MIN_LETTER_SPACING, MAX_LETTER_SPACING, "%"
+        source.letterSpacing, MIN_LETTER_SPACING, MAX_LETTER_SPACING, "%",
     ) { v -> onUpdate(source.copy(letterSpacing = v)) }
     PropertySliderWithInput(
         stringResource(Res.string.canvas_text_curve),
-        source.curve, -MAX_TEXT_CURVE, MAX_TEXT_CURVE, "%"
+        source.curve, -MAX_TEXT_CURVE, MAX_TEXT_CURVE, "%",
     ) { v -> onUpdate(source.copy(curve = v)) }
     CanvasColorField(
         color = source.fontColor,
         onColorChange = { onUpdate(source.copy(fontColor = it)) },
         modifier = Modifier.fillMaxWidth(),
-        label = stringResource(Res.string.canvas_font)
+        label = stringResource(Res.string.canvas_font),
     )
     CanvasColorField(
         color = source.backgroundColor,
         onColorChange = { onUpdate(source.copy(backgroundColor = it)) },
         modifier = Modifier.fillMaxWidth(),
         label = stringResource(Res.string.background),
-        allowNone = true
+        allowNone = true,
     )
     // The same four faces the Bible settings tab offers, and no shadow button: a canvas source
     // has no shadow to turn on.
@@ -336,7 +336,7 @@ private fun BibleVerseStyle(
                 underline = it.underline,
                 strikethrough = it.strikethrough,
                 outline = it.outline,
-            )
+            ),
         )
     }
 }
@@ -347,19 +347,19 @@ private fun BibleReferenceStyle(source: SceneSource.BibleSource, onUpdate: (Scen
     Text(
         stringResource(Res.string.canvas_reference_style),
         style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     PropertyIntField(
         stringResource(Res.string.canvas_bible_ref_font_size),
         source.referenceFontSize,
         MIN_FONT_SIZE..MAX_FONT_SIZE,
-        Modifier.fillMaxWidth()
+        Modifier.fillMaxWidth(),
     ) { onUpdate(source.copy(referenceFontSize = it)) }
     CanvasColorField(
         color = source.referenceFontColor,
         onColorChange = { onUpdate(source.copy(referenceFontColor = it)) },
         modifier = Modifier.fillMaxWidth(),
-        label = stringResource(Res.string.canvas_bible_reference)
+        label = stringResource(Res.string.canvas_bible_reference),
     )
     val style = CanvasTextStyle(
         source.referenceBold,
@@ -376,7 +376,7 @@ private fun BibleReferenceStyle(source: SceneSource.BibleSource, onUpdate: (Scen
                 referenceUnderline = it.underline,
                 referenceStrikethrough = it.strikethrough,
                 referenceOutline = it.outline,
-            )
+            ),
         )
     }
 }

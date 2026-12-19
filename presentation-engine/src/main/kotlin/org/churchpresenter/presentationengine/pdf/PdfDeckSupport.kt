@@ -30,8 +30,8 @@ internal object PdfDeckSupport {
                     PdfMetadata(
                         pageCount = document.numberOfPages,
                         pageWidthPt = mediaBox.width.toDouble(),
-                        pageHeightPt = mediaBox.height.toDouble()
-                    )
+                        pageHeightPt = mediaBox.height.toDouble(),
+                    ),
                 )
             }
         } catch (e: InvalidPasswordException) {

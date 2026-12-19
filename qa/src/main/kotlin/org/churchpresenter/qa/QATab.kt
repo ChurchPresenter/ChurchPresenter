@@ -87,7 +87,7 @@ fun QATab(
         Column(
             modifier = Modifier.weight(1f).fillMaxWidth()
                 .padding(start = 4.dp, top = 4.dp, end = 4.dp, bottom = 4.dp)
-                .bibleListCard()
+                .bibleListCard(),
         ) {
             tab.TopBar()
             tab.FilterBar()
@@ -182,7 +182,7 @@ internal class QATabScope(
                 1 -> sorted(questions.filter { it.status == QuestionStatus.PENDING })
                 2 -> sorted(questions.filter { it.status == QuestionStatus.APPROVED })
                 3 -> sorted(
-                    questions.filter { it.status == QuestionStatus.PENDING || it.status == QuestionStatus.APPROVED }
+                    questions.filter { it.status == QuestionStatus.PENDING || it.status == QuestionStatus.APPROVED },
                 )
                 4 -> sorted(questions.filter { it.status == QuestionStatus.DONE })
                 5 -> sorted(questions.filter { it.status == QuestionStatus.DENIED })

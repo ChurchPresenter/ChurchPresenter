@@ -177,7 +177,7 @@ class DeckRasterizer(
             ?: LayerSpec.StaticComposite(
                 id = "slide-$slideIndex",
                 zIndex = 0,
-                boundsPt = RectPt(0.0, 0.0, deck.slideWidthPt, deck.slideHeightPt)
+                boundsPt = RectPt(0.0, 0.0, deck.slideWidthPt, deck.slideHeightPt),
             )
         return listOf(RasterLayer(fallbackSpec, renderFinalFrame(slideIndex), 0, 0))
     }
@@ -312,7 +312,7 @@ class DeckRasterizer(
                     skippedShapes = skipped.map { it.item.javaClass.simpleName },
                     failureOrigin = failureOrigin(refusal),
                     recordLimit = recordLimit(refusal.message),
-                )
+                ),
             )
         }
         return image

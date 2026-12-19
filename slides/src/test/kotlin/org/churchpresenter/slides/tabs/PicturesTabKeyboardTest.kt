@@ -145,8 +145,8 @@ class PicturesTabKeyboardTest {
     fun `a rebound next-image key steps the slideshow and the shipped key stops doing so`() {
         val remapped = ShortcutMap.from(
             KeyboardShortcutSettings(
-                overrides = mapOf(ShortcutAction.PICTURES_NEXT.name to listOf(KeyChord.of(Key.N)))
-            )
+                overrides = mapOf(ShortcutAction.PICTURES_NEXT.name to listOf(KeyChord.of(Key.N))),
+            ),
         )
         picturesTab(shortcuts = remapped) { vm, _ ->
             press(Key.N)
@@ -160,7 +160,7 @@ class PicturesTabKeyboardTest {
     @Test
     fun `an unbound play-pause key stops toggling playback`() {
         val cleared = ShortcutMap.from(
-            KeyboardShortcutSettings(overrides = mapOf(ShortcutAction.PICTURES_PLAY_PAUSE.name to emptyList()))
+            KeyboardShortcutSettings(overrides = mapOf(ShortcutAction.PICTURES_PLAY_PAUSE.name to emptyList())),
         )
         picturesTab(shortcuts = cleared) { vm, _ ->
             press(Key.Spacebar)
@@ -174,7 +174,7 @@ class PicturesTabKeyboardTest {
     }
 
     private fun unbound(vararg actions: ShortcutAction) = ShortcutMap.from(
-        KeyboardShortcutSettings(overrides = actions.associate { it.name to emptyList<KeyChord>() })
+        KeyboardShortcutSettings(overrides = actions.associate { it.name to emptyList<KeyChord>() }),
     )
 
     @Test

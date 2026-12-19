@@ -260,7 +260,7 @@ class AtemClientSocketTest {
             val frameCount = ((commit[commit.size - 2].toInt() and 0xFF) shl 8) or
                 (commit[commit.size - 1].toInt() and 0xFF)
             assertEquals(3, frameCount,
-                "the commit carries the frame count")
+                "the commit carries the frame count",)
         }
     }
 
@@ -632,7 +632,7 @@ class AtemClientSocketTest {
                 runBlocking { client.uploadStillEncoded(0, payload, "ack") }
                 assertTrue(
                     client.inFlightCount() <= 1,
-                    "only the unawaited unlock may remain, got ${client.inFlightCount()}"
+                    "only the unawaited unlock may remain, got ${client.inFlightCount()}",
                 )
             } finally {
                 client.disconnect()
@@ -661,7 +661,7 @@ class AtemClientSocketTest {
             assertTrue(error.message!!.contains("closed"), "names the real cause, was: ${error.message}")
             assertTrue(
                 elapsed < 1_000,
-                "fails immediately rather than waiting out the 8s command timeout, took ${elapsed}ms"
+                "fails immediately rather than waiting out the 8s command timeout, took ${elapsed}ms",
             )
             assertTrue(fake.commandsNamed("CKOn").isEmpty(), "nothing reached the switcher")
         }
@@ -688,7 +688,7 @@ class AtemClientSocketTest {
                 assertContentEquals(
                     byteArrayOf(0x12, 0x34),
                     fake.lastCommandSessionId(),
-                    "commands go out with the assigned session id"
+                    "commands go out with the assigned session id",
                 )
             } finally {
                 client.disconnect()

@@ -166,7 +166,7 @@ private fun Route.pictureRoutes(
                         server.logRest(
                             "/api/pictures/{id}/images/{index}",
                             HttpStatusCode.NotFound.value,
-                            "folder_not_found"
+                            "folder_not_found",
                         )
                         call.respond(HttpStatusCode.NotFound, "Picture folder not found")
                         return@get
@@ -175,7 +175,7 @@ private fun Route.pictureRoutes(
                         server.logRest(
                             "/api/pictures/{id}/images/{index}",
                             HttpStatusCode.NotFound.value,
-                            "index_out_of_range"
+                            "index_out_of_range",
                         )
                         call.respond(HttpStatusCode.NotFound, "Image index out of range")
                         return@get
@@ -185,7 +185,7 @@ private fun Route.pictureRoutes(
                         server.logRest(
                             "/api/pictures/{id}/images/{index}",
                             HttpStatusCode.NotFound.value,
-                            "file_not_found_on_disk"
+                            "file_not_found_on_disk",
                         )
                         call.respond(HttpStatusCode.NotFound, "Image file not found on disk")
                         return@get
@@ -201,7 +201,7 @@ private fun Route.pictureRoutes(
                             server.logRest(
                                 "/api/pictures/{id}/images/{index}",
                                 HttpStatusCode.InternalServerError.value,
-                                "heic_conversion_failed"
+                                "heic_conversion_failed",
                             )
                             call.respond(HttpStatusCode.InternalServerError, "Failed to convert HEIC image")
                         }
@@ -239,7 +239,7 @@ private fun Route.mediaStreamAndBibleFileRoutes(
                         server.logRest(
                             "/api/media/stream/{id}",
                             HttpStatusCode.NotFound.value,
-                            "file_not_found_on_disk"
+                            "file_not_found_on_disk",
                         )
                         call.respond(HttpStatusCode.NotFound, "Media file not found on disk")
                         return@get
@@ -282,7 +282,7 @@ private fun Route.mediaStreamAndBibleFileRoutes(
                         server.logRest(
                             "/api/bible/file/secondary",
                             HttpStatusCode.NotFound.value,
-                            "no_secondary_bible_loaded"
+                            "no_secondary_bible_loaded",
                         )
                         call.respond(HttpStatusCode.NotFound, "No secondary bible loaded")
                         return@get
@@ -292,7 +292,7 @@ private fun Route.mediaStreamAndBibleFileRoutes(
                         server.logRest(
                             "/api/bible/file/secondary",
                             HttpStatusCode.NotFound.value,
-                            "file_not_found_on_disk"
+                            "file_not_found_on_disk",
                         )
                         call.respond(HttpStatusCode.NotFound, "Secondary bible file not found on disk")
                         return@get
@@ -315,7 +315,7 @@ private fun Route.mediaStreamAndBibleFileRoutes(
                         server.logRest(
                             "/api/bible/file/translation/{index}",
                             HttpStatusCode.NotFound.value,
-                            "translation_not_found"
+                            "translation_not_found",
                         )
                         call.respond(HttpStatusCode.NotFound, "Bible translation not found")
                         return@get
@@ -390,7 +390,7 @@ private fun Route.backgroundAndPictureUploadRoutes(
                         server.logRest(
                             "/api/backgrounds/asset/{slot}",
                             HttpStatusCode.NotFound.value,
-                            "no_asset_configured_for_slot"
+                            "no_asset_configured_for_slot",
                         )
                         call.respond(HttpStatusCode.NotFound, "No asset configured for slot")
                         return@get
@@ -400,7 +400,7 @@ private fun Route.backgroundAndPictureUploadRoutes(
                         server.logRest(
                             "/api/backgrounds/asset/{slot}",
                             HttpStatusCode.NotFound.value,
-                            "file_not_found_on_disk"
+                            "file_not_found_on_disk",
                         )
                         call.respond(HttpStatusCode.NotFound, "Background asset not found on disk")
                         return@get
@@ -443,7 +443,7 @@ private fun Route.pictureSelectAndUploadRoutes(
                             actionType = "present",
                             title = RemoteLabel.Text(folderName),
                             detail = imageLabel,
-                            clientId = clientId
+                            clientId = clientId,
                         )) }
                         call.respondText("""{"ok":true}""", ContentType.Application.Json)
                     } catch (_: Exception) {
@@ -488,7 +488,7 @@ private fun Route.pictureSelectAndUploadRoutes(
                         val dateFolderId = "${PictureLibrary.DEVICE_UPLOADS_FOLDER_ID}_$dateStr"
                         val uploadDir = File(
                             System.getProperty("user.home"),
-                            ".churchpresenter/device_uploads/$dateStr"
+                            ".churchpresenter/device_uploads/$dateStr",
                         ).also { it.mkdirs() }
                         val file = File(uploadDir, uniqueUploadName(uploadDir, safeName))
                         file.writeBytes(imageBytes)
@@ -509,19 +509,19 @@ private fun Route.pictureSelectAndUploadRoutes(
                         // wrong folder to the mobile companion app.
                         server.broadcast(WebSocketMessage(
                             type = Constants.WS_EVENT_PICTURES_UPDATED,
-                            payload = json.encodeToString(PictureFolderResponse.serializer(), catalog)
+                            payload = json.encodeToString(PictureFolderResponse.serializer(), catalog),
                         ))
                         val picUploadClientId = call.request.headers[Constants.HEADER_DEVICE_ID] ?: ""
                         scope.launch { server.onInstantAction.emit(CompanionServer.RemoteInstantAction(
                             actionType = "upload",
                             title = RemoteLabel.Text(file.name),
                             detail = RemoteLabel.Text(catalog.folderName),
-                            clientId = picUploadClientId
+                            clientId = picUploadClientId,
                         )) }
                         call.respondText(
                             """{"ok":true,"folder-id":"$dateFolderId","image-index":""" +
                                 """$newIndex,"file-name":"${file.name}"}""",
-                            ContentType.Application.Json
+                            ContentType.Application.Json,
                         )
                     } catch (e: IOException) {
                         // The client went away mid-upload, or the file could not be written.
@@ -559,7 +559,7 @@ private fun deviceUploadsCatalog(
         PictureFileDto(
             index = idx,
             fileName = f.name,
-            thumbnailUrl = "${Constants.ENDPOINT_PICTURES}/$dateFolderId/images/$idx"
+            thumbnailUrl = "${Constants.ENDPOINT_PICTURES}/$dateFolderId/images/$idx",
         )
-    }
+    },
 )

@@ -71,7 +71,7 @@ private fun TextTab(label: String, selected: Boolean, onClick: () -> Unit, modif
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .height(NavigationDefaults.Indicator)
-                .background(colors.indicator)
+                .background(colors.indicator),
         )
     }
 }

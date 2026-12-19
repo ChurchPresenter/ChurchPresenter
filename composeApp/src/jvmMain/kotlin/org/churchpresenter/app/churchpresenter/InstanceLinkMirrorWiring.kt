@@ -32,7 +32,7 @@ internal fun MainDesktopScope.InstanceLinkMirrorWiring() {
     // FULL_REPLICA re-downloads the fresh file.
     LaunchedEffect(
         link.connectionStatus, link.bibleSyncMode, link.role,
-        link.bibleUpdatedSignal, link.secondaryBibleUpdatedSignal
+        link.bibleUpdatedSignal, link.secondaryBibleUpdatedSignal,
     ) {
         if (shouldInvalidateBibleCache(link.bibleUpdatedSignal, link.secondaryBibleUpdatedSignal)) {
             bibleViewModel.invalidateInstanceLinkBibleCache()

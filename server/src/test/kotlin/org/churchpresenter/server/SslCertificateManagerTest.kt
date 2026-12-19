@@ -108,7 +108,7 @@ class SslCertificateManagerTest {
         // SHA-256 = 32 bytes => 32 hex pairs joined by 31 colons; users read this to verify the cert.
         assertTrue(
             print.matches(Regex("^([0-9A-F]{2}:){31}[0-9A-F]{2}$")),
-            "fingerprint must be the readable XX:XX:… form, was: $print"
+            "fingerprint must be the readable XX:XX:… form, was: $print",
         )
     }
 
@@ -118,7 +118,7 @@ class SslCertificateManagerTest {
         val pem = assertNotNull(SslCertificateManager.getCaCertPem())
         assertTrue(
             pem.trimStart().startsWith("-----BEGIN CERTIFICATE-----"),
-            "Android network-security-config needs a standard PEM block"
+            "Android network-security-config needs a standard PEM block",
         )
     }
 

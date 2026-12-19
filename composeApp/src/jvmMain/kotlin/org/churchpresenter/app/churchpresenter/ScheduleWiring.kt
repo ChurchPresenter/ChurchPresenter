@@ -84,7 +84,11 @@ internal fun MainDesktopScope.ScheduleTabPane() {
             onActionsReady = { actions ->
                 state.scheduleActions = actions
                 currentOnScheduleActionsReady(
-                    scheduleActionsFrom(actions, presentScene = this::presentScene, playSlideshow = this::playSlideshow)
+                    scheduleActionsFrom(
+                        actions,
+                        presentScene = this::presentScene,
+                        playSlideshow = this::playSlideshow,
+                    ),
                 )
             },
             onSelectedItemChanged = { id ->
@@ -117,13 +121,13 @@ internal fun MainDesktopScope.ScheduleTabPane() {
                 onSettingsChange { settings ->
                     settings.copy(
                         hiddenScheduleButtons =
-                            toggleHiddenScheduleButton(settings.hiddenScheduleButtons, button)
+                            toggleHiddenScheduleButton(settings.hiddenScheduleButtons, button),
                     )
                 }
             },
             planningCenterImport = { isVisible, onDismiss ->
                 PlanningCenterImport(isVisible = isVisible, onDismiss = onDismiss)
-            }
+            },
         )
     }
 }

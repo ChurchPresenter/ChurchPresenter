@@ -113,7 +113,7 @@ fun MainDesktop(
         onShowBackgroundSettings, onShowBibleSettings, onFixDamagedVerses, onSettingsChange, theme, qaManager,
         onOpenLottieGen, sttManager,
         dialogDismissSignal,
-        companionSatelliteViewModel, onRequestDeveloperMenuUnlock, signage, owned
+        companionSatelliteViewModel, onRequestDeveloperMenuUnlock, signage, owned,
     ) {
         MainDesktopScope(
             hostWindow = hostWindow,
@@ -162,7 +162,7 @@ fun MainDesktop(
                 .noteTabNavigation(LocalFocusVisibility.current)
                 .focusRequester(mainFocusRequester)
                 .focusable()
-                .onPreviewKeyEvent { keyEvent -> handleMainDesktopKey(keyEvent, keyContext()) }
+                .onPreviewKeyEvent { keyEvent -> handleMainDesktopKey(keyEvent, keyContext()) },
         ) {
             MainDesktopPanels(appSettings, onSettingsChange, remember(scope) { panelSlots() })
         }

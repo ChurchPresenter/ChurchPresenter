@@ -154,14 +154,14 @@ fun PropertySlider(label: String, value: Float, min: Float, max: Float, onValueC
         Text(
             label,
             style = AppTheme.typography.captionSmall,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
         SlimSlider(
             value = value,
             onValueChange = onValueChange,
             valueRange = min..max,
             trailingLabel = if (min == 0f && max == 1f) "${(value * 100).toInt()}%" else "%.2f".format(value),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }
@@ -180,11 +180,11 @@ fun PropertySliderWithInput(
         Text(
             label,
             style = AppTheme.typography.captionSmall,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             SlimSlider(
                 value = value.coerceIn(min, max),
@@ -193,7 +193,7 @@ fun PropertySliderWithInput(
                     onValueChange(it)
                 },
                 valueRange = min..max,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
             var hasFocus by remember { mutableStateOf(false) }
             val commitValue = {
@@ -209,7 +209,7 @@ fun PropertySliderWithInput(
                 },
                 suffix = suffix.ifEmpty { null },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(onDone = { commitValue() })
+                keyboardActions = KeyboardActions(onDone = { commitValue() }),
             )
         }
     }

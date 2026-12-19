@@ -36,7 +36,7 @@ object FileKitFileChooser : FileChooser() {
     internal fun dialogSettings(title: String): FileKitDialogSettings =
         FileKitDialogSettings(
             title = title,
-            parent = parentWindow()?.let { FileKitDialogParent.awt(it) }
+            parent = parentWindow()?.let { FileKitDialogParent.awt(it) },
         )
 
     /**
@@ -124,19 +124,19 @@ object FileKitFileChooser : FileChooser() {
                             type = type,
                             mode = FileKitMode.Multiple(),
                             directory = directory,
-                            dialogSettings = settings
+                            dialogSettings = settings,
                         )?.map { it.file }
                         PickerMode.SINGLE_FILE -> FileKit.openFilePicker(
                             type = type,
                             mode = FileKitMode.Single,
                             directory = directory,
-                            dialogSettings = settings
+                            dialogSettings = settings,
                         )?.file?.let { listOf(it) }
                     }
                 }
             }
         },
-        fallback = { SwingFileChooser.fallbackChoose(path, filters, title, selectDirectory, multiple) }
+        fallback = { SwingFileChooser.fallbackChoose(path, filters, title, selectDirectory, multiple) },
     )
 
     override suspend fun saveImpl(
@@ -154,12 +154,12 @@ object FileKitFileChooser : FileChooser() {
                         defaultExtension = extension,
                         allowedExtensions = allowed,
                         directory = directory,
-                        dialogSettings = settings
+                        dialogSettings = settings,
                     )?.file
                 }
             }
         },
-        fallback = { SwingFileChooser.fallbackSave(location, suggestedName, filters, title) }
+        fallback = { SwingFileChooser.fallbackSave(location, suggestedName, filters, title) },
     )
 
     /**
@@ -180,7 +180,7 @@ object FileKitFileChooser : FileChooser() {
     internal fun resolveParentWindow(): java.awt.Window? =
         chooseParentWindow(
             KeyboardFocusManager.getCurrentKeyboardFocusManager().activeWindow,
-            java.awt.Window.getWindows()
+            java.awt.Window.getWindows(),
         )
 }
 

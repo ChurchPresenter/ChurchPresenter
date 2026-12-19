@@ -155,8 +155,8 @@ class TimingPanelDeepTest {
                 service(
                     items = listOf(song("a", "Amazing Grace"), song("b", "Be Thou My Vision")),
                     timing = mapOf("b" to RowTiming(followsPrevious = true)),
-                )
-            )
+                ),
+            ),
         ) {
             awaitText("Be Thou My Vision")
 

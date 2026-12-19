@@ -14,7 +14,7 @@ fun SceneViewModel.removeSource(sourceId: String) {
     updateScene(scene.id) {
         it.copy(
             sources = it.sources.filter { s -> s.id != sourceId },
-            alternate = it.alternate?.let { layout -> layout.copy(transforms = layout.transforms - sourceId) }
+            alternate = it.alternate?.let { layout -> layout.copy(transforms = layout.transforms - sourceId) },
         )
     }
     if (_selectedSourceId.value == sourceId) {

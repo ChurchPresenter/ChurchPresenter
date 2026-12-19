@@ -111,7 +111,7 @@ internal fun BibleLoadErrorBanner(errors: List<BibleLoadError>, modifier: Modifi
                             Res.string.bible_load_failed_partial_title
                         } else {
                             Res.string.bible_load_failed_title
-                        }
+                        },
                     ),
                     style = AppTheme.typography.body,
                     fontWeight = FontWeight.Bold,
@@ -210,7 +210,7 @@ internal fun LiveChapterPanel(
                                 isLive -> bibleLiveTint()
                                 hovered -> bibleRowColors(selected = false, hovered = true).background
                                 else -> Color.Transparent
-                            }
+                            },
                         )
                         .hoverable(hover)
                         .then(
@@ -220,15 +220,15 @@ internal fun LiveChapterPanel(
                                 }
                             } else {
                                 Modifier
-                            }
+                            },
                         )
-                        .padding(start = rowPad(12.dp), top = rowPad(8.dp), end = rowPad(10.dp), bottom = rowPad(8.dp))
+                        .padding(start = rowPad(12.dp), top = rowPad(8.dp), end = rowPad(10.dp), bottom = rowPad(8.dp)),
                 )
             }
         }
         VerticalScrollbar(
             modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-            adapter = rememberScrollbarAdapter(listState)
+            adapter = rememberScrollbarAdapter(listState),
         )
     }
 }
@@ -335,7 +335,7 @@ internal fun BibleBrowserColumn(
                             onItemSelected(index)
                         }
                         .padding(horizontal = rowPad(10.dp)),
-                    contentAlignment = if (centerText) Alignment.Center else Alignment.CenterStart
+                    contentAlignment = if (centerText) Alignment.Center else Alignment.CenterStart,
                 ) {
                     Text(
                         text = item,
@@ -344,14 +344,14 @@ internal fun BibleBrowserColumn(
                         color = colors.ink,
                         maxLines = if (singleLine) 1 else Int.MAX_VALUE,
                         overflow = TextOverflow.Ellipsis,
-                        textAlign = if (centerText) TextAlign.Center else TextAlign.Start
+                        textAlign = if (centerText) TextAlign.Center else TextAlign.Start,
                     )
                 }
             }
         }
         VerticalScrollbar(
             modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-            adapter = rememberScrollbarAdapter(listState)
+            adapter = rememberScrollbarAdapter(listState),
         )
     }
 }
@@ -440,7 +440,7 @@ internal fun BibleVerseColumn(
         }
         VerticalScrollbar(
             modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-            adapter = rememberScrollbarAdapter(listState)
+            adapter = rememberScrollbarAdapter(listState),
         )
     }
 }
@@ -495,7 +495,7 @@ private fun VerseRow(
                 modifier = Modifier
                     .fillMaxWidth()
                     .verseRowGestures(dragRow, AppTheme.colors.primary) { currentOnPointerAction(it) }
-                    .padding(start = rowPad(12.dp), top = rowPad(8.dp), end = rowPad(10.dp), bottom = rowPad(8.dp))
+                    .padding(start = rowPad(12.dp), top = rowPad(8.dp), end = rowPad(10.dp), bottom = rowPad(8.dp)),
             )
         }
         if (refCount > 0) {

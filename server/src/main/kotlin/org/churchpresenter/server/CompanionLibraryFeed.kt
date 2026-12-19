@@ -118,7 +118,7 @@ fun CompanionServer.updateSongs(songs: List<SongItem>) {
     _catalog.value = catalog
     broadcast(WebSocketMessage(
         type = Constants.WS_EVENT_SONGS_UPDATED,
-        payload = json.encodeToString(SongCatalogResponse.serializer(), catalog)
+        payload = json.encodeToString(SongCatalogResponse.serializer(), catalog),
     ))
 }
 
@@ -130,7 +130,7 @@ fun CompanionServer.updateBible(bible: Bible, translation: String, filePath: Str
     _bibleCatalog.value = catalog
     broadcast(WebSocketMessage(
         type = Constants.WS_EVENT_BIBLE_UPDATED,
-        payload = json.encodeToString(BibleCatalogResponse.serializer(), catalog)
+        payload = json.encodeToString(BibleCatalogResponse.serializer(), catalog),
     ))
 }
 
@@ -142,7 +142,7 @@ fun CompanionServer.updateSecondaryBibleFilePath(filePath: String) {
     InstanceLinkLogger.log(
         InstanceLinkLogSide.PRIMARY,
         "state_updated",
-        mapOf("type" to "secondary_bible_file_path", "filePath" to filePath)
+        mapOf("type" to "secondary_bible_file_path", "filePath" to filePath),
     )
     // Invalidation signal for followers mirroring the secondary bible — they re-download
     // the .spb on this event instead of trusting their local cache forever.

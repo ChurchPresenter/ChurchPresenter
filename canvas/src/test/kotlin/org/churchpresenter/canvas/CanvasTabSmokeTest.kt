@@ -83,9 +83,9 @@ class CanvasTabSmokeTest {
         val settings = AppSettings(
             projectionSettings = ProjectionSettings(
                 screenAssignments = listOf(
-                    ScreenAssignment(targetDisplay = 4, targetBoundsX = 3840, targetBoundsY = 0)
-                )
-            )
+                    ScreenAssignment(targetDisplay = 4, targetBoundsX = 3840, targetBoundsY = 0),
+                ),
+            ),
         )
         canvasTab(settings) { _ ->
             assertTrue(

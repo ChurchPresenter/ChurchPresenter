@@ -162,7 +162,7 @@ class BibleEngineClient(
                         tags = buildMap {
                             put("subsystem", "bible-engine")
                             reason?.let { put("start.failure", it) }
-                        }
+                        },
                     )
                     _startFailed.value = true
                     return@launch
@@ -282,7 +282,7 @@ class BibleEngineClient(
                 // The id and confidence the engine also sends are deliberately not parsed: they exist
                 // for the engine's own training log, and nothing on this side consumes them.
                 detectedVersion = versionLabel(obj, "detectedVersion", "detectedVersionShares"),
-            )
+            ),
         )
     }
 

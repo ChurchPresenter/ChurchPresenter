@@ -91,8 +91,8 @@ class SpecPort3Test {
                             logoW = if (logo) 120 else 0,
                             logoH = if (logo) 80 else 0,
                             bgEnabled = bg,
-                            borderThickness = 4f
-                        )
+                            borderThickness = 4f,
+                        ),
                     )
                 }
             }
@@ -117,7 +117,7 @@ class SpecPort3Test {
 
             assertEquals(
                 expectedLayers.map { it.name() }, actualLayers.map { it.name() },
-                "layer names/order [$label]"
+                "layer names/order [$label]",
             )
 
             val inFrames = (cfg.animDuration * 60).roundToInt()

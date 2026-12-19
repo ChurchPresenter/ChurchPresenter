@@ -133,7 +133,7 @@ internal class AppRootState(
     var eulaAccepted by mutableStateOf(isEulaAccepted(appSettings.eulaAcceptedVersion, CURRENT_EULA_VERSION))
     var showSetupWizard by mutableStateOf(shouldShowSetupWizard(appSettings))
     var currentLanguage by mutableStateOf(
-        resolveStartupLanguage(appSettings.language).also { Locale.setDefault(Locale.forLanguageTag(it.code)) }
+        resolveStartupLanguage(appSettings.language).also { Locale.setDefault(Locale.forLanguageTag(it.code)) },
     )
 
     var scheduleActions by mutableStateOf(ScheduleActions())
@@ -387,7 +387,7 @@ internal class AppRootState(
         )
         if (assignments != null) {
             appSettings = appSettings.copy(
-                projectionSettings = proj.copy(screenAssignments = assignments)
+                projectionSettings = proj.copy(screenAssignments = assignments),
             )
             settingsManager.saveSettings(appSettings)
         }

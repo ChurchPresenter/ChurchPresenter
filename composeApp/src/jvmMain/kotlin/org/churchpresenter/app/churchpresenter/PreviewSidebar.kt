@@ -154,7 +154,7 @@ internal fun PreviewSidebar(
             modifier = Modifier
                 .sidePanelWidth { panelRenderWidthPx(previewPanelPx, maxPreviewPx, visibleFraction) }
                 .fillMaxHeight()
-                .padding(8.dp)
+                .padding(8.dp),
         ) {
             SidebarButtons(
                 presenterManager = presenterManager,
@@ -235,7 +235,7 @@ private fun ColumnScope.RightSidebarCompanion(
                     CompanionConnectionChipRow(
                         connections = rightSidebarConnections,
                         selectedId = selectedRightSidebarId,
-                        onSelect = { selectedRightSidebarId = it }
+                        onSelect = { selectedRightSidebarId = it },
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                 }

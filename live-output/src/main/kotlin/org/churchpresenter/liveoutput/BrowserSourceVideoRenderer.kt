@@ -257,7 +257,7 @@ class BrowserSourceVideoRenderer(
             songTransitionDurationMs: Int,
         ): Int = maxOf(
             if (bibleCrossfadeEnabled) bibleTransitionDurationMs else 0,
-            if (songCrossfadeEnabled) songTransitionDurationMs else 0
+            if (songCrossfadeEnabled) songTransitionDurationMs else 0,
         ).coerceAtLeast(MIN_CROSSFADE_MS)
 
         /** Fades only when a crossfade is enabled AND neither the outgoing nor incoming mode is NONE. */
@@ -296,7 +296,7 @@ class BrowserSourceVideoRenderer(
     val frames = MutableSharedFlow<BrowserSourceFrame>(
         replay = 1,
         extraBufferCapacity = 1,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     /**

@@ -211,7 +211,7 @@ private fun CrossRefsPill(crossRefsDocked: Boolean, onCrossReferencesToggle: () 
         tooltip = { HeaderTooltip(stringResource(Res.string.bible_cross_references)) },
         tooltipPlacement = TooltipPlacement.ComponentRect(
             anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp)
+            offset = DpOffset(0.dp, 4.dp),
         ),
     ) {
         FilterChip(
@@ -238,7 +238,7 @@ private fun HoldLivePill(
         tooltip = { HeaderTooltip(if (holdAvailable) holdLiveStr else verseSelectionHint) },
         tooltipPlacement = TooltipPlacement.ComponentRect(
             anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp)
+            offset = DpOffset(0.dp, 4.dp),
         ),
     ) {
         // Red while the hold is live. Where it cannot apply it is shown but not pressable -- its
@@ -341,7 +341,7 @@ private fun SwapBiblesTooltip(translations: List<BibleTranslationSettings>) {
             stringResource(Res.string.swap_bibles_hint),
             color = AppTheme.colors.inverseOnSurface,
             style = AppTheme.typography.caption,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
         )
         translations.forEachIndexed { position, item ->
             Text(

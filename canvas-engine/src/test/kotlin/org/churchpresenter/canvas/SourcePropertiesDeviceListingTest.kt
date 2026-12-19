@@ -49,7 +49,7 @@ class SourcePropertiesDeviceListingTest {
             [dshow @ 0x1] DirectShow video device options (from video devices)
             [dshow @ 0x1]  pixel_format=yuyv422  min s=640x480 fps=5 max s=640x480 fps=30
             [dshow @ 0x1]  pixel_format=yuyv422  min s=1920x1080 fps=30 max s=1920x1080 fps=30
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertEquals(
@@ -87,7 +87,7 @@ class SourcePropertiesDeviceListingTest {
             """
             min s=1920x1080 fps=30 max s=1920x1080 fps=30
             min s=1920x1080 fps=30 max s=1920x1080 fps=30
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertEquals(1, formats.size, "the same resolution twice is one option, not two")
@@ -114,7 +114,7 @@ class SourcePropertiesDeviceListingTest {
             """
             [video4linux2,v4l2 @ 0x1] Raw       :     yuyv422 :           YUYV 4:2:2 : 640x480 1280x720
             [video4linux2,v4l2 @ 0x1] Compressed:       mjpeg :          Motion-JPEG : 1920x1080
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertEquals(
@@ -166,7 +166,7 @@ class SourcePropertiesDeviceListingTest {
             		Interval: Discrete 0.067s (15.000 fps)
             	Size: Discrete 1280x720
             		Interval: Discrete 0.017s (60.000 fps)
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertEquals(
@@ -209,7 +209,7 @@ class SourcePropertiesDeviceListingTest {
             [AVFoundation indev @ 0x1] Supported modes:
             [AVFoundation indev @ 0x1]   1280x720@[1.000000 30.000000]fps
             [AVFoundation indev @ 0x1]   1920x1080@[1.000000 60.000000]fps
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertEquals(listOf(1920, 1280), formats.map { it.width })
@@ -536,7 +536,7 @@ class SourcePropertiesDeviceListingTest {
     @Test
     fun `xprop window ids are read out of the stacking list`() {
         val ids = parseXpropWindowIds(
-            "_NET_CLIENT_LIST_STACKING(WINDOW): window id # 0x2200003, 0x2400001, 0x1e00007"
+            "_NET_CLIENT_LIST_STACKING(WINDOW): window id # 0x2200003, 0x2400001, 0x1e00007",
         )
 
         assertEquals(listOf("0x2200003", "0x2400001", "0x1e00007"), ids)
@@ -590,7 +590,7 @@ class SourcePropertiesDeviceListingTest {
             """
             0x02200003  0 hostname Mozilla Firefox — Church Presenter
             0x02400001  0 hostname Terminal
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertEquals(

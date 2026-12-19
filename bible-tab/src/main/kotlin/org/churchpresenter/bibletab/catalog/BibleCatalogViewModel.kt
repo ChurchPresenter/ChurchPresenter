@@ -188,7 +188,7 @@ class BibleCatalogViewModel(
                                 // shares the code, so one carrying only the autonym still supplies it.
                                 nativeName = group
                                     .firstNotNullOfOrNull { it.languageNativeName.takeIf(String::isNotBlank) }
-                                    .orEmpty()
+                                    .orEmpty(),
                             )
                         }
                         // Alphabetical by what the row actually reads as, so a named language sorts

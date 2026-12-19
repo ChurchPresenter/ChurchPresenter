@@ -43,8 +43,8 @@ class TimelineTest {
                 slide,
                 listOf(
                     Fixtures.TimingTarget(rect.shapeId.toLong()),
-                    Fixtures.TimingTarget(textBox.shapeId.toLong(), paragraphs = listOf(0, 1, 2))
-                )
+                    Fixtures.TimingTarget(textBox.shapeId.toLong(), paragraphs = listOf(0, 1, 2)),
+                ),
             )
             file.outputStream().use { ppt.write(it) }
         }
@@ -93,7 +93,7 @@ class TimelineTest {
             slideWidthPt = deck.slideWidthPt,
             slideHeightPt = deck.slideHeightPt,
             layerBounds = bounds,
-            initiallyHiddenLayerIds = hidden
+            initiallyHiddenLayerIds = hidden,
         )
 
         // Step 0 at t=0: the rect is at alpha 0; paragraph layers are still resting-hidden.
@@ -132,16 +132,16 @@ class TimelineTest {
                             layerId = "L",
                             effect = EffectSpec.Fly(EffectSpec.Role.ENTRANCE, Direction.UP),
                             beginMs = 0,
-                            durMs = 1000
-                        )
-                    )
-                )
-            )
+                            durMs = 1000,
+                        ),
+                    ),
+                ),
+            ),
         )
         val evaluator = TimelineEvaluator(
             timeline, 720.0, 405.0,
             layerBounds = mapOf("L" to RectPt(100.0, 100.0, 200.0, 50.0)),
-            initiallyHiddenLayerIds = setOf("L")
+            initiallyHiddenLayerIds = setOf("L"),
         )
         // Entering moving UP → starts below the slide: offset +(slideH - y) = 305.
         val start = assertNotNull(evaluator.evaluate(0, 0).layerStates["L"])

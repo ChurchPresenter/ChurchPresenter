@@ -180,7 +180,7 @@ class InstanceLinkViewModelTest {
         val deadline = assertNotNull(vm.nextRetryAtMs.value)
         assertTrue(
             deadline in (before + 5_000)..(System.currentTimeMillis() + 5_000),
-            "the badge counts down to this instant; got $deadline"
+            "the badge counts down to this instant; got $deadline",
         )
     }
 
@@ -336,7 +336,7 @@ class InstanceLinkViewModelTest {
         assertEquals(
             start + 3,
             vm.displayClearedSignal.value,
-            "a boolean would go true once and never notify again on the second clear in a row"
+            "a boolean would go true once and never notify again on the second clear in a row",
         )
     }
 

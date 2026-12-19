@@ -136,11 +136,11 @@ internal fun ExportButton(
                     location = null,
                     suggestedName = file.suggestedName,
                     filters = listOf(FileNameExtensionFilter(file.filterDesc, file.extension)),
-                    title = file.title
+                    title = file.title,
                 )
                 if (path != null) onExported(withContext(Dispatchers.IO) { export(path.toFile()) })
             }
-        }
+        },
     )
 }
 
@@ -160,12 +160,12 @@ internal fun ReportRangeHeader(
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceVariant.copy(alpha = 0.5f))
             .padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         // Preset buttons
         Row(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             ROLLING_MONTHS.forEachIndexed { index, months ->
                 val period = StatisticsPeriod.LastMonths(months)
@@ -182,34 +182,34 @@ internal fun ReportRangeHeader(
                 selected = selectedYear?.toString().orEmpty(),
                 options = years.map { it.toString() },
                 modifier = Modifier.width(YEAR_PICKER_WIDTH).testTag(REPORT_YEAR_TAG),
-                onSelected = { idx -> onPeriod(StatisticsPeriod.Year(years[idx])) }
+                onSelected = { idx -> onPeriod(StatisticsPeriod.Year(years[idx])) },
             )
         }
         // Date pickers
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
                 stringResource(Res.string.ccli_from),
                 style = AppTheme.typography.captionStrong,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
             DatePicker(
                 year = range.fromYear, month = range.fromMonth, day = range.fromDay,
                 yearRange = yearRange,
-                onChanged = range::setFrom
+                onChanged = range::setFrom,
             )
             Spacer(Modifier.width(16.dp))
             Text(
                 stringResource(Res.string.ccli_to),
                 style = AppTheme.typography.captionStrong,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
             DatePicker(
                 year = range.toYear, month = range.toMonth, day = range.toDay,
                 yearRange = yearRange,
-                onChanged = range::setTo
+                onChanged = range::setTo,
             )
             filter()
         }
@@ -268,7 +268,7 @@ private fun LibraryPicker(
         selected = label,
         options = listOf(allLabel) + groups.map { it.ifBlank { blankLabel } },
         modifier = Modifier.width(LIBRARY_PICKER_WIDTH).testTag(testTag),
-        onSelected = { index -> onSelected(if (index == 0) null else groups[index - 1]) }
+        onSelected = { index -> onSelected(if (index == 0) null else groups[index - 1]) },
     )
 }
 
@@ -296,7 +296,7 @@ private fun DatePicker(
         stringResource(Res.string.ccli_month_september),
         stringResource(Res.string.ccli_month_october),
         stringResource(Res.string.ccli_month_november),
-        stringResource(Res.string.ccli_month_december)
+        stringResource(Res.string.ccli_month_december),
     )
     val monthsShort = listOf(
         stringResource(Res.string.ccli_month_jan),
@@ -310,7 +310,7 @@ private fun DatePicker(
         stringResource(Res.string.ccli_month_sep),
         stringResource(Res.string.ccli_month_oct),
         stringResource(Res.string.ccli_month_nov),
-        stringResource(Res.string.ccli_month_dec)
+        stringResource(Res.string.ccli_month_dec),
     )
 
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -319,21 +319,21 @@ private fun DatePicker(
             selected = year.toString(),
             options = years,
             modifier = Modifier.width(YEAR_PICKER_WIDTH),
-            onSelected = { idx -> onChanged(yearRange.first + idx, month, safeDay) }
+            onSelected = { idx -> onChanged(yearRange.first + idx, month, safeDay) },
         )
         DropdownPicker(
             buttonLabel = monthsShort[month - 1],
             options = months,
             modifier = Modifier.width(MONTH_PICKER_WIDTH),
             selected = months[month - 1],
-            onSelected = { idx -> onChanged(year, idx + 1, safeDay) }
+            onSelected = { idx -> onChanged(year, idx + 1, safeDay) },
         )
         DropdownPicker(
             buttonLabel = safeDay.toString(),
             selected = safeDay.toString(),
             options = days,
             modifier = Modifier.width(DAY_PICKER_WIDTH),
-            onSelected = { idx -> onChanged(year, month, idx + 1) }
+            onSelected = { idx -> onChanged(year, month, idx + 1) },
         )
     }
 }

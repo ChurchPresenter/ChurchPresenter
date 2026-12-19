@@ -230,7 +230,7 @@ object BebliaCatalogIndex {
         if (response.status.value !in 200..299) {
             CrashReporter.reportWarning(
                 "Holy Bible XML catalogue fetch returned HTTP ${response.status.value}",
-                tags = mapOf("subsystem" to "beblia_catalog")
+                tags = mapOf("subsystem" to "beblia_catalog"),
             )
             return cached?.let { IndexOutcome.Success(it, stale = true) } ?: IndexOutcome.Failure
         }
@@ -270,7 +270,7 @@ object BebliaCatalogIndex {
             entries.isEmpty() -> {
                 CrashReporter.reportWarning(
                     "Holy Bible XML catalogue listed no translations",
-                    tags = mapOf("subsystem" to "beblia_catalog")
+                    tags = mapOf("subsystem" to "beblia_catalog"),
                 )
                 IndexOutcome.Failure
             }
@@ -279,7 +279,7 @@ object BebliaCatalogIndex {
             catalog.commit.isBlank() -> {
                 CrashReporter.reportWarning(
                     "Holy Bible XML catalogue named no commit",
-                    tags = mapOf("subsystem" to "beblia_catalog")
+                    tags = mapOf("subsystem" to "beblia_catalog"),
                 )
                 IndexOutcome.Failure
             }
@@ -300,7 +300,7 @@ object BebliaCatalogIndex {
             val language = entry.lang.trim().uppercase().ifBlank { BibleCatalogNaming.UNKNOWN_LANGUAGE }
             val stem = BibleCatalogNaming.deduplicate(
                 BibleCatalogNaming.fileStem(language, entry.id),
-                taken
+                taken,
             )
             taken.add(stem)
             Module(
@@ -316,7 +316,7 @@ object BebliaCatalogIndex {
                 sourceUrl = entry.url,
                 otBookCount = entry.ot,
                 ntBookCount = entry.nt,
-                fileStem = stem
+                fileStem = stem,
             )
         }
     }

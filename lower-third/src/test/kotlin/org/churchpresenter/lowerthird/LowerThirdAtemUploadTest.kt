@@ -314,7 +314,7 @@ class LowerThirdAtemUploadTest {
         // so "every byte arrived" would hold without a transfer having been exercised.
         assertTrue(
             payloadBytes > 1_000,
-            "the rendered frame is only $payloadBytes bytes — the fixture has stopped producing detail"
+            "the rendered frame is only $payloadBytes bytes — the fixture has stopped producing detail",
         )
     }
 }

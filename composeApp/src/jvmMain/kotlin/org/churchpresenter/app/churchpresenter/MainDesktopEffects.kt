@@ -64,7 +64,7 @@ internal fun MainDesktopScope.LeadingEffects() {
     ) {
         VideoPlayer(
             viewModel = mediaViewModel,
-            modifier = Modifier.size(0.dp)
+            modifier = Modifier.size(0.dp),
         )
     }
     // Master video decoder for video files when away from Media tab.
@@ -79,7 +79,7 @@ internal fun MainDesktopScope.LeadingEffects() {
             // Off the Media tab this is the only decoder, so it carries the sound. Its audio is
             // always on: VLC takes it when the clip opens, and a clip opened paused can still be
             // played from here -- by a macro, a remote or a cue -- which with it off was silent.
-            audioEnabled = true
+            audioEnabled = true,
         )
     }
 }
@@ -205,7 +205,7 @@ internal fun MainDesktopScope.TrailingEffects() {
                 "output.count" to appSettings.projectionSettings.screenAssignments.size.toString(),
                 "atem.enabled" to appSettings.atemSettings.host.isNotBlank().toString(),
                 "obs.enabled" to appSettings.obsSettings.enabled.toString(),
-                "server.enabled" to appSettings.serverSettings.enabled.toString()
+                "server.enabled" to appSettings.serverSettings.enabled.toString(),
             ))
         }
     }

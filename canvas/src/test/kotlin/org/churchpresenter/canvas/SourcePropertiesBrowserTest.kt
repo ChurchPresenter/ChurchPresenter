@@ -60,7 +60,7 @@ class SourcePropertiesBrowserTest {
     @Test
     fun `every stored value is shown in its own field`() {
         val configured = Fixture.browser().copy(
-            renderWidth = 1280, renderHeight = 720, fps = 24, customCss = "body { margin: 0 }"
+            renderWidth = 1280, renderHeight = 720, fps = 24, customCss = "body { margin: 0 }",
         )
         sourcePanel(configured) { _ ->
             assertFieldShows("https://example.org", "the URL field")

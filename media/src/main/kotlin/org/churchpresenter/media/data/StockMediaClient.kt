@@ -193,8 +193,8 @@ object StockMediaClient {
                     tags = mapOf(
                         "subsystem" to "stock_media",
                         "source" to source.name.lowercase(),
-                        "media_type" to mediaType.name.lowercase()
-                    )
+                        "media_type" to mediaType.name.lowercase(),
+                    ),
                 )
                 return@withContext SearchOutcome.Failure
             }
@@ -230,10 +230,10 @@ object StockMediaClient {
                                 source = source,
                                 isVideo = false,
                                 thumbnailUrl = it.src.large2x,
-                                downloadUrl = it.src.original
+                                downloadUrl = it.src.original,
                             )
                         },
-                        hasMore = parsed.nextPage != null
+                        hasMore = parsed.nextPage != null,
                     )
                 }
                 StockMediaType.VIDEO -> {
@@ -249,11 +249,11 @@ object StockMediaClient {
                                     source = source,
                                     isVideo = true,
                                     thumbnailUrl = video.image,
-                                    downloadUrl = it.link
+                                    downloadUrl = it.link,
                                 )
                             }
                         },
-                        hasMore = parsed.nextPage != null
+                        hasMore = parsed.nextPage != null,
                     )
                 }
             }
@@ -267,10 +267,10 @@ object StockMediaClient {
                                 source = source,
                                 isVideo = false,
                                 thumbnailUrl = it.previewURL,
-                                downloadUrl = it.largeImageURL
+                                downloadUrl = it.largeImageURL,
                             )
                         },
-                        hasMore = parsed.hits.size >= PER_PAGE
+                        hasMore = parsed.hits.size >= PER_PAGE,
                     )
                 }
                 StockMediaType.VIDEO -> {
@@ -285,11 +285,11 @@ object StockMediaClient {
                                     source = source,
                                     isVideo = true,
                                     thumbnailUrl = it.thumbnail ?: it.url,
-                                    downloadUrl = it.url
+                                    downloadUrl = it.url,
                                 )
                             }
                         },
-                        hasMore = parsed.hits.size >= PER_PAGE
+                        hasMore = parsed.hits.size >= PER_PAGE,
                     )
                 }
             }
@@ -327,7 +327,7 @@ object StockMediaClient {
             if (response.status.value !in 200..299) {
                 CrashReporter.reportWarning(
                     "Stock media download returned HTTP ${response.status.value} (${item.source.name.lowercase()})",
-                    tags = mapOf("subsystem" to "stock_media", "source" to item.source.name.lowercase())
+                    tags = mapOf("subsystem" to "stock_media", "source" to item.source.name.lowercase()),
                 )
                 return@withContext DownloadOutcome.Failure
             }
@@ -349,7 +349,7 @@ object StockMediaClient {
         CrashReporter.reportWarning(
             "Stock media download failed (${item.source.name.lowercase()})",
             throwable = e,
-            tags = mapOf("subsystem" to "stock_media", "source" to item.source.name.lowercase())
+            tags = mapOf("subsystem" to "stock_media", "source" to item.source.name.lowercase()),
         )
         return DownloadOutcome.NetworkError
     }
@@ -361,8 +361,8 @@ object StockMediaClient {
             tags = mapOf(
                 "subsystem" to "stock_media",
                 "source" to source.name.lowercase(),
-                "media_type" to mediaType.name.lowercase()
-            )
+                "media_type" to mediaType.name.lowercase(),
+            ),
         )
         return SearchOutcome.NetworkError
     }

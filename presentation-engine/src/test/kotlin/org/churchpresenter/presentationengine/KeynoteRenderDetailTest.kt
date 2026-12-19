@@ -317,7 +317,7 @@ class KeynoteRenderDetailTest {
                     Triple(300L, F.TYPE_TSD_SHAPE, shape(400L, geometry(250f, 450f, 500f, 100f, angle))),
                 ),
                 extra = listOf(Triple(400L, F.TYPE_TSD_SHAPE_STYLE, style(fill = color(1f, 0f, 0f)))),
-            )
+            ),
         )
 
         val (flatW, flatH) = inkExtent(barFrame(null))

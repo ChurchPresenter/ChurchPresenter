@@ -88,7 +88,7 @@ class ScheduleViewModelRemoteTest {
             folderPath = folderPath, folderName = folderName, imageCount = imageCount, imagePath = imagePath,
             filePath = filePath, fileName = fileName, slideCount = slideCount, fileType = fileType,
             mediaUrl = mediaUrl, mediaTitle = mediaTitle, mediaType = mediaType,
-            presetId = presetId, presetLabel = presetLabel, url = url
+            presetId = presetId, presetLabel = presetLabel, url = url,
         )
     }
 
@@ -135,16 +135,16 @@ class ScheduleViewModelRemoteTest {
             dto("h", "announcement"),
             dto("i", "website"),
             dto("j", "scene"),
-            dto("k", "dictionary")
+            dto("k", "dictionary"),
         )
         vm.applyRemoteSchedule(dtos)
 
         assertEquals(
             listOf(
                 "SongItem", "BibleVerseItem", "LabelItem", "PictureItem", "PresentationItem",
-                "MediaItem", "LowerThirdItem", "AnnouncementItem", "WebsiteItem", "SceneItem", "DictionaryItem"
+                "MediaItem", "LowerThirdItem", "AnnouncementItem", "WebsiteItem", "SceneItem", "DictionaryItem",
             ),
-            vm.scheduleItems.map { it::class.simpleName }
+            vm.scheduleItems.map { it::class.simpleName },
         )
         assertEquals(dtos.map { it.id }, vm.scheduleItems.map { it.id }, "mirrored order must match the primary's")
     }
@@ -173,12 +173,12 @@ class ScheduleViewModelRemoteTest {
         vm.applyRemoteSchedule(listOf(
             dto("s1", "song") { title = "Kept" },
             dto("x1", "some_future_type"),
-            dto("s2", "song") { title = "Also Kept" }
+            dto("s2", "song") { title = "Also Kept" },
         ))
         assertEquals(
             listOf("Kept", "Also Kept"),
             vm.scheduleItems.map { (it as ScheduleItem.SongItem).title },
-            "one unknown item from a newer primary must not blank the follower's schedule"
+            "one unknown item from a newer primary must not blank the follower's schedule",
         )
     }
 

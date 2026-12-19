@@ -109,7 +109,7 @@ internal class SongListScope(
                     detectHorizontalDragGestures(onDragEnd = { currentOnDragEnd() }) { _, amount ->
                         currentOnDrag(amount)
                     }
-                }
+                },
         )
     }
 }

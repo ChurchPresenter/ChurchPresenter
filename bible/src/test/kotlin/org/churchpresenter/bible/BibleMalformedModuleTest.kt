@@ -55,8 +55,8 @@ class BibleMalformedModuleTest {
                 19 Psalms 2
                 -----
                 B019C023V001 19 23 1 The LORD is my shepherd.
-                """.trimIndent()
-            )
+                """.trimIndent(),
+            ),
         )
 
         assertNull(b.loadError, "a skipped line is not a failure")
@@ -76,8 +76,8 @@ class BibleMalformedModuleTest {
                 B001C001V001 1 1 1 In the beginning.
                 BxxxCyyyVzzz this line is not a verse
                 B001C001V002 1 1 2 And the earth was without form.
-                """.trimIndent()
-            )
+                """.trimIndent(),
+            ),
         )
 
         assertNull(b.loadError)
@@ -93,8 +93,8 @@ class BibleMalformedModuleTest {
                 ##Title: Headers Only
                 1 Genesis 50
                 -----
-                """.trimIndent()
-            )
+                """.trimIndent(),
+            ),
         )
 
         assertNull(b.loadError, "an empty module is not a broken one")

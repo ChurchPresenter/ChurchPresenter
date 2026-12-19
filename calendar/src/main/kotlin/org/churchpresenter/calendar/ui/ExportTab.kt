@@ -67,7 +67,7 @@ internal fun ExportTab(
     Text(
         text = stringResource(Res.string.calendar_export_note),
         style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize,
-            lineHeight = 16.sp),
+            lineHeight = 16.sp,),
         color = AppTheme.colors.onSurfaceVariant,
     )
     LogoRow(settings.logoPath, onChooseLogo, onRemove = { onChange(settings.copy(logoPath = "")) })
@@ -86,7 +86,7 @@ internal fun ExportTab(
     Text(
         text = stringResource(Res.string.calendar_export_public_note),
         style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize,
-            lineHeight = 16.sp),
+            lineHeight = 16.sp,),
         color = AppTheme.colors.onSurfaceVariant,
     )
     if (sections.isEmpty()) {
@@ -100,7 +100,7 @@ internal fun ExportTab(
                     Modifier
                         .size(12.dp)
                         .clip(AppTheme.shapes.badge)
-                        .background(parseHex(section.colorHex))
+                        .background(parseHex(section.colorHex)),
                 )
                 Switch(
                     checked = settings.isStaffOnly(section.name),

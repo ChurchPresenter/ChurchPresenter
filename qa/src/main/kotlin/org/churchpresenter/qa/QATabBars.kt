@@ -82,14 +82,14 @@ internal fun QATabScope.TopBar() {
     Row(
         modifier = Modifier.fillMaxWidth().padding(start = 12.dp, top = 10.dp, end = 12.dp, bottom = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         // The session controls take the leftover width, so the trailing badges and
         // buttons keep their intrinsic size instead of being squeezed to one glyph.
         Row(
             modifier = Modifier.weight(1f),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             SessionButtons(this@TopBar)
         }
@@ -102,7 +102,7 @@ internal fun QATabScope.TopBar() {
         StatBadge(
             stringResource(Res.string.qa_finished),
             doneCount + deniedCount,
-            AppTheme.colors.secondary
+            AppTheme.colors.secondary,
         )
 
         Spacer(Modifier.width(16.dp))
@@ -123,7 +123,7 @@ private fun RowScope.SessionButtons(tab: QATabScope) = with(tab) {
             color = AppTheme.colors.error,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f, fill = false)
+            modifier = Modifier.weight(1f, fill = false),
         )
     } else if (sessionActive) {
         StandardButton(
@@ -174,7 +174,7 @@ private fun QATabScope.DisplayButtons() {
     }
 
     val votingName = stringResource(
-        if (qaSettings.votingEnabled) Res.string.qa_voting_enabled else Res.string.qa_voting_disabled
+        if (qaSettings.votingEnabled) Res.string.qa_voting_enabled else Res.string.qa_voting_disabled,
     )
     Tooltip(text = votingName) {
         IconToggleButton(
@@ -222,7 +222,7 @@ val filterLabels = listOf(
     stringResource(Res.string.qa_approved),
     stringResource(Res.string.qa_incoming_approved),
     stringResource(Res.string.qa_done),
-    stringResource(Res.string.qa_denied)
+    stringResource(Res.string.qa_denied),
 )
 val filterCounts = listOf(allCount, pendingCount, approvedCount, incomingApprovedCount, doneCount, deniedCount)
 
@@ -230,13 +230,13 @@ val filterCounts = listOf(allCount, pendingCount, approvedCount, incomingApprove
         stringResource(Res.string.qa_sort_newest),
         stringResource(Res.string.qa_sort_oldest),
         stringResource(Res.string.qa_sort_most_votes),
-        stringResource(Res.string.qa_sort_least_votes)
+        stringResource(Res.string.qa_sort_least_votes),
     )
     val filterItemsWithCount = filterLabels.mapIndexed { i, label -> "$label (${filterCounts[i]})" }
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Dropdown(
             entries = filterItemsWithCount.map { MenuEntry.Item(key = it, label = it) },
@@ -278,7 +278,7 @@ internal fun QATabScope.AddQuestionField() {
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         TextField(
             value = addQuestionText,
@@ -316,7 +316,7 @@ internal fun QATabScope.DisplayingBar(displayedQuestion: Question) {
             .fillMaxWidth()
             .background(AppTheme.colors.inverseSurface.copy(alpha = 0.12f))
             .padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             stringResource(Res.string.qa_displaying, displayedQuestion.text.take(DISPLAY_PREVIEW_CHARS)),
@@ -324,7 +324,7 @@ internal fun QATabScope.DisplayingBar(displayedQuestion: Question) {
             color = AppTheme.colors.onSurface,
             modifier = Modifier.weight(1f),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
         )
         StandardButton(
             text = stringResource(Res.string.tooltip_clear_display),
@@ -347,7 +347,7 @@ private fun StatBadge(label: String, count: Int, color: Color) {
         Text(
             text = label,
             style = AppTheme.typography.captionSmall,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }

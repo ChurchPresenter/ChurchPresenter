@@ -91,7 +91,7 @@ internal fun BackgroundControlsColumn(
                 .verticalScroll(scrollState)
                 .padding(start = 13.dp, top = 12.dp, bottom = 14.dp)
                 .padding(end = SettingsScrollbarGutter),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             BackgroundTypeSegments(scope = scope, config = config, onConfigChange = onConfigChange)
             BackgroundSourceSection(
@@ -151,8 +151,8 @@ internal fun BackgroundTypeSegments(
             onConfigChange(
                 config.copy(
                     backgroundType = type,
-                    gradientEnabled = type == Constants.BACKGROUND_GRADIENT
-                )
+                    gradientEnabled = type == Constants.BACKGROUND_GRADIENT,
+                ),
             )
         },
         segmentFor = { type, draw ->
@@ -199,7 +199,7 @@ internal fun BackgroundTypeRow(
                 .sunken(AppTheme.shapes.control, elevationPalette())
                 .padding(2.dp),
             horizontalArrangement = Arrangement.spacedBy(2.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
+            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             options.forEach { type ->
                 segmentFor(type) { enabled ->
@@ -243,7 +243,7 @@ private fun BackgroundSourceSection(
                 pixabayApiKey = settings.stockPhotoSettings.pixabayApiKey,
                 onPixabayApiKeyChange = onPixabayKey,
                 atemSettings = settings.atemSettings,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
         Constants.BACKGROUND_VIDEO -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -255,7 +255,7 @@ private fun BackgroundSourceSection(
                 onPexelsApiKeyChange = onPexelsKey,
                 pixabayApiKey = settings.stockPhotoSettings.pixabayApiKey,
                 onPixabayApiKeyChange = onPixabayKey,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
         Constants.BACKGROUND_CAMERA -> CameraPickerRow(config, onConfigChange = onConfigChange)
@@ -301,7 +301,7 @@ internal fun BackgroundColorPicker(
                 label = "",
                 color = color,
                 onColorChange = onColorChange,
-                modifier = Modifier.width(COLOR_FIELD_WIDTH)
+                modifier = Modifier.width(COLOR_FIELD_WIDTH),
             )
         } else {
             OpacityColorField(
@@ -328,9 +328,9 @@ internal fun BackgroundColorPicker(
                             } else {
                                 AppTheme.colors.outlineVariant
                             },
-                            AppTheme.shapes.chip
+                            AppTheme.shapes.chip,
                         )
-                        .clickable { onColorChange(hex) }
+                        .clickable { onColorChange(hex) },
                 )
             }
         }
@@ -349,7 +349,7 @@ private fun BackgroundGradientSection(config: BackgroundConfig, onConfigChange: 
                 onChange = { hex, alpha ->
                     onConfigChange(config.copy(gradientTopColor = hex, gradientTopOpacity = alpha))
                 },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
             OpacityColorField(
                 label = stringResource(Res.string.bottom),
@@ -358,14 +358,14 @@ private fun BackgroundGradientSection(config: BackgroundConfig, onConfigChange: 
                 onChange = { hex, alpha ->
                     onConfigChange(config.copy(gradientBottomColor = hex, gradientBottomOpacity = alpha))
                 },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
         }
         CaptionedSlider(
             caption = stringResource(Res.string.gradient_position),
             readout = percentReadout(config.gradientPosition),
             value = config.gradientPosition,
-            onValueChange = { onConfigChange(config.copy(gradientPosition = it)) }
+            onValueChange = { onConfigChange(config.copy(gradientPosition = it)) },
         )
     }
 }
@@ -397,21 +397,21 @@ private fun BackgroundLookSliders(config: BackgroundConfig, onConfigChange: (Bac
             caption = stringResource(Res.string.customize_background_opacity),
             readout = percentReadout(config.backgroundOpacity),
             value = config.backgroundOpacity,
-            onValueChange = { onConfigChange(config.copy(backgroundOpacity = it)) }
+            onValueChange = { onConfigChange(config.copy(backgroundOpacity = it)) },
         )
         CaptionedSlider(
             caption = stringResource(Res.string.song_background_dim),
             readout = "${config.dim}%",
             value = config.dim.toFloat(),
             valueRange = 0f..BACKGROUND_DIM_MAX.toFloat(),
-            onValueChange = { onConfigChange(config.copy(dim = it.roundToInt())) }
+            onValueChange = { onConfigChange(config.copy(dim = it.roundToInt())) },
         )
         CaptionedSlider(
             caption = stringResource(Res.string.song_background_blur),
             readout = "${config.blur}${stringResource(Res.string.unit_px)}",
             value = config.blur.toFloat(),
             valueRange = 0f..SONG_BACKGROUND_MAX_BLUR.toFloat(),
-            onValueChange = { onConfigChange(config.copy(blur = it.roundToInt())) }
+            onValueChange = { onConfigChange(config.copy(blur = it.roundToInt())) },
         )
     }
 }
@@ -448,7 +448,7 @@ private val ADJUSTABLE_TYPES = setOf(
     Constants.BACKGROUND_COLOR,
     Constants.BACKGROUND_IMAGE,
     Constants.BACKGROUND_VIDEO,
-    Constants.BACKGROUND_CAMERA
+    Constants.BACKGROUND_CAMERA,
 )
 
 /** Dim is a percentage, like every other percentage in this tab. */

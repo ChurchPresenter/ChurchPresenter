@@ -80,7 +80,7 @@ internal object SwingSettingsActionUi : SettingsActionUi {
             location = null,
             suggestedName = suggestedName,
             title = title,
-            filters = listOf(FileNameExtensionFilter("JSON (*.json)", "json"))
+            filters = listOf(FileNameExtensionFilter("JSON (*.json)", "json")),
         )
 
     override suspend fun chooseOpenPath(title: String): Path? =
@@ -88,7 +88,7 @@ internal object SwingSettingsActionUi : SettingsActionUi {
             path = null,
             filters = listOf(FileNameExtensionFilter("JSON (*.json)", "json")),
             title = title,
-            selectDirectory = false
+            selectDirectory = false,
         )
 
     override fun showMessage(message: String, title: String, kind: SettingsMessageKind) {
@@ -105,7 +105,7 @@ internal object SwingSettingsActionUi : SettingsActionUi {
             SettingsQuestionKind.QUESTION -> JOptionPane.QUESTION_MESSAGE
         }
         return JOptionPane.showConfirmDialog(
-            activeWindow(), message, title, JOptionPane.YES_NO_OPTION, type
+            activeWindow(), message, title, JOptionPane.YES_NO_OPTION, type,
         ) == JOptionPane.YES_OPTION
     }
 

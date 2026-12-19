@@ -65,7 +65,7 @@ private fun Route.qaPublicRoutes(
                             """${server.qaCooldownSeconds},"displayedQuestionId":""" +
                             """"${qa?.displayedQuestion?.id ?: ""}","votingEnabled":${server.qaVotingEnabled},""" +
                             """"sessionName":$sessionName}""",
-                        ContentType.Application.Json
+                        ContentType.Application.Json,
                     )
                 }
 
@@ -96,18 +96,18 @@ private fun Route.qaPublicRoutes(
                         request.name,
                         clientIp,
                         server.qaCooldownSeconds,
-                        deviceId
+                        deviceId,
                     )
                     if (question != null) {
                         call.respondText(
                             json.encodeToString(QuestionDto.serializer(), question.toDto()),
-                            ContentType.Application.Json
+                            ContentType.Application.Json,
                         )
                     } else {
                         if (qa.isRateLimited(clientIp, server.qaCooldownSeconds)) {
                             call.respond(
                                 HttpStatusCode.TooManyRequests,
-                                """{"error":"Too many questions. Please wait a moment."}"""
+                                """{"error":"Too many questions. Please wait a moment."}""",
                             )
                         } else {
                             call.respond(HttpStatusCode.Forbidden, """{"error":"submission failed"}""")
@@ -222,7 +222,7 @@ private fun Route.qaModerationRoutes(
                     val dtos = filtered.map { it.toDto() }
                     call.respondText(
                         json.encodeToString(ListSerializer(QuestionDto.serializer()), dtos),
-                        ContentType.Application.Json
+                        ContentType.Application.Json,
                     )
                 }
 
@@ -239,7 +239,7 @@ private fun Route.qaModerationRoutes(
                         action = "approve",
                         questionId = id,
                         text = question?.text ?: "",
-                        clientId = clientId
+                        clientId = clientId,
                     )
                     if (!server.awaitQaAdminDecision(pending)) {
                         call.respond(HttpStatusCode.Forbidden, """{"error":"denied by operator"}""")
@@ -281,7 +281,7 @@ private fun Route.qaQuestionEditRoutes(
                         action = "edit",
                         questionId = id,
                         text = request.text,
-                        clientId = clientId
+                        clientId = clientId,
                     )
                     val allowed = server.awaitQaAdminDecision(pending)
                     if (!allowed) {
@@ -310,7 +310,7 @@ private fun Route.qaQuestionEditRoutes(
                         action = "deny",
                         questionId = id,
                         text = question?.text ?: "",
-                        clientId = clientId
+                        clientId = clientId,
                     )
                     if (!server.awaitQaAdminDecision(pending)) {
                         call.respond(HttpStatusCode.Forbidden, """{"error":"denied by operator"}""")
@@ -345,7 +345,7 @@ private fun Route.qaQuestionStateRoutes(
                         action = "done",
                         questionId = id,
                         text = question?.text ?: "",
-                        clientId = clientId
+                        clientId = clientId,
                     )
                     if (!server.awaitQaAdminDecision(pending)) {
                         call.respond(HttpStatusCode.Forbidden, """{"error":"denied by operator"}""")
@@ -374,7 +374,7 @@ private fun Route.qaQuestionStateRoutes(
                         action = "display",
                         questionId = id,
                         text = question?.text ?: "",
-                        clientId = clientId
+                        clientId = clientId,
                     )
                     if (!server.awaitQaAdminDecision(pending)) {
                         call.respond(HttpStatusCode.Forbidden, """{"error":"denied by operator"}""")
@@ -410,7 +410,7 @@ private fun Route.qaQuestionDeleteRoutes(
                         action = "delete",
                         questionId = id,
                         text = question?.text ?: "",
-                        clientId = clientId
+                        clientId = clientId,
                     )
                     val allowed = server.awaitQaAdminDecision(pending)
                     if (!allowed) {
@@ -452,7 +452,7 @@ private fun Route.qaAdminActionRoutes(
                     val pending = CompanionServer.PendingQAAdminRequest(
                         action = "add",
                         text = request.text,
-                        clientId = clientId
+                        clientId = clientId,
                     )
                     val allowed = server.awaitQaAdminDecision(pending)
                     if (!allowed) {
@@ -463,7 +463,7 @@ private fun Route.qaAdminActionRoutes(
                     if (question != null) {
                         call.respondText(
                             json.encodeToString(QuestionDto.serializer(), question.toDto()),
-                            ContentType.Application.Json
+                            ContentType.Application.Json,
                         )
                     } else {
                         call.respond(HttpStatusCode.BadRequest, """{"error":"failed to add question"}""")

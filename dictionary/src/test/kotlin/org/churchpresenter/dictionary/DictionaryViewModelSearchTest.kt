@@ -80,7 +80,7 @@ class DictionaryViewModelSearchTest {
         assertEquals(
             listOf("H430", "H7225", "G26", "G5485"),
             d.entries.map { it.number },
-            "the list must read H1…H8674 then G1…G5624, not file order"
+            "the list must read H1…H8674 then G1…G5624, not file order",
         )
     }
 
@@ -366,7 +366,7 @@ class DictionaryViewModelSearchTest {
         val d = DictionaryViewModel(DictionaryFixture.files()).also { created.add(it) }
         assertTrue(
             d.entryAvailableBooks.isEmpty(),
-            "a book list built before the data lands would be empty and look like there is nothing to filter by"
+            "a book list built before the data lands would be empty and look like there is nothing to filter by",
         )
     }
 

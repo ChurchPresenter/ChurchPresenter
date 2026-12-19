@@ -96,7 +96,7 @@ internal fun EditSongEditorColumn(
             onValueChange = { state.setPaneValue(it) },
             onPasteChordSheet = { sheet ->
                 state.setPaneValue(
-                    insertSnippet(state.paneValue, ChordSheetImporter.convert(sheet), ownLine = false)
+                    insertSnippet(state.paneValue, ChordSheetImporter.convert(sheet), ownLine = false),
                 )
             },
             modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 14.dp)

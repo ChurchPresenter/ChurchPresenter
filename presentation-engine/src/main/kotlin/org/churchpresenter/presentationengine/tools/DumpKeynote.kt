@@ -81,7 +81,7 @@ private class KeynoteDump(private val index: ObjectIndex, private val out: Print
         val skipped = node.bool(KnFields.SLIDE_NODE_IS_SKIPPED) == true
         out.println(
             "${"  ".repeat(depth)}node $nodeId fields=${node.fieldNumbers().sorted()} " +
-                "slide=$slideRef (type ${slideRef?.let { index.typeOf(it) }}) skipped=$skipped"
+                "slide=$slideRef (type ${slideRef?.let { index.typeOf(it) }}) skipped=$skipped",
         )
         slideRef?.let { index.message(it) }?.let { dumpSlide(it, "  ".repeat(depth)) }
         refs(node, KnFields.SLIDE_NODE_CHILDREN).forEach { dumpNode(it, depth + 1) }
@@ -181,7 +181,7 @@ private class KeynoteDump(private val index: ObjectIndex, private val out: Print
                 "type=${transitionAnim.string(KnFields.ANIM_ATTRS_TYPE)} " +
                 "effect=${transitionAnim.string(KnFields.ANIM_ATTRS_EFFECT)} " +
                 "dur=${transitionAnim.double(KnFields.ANIM_ATTRS_DURATION)} " +
-                "dir=${transitionAnim.varint(KnFields.ANIM_ATTRS_DIRECTION)}"
+                "dir=${transitionAnim.varint(KnFields.ANIM_ATTRS_DIRECTION)}",
         )
     }
 

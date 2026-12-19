@@ -100,7 +100,7 @@ internal fun LowerThirdTabScope.LowerThirdTitleBar(previewOutput: PreviewOutput)
             .padding(horizontal = 16.dp, vertical = 5.dp),
         itemVerticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
@@ -114,13 +114,13 @@ internal fun LowerThirdTabScope.LowerThirdTitleBar(previewOutput: PreviewOutput)
                     AppTheme.colors.onSurface.copy(alpha = 0.4f)
                 },
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
             )
             if (arMismatch != null) {
                 Text(
                     text = arMismatch,
                     style = AppTheme.typography.captionSmall,
-                    color = AppTheme.colors.error
+                    color = AppTheme.colors.error,
                 )
         }
         }
@@ -197,7 +197,7 @@ private fun LowerThirdTabScope.LowerThirdQuickUploadButtons(unreachableTooltip: 
                 startAtemUpload(
                     atemVariant(isClip = false, useDetectedFps = false),
                     stillSlot,
-                    closeDialogOnSuccess = false
+                    closeDialogOnSuccess = false,
                 )
             },
             hierarchy = ButtonHierarchy.Secondary,

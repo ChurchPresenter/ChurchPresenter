@@ -62,7 +62,7 @@ class MalformedLottieInputTest {
     fun `a font no text layer uses yields no chars`() {
         assertNull(
             GlyphExtractor.buildCharsArray(listOf(textLayer("Other", "x")),
-            listOf(font("Sans", "Verdana", "Bold"))),
+            listOf(font("Sans", "Verdana", "Bold")),),
         )
     }
 

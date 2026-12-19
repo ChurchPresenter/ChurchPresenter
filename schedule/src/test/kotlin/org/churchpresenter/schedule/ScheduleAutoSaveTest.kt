@@ -268,7 +268,7 @@ class ScheduleAutoSaveTest {
         // Older builds wrote an unencrypted bare JSON array with no notes map. Those files can still
         // be sitting on disk after an in-place upgrade, so both fallbacks have to hold.
         val legacy = listOf<ScheduleItem>(
-            ScheduleItem.SongItem(id = "legacy-1", songNumber = 1, title = "Old Format", songbook = "Hymnal")
+            ScheduleItem.SongItem(id = "legacy-1", songNumber = 1, title = "Old Format", songbook = "Hymnal"),
         )
         autoSaveFile.parentFile.mkdirs()
         autoSaveFile.writeText(Json.encodeToString(ListSerializer(ScheduleItem.serializer()), legacy))

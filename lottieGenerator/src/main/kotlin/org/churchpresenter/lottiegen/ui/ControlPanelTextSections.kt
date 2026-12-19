@@ -114,7 +114,7 @@ private fun TextShapingRow(viewModel: LottieGenState) {
         modifier = Modifier.fillMaxWidth(),
     )
     Text(Strings.textShapingHint, fontSize = AppTheme.typography.overline.fontSize, lineHeight = 14.sp,
-        color = Tokens.UnitText)
+        color = Tokens.UnitText,)
 }
 
 /** The family, the base size, and the two line sizes. */
@@ -315,7 +315,7 @@ internal fun ColorsSection(viewModel: LottieGenState) {
             Row(
                 modifier = Modifier.fillMaxWidth().rowClick { viewModel.loadColorTheme(i) },
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
                     theme.name,

@@ -71,7 +71,7 @@ private fun defaultBezelColor(): Color = Color(
         DARK_THEME_BEZEL_COLOR
     } else {
         LIGHT_THEME_BEZEL_COLOR
-    }
+    },
 )
 
 /**
@@ -102,7 +102,7 @@ fun TvScreenBox(
     // outermost node — a weight buried on an inner child has no effect on the caller's layout.
     Column(
         modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
             modifier = Modifier
@@ -112,7 +112,7 @@ fun TvScreenBox(
                 .then(if (screenAspectRatio == null) Modifier.weight(1f) else Modifier)
                 .background(bezelColor, AppTheme.shapes.card)
                 .border(1.dp, AppTheme.colors.outline, AppTheme.shapes.card)
-                .padding(BEZEL_PADDING)
+                .padding(BEZEL_PADDING),
         ) {
             Box(
                 modifier = Modifier
@@ -122,25 +122,25 @@ fun TvScreenBox(
                             Modifier.fillMaxHeight()
                         } else {
                             Modifier.aspectRatio(screenAspectRatio)
-                        }
+                        },
                     )
                     .background(screenColor, AppTheme.shapes.tag)
                     .border(1.dp, AppTheme.colors.projector.copy(alpha = 0.4f), AppTheme.shapes.tag),
                 contentAlignment = Alignment.Center,
-                content = content
+                content = content,
             )
         }
         Box(
             modifier = Modifier
                 .width(NECK_WIDTH)
                 .height(NECK_HEIGHT)
-                .background(bezelColor)
+                .background(bezelColor),
         )
         Box(
             modifier = Modifier
                 .width(BASE_WIDTH)
                 .height(BASE_HEIGHT)
-                .background(bezelColor, AppTheme.shapes.badge)
+                .background(bezelColor, AppTheme.shapes.badge),
         )
     }
 }

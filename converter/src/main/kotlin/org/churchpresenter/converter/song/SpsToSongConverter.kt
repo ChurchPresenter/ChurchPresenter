@@ -139,8 +139,8 @@ object SpsToSongConverter {
                             tune = parts[TEXT_COLUMN_TUNE],
                             author = parts[TEXT_COLUMN_AUTHOR],
                             composer = parts[TEXT_COLUMN_COMPOSER],
-                            lyrics = lyrics
-                        )
+                            lyrics = lyrics,
+                        ),
                     )
                 }
             }
@@ -170,7 +170,7 @@ object SpsToSongConverter {
 
             val stmt = c.createStatement()
             val rs = stmt.executeQuery(
-                "SELECT number, title, category, tune, words, music, song_text FROM Songs ORDER BY number"
+                "SELECT number, title, category, tune, words, music, song_text FROM Songs ORDER BY number",
             )
             while (rs.next()) {
                 val songText = rs.getString(COLUMN_SONG_TEXT) ?: ""
@@ -183,8 +183,8 @@ object SpsToSongConverter {
                         tune = (rs.getString(COLUMN_TUNE) ?: "").trim(),
                         author = (rs.getString(COLUMN_AUTHOR) ?: "").trim(),
                         composer = (rs.getString(COLUMN_COMPOSER) ?: "").trim(),
-                        lyrics = lyrics
-                    )
+                        lyrics = lyrics,
+                    ),
                 )
             }
             rs.close()

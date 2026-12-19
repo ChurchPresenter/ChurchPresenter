@@ -41,7 +41,7 @@ class BibleTabTranslationOrderTest {
             app.copy(
                 bibleSettings = app.bibleSettings.copy(
                     translations = fileNames.map { BibleTranslationSettings(fileName = it) },
-                )
+                ),
             )
         }
 

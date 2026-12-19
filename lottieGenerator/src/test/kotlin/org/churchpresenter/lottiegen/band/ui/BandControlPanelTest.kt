@@ -242,7 +242,7 @@ class BandControlPanelTest {
             listOf(t.previewText1, t.previewText2, t.previewText3, t.previewText4),
         )
         assertEquals(listOf("Ref 1", "Ref 2", "Ref 3", "Ref 4"),
-            listOf(t.previewReference1, t.previewReference2, t.previewReference3, t.previewReference4))
+            listOf(t.previewReference1, t.previewReference2, t.previewReference3, t.previewReference4),)
         // Each colour carries its opacity as the hex's last byte: 0x1A is a tenth.
         type(t.previewTextColor, "abcdef1a")
         type(t.previewReferenceColor, "#fedcba1a")

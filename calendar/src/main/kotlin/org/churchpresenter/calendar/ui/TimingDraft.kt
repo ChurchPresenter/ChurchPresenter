@@ -84,7 +84,7 @@ fun timingSummary(draft: TimingDraft): String {
             RowEnd.NEXT -> Res.string.calendar_sum_then_next
             RowEnd.BLANK -> Res.string.calendar_sum_then_blank
             else -> Res.string.calendar_sum_then_hold
-        }
+        },
     )
     return "$starts · $length · $then"
 }

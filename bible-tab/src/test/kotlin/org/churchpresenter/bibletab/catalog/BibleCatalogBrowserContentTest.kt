@@ -164,7 +164,7 @@ class BibleCatalogBrowserContentTest {
         block: ComposeUiTest.(selectSecondTab: ComposeUiTest.() -> Unit) -> Unit,
     ) {
         fun vm(outcome: BibleCatalogOutcome) = BibleCatalogViewModel(
-            FakeSource(outcome, writesInstalledFile = true), dir.absolutePath, dispatcher = Dispatchers.Unconfined
+            FakeSource(outcome, writesInstalledFile = true), dir.absolutePath, dispatcher = Dispatchers.Unconfined,
         ).also { created.add(it) }
 
         val models = listOf(vm(firstTab), vm(secondTab))
@@ -196,7 +196,7 @@ class BibleCatalogBrowserContentTest {
         twoTabDialog(
             firstTab = BibleCatalogOutcome.Success(listOf(module(identifier = "ACV", fileStem = "ENG_ACV"))),
             secondTab = BibleCatalogOutcome.Success(
-                listOf(module(identifier = "SYN", displayName = "Synodal", language = "RUS", fileStem = "RUS_SYN"))
+                listOf(module(identifier = "SYN", displayName = "Synodal", language = "RUS", fileStem = "RUS_SYN")),
             ),
         ) { selectSecondTab ->
             onNodeWithText("0 installed").assertExists()
@@ -346,8 +346,8 @@ class BibleCatalogBrowserContentTest {
                     displayName = "Zefania Sample",
                     fileStem = "ENG_ZEF",
                     sourceId = BibleSourceId.ZEFANIA,
-                ))
-            )
+                )),
+            ),
         )
         val vm1 = BibleCatalogViewModel(
             ebible,
@@ -435,13 +435,13 @@ class BibleCatalogBrowserContentTest {
         listOf(
             module(
                 identifier = "ACV", displayName = "A Conservative Version",
-                language = "ENG", languageName = "English", fileStem = "ENG_ACV"
+                language = "ENG", languageName = "English", fileStem = "ENG_ACV",
             ),
             module(
                 identifier = "RVA", displayName = "Reina Valera",
-                language = "SPA", languageName = "Spanish", fileStem = "SPA_RVA"
+                language = "SPA", languageName = "Spanish", fileStem = "SPA_RVA",
             ),
-        )
+        ),
     )
 
     @Test
@@ -542,9 +542,9 @@ class BibleCatalogBrowserContentTest {
             listOf(
                 module(
                     identifier = "SYN", displayName = "Synodal", language = "RUS",
-                    languageName = "Russian", languageNativeName = "русский", fileStem = "RUS_SYN"
-                )
-            )
+                    languageName = "Russian", languageNativeName = "русский", fileStem = "RUS_SYN",
+                ),
+            ),
         ),
     ) { _, _ ->
         openLanguageMenu()
@@ -559,9 +559,9 @@ class BibleCatalogBrowserContentTest {
                 module(
                     identifier = "ZAM", displayName = "Zamenhof", language = "EPO",
                     // Differing only in case still counts as the same name.
-                    languageName = "Esperanto", languageNativeName = "esperanto", fileStem = "EPO_ZAM"
-                )
-            )
+                    languageName = "Esperanto", languageNativeName = "esperanto", fileStem = "EPO_ZAM",
+                ),
+            ),
         ),
     ) { _, _ ->
         openLanguageMenu()
@@ -575,13 +575,13 @@ class BibleCatalogBrowserContentTest {
             listOf(
                 module(
                     identifier = "ACV", displayName = "A Conservative Version", language = "ENG",
-                    languageName = "English", fileStem = "ENG_ACV"
+                    languageName = "English", fileStem = "ENG_ACV",
                 ),
                 module(
                     identifier = "SYN", displayName = "Synodal", language = "RUS",
-                    languageName = "Russian", languageNativeName = "русский", fileStem = "RUS_SYN"
+                    languageName = "Russian", languageNativeName = "русский", fileStem = "RUS_SYN",
                 ),
-            )
+            ),
         ),
     ) { _, _ ->
         openLanguageMenu().performTextInput("рус")
@@ -600,7 +600,7 @@ class BibleCatalogBrowserContentTest {
                 language = "CZE",
                 languageName = "",
                 fileStem = "CZE_CSP",
-            ))
+            )),
         ),
     ) { _, _ ->
         onNodeWithText("All languages").performClick()
@@ -619,7 +619,7 @@ class BibleCatalogBrowserContentTest {
         // appears twice: once in the list row, once in the dialog's metadata field.
         onAllNodes(hasText("Public Domain")).assertCountEquals(2)
         onNodeWithText(
-            "eBible.org lists this translation as redistributable and publishes the copyright shown above."
+            "eBible.org lists this translation as redistributable and publishes the copyright shown above.",
         ).assertExists()
     }
 
@@ -634,7 +634,7 @@ class BibleCatalogBrowserContentTest {
     @Test
     fun `the licence dialog explains that the Holy Bible XML archive has not checked its copyrights`() = dialog(
         catalogOutcome = BibleCatalogOutcome.Success(
-            listOf(module(sourceId = BibleSourceId.BEBLIA, copyright = "Public Domain"))
+            listOf(module(sourceId = BibleSourceId.BEBLIA, copyright = "Public Domain")),
         ),
     ) { _, _ ->
         onNodeWithText("Download").performClick()
@@ -650,7 +650,7 @@ class BibleCatalogBrowserContentTest {
         // Mizo: real verse text, but no book-name table in the app, and the archive's files name
         // books by number alone.
         catalogOutcome = BibleCatalogOutcome.Success(
-            listOf(module(sourceId = BibleSourceId.BEBLIA, language = "LUS", languageName = "Lushai"))
+            listOf(module(sourceId = BibleSourceId.BEBLIA, language = "LUS", languageName = "Lushai")),
         ),
     ) { _, _ ->
         onNodeWithText("Download").performClick()
@@ -660,7 +660,7 @@ class BibleCatalogBrowserContentTest {
     @Test
     fun `a translation in a language the app has book names for gets no such warning`() = dialog(
         catalogOutcome = BibleCatalogOutcome.Success(
-            listOf(module(sourceId = BibleSourceId.BEBLIA, language = "ENG"))
+            listOf(module(sourceId = BibleSourceId.BEBLIA, language = "ENG")),
         ),
     ) { _, _ ->
         onNodeWithText("Download").performClick()
@@ -670,7 +670,7 @@ class BibleCatalogBrowserContentTest {
     @Test
     fun `the warning is only about that archive, not about every source`() = dialog(
         catalogOutcome = BibleCatalogOutcome.Success(
-            listOf(module(sourceId = BibleSourceId.ZEFANIA, language = "LUS"))
+            listOf(module(sourceId = BibleSourceId.ZEFANIA, language = "LUS")),
         ),
     ) { _, _ ->
         onNodeWithText("Download").performClick()
@@ -680,7 +680,7 @@ class BibleCatalogBrowserContentTest {
     @Test
     fun `a third archive gets its own tab, listing its own translations`() {
         fun vm(outcome: BibleCatalogOutcome) = BibleCatalogViewModel(
-            FakeSource(outcome, writesInstalledFile = true), dir.absolutePath, dispatcher = Dispatchers.Unconfined
+            FakeSource(outcome, writesInstalledFile = true), dir.absolutePath, dispatcher = Dispatchers.Unconfined,
         ).also { created.add(it) }
 
         val models = listOf(

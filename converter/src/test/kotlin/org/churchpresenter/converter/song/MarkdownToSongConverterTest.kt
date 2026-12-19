@@ -44,7 +44,7 @@ class MarkdownToSongConverterTest {
             Chorus
             How sweet the sound
             """.trimIndent(),
-            "amazing.md"
+            "amazing.md",
         )
         val song = songs.single()
         assertTrue(song.sections.isNotEmpty(), "sections were detected")
@@ -70,7 +70,7 @@ class MarkdownToSongConverterTest {
             Припев
             Припевная строка
             """.trimIndent(),
-            "song.md"
+            "song.md",
         ).single()
         assertEquals(2, song.sections.size, "each label starts a section: ${song.sections.map { it.label }}")
         // Compared whole-line, not by `contains` — "Припевная строка" has "Припев" as a prefix,
@@ -78,7 +78,7 @@ class MarkdownToSongConverterTest {
         assertEquals(
             listOf("Первая строка", "Припевная строка"),
             song.sections.flatMap { it.lines }.filter { it.isNotBlank() },
-            "the labels are consumed, leaving only lyrics"
+            "the labels are consumed, leaving only lyrics",
         )
     }
 
@@ -95,13 +95,13 @@ class MarkdownToSongConverterTest {
             Куплет 1
             Первая строка
             """.trimIndent(),
-            "song.md"
+            "song.md",
         ).single()
         assertEquals("Иван Иванов", song.author)
         assertEquals("Народная", song.composer)
         assertTrue(
             song.sections.flatMap { it.lines }.none { it.contains("Иван Иванов") },
-            "metadata does not fall through into the lyrics"
+            "metadata does not fall through into the lyrics",
         )
     }
 
@@ -109,11 +109,11 @@ class MarkdownToSongConverterTest {
     fun `a markdown-styled label is recognised without its markup`() {
         val song = MarkdownToSongConverter.parseMarkdown(
             "# T\n\n## **Chorus**\nA line of the chorus\n",
-            "t.md"
+            "t.md",
         ).single()
         assertTrue(
             song.sections.flatMap { it.lines }.none { it.contains("**") },
-            "heading and bold markers are consumed with the label"
+            "heading and bold markers are consumed with the label",
         )
     }
 
@@ -130,14 +130,14 @@ class MarkdownToSongConverterTest {
             Verse 1
             Amazing grace
             """.trimIndent(),
-            "hymn.md"
+            "hymn.md",
         ).single()
         assertEquals("John Newton", song.author)
         assertEquals("Traditional", song.composer)
         assertEquals("Public Domain", song.copyright)
         assertTrue(
             song.sections.flatMap { it.lines }.none { it.contains("John Newton") },
-            "metadata does not leak into the lyrics"
+            "metadata does not leak into the lyrics",
         )
     }
 
@@ -160,7 +160,7 @@ class MarkdownToSongConverterTest {
     @Test
     fun `built content carries the title under a Primary header`() {
         val content = MarkdownToSongConverter.buildSongContent(
-            ParsedSong(title = "Amazing Grace", sections = listOf(SongSection("Verse 1", listOf("Line one"))))
+            ParsedSong(title = "Amazing Grace", sections = listOf(SongSection("Verse 1", listOf("Line one")))),
         )
         assertTrue(content.contains("[Primary]"))
         assertTrue(content.contains("title: Amazing Grace"))
@@ -198,7 +198,7 @@ class MarkdownToSongConverterTest {
     @Test
     fun `a song with no translation is written without a Secondary half`() {
         val content = MarkdownToSongConverter.buildSongContent(
-            ParsedSong(title = "T", sections = listOf(SongSection("Verse 1", listOf("Line"))))
+            ParsedSong(title = "T", sections = listOf(SongSection("Verse 1", listOf("Line")))),
         )
         assertTrue(!content.contains("[Secondary]"), "one language, one half")
     }
@@ -210,7 +210,7 @@ class MarkdownToSongConverterTest {
                 title = "Amazing Grace",
                 sections = listOf(SongSection("Verse 1", listOf("Amazing grace"))),
                 secondarySections = listOf(SongSection("Verse 1", listOf("О благодать"))),
-            )
+            ),
         )
         assertTrue(content.indexOf("[Primary]") < content.indexOf("[Secondary]"))
         assertTrue(content.indexOf("Amazing grace") < content.indexOf("[Secondary]"))
@@ -231,7 +231,7 @@ class MarkdownToSongConverterTest {
                     SongSection("Verse 1", emptyList()),
                     SongSection("Verse 2", listOf("dos")),
                 ),
-            )
+            ),
         )
         val secondHalf = content.substringAfter("[Secondary]")
         assertTrue(secondHalf.indexOf("[Verse 1]") < secondHalf.indexOf("[Verse 2]"), "both headers, in order")
@@ -246,7 +246,7 @@ class MarkdownToSongConverterTest {
                 title = "T",
                 sections = listOf(SongSection("Verse 1", listOf("one"))),
                 secondarySections = listOf(SongSection("Verse 1", emptyList())),
-            )
+            ),
         )
         assertTrue(!content.contains("[Secondary]"))
     }
@@ -256,7 +256,7 @@ class MarkdownToSongConverterTest {
     @Test
     fun `converting one song writes one file named after its title`() {
         val result = MarkdownToSongConverter.convert(
-            "# Amazing Grace\n\nVerse 1\nAmazing grace\n", "src.md", temp
+            "# Amazing Grace\n\nVerse 1\nAmazing grace\n", "src.md", temp,
         )
         assertEquals(1, result.songsCreated)
         assertTrue(result.errors.isEmpty(), "no errors: ${result.errors}")
@@ -288,13 +288,13 @@ class MarkdownToSongConverterTest {
         // Titles come from arbitrary user documents, so a "/" or ".." in one must not steer the
         // write anywhere but the chosen folder.
         val result = MarkdownToSongConverter.convert(
-            "# ../../evil: name?\n\nVerse 1\nWords\n", "s.md", temp
+            "# ../../evil: name?\n\nVerse 1\nWords\n", "s.md", temp,
         )
         val file = result.outputFiles.single()
         assertEquals(
             temp.canonicalPath,
             file.canonicalFile.parentFile.path,
-            "the file lands directly in the output directory, was ${file.canonicalPath}"
+            "the file lands directly in the output directory, was ${file.canonicalPath}",
         )
         assertTrue(!file.name.contains('/') && !file.name.contains('\\'))
     }

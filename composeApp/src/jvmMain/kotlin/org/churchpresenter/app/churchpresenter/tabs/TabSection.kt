@@ -66,7 +66,7 @@ fun TabSection(
                     onClick = { onTabSelected.invoke(index) },
                     modifier = Modifier.guideTarget(GuideTargets.mainTab(tab)),
                     textStyle = AppTheme.typography.subtitle.copy(
-                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
+                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                     ),
                     color = if (selected) {
                         AppTheme.colors.onSurface

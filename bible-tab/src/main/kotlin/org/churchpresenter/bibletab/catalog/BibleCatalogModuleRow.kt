@@ -75,7 +75,7 @@ internal fun ModuleRow(
         } else {
             Color.Transparent
         },
-        label = "bibleCatalogRowHover"
+        label = "bibleCatalogRowHover",
     )
 
     Row(
@@ -84,7 +84,7 @@ internal fun ModuleRow(
             .hoverable(interactionSource)
             .background(rowBackground, AppTheme.shapes.chip)
             .padding(horizontal = 8.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         ModuleAvatar(module)
         Spacer(Modifier.width(12.dp))
@@ -97,7 +97,7 @@ internal fun ModuleRow(
                     color = AppTheme.colors.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false)
+                    modifier = Modifier.weight(1f, fill = false),
                 )
                 if (isInstalled) {
                     Spacer(Modifier.width(8.dp))
@@ -109,7 +109,7 @@ internal fun ModuleRow(
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
             )
             if (module.copyright.isNotBlank()) {
                 Text(
@@ -117,7 +117,7 @@ internal fun ModuleRow(
                     style = AppTheme.typography.captionSmall,
                     color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
@@ -135,11 +135,11 @@ private fun InstalledBadge() {
     Panel(
         shape = AppTheme.shapes.xs,
         color = AppTheme.colors.inverseSurface,
-        contentColor = AppTheme.colors.inverseOnSurface
+        contentColor = AppTheme.colors.inverseOnSurface,
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
         ) {
             Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(11.dp))
             Spacer(Modifier.width(3.dp))
@@ -147,8 +147,8 @@ private fun InstalledBadge() {
                 text = stringResource(Res.string.bible_catalog_installed),
                 style = AppTheme.typography.captionSmall.copy(
                     fontSize = AppTheme.typography.micro.fontSize,
-                    fontWeight = FontWeight.Bold
-                )
+                    fontWeight = FontWeight.Bold,
+                ),
             )
         }
     }
@@ -170,7 +170,7 @@ private fun ModuleRowAction(
                 text = stringResource(phaseStringRes(phase)),
                 style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
-                maxLines = 1
+                maxLines = 1,
             )
             Spacer(Modifier.height(4.dp))
             LinearProgress(progress = progress, modifier = Modifier.fillMaxWidth())
@@ -204,31 +204,31 @@ internal fun ModuleAvatar(module: BibleModule) {
             Testament.NEW -> Res.string.bible_catalog_testament_new
             Testament.OLD -> Res.string.bible_catalog_testament_old
             Testament.FULL -> Res.string.bible_catalog_testament_full
-        }
+        },
     )
     Panel(
         modifier = Modifier.size(44.dp),
         shape = AppTheme.shapes.m,
         color = container,
-        contentColor = content
+        contentColor = content,
     ) {
         Column(
             modifier = Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+            verticalArrangement = Arrangement.Center,
         ) {
             Text(
                 text = module.identifier.take(BADGE_CHARS).uppercase(),
                 style = AppTheme.typography.captionSmall.copy(fontSize = AppTheme.typography.overline.fontSize,
-                    fontWeight = FontWeight.Bold),
+                    fontWeight = FontWeight.Bold,),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = testamentLabel,
                 style = AppTheme.typography.captionSmall.copy(fontSize = AppTheme.typography.micro.fontSize,
-                    fontWeight = FontWeight.Bold),
-                maxLines = 1
+                    fontWeight = FontWeight.Bold,),
+                maxLines = 1,
             )
         }
     }

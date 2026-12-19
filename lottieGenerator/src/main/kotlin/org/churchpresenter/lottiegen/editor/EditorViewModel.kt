@@ -45,7 +45,7 @@ class EditorViewModel(
         private set
 
     override var testConfig by mutableStateOf(
-        LottieGenConfig(nameText = "John Smith", infoText = "Worship Leader")
+        LottieGenConfig(nameText = "John Smith", infoText = "Worship Leader"),
     )
         private set
 
@@ -211,7 +211,7 @@ class EditorViewModel(
                                     val cfg = testConfig.copy(
                                         align = align,
                                         logoEnabled = logo && testConfig.logoData != null,
-                                        bgEnabled = bg
+                                        bgEnabled = bg,
                                     )
                                     val lottieJson = LottieGenerator.generate(cfg, SpecStyleGenerator(spec))
                                     add(MatrixCell(align, logo, bg, lottieJson.toString()))
@@ -323,7 +323,7 @@ class EditorViewModel(
             BundledTemplate("/styles/demo_flame.json", labelKey = "editor_new_from_flame"),
             BundledTemplate("/styles/demo_crown.json", labelKey = "editor_new_from_crown"),
             BundledTemplate("/styles/demo_staff.json", labelKey = "editor_new_from_staff"),
-            BundledTemplate("/styles/demo_chalice.json", labelKey = "editor_new_from_chalice")
+            BundledTemplate("/styles/demo_chalice.json", labelKey = "editor_new_from_chalice"),
         )
     }
 }

@@ -44,8 +44,8 @@ class KeynoteParagraphBuildTest {
         paragraphs = listOf(
             KnParagraph("First", null, 20.0, false, false, Color.BLACK, 0),
             KnParagraph("Second", null, 20.0, false, false, Color.BLACK, 0),
-            KnParagraph("Third", null, 20.0, false, false, Color.BLACK, 0)
-        )
+            KnParagraph("Third", null, 20.0, false, false, Color.BLACK, 0),
+        ),
     )
 
     // ── KeynoteBuildMapper: delivery detection + interval synthesis ───────────
@@ -82,19 +82,19 @@ class KeynoteParagraphBuildTest {
             tempDir,
             listOf(
                 Triple(buildId, KnFields.TYPE_KN_BUILD, buildPayload),
-                Triple(chunkId, KnFields.TYPE_KN_BUILD_CHUNK, chunkPayload)
-            )
+                Triple(chunkId, KnFields.TYPE_KN_BUILD_CHUNK, chunkPayload),
+            ),
         )
         val index = assertNotNull(ObjectIndex.load(dir))
 
         val slidePayload = ProtoWriter().apply {
             bytesField(
                 KnFields.SLIDE_BUILDS,
-                ProtoWriter().apply { varintField(KnFields.REFERENCE_IDENTIFIER, buildId) }.toByteArray()
+                ProtoWriter().apply { varintField(KnFields.REFERENCE_IDENTIFIER, buildId) }.toByteArray(),
             )
             bytesField(
                 KnFields.SLIDE_BUILD_CHUNKS,
-                ProtoWriter().apply { varintField(KnFields.REFERENCE_IDENTIFIER, chunkId) }.toByteArray()
+                ProtoWriter().apply { varintField(KnFields.REFERENCE_IDENTIFIER, chunkId) }.toByteArray(),
             )
         }.toByteArray()
         val slideMessage = assertNotNull(IwaMessage.parse(slidePayload))
@@ -114,7 +114,7 @@ class KeynoteParagraphBuildTest {
             assertEquals(
                 KeynoteBuildMapper.paragraphLayerIdFor(drawableId, i),
                 step.intervals[0].layerId,
-                "step $i should target paragraph $i's layer"
+                "step $i should target paragraph $i's layer",
             )
         }
     }
@@ -149,18 +149,18 @@ class KeynoteParagraphBuildTest {
             tempDir,
             listOf(
                 Triple(buildId, KnFields.TYPE_KN_BUILD, buildPayload),
-                Triple(chunkId, KnFields.TYPE_KN_BUILD_CHUNK, chunkPayload)
-            )
+                Triple(chunkId, KnFields.TYPE_KN_BUILD_CHUNK, chunkPayload),
+            ),
         )
         val index = assertNotNull(ObjectIndex.load(dir))
         val slidePayload = ProtoWriter().apply {
             bytesField(
                 KnFields.SLIDE_BUILDS,
-                ProtoWriter().apply { varintField(KnFields.REFERENCE_IDENTIFIER, buildId) }.toByteArray()
+                ProtoWriter().apply { varintField(KnFields.REFERENCE_IDENTIFIER, buildId) }.toByteArray(),
             )
             bytesField(
                 KnFields.SLIDE_BUILD_CHUNKS,
-                ProtoWriter().apply { varintField(KnFields.REFERENCE_IDENTIFIER, chunkId) }.toByteArray()
+                ProtoWriter().apply { varintField(KnFields.REFERENCE_IDENTIFIER, chunkId) }.toByteArray(),
             )
         }.toByteArray()
         val slideMessage = assertNotNull(IwaMessage.parse(slidePayload))
@@ -192,16 +192,16 @@ class KeynoteParagraphBuildTest {
                                 layerId = KeynoteBuildMapper.paragraphLayerIdFor(drawableId, i),
                                 effect = EffectSpec.Appear(EffectSpec.Role.ENTRANCE),
                                 beginMs = 0,
-                                durMs = 500
-                            )
-                        )
+                                durMs = 500,
+                            ),
+                        ),
                     )
-                }
+                },
             ),
             builtDrawableIds = setOf(drawableId),
             paragraphBuiltDrawableIds = setOf(drawableId),
             transition = null,
-            gateReason = null
+            gateReason = null,
         )
 
         val layers = assertNotNull(KeynoteLayerPlanner.plan(slide, slideWidthPt = 1920.0, slideHeightPt = 1080.0))
@@ -233,16 +233,16 @@ class KeynoteParagraphBuildTest {
                                 layerId = KeynoteBuildMapper.layerIdFor(drawableId),
                                 effect = EffectSpec.Appear(EffectSpec.Role.ENTRANCE),
                                 beginMs = 0,
-                                durMs = 500
-                            )
-                        )
-                    )
-                )
+                                durMs = 500,
+                            ),
+                        ),
+                    ),
+                ),
             ),
             builtDrawableIds = setOf(drawableId),
             paragraphBuiltDrawableIds = emptySet(),
             transition = null,
-            gateReason = null
+            gateReason = null,
         )
 
         val layers = assertNotNull(KeynoteLayerPlanner.plan(slide, slideWidthPt = 1920.0, slideHeightPt = 1080.0))

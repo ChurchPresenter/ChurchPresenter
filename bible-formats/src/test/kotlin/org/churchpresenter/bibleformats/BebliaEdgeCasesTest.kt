@@ -76,13 +76,13 @@ class BebliaEdgeCasesTest {
     @Test
     fun `the copyright and the source are read the same way`() {
         val first = XmlToSpbConverter.parse(
-            bible("rights1.xml", """translation="T" status="Public Domain" link="example.org"""", genesis)
+            bible("rights1.xml", """translation="T" status="Public Domain" link="example.org"""", genesis),
         )
         assertEquals("Public Domain", first.rights)
         assertEquals("example.org", first.source)
 
         val second = XmlToSpbConverter.parse(
-            bible("rights2.xml", """translation="T" info="CC-BY" site="example.net"""", genesis)
+            bible("rights2.xml", """translation="T" info="CC-BY" site="example.net"""", genesis),
         )
         assertEquals("CC-BY", second.rights)
         assertEquals("example.net", second.source)
@@ -91,7 +91,7 @@ class BebliaEdgeCasesTest {
     @Test
     fun `a blank attribute is passed over for the next spelling`() {
         val parsed = XmlToSpbConverter.parse(
-            bible("blank.xml", """translation="  " name="Real Name" status="  " info="CC-BY"""", genesis)
+            bible("blank.xml", """translation="  " name="Real Name" status="  " info="CC-BY"""", genesis),
         )
         assertEquals("Real Name", parsed.name)
         assertEquals("CC-BY", parsed.rights)

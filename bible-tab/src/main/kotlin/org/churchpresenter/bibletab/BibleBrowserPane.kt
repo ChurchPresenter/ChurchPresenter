@@ -285,7 +285,7 @@ private fun VerseCard(
                         }
                     }
                 }
-            }
+            },
         ) {
             BibleVerseColumn(
                 verses = filteredVerses,
@@ -320,7 +320,7 @@ private fun VerseCard(
                     onVerseRightClicked(index)
                     verseContextMenuIndex = index
                     showVerseContextMenu = true
-                }
+                },
             )
 
             VerseContextMenu(
@@ -433,7 +433,7 @@ private fun BookCard(
             items = filteredBooks,
             selectedIndex = filteredBooks.indexOf(books.getOrNull(selectedBookIndex) ?: "").coerceAtLeast(0),
             singleLine = true,
-            onItemSelected = onBookSelected
+            onItemSelected = onBookSelected,
         )
     }
 
@@ -473,7 +473,7 @@ private fun ChapterCard(
             items = filteredChapters,
             selectedIndex = filteredChapters.indexOf(selectedChapter.toString()).coerceAtLeast(0),
             centerText = true,
-            onItemSelected = onChapterSelected
+            onItemSelected = onChapterSelected,
         )
     }
 

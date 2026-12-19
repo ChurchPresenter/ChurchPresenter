@@ -99,7 +99,7 @@ private fun PresentationTabScope.PresentationFileBar(viewModel: PresentationView
             .height(48.dp)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         OpenPresentationButton(viewModel)
         Text(
@@ -109,7 +109,7 @@ private fun PresentationTabScope.PresentationFileBar(viewModel: PresentationView
             color = AppTheme.colors.onSurface.copy(alpha = 0.55f),
             modifier = Modifier.weight(1f),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
         )
         if (viewModel.isLoading) {
             ProgressSpinner(size = ProgressSpinnerSize.Small)
@@ -122,7 +122,7 @@ private fun PresentationTabScope.PresentationFileBar(viewModel: PresentationView
                     viewModel.totalSlides,
                 ),
                 style = AppTheme.typography.captionStrong.copy(fontWeight = FontWeight.SemiBold),
-                color = AppTheme.colors.primary
+                color = AppTheme.colors.primary,
             )
         }
         PresentationOutputButtons(viewModel)
@@ -246,8 +246,8 @@ internal fun PresentationTabScope.goLive(viewModel: PresentationViewModel, prese
                 filePath = f.absolutePath,
                 fileName = f.nameWithoutExtension,
                 slideCount = viewModel.slideFiles.size,
-                fileType = f.extension.lowercase()
-            )
+                fileType = f.extension.lowercase(),
+            ),
         )
     }
 }
@@ -265,12 +265,12 @@ private fun PresentationTabScope.PresentationRecentFiles(viewModel: Presentation
                 .height(40.dp)
                 .padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
                 text = stringResource(Res.string.recent),
                 style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Medium),
-                color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f)
+                color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f),
             )
             Tooltip(text = stringResource(Res.string.clear_recents)) {
                 IconButton(
@@ -284,7 +284,7 @@ private fun PresentationTabScope.PresentationRecentFiles(viewModel: Presentation
             LazyRow(
                 modifier = Modifier.weight(1f),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 lazyItems(recentOrdered) { path ->
                     val isPinned = path in RecentPresentationFiles.pinned
@@ -370,7 +370,7 @@ internal fun PresentationTabScope.openPresentationChooser(viewModel: Presentatio
                 path = Path(appSettings.presentationStorageDirectory),
                 filters = listOf(allFilter, pptFilter, keynoteFilter, pdfFilter),
                 title = presentationFileDialogTitle,
-                selectDirectory = false
+                selectDirectory = false,
             )
             files?.forEach { file ->
                 viewModel.addPresentation(file.toFile())

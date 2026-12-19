@@ -44,7 +44,7 @@ fun ReorderArrowButton(
                     )
                 } else {
                     Modifier
-                }
+                },
             ),
         contentAlignment = Alignment.Center,
     ) {

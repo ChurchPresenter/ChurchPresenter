@@ -40,13 +40,13 @@ data class StageMonitorZoneSizes(
         /** [layout]'s own weights, expressed as percentages. */
         fun of(layout: StageMonitorLayout): StageMonitorZoneSizes = StageMonitorZoneSizes(
             rowHeights = layout.rows.map { it.weight }.asPercentages(),
-            rowCellWidths = layout.rows.map { r -> r.cells.map { it.weight }.asPercentages() }
+            rowCellWidths = layout.rows.map { r -> r.cells.map { it.weight }.asPercentages() },
         )
 
         /** Every row and every cell of [layout] given an equal share. */
         fun evenOver(layout: StageMonitorLayout): StageMonitorZoneSizes = StageMonitorZoneSizes(
             rowHeights = evenShares(layout.rows.size),
-            rowCellWidths = layout.rows.map { evenShares(it.cells.size) }
+            rowCellWidths = layout.rows.map { evenShares(it.cells.size) },
         )
     }
 }

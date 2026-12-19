@@ -91,7 +91,7 @@ fun CCLIReportDialog(
         onCloseRequest = onDismiss,
         state = rememberCenteredDialogState(mainWindowState, 1140.dp, 820.dp),
         title = stringResource(Res.string.ccli_report_title),
-        resizable = true
+        resizable = true,
     ) {
         CCLIReportContent(
             theme = theme,
@@ -220,7 +220,7 @@ fun CCLIReportContent(
                         pendingClear = null
                         clearThenReload { pending.clear(range.fromMs(), range.toMs()) }
                     },
-                    onDismiss = { pendingClear = null }
+                    onDismiss = { pendingClear = null },
                 )
             }
 
@@ -232,7 +232,7 @@ fun CCLIReportContent(
                         statusMessage = null
                         clearThenReload { statisticsManager.clearStatistics() }
                     },
-                    onDismiss = { confirmClearAll = false }
+                    onDismiss = { confirmClearAll = false },
                 )
             }
         }
@@ -295,7 +295,7 @@ private fun ColumnScope.NoEventsMessage() {
             style = AppTheme.typography.body,
             color = AppTheme.colors.onSurfaceVariant,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(32.dp)
+            modifier = Modifier.padding(32.dp),
         )
     }
 }
@@ -319,7 +319,7 @@ private fun ReportFooter(
             } else {
                 AppTheme.colors.error
             },
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
         )
     }
 
@@ -328,7 +328,7 @@ private fun ReportFooter(
     Row(
         modifier = Modifier.fillMaxWidth().background(AppTheme.colors.surface).padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         exports()
 
@@ -367,7 +367,7 @@ private fun ConfirmClearDialog(message: String, onConfirm: () -> Unit, onDismiss
                 onClick = onDismiss,
                 hierarchy = ButtonHierarchy.Tertiary,
             )
-        }
+        },
     )
 }
 

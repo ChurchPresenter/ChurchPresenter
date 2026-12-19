@@ -47,7 +47,7 @@ internal object PptxLayerPlanner {
         val slideBounds = RectPt(
             0.0, 0.0,
             slide.slideShow.pageSize.getWidth(),
-            slide.slideShow.pageSize.getHeight()
+            slide.slideShow.pageSize.getHeight(),
         )
 
         val layers = mutableListOf<LayerSpec>()
@@ -63,8 +63,8 @@ internal object PptxLayerPlanner {
                     id = "band-$z",
                     zIndex = z,
                     boundsPt = slideBounds,
-                    shapeIndexes = band.toList()
-                )
+                    shapeIndexes = band.toList(),
+                ),
             )
             band = mutableListOf()
             z++
@@ -87,8 +87,8 @@ internal object PptxLayerPlanner {
                             shapeIndex = shapeIndex,
                             contentRectPt = RectPt(geometry.x, geometry.y, geometry.width, geometry.height),
                             mediaFile = null,
-                            initiallyVisible = true
-                        )
+                            initiallyVisible = true,
+                        ),
                     )
                 }
                 isParagraphBuilt -> {
@@ -103,8 +103,8 @@ internal object PptxLayerPlanner {
                                 boundsPt = bounds,
                                 shapeIndex = shapeIndex,
                                 paragraphIndex = paragraphIndex,
-                                initiallyVisible = true
-                            )
+                                initiallyVisible = true,
+                            ),
                         )
                     }
                 }
@@ -116,8 +116,8 @@ internal object PptxLayerPlanner {
                             zIndex = z++,
                             boundsPt = paddedBounds(shape),
                             shapeIndex = shapeIndex,
-                            initiallyVisible = true
-                        )
+                            initiallyVisible = true,
+                        ),
                     )
                 }
                 else -> band.add(shapeIndex)
@@ -153,7 +153,7 @@ internal object PptxLayerPlanner {
             x = cx - rotHalfW - pad,
             y = cy - rotHalfH - pad,
             w = (rotHalfW + pad) * 2,
-            h = (rotHalfH + pad) * 2
+            h = (rotHalfH + pad) * 2,
         )
     }
 }

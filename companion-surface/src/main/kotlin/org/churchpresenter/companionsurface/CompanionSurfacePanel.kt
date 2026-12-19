@@ -72,7 +72,7 @@ fun CompanionSurfacePanel(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 val (statusText, statusColor) = when (state.status) {
                     CompanionConnectionStatus.CONNECTING ->
@@ -94,13 +94,13 @@ fun CompanionSurfacePanel(
         if (!hasHost) {
             Box(
                 modifier = if (sizeToContent) Modifier.fillMaxWidth().height(80.dp) else Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Text(
                     stringResource(Res.string.companion_satellite_no_host),
                     style = AppTheme.typography.reading,
                     color = AppTheme.colors.onSurface.copy(alpha = 0.6f),
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
                 )
             }
             return
@@ -120,7 +120,7 @@ fun CompanionSurfacePanel(
                     button = button,
                     dimAlpha = dimAlpha,
                     enabled = state.status == CompanionConnectionStatus.CONNECTED,
-                    onClick = { viewModel.pressButton(slot, button.index) }
+                    onClick = { viewModel.pressButton(slot, button.index) },
                 )
             }
         }
@@ -142,7 +142,7 @@ fun CompanionSurfacePanel(
                         verticalArrangement = Arrangement.spacedBy(gridSpacing),
                         contentPadding = PaddingValues(vertical = verticalContentPadding),
                         userScrollEnabled = false,
-                        content = buttonCells
+                        content = buttonCells,
                     )
                 }
             }
@@ -159,7 +159,7 @@ fun CompanionSurfacePanel(
                     horizontalArrangement = Arrangement.spacedBy(gridSpacing),
                     verticalArrangement = Arrangement.spacedBy(gridSpacing),
                     contentPadding = PaddingValues(vertical = verticalContentPadding),
-                    content = buttonCells
+                    content = buttonCells,
                 )
             }
         }
@@ -181,14 +181,14 @@ private fun CompanionButtonCell(
             .clip(AppTheme.shapes.chip)
             .background(backgroundColor)
             .clickable(enabled = enabled, onClick = onClick),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         val bitmap = button.bitmap
         if (bitmap != null) {
             Image(
                 bitmap = bitmap,
                 contentDescription = button.text,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
             )
         } else if (button.text.isNotBlank()) {
             val textColor = button.textColor?.let { Utils.parseHexColor(it) }
@@ -198,14 +198,14 @@ private fun CompanionButtonCell(
                 style = AppTheme.typography.caption,
                 color = textColor,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(4.dp)
+                modifier = Modifier.padding(4.dp),
             )
         }
         if (dimAlpha > 0f) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(AppTheme.colors.scrim.copy(alpha = dimAlpha))
+                    .background(AppTheme.colors.scrim.copy(alpha = dimAlpha)),
             )
         }
     }

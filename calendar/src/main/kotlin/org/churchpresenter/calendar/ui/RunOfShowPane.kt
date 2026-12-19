@@ -389,7 +389,7 @@ private fun TimingChips(
     if (timing.atEnd != RowEnd.HOLD) {
         RowChip(
             text = stringResource(
-                if (timing.atEnd == RowEnd.NEXT) Res.string.calendar_chip_next else Res.string.calendar_chip_blank
+                if (timing.atEnd == RowEnd.NEXT) Res.string.calendar_chip_next else Res.string.calendar_chip_blank,
             ),
             icon = null,
             tone = if (timing.atEnd == RowEnd.NEXT) scheme.tertiary else scheme.error,
@@ -399,8 +399,8 @@ private fun TimingChips(
     if (timing.followsPrevious && !timing.startsOnItsOwn()) {
         Tooltip(
             stringResource(
-                if (stranded) Res.string.calendar_timing_follows_stranded else Res.string.calendar_timing_follows_hint
-            )
+                if (stranded) Res.string.calendar_timing_follows_stranded else Res.string.calendar_timing_follows_hint,
+            ),
         ) {
             RowChip(
                 text = stringResource(Res.string.calendar_timing_follows),
@@ -491,7 +491,7 @@ private fun DragGrip(reorder: ReorderState, key: Any) {
                         Modifier
                             .size(GRIP_DOT)
                             .clip(CircleShape)
-                            .background(scheme.onSurfaceVariant.copy(alpha = GRIP_ALPHA))
+                            .background(scheme.onSurfaceVariant.copy(alpha = GRIP_ALPHA)),
                     )
                 }
             }
@@ -524,7 +524,7 @@ private fun SectionRow(
             Modifier
                 .size(width = CalendarMetrics.accentBarWidth, height = CalendarMetrics.sectionBarHeight)
                 .clip(AppTheme.shapes.mark)
-                .background(color)
+                .background(color),
         )
         Text(
             text = item.displayText.uppercase(),

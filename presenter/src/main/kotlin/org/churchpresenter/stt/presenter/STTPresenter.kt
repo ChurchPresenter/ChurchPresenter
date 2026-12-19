@@ -187,7 +187,7 @@ private fun STTPresenterContent(
 
     BoxWithConstraints(
         modifier = faded.fillMaxSize().captionMargins(sttSettings),
-        contentAlignment = boxAlignment
+        contentAlignment = boxAlignment,
     ) {
         when {
             interleavedText != null -> CaptionCard(sttSettings, cardBg) {
@@ -415,7 +415,7 @@ private fun captionLook(s: STTSettings, outputRole: String): CaptionColors {
     val sttShadow = Shadow(
         color = shadowColorBase.copy(alpha = shadowAlpha),
         offset = Offset(4f * shadowSizeMul, 4f * shadowSizeMul),
-        blurRadius = 8f * shadowSizeMul
+        blurRadius = 8f * shadowSizeMul,
     )
 
     val lineHeightSp = (s.fontSize * s.lineSpacing / 100f).sp

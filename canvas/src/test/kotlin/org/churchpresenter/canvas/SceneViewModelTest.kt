@@ -168,11 +168,11 @@ class SceneViewModelTest {
         assertEquals(
             original.sources.map { it.withId("") },
             copy.sources.map { it.withId("") },
-            "sources should come along unchanged"
+            "sources should come along unchanged",
         )
         assertTrue(
             copy.sources.none { s -> original.sources.any { it.id == s.id } },
-            "a copied source must not share its id with the original's"
+            "a copied source must not share its id with the original's",
         )
         assertNull(vm.selectedSourceId.value, "the original's selection does not carry into the copy")
         assertEquals(copy.id, vm.currentSceneId.value, "the copy becomes current")

@@ -16,6 +16,6 @@ internal fun OffscreenWebRow(settings: AppSettings, onSettingsChange: ((AppSetti
         checked = settings.projectionSettings.offscreenWebEnabled,
         onCheckedChange = { on ->
             onSettingsChange { s -> s.copy(projectionSettings = s.projectionSettings.copy(offscreenWebEnabled = on)) }
-        }
+        },
     )
 }

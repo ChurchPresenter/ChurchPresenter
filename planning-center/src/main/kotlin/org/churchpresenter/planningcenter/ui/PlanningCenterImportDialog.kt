@@ -92,7 +92,7 @@ private fun PlanningCenterConnectWindow(
                         isConnecting = false
                     }
                 }
-            }
+            },
         )
     }
 }
@@ -205,7 +205,7 @@ fun PlanningCenterImportDialog(
             onAddSongRequested = { pco, prefill ->
                 addSongForItem = pco
                 addSongPrefill = prefill
-            }
+            },
         )
     }
 
@@ -286,14 +286,14 @@ internal fun PlanningCenterConnectDialogContent(
             Column {
                 Text(
                     stringResource(Res.string.planning_center_description),
-                    style = AppTheme.typography.body
+                    style = AppTheme.typography.body,
                 )
                 Spacer(Modifier.height(12.dp))
                 connectionError?.let {
                     Text(
                         stringResource(Res.string.atem_status_error, it),
                         color = AppTheme.colors.error,
-                        style = AppTheme.typography.caption
+                        style = AppTheme.typography.caption,
                     )
                 }
             }
@@ -370,7 +370,7 @@ internal fun PlanningCenterImportDialogContent(
                 Text(
                     stringResource(Res.string.planning_center_import_no_plans),
                     style = AppTheme.typography.body,
-                    color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
+                    color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
                 )
             }
 
@@ -387,7 +387,7 @@ internal fun PlanningCenterImportDialogContent(
                     Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
                     LazyColumn(
                         state = itemsListState,
-                        modifier = Modifier.fillMaxSize().padding(end = 12.dp)
+                        modifier = Modifier.fillMaxSize().padding(end = 12.dp),
                     ) {
                         items(viewModel.planItems) { entry ->
                             PcoPlanItemRow(entry, viewModel, isFetchingArrangement) { pco ->
@@ -401,7 +401,7 @@ internal fun PlanningCenterImportDialogContent(
                     }
                     VerticalScrollbar(
                         modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-                        adapter = rememberScrollbarAdapter(scrollState = itemsListState)
+                        adapter = rememberScrollbarAdapter(scrollState = itemsListState),
                     )
                     }
                 }

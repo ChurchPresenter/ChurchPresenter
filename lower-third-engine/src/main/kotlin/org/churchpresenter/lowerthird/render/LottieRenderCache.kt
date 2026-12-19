@@ -202,7 +202,7 @@ object LottieRenderCache : LottieRenderPolicy by LottieRenderSizes {
         CrashReporter.reportWarning(
             "Failed to prepare lottie render cache for ${file.name}",
             throwable = e,
-            tags = mapOf("subsystem" to "lower_third")
+            tags = mapOf("subsystem" to "lower_third"),
         )
     }
 

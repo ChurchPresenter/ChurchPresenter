@@ -42,7 +42,7 @@ internal fun listCameraDevicesWithDeckLinkListing(
                 path = "decklink://${device.index}",
                 displayName = deckLinkDeviceFormat.format(device.name),
                 isDeckLink = true,
-                deckLinkIndex = device.index
+                deckLinkIndex = device.index,
             ))
         }
     }
@@ -76,7 +76,7 @@ private fun listCameraDevices(): CameraListing {
         facts = listing.facts.copy(
             ffmpegAvailable = isFfmpegAvailable(),
             enumeratedAtMs = System.currentTimeMillis(),
-        )
+        ),
     )
 }
 
@@ -140,7 +140,7 @@ internal fun listLinuxCameras(
                 CameraDevice(
                     name = name,
                     path = "v4l2://${file.absolutePath}",
-                    displayName = "$name (${file.name})"
+                    displayName = "$name (${file.name})",
                 )
             } ?: emptyList()
     } catch (_: Exception) { emptyList() }

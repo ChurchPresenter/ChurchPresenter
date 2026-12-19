@@ -45,7 +45,7 @@ internal object BrowserProcesses {
                 "${System.getenv("LOCALAPPDATA")}\\Microsoft\\Edge\\Application\\msedge.exe",
                 "${System.getenv("ProgramFiles")}\\Google\\Chrome\\Application\\chrome.exe",
                 "${System.getenv("ProgramFiles(x86)")}\\Google\\Chrome\\Application\\chrome.exe",
-                "${System.getenv("LOCALAPPDATA")}\\Google\\Chrome\\Application\\chrome.exe"
+                "${System.getenv("LOCALAPPDATA")}\\Google\\Chrome\\Application\\chrome.exe",
             )
             osName.contains("mac") -> listOf(
                 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -53,7 +53,7 @@ internal object BrowserProcesses {
                 "/Applications/Chromium.app/Contents/MacOS/Chromium",
                 // Homebrew paths
                 "/opt/homebrew/bin/chromium",
-                "/usr/local/bin/chromium"
+                "/usr/local/bin/chromium",
             )
             else -> listOf(
                 "/usr/bin/google-chrome-stable",
@@ -62,7 +62,7 @@ internal object BrowserProcesses {
                 "/usr/bin/chromium",
                 "/snap/bin/chromium",
                 "/usr/bin/microsoft-edge-stable",
-                "/usr/bin/microsoft-edge"
+                "/usr/bin/microsoft-edge",
             )
         }
         val found = candidates.firstOrNull { path ->
@@ -79,7 +79,7 @@ internal object BrowserProcesses {
                         "google-chrome",
                         "chromium-browser",
                         "chromium",
-                        "microsoft-edge-stable"
+                        "microsoft-edge-stable",
                     )
         }
         val whichCmd = if (isWindows) "where" else "which"
@@ -103,7 +103,7 @@ internal object BrowserProcesses {
                 val proc = ProcessBuilder(
                     "wmic", "process", "where",
                     "CommandLine like '%--headless%' and (Name='msedge.exe' or Name='chrome.exe')",
-                    "get", "ProcessId"
+                    "get", "ProcessId",
                 ).redirectErrorStream(true).start()
                 val output = proc.inputStream.bufferedReader().readText()
                 proc.waitFor(WMIC_TIMEOUT_S, java.util.concurrent.TimeUnit.SECONDS)

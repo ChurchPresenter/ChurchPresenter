@@ -76,7 +76,7 @@ class SongFolderWatcher(
                         watchService,
                         StandardWatchEventKinds.ENTRY_CREATE,
                         StandardWatchEventKinds.ENTRY_DELETE,
-                        StandardWatchEventKinds.ENTRY_MODIFY
+                        StandardWatchEventKinds.ENTRY_MODIFY,
                     )
                 } catch (_: Exception) {
                 }
@@ -144,7 +144,7 @@ class SongFolderWatcher(
                     watchService,
                     StandardWatchEventKinds.ENTRY_CREATE,
                     StandardWatchEventKinds.ENTRY_DELETE,
-                    StandardWatchEventKinds.ENTRY_MODIFY
+                    StandardWatchEventKinds.ENTRY_MODIFY,
                 )
             }
         }

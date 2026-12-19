@@ -200,7 +200,7 @@ private fun BuilderHeader(model: MacroBuilderModel, fileChooser: FileChooser) {
                 importFailed = macros == null
                 macros?.let(model::import)
             }
-        })
+        },)
         StandardButton(
             text = stringResource(Res.string.macro_builder_export),
             hierarchy = ButtonHierarchy.Secondary,
@@ -211,7 +211,7 @@ private fun BuilderHeader(model: MacroBuilderModel, fileChooser: FileChooser) {
                 val text = macrosToJson(model.saved())
                 withContext(Dispatchers.IO) { runCatching { file.writeText(text) } }
             }
-        })
+        },)
     }
 }
 

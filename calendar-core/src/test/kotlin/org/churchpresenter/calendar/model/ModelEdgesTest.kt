@@ -331,8 +331,8 @@ class ModelEdgesTest {
                     items = listOf(song("a"), song("a")),
                     planned = mapOf("a" to 300),
                     timing = mapOf("a" to RowTiming(startAt = "10:00")),
-                )
-            )
+                ),
+            ),
         ).withUniqueRowIds()
 
         val fixed = document.services.single()

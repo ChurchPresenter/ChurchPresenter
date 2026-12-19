@@ -56,7 +56,7 @@ private fun CompanionServer.pictureItemFor(dto: RemoteItemDto): ScheduleItem.Pic
         id = dto.id.ifBlank { java.util.UUID.randomUUID().toString() },
         folderPath = catalog.folderPath,
         folderName = catalog.folderName,
-        imageCount = catalog.imageTotal
+        imageCount = catalog.imageTotal,
     )
 }
 
@@ -83,7 +83,7 @@ private fun CompanionServer.presentationItemFor(dto: RemoteItemDto): ScheduleIte
         filePath = filePath,
         fileName = catalog?.fileName ?: dto.title ?: "",
         slideCount = catalog?.slideTotal ?: 0,
-        fileType = catalog?.fileType ?: ""
+        fileType = catalog?.fileType ?: "",
     )
 }
 
@@ -148,11 +148,11 @@ internal suspend fun CompanionServer.handlePresentationFileUpload(call: Applicat
             actionType = "upload",
             title = RemoteLabel.Text(file.name),
             detail = RemoteLabel.Size(fileBytes.size.toLong()),
-            clientId = uploadClientId
+            clientId = uploadClientId,
         )) }
         call.respondText(
             """{"ok":true,"id":"$id","name":"${file.nameWithoutExtension.replace("\"", "\\\"")}"}""",
-            ContentType.Application.Json
+            ContentType.Application.Json,
         )
     } catch (e: CancellationException) {
         throw e
@@ -168,6 +168,6 @@ internal suspend fun CompanionServer.handlePresentationFileUpload(call: Applicat
 private suspend fun CompanionServer.uploadFailed(call: ApplicationCall, e: Exception) {
     call.respond(
         HttpStatusCode.InternalServerError,
-        """{"error":"upload failed: ${e.message?.replace("\"", "\\\"")}"}"""
+        """{"error":"upload failed: ${e.message?.replace("\"", "\\\"")}"}""",
     )
 }

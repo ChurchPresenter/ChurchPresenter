@@ -50,12 +50,12 @@ internal fun ClockSourceContent(source: SceneSource.ClockSource, modifier: Modif
         fontWeight = if (source.bold) FontWeight.Bold else FontWeight.Normal,
         fontStyle = if (source.italic) FontStyle.Italic else FontStyle.Normal,
         textDecoration = textDecorationOf(source.underline, source.strikethrough),
-        letterSpacing = trackingOf(source.letterSpacing)
+        letterSpacing = trackingOf(source.letterSpacing),
     )
 
     Box(
         modifier = modifier.fillMaxSize().background(bgColor),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         if (source.curve != 0f) {
             // A bent line is drawn glyph by glyph rather than laid out as text, so there is no line
@@ -124,7 +124,7 @@ private fun countUpText(source: SceneSource.ClockSource): String {
     return formatElapsed(
         TimerStateManager.getState(source.id, 0).remainingSeconds,
         source.showHours,
-        source.showSeconds
+        source.showSeconds,
     )
 }
 
@@ -134,7 +134,7 @@ private fun targetTimeText(source: SceneSource.ClockSource): String {
     var text by remember { mutableStateOf("") }
     LaunchedEffect(
         source.targetTimeHour, source.targetTimeMinute, source.targetTimeSecond,
-        source.showHours, source.showSeconds
+        source.showHours, source.showSeconds,
     ) {
         while (isActive) {
             val remaining =

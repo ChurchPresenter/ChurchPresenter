@@ -89,7 +89,7 @@ internal fun LowerThirdTabScope.LowerThirdBody(modifier: Modifier) {
         Column(
             modifier = Modifier
                 .weight(1f)
-                .fillMaxHeight()
+                .fillMaxHeight(),
         ) {
             // Which output this lower third stands for. A lower-third Lottie fills the whole output
             // surface -- LowerThirdPresenter draws it fillMaxSize/ContentScale.Fit and never reads
@@ -115,25 +115,25 @@ private fun LowerThirdTabScope.LowerThirdFileList() {
             .width(listWidthDp)
             .fillMaxHeight()
             .padding(start = 4.dp, top = 4.dp, bottom = 4.dp)
-            .bibleListCard()
+            .bibleListCard(),
     ) {
         val listState = rememberLazyListState()
         Box(
             modifier = Modifier
                 .weight(1f)
-                .fillMaxWidth()
+                .fillMaxWidth(),
         ) {
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(start = 6.dp, top = 6.dp, end = 10.dp, bottom = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(rowPad(2.dp))
+                verticalArrangement = Arrangement.spacedBy(rowPad(2.dp)),
             ) {
                 if (lottieFiles.isEmpty()) {
                     item {
                         Box(
                             modifier = Modifier.fillMaxWidth().padding(16.dp),
-                            contentAlignment = Alignment.Center
+                            contentAlignment = Alignment.Center,
                         ) {
                             // Three states, not one. A folder that was never chosen, a folder
                             // still being read and a folder with nothing in it are three
@@ -149,7 +149,7 @@ private fun LowerThirdTabScope.LowerThirdFileList() {
                                     else -> stringResource(Res.string.no_lottie_files)
                                 },
                                 style = AppTheme.typography.caption,
-                                color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.5f)
+                                color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.5f),
                             )
                         }
                     }
@@ -161,7 +161,7 @@ private fun LowerThirdTabScope.LowerThirdFileList() {
             }
             VerticalScrollbar(
                 modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-                adapter = rememberScrollbarAdapter(listState)
+                adapter = rememberScrollbarAdapter(listState),
             )
         }
 
@@ -196,11 +196,11 @@ private fun LowerThirdTabScope.LowerThirdFileRow(file: File) {
             .hoverable(rowHover)
             .finalPassClickable { selectedFile = file; isPlaying = false }
             .padding(start = 10.dp, end = 6.dp),
-        contentAlignment = Alignment.CenterStart
+        contentAlignment = Alignment.CenterStart,
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             // The full name on hover: a long one is ellipsized in the row.
             Box(modifier = Modifier.weight(1f)) {
@@ -211,7 +211,7 @@ private fun LowerThirdTabScope.LowerThirdFileRow(file: File) {
                         fontWeight = FontWeight.Medium,
                         color = rowColors.ink,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
@@ -221,7 +221,7 @@ private fun LowerThirdTabScope.LowerThirdFileRow(file: File) {
                 modifier = Modifier.size(14.dp).initialPassClickable {
                     confirmRemove(confirmMsg, confirmTitle) { removePreset(file) }
                 },
-                tint = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.4f)
+                tint = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.4f),
             )
         }
     }
@@ -249,7 +249,7 @@ private fun LowerThirdTabScope.LowerThirdListDragHandle() {
         listWidthPx = (listWidthPx + delta)
             .coerceIn(
                 with(density) { 100.dp.toPx() },
-                with(density) { 600.dp.toPx() }
+                with(density) { 600.dp.toPx() },
             )
     }
 }
@@ -259,7 +259,7 @@ private fun LowerThirdTabScope.LowerThirdPreviewCard(previewOutput: PreviewOutpu
     Column(
         modifier = modifier.fillMaxWidth()
             .padding(end = 4.dp, bottom = 4.dp)
-            .bibleListCard()
+            .bibleListCard(),
     ) {
         // ── ATEM upload status ────────────────────────────────────
         val upload = remoteUpload
@@ -308,7 +308,7 @@ private fun LowerThirdTabScope.LowerThirdPreviewCard(previewOutput: PreviewOutpu
                     .testTag(LOWER_THIRD_PREVIEW_TAG)
                     .background(AppTheme.colors.projector, AppTheme.shapes.control)
                     .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.control),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 if (canPlay) {
                     Image(painter = rememberLottiePainter(

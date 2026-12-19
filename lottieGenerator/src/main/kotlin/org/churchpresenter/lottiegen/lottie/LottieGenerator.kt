@@ -37,7 +37,7 @@ object LottieGenerator {
         "9" to Style9DiagonalWipe(),
         "10" to Style10DoubleLine(),
         "11" to Style11NewsTicker(),
-        "12" to Style12NewsBadge()
+        "12" to Style12NewsBadge(),
     )
 
     /** Compiled styles overlaid with bundled registry specs — registry wins per id. */

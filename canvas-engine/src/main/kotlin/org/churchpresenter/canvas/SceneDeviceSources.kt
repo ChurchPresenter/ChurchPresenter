@@ -44,7 +44,7 @@ internal fun CameraSourceContent(
     if (source.devicePath.isBlank()) {
         Box(
             modifier = modifier.fillMaxSize().background(Color.DarkGray),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = if (source.deviceName.isNotEmpty()) {
@@ -53,7 +53,7 @@ internal fun CameraSourceContent(
                     stringResource(Res.string.background_camera_option)
                 },
                 color = Color.White,
-                fontSize = 14.sp
+                fontSize = 14.sp,
             )
         }
         return
@@ -87,12 +87,12 @@ internal fun CameraSourceContent(
             bitmap = frame!!,
             contentDescription = source.deviceName,
             contentScale = ContentScale.Crop,
-            modifier = modifier.fillMaxSize()
+            modifier = modifier.fillMaxSize(),
         )
     } else {
         Box(
             modifier = modifier.fillMaxSize().background(Color.DarkGray),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             val shownError = error?.takeIf { showDiagnostics }
             Text(
@@ -104,7 +104,7 @@ internal fun CameraSourceContent(
                     },
                 color = if (shownError != null) Color(SOURCE_ERROR_TEXT_COLOR) else Color.White,
                 fontSize = 14.sp,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
     }
@@ -146,7 +146,7 @@ internal fun NdiSourceContent(source: SceneSource.NdiSource, modifier: Modifier)
             bitmap = shown,
             contentDescription = label,
             contentScale = ContentScale.Fit,
-            modifier = modifier.fillMaxSize()
+            modifier = modifier.fillMaxSize(),
         )
     } else {
         // Connected but with nothing on the wire yet is "waiting"; not connected is a runtime that
@@ -194,7 +194,7 @@ internal fun OmtSourceContent(source: SceneSource.OmtSource, modifier: Modifier)
             bitmap = shown,
             contentDescription = source.sourceAddress,
             contentScale = ContentScale.Fit,
-            modifier = modifier.fillMaxSize()
+            modifier = modifier.fillMaxSize(),
         )
     } else {
         NetworkSourcePlaceholder(
@@ -212,7 +212,7 @@ internal fun OmtSourceContent(source: SceneSource.OmtSource, modifier: Modifier)
 private fun NetworkSourcePlaceholder(text: String, modifier: Modifier) {
     Box(
         modifier = modifier.fillMaxSize().background(Color.DarkGray),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Text(text = text, color = Color.White, fontSize = 14.sp, textAlign = TextAlign.Center)
     }
@@ -236,7 +236,7 @@ internal fun ScreenCaptureSourceContent(source: SceneSource.ScreenCaptureSource,
 
     Box(
         modifier = modifier.fillMaxSize().background(Color.Black),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         val currentFrame = frame
         if (currentFrame != null) {
@@ -244,7 +244,7 @@ internal fun ScreenCaptureSourceContent(source: SceneSource.ScreenCaptureSource,
                 painter = BitmapPainter(currentFrame),
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Fit
+                contentScale = ContentScale.Fit,
             )
         } else {
             Text(stringResource(Res.string.canvas_placeholder_screen_capture), color = Color.White, fontSize = 14.sp)

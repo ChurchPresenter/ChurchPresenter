@@ -144,7 +144,7 @@ class TextBackdropScaleTest {
                 val block = rememberTextBlockBackdrop(backdrop)
                 Box(
                     modifier = Modifier.testTag("shot").size(300.dp).background(Color.Black)
-                        .then(block.containerModifier)
+                        .then(block.containerModifier),
                 ) {
                     Text(
                         text = "Hi",

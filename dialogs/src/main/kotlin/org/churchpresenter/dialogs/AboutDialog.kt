@@ -117,7 +117,7 @@ private fun IssueLinkRow(
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         StandardButton(
             text = label,
@@ -161,12 +161,12 @@ fun AboutDialogContent(
     AppWindowRoot(theme = theme) {
         Panel(
             modifier = Modifier.fillMaxSize(),
-            color = AppTheme.colors.background
+            color = AppTheme.colors.background,
         ) {
             Column(
                 modifier = Modifier.fillMaxSize().padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
+                verticalArrangement = Arrangement.Center,
             ) {
                 // App icon on a gradient tile
                 AppIconTile()
@@ -174,19 +174,19 @@ fun AboutDialogContent(
                 Text(
                     text = stringResource(Res.string.app_name),
                     style = AppTheme.typography.display,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = versionDisplay,
                     style = AppTheme.typography.body,
-                    color = AppTheme.colors.onSurfaceVariant
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = stringResource(Res.string.about_copyright, "2026"),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.onSurfaceVariant
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 // Required by NDI's licence terms wherever the app offers NDI, alongside the same
@@ -195,7 +195,7 @@ fun AboutDialogContent(
                 Text(
                     text = stringResource(Res.string.ndi_trademark),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.onSurfaceVariant
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 // One link per row rather than two side by side. Side by side, the copy buttons
@@ -254,16 +254,16 @@ private fun AppIconTile() {
                 Brush.linearGradient(
                     listOf(
                         lerp(AppTheme.colors.primary, AppTheme.colors.projector, GRADIENT_DARKEN),
-                        AppTheme.colors.primary
-                    )
-                )
+                        AppTheme.colors.primary,
+                    ),
+                ),
             ),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Image(
             painter = painterResource(IconRes.drawable.ic_app_icon),
             contentDescription = null,
-            modifier = Modifier.size(44.dp)
+            modifier = Modifier.size(44.dp),
         )
     }
 }
@@ -283,7 +283,7 @@ private fun SaveDiagnosticInfoButton(appSettings: AppSettings, identity: Telemet
                     location = null,
                     suggestedName = "churchpresenter-diagnostic-info.txt",
                     filters = listOf(FileNameExtensionFilter("Text (*.txt)", "txt")),
-                    title = saveTitle
+                    title = saveTitle,
                 )
                 if (path != null) {
                     try {
@@ -298,14 +298,14 @@ private fun SaveDiagnosticInfoButton(appSettings: AppSettings, identity: Telemet
                             AwtWindow.getWindows().firstOrNull { it.isActive },
                             savedMsg,
                             saveTitle,
-                            JOptionPane.INFORMATION_MESSAGE
+                            JOptionPane.INFORMATION_MESSAGE,
                         )
                     } catch (_: Exception) {
                         JOptionPane.showMessageDialog(
                             AwtWindow.getWindows().firstOrNull { it.isActive },
                             saveFailedMsg,
                             saveTitle,
-                            JOptionPane.ERROR_MESSAGE
+                            JOptionPane.ERROR_MESSAGE,
                         )
                     }
                 }

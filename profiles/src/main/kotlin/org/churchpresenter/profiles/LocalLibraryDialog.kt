@@ -190,7 +190,7 @@ fun LocalLibraryDialog(
         onCloseRequest = onDismiss,
         state = dialogState,
         title = stringResource(titleRes),
-        resizable = true
+        resizable = true,
     ) {
         ProvideUiScale {
             LocalLibraryDialogContent(
@@ -230,7 +230,7 @@ internal fun LocalLibraryDialogContent(
             Text(
                 text = stringResource(titleRes),
                 style = AppTheme.typography.headline,
-                color = AppTheme.colors.onSurface
+                color = AppTheme.colors.onSurface,
             )
             Spacer(Modifier.height(12.dp))
             HorizontalDivider()
@@ -249,7 +249,7 @@ internal fun LocalLibraryDialogContent(
                     Text(
                         text = stringResource(Res.string.stock_library_empty),
                         modifier = Modifier.align(Alignment.Center),
-                        color = AppTheme.colors.onSurface.copy(alpha = 0.6f)
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.6f),
                     )
                 } else {
                     LazyVerticalGrid(
@@ -257,7 +257,7 @@ internal fun LocalLibraryDialogContent(
                         columns = GridCells.Adaptive(160.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.fillMaxSize().padding(end = 12.dp)
+                        modifier = Modifier.fillMaxSize().padding(end = 12.dp),
                     ) {
                         items(entries, key = { it.key }) { entry ->
                             LibraryThumbnail(
@@ -275,13 +275,13 @@ internal fun LocalLibraryDialogContent(
                                             onDismiss()
                                         }
                                     }
-                                }
+                                },
                             )
                         }
                     }
                     VerticalScrollbar(
                         modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-                        adapter = rememberScrollbarAdapter(scrollState = gridState)
+                        adapter = rememberScrollbarAdapter(scrollState = gridState),
                     )
                 }
             }
@@ -329,26 +329,26 @@ private fun LibraryThumbnail(
             .aspectRatio(THUMB_ASPECT_W / THUMB_ASPECT_H)
             .clip(AppTheme.shapes.chip)
             .background(AppTheme.colors.surfaceVariant)
-            .clickable(onClick = onClick)
+            .clickable(onClick = onClick),
     ) {
         when {
             isVideo -> {
                 Column(
                     modifier = Modifier.align(Alignment.Center),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Icon(
                         imageVector = Icons.Default.Movie,
                         contentDescription = null,
                         modifier = Modifier.size(32.dp),
-                        tint = AppTheme.colors.onSurfaceVariant
+                        tint = AppTheme.colors.onSurfaceVariant,
                     )
                     Text(
                         text = entry.name,
                         style = AppTheme.typography.captionSmall,
                         color = AppTheme.colors.onSurfaceVariant,
                         maxLines = 1,
-                        modifier = Modifier.padding(horizontal = 4.dp)
+                        modifier = Modifier.padding(horizontal = 4.dp),
                     )
                 }
             }
@@ -357,7 +357,7 @@ private fun LibraryThumbnail(
                     bitmap = bitmap!!,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize().testTag(LIBRARY_THUMBNAIL_IMAGE_TAG)
+                    modifier = Modifier.fillMaxSize().testTag(LIBRARY_THUMBNAIL_IMAGE_TAG),
                 )
             }
             else -> {

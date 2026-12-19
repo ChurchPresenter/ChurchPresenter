@@ -160,7 +160,7 @@ class SettingsDeepTest {
 
     @Test
     fun `the lead is typed in minutes`() = withCalendar(
-        documentWith(service()).copy(preferences = CalendarPreferences(autoLoadService = true))
+        documentWith(service()).copy(preferences = CalendarPreferences(autoLoadService = true)),
     ) { folder ->
         openSettings(tab = "Defaults")
         awaitText("How far ahead")
@@ -175,7 +175,7 @@ class SettingsDeepTest {
     @Test
     fun `a lead is never saved outside what the window offers`() = withCalendar(
         documentWith(service())
-            .copy(preferences = CalendarPreferences(autoLoadService = true, autoLoadLeadMinutes = 10))
+            .copy(preferences = CalendarPreferences(autoLoadService = true, autoLoadLeadMinutes = 10)),
     ) { folder ->
         openSettings(tab = "Defaults")
         awaitText("How far ahead")

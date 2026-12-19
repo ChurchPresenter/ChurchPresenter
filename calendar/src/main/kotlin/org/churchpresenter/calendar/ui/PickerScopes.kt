@@ -59,7 +59,7 @@ private fun presetKindLabel(kind: PresetKind): String = stringResource(
         PresetKind.SCENES -> Res.string.calendar_preset_kind_scenes
         PresetKind.LOWER_THIRDS -> Res.string.calendar_preset_kind_lower_thirds
         PresetKind.OTHER -> Res.string.calendar_preset_kind_other
-    }
+    },
 )
 
 /**

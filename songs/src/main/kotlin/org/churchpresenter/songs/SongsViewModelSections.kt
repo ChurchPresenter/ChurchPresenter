@@ -136,7 +136,7 @@ internal fun lyricSlidesOf(
                     } else {
                         emptyList()
                     },
-                )
+                ),
             )
             currentLines.clear()
             currentChordLines.clear()

@@ -266,8 +266,8 @@ fun bibleTab(
                         BibleTranslationSettings(fileName = SECOND_MODULE),
                     )
                     },
-                )
-            )
+                ),
+            ),
         )
         val vm = BibleViewModel(
             initialSettings,
@@ -322,7 +322,7 @@ fun bibleTab(
                                             verseNumber = verseNumber,
                                             verseText = verseText,
                                             verseRange = verseRange,
-                                        )
+                                        ),
                                     )
                                 }
                             },

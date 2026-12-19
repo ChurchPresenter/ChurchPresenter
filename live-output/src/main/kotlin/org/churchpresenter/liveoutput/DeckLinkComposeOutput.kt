@@ -114,7 +114,7 @@ fun DeckLinkComposeOutput(
                                 modifier = Modifier.fillMaxSize(),
                                 appSettings = currentAppSettings,
                                 outputRole = renderRole,
-                                isLowerThird = currentIsLowerThird
+                                isLowerThird = currentIsLowerThird,
                             ) {
                                 content()
                             }
@@ -133,7 +133,7 @@ fun DeckLinkComposeOutput(
                 Log.warn("DeckLink", "Device $deviceIndex: Could not find SkiaLayer")
                 CrashReporter.reportWarning(
                     "DeckLink: Could not find SkiaLayer for device $deviceIndex output",
-                    tags = mapOf("subsystem" to "decklink")
+                    tags = mapOf("subsystem" to "decklink"),
                 )
                 return@launch
             }

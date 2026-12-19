@@ -66,7 +66,7 @@ fun DictionaryTab(
         modifier = modifier.goLiveKeyTarget(
             enabled = entry != null && onGoLive != null && entry.number != liveEntryNumber,
             focusOnOpen = !searchFirst,
-        ) { entry?.let { onGoLive?.invoke(it) } }
+        ) { entry?.let { onGoLive?.invoke(it) } },
     ) {
         DictionaryListPane(
             modifier = Modifier.width(with(density) { listWidthPx.toDp() }).fillMaxHeight()
@@ -88,7 +88,7 @@ fun DictionaryTab(
             listWidthPx = (listWidthPx + delta)
                 .coerceIn(
                     with(density) { 180.dp.toPx() },
-                    with(density) { 600.dp.toPx() }
+                    with(density) { 600.dp.toPx() },
                 )
         }
         DictionaryDetailPane(

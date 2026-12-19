@@ -193,7 +193,7 @@ class LottieGenViewModel(
         config = preset.config.copy(
             logoData = config.logoData,
             logoW = config.logoW,
-            logoH = config.logoH
+            logoH = config.logoH,
         )
         scheduleGenerate(TYPING_DEBOUNCE_MS)
     }
@@ -209,7 +209,7 @@ class LottieGenViewModel(
         presets = presets.map { preset ->
             preset.copy(
                 savedAt = now,
-                config = styleConfig.copy(nameText = preset.config.nameText, infoText = preset.config.infoText)
+                config = styleConfig.copy(nameText = preset.config.nameText, infoText = preset.config.infoText),
             )
         }
         PresetStorage.save(presets)
@@ -262,8 +262,8 @@ class LottieGenViewModel(
                 borderColor = config.borderColor,
                 nameColorAlpha = config.nameColorAlpha, infoColorAlpha = config.infoColorAlpha,
                 accentColorAlpha = config.accentColorAlpha, bgColorAlpha = config.bgColorAlpha,
-                borderColorAlpha = config.borderColorAlpha
-            )
+                borderColorAlpha = config.borderColorAlpha,
+            ),
         )
         colorThemes = colorThemes + theme
         ColorThemeStorage.save(colorThemes)
@@ -277,7 +277,7 @@ class LottieGenViewModel(
             borderColor = theme.colors.borderColor,
             nameColorAlpha = theme.colors.nameColorAlpha, infoColorAlpha = theme.colors.infoColorAlpha,
             accentColorAlpha = theme.colors.accentColorAlpha, bgColorAlpha = theme.colors.bgColorAlpha,
-            borderColorAlpha = theme.colors.borderColorAlpha
+            borderColorAlpha = theme.colors.borderColorAlpha,
         )
         scheduleGenerate(TYPING_DEBOUNCE_MS)
     }
@@ -296,7 +296,7 @@ class LottieGenViewModel(
             logoData = data.dataUrl,
             logoW = data.width,
             logoH = data.height,
-            logoSelect = file.name
+            logoSelect = file.name,
         )
         scheduleGenerate(TYPING_DEBOUNCE_MS)
     }

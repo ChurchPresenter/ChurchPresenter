@@ -95,13 +95,13 @@ fun ScrollableDialogColumn(
             verticalArrangement = Arrangement.spacedBy(2.dp),
             modifier = Modifier
                 .verticalScroll(scrollState)
-                .padding(end = 14.dp)
+                .padding(end = 14.dp),
         ) {
             content()
         }
         VerticalScrollbar(
             adapter = rememberScrollbarAdapter(scrollState),
-            modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight()
+            modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
         )
     }
 }
@@ -118,7 +118,7 @@ fun CheckboxRow(
             .fillMaxWidth()
             .toggleRowClick { onCheckedChange(!checked) }
             .padding(vertical = 2.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         CheckboxControl(checked = checked, onCheckedChange = onCheckedChange)
         Text(label, style = AppTheme.typography.body)

@@ -158,7 +158,7 @@ class CompanionSatelliteViewModel {
                 bitmapSize = params.bitmapSize,
                 productName = params.productName,
             ),
-            reconnectDelayMs = params.reconnectDelayMs.toLong()
+            reconnectDelayMs = params.reconnectDelayMs.toLong(),
         )
     }
 
@@ -175,13 +175,13 @@ class CompanionSatelliteViewModel {
                                 UsageEvents.recordOncePerRun(UsageEvent.COMPANION_SATELLITE)
                                 CrashReporter.breadcrumb(
                                     "Companion Satellite connected (${slot.connectionId}/${slot.placement})",
-                                    category = "integration"
+                                    category = "integration",
                                 )
                             }
                             CompanionConnectionStatus.DISCONNECTED ->
                                 CrashReporter.breadcrumb(
                                     "Companion Satellite disconnected (${slot.connectionId}/${slot.placement})",
-                                    category = "integration"
+                                    category = "integration",
                                 )
                             CompanionConnectionStatus.ERROR ->
                                 // A connection error here is normal churn for an auto-reconnecting
@@ -193,7 +193,7 @@ class CompanionSatelliteViewModel {
                                     "Companion Satellite connection error " +
                                         "(${slot.connectionId}/${slot.placement}): ${error ?: "unknown"}",
                                     category = "integration",
-                                    level = SentryLevel.WARNING
+                                    level = SentryLevel.WARNING,
                                 )
                             CompanionConnectionStatus.CONNECTING -> {}
                         }
@@ -210,7 +210,7 @@ class CompanionSatelliteViewModel {
                         text = update.text,
                         color = update.color,
                         textColor = update.textColor,
-                        pressed = update.pressed
+                        pressed = update.pressed,
                     )
                 }
             },
@@ -222,7 +222,7 @@ class CompanionSatelliteViewModel {
             onBrightnessChanged = { percent ->
                 connectionStatesState[slot] = (connectionStatesState[slot] ?: CompanionConnectionUiState(slot))
                     .copy(brightness = percent)
-            }
+            },
         )
     }
 }
@@ -254,7 +254,7 @@ private fun CompanionSatelliteViewModel.paramsFor(
     columns = settings.columnsFor(slot.placement),
     bitmapSize = settings.bitmapSizeFor(slot.placement),
     productName = settings.productName,
-    reconnectDelayMs = settings.reconnectDelayMs
+    reconnectDelayMs = settings.reconnectDelayMs,
 )
 
 /** Companion streams raw RGB pixels (3 bytes/px, [size]x[size]) for a plain grid device. */

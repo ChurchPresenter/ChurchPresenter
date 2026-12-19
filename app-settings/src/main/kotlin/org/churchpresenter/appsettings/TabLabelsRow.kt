@@ -80,19 +80,19 @@ internal fun TabLabelsRow(
     Row(
         modifier = Modifier.fillMaxWidth().padding(vertical = 11.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(Res.string.tab_label_style),
                 style = AppTheme.typography.body,
-                color = AppTheme.colors.onSurface
+                color = AppTheme.colors.onSurface,
             )
             Text(
                 text = stringResource(Res.string.tab_label_style_hint),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
-                modifier = Modifier.padding(top = 2.dp)
+                modifier = Modifier.padding(top = 2.dp),
             )
         }
         // Max intrinsic width, so both buttons take the wider one's width and line up as a pair.
@@ -133,13 +133,13 @@ private fun CycleButton(
             Panel(
                 color = AppTheme.colors.inverseSurface,
                 shape = AppTheme.shapes.xs,
-                tonalElevation = 4.dp
+                tonalElevation = 4.dp,
             ) {
                 Text(
                     text = tooltip,
                     color = AppTheme.colors.inverseOnSurface,
                     style = AppTheme.typography.caption,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                 )
             }
         },

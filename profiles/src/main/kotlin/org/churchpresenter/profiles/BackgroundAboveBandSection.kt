@@ -82,7 +82,7 @@ internal fun AboveBandSection(
                 caption = stringResource(Res.string.background_above_band_opacity),
                 readout = percentReadout(config.aboveBandOpacity),
                 value = config.aboveBandOpacity,
-                onValueChange = { onConfigChange(config.copy(aboveBandOpacity = it)) }
+                onValueChange = { onConfigChange(config.copy(aboveBandOpacity = it)) },
             )
             }
             ToggleControl(

@@ -365,7 +365,7 @@ class CalendarStateTest {
         store.save(
             store.load().document.copy(
                 services = listOf(PlannedService(id = "s", date = today.toString(), name = "x", startTime = "10:00")),
-            )
+            ),
         )
         // A second save, so there is a backup to fall back to, then wreck the current file.
         store.save(store.load().document)

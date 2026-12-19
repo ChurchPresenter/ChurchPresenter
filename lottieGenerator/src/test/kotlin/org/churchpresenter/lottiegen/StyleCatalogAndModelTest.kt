@@ -67,7 +67,7 @@ class StyleCatalogAndModelTest {
     fun `a registry entry with a new id adds a picker entry carrying its resource`() {
         val built = StyleCatalog.build(
             AnimationStyle.entries,
-            listOf(RegistryEntry("99", "Ribbon", "/styles/style99_ribbon.json"))
+            listOf(RegistryEntry("99", "Ribbon", "/styles/style99_ribbon.json")),
         )
 
         val added = assertNotNull(built.firstOrNull { it.id == "99" })
@@ -79,7 +79,7 @@ class StyleCatalogAndModelTest {
         val collide = AnimationStyle.entries.first().id
         val built = StyleCatalog.build(
             AnimationStyle.entries,
-            listOf(RegistryEntry(collide, "Override", "/styles/override.json"))
+            listOf(RegistryEntry(collide, "Override", "/styles/override.json")),
         )
 
         assertEquals(1, built.count { it.id == collide })
@@ -93,7 +93,7 @@ class StyleCatalogAndModelTest {
             listOf(
                 RegistryEntry("99", "First", "/styles/first.json"),
                 RegistryEntry("99", "Second", "/styles/second.json"),
-            )
+            ),
         )
 
         assertEquals(1, built.size)
@@ -108,7 +108,7 @@ class StyleCatalogAndModelTest {
                 RegistryEntry("custom", "C", "/styles/c.json"),
                 RegistryEntry("30", "B", "/styles/b.json"),
                 RegistryEntry("4", "A", "/styles/a.json"),
-            )
+            ),
         )
 
         assertEquals(listOf("4", "30", "custom"), built.map { it.id })

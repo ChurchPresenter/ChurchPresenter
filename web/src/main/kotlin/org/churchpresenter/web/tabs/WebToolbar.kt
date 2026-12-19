@@ -123,7 +123,7 @@ private fun WebTabScope.WebToolbar() {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 NavButtons()
                 urlBar()
@@ -135,7 +135,7 @@ private fun WebTabScope.WebToolbar() {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     NavButtons()
                     Spacer(Modifier.weight(1f))
@@ -144,7 +144,7 @@ private fun WebTabScope.WebToolbar() {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     urlBar()
                 }
@@ -235,7 +235,7 @@ private fun WebTabScope.WebBookmarksBar() {
             )
             .padding(horizontal = 4.dp, vertical = 2.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         bookmarks.forEach { bookmark ->
             InputChip(
@@ -269,7 +269,7 @@ private fun WebTabScope.WebLiveBadgeRow() {
             style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         // Toggle between screenshot mirror and interactive preview
         FilterChip(
@@ -287,7 +287,7 @@ private fun WebTabScope.WebLiveBadgeRow() {
 private fun WebTabScope.WebTypeToPage() {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         TextField(
             value = typeBuffer,

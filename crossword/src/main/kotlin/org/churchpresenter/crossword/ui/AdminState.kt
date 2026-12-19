@@ -184,7 +184,7 @@ internal class AdminState(private val scope: CoroutineScope) {
                 "Reordered — $unplaced clue(s) not in puzzle"
             } else {
                 "Reordered — all ${renumbered.size} clues placed"
-            }
+            },
         )
     }
 

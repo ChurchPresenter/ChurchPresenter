@@ -330,7 +330,7 @@ object SharedCameraFrameCache {
         val path = source.devicePath
         Log.info(
             "Camera",
-            "Starting camera capture for device: $path, format: ${source.videoFormat.ifEmpty { "auto" }}"
+            "Starting camera capture for device: $path, format: ${source.videoFormat.ifEmpty { "auto" }}",
         )
 
         if (buildFfmpegCommand(source) == null) {
@@ -547,19 +547,19 @@ internal fun buildFfmpegCommand(
             val deviceName = path.removePrefix("dshow://").removePrefix(":dshow-vdev=")
             listOf(FfmpegBinary.path, "-f", "dshow") + formatArgs + listOf("-i", "video=$deviceName",
                 "-an", "-vf", "fps=30", "-pix_fmt", "bgra",
-                "-f", "rawvideo", "-")
+                "-f", "rawvideo", "-",)
         }
         path.startsWith("v4l2://") -> {
             val device = path.removePrefix("v4l2://")
             listOf(FfmpegBinary.path, "-f", "v4l2") + formatArgs + listOf("-i", device,
                 "-an", "-vf", "fps=30", "-pix_fmt", "bgra",
-                "-f", "rawvideo", "-")
+                "-f", "rawvideo", "-",)
         }
         path.startsWith("avfoundation://") -> {
             val index = path.removePrefix("avfoundation://")
             listOf(FfmpegBinary.path, "-f", "avfoundation") + formatArgs + listOf("-i", "$index:none",
                 "-an", "-vf", "fps=30", "-pix_fmt", "bgra",
-                "-f", "rawvideo", "-")
+                "-f", "rawvideo", "-",)
         }
         else -> null
     }

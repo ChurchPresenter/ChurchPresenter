@@ -21,7 +21,7 @@ class SpecLayoutTest {
 
     private fun cfg(align: String, logoEnabled: Boolean = false) = LottieGenConfig(
         align = align,
-        logoEnabled = logoEnabled
+        logoEnabled = logoEnabled,
     )
 
     /** Style1Bar's own geometry math, verbatim. */
@@ -105,7 +105,7 @@ class SpecLayoutTest {
                 val layout = SpecLayoutContext(defaultSpec, config)
 
                 val accentCenter = layout.resolve(
-                    Placement(slot = "accent", anchorIn = AnchorIn.CENTER, line = LineAnchor.BLOCK_CENTER)
+                    Placement(slot = "accent", anchorIn = AnchorIn.CENTER, line = LineAnchor.BLOCK_CENTER),
                 )
                 assertEquals(expect.barX, accentCenter.x, eps, "barX $align logo=$logo")
                 assertEquals(expect.baseY, accentCenter.y, eps, "barY $align logo=$logo")
@@ -123,8 +123,8 @@ class SpecLayoutTest {
             line = LineAnchor.NAME_LINE,
             alignOverrides = mapOf(
                 "center" to PlacementOverride(anchorIn = AnchorIn.CENTER, offsetXEm = -0.6),
-                "right" to PlacementOverride(offsetXEm = -0.15)
-            )
+                "right" to PlacementOverride(offsetXEm = -0.15),
+            ),
         )
         for (align in listOf("left", "center", "right")) {
             val config = cfg(align)

@@ -66,7 +66,7 @@ object ChordTransposer {
             "(maj|min|dim|aug|sus|add|m|M)?" + // quality
             "[0-9]*" + // extension
             "(sus[24]|add[0-9]+|dim|aug|[b#]5)?" + // trailing modifier
-            "(/[A-G][#b]?)?$" // slash bass
+            "(/[A-G][#b]?)?$", // slash bass
     )
 
     /** Everything in brackets, chord or not — used to strip markers back out of a lyric line. */

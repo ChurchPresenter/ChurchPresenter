@@ -111,7 +111,7 @@ class KeynoteRasterizerTest {
 
     @Test
     fun `rendering every slide of a deck succeeds`() {
-        val file = sceneOf(Triple(300L, 2011, textShape(0f, 0f, 100f, 100f, 301L)),)
+        val file = sceneOf(Triple(300L, 2011, textShape(0f, 0f, 100f, 100f, 301L)))
         val scene = assertNotNull(KeynoteDeckParser.parse(file))
         KeynoteSceneRasterizer(scene).use { rasterizer ->
             scene.slides.indices.forEach { i ->
@@ -188,7 +188,7 @@ class KeynoteRasterizerTest {
     @Test
     fun `the rasterizer can be closed twice without complaint`() {
         val scene = assertNotNull(
-            KeynoteDeckParser.parse(sceneOf(Triple(300L, 2011, textShape(0f, 0f, 10f, 10f, null))))
+            KeynoteDeckParser.parse(sceneOf(Triple(300L, 2011, textShape(0f, 0f, 10f, 10f, null)))),
         )
         val rasterizer = KeynoteSceneRasterizer(scene)
         rasterizer.renderFinalFrame(0, 160)

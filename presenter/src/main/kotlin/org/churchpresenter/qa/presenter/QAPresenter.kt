@@ -104,7 +104,7 @@ private fun QAPresenterContent(
                          "#1E1E2E"
                      } else {
                          qaSettings.backgroundColor
-                     }
+                     },
                  ).copy(alpha = bgOpacity)
     }
     val fontFamily = systemFontFamilyOrDefault(qaSettings.fontType)
@@ -115,7 +115,7 @@ private fun QAPresenterContent(
     val qaShadow = Shadow(
         color = shadowColorBase.copy(alpha = shadowAlpha),
         offset = Offset(6f * shadowSizeMul, 6f * shadowSizeMul),
-        blurRadius = 12f * shadowSizeMul
+        blurRadius = 12f * shadowSizeMul,
     )
 
     val textStyle = TextStyle(
@@ -129,7 +129,7 @@ private fun QAPresenterContent(
             Constants.RIGHT -> TextAlign.Right
             else -> TextAlign.Center
         },
-        color = textColor
+        color = textColor,
     )
 
     val boxAlignment = positionToAlignment(qaSettings.position)
@@ -138,7 +138,7 @@ private fun QAPresenterContent(
         modifier = Modifier
             .fillMaxSize()
             .graphicsLayer { alpha = transitionAlpha },
-        contentAlignment = boxAlignment
+        contentAlignment = boxAlignment,
     ) {
         val questionBox = qaSettings.textBoxes.boxAt(textBoxKey(QA_QUESTION_BOX, lowerThird = false))
         if (question != null && questionBox.enabled) {
@@ -164,7 +164,7 @@ private fun QAPresenterContent(
                     .clip(RoundedCornerShape(24.dp))
                     .background(cardBg)
                     .padding(CARD_INNER_PADDING),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 val painter = rememberTextBackdropPainter(qaSettings.backdrop)
                 OutlinedText(
@@ -204,7 +204,7 @@ fun QAQRCodePresenter(
                           "#1E1E2E"
                       } else {
                           qaSettings.backgroundColor
-                      }
+                      },
                   ).copy(alpha = qrBgOpacity)
     }
 
@@ -221,7 +221,7 @@ fun QAQRCodePresenter(
         modifier = modifier
             .fillMaxSize()
             .graphicsLayer { alpha = transitionAlpha },
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         val area = Rect(0f, 0f, maxWidth.value, maxHeight.value)
         if (codeBox.enabled && qrBitmap != null) {
@@ -244,7 +244,7 @@ fun QAQRCodePresenter(
             modifier = Modifier
                 .clip(RoundedCornerShape((QR_CARD_CORNER * unit).dp))
                 .background(bgColor)
-                .padding((QR_CARD_PADDING * unit).dp)
+                .padding((QR_CARD_PADDING * unit).dp),
         ) {
             if (qrBitmap != null && !codeBox.enabled) {
                 if (isKey) {

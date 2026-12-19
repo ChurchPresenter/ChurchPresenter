@@ -170,7 +170,7 @@ internal fun ShortcutBindingRow(
             // be put back. Offering both at once would widen every row for a control most never
             // need.
             val revert = stringResource(
-                if (customized) Res.string.shortcut_settings_reset else Res.string.shortcut_settings_clear
+                if (customized) Res.string.shortcut_settings_reset else Res.string.shortcut_settings_clear,
             )
             Tooltip(revert) {
                 IconButton(

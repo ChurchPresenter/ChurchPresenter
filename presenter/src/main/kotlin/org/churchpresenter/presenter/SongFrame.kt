@@ -121,14 +121,14 @@ internal class SongFrame(
         return Shadow(
             color = base.copy(alpha = alpha),
             offset = Offset(SONG_SHADOW_OFFSET_PX * scaleFactor * mul, SONG_SHADOW_OFFSET_PX * scaleFactor * mul),
-            blurRadius = 12f * scaleFactor * mul
+            blurRadius = 12f * scaleFactor * mul,
         )
     }
     val titleTextStyleScaled = if (effectiveTitleShadow) {
         titleTextStyle.copy(shadow = scaleElementShadow(
             if (isLowerThird) ss.titleLowerThirdShadowColor else ss.titleShadowColor,
             if (isLowerThird) ss.titleLowerThirdShadowSize else ss.titleShadowSize,
-            if (isLowerThird) ss.titleLowerThirdShadowOpacity else ss.titleShadowOpacity
+            if (isLowerThird) ss.titleLowerThirdShadowOpacity else ss.titleShadowOpacity,
         ))
     } else {
         titleTextStyle
@@ -148,7 +148,7 @@ internal class SongFrame(
         lyricsTextStyle.copy(shadow = scaleElementShadow(
             if (isLowerThird) ss.lyricsLowerThirdShadowColor else ss.lyricsShadowColor,
             if (isLowerThird) ss.lyricsLowerThirdShadowSize else ss.lyricsShadowSize,
-            if (isLowerThird) ss.lyricsLowerThirdShadowOpacity else ss.lyricsShadowOpacity
+            if (isLowerThird) ss.lyricsLowerThirdShadowOpacity else ss.lyricsShadowOpacity,
         ))
     } else {
         lyricsTextStyle
@@ -306,8 +306,8 @@ private fun BoxScope.SongLowerThirdBand(frame: SongFrame) {
                             Modifier
                         } else {
                             bgModifier
-                        }
-                    )
+                        },
+                    ),
             ) {
                 if (resolvedBg.type == Constants.BACKGROUND_IMAGE && backgroundImageBitmap != null) {
                     Image(
@@ -321,7 +321,7 @@ private fun BoxScope.SongLowerThirdBand(frame: SongFrame) {
                         // The Background tab's preview crops from the center; this is what
                         // makes the two agree.
                         alignment = Alignment.Center,
-                        modifier = Modifier.fillMaxSize().alpha(effectiveOpacity)
+                        modifier = Modifier.fillMaxSize().alpha(effectiveOpacity),
                     )
                 }
                 BandMediaLayers(resolvedBg)
@@ -333,7 +333,7 @@ private fun BoxScope.SongLowerThirdBand(frame: SongFrame) {
                     .fillMaxWidth()
                     .fillMaxHeight(lowerThirdFraction)
                     .align(Alignment.BottomCenter)
-                    .background(Color.Black.copy(alpha = bgDimPercent / 100f))
+                    .background(Color.Black.copy(alpha = bgDimPercent / 100f)),
             )
         }
         // Gradient overlay
@@ -351,10 +351,10 @@ private fun BoxScope.SongLowerThirdBand(frame: SongFrame) {
                             colorStops = arrayOf(
                                 0.0f to gradientTop,
                                 bgConfig.gradientPosition to gradientBottom,
-                                1.0f to gradientBottom
-                            )
-                        )
-                    )
+                                1.0f to gradientBottom,
+                            ),
+                        ),
+                    ),
             )
         }
     }
@@ -373,9 +373,9 @@ private fun SongFrame.SongTextArea() {
                     Modifier
                 } else {
                     Modifier.padding(start = leftOffSet, end = rightOffSet, top = topOffSet, bottom = bottomOffSet)
-                }
+                },
             ),
-        contentAlignment = if (isLowerThird) Alignment.BottomCenter else contentAlignment
+        contentAlignment = if (isLowerThird) Alignment.BottomCenter else contentAlignment,
     ) {
         val innerModifier = if (isLowerThird) {
             // Capped at a quarter of the band's own height/width each, so top+bottom (or

@@ -47,20 +47,20 @@ fun TestMatrixView(state: EditorState, modifier: Modifier = Modifier) {
 
     Column(
         modifier = modifier.padding(16.dp).verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (cells.isEmpty()) {
             Text(
                 Strings.generating,
                 style = AppTheme.typography.body,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
             return@Column
         }
         for (align in listOf("left", "center", "right")) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 for (cell in cells.filter { it.align == align }) {
                     MatrixCellView(cell, endOfInProgress, aspect, Modifier.weight(1f))
@@ -80,7 +80,7 @@ private fun MatrixCellView(cell: MatrixCell, progress: Float, aspect: Float, mod
                 if (cell.bg) append(" · ${Strings.editorMatrixTagBg}")
             },
             style = AppTheme.typography.captionSmall,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
         Box(
             modifier = Modifier
@@ -88,7 +88,7 @@ private fun MatrixCellView(cell: MatrixCell, progress: Float, aspect: Float, mod
                 .aspectRatio(aspect)
                 .clip(AppTheme.shapes.tag)
                 .border(1.dp, CellBorderColor, AppTheme.shapes.tag)
-                .background(CellBackgroundColor)
+                .background(CellBackgroundColor),
         ) {
             val composition by rememberLottieComposition(cell.json) {
                 LottieCompositionSpec.JsonString(cell.json)
@@ -101,7 +101,7 @@ private fun MatrixCellView(cell: MatrixCell, progress: Float, aspect: Float, mod
                     painter = rememberShapedLottiePainter(composition = it, progress = { current }, grouped = grouped),
                     contentDescription = null,
                     contentScale = ContentScale.Fit,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
                 )
             }
         }

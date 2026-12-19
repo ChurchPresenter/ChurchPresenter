@@ -90,9 +90,9 @@ internal fun MediaTabScope.MediaControlsBar(viewModel: MediaViewModel) {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         // The centre alignment matters: a bare spacedBy anchors the lines to the top of the
         // heightIn box, so the controls sat high in the bar instead of centred in it.
-        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
     ) {
-        MediaTransport(viewModel,)
+        MediaTransport(viewModel)
 
         // (Elapsed / total time now flank the seek bar below, so the combined time is
         // no longer shown here.)
@@ -102,17 +102,17 @@ internal fun MediaTabScope.MediaControlsBar(viewModel: MediaViewModel) {
 
         MediaLoopControls(viewModel)
 
-        MediaScaleButton(viewModel,)
+        MediaScaleButton(viewModel)
 
         // Divider
         Box(modifier = Modifier.width(1.dp).height(22.dp).background(AppTheme.colors.outlineVariant))
 
-        MediaSubtitlesButton(viewModel,)
+        MediaSubtitlesButton(viewModel)
 
         // Divider
         Box(modifier = Modifier.width(1.dp).height(22.dp).background(AppTheme.colors.outlineVariant))
 
-        MediaVolume(viewModel,)
+        MediaVolume(viewModel)
     }
 }
 
@@ -173,7 +173,7 @@ private fun MediaTabScope.MediaLoopControls(
     ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         val loopLabel = stringResource(if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off)
         Tooltip(text = loopLabel) {
@@ -198,7 +198,7 @@ private fun MediaTabScope.MediaLoopControls(
                     label = stringResource(Res.string.media_loop_count),
                     initialText = viewModel.loopCount,
                     range = 0..MEDIA_MAX_LOOP_COUNT,
-                    onValueChange = { viewModel.looping.setLoopCount(it) }
+                    onValueChange = { viewModel.looping.setLoopCount(it) },
                 )
             }
         }
@@ -277,9 +277,9 @@ private fun MediaTabScope.MediaSubtitlesButton(
                             filters = listOf(
                                 FileNameExtensionFilter(
                                     subtitleFilesLabel, "srt", "vtt", "ass", "ssa", "sub",
-                                )
+                                ),
                             ),
-                            selectDirectory = false
+                            selectDirectory = false,
                         )
                         // Added, not substituted: a second file is a second language.
                         if (f != null) viewModel.subtitles.addSubtitleFile(f.absolutePathString())
@@ -295,10 +295,10 @@ private fun MediaTabScope.MediaSubtitlesButton(
 private fun MediaTabScope.MediaVolume(viewModel: MediaViewModel) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         val muteLabel = stringResource(
-            if (viewModel.isMuted) Res.string.media_unmute else Res.string.media_mute
+            if (viewModel.isMuted) Res.string.media_unmute else Res.string.media_mute,
         )
         Tooltip(text = muteLabel) {
             IconButton(

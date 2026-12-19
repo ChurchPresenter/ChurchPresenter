@@ -179,7 +179,7 @@ class LivePreviewPanelTest {
             projectionSettings = ProjectionSettings(browserSourceOutputs = listOf(
                 ScreenAssignment(),
                 ScreenAssignment(),
-            ))
+            )),
         )
         setContent {
             MaterialTheme {
@@ -196,7 +196,7 @@ class LivePreviewPanelTest {
             projectionSettings = ProjectionSettings(browserSourceOutputs = listOf(
                 ScreenAssignment(browserSourceName = "Stage"),
                 ScreenAssignment(),
-            ))
+            )),
         )
         setContent {
             MaterialTheme {
@@ -220,7 +220,7 @@ class LivePreviewPanelTest {
                     ScreenAssignment(activeProfileId = "stage"),
                     ScreenAssignment(activeProfileId = "musicians"),
                 ),
-            )
+            ),
         )
     }
 
@@ -329,7 +329,7 @@ class LivePreviewPanelTest {
         onNodeWithText("FILL").assertDoesNotExist()
 
         val settings = AppSettings(
-            projectionSettings = ProjectionSettings(screenAssignments = listOf(ScreenAssignment(keyTargetDisplay = 0)))
+            projectionSettings = ProjectionSettings(screenAssignments = listOf(ScreenAssignment(keyTargetDisplay = 0))),
         )
         setContent {
             MaterialTheme {
@@ -411,7 +411,7 @@ class LivePreviewPanelTest {
         val pm = PresenterManager()
         pm.setPresentingMode(Presenting.QA)
         val settings = AppSettings(
-            projectionSettings = ProjectionSettings(browserSourceOutputs = listOf(ScreenAssignment()))
+            projectionSettings = ProjectionSettings(browserSourceOutputs = listOf(ScreenAssignment())),
         )
         setContent {
             MaterialTheme {
@@ -437,7 +437,7 @@ class LivePreviewPanelTest {
             projectionSettings = ProjectionSettings(
                 ndiOutputs = listOf(ScreenAssignment()),
                 omtOutputs = listOf(ScreenAssignment()),
-            )
+            ),
         )
         setContent {
             MaterialTheme {
@@ -463,7 +463,7 @@ class LivePreviewPanelTest {
                 ScreenAssignment(),
                 ScreenAssignment(omtEnabled = false),
                 ScreenAssignment(omtName = "Overflow"),
-            ))
+            )),
         )
         setContent {
             MaterialTheme {
@@ -481,7 +481,7 @@ class LivePreviewPanelTest {
             projectionSettings = ProjectionSettings(ndiOutputs = listOf(
                 ScreenAssignment(),
                 ScreenAssignment(),
-            ))
+            )),
         )
         setContent {
             MaterialTheme {
@@ -495,7 +495,7 @@ class LivePreviewPanelTest {
     @Test
     fun `a renamed ndi output is previewed under its own name`() = runComposeUiTest {
         val settings = AppSettings(
-            projectionSettings = ProjectionSettings(ndiOutputs = listOf(ScreenAssignment(ndiName = "Lyrics")))
+            projectionSettings = ProjectionSettings(ndiOutputs = listOf(ScreenAssignment(ndiName = "Lyrics"))),
         )
         setContent {
             MaterialTheme {
@@ -514,7 +514,7 @@ class LivePreviewPanelTest {
             projectionSettings = ProjectionSettings(ndiOutputs = listOf(
                 ScreenAssignment(ndiEnabled = false),
                 ScreenAssignment(ndiName = "Live one"),
-            ))
+            )),
         )
         setContent {
             MaterialTheme {
@@ -532,7 +532,7 @@ class LivePreviewPanelTest {
             projectionSettings = ProjectionSettings(
                 browserSourceOutputs = listOf(ScreenAssignment(browserSourceName = "OBS overlay")),
                 ndiOutputs = listOf(ScreenAssignment(ndiName = "Switcher feed")),
-            )
+            ),
         )
         setContent {
             MaterialTheme {
@@ -548,7 +548,7 @@ class LivePreviewPanelTest {
         val pm = PresenterManager()
         pm.setPresentingMode(Presenting.QA)
         val settings = AppSettings(
-            projectionSettings = ProjectionSettings(ndiOutputs = listOf(ScreenAssignment()))
+            projectionSettings = ProjectionSettings(ndiOutputs = listOf(ScreenAssignment())),
         )
         setContent {
             MaterialTheme {

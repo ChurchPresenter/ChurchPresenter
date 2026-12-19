@@ -123,7 +123,7 @@ fun PresenterOutputContent(
                     qaSettings = outputSettings.qaSettings,
                     displayedDictionaryEntry = displayedDictionaryEntry,
                     dictionarySettings = outputSettings.dictionarySettings,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
                 )
             } else {
                 PresenterScreen(
@@ -131,7 +131,7 @@ fun PresenterOutputContent(
                     appSettings = outputSettings,
                     outputRole = primaryRole,
                     isLowerThird = profile.isLowerThird,
-                    showBackground = showBg
+                    showBackground = showBg,
                 ) {
                     Box(
                         modifier = Modifier
@@ -142,7 +142,7 @@ fun PresenterOutputContent(
                                     presenterManager.requestClearDisplay()
                                     true
                                 } else { false }
-                            }
+                            },
                     ) {
                         var prevEffectiveMode by remember { mutableStateOf(effectiveMode) }
                         val screenCrossfadeActive = isScreenCrossfadeActive(
@@ -167,7 +167,7 @@ fun PresenterOutputContent(
                         }
                         Crossfade(
                             targetState = effectiveMode,
-                            animationSpec = if (screenCrossfadeActive) tween(modeCrossfadeDuration) else snap()
+                            animationSpec = if (screenCrossfadeActive) tween(modeCrossfadeDuration) else snap(),
                         ) { mode -> modeContent(mode) }
                         OverlayModes(presenterManager, profile, effectiveMode, modeContent)
 
@@ -195,14 +195,14 @@ fun IdentifyScreenOverlay(screenNumber: Int) {
         modifier = Modifier
             .fillMaxSize()
             .background(Color.Black.copy(alpha = 0.75f)),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Text(
             text = stringResource(Res.string.screen_number, screenNumber),
             color = Color.White,
             fontSize = 96.sp,
             fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
         )
     }
 }

@@ -31,7 +31,7 @@ object DictionaryFixture {
         transliteration = "elohiym",
         pronunciation = "el-o-heem'",
         definition = "God, gods, rulers, judges",
-        kjvUsage = "God, god, judge, GOD"
+        kjvUsage = "God, god, judge, GOD",
     )
 
     val reshith = StrongsEntry(
@@ -40,7 +40,7 @@ object DictionaryFixture {
         transliteration = "reshiyth",
         pronunciation = "ray-sheeth'",
         definition = "the first, in place, time, order or rank",
-        kjvUsage = "beginning, chief"
+        kjvUsage = "beginning, chief",
     )
 
     val agape = StrongsEntry(
@@ -49,7 +49,7 @@ object DictionaryFixture {
         transliteration = "agape",
         pronunciation = "ag-ah'-pay",
         definition = "brotherly love, affection, benevolence",
-        kjvUsage = "love, charity"
+        kjvUsage = "love, charity",
     )
 
     val charis = StrongsEntry(
@@ -58,7 +58,7 @@ object DictionaryFixture {
         transliteration = "charis",
         pronunciation = "khar'-ece",
         definition = "grace, that which affords joy and pleasure",
-        kjvUsage = "grace, favour, thanks"
+        kjvUsage = "grace, favour, thanks",
     )
 
     val hebrewEntries = listOf(reshith, elohim) // deliberately not in number order
@@ -94,7 +94,7 @@ object DictionaryFixture {
             DictionaryFiles.STRONGS_GREEK_RU to bytes(greekEntriesRu),
             DictionaryFiles.INTERLINEAR_GREEK to interlinearGreek.toByteArray(),
             DictionaryFiles.INTERLINEAR_HEBREW to interlinearHebrew.toByteArray(),
-        )
+        ),
     )
 
     /**
@@ -104,7 +104,7 @@ object DictionaryFixture {
     fun verse(book: Int, chapter: Int, verse: Int, strongsNumber: String = "G26"): InterlinearVerse =
         InterlinearVerse(
             ref = "%03d%03d%03d".format(book, chapter, verse),
-            words = listOf(InterlinearWord(text = "λόγος", strongsNumber = strongsNumber))
+            words = listOf(InterlinearWord(text = "λόγος", strongsNumber = strongsNumber)),
         )
 }
 

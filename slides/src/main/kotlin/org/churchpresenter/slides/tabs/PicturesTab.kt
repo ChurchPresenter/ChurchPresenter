@@ -125,7 +125,7 @@ fun PicturesTab(
         onInstanceLinkSendProject,
         onInstanceLinkSendNextPicture,
         onInstanceLinkSendPreviousPicture, presenterManager, onSettingsChange, folderDialogTitle, gridState,
-        shortcuts, wentLive
+        shortcuts, wentLive,
     ) {
         PicturesTabScope(
             appSettings = appSettings,
@@ -169,7 +169,7 @@ fun PicturesTab(
                 shortcuts.handleGoLiveKey(keyEvent, rootFocused, canGoLive) {
                     presenterManager?.let { viewModel.goLive(it, onInstanceLinkSendProject, wentLive) }
                 } || tabScope.handleKey(viewModel, keyEvent)
-            }
+            },
     ) {
         tabScope.PicturesHeader(viewModel)
         // In line with the header card above and the grid card below (both 4dp in), and no gap of
@@ -229,7 +229,7 @@ private fun PicturesEffects(
                     folderPath = pictureItem.folderPath,
                     imageCount = pictureItem.imageCount,
                     presenterManager = presenterManager,
-                    fetchBytes = { index -> instanceLinkFetchPictureImageBytes(folderId, index) }
+                    fetchBytes = { index -> instanceLinkFetchPictureImageBytes(folderId, index) },
                 )
                 focusRequester.requestFocus()
             }

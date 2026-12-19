@@ -589,7 +589,7 @@ class PresenterPortraitFullScreenScreenshotTest {
                     gradientTopOpacity = 0.8f,
                     gradientBottomColor = "#000000",
                     gradientBottomOpacity = 0.9f,
-                )
+                ),
             ),
         )
     }
@@ -599,7 +599,7 @@ class PresenterPortraitFullScreenScreenshotTest {
         SongPresenter(
             lyricSection = song(),
             appSettings = songBackground(
-                BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath)
+                BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath),
             ),
         )
     }
@@ -935,7 +935,7 @@ class PresenterPortraitFullScreenScreenshotTest {
                     gradientTopOpacity = 0.9f,
                     gradientBottomColor = "#000000",
                     gradientBottomOpacity = 0.9f,
-                )
+                ),
             ),
         )
     }
@@ -945,7 +945,7 @@ class PresenterPortraitFullScreenScreenshotTest {
         BiblePresenter(
             selectedVerses = listOf(verse()),
             appSettings = bibleBackground(
-                BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath)
+                BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath),
             ),
         )
     }
@@ -1409,7 +1409,7 @@ class PresenterPortraitFullScreenScreenshotTest {
         STTSegment(id = 1, timestamp = "", text = text, start = 0.0, end = 1.0, completed = true)
 
     private fun lottieComposition() = LottieComposition.Companion.parse(
-        """{"v":"5.5.2","fr":30,"ip":0,"op":30,"w":100,"h":100,"nm":"test","ddd":0,"assets":[],"layers":[]}"""
+        """{"v":"5.5.2","fr":30,"ip":0,"op":30,"w":100,"h":100,"nm":"test","ddd":0,"assets":[],"layers":[]}""",
     )
 
     /** A small solid-colour Lottie frame, since no real animation asset is loaded in this suite. */

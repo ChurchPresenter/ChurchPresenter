@@ -75,7 +75,7 @@ internal suspend fun downloadMirroredBackgroundSettings(
             if (bytes == null) {
                 InstanceLinkLogger.log(
                     InstanceLinkLogSide.FOLLOWER, "background_asset_fetch_failed",
-                    mapOf("slot" to slot, "isVideo" to isVideo)
+                    mapOf("slot" to slot, "isVideo" to isVideo),
                 )
                 return ""
             }
@@ -94,45 +94,45 @@ internal suspend fun downloadMirroredBackgroundSettings(
         defaultLowerThirdBackgroundImage = cache(
             Constants.BACKGROUND_SLOT_DEFAULT_LOWER_THIRD,
             remote.defaultLowerThirdBackgroundImage,
-            false
+            false,
         ),
         defaultLowerThirdBackgroundVideo = cache(
             Constants.BACKGROUND_SLOT_DEFAULT_LOWER_THIRD,
             remote.defaultLowerThirdBackgroundVideo,
-            true
+            true,
         ),
         bibleBackground = remote.bibleBackground.copy(
             backgroundImage = cache(Constants.BACKGROUND_SLOT_BIBLE, remote.bibleBackground.backgroundImage, false),
-            backgroundVideo = cache(Constants.BACKGROUND_SLOT_BIBLE, remote.bibleBackground.backgroundVideo, true)
+            backgroundVideo = cache(Constants.BACKGROUND_SLOT_BIBLE, remote.bibleBackground.backgroundVideo, true),
         ),
         bibleLowerThirdBackground = remote.bibleLowerThirdBackground.copy(
             backgroundImage = cache(
                 Constants.BACKGROUND_SLOT_BIBLE_LOWER_THIRD,
                 remote.bibleLowerThirdBackground.backgroundImage,
-                false
+                false,
             ),
             backgroundVideo = cache(
                 Constants.BACKGROUND_SLOT_BIBLE_LOWER_THIRD,
                 remote.bibleLowerThirdBackground.backgroundVideo,
-                true
-            )
+                true,
+            ),
         ),
         songBackground = remote.songBackground.copy(
             backgroundImage = cache(Constants.BACKGROUND_SLOT_SONG, remote.songBackground.backgroundImage, false),
-            backgroundVideo = cache(Constants.BACKGROUND_SLOT_SONG, remote.songBackground.backgroundVideo, true)
+            backgroundVideo = cache(Constants.BACKGROUND_SLOT_SONG, remote.songBackground.backgroundVideo, true),
         ),
         songLowerThirdBackground = remote.songLowerThirdBackground.copy(
             backgroundImage = cache(
                 Constants.BACKGROUND_SLOT_SONG_LOWER_THIRD,
                 remote.songLowerThirdBackground.backgroundImage,
-                false
+                false,
             ),
             backgroundVideo = cache(
                 Constants.BACKGROUND_SLOT_SONG_LOWER_THIRD,
                 remote.songLowerThirdBackground.backgroundVideo,
-                true
-            )
-        )
+                true,
+            ),
+        ),
     )
 }
 

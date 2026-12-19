@@ -66,7 +66,7 @@ class DetectionEngineTracksTest {
     @Test
     fun `a cyrillic citation picks the cyrillic translation`() {
         val event = assertNotNull(
-            engine(eng, rus).processTranscription("live", "Иоанна 3 глава 16 стих").firstOrNull()
+            engine(eng, rus).processTranscription("live", "Иоанна 3 глава 16 стих").firstOrNull(),
         )
 
         assertEquals("RST", event.translation)
@@ -75,7 +75,7 @@ class DetectionEngineTracksTest {
     @Test
     fun `a latin citation picks the latin translation`() {
         val event = assertNotNull(
-            engine(eng, rus).processTranscription("live", "turn to John chapter 3 verse 16").firstOrNull()
+            engine(eng, rus).processTranscription("live", "turn to John chapter 3 verse 16").firstOrNull(),
         )
 
         assertEquals("KJV", event.translation)
@@ -84,7 +84,7 @@ class DetectionEngineTracksTest {
     @Test
     fun `with no translation of the spoken script the first one is used`() {
         val event = assertNotNull(
-            engine(eng).processTranscription("live", "Иоанна 3 глава 16 стих").firstOrNull()
+            engine(eng).processTranscription("live", "Иоанна 3 глава 16 стих").firstOrNull(),
         )
 
         assertEquals("KJV", event.translation)
@@ -102,7 +102,7 @@ class DetectionEngineTracksTest {
     @Test
     fun `a citation spoken in one track marks only that track`() {
         val event = assertNotNull(
-            engine(eng).processTranscription("live", "turn to John chapter 3 verse 16").firstOrNull()
+            engine(eng).processTranscription("live", "turn to John chapter 3 verse 16").firstOrNull(),
         )
 
         assertEquals(listOf("transcription"), event.tracks)
@@ -115,7 +115,7 @@ class DetectionEngineTracksTest {
         now += 60_000
 
         val event = assertNotNull(
-            e.processTranslation("live", "turn to John chapter 3 verse 16").firstOrNull()
+            e.processTranslation("live", "turn to John chapter 3 verse 16").firstOrNull(),
         )
 
         assertEquals(listOf("transcription", "translation"), event.tracks)
@@ -127,8 +127,8 @@ class DetectionEngineTracksTest {
 
         val event = assertNotNull(
             engine(eng).processTranscription(
-                "live", "for God so loved the world that he gave his only begotten son"
-            ).firstOrNull()
+                "live", "for God so loved the world that he gave his only begotten son",
+            ).firstOrNull(),
         )
 
         assertTrue("transcription" in event.tracks)
@@ -139,7 +139,7 @@ class DetectionEngineTracksTest {
         val e = engine(eng)
 
         val event = assertNotNull(
-            e.processTranscription("live", "turn to John chapter 3 verse 16", speechType = "Speech").firstOrNull()
+            e.processTranscription("live", "turn to John chapter 3 verse 16", speechType = "Speech").firstOrNull(),
         )
 
         assertEquals("Speech", event.speechType)
@@ -154,7 +154,7 @@ class DetectionEngineTracksTest {
         e.processTranscription("live", "turn with me to John chapter 3")
 
         val events: List<ScriptureEvent> = e.processTranscription(
-            "live", "for God sent not his Son into the world to condemn the world"
+            "live", "for God sent not his Son into the world to condemn the world",
         )
 
         assertTrue(events.isNotEmpty(), "expected the chapter-scope scan to find the verse")

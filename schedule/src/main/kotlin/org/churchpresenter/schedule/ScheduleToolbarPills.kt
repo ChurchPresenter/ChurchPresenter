@@ -102,7 +102,7 @@ internal fun ScheduleZoomPill(
         }
         Box(
             modifier = Modifier.padding(horizontal = 4.dp),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             // The three names are laid out invisibly so the pill keeps one width whichever is shown.
             listOf(compactName, normalName, detailedName).forEach { name ->
@@ -112,7 +112,7 @@ internal fun ScheduleZoomPill(
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     softWrap = false,
-                    modifier = Modifier.alpha(0f).clearAndSetSemantics {}
+                    modifier = Modifier.alpha(0f).clearAndSetSemantics {},
                 )
             }
             Text(
@@ -121,7 +121,7 @@ internal fun ScheduleZoomPill(
                 fontWeight = FontWeight.Bold,
                 color = AppTheme.colors.onSurface,
                 maxLines = 1,
-                softWrap = false
+                softWrap = false,
             )
         }
         ZoomButton(

@@ -123,7 +123,7 @@ internal class CefEngine(
             CrashReporter.setContext("jcef", mapOf(
                 "installDir" to installDir.path,
                 "os" to (System.getProperty("os.name") ?: ""),
-                "arch" to (System.getProperty("os.arch") ?: "")
+                "arch" to (System.getProperty("os.arch") ?: ""),
             ))
         }
         // A policy block is the machine, not a defect, and it recurs on every launch of every

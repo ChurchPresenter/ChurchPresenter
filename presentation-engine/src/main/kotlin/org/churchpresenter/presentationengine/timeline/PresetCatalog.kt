@@ -99,7 +99,7 @@ internal object PresetCatalog {
             "barn" -> EffectSpec.Split(
                 role,
                 horizontal = arg?.contains("vertical", ignoreCase = true) != true,
-                outward = arg?.contains("out", ignoreCase = true) == true
+                outward = arg?.contains("out", ignoreCase = true) == true,
             )
             "box", "circle", "diamond", "plus", "wedge", "wheel", "spiral" ->
                 EffectSpec.Zoom(role, fromScale = if (role == EffectSpec.Role.EXIT) 1.0 else 0.0)

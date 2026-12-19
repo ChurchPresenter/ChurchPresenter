@@ -56,7 +56,7 @@ class SpecDegenerateElementTest {
 
     private fun image(dataUri: String = png, w: Int = 100, h: Int = 50) = ImageElement(
         id = "img", name = "Art", dataUri = dataUri,
-        naturalW = w, naturalH = h, size = SizeSpec.Em(2.0, 2.0)
+        naturalW = w, naturalH = h, size = SizeSpec.Em(2.0, 2.0),
     )
 
     @Test
@@ -74,7 +74,7 @@ class SpecDegenerateElementTest {
     fun `an image with a zero resolved box draws nothing`() {
         val flat = ImageElement(
             id = "img", name = "Art", dataUri = png,
-            naturalW = 100, naturalH = 50, size = SizeSpec.Em(0.0, 0.0)
+            naturalW = 100, naturalH = 50, size = SizeSpec.Em(0.0, 0.0),
         )
 
         assertTrue(generate(flat).imageLayers().isEmpty())
@@ -96,7 +96,7 @@ class SpecDegenerateElementTest {
     fun `a polygon with vertices produces a shape layer`() {
         val poly = PolygonElement(
             id = "poly",
-            verticesEm = listOf(listOf(0.0, 0.0), listOf(2.0, 0.0), listOf(1.0, 1.5))
+            verticesEm = listOf(listOf(0.0, 0.0), listOf(2.0, 0.0), listOf(1.0, 1.5)),
         )
 
         assertTrue(generate(poly).layers().any { it["ty"]?.jsonPrimitive?.int == 4 })
@@ -107,7 +107,7 @@ class SpecDegenerateElementTest {
         val poly = PolygonElement(
             id = "poly",
             verticesEm = listOf(listOf(0.0, 0.0), listOf(1.0, 0.0), listOf(1.0, 1.0)),
-            repeat = RepeatSpec(copies = 1)
+            repeat = RepeatSpec(copies = 1),
         )
 
         assertTrue(generate(poly).layers().any { it["ty"]?.jsonPrimitive?.int == 4 })
@@ -118,7 +118,7 @@ class SpecDegenerateElementTest {
         val poly = PolygonElement(
             id = "poly",
             verticesEm = listOf(listOf(0.0, 0.0), listOf(1.0, 0.0), listOf(1.0, 1.0)),
-            repeat = RepeatSpec(copies = 4, offsetXEm = 1.5)
+            repeat = RepeatSpec(copies = 4, offsetXEm = 1.5),
         )
         val json = generate(poly)
 
@@ -133,7 +133,7 @@ class SpecDegenerateElementTest {
         val poly = PolygonElement(
             id = "poly",
             verticesEm = listOf(listOf(0.0, 0.0), listOf(1.0, 0.0), listOf(1.0, 1.0)),
-            repeat = RepeatSpec(copies = 3, offsetXEm = -1.5, fadeOut = true)
+            repeat = RepeatSpec(copies = 3, offsetXEm = -1.5, fadeOut = true),
         )
 
         assertTrue(generate(poly).layers().any { it["ty"]?.jsonPrimitive?.int == 4 })

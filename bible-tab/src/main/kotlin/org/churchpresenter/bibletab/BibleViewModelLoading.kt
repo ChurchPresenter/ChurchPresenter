@@ -135,7 +135,7 @@ fun BibleViewModel.invalidateInstanceLinkBibleCache() {
     val deleted = primary.delete() or secondary.delete() or dynamicDeleted
     remoteTranslationCacheFiles = emptyList()
     remoteSyncLog("cache_invalidated",
-        mapOf("kind" to "bible", "deleted" to deleted)
+        mapOf("kind" to "bible", "deleted" to deleted),
     )
 }
 
@@ -164,7 +164,7 @@ fun BibleViewModel.setInstanceLinkSource(
         remoteSecondaryBibleCacheFile = null
         remoteTranslationCacheFiles = emptyList()
         remoteSyncLog("bible_sync_result",
-            mapOf("mode" to mode.name, "primaryDownloaded" to false, "secondaryDownloaded" to false)
+            mapOf("mode" to mode.name, "primaryDownloaded" to false, "secondaryDownloaded" to false),
         )
         loadBibles()
         return
@@ -195,8 +195,8 @@ fun BibleViewModel.setInstanceLinkSource(
                         "mode" to mode.name,
                         "primaryDownloaded" to false,
                         "secondaryDownloaded" to false,
-                        "reason" to "primary_fetch_failed"
-                    )
+                        "reason" to "primary_fetch_failed",
+                    ),
                 )
                 return@launch
             }
@@ -226,8 +226,8 @@ fun BibleViewModel.setInstanceLinkSource(
             mapOf(
                 "mode" to mode.name,
                 "primaryDownloaded" to primaryDownloaded,
-                "secondaryDownloaded" to secondaryDownloaded
-            )
+                "secondaryDownloaded" to secondaryDownloaded,
+            ),
         )
         loadBibles()
     }
@@ -298,8 +298,8 @@ internal fun BibleViewModel.loadBibles() {
                         "primaryPath" to primaryPath?.absolutePath,
                         "secondaryPath" to secondaryPath?.absolutePath,
                         "primaryLoaded" to (primary != null),
-                        "secondaryLoaded" to (secondary != null)
-                    )
+                        "secondaryLoaded" to (secondary != null),
+                    ),
                 )
             }
 

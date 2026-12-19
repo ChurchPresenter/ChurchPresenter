@@ -69,7 +69,7 @@ internal fun Route.browserSourceRoutes(
                     call.response.headers.append(HttpHeaders.CacheControl, "no-store")
                     call.respondText(
                         server.browserSourceOverlayPageHtml(displayIndex, output, bgOverride),
-                        ContentType.Text.Html
+                        ContentType.Text.Html,
                     )
                 }
 

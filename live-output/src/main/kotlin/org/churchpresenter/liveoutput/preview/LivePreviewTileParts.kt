@@ -108,7 +108,7 @@ internal fun PreviewStageMonitor(
             qaSettings = outputSettings.qaSettings,
             displayedDictionaryEntry = displayedDictionaryEntry,
             dictionarySettings = outputSettings.dictionarySettings,
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
         )
     }
 }
@@ -159,12 +159,12 @@ internal fun PreviewWebsiteMirror(presenterManager: PresenterManager, profile: O
             bitmap = snapshot,
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.FillBounds
+            contentScale = ContentScale.FillBounds,
         )
     } else {
         Box(
             modifier = Modifier.fillMaxSize().background(Color(PREVIEW_BACKGROUND)),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = if (presenterManager.websiteUrl.value.isBlank()) {
@@ -174,7 +174,7 @@ internal fun PreviewWebsiteMirror(presenterManager: PresenterManager, profile: O
                 },
                 color = AppTheme.colors.shine.copy(alpha = 0.5f),
                 fontSize = AppTheme.typography.captionSmall.fontSize,
-                maxLines = 2
+                maxLines = 2,
             )
         }
     }
@@ -250,7 +250,7 @@ internal fun BoxScope.PreviewBadges(
                 .align(Alignment.BottomStart)
                 .padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 4.dp + bottomInset)
                 .background(Color(LIVE_BADGE_COLOR), AppTheme.shapes.badge)
-                .padding(horizontal = 5.dp, vertical = 2.dp)
+                .padding(horizontal = 5.dp, vertical = 2.dp),
         )
     }
 
@@ -272,7 +272,7 @@ internal fun BoxScope.PreviewBadges(
                     .align(Alignment.BottomStart)
                     .padding(start = 4.dp, bottom = bottomInset + if (rawAssignment.hasKeyOutput) 24.dp else 4.dp)
                     .background(Color(LOCK_BADGE_COLOR), AppTheme.shapes.badge)
-                    .padding(horizontal = 5.dp, vertical = 2.dp)
+                    .padding(horizontal = 5.dp, vertical = 2.dp),
             )
         }
 
@@ -301,7 +301,7 @@ internal fun BoxScope.PreviewBadges(
                 .align(Alignment.TopEnd)
                 .padding(4.dp)
                 .background(AppTheme.colors.projector.copy(alpha = 0.5f), AppTheme.shapes.badge)
-                .padding(horizontal = 5.dp, vertical = 2.dp)
+                .padding(horizontal = 5.dp, vertical = 2.dp),
         )
     }
 
@@ -312,7 +312,7 @@ internal fun BoxScope.PreviewBadges(
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 6.dp)
                 .background(AppTheme.colors.projector.copy(alpha = 0.6f), AppTheme.shapes.tag)
-                .padding(horizontal = 8.dp, vertical = 4.dp)
+                .padding(horizontal = 8.dp, vertical = 4.dp),
         ) {
             AnimatedEqualizer()
         }

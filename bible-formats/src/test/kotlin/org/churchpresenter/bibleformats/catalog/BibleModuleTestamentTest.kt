@@ -50,7 +50,7 @@ class BibleModuleTestamentTest {
         // "NT+Psalms" is a real shape in the catalogue, and the name alone reads it as NT only.
         assertEquals(
             Testament.FULL,
-            module(displayName = "Assyrian Neo-Aramaic NT+Psalms", otBookCount = 1, ntBookCount = 27).testament
+            module(displayName = "Assyrian Neo-Aramaic NT+Psalms", otBookCount = 1, ntBookCount = 27).testament,
         )
     }
 
@@ -98,7 +98,7 @@ class BibleModuleTestamentTest {
         // token fallback documented above gets wrong for about a fifth of eBible's catalogue.
         assertEquals(
             Testament.NEW,
-            module(displayName = "New Testament in Achi", ntBookCount = 27).testament
+            module(displayName = "New Testament in Achi", ntBookCount = 27).testament,
         )
     }
 

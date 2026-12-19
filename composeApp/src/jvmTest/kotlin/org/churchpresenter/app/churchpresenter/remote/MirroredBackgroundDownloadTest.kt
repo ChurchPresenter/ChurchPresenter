@@ -116,7 +116,7 @@ class MirroredBackgroundDownloadTest {
         val file = File(path)
         assertEquals(
             instanceLinkBackgroundCacheDir.canonicalFile, file.canonicalFile.parentFile,
-            "the rewritten path must point into the follower's own cache, not at the primary's disk"
+            "the rewritten path must point into the follower's own cache, not at the primary's disk",
         )
         assertTrue(file.exists(), "the cached file should have been written: $path")
         assertEquals(expectedContents, file.readText(), "the cached bytes should be the primary's")
@@ -135,7 +135,7 @@ class MirroredBackgroundDownloadTest {
 
         assertTrue(
             mirrored.bibleBackground.backgroundImage != asset.absolutePath,
-            "the primary's own path is meaningless on this machine and must not survive"
+            "the primary's own path is meaningless on this machine and must not survive",
         )
         assertCached(mirrored.bibleBackground.backgroundImage, "contents of bible.jpg")
     }
@@ -148,8 +148,8 @@ class MirroredBackgroundDownloadTest {
         val remote = BackgroundSettings(
             songBackground = BackgroundConfig(
                 backgroundImage = image.absolutePath,
-                backgroundVideo = video.absolutePath
-            )
+                backgroundVideo = video.absolutePath,
+            ),
         )
         server.updateBackgroundSettings(remote)
 
@@ -159,7 +159,7 @@ class MirroredBackgroundDownloadTest {
         assertCached(mirrored.songBackground.backgroundVideo, "contents of song.mp4")
         assertTrue(
             mirrored.songBackground.backgroundImage != mirrored.songBackground.backgroundVideo,
-            "the image must not overwrite the video of the same slot"
+            "the image must not overwrite the video of the same slot",
         )
     }
 
@@ -199,8 +199,8 @@ class MirroredBackgroundDownloadTest {
                 backgroundColor = "#ABCDEF",
                 backgroundOpacity = 0.75f,
                 gradientEnabled = true,
-                gradientBottomColor = "#FEDCBA"
-            )
+                gradientBottomColor = "#FEDCBA",
+            ),
         )
         server.updateBackgroundSettings(remote)
 
@@ -221,7 +221,7 @@ class MirroredBackgroundDownloadTest {
         // does not exist on this machine.
         server.updateBackgroundSettings(BackgroundSettings())
         val remote = BackgroundSettings(
-            bibleBackground = BackgroundConfig(backgroundImage = "/primary/only/missing.jpg")
+            bibleBackground = BackgroundConfig(backgroundImage = "/primary/only/missing.jpg"),
         )
 
         val mirrored = download(remote)
@@ -244,7 +244,7 @@ class MirroredBackgroundDownloadTest {
                 it.name.startsWith("${Constants.BACKGROUND_SLOT_BIBLE}-") ||
                     it.name.startsWith("${Constants.BACKGROUND_SLOT_SONG}-")
             },
-            "a blank path is not a download"
+            "a blank path is not a download",
         )
     }
 
@@ -269,7 +269,7 @@ class MirroredBackgroundDownloadTest {
         assertEquals(first.bibleBackground.backgroundImage, second.bibleBackground.backgroundImage)
         assertEquals(
             "the first version", File(second.bibleBackground.backgroundImage).readText(),
-            "the cached copy should have been reused rather than re-downloaded"
+            "the cached copy should have been reused rather than re-downloaded",
         )
     }
 }

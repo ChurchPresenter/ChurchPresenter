@@ -54,7 +54,7 @@ data class LayoutSpec(
     val slots: List<SlotSpec> = listOf(
         SlotSpec("logo", SlotKind.LOGO, gapAfterEm = 0.8, visibleWhen = listOf(VisibilityRule.LOGO_ENABLED)),
         SlotSpec("accent", SlotKind.FIXED, widthEm = 0.3),
-        SlotSpec("text", SlotKind.TEXT, gapBeforeEm = 1.2)
+        SlotSpec("text", SlotKind.TEXT, gapBeforeEm = 1.2),
     ),
     /** Nominal content-block height in em (drives baseY and content-derived heights). */
     val blockHeightEm: Double = 3.5,
@@ -486,7 +486,7 @@ data class PathElement(
     val closed: Boolean = false,
     val paint: PaintSpec = PaintSpec(
         fill = null,
-        stroke = StrokeSpec(ColorRole.ACCENT, StrokeWidthSpec.Em(DEFAULT_STROKE_EM))
+        stroke = StrokeSpec(ColorRole.ACCENT, StrokeWidthSpec.Em(DEFAULT_STROKE_EM)),
     ),
     val repeat: RepeatSpec? = null,
     /** See [PolygonElement.fitWidthTo] — scales vertex AND tangent x-coordinates. */

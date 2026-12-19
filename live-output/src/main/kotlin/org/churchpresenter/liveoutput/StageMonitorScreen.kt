@@ -250,7 +250,7 @@ fun StageMonitorScreen(
         displayedQuestion = displayedQuestion,
         qaSettings = qaSettings,
         displayedDictionaryEntry = displayedDictionaryEntry,
-        dictionarySettings = dictionarySettings
+        dictionarySettings = dictionarySettings,
     )
 
     val activeTypes = activeStageTypes(slideContent, announcementActive)
@@ -271,7 +271,7 @@ fun StageMonitorScreen(
     BoxWithConstraints(
         modifier = modifier
             .fillMaxSize()
-            .background(Color.Black)
+            .background(Color.Black),
     ) {
         val area = Rect(0f, 0f, maxWidth.value, maxHeight.value)
         val fullScreenBox = zoneBox(StageMonitorStyleZone.FULL_SCREEN)
@@ -291,7 +291,7 @@ fun StageMonitorScreen(
                             if (cellIndex > 0) VerticalDivider(color = Color.DarkGray, thickness = 1.dp)
                             StageZoneBox(
                                 sm, cell.slot.toZone(), renderData, mediaViewModel, ::inCell,
-                                Modifier.weight(sizes.rowCellWidths[rowIndex][cellIndex])
+                                Modifier.weight(sizes.rowCellWidths[rowIndex][cellIndex]),
                             )
                         }
                     }
@@ -307,7 +307,7 @@ fun StageMonitorScreen(
                 bpm = currentLyricSection.bpm,
                 active = true,
                 size = 36.dp,
-                modifier = Modifier.align(metronomeAlignment).padding(24.dp).testTag("stage_metronome")
+                modifier = Modifier.align(metronomeAlignment).padding(24.dp).testTag("stage_metronome"),
             )
         }
     }
@@ -327,7 +327,7 @@ private fun StageFullScreenZone(
     val zone: @Composable (Modifier) -> Unit = { placed ->
         Box(
             modifier = placed.background(parseHexColor(style.bgColor)).padding(12.dp),
-            contentAlignment = zoneContentAlignment(style)
+            contentAlignment = zoneContentAlignment(style),
         ) {
             ZoneContent(sm, content, style, data, mediaViewModel)
         }
@@ -377,7 +377,7 @@ private fun StageZoneBox(
             .fillMaxHeight()
             .background(parseHexColor(style.bgColor))
             .padding(12.dp),
-        contentAlignment = zoneContentAlignment(style)
+        contentAlignment = zoneContentAlignment(style),
     ) {
         if (content != null) {
             ZoneContent(sm, content, style, data, mediaViewModel)

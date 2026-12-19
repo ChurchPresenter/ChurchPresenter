@@ -114,7 +114,7 @@ class BibleTabBrowseTest {
         bibleTab(
             settings = {
                 it.copy(bibleSettings = it.bibleSettings.copy(secondaryBible = "second.spb"))
-            }
+            },
         ) { _, _ ->
             assertTrue(hasActionButton(BibleLabel.SWAP), "swap is offered once there are two Bibles")
         }
@@ -122,7 +122,7 @@ class BibleTabBrowseTest {
 
     @Test
     fun `swapping exchanges the primary and secondary Bibles`() = bibleTab(
-        settings = { it.copy(bibleSettings = it.bibleSettings.copy(secondaryBible = "second.spb")) }
+        settings = { it.copy(bibleSettings = it.bibleSettings.copy(secondaryBible = "second.spb")) },
     ) { _, reports ->
         actionButton(BibleLabel.SWAP).performClick()
         waitForIdle()

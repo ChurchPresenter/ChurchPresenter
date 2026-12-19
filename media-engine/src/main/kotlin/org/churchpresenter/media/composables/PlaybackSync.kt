@@ -74,7 +74,7 @@ internal fun stopAndRelease(
                 mp.controls().stop()
                 release()
             } catch (_: Throwable) { }
-        }
+        },
     )
 }
 
@@ -91,7 +91,7 @@ internal suspend fun awaitOnPlayerThread(on: (Runnable) -> Unit = PlayerReleaseT
                     block()
                 } catch (_: Throwable) { }
                 done.resume(Unit)
-            }
+            },
         )
     }
 

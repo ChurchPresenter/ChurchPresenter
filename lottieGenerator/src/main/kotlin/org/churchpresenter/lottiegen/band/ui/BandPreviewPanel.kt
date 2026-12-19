@@ -73,7 +73,7 @@ internal fun BandPreviewPanel(viewModel: BibleLottieGenViewModel) {
         ) {
             Caption(Strings.previewLabel)
             Text("${cfg.canvasW} × ${cfg.canvasH}", fontSize = AppTheme.typography.captionSmall.fontSize,
-                color = Tokens.DimText, maxLines = 1)
+                color = Tokens.DimText, maxLines = 1,)
             Box(Modifier.weight(1f))
             Text(
                 "%.1fs / %.1fs".format(seekValue * total, total),

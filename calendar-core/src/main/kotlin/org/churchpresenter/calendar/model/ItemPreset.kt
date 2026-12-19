@@ -123,7 +123,7 @@ fun suggestedPresetName(item: ScheduleItem): String = cleanPresetName(
         is ScheduleItem.SceneItem -> item.sceneName
         is ScheduleItem.AnnouncementItem -> if (item.isTimer) item.displayText else item.text.lineSequence().first()
         else -> item.displayText
-    }
+    },
 )
 
 /**

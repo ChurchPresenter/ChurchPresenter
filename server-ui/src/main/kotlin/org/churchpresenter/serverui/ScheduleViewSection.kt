@@ -82,7 +82,7 @@ internal fun WebPageQrDialog(url: String, title: String, onDismiss: () -> Unit) 
         onCloseRequest = onDismiss,
         state = rememberCenteredDialogState(mainWindowState, 400.dp, 460.dp),
         title = title,
-        resizable = false
+        resizable = false,
     ) {
         AppWindowRoot(theme = if (isDark) ThemeMode.DARK else ThemeMode.LIGHT) {
             ScheduleViewQrContent(url = url, onDismiss = onDismiss)
@@ -98,14 +98,14 @@ internal fun ScheduleViewQrContent(url: String, onDismiss: () -> Unit) {
         Column(
             modifier = Modifier.fillMaxSize().padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             if (qrBitmap != null) {
                 Image(
                     bitmap = qrBitmap,
                     contentDescription = null,
                     modifier = Modifier.size(300.dp),
-                    contentScale = ContentScale.Fit
+                    contentScale = ContentScale.Fit,
                 )
             }
             SelectionContainer {

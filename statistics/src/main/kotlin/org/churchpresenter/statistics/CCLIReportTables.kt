@@ -87,16 +87,16 @@ internal fun SongsReportContent(songs: List<SongSummary>, onClear: (SongSummary)
             modifier = Modifier
                 .width(300.dp)
                 .fillMaxHeight()
-                .padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 8.dp)
+                .padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 8.dp),
         ) {
             ChartPanelHeader(
                 title = stringResource(Res.string.ccli_songs_chart),
-                subtitle = stringResource(Res.string.ccli_songs_summary, songs.size, totalPlays)
+                subtitle = stringResource(Res.string.ccli_songs_summary, songs.size, totalPlays),
             )
             TopItemsChart(
                 data = songs.take(TOP_CHART_ENTRIES).map { it.title to it.count },
                 accent = primary,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
             )
         }
 
@@ -130,16 +130,16 @@ internal fun BibleReportContent(verses: List<VerseSummary>, onClear: (VerseSumma
             modifier = Modifier
                 .width(300.dp)
                 .fillMaxHeight()
-                .padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 8.dp)
+                .padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 8.dp),
         ) {
             ChartPanelHeader(
                 title = stringResource(Res.string.ccli_bible_books_chart),
-                subtitle = stringResource(Res.string.ccli_bible_summary, verses.size, totalPlays)
+                subtitle = stringResource(Res.string.ccli_bible_summary, verses.size, totalPlays),
             )
             TopItemsChart(
                 data = byBook.take(TOP_CHART_ENTRIES),
                 accent = secondary,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
             )
         }
 
@@ -162,7 +162,7 @@ private fun SongTable(songs: List<SongSummary>, onClear: (SongSummary) -> Unit, 
             modifier = Modifier.fillMaxWidth()
                 .background(AppTheme.colors.surfaceVariant)
                 .padding(horizontal = 12.dp, vertical = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             TableHeader(stringResource(Res.string.ccli_col_rank), 28.dp.value)
             TableHeader(stringResource(Res.string.ccli_col_title), null, weight = 2f)
@@ -191,11 +191,11 @@ private fun SongTable(songs: List<SongSummary>, onClear: (SongSummary) -> Unit, 
                                     Color.Transparent
                                 } else {
                                     AppTheme.colors.surfaceVariant.copy(alpha = 0.3f)
-                                }
+                                },
                             )
                             .padding(start = 12.dp, end = 20.dp, top = 5.dp, bottom = 5.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         TableCell("${index + 1}", fixedWidth = 28.dp.value, align = TextAlign.End)
                         TableCell(song.title, weight = 2f)
@@ -204,7 +204,7 @@ private fun SongTable(songs: List<SongSummary>, onClear: (SongSummary) -> Unit, 
                         TableCell(
                             song.ccliNumber.ifBlank { "—" },
                             fixedWidth = 66.dp.value,
-                            muted = song.ccliNumber.isBlank()
+                            muted = song.ccliNumber.isBlank(),
                         )
                         UsageBadgeCell(song.count, maxCount, accent, fixedWidth = 52.dp.value)
                         TableCell(dateFmt.format(Date(song.firstUsed)), fixedWidth = 90.dp.value)
@@ -216,7 +216,7 @@ private fun SongTable(songs: List<SongSummary>, onClear: (SongSummary) -> Unit, 
             }
             VerticalScrollbar(
                 modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-                adapter = rememberScrollbarAdapter(listState)
+                adapter = rememberScrollbarAdapter(listState),
             )
         }
     }
@@ -232,7 +232,7 @@ private fun VerseTable(verses: List<VerseSummary>, onClear: (VerseSummary) -> Un
             modifier = Modifier.fillMaxWidth()
                 .background(AppTheme.colors.surfaceVariant)
                 .padding(horizontal = 12.dp, vertical = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             TableHeader(stringResource(Res.string.ccli_col_rank), 28.dp.value)
             TableHeader(stringResource(Res.string.ccli_col_verse), null, weight = 2f)
@@ -259,11 +259,11 @@ private fun VerseTable(verses: List<VerseSummary>, onClear: (VerseSummary) -> Un
                                     Color.Transparent
                                 } else {
                                     AppTheme.colors.surfaceVariant.copy(alpha = 0.3f)
-                                }
+                                },
                             )
                             .padding(start = 12.dp, end = 20.dp, top = 5.dp, bottom = 5.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         TableCell("${index + 1}", fixedWidth = 28.dp.value, align = TextAlign.End)
                         TableCell("${verse.bookName} ${verse.chapter}:${verse.verseNumber}", weight = 2f)
@@ -281,7 +281,7 @@ private fun VerseTable(verses: List<VerseSummary>, onClear: (VerseSummary) -> Un
             }
             VerticalScrollbar(
                 modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-                adapter = rememberScrollbarAdapter(listState)
+                adapter = rememberScrollbarAdapter(listState),
             )
         }
     }
@@ -326,7 +326,7 @@ private fun RowScope.TableHeader(
         style = AppTheme.typography.captionSmall.copy(letterSpacing = 0.6.sp),
         fontWeight = FontWeight.SemiBold,
         color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
-        modifier = mod, maxLines = 1
+        modifier = mod, maxLines = 1,
     )
 }
 
@@ -351,12 +351,12 @@ private fun RowScope.UsageBadgeCell(
                 .clip(AppTheme.shapes.swatch)
                 .background(bg)
                 .padding(horizontal = 6.dp, vertical = 2.dp),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Text(
                 "$count",
                 style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Bold),
-                color = fg
+                color = fg,
             )
         }
     }
@@ -390,7 +390,7 @@ private fun RowScope.TableCell(
         modifier = mod,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
-        textAlign = align
+        textAlign = align,
     )
 }
 

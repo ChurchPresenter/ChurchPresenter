@@ -137,7 +137,7 @@ class MediaTabScreenshotTest {
             listOf(
                 SubtitleTrack(id = 2, name = "Track 1 - [English]"),
                 SubtitleTrack(id = 3, name = "Track 2 - [Spanish]"),
-            )
+            ),
         )
         vm.subtitles.selectSubtitleTrack(2)
         mediaButton(MediaLabel.SUBTITLES).performClick()

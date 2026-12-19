@@ -204,7 +204,7 @@ class LottieGenScreenshotTest {
             preset("Guest Speaker", "Dr. Helen Marsh", "Guest Speaker"),
             preset("Worship Leader", "James Okoye", "Worship Leader"),
             preset("Welcome", "Grace Community Church", "Sunday Morning Service"),
-        )
+        ),
     )
 
     private companion object {

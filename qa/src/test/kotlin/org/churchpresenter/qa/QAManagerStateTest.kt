@@ -339,7 +339,7 @@ class QAManagerStateTest {
         stateFile.writeText(
             """{"questions":[{"id":"q1","text":"From the future","submitterName":"","submitterDeviceId":"",""" +
                 """"timestamp":0,"status":"SOMETHING_NEW","voteCount":0,"upvotes":0,"downvotes":0}],""" +
-                """"history":[],"votedIps":{}}"""
+                """"history":[],"votedIps":{}}""",
         )
 
         val qa = restartedAndResumed()

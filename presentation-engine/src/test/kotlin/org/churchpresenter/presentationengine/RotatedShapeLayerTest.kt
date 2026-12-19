@@ -78,9 +78,9 @@ class RotatedShapeLayerTest {
 
     private fun assertTurns(expected: List<Color>, turn: (XSLFPictureShape) -> Unit) {
         assertEquals(expected, cornersOnLayer(deck(pictureBuilds = true, turn)) { it is LayerSpec.Shape },
-            "on a layer of its own")
+            "on a layer of its own",)
         assertEquals(expected, cornersOnLayer(deck(pictureBuilds = false, turn)) { it is LayerSpec.Background },
-            "and in the band of shapes that stand still")
+            "and in the band of shapes that stand still",)
     }
 
     @Test

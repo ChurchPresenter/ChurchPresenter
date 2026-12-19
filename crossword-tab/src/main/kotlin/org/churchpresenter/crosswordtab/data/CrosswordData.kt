@@ -343,7 +343,7 @@ object CrosswordLayoutEngine {
             (minCol..maxCol).map { c ->
                 CrosswordCell(
                     answer = grid[r to c],
-                    clueNumber = cellNumber[(r - minRow) to (c - minCol)]
+                    clueNumber = cellNumber[(r - minRow) to (c - minCol)],
                 )
             }
         }

@@ -82,7 +82,7 @@ class PicturesViewModelTest {
             isLooping = looping,
             transitionDuration = duration,
             animationType = animation,
-        )
+        ),
     )
 
     // ── Loading a folder ────────────────────────────────────────────────────────
@@ -580,7 +580,7 @@ class PicturesViewModelTest {
         assertEquals(
             AnimationType.CROSSFADE,
             vm(settings(animation = "SOME_OLD_VALUE")).animationType,
-            "a settings file from a newer build must not leave the slideshow with no transition"
+            "a settings file from a newer build must not leave the slideshow with no transition",
         )
     }
 

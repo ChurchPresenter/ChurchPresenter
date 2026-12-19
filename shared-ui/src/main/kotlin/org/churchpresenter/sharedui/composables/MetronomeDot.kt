@@ -67,6 +67,6 @@ fun MetronomeDot(
         modifier = modifier
             .size(size)
             .graphicsLayer(alpha = if (flashOn) 1f else 0f)
-            .background(color, CircleShape)
+            .background(color, CircleShape),
     )
 }

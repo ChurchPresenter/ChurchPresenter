@@ -111,7 +111,7 @@ fun LivePreviewPanel(
     Column(
         modifier = modifier.fillMaxWidth()
             .then(if (fills) Modifier else Modifier.verticalScroll(rememberScrollState())),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         val entries = previewEntries(
             proj, displayCount, realWindowCount, devWindowedFallback,
@@ -178,7 +178,7 @@ fun LivePreviewPanel(
                     currentPosition = mediaViewModel.currentPosition,
                     formatTime = { formatMediaTime(it) },
                     onTogglePlayPause = { mediaViewModel.togglePlayPause() },
-                    onSeekTo = { mediaViewModel.position.seekTo(it) }
+                    onSeekTo = { mediaViewModel.position.seekTo(it) },
                 )
         }
     }
@@ -309,7 +309,7 @@ internal fun SingleDisplayPreview(
                 .clip(AppTheme.shapes.chip)
                 .border(if (busRole != null) BUS_BORDER_WIDTH else 1.dp, borderColor, AppTheme.shapes.chip)
                 // Live is the red frame alone; this says so to a test.
-                .then(if (isLive) Modifier.testTag(LIVE_TILE_TAG) else Modifier)
+                .then(if (isLive) Modifier.testTag(LIVE_TILE_TAG) else Modifier),
         ) {
         val primaryRole = rawAssignment.primaryOutputRole
 
@@ -404,8 +404,8 @@ internal fun ScaledPresenterContent(
                         minWidth = presenterWidth,
                         maxWidth = presenterWidth,
                         minHeight = presenterHeight,
-                        maxHeight = presenterHeight
-                    )
+                        maxHeight = presenterHeight,
+                    ),
                 )
 
                 val scaledWidth = (presenterWidth * scale).toInt()
@@ -418,7 +418,7 @@ internal fun ScaledPresenterContent(
                         transformOrigin = TransformOrigin(0f, 0f)
                     }
                 }
-            }
+            },
     ) {
         CompositionLocalProvider(LocalDensity provides Density(1f)) {
             content()

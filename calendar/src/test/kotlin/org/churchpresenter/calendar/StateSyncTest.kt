@@ -71,8 +71,8 @@ class StateSyncTest {
                 presets = listOf(
                     ItemPreset("old", "Old", song("a"), savedAt = "2026-08-01T00:00:00Z"),
                     ItemPreset("new", "New", song("b"), savedAt = "2026-09-01T00:00:00Z"),
-                )
-            )
+                ),
+            ),
         )
         val state = state(presets = store)
 
@@ -85,14 +85,14 @@ class StateSyncTest {
     fun `a preset the other machine saved arrives on a merging reload`() = runTest {
         val store = PresetStore(folder, now = { clock })
         store.save(
-            PresetDocument(presets = listOf(ItemPreset("mine", "Mine", song("a"), savedAt = "2026-08-01T00:00:00Z")))
+            PresetDocument(presets = listOf(ItemPreset("mine", "Mine", song("a"), savedAt = "2026-08-01T00:00:00Z"))),
         )
         val state = state(presets = store)
         state.reloadPresets(io = Dispatchers.Unconfined)
         PresetStore(folder).save(
             PresetDocument(
                 presets = listOf(ItemPreset("theirs", "Theirs", song("b"), savedAt = "2026-08-02T00:00:00Z")),
-            )
+            ),
         )
 
         state.reloadPresetsMerging(io = Dispatchers.Unconfined)
@@ -351,7 +351,12 @@ class StateSyncTest {
         state.sunday("Mine")
         val theirs = CalendarStore(folder).load().document.let { onDisk ->
             onDisk.withService(
-                PlannedService(id = "theirs", date = today.plusDays(3).toString(), name = "Theirs", startTime = "19:00")
+                PlannedService(
+                    id = "theirs",
+                    date = today.plusDays(3).toString(),
+                    name = "Theirs",
+                    startTime = "19:00",
+                ),
             )
         }
         // The other side never saw ours: what it wrote holds only its own service.
@@ -373,7 +378,7 @@ class StateSyncTest {
         CalendarStore(folder).save(
             onDisk.withService(
                 PlannedService(id = "theirs", date = today.toString(), name = "Theirs", startTime = "19:00"),
-            )
+            ),
         )
         saves = 0
 

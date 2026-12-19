@@ -63,7 +63,7 @@ internal fun detectVlcInstallPathFor(
             val paths = listOfNotNull(
                 System.getenv("VLC_PLUGIN_PATH")?.let { Paths.get(it).parent },
                 Paths.get(System.getenv("ProgramFiles") ?: "C:\\Program Files", "VideoLAN", "VLC"),
-                Paths.get(System.getenv("ProgramFiles(x86)") ?: "C:\\Program Files (x86)", "VideoLAN", "VLC")
+                Paths.get(System.getenv("ProgramFiles(x86)") ?: "C:\\Program Files (x86)", "VideoLAN", "VLC"),
             )
             paths.firstOrNull { hasVlcLib(it) }?.toString() ?: ""
         }
@@ -83,7 +83,7 @@ internal fun detectVlcInstallPathFor(
                 Paths.get("/usr/lib64"),
                 Paths.get("/usr/lib/x86_64-linux-gnu"),
                 Paths.get("/usr/lib/aarch64-linux-gnu"),
-                Paths.get("/snap/vlc/current/usr/lib")
+                Paths.get("/snap/vlc/current/usr/lib"),
             )
             libDirs.firstOrNull { hasVlcLib(it) }?.toString() ?: ""
         }

@@ -136,7 +136,7 @@ class SongsTest {
             row("1", "Two verses", lyrics = lyrics(
                 listOf("Verse 1", "First line"),
                 listOf("Verse 2", "Second line"),
-            ))
+            )),
         )
 
         assertEquals(
@@ -152,7 +152,7 @@ class SongsTest {
                 listOf("Verse 1", "First verse line"),
                 listOf("Chorus", "Chorus line"),
                 listOf("Verse 2", "Second verse line"),
-            ))
+            )),
         )
 
         assertEquals(
@@ -173,7 +173,7 @@ class SongsTest {
             row("1", "With chorus", lyrics = lyrics(
                 listOf("Chorus", "Chorus line"),
                 listOf("Verse 1", "Verse line"),
-            ))
+            )),
         )
 
         assertEquals(
@@ -245,7 +245,7 @@ class SongsTest {
                 listOf("Chorus", "first chorus"),
                 listOf("Verse 2", "b"),
                 listOf("Refrain", "second chorus"),
-            ))
+            )),
         )
 
         val text = songs.getSongs().single().lyrics
@@ -259,7 +259,7 @@ class SongsTest {
             row("1", "Russian", lyrics = lyrics(
                 listOf("Куплет 1", "первая строка"),
                 listOf("Припев", "припев строка"),
-            ))
+            )),
         )
 
         assertEquals(
@@ -272,7 +272,7 @@ class SongsTest {
     @Test
     fun `section headers are recognised whatever their case`() {
         val songs = load(
-            row("1", "Shouty", lyrics = lyrics(listOf("VERSE 1", "a"), listOf("chorus", "b")))
+            row("1", "Shouty", lyrics = lyrics(listOf("VERSE 1", "a"), listOf("chorus", "b"))),
         )
 
         val text = songs.getSongs().single().lyrics

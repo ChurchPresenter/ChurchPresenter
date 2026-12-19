@@ -153,7 +153,7 @@ class StockMediaViewModelTest {
                 StockMediaClient.StockMediaType.VIDEO,
                 "sunrise",
                 1,
-            any())
+            any(),)
         }
     }
 

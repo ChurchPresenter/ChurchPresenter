@@ -51,8 +51,8 @@ class KeyboardShortcutsConflictsTest {
 
     private val muteOntoUndo = AppSettings(
         keyboardShortcutSettings = KeyboardShortcutSettings(
-            overrides = mapOf(ShortcutAction.MEDIA_MUTE.name to listOf(KeyChord.of(Key.Z, ctrl = true)))
-        )
+            overrides = mapOf(ShortcutAction.MEDIA_MUTE.name to listOf(KeyChord.of(Key.Z, ctrl = true))),
+        ),
     )
 
     private fun ComposeUiTest.show(action: ShortcutAction) {

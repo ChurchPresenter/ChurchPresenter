@@ -34,8 +34,8 @@ object MakeSampleDeck {
                 slide1,
                 listOf(
                     Fixtures.TimingTarget(rect.shapeId.toLong()),
-                    Fixtures.TimingTarget(list.shapeId.toLong(), paragraphs = listOf(0, 1, 2))
-                )
+                    Fixtures.TimingTarget(list.shapeId.toLong(), paragraphs = listOf(0, 1, 2)),
+                ),
             )
 
             // Slide 2: static content, push transition from slide 1.

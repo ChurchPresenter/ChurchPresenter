@@ -657,7 +657,7 @@ private class BandFit(
 private fun BibleSlide.BandSplitRow(pRef: BandElement, pVerse: BandElement, sRef: BandElement, sVerse: BandElement) {
     Row(
         modifier = Modifier.fillMaxSize(),
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         // Left half: primary bible
         BibleBandHalf(
@@ -665,7 +665,7 @@ private fun BibleSlide.BandSplitRow(pRef: BandElement, pVerse: BandElement, sRef
                 listOf(pRef, pVerse)
             } else {
                 listOf(pVerse, pRef)
-            }
+            },
         )
         // Right half: secondary bible
         BibleBandHalf(
@@ -673,7 +673,7 @@ private fun BibleSlide.BandSplitRow(pRef: BandElement, pVerse: BandElement, sRef
                 listOf(sRef, sVerse)
             } else {
                 listOf(sVerse, sRef)
-            }
+            },
         )
     }
 }

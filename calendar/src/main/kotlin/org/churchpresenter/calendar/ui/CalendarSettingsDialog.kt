@@ -175,7 +175,7 @@ private fun tabLabel(tab: SettingsTab): String = stringResource(
         SettingsTab.PRESETS -> Res.string.calendar_settings_presets
         SettingsTab.DEFAULTS -> Res.string.calendar_settings_defaults
         SettingsTab.EXPORT -> Res.string.calendar_settings_export
-    }
+    },
 )
 
 private const val WHEN_TINT = 0.16f
@@ -385,7 +385,7 @@ private fun NoteLine(text: String) {
     Text(
         text = text,
         style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize,
-            lineHeight = 16.sp),
+            lineHeight = 16.sp,),
         color = AppTheme.colors.onSurfaceVariant,
     )
 }

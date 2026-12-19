@@ -119,14 +119,14 @@ internal class BibleFrame(
         return Shadow(
             color = base.copy(alpha = alpha),
             offset = Offset(BIBLE_SHADOW_OFFSET_PX * scaleFactor * mul, BIBLE_SHADOW_OFFSET_PX * scaleFactor * mul),
-            blurRadius = 12f * scaleFactor * mul
+            blurRadius = 12f * scaleFactor * mul,
         )
     }
     val primaryBibleTextStyleScaled = if (pShadow) {
         primaryBibleTextStyle.copy(shadow = scaleElementShadow(
             if (isLowerThird) t0.lowerThirdTextShadowColor else t0.textShadowColor,
             if (isLowerThird) t0.lowerThirdTextShadowSize else t0.textShadowSize,
-            if (isLowerThird) t0.lowerThirdTextShadowOpacity else t0.textShadowOpacity
+            if (isLowerThird) t0.lowerThirdTextShadowOpacity else t0.textShadowOpacity,
         ))
     } else {
         primaryBibleTextStyle
@@ -135,7 +135,7 @@ internal class BibleFrame(
         primaryReferenceTextStyle.copy(shadow = scaleElementShadow(
             if (isLowerThird) t0.lowerThirdReferenceShadowColor else t0.referenceShadowColor,
             if (isLowerThird) t0.lowerThirdReferenceShadowSize else t0.referenceShadowSize,
-            if (isLowerThird) t0.lowerThirdReferenceShadowOpacity else t0.referenceShadowOpacity
+            if (isLowerThird) t0.lowerThirdReferenceShadowOpacity else t0.referenceShadowOpacity,
         ))
     } else {
         primaryReferenceTextStyle
@@ -144,7 +144,7 @@ internal class BibleFrame(
         secondaryBibleTextStyle.copy(shadow = scaleElementShadow(
             if (isLowerThird) t1.lowerThirdTextShadowColor else t1.textShadowColor,
             if (isLowerThird) t1.lowerThirdTextShadowSize else t1.textShadowSize,
-            if (isLowerThird) t1.lowerThirdTextShadowOpacity else t1.textShadowOpacity
+            if (isLowerThird) t1.lowerThirdTextShadowOpacity else t1.textShadowOpacity,
         ))
     } else {
         secondaryBibleTextStyle
@@ -153,7 +153,7 @@ internal class BibleFrame(
         secondaryReferenceTextStyle.copy(shadow = scaleElementShadow(
             if (isLowerThird) t1.lowerThirdReferenceShadowColor else t1.referenceShadowColor,
             if (isLowerThird) t1.lowerThirdReferenceShadowSize else t1.referenceShadowSize,
-            if (isLowerThird) t1.lowerThirdReferenceShadowOpacity else t1.referenceShadowOpacity
+            if (isLowerThird) t1.lowerThirdReferenceShadowOpacity else t1.referenceShadowOpacity,
         ))
     } else {
         secondaryReferenceTextStyle
@@ -247,8 +247,8 @@ private fun BoxScope.BibleLowerThirdBand(frame: BibleFrame) {
                             Modifier
                         } else {
                             bgModifier
-                        }
-                    )
+                        },
+                    ),
             ) {
                 if (resolvedBg.type == Constants.BACKGROUND_IMAGE && backgroundImageBitmap != null) {
                     Image(
@@ -262,7 +262,7 @@ private fun BoxScope.BibleLowerThirdBand(frame: BibleFrame) {
                         // The Background tab's preview crops from the center; this is what
                         // makes the two agree.
                         alignment = Alignment.Center,
-                        modifier = Modifier.fillMaxSize().alpha(effectiveOpacity)
+                        modifier = Modifier.fillMaxSize().alpha(effectiveOpacity),
                     )
                 }
                 BandMediaLayers(resolvedBg)
@@ -274,7 +274,7 @@ private fun BoxScope.BibleLowerThirdBand(frame: BibleFrame) {
                     .fillMaxWidth()
                     .fillMaxHeight(lowerThirdFraction)
                     .align(Alignment.BottomCenter)
-                    .background(Color.Black.copy(alpha = resolvedBg.dimPercent / PERCENT))
+                    .background(Color.Black.copy(alpha = resolvedBg.dimPercent / PERCENT)),
             )
         }
         // Gradient overlay
@@ -292,10 +292,10 @@ private fun BoxScope.BibleLowerThirdBand(frame: BibleFrame) {
                             colorStops = arrayOf(
                                 0.0f to gradientTop,
                                 bgConfig.gradientPosition to gradientBottom,
-                                1.0f to gradientBottom
-                            )
-                        )
-                    )
+                                1.0f to gradientBottom,
+                            ),
+                        ),
+                    ),
             )
         }
     }
@@ -315,9 +315,9 @@ private fun BibleFrame.BibleTextArea() {
                     Modifier
                 } else {
                     Modifier.padding(start = leftOffSet, end = rightOffSet, top = topOffSet, bottom = bottomOffSet)
-                }
+                },
             ),
-        contentAlignment = if (isLowerThird) Alignment.BottomCenter else contentAlignment
+        contentAlignment = if (isLowerThird) Alignment.BottomCenter else contentAlignment,
     ) {
         val innerModifier = if (isLowerThird) {
             // Capped at a quarter of the band's own height/width each -- see SongPresenter's identical

@@ -106,7 +106,7 @@ class ProfileMergeCardTest {
     @Test
     fun `once merged, the candidates are of the merge's own kind`() {
         val tiles = ndiTiles + listOf(tile(OutputKind.SCREEN, 0, "A"), tile(OutputKind.SCREEN, 1, "B"),
-            tile(OutputKind.SCREEN, 2, "C"))
+            tile(OutputKind.SCREEN, 2, "C"),)
         val merged = wall.copy(merge = OutputMerge(listOf(MergeTile("ndi:0"), MergeTile("ndi:1"))))
         val proj = ProjectionSettings(
             screenAssignments = listOf(display(0), display(1920), display(3840)),
@@ -207,7 +207,7 @@ class ProfileMergeCardTest {
         card(
             sideBySide,
             proj = { ProjectionSettings(screenAssignments = listOf(display(0)), ndiOutputs = listOf(ndi(), ndi()),
-                outputProfiles = listOf(it)) },
+                outputProfiles = listOf(it),) },
             tiles = ndiTiles + tile(OutputKind.SCREEN, 0, "Lobby TV"),
         ) {
             onNodeWithText("Not in the merge: a different kind of output").assertExists()

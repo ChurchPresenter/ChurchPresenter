@@ -57,7 +57,7 @@ internal fun FullScreenBackdropBox(
         modifier
             .fillMaxSize()
             .graphicsLayer { this.alpha = alpha() }
-            .then(if (paintsModifier) backdrop.bgModifier else Modifier)
+            .then(if (paintsModifier) backdrop.bgModifier else Modifier),
     ) {
         // The stored radius is in the 1920x1080 reference space the rest of the presenter measures in.
         val blurRadius = backgroundBlurRadius(backdrop.bgBlurReferencePx, maxWidth)

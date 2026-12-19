@@ -200,7 +200,7 @@ internal fun ShortcutsToolbar(filter: ShortcutFilter, conflictCount: Int, pressF
             .background(AppTheme.colors.surface)
             .padding(horizontal = 14.dp, vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         if (filter.pressMode) {
             // While listening, the box shows what was filter.pressed rather than accepting text —
@@ -362,7 +362,7 @@ internal fun ShortcutsFooter(
             .background(AppTheme.colors.surface)
             .padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         StandardButton(
             text = stringResource(Res.string.shortcut_settings_reset_all),

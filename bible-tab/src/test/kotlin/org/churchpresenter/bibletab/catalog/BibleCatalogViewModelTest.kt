@@ -114,7 +114,7 @@ class BibleCatalogViewModelTest {
 
         val working = vm(
             FakeSource(
-                installOutcome = BibleInstallOutcome.Success(File(dir, "kjv.spb"), "KJV", 66, "Public domain")
+                installOutcome = BibleInstallOutcome.Success(File(dir, "kjv.spb"), "KJV", 66, "Public domain"),
             ),
             usage = usage,
         )
@@ -198,7 +198,7 @@ class BibleCatalogViewModelTest {
             catalogOf(
                 module("ENG_ACV", languageName = "English"),
                 module("RUS_SYN", language = "RUS", languageName = "Russian"),
-            )
+            ),
         )
 
         model.load()
@@ -206,7 +206,7 @@ class BibleCatalogViewModelTest {
 
         assertEquals(
             listOf("English" to "ENG", "Russian" to "RUS"),
-            model.languages.map { it.name to it.code }
+            model.languages.map { it.name to it.code },
         )
     }
 
@@ -218,7 +218,7 @@ class BibleCatalogViewModelTest {
             catalogOf(
                 module("DEU_LUT", language = "DEU", languageName = "German"),
                 module("ELL_BYZ", language = "ELL", languageName = "Greek"),
-            )
+            ),
         )
 
         model.load()
@@ -233,7 +233,7 @@ class BibleCatalogViewModelTest {
             catalogOf(
                 module("ENG_ACV", languageName = "English"),
                 module("CZE_CZBKR", language = "CZE", languageName = ""),
-            )
+            ),
         )
 
         model.load()
@@ -258,7 +258,7 @@ class BibleCatalogViewModelTest {
     fun `searching by the language's own name for itself finds a translation`() {
         // A Russian speaker would type "рус" long before they would think to try "Russian".
         val model = vm(
-            catalogOf(module("RUS_SYN", language = "RUS", languageName = "Russian", languageNativeName = "русский"))
+            catalogOf(module("RUS_SYN", language = "RUS", languageName = "Russian", languageNativeName = "русский")),
         )
 
         model.load()
@@ -271,7 +271,7 @@ class BibleCatalogViewModelTest {
     @Test
     fun `a language option carries both spellings of its name`() {
         val model = vm(
-            catalogOf(module("RUS_SYN", language = "RUS", languageName = "Russian", languageNativeName = "русский"))
+            catalogOf(module("RUS_SYN", language = "RUS", languageName = "Russian", languageNativeName = "русский")),
         )
 
         model.load()
@@ -291,7 +291,7 @@ class BibleCatalogViewModelTest {
                 module("CZE_CZBKR", language = "CZE", displayName = "CZECH BKR"),
                 module("CZE_CZBKR_2", language = "CZE", displayName = "Czech BKR"),
                 module("ENG_ACV", displayName = "A Conservative Version"),
-            )
+            ),
         )
 
         model.load()
@@ -393,7 +393,7 @@ class BibleCatalogViewModelTest {
             catalogOf(
                 module("ENG_ACV", displayName = "A Conservative Version", identifier = "ACV"),
                 module("RUS_SYN", language = "RUS", displayName = "Synodal", identifier = "SYN"),
-            )
+            ),
         )
         model.load()
         settle()
@@ -418,7 +418,7 @@ class BibleCatalogViewModelTest {
                 module("ENG_KJV", displayName = "King James"),
                 module("ENG_ACV", displayName = "A Conservative Version"),
                 module("RUS_SYN", language = "RUS", displayName = "Synodal King"),
-            )
+            ),
         )
         model.load()
         settle()

@@ -259,7 +259,7 @@ private fun SimulatedResolutionCell(
                     assignment.copy(
                         devWindowWidth = w, devWindowHeight = h,
                         simulatedWindowWidth = 0, simulatedWindowHeight = 0,
-                    )
+                    ),
                 )
             },
         )

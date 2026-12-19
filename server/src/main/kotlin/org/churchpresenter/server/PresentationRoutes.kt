@@ -78,7 +78,7 @@ private fun Route.presentationCatalogRoutes(
                         server.logRest(
                             "/api/presentations/{id}",
                             HttpStatusCode.NotFound.value,
-                            "not_found_or_not_yet_rendered"
+                            "not_found_or_not_yet_rendered",
                         )
                         call.respond(HttpStatusCode.NotFound, "Presentation not found or not yet rendered")
                         return@get
@@ -113,7 +113,7 @@ private fun Route.presentationSlideRoutes(
                         server.logRest(
                             "/api/presentations/{id}/slides/{index}",
                             HttpStatusCode.NotFound.value,
-                            "presentation_not_found"
+                            "presentation_not_found",
                         )
                         call.respond(HttpStatusCode.NotFound, "Presentation not found")
                         return@get
@@ -122,7 +122,7 @@ private fun Route.presentationSlideRoutes(
                         server.logRest(
                             "/api/presentations/{id}/slides/{index}",
                             HttpStatusCode.NotFound.value,
-                            "slide_index_out_of_range"
+                            "slide_index_out_of_range",
                         )
                         call.respond(HttpStatusCode.NotFound, "Slide index out of range")
                         return@get
@@ -163,7 +163,7 @@ private fun Route.presentationSlideRoutes(
                         actionType = "present",
                         title = RemoteLabel.Text(presentationName),
                         detail = RemoteLabel.Slide(index + 1),
-                        clientId = clientId
+                        clientId = clientId,
                     )) }
                     call.respondText("""{"ok":true}""", ContentType.Application.Json)
                 }
@@ -224,7 +224,7 @@ private fun Route.mediaUploadRoutes(
                         if (contentLength > maxBytes) {
                             call.respond(
                                 HttpStatusCode.PayloadTooLarge,
-                                """{"error":"file too large (max ${server._maxMediaUploadMb.value} MB)"}"""
+                                """{"error":"file too large (max ${server._maxMediaUploadMb.value} MB)"}""",
                             )
                             return@post
                         }
@@ -239,13 +239,13 @@ private fun Route.mediaUploadRoutes(
                         if (ext !in Constants.VIDEO_EXTENSIONS && ext !in Constants.AUDIO_EXTENSIONS) {
                             call.respond(
                                 HttpStatusCode.UnsupportedMediaType,
-                                """{"error":"unsupported file type: $ext"}"""
+                                """{"error":"unsupported file type: $ext"}""",
                             )
                             return@post
                         }
                         val uploadDir = File(
                             System.getProperty("user.home"),
-                            ".churchpresenter/device_media"
+                            ".churchpresenter/device_media",
                         ).also { it.mkdirs() }
                         val uniqueName = if (File(uploadDir, safeName).exists()) {
                             val ts = System.currentTimeMillis()
@@ -273,13 +273,13 @@ private fun Route.mediaUploadRoutes(
                             actionType = "upload",
                             title = RemoteLabel.Text(file.name),
                             detail = RemoteLabel.Size(written),
-                            clientId = uploadClientId
+                            clientId = uploadClientId,
                         )) }
                         val escapedPath = file.absolutePath.replace("\\", "\\\\").replace("\"", "\\\"")
                         call.respondText(
                             """{"ok":true,"path":"$escapedPath","name":"""" +
                                 """${file.nameWithoutExtension.replace("\"", "\\\"")}","mediaType":"$mediaType"}""",
-                            ContentType.Application.Json
+                            ContentType.Application.Json,
                         )
                     } catch (e: IOException) {
                         // The client went away mid-upload, or the file could not be written.
@@ -326,11 +326,11 @@ private suspend fun storeUploadedPresentation(
             actionType = "upload",
             title = RemoteLabel.Text(file.name),
             detail = RemoteLabel.Size(fileBytes.size.toLong()),
-            clientId = uploadClientId
+            clientId = uploadClientId,
         )) }
         call.respondText(
             """{"ok":true,"id":"$id","name":"${file.nameWithoutExtension.replace("\"", "\\\"")}"}""",
-            ContentType.Application.Json
+            ContentType.Application.Json,
         )
     } catch (e: IOException) {
         call.respondUploadFailed(e)
@@ -343,7 +343,7 @@ private suspend fun storeUploadedPresentation(
 internal suspend fun ApplicationCall.respondUploadFailed(e: Exception) {
     respond(
         HttpStatusCode.InternalServerError,
-        """{"error":"upload failed: ${e.message?.replace("\"", "\\\"")}"}"""
+        """{"error":"upload failed: ${e.message?.replace("\"", "\\\"")}"}""",
     )
 }
 

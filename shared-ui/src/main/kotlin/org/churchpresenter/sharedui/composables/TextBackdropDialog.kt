@@ -434,7 +434,7 @@ private fun FieldGroup(title: String, fields: @Composable () -> Unit) {
                 modifier = Modifier
                     .width(4.dp)
                     .height(11.dp)
-                    .background(AppTheme.colors.primary, AppTheme.shapes.mark)
+                    .background(AppTheme.colors.primary, AppTheme.shapes.mark),
             )
             SectionLabel(title)
         }

@@ -58,7 +58,7 @@ class StaticPipelineTest {
     fun `pptx loads with notes and renders ARGB at target width`() {
         val pptx = Fixtures.createPptx(
             tempDir,
-            slides = listOf("Welcome" to "greet everyone", "Announcements" to "")
+            slides = listOf("Welcome" to "greet everyone", "Announcements" to ""),
         )
         val result = PresentationLoader.load(pptx)
         val deck = assertIs<LoadResult.Success>(result).deck
@@ -97,7 +97,7 @@ class StaticPipelineTest {
             tempDir,
             previewPdf = previewPdf,
             thumbnails = mapOf("st-aaa-1.jpg" to Fixtures.jpegBytes(320, 180, Color.RED)),
-            slideIwaIds = listOf(11L)
+            slideIwaIds = listOf(11L),
         )
         val deck = assertIs<LoadResult.Success>(PresentationLoader.load(key)).deck
         assertEquals(DeckFormat.KEYNOTE, deck.format)
@@ -122,9 +122,9 @@ class StaticPipelineTest {
             thumbnails = mapOf(
                 "st-uuid-100.jpg" to Fixtures.jpegBytes(320, 180, Color.RED),
                 "st-uuid-200.jpg" to Fixtures.jpegBytes(320, 180, Color.GREEN),
-                "st-uuid-300.jpg" to Fixtures.jpegBytes(320, 180, Color.BLUE)
+                "st-uuid-300.jpg" to Fixtures.jpegBytes(320, 180, Color.BLUE),
             ),
-            slideIwaIds = listOf(30L, 10L, 20L)
+            slideIwaIds = listOf(30L, 10L, 20L),
         )
         val deck = assertIs<LoadResult.Success>(PresentationLoader.load(key)).deck
         assertEquals(3, deck.slideCount)

@@ -62,8 +62,8 @@ internal fun executeProjectItem(
                     word = item.word,
                     transliteration = item.transliteration,
                     pronunciation = "",
-                    definition = item.definition
-                )
+                    definition = item.definition,
+                ),
             )
             presenterManager.setPresentingMode(Presenting.DICTIONARY)
             presenterManager.setShowPresenterWindow(true)
@@ -134,7 +134,7 @@ private fun projectBibleVerse(
         item.verseNumber,
         item.verseText,
         item.verseRange,
-        item.bookId
+        item.bookId,
     )
     presenterManager.setSelectedVerses(
         listOf(
@@ -143,9 +143,9 @@ private fun projectBibleVerse(
                 chapter = item.chapter,
                 verseNumber = item.verseNumber,
                 verseText = item.verseText,
-                verseRange = item.verseRange
-            )
-        )
+                verseRange = item.verseRange,
+            ),
+        ),
     )
     presenterManager.setPresentingMode(Presenting.BIBLE)
     presenterManager.setShowPresenterWindow(true)
@@ -160,10 +160,10 @@ private fun projectAnnouncement(item: ScheduleItem.AnnouncementItem, presenterMa
             Constants.TIMER_MODE_CLOCK -> presenterManager.startAnnouncementSpecificTime(
                 item.targetHour,
                 item.targetMinute,
-                item.targetSecond
+                item.targetSecond,
             )
             Constants.TIMER_MODE_CLOCK_DISPLAY -> presenterManager.startAnnouncementClockDisplay(
-                item.liveClockFormat
+                item.liveClockFormat,
             )
             else -> presenterManager.startAnnouncementCountdown(total, item.timerExpiredText)
         }

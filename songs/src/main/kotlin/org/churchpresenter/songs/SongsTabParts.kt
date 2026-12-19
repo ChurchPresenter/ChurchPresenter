@@ -184,7 +184,7 @@ internal fun SongsTabController.SongsTabPanes(modifier: Modifier) {
             // The handler sits on the tab root, so it sees every key before the search field
             // does. While the caret is in that field the keys belong to the text — left/right
             // move it, and nothing here may swallow them. Same rule as BibleTab.
-            .onPreviewKeyEvent { keyEvent -> handleKey(keyEvent, shortcuts) }
+            .onPreviewKeyEvent { keyEvent -> handleKey(keyEvent, shortcuts) },
     ) {
         // Left panel — Search and song list (fills remaining space)
         SongListSide(this)
@@ -194,7 +194,7 @@ internal fun SongsTabController.SongsTabPanes(modifier: Modifier) {
             lyricsPanelPx = (lyricsPanelPx - delta)
                 .coerceIn(
                     with(density) { 150.dp.toPx() },
-                    with(density) { 800.dp.toPx() }
+                    with(density) { 800.dp.toPx() },
                 )
         }
 
@@ -229,12 +229,12 @@ private fun SongsTabController.SongListSide(row: RowScope) = with(row) {
     val filterTypeMap = mapOf(
         containsText to Constants.CONTAINS,
         startsWithText to Constants.STARTS_WITH,
-        exactMatchText to Constants.EXACT_MATCH
+        exactMatchText to Constants.EXACT_MATCH,
     )
     val filterTypeDisplayMap = mapOf(
         Constants.CONTAINS to containsText,
         Constants.STARTS_WITH to startsWithText,
-        Constants.EXACT_MATCH to exactMatchText
+        Constants.EXACT_MATCH to exactMatchText,
     )
 
     val actionCols = setOf(SongColumnId.FAVORITES, SongColumnId.ADD_TO_SCHEDULE)
@@ -423,7 +423,7 @@ internal fun SongsTabController.SongEditorDialogs() {
                     }
                 }
             },
-        )
+        ),
     )
 
     // New Song Dialog -- in the song book the last new song went into, while that book is still
@@ -437,7 +437,7 @@ internal fun SongsTabController.SongEditorDialogs() {
             title = "",
             songbook = lastSongbook.takeIf { it in songbooks }.orEmpty(),
             lyrics = templateLyrics,
-            secondaryLyrics = templateLyrics
+            secondaryLyrics = templateLyrics,
         )
     }
     songEditor(
@@ -469,7 +469,7 @@ internal fun SongsTabController.SongEditorDialogs() {
                 }
                 }
             },
-        )
+        ),
     )
 }
 
@@ -491,7 +491,7 @@ internal fun SongsTabController.DeleteSongDialog() {
                             Text(
                                 s.sourceFile,
                                 style = AppTheme.typography.caption,
-                                color = AppTheme.colors.onSurfaceVariant
+                                color = AppTheme.colors.onSurfaceVariant,
                             )
                         }
                     }
@@ -513,7 +513,7 @@ internal fun SongsTabController.DeleteSongDialog() {
                         onClick = { dialogs.closeDelete(); dialogs.closeDelete() },
                         hierarchy = ButtonHierarchy.Tertiary,
                     )
-                }
+                },
             )
         }
     }

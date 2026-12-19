@@ -151,7 +151,7 @@ private fun SetupWizardWindow(onClose: () -> Unit, alwaysOnTop: Boolean, content
     val childWindowOpen = remember { mutableStateOf(false) }
     val windowState = rememberWindowState(
         size = uiScaledWindowSize(1120.dp, 760.dp),
-        position = WindowPosition(Alignment.Center)
+        position = WindowPosition(Alignment.Center),
     )
 
     Window(
@@ -162,7 +162,7 @@ private fun SetupWizardWindow(onClose: () -> Unit, alwaysOnTop: Boolean, content
         resizable = true,
         // Stands down while a step has a window of its own open (the Bible catalogue), which
         // would otherwise open behind it.
-        alwaysOnTop = alwaysOnTop && !childWindowOpen.value
+        alwaysOnTop = alwaysOnTop && !childWindowOpen.value,
     ) {
         CompositionLocalProvider(
             LocalToolWindowOwner provides window,
@@ -248,7 +248,7 @@ fun SetupWizardContent(
                                 (slideInHorizontally { it * shift / SLIDE_DIVISOR } + fadeIn()) togetherWith
                                     (slideOutHorizontally { -it * shift / SLIDE_DIVISOR } + fadeOut())
                             },
-                            label = "wizard_step"
+                            label = "wizard_step",
                         ) { currentStep ->
                             WizardStep(
                                 step = currentStep,

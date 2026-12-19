@@ -56,7 +56,7 @@ object ZefaniaSource : BibleSource {
                 val languageNames = BibleLanguageNames.table()
                 BibleCatalogOutcome.Success(
                     outcome.index.modules.map { it.toBibleModule(languageNames) },
-                    outcome.stale
+                    outcome.stale,
                 )
             }
             is ZefaniaRepositoryIndex.IndexOutcome.RateLimited ->
@@ -78,7 +78,7 @@ object ZefaniaSource : BibleSource {
         identifier = identifier,
         displayName = displayName,
         releaseDate = releaseDate,
-        fileStem = fileStem
+        fileStem = fileStem,
     )
 
     override suspend fun install(
@@ -148,7 +148,7 @@ object ZefaniaSource : BibleSource {
             if (result.status !in 200..299) {
                 CrashReporter.reportWarning(
                     "Zefania download returned HTTP ${result.status} (${module.fileStem})",
-                    tags = mapOf("subsystem" to "bible_install", "module" to module.fileStem)
+                    tags = mapOf("subsystem" to "bible_install", "module" to module.fileStem),
                 )
                 return@withContext BibleInstallOutcome.HttpError(result.status)
             }
@@ -181,8 +181,8 @@ object ZefaniaSource : BibleSource {
                     InstallProgress(
                         InstallPhase.CONVERTING,
                         BibleInstallSupport.EXTRACT_END +
-                            (BibleInstallSupport.CONVERT_END - BibleInstallSupport.EXTRACT_END) * fraction
-                    )
+                            (BibleInstallSupport.CONVERT_END - BibleInstallSupport.EXTRACT_END) * fraction,
+                    ),
                 )
             }
             if (!BibleInstallSupport.looksLikeModule(spbPart)) return@withContext BibleInstallOutcome.ConversionFailed
@@ -211,7 +211,7 @@ object ZefaniaSource : BibleSource {
                 destination,
                 parsed.name,
                 parsed.books.size,
-                parsed.rights
+                parsed.rights,
             )
         } finally {
             scratch.deleteRecursively()

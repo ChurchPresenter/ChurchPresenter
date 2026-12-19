@@ -63,26 +63,26 @@ object MarkdownToSongConverter {
         """(?iu)^(?:#{1,4}\s+)?(?:\*\*)?""" +
         """(verse|vers|strophe|куплет|строфа|chorus|refrain|припев|хор|bridge|мост|""" +
         """pre-chorus|prechorus|ending|outro|окончание|конец|intro|вступление|coda|tag)""" +
-        """(?:\s+(\d+))?(?:\*\*)?[:\s]*$"""
+        """(?:\s+(\d+))?(?:\*\*)?[:\s]*$""",
     )
 
     private val authorRegex = Regex(
         """(?i)^\s*(?:(?:author|автор|слова|words|text|lyrics)(?:\s+by)?|by)[:\s]+(.+)""",
-        RegexOption.IGNORE_CASE
+        RegexOption.IGNORE_CASE,
     )
 
     /** A credit line naming the composer after the author: `Words by A, tune by B`. */
     private val composerAfterAuthor = Regex(
         """[,;]\s*(?:music|tune|melody|composer)(?:\s+by)?[:\s]+(.+)""",
-        RegexOption.IGNORE_CASE
+        RegexOption.IGNORE_CASE,
     )
     private val copyrightRegex = Regex(
         """(?i)^\s*(?:copyright|©|\(c\)|\(С\))[:\s]*(.+)""",
-        RegexOption.IGNORE_CASE
+        RegexOption.IGNORE_CASE,
     )
     private val composerRegex = Regex(
         """(?i)^\s*(?:composer|music|музыка|мелодия)(?:\s+by)?[:\s]+(.+)""",
-        RegexOption.IGNORE_CASE
+        RegexOption.IGNORE_CASE,
     )
 
     fun parseMarkdown(markdown: String, sourceFileName: String): List<ParsedSong> {

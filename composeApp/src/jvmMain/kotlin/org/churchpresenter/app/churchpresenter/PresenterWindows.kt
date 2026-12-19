@@ -360,7 +360,7 @@ private fun CrossfadedOutput(
     if (effectiveMode != prevEffectiveMode) prevEffectiveMode = effectiveMode
     Crossfade(
         targetState = effectiveMode,
-        animationSpec = if (screenCrossfadeActive) tween(crossfadeMs) else snap()
+        animationSpec = if (screenCrossfadeActive) tween(crossfadeMs) else snap(),
     ) { mode -> content(mode) }
     OverlayModes(presenterManager, profile, effectiveMode, content)
 }
@@ -555,7 +555,7 @@ private fun ScreenOutputs(
             slot.assignment.targetBoundsX,
             slot.assignment.targetBoundsY,
             slot.assignment.targetBoundsW,
-            slot.assignment.targetBoundsH
+            slot.assignment.targetBoundsH,
         ),
         savedDisplay = slot.assignment.targetDisplay,
         screenCount = screens.size,
@@ -583,7 +583,7 @@ private fun ScreenOutputs(
             placement = WindowPlacement.Floating,
             position = WindowPosition(b.x.dp, b.y.dp),
             width = b.width.dp,
-            height = b.height.dp
+            height = b.height.dp,
         )
     }
 
@@ -656,7 +656,7 @@ private fun KeyOutputWindow(
             slot.assignment.keyTargetBoundsX,
             slot.assignment.keyTargetBoundsY,
             slot.assignment.keyTargetBoundsW,
-            slot.assignment.keyTargetBoundsH
+            slot.assignment.keyTargetBoundsH,
         ),
         slot.assignment.keyTargetDisplay,
     )
@@ -669,7 +669,7 @@ private fun KeyOutputWindow(
             placement = WindowPlacement.Floating,
             position = WindowPosition(b.x.dp, b.y.dp),
             width = b.width.dp,
-            height = b.height.dp
+            height = b.height.dp,
         )
     }
     val spec = OutputWindowSpec(
@@ -687,7 +687,7 @@ private fun KeyOutputWindow(
             PresenterScreen(
                 modifier = Modifier.fillMaxSize().hiddenOutputCursor(hideCursor),
                 appSettings = slot.outputSettings,
-                outputRole = Constants.OUTPUT_ROLE_KEY
+                outputRole = Constants.OUTPUT_ROLE_KEY,
             ) {
                 Box(
                     modifier = Modifier
@@ -700,7 +700,7 @@ private fun KeyOutputWindow(
                             } else {
                                 false
                             }
-                        }
+                        },
                 ) {
                     CrossfadedOutput(
                     env.presenterManager, slot.profile, slot.effectiveMode, slot.crossfadeMs, slot.outputSettings,

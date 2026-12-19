@@ -117,7 +117,7 @@ object BibleBookAbbreviations {
         Res.string.bible_book_abbrev_55, Res.string.bible_book_abbrev_56, Res.string.bible_book_abbrev_57,
         Res.string.bible_book_abbrev_58, Res.string.bible_book_abbrev_59, Res.string.bible_book_abbrev_60,
         Res.string.bible_book_abbrev_61, Res.string.bible_book_abbrev_62, Res.string.bible_book_abbrev_63,
-        Res.string.bible_book_abbrev_64, Res.string.bible_book_abbrev_65, Res.string.bible_book_abbrev_66
+        Res.string.bible_book_abbrev_64, Res.string.bible_book_abbrev_65, Res.string.bible_book_abbrev_66,
     )
 
     @Volatile private var cachedEnglish: Map<Int, List<String>>? = null

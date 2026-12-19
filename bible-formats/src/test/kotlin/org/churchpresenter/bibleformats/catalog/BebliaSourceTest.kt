@@ -292,17 +292,17 @@ class BebliaSourceTest {
         val seen = mutableListOf<InstallProgress>()
 
         assertIs<BibleInstallOutcome.Success>(
-            install(httpServingBytes(body), module(sizeBytes = body.size.toLong())) { seen.add(it) }
+            install(httpServingBytes(body), module(sizeBytes = body.size.toLong())) { seen.add(it) },
         )
 
         assertFalse(
             seen.any { it.phase == InstallPhase.EXTRACTING },
-            "there is no archive here, so nothing is ever extracted"
+            "there is no archive here, so nothing is ever extracted",
         )
         assertEquals(
             listOf(InstallPhase.DOWNLOADING, InstallPhase.CONVERTING, InstallPhase.INSTALLING),
             seen.map { it.phase }.distinct(),
-            "the phases run in order and none repeats after the next has started"
+            "the phases run in order and none repeats after the next has started",
         )
         assertEquals(seen.map { it.fraction }.sorted(), seen.map { it.fraction }, "the bar never rewinds")
         assertEquals(1f, seen.last().fraction)
@@ -318,7 +318,7 @@ class BebliaSourceTest {
         assertTrue(converting.isNotEmpty())
         assertTrue(
             converting.all { it.fraction >= BibleInstallSupport.DOWNLOAD_END },
-            "converting starts where the download ended, not at the extract boundary"
+            "converting starts where the download ended, not at the extract boundary",
         )
         assertTrue(converting.any { it.fraction > BibleInstallSupport.PARSE_END }, "the write half is reported too")
         assertTrue(converting.all { it.fraction <= BibleInstallSupport.CONVERT_END })

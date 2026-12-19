@@ -65,11 +65,11 @@ fun EditorPreview(
     Column(
         modifier = modifier.padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Box(
             modifier = Modifier.weight(1f).fillMaxWidth(),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Box(
                 modifier = Modifier
@@ -78,7 +78,7 @@ fun EditorPreview(
                     .clip(AppTheme.shapes.tag)
                     .border(1.dp, PREVIEW_BORDER, AppTheme.shapes.tag)
                     .background(PREVIEW_BACKDROP),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 if (jsonString != null) {
                     val composition by rememberLottieComposition(jsonString) {
@@ -87,7 +87,7 @@ fun EditorPreview(
                     val progress by animateLottieCompositionAsState(
                         composition = composition,
                         isPlaying = isPlaying,
-                        iterations = Int.MAX_VALUE
+                        iterations = Int.MAX_VALUE,
                     )
 
                     LaunchedEffect(progress) {
@@ -106,7 +106,7 @@ fun EditorPreview(
                             ),
                             contentDescription = null,
                             contentScale = ContentScale.Fit,
-                            modifier = Modifier.fillMaxSize()
+                            modifier = Modifier.fillMaxSize(),
                         )
                     }
                 } else {
@@ -122,7 +122,7 @@ fun EditorPreview(
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             IconButton(
                 icon = rememberVectorPainter(if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow),

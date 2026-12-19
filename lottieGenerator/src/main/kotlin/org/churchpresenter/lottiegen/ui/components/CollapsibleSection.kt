@@ -49,7 +49,7 @@ private fun SectionTick() {
             .width(3.dp)
             .height(14.dp)
             .clip(AppTheme.shapes.mark)
-            .background(Tokens.Tick)
+            .background(Tokens.Tick),
     )
 }
 
@@ -62,7 +62,7 @@ private fun SectionTitle(title: String, modifier: Modifier = Modifier) {
         fontWeight = FontWeight.Bold,
         letterSpacing = Tokens.SectionTitleTracking,
         color = Tokens.TitleText,
-        maxLines = 1
+        maxLines = 1,
     )
 }
 
@@ -85,7 +85,7 @@ fun SectionCard(
             .fillMaxWidth()
             .clip(Tokens.CardShape)
             .background(Tokens.CardBg)
-            .border(1.dp, Tokens.CardBorder, Tokens.CardShape)
+            .border(1.dp, Tokens.CardBorder, Tokens.CardShape),
     ) {
         Row(
             modifier = Modifier
@@ -93,7 +93,7 @@ fun SectionCard(
                 .height(Tokens.SectionHeaderHeight)
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(9.dp)
+            horizontalArrangement = Arrangement.spacedBy(9.dp),
         ) {
             SectionTick()
             SectionTitle(title, Modifier.weight(1f))
@@ -102,7 +102,7 @@ fun SectionCard(
         Box(Modifier.fillMaxWidth().height(1.dp).background(Tokens.Divider))
         Column(
             modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 11.dp, bottom = 13.dp),
-            verticalArrangement = Arrangement.spacedBy(7.dp)
+            verticalArrangement = Arrangement.spacedBy(7.dp),
         ) {
             content()
         }
@@ -128,7 +128,7 @@ fun CollapsibleSection(
 
     val borderColor by animateColorAsState(
         if (expanded) Tokens.CardBorderOpen else Tokens.CardBorder,
-        label = "sectionBorder"
+        label = "sectionBorder",
     )
     val headBg by animateColorAsState(
         when {
@@ -136,7 +136,7 @@ fun CollapsibleSection(
             expanded -> Tokens.HeadBgOpen
             else -> Color.Transparent
         },
-        label = "sectionHeadBg"
+        label = "sectionHeadBg",
     )
     val caretRotation by animateFloatAsState(if (expanded) 180f else 0f, label = "sectionCaret")
 
@@ -145,7 +145,7 @@ fun CollapsibleSection(
             .fillMaxWidth()
             .clip(Tokens.CardShape)
             .background(Tokens.CardBg)
-            .border(1.dp, borderColor, Tokens.CardShape)
+            .border(1.dp, borderColor, Tokens.CardShape),
     ) {
         Row(
             modifier = Modifier
@@ -156,7 +156,7 @@ fun CollapsibleSection(
                 .clickable { expanded = !expanded }
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(9.dp)
+            horizontalArrangement = Arrangement.spacedBy(9.dp),
         ) {
             SectionTick()
             SectionTitle(title, Modifier.weight(1f))
@@ -165,21 +165,21 @@ fun CollapsibleSection(
                     text = hint,
                     fontSize = AppTheme.typography.overline.fontSize,
                     color = Tokens.HintText,
-                    maxLines = 1
+                    maxLines = 1,
                 )
             }
             Icon(
                 imageVector = Icons.Default.KeyboardArrowDown,
                 contentDescription = null,
                 tint = Tokens.Caret,
-                modifier = Modifier.size(14.dp).rotate(caretRotation)
+                modifier = Modifier.size(14.dp).rotate(caretRotation),
             )
         }
 
         AnimatedVisibility(
             visible = expanded,
             enter = expandVertically() + fadeIn(),
-            exit = shrinkVertically() + fadeOut()
+            exit = shrinkVertically() + fadeOut(),
         ) {
             Column(Modifier.fillMaxWidth()) {
                 Box(Modifier.fillMaxWidth().height(1.dp).background(Tokens.Divider))
@@ -187,7 +187,7 @@ fun CollapsibleSection(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(start = 12.dp, end = 12.dp, top = 11.dp, bottom = 13.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     content()
                 }

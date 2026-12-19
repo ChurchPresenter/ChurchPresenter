@@ -217,7 +217,7 @@ fun EditSongContent(
     AppWindowRoot(theme = theme) {
         Panel(
             modifier = Modifier.fillMaxSize(),
-            color = AppTheme.colors.background
+            color = AppTheme.colors.background,
         ) {
             Column(modifier = Modifier.fillMaxSize()) {
                 EditSongMetadata(

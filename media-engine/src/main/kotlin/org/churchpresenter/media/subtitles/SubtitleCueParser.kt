@@ -16,11 +16,11 @@ object SubtitleCueParser {
 
     private val srtTimecode = Regex("""(\d{1,2}):(\d{2}):(\d{2})[,.](\d{1,3})""")
     private val srtArrow = Regex(
-        """(\d{1,2}:\d{2}:\d{2}[,.]\d{1,3})\s*-->\s*(\d{1,2}:\d{2}:\d{2}[,.]\d{1,3})"""
+        """(\d{1,2}:\d{2}:\d{2}[,.]\d{1,3})\s*-->\s*(\d{1,2}:\d{2}:\d{2}[,.]\d{1,3})""",
     )
     private val vttTimecode = Regex("""(?:(\d{1,2}):)?(\d{2}):(\d{2})[.](\d{1,3})""")
     private val vttArrow = Regex(
-        """((?:\d{1,2}:)?\d{2}:\d{2}[.]\d{1,3})\s*-->\s*((?:\d{1,2}:)?\d{2}:\d{2}[.]\d{1,3})"""
+        """((?:\d{1,2}:)?\d{2}:\d{2}[.]\d{1,3})\s*-->\s*((?:\d{1,2}:)?\d{2}:\d{2}[.]\d{1,3})""",
     )
 
     /** Dispatches on [file]'s extension; an unsupported one (or a file that fails to parse) yields `emptyList()`. */

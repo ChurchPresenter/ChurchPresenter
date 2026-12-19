@@ -31,7 +31,7 @@ class CrossReferenceMalformedDataTest {
         repo.ensureLoaded()
 
         listOf(Triple(0, 3, 16), Triple(1000, 3, 16), Triple(43, 0, 16), Triple(43, 1000, 16),
-            Triple(43, 3, 0), Triple(43, 3, 1000)).forEach { (b, c, v) ->
+            Triple(43, 3, 0), Triple(43, 3, 1000),).forEach { (b, c, v) ->
             assertTrue(repo.forVerse(b, c, v).isEmpty(), "$b $c:$v")
         }
     }

@@ -87,7 +87,7 @@ class FileManager {
             path = Path(currentDirectory),
             filters = emptyList(),
             title = "",
-            selectDirectory = true
+            selectDirectory = true,
         )?.absolutePathString()
     }
 
@@ -99,11 +99,11 @@ class FileManager {
             path = null,
             filters = listOf(
                 FileNameExtensionFilter(
-                    "Song Files (*.${Constants.EXTENSION_SPS})", Constants.EXTENSION_SPS
-                )
+                    "Song Files (*.${Constants.EXTENSION_SPS})", Constants.EXTENSION_SPS,
+                ),
             ),
             title = "",
-            selectDirectory = false
+            selectDirectory = false,
         )
     }
 
@@ -115,11 +115,11 @@ class FileManager {
             path = null,
             filters = listOf(
                 FileNameExtensionFilter(
-                    "Bible Files (*.${Constants.EXTENSION_SPB})", Constants.EXTENSION_SPB
-                )
+                    "Bible Files (*.${Constants.EXTENSION_SPB})", Constants.EXTENSION_SPB,
+                ),
             ),
             title = "",
-            selectDirectory = false
+            selectDirectory = false,
         )
     }
 

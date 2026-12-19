@@ -42,7 +42,7 @@ class ImageElementTest {
         size = SizeSpec.Em(2.0, 2.0),
         scaleMode = scaleMode,
         corner = corner,
-        alphaFactor = alphaFactor
+        alphaFactor = alphaFactor,
     )
 
     private fun generate(element: ImageElement): JsonObject =
@@ -121,7 +121,7 @@ class ImageElementTest {
         assertTrue(json.layers().none { it["ty"]!!.jsonPrimitive.int == 2 }, "no image layer expected")
         assertTrue(
             json["assets"]!!.jsonArray.isEmpty(),
-            "no asset expected for a blank image element"
+            "no asset expected for a blank image element",
         )
     }
 }

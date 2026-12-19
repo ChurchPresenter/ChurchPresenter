@@ -81,7 +81,7 @@ class KeynoteDrawableEdgeTest {
                 element(2, point(1f, null)),
                 element(5),
                 naturalSize = size,
-            )
+            ),
         )
         assertEquals(
             listOf(PathIterator.SEG_MOVETO, PathIterator.SEG_LINETO, PathIterator.SEG_CLOSE),

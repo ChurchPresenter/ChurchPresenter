@@ -56,7 +56,7 @@ fun MenuAnchorBox(modifier: Modifier = Modifier, content: @Composable (menuMaxHe
     Box(
         modifier.onGloballyPositioned { coordinates ->
             anchorBottom = with(density) { (coordinates.positionInWindow().y + coordinates.size.height).toDp() }
-        }
+        },
     ) {
         content(menuMaxHeight(windowHeight, anchorBottom))
     }
@@ -105,7 +105,7 @@ fun MenuDivider() {
         Modifier.fillMaxWidth()
             .padding(horizontal = 6.dp, vertical = 4.dp)
             .height(1.dp)
-            .background(AppTheme.colors.outlineVariant)
+            .background(AppTheme.colors.outlineVariant),
     )
 }
 
@@ -175,6 +175,6 @@ internal fun Hairline() {
     Box(
         Modifier.fillMaxWidth()
             .height(1.dp)
-            .background(AppTheme.colors.onSurface.copy(alpha = HAIRLINE_ALPHA))
+            .background(AppTheme.colors.onSurface.copy(alpha = HAIRLINE_ALPHA)),
     )
 }

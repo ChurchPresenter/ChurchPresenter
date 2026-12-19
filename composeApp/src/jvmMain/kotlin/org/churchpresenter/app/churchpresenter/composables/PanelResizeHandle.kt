@@ -112,9 +112,9 @@ internal fun PanelResizeHandle(
                 }
             }
             .pointerHoverIcon(
-                if (collapsed) PointerIcon.Default else PointerIcon(Cursor(Cursor.E_RESIZE_CURSOR))
+                if (collapsed) PointerIcon.Default else PointerIcon(Cursor(Cursor.E_RESIZE_CURSOR)),
             ),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         if (!collapsed) {
             val gripColor = if (dragging) {

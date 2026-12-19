@@ -184,7 +184,7 @@ class MarkdownSongSplittingTest {
         assertEquals(2, song.sections.size, "got ${song.sections.map { it.label }}")
         assertTrue(song.sections.all { it.label.startsWith("Verse") })
         assertTrue(song.sections.flatMap { it.lines }.none { it.matches(Regex("""^\d+\.$""")) },
-            "the marker itself is consumed, not kept as a lyric")
+            "the marker itself is consumed, not kept as a lyric",)
     }
 
     @Test

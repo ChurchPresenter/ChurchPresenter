@@ -74,6 +74,6 @@ fun CrashFeedbackDialog(
                 hierarchy = ButtonHierarchy.Secondary,
                 intent = ButtonIntent.Neutral,
             )
-        }
+        },
     )
 }

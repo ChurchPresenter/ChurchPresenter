@@ -72,7 +72,7 @@ fun ActionIconButton(
             Panel(
                 color = AppTheme.colors.inverseSurface,
                 shape = AppTheme.shapes.xs,
-                tonalElevation = 4.dp
+                tonalElevation = 4.dp,
             ) {
                 if (tooltipContent != null) {
                     tooltipContent()
@@ -81,11 +81,11 @@ fun ActionIconButton(
                         text = tooltipText,
                         color = AppTheme.colors.inverseOnSurface,
                         style = AppTheme.typography.caption,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                     )
                 }
             }
-        }
+        },
     ) {
         val palette = elevationPalette()
         val shape = AppTheme.shapes.control
@@ -101,16 +101,16 @@ fun ActionIconButton(
                         Modifier.raised(shape, palette.tinted(containerColor, contentColor), palette, pressed, hovered)
                     } else {
                         Modifier.clip(shape).background(disabledContainerColor)
-                    }
+                    },
                 )
                 .iconClick(
                     interactionSource = interaction,
                     wash = false,
                     enabled = enabled,
                     role = Role.Button,
-                    onClick = onClick
+                    onClick = onClick,
                 ),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             if (icon != null) {
                 Icon(icon, contentDescription = contentDescription, tint = ink, modifier = Modifier.size(iconSize))
@@ -151,7 +151,7 @@ fun GoLiveButton(
         enabled = enabled,
         containerColor = AppTheme.colors.primary,
         contentColor = AppTheme.colors.onPrimary,
-        modifier = if (dimmed) modifier.alpha(DIMMED_ALPHA) else modifier
+        modifier = if (dimmed) modifier.alpha(DIMMED_ALPHA) else modifier,
     )
 }
 
@@ -175,7 +175,7 @@ fun SavePresetButton(
         // Filled like its neighbours: surfaceVariant read as the disabled state next to them.
         containerColor = AppTheme.colors.tertiary,
         contentColor = AppTheme.colors.onTertiary,
-        modifier = modifier
+        modifier = modifier,
     )
 }
 
@@ -194,6 +194,6 @@ fun AddToScheduleButton(
         enabled = enabled,
         containerColor = AppTheme.colors.secondary,
         contentColor = AppTheme.colors.onSecondary,
-        modifier = modifier
+        modifier = modifier,
     )
 }

@@ -202,7 +202,7 @@ object EasyWorshipConverter {
                                 author = result.getString(COLUMN_AUTHOR).orEmpty(),
                                 copyright = result.getString(COLUMN_COPYRIGHT).orEmpty(),
                                 number = result.getString(COLUMN_NUMBER).orEmpty(),
-                            )
+                            ),
                         )
                     }
                 }

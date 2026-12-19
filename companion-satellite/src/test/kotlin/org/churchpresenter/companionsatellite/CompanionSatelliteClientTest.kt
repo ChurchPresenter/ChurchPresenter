@@ -98,9 +98,9 @@ class CompanionSatelliteClientTest {
 
             assertTrue(
                 events.statuses.map { it.first }.containsAll(
-                    listOf(CompanionConnectionStatus.CONNECTING, CompanionConnectionStatus.CONNECTED)
+                    listOf(CompanionConnectionStatus.CONNECTING, CompanionConnectionStatus.CONNECTED),
                 ),
-                "status passes through CONNECTING, got ${events.statuses.map { it.first }}"
+                "status passes through CONNECTING, got ${events.statuses.map { it.first }}",
             )
             val add = fake.linesStartingWith("ADD-DEVICE").single()
             assertContains(add, "DEVICEID=\"$DEVICE\"")

@@ -123,7 +123,7 @@ object ZefaniaRepositoryIndex {
      */
     private val NAME_REGEX = Regex(
         """^SF_(\d{4}[-_]\d{2}[-_]\d{2})_([A-Za-z]{2,8})_(.+?)(?:_\((.*)\))?\.zip$""",
-        RegexOption.IGNORE_CASE
+        RegexOption.IGNORE_CASE,
     )
 
     @Volatile
@@ -245,7 +245,7 @@ object ZefaniaRepositoryIndex {
         if (response.status.value !in HTTP_OK_RANGE) {
             CrashReporter.reportWarning(
                 "Zefania index fetch returned HTTP ${response.status.value}",
-                tags = mapOf("subsystem" to "zefania_index")
+                tags = mapOf("subsystem" to "zefania_index"),
             )
             return cached?.let { IndexOutcome.Success(it, stale = true) } ?: IndexOutcome.Failure
         }
@@ -259,7 +259,7 @@ object ZefaniaRepositoryIndex {
             // A partial list rendered as if complete would silently hide translations.
             CrashReporter.reportWarning(
                 "Zefania index was truncated by the API",
-                tags = mapOf("subsystem" to "zefania_index")
+                tags = mapOf("subsystem" to "zefania_index"),
             )
             IndexOutcome.Failure
         } else {
@@ -336,7 +336,7 @@ object ZefaniaRepositoryIndex {
             identifier = identifier,
             displayName = displayName.ifBlank { fileName.removeSuffix(".zip") },
             releaseDate = releaseDate,
-            fileStem = BibleCatalogNaming.fileStem(language, identifier)
+            fileStem = BibleCatalogNaming.fileStem(language, identifier),
         )
     }
 

@@ -146,7 +146,7 @@ private fun withPlanningCenterTokens(
         refreshToken = refreshToken,
         tokenExpiresAtEpochMs = expiresAtEpochMs,
         connectedPersonName = personName ?: settings.planningCenterSettings.connectedPersonName,
-    )
+    ),
 )
 
 /** The import's windows: dialogs centred on the main window, in the app's [theme]. */

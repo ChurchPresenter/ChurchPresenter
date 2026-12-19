@@ -129,7 +129,7 @@ class EditorDismissTest {
                 setContent {
                     ChurchPresenterTheme(themeMode = ThemeMode.LIGHT) {
                         BibleEditorApp(fixture.bibles, fixture.data, onClose = {}, io = Dispatchers.Unconfined,
-                            tickClock = false)
+                            tickClock = false,)
                     }
                 }
                 awaitText("Matthew 1")

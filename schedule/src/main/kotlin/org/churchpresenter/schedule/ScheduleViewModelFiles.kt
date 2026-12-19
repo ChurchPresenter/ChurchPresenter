@@ -72,7 +72,7 @@ suspend fun ScheduleViewModel.saveScheduleAs(
         location = start,
         suggestedName = suggestedScheduleFileName(),
         filters = listOf(FileNameExtensionFilter(fileFilterDescription, Constants.EXTENSION_CPS)),
-        title = dialogTitle
+        title = dialogTitle,
     )
     if (file != null) {
         copyMediaIntoLibrary()
@@ -97,7 +97,7 @@ suspend fun ScheduleViewModel.loadSchedule(
         path = start,
         filters = listOf(FileNameExtensionFilter(fileFilterDescription, Constants.EXTENSION_CPS)),
         title = dialogTitle,
-        selectDirectory = false
+        selectDirectory = false,
     )
     if (file == null || !file.exists()) return
     openScheduleFile(file)
@@ -115,7 +115,7 @@ suspend fun ScheduleViewModel.openScheduleFile(file: Path): Boolean {
         val decoded = decodeSchedule(jsonText)
         replaceSchedule(decoded, filePath = file.absolutePathString())
         CrashReporter.breadcrumb(
-            "Schedule opened (${file.fileName}, ${decoded.items.size} items)", category = "schedule"
+            "Schedule opened (${file.fileName}, ${decoded.items.size} items)", category = "schedule",
         )
         true
     } catch (e: CancellationException) {

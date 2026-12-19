@@ -54,17 +54,17 @@ internal fun SceneSourceLayer(
                     }
                 } else {
                     Modifier
-                }
+                },
             )
             .graphicsLayer {
                 rotationZ = t.rotation
                 alpha = t.opacity
-            }
+            },
     ) {
         SceneSourceRenderer(
             source = source,
             fontScale = fontScale,
-            showDiagnostics = isInteractive
+            showDiagnostics = isInteractive,
         )
     }
 }
@@ -153,18 +153,18 @@ private fun SourceGrip(
 
                                     onTransformChanged(
                                         source.id,
-                                        ct.copy(x = snapResult.x, y = snapResult.y)
+                                        ct.copy(x = snapResult.x, y = snapResult.y),
                                     )
                                 }
-                            }
+                            },
                         )
                     }
                 } else {
                     Modifier
-                }
+                },
             )
             .graphicsLayer { rotationZ = t.rotation }
-            .border(2.dp, Color.Cyan)
+            .border(2.dp, Color.Cyan),
     )
 
     if (editable && cw > 0 && ch > 0) {
@@ -174,7 +174,7 @@ private fun SourceGrip(
             canvasHeight = ch,
             onTransformChanged = { newTransform ->
                 onTransformChanged(source.id, newTransform)
-            }
+            },
         )
         RotateHandle(
             transform = t,
@@ -182,7 +182,7 @@ private fun SourceGrip(
             canvasHeight = ch,
             onTransformChanged = { newTransform ->
                 onTransformChanged(source.id, newTransform)
-            }
+            },
         )
     }
 }

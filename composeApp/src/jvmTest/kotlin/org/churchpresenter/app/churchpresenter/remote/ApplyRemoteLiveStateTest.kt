@@ -98,7 +98,7 @@ class ApplyRemoteLiveStateTest {
                 lines = listOf("Amazing grace how sweet the sound"),
                 songSectionIndex = 2,
                 songLineIndex = 1,
-            )
+            ),
         )
 
         val section = presenter.lyricSection.value
@@ -193,7 +193,7 @@ class ApplyRemoteLiveStateTest {
     @Test
     fun `a website's url and title both reach the follower`() {
         val presenter = apply(
-            LiveStateDto(contentType = "WEBSITE", websiteUrl = "https://example.org/notices", websiteTitle = "Notices")
+            LiveStateDto(contentType = "WEBSITE", websiteUrl = "https://example.org/notices", websiteTitle = "Notices"),
         )
 
         assertEquals("https://example.org/notices", presenter.websiteUrl.value)
@@ -221,7 +221,7 @@ class ApplyRemoteLiveStateTest {
                 SceneSource.ShapeSource(
                     id = "s", name = "s", transform = SourceTransform(),
                     shapeType = "rectangle", strokeColor = "#FFF", fillColor = "#000", strokeWidth = 1f,
-                )
+                ),
             ),
         )
 
@@ -265,7 +265,7 @@ class ApplyRemoteLiveStateTest {
     @Test
     fun `a displayed question reaches the follower`() {
         val presenter = apply(
-            LiveStateDto(contentType = "QA", questionId = "q1", questionText = "How do I join a group?")
+            LiveStateDto(contentType = "QA", questionId = "q1", questionText = "How do I join a group?"),
         )
 
         assertEquals("q1", presenter.displayedQuestion.value?.id)
@@ -376,7 +376,7 @@ class ApplyRemoteLiveStateTest {
                 verseNumber = 16,
                 verseText = "For God so loved the world.",
                 verseRange = "16-17",
-            )
+            ),
         )
 
         val verse = presenter.selectedVerses.value.single()

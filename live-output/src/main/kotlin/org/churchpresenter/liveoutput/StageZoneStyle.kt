@@ -52,11 +52,11 @@ internal fun CenteredText(text: String, style: StageMonitorZoneStyle) {
             shadow = style.shadow,
             shadowColor = parseHexColor(style.shadowColor),
             shadowSize = style.shadowSize,
-            shadowOpacity = style.shadowOpacity
+            shadowOpacity = style.shadowOpacity,
         ),
         modifier = Modifier.backdropRoom(style.backdrop).then(painter.modifier),
         onTextLayout = painter::onTextLayout,
-        textAlign = TextAlign.Center
+        textAlign = TextAlign.Center,
     )
 }
 
@@ -89,11 +89,11 @@ internal fun buildTextStyle(
             Shadow(
             color = shadowColor.copy(alpha = shadowOpacity / 100f),
             offset = Offset(shadowSize / SHADOW_OFFSET_DIVISOR, shadowSize / SHADOW_OFFSET_DIVISOR),
-            blurRadius = shadowSize / 5f
+            blurRadius = shadowSize / 5f,
         )
         } else {
             null
-        }
+        },
     )
 }
 

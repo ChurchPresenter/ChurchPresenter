@@ -39,25 +39,25 @@ fun ShadowDetailRow(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
-        itemVerticalAlignment = Alignment.CenterVertically
+        itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         ColorPickerField(
             color = shadowColor,
             onColorChange = onColorChange,
             label = stringResource(Res.string.color).removeSuffix(":"),
-            modifier = Modifier.widthIn(max = 150.dp)
+            modifier = Modifier.widthIn(max = 150.dp),
         )
         NumberSettingsTextField(
             label = stringResource(Res.string.shadow_size),
             initialText = shadowSize,
             onValueChange = onSizeChange,
-            range = 10..500
+            range = 10..500,
         )
         NumberSettingsTextField(
             label = stringResource(Res.string.shadow_opacity),
             initialText = shadowOpacity,
             onValueChange = onOpacityChange,
-            range = 10..100
+            range = 10..100,
         )
     }
 }

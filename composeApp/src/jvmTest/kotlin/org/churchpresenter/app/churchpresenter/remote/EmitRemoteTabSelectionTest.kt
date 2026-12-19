@@ -80,7 +80,7 @@ class EmitRemoteTabSelectionTest {
         assertTrue(emit(item))
 
         assertEquals(RemoteSongSelection(item, goLive = true, source = "remote"), songs.replayCache.single(),
-            "a projected song goes live from the Songs tab")
+            "a projected song goes live from the Songs tab",)
         assertEquals(setOf("songs"), emitted().keys, "a song must not wake another tab")
     }
 

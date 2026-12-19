@@ -230,7 +230,7 @@ class PresentationPlayer(
             layers = placed,
             completedSteps = (stepIndex + 1).coerceAtMost(evaluator?.stepCount ?: 0),
             stepCount = evaluator?.stepCount ?: 0,
-            transition = slideTransition.overlay(nowNanos)
+            transition = slideTransition.overlay(nowNanos),
         )
     }
 
@@ -265,7 +265,7 @@ class PresentationPlayer(
             ((mediaSpec.contentRectPt.x - mediaSpec.boundsPt.x) * scalePxPerPt).toInt(),
             ((mediaSpec.contentRectPt.y - mediaSpec.boundsPt.y) * scalePxPerPt).toInt(),
             (mediaSpec.contentRectPt.w * scalePxPerPt).toInt().coerceAtLeast(1),
-            (mediaSpec.contentRectPt.h * scalePxPerPt).toInt().coerceAtLeast(1)
+            (mediaSpec.contentRectPt.h * scalePxPerPt).toInt().coerceAtLeast(1),
         )
         movieDecoder = EmbeddedVideoDecoder(videoFile, poster, contentRectPx).also { it.start() }
     }
@@ -290,7 +290,7 @@ class PresentationPlayer(
                             spec = layer.spec,
                             bitmap = layer.image.toComposeImageBitmap(),
                             offsetXPx = layer.offsetXPx,
-                            offsetYPx = layer.offsetYPx
+                            offsetYPx = layer.offsetYPx,
                         )
                     }
                     val evaluator = slide.timeline?.let { timeline ->
@@ -299,7 +299,8 @@ class PresentationPlayer(
                             slideWidthPt = deck.slideWidthPt,
                             slideHeightPt = deck.slideHeightPt,
                             layerBounds = slide.layers.associate { it.id to it.boundsPt },
-                            initiallyHiddenLayerIds = slide.layers.filter { !it.initiallyVisible }.map { it.id }.toSet()
+                            initiallyHiddenLayerIds =
+                                slide.layers.filter { !it.initiallyVisible }.map { it.id }.toSet(),
                         )
                     }
                     val loaded = SlideLayers(raws, evaluator)
@@ -361,7 +362,7 @@ private class SlideTransition {
             type = spec.type,
             direction = spec.direction,
             progress = progress.coerceIn(0f, 1f),
-            fromLayers = fromLayers
+            fromLayers = fromLayers,
         )
     }
 }

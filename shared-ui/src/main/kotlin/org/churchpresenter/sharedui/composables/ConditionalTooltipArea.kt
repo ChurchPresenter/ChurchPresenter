@@ -32,7 +32,7 @@ fun ConditionalTooltipArea(
     modifier: Modifier = Modifier,
     tooltipPlacement: TooltipPlacement = TooltipPlacement.ComponentRect(
         anchor = Alignment.BottomCenter,
-        offset = DpOffset(0.dp, 4.dp)
+        offset = DpOffset(0.dp, 4.dp),
     ),
     content: @Composable () -> Unit,
 ) {
@@ -43,7 +43,7 @@ fun ConditionalTooltipArea(
     TooltipArea(
         tooltip = { if (anchor.isFullyVisibleIn(windowInfo.containerSize)) tooltip() },
         tooltipPlacement = tooltipPlacement,
-        modifier = modifier.onGloballyPositioned { anchor.coordinates = it }
+        modifier = modifier.onGloballyPositioned { anchor.coordinates = it },
     ) {
         content()
     }

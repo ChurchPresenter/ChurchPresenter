@@ -71,7 +71,7 @@ internal fun OmtProperties(
     Text(
         stringResource(Res.string.canvas_source_omt),
         style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
 
     if (!status.isReady) {
@@ -79,7 +79,7 @@ internal fun OmtProperties(
             text = stringResource(Res.string.canvas_omt_unavailable),
             color = AppTheme.colors.error,
             fontSize = AppTheme.typography.caption.fontSize,
-            modifier = Modifier.padding(vertical = 4.dp)
+            modifier = Modifier.padding(vertical = 4.dp),
         )
         return
     }
@@ -117,7 +117,7 @@ internal fun OmtProperties(
             },
             color = AppTheme.colors.onSurfaceVariant,
             fontSize = AppTheme.typography.caption.fontSize,
-            modifier = Modifier.padding(vertical = 4.dp)
+            modifier = Modifier.padding(vertical = 4.dp),
         )
     } else {
         Dropdown(

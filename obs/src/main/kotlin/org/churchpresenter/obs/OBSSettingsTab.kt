@@ -105,31 +105,31 @@ fun OBSSettingsTab(
         modifier = Modifier
             .fillMaxSize()
             .background(AppTheme.colors.surfaceVariant)
-            .padding(12.dp)
+            .padding(12.dp),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
                 .padding(end = SettingsScrollbarGutter),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             // ── Connection card ────────────────────────────────────────────────
             SettingsSection(
                 title = stringResource(Res.string.obs_section_connection),
-                modifier = Modifier.fillMaxWidth().widthIn(max = 460.dp)
+                modifier = Modifier.fillMaxWidth().widthIn(max = 460.dp),
             ) {
                 Text(
                     text = stringResource(Res.string.obs_description),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
+                    color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
                 )
                 Spacer(Modifier.height(12.dp))
 
                 SettingSwitchRow(
                     label = Res.string.obs_enable,
                     checked = obs.enabled,
-                    onCheckedChange = { update { copy(enabled = it) } }
+                    onCheckedChange = { update { copy(enabled = it) } },
                 )
 
                 if (obs.enabled) {
@@ -140,7 +140,7 @@ fun OBSSettingsTab(
                     SettingRow(label = Res.string.obs_host) {
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            modifier = Modifier.widthIn(max = 350.dp)
+                            modifier = Modifier.widthIn(max = 350.dp),
                         ) {
                             TextField(
                                 value = hostText,
@@ -149,7 +149,7 @@ fun OBSSettingsTab(
                                     update { copy(host = it) }
                                 },
                                 placeholder = stringResource(Res.string.obs_host_hint),
-                                modifier = Modifier.weight(1f)
+                                modifier = Modifier.weight(1f),
                             )
                             val portName = stringResource(Res.string.server_port)
                             NumberField(
@@ -161,7 +161,7 @@ fun OBSSettingsTab(
                                     increase = stringResource(Res.string.timer_step_increase, portName),
                                     decrease = stringResource(Res.string.timer_step_decrease, portName),
                                 ),
-                                modifier = Modifier.width(110.dp)
+                                modifier = Modifier.width(110.dp),
                             )
                         }
                     }
@@ -177,7 +177,7 @@ fun OBSSettingsTab(
                             },
                             placeholder = stringResource(Res.string.obs_password_hint),
                             visualTransformation = PasswordVisualTransformation(),
-                            modifier = Modifier.widthIn(max = 350.dp)
+                            modifier = Modifier.widthIn(max = 350.dp),
                         )
                     }
 
@@ -212,7 +212,7 @@ private fun ObsConnectionControls(
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (status == OBSWebSocketManager.ConnectionStatus.CONNECTED) {
             StandardButton(
@@ -250,12 +250,12 @@ private fun ObsConnectionControls(
 private fun ObsSceneMappingsCard(obs: OBSSettings, update: (OBSSettings.() -> OBSSettings) -> Unit) {
     SettingsSection(
         title = stringResource(Res.string.obs_scene_mappings),
-        modifier = Modifier.fillMaxWidth().widthIn(max = 460.dp)
+        modifier = Modifier.fillMaxWidth().widthIn(max = 460.dp),
     ) {
         Text(
             text = stringResource(Res.string.obs_scene_mappings_desc),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
+            color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
         )
         Spacer(Modifier.height(12.dp))
 
@@ -265,7 +265,7 @@ private fun ObsSceneMappingsCard(obs: OBSSettings, update: (OBSSettings.() -> OB
                 value = obs.defaultScene,
                 onValueChange = { update { copy(defaultScene = it) } },
                 placeholder = stringResource(Res.string.obs_default_scene_hint),
-                modifier = Modifier.widthIn(max = 350.dp).guideTarget(GuideTargets.OBS_DEFAULT_SCENE)
+                modifier = Modifier.widthIn(max = 350.dp).guideTarget(GuideTargets.OBS_DEFAULT_SCENE),
             )
         }
 
@@ -292,7 +292,7 @@ private fun ObsSceneMappingsCard(obs: OBSSettings, update: (OBSSettings.() -> OB
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 val (mode0, label0) = pair[0]
                 Text(
@@ -300,7 +300,7 @@ private fun ObsSceneMappingsCard(obs: OBSSettings, update: (OBSSettings.() -> OB
                     style = AppTheme.typography.caption,
                     color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
                 SceneMappingField(obs, mode0, update, Modifier.weight(2f))
                 if (pair.size == 2) {
@@ -310,7 +310,7 @@ private fun ObsSceneMappingsCard(obs: OBSSettings, update: (OBSSettings.() -> OB
                         style = AppTheme.typography.caption,
                         color = AppTheme.colors.onSurfaceVariant,
                         maxLines = 1,
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f),
                     )
                     SceneMappingField(obs, mode1, update, Modifier.weight(2f))
                 } else {
@@ -338,6 +338,6 @@ private fun SceneMappingField(
             update { copy(sceneMappings = updated) }
         },
         placeholder = stringResource(Res.string.obs_scene_hint),
-        modifier = modifier
+        modifier = modifier,
     )
 }

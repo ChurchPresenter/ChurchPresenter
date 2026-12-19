@@ -82,7 +82,7 @@ class AnnouncementsTimerActionsTest {
     @Test
     fun `a specific time counts down to its target, and stops again`() {
         val vm = viewModel(
-            AnnouncementsSettings(timerMode = Constants.TIMER_MODE_CLOCK, targetHour = 9, targetMinute = 30)
+            AnnouncementsSettings(timerMode = Constants.TIMER_MODE_CLOCK, targetHour = 9, targetMinute = 30),
         )
         val output = FakeAnnouncementsOutput()
 
@@ -97,7 +97,7 @@ class AnnouncementsTimerActionsTest {
     @Test
     fun `a clock shows the time in its format, and stops again`() {
         val vm = viewModel(
-            AnnouncementsSettings(timerMode = Constants.TIMER_MODE_CLOCK_DISPLAY, liveClockFormat = "HH:mm")
+            AnnouncementsSettings(timerMode = Constants.TIMER_MODE_CLOCK_DISPLAY, liveClockFormat = "HH:mm"),
         )
         val output = FakeAnnouncementsOutput()
 

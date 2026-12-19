@@ -80,7 +80,7 @@ fun SubtitleOverlay(
                          "#1E1E2E"
                      } else {
                          mediaSettings.backgroundColor
-                     }
+                     },
                  ).copy(alpha = bgOpacity)
     }
     val fontFamily = systemFontFamilyOrDefault(mediaSettings.fontType)
@@ -103,7 +103,7 @@ fun SubtitleOverlay(
                 SHADOW_OFFSET_PX * scaleFactor * shadowSizeMul,
                 SHADOW_OFFSET_PX * scaleFactor * shadowSizeMul,
             ),
-            blurRadius = SHADOW_BLUR_PX * scaleFactor * shadowSizeMul
+            blurRadius = SHADOW_BLUR_PX * scaleFactor * shadowSizeMul,
         )
 
         val lineHeightSp = (scaledFontSize * mediaSettings.lineSpacing / 100f).sp
@@ -121,7 +121,7 @@ fun SubtitleOverlay(
             },
             color = textColor,
             fontSize = scaledFontSize.sp,
-            lineHeight = lineHeightSp
+            lineHeight = lineHeightSp,
         )
 
         // A box places the stack where the operator drew it instead of at the configured position.
@@ -155,7 +155,7 @@ fun SubtitleOverlay(
                             .fillMaxWidth()
                             .clip(RoundedCornerShape((CARD_CORNER_RADIUS_DP * scaleFactor).dp))
                             .background(cardBg)
-                            .padding((CARD_PADDING_DP * scaleFactor).dp)
+                            .padding((CARD_PADDING_DP * scaleFactor).dp),
                     ) {
                         BottomAlignedText(
                             text = AnnotatedString(drawnCue.text),

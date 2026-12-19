@@ -268,7 +268,7 @@ private fun MessagePreview(text: String, fullScreen: Boolean) {
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.fillMaxWidth().background(TvArt.TV_BAND).padding(horizontal = 8.dp,
-                        vertical = 5.dp),
+                        vertical = 5.dp,),
                 )
             }
         }

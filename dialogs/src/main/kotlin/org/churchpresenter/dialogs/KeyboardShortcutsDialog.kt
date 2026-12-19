@@ -195,14 +195,14 @@ internal fun KeyboardShortcutsDialogContent(
     fun editOverrides(update: (Map<String, List<KeyChord>>) -> Map<String, List<KeyChord>>) {
         currentSettings = currentSettings.copy(
             keyboardShortcutSettings = currentSettings.keyboardShortcutSettings.copy(
-                overrides = update(currentSettings.keyboardShortcutSettings.overrides)
-            )
+                overrides = update(currentSettings.keyboardShortcutSettings.overrides),
+            ),
         )
     }
 
     Panel(
         modifier = Modifier.fillMaxSize(),
-        color = AppTheme.colors.background
+        color = AppTheme.colors.background,
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             ShortcutsToolbar(filter, conflicts.size, pressFocus)
@@ -236,7 +236,7 @@ internal fun KeyboardShortcutsDialogContent(
                                 .verticalScroll(listScroll)
                                 // Room down the right for the scrollbar, which floats over the list.
                                 .padding(start = 14.dp, end = 20.dp, bottom = 14.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
                             ShortcutRows(
                                 filter, visible, shortcuts, conflicts, ::editOverrides,
@@ -277,7 +277,7 @@ private fun SectionHeading(title: String, subtitle: String) {
         Box(
             modifier = Modifier
                 .size(width = 3.dp, height = 15.dp)
-                .background(AppTheme.colors.primary, AppTheme.shapes.mark)
+                .background(AppTheme.colors.primary, AppTheme.shapes.mark),
         )
         Text(
             text = title,

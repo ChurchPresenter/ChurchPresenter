@@ -246,7 +246,7 @@ internal fun OptionsDialogContent(
             GuideSpotlightHost(Modifier.fillMaxSize()) {
                 Panel(
                     modifier = Modifier.fillMaxSize(),
-                    color = AppTheme.colors.background
+                    color = AppTheme.colors.background,
                 ) {
                     Column(modifier = Modifier.fillMaxSize()) {
                         SettingsTabStrip(
@@ -264,7 +264,7 @@ internal fun OptionsDialogContent(
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxWidth()
-                                .background(AppTheme.colors.background)
+                                .background(AppTheme.colors.background),
                         ) {
                             CompositionLocalProvider(
                                 LocalApplySettings provides applySettings,
@@ -324,7 +324,7 @@ private fun SettingsTabStrip(
         modifier = Modifier
             .fillMaxWidth()
             .background(AppTheme.colors.surface),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         TabStripBackArrow(scrollState)
         ScrollableTabStrip(scrollState, Modifier.weight(1f), divider = true) {
@@ -450,7 +450,7 @@ private fun SettingsTabContent(
             CompanionSatelliteSettingsTab(
                 settings = settings,
                 onSettingsChange = onSettingsChange,
-                viewModel = companionSatelliteViewModel
+                viewModel = companionSatelliteViewModel,
             )
         }
         // Past the OBS tab the numbering depends on whether it is
@@ -459,7 +459,7 @@ private fun SettingsTabContent(
         companionSatelliteTabIndex -> CompanionSatelliteSettingsTab(
             settings = settings,
             onSettingsChange = onSettingsChange,
-            viewModel = companionSatelliteViewModel
+            viewModel = companionSatelliteViewModel,
         )
     }
 }
@@ -472,7 +472,7 @@ private fun SettingsDialogButtons(onCancel: () -> Unit, onApply: () -> Unit, onO
             .background(AppTheme.colors.surface)
             .padding(16.dp),
         horizontalArrangement = Arrangement.End,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         StandardButton(
             text = "${stringResource(Res.string.symbol_cancel)} ${stringResource(Res.string.cancel)}",
@@ -520,7 +520,7 @@ private fun SettingsTab(
         modifier = tab.page?.let { Modifier.guideTarget(GuideTargets.settingsPage(it)) } ?: Modifier,
         // The main window's tab labels, so the two tab rows read as one family.
         textStyle = AppTheme.typography.subtitle.copy(
-            fontWeight = if (selectedIndex == index) FontWeight.SemiBold else FontWeight.Normal
+            fontWeight = if (selectedIndex == index) FontWeight.SemiBold else FontWeight.Normal,
         ),
     )
 }

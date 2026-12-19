@@ -153,19 +153,19 @@ internal fun PresentationRemoteDialogContent(
 ) {
         Panel(
             modifier = Modifier.fillMaxSize(),
-            color = AppTheme.colors.background
+            color = AppTheme.colors.background,
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(scrollState)
                     .padding(16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
                     text = stringResource(Res.string.presentation_remote_description),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.onSurfaceVariant
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
 
                 Spacer(Modifier.height(12.dp))
@@ -175,20 +175,20 @@ internal fun PresentationRemoteDialogContent(
                     onSettingsChange { s ->
                         s.copy(
                             presentationRemoteSettings = s.presentationRemoteSettings.copy(
-                                remoteControlEnabled = enabled
-                            )
+                                remoteControlEnabled = enabled,
+                            ),
                         )
                     }
                 }
                 val remoteInteraction = remember { MutableInteractionSource() }
                 Row(
                     modifier = Modifier.fillMaxWidth().toggleRow(remoteEnabled, setRemoteEnabled, remoteInteraction),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         stringResource(Res.string.presentation_remote_enable),
                         style = AppTheme.typography.body,
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f),
                     )
                     SwitchControl(
                         checked = remoteEnabled,
@@ -213,13 +213,13 @@ internal fun PresentationRemoteDialogContent(
                     Text(
                         stringResource(Res.string.qa_public_access),
                         style = AppTheme.typography.captionStrong,
-                        fontWeight = FontWeight.SemiBold
+                        fontWeight = FontWeight.SemiBold,
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
                         stringResource(Res.string.presentation_remote_tunnel_temporary_note),
                         style = AppTheme.typography.caption,
-                        color = AppTheme.colors.onSurfaceVariant
+                        color = AppTheme.colors.onSurfaceVariant,
                     )
                     Spacer(Modifier.height(8.dp))
                     TunnelUnprotectedWarning(apiKeyEnabled, apiKey)
@@ -233,7 +233,7 @@ internal fun PresentationRemoteDialogContent(
                         stringResource(Res.string.presentation_server_not_running),
                         style = AppTheme.typography.caption,
                         color = AppTheme.colors.onSurfaceVariant,
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Center,
                     )
                 }
 
@@ -265,7 +265,7 @@ private fun PresentationRemoteQr(
         stringResource(Res.string.presentation_remote_uses_api_key),
         style = AppTheme.typography.caption,
         color = AppTheme.colors.onSurfaceVariant,
-        textAlign = TextAlign.Center
+        textAlign = TextAlign.Center,
     )
     Spacer(Modifier.height(8.dp))
     if (qrBitmap != null) {
@@ -276,7 +276,7 @@ private fun PresentationRemoteQr(
         stringResource(Res.string.qa_qr_code_shows),
         style = AppTheme.typography.caption,
         color = AppTheme.colors.onSurfaceVariant,
-        textAlign = TextAlign.Center
+        textAlign = TextAlign.Center,
     )
     Spacer(Modifier.height(4.dp))
     SelectionContainer {
@@ -284,7 +284,7 @@ private fun PresentationRemoteQr(
             qrUrl,
             style = AppTheme.typography.caption,
             color = AppTheme.colors.primary,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
         )
     }
     Spacer(Modifier.height(8.dp))
@@ -312,7 +312,7 @@ private fun PresentationTunnelControls(
             Text(
                 stringResource(Res.string.presentation_public_access_description),
                 style = AppTheme.typography.caption,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
             Spacer(Modifier.height(8.dp))
             StandardButton(
@@ -335,7 +335,7 @@ private fun PresentationTunnelControls(
             Text(
                 tunnelStatus.message,
                 style = AppTheme.typography.caption,
-                color = AppTheme.colors.error
+                color = AppTheme.colors.error,
             )
             Spacer(Modifier.height(8.dp))
             StandardButton(

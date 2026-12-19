@@ -83,7 +83,7 @@ object PlanningCenterScriptureDetector {
             chapter = reference.chapter,
             verseNumber = reference.verseStart,
             verseText = text,
-            verseRange = range
+            verseRange = range,
         )
     }
 }

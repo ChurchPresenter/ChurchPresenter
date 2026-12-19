@@ -132,7 +132,7 @@ class CompanionServerAtemKeyTest {
                 detectedKeyersPerMe = listOf(4, 4, 4, 4),
                 detectedDownstreamKeyers = 2,
             ),
-            lowerThirdFolder = ""
+            lowerThirdFolder = "",
         )
     }
 
@@ -239,7 +239,7 @@ class CompanionServerAtemKeyTest {
             fake.awaitCommandsNamed("CKOn", 1)
             assertTrue(
                 fake.commandsNamed("CDsL").isEmpty() && fake.commandsNamed("DDsA").isEmpty(),
-                "the override has to win, or a request aimed at the programme bus lands on the DSK"
+                "the override has to win, or a request aimed at the programme bus lands on the DSK",
             )
         }
     }

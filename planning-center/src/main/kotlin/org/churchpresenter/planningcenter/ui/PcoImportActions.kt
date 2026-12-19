@@ -89,7 +89,7 @@ internal suspend fun importSelection(
                             verse.verseNumber,
                             verse.verseText,
                             verse.verseRange,
-                            verse.bookId
+                            verse.bookId,
                         )
                     }
                 } else if (entry.selected && !hasSelectedAttachments) {
@@ -136,7 +136,7 @@ for (att in attachments) {
                 imported.filePath,
                 pco.title.ifBlank { imported.fileName },
                 imported.slideCount,
-                imported.fileType
+                imported.fileType,
             )
         is PlanningCenterImportViewModel.ImportedMedia.Picture -> {
             pictureFolderPath = imported.folderPath
@@ -147,7 +147,7 @@ for (att in attachments) {
             actions.onAddMedia(
                 imported.mediaUrl,
                 pco.title.ifBlank { imported.mediaTitle },
-                "local"
+                "local",
             )
         null -> {}
     }
@@ -169,6 +169,6 @@ internal suspend fun newSongPrefill(
         songbook = viewModel.defaultSongbookForNewSongs,
         author = pco.songAuthor ?: "",
         lyrics = (detail?.lyrics ?: "").split("\n"),
-        ccliNumber = pco.songCcliNumber ?: ""
+        ccliNumber = pco.songCcliNumber ?: "",
     )
 }

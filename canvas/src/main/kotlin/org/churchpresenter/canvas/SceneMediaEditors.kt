@@ -132,11 +132,11 @@ internal fun ImageProperties(
     Text(
         stringResource(Res.string.canvas_source_image),
         style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         PropertyTextField(strFilePath, source.filePath, Modifier.weight(1f)) { v ->
             onUpdate(source.copy(filePath = v))
@@ -148,7 +148,7 @@ internal fun ImageProperties(
                 scope.launch {
                     val imageFilter = FileNameExtensionFilter(
                         strImageFiles,
-                        "png", "jpg", "jpeg", "gif", "bmp", "webp", "heic", "heif", "svg"
+                        "png", "jpg", "jpeg", "gif", "bmp", "webp", "heic", "heif", "svg",
                     )
                     val startPath = if (source.filePath.isNotEmpty()) {
                         try { Path(source.filePath).parent } catch (_: Exception) { null }
@@ -159,7 +159,7 @@ internal fun ImageProperties(
                         path = startPath,
                         filters = listOf(imageFilter),
                         title = strSelectImage,
-                        selectDirectory = false
+                        selectDirectory = false,
                     )
                     if (file != null) {
                         onUpdate(source.copy(filePath = file.absolutePathString()))
@@ -189,27 +189,27 @@ internal fun TextProperties(source: SceneSource.TextSource, onUpdate: (SceneSour
     Text(
         stringResource(Res.string.canvas_source_text),
         style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
 
     TextContentEditor(source, onUpdate)
     PropertySliderWithInput(
         stringResource(Res.string.canvas_letter_spacing),
-        source.letterSpacing, MIN_LETTER_SPACING, MAX_LETTER_SPACING, "%"
+        source.letterSpacing, MIN_LETTER_SPACING, MAX_LETTER_SPACING, "%",
     ) { v -> onUpdate(source.copy(letterSpacing = v)) }
     PropertySliderWithInput(
         stringResource(Res.string.canvas_text_curve),
         source.curve,
         -MAX_TEXT_CURVE,
         MAX_TEXT_CURVE,
-        "%"
+        "%",
     ) { v ->
         onUpdate(source.copy(curve = v))
     }
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         FontSettingsDropdown(
             label = stringResource(Res.string.canvas_font),
@@ -217,13 +217,13 @@ internal fun TextProperties(source: SceneSource.TextSource, onUpdate: (SceneSour
             fonts = availableFonts,
             fillWidth = true,
             onValueChange = { onUpdate(source.copy(fontFamily = it)) },
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         PropertyIntField(
             stringResource(Res.string.canvas_clock_font_size),
             source.fontSize,
             MIN_FONT_SIZE..MAX_FONT_SIZE,
-            Modifier.weight(1f)
+            Modifier.weight(1f),
         ) { onUpdate(source.copy(fontSize = it)) }
     }
     val style = CanvasTextStyle(
@@ -241,14 +241,14 @@ internal fun TextProperties(source: SceneSource.TextSource, onUpdate: (SceneSour
                 underline = it.underline,
                 strikethrough = it.strikethrough,
                 outline = it.outline,
-            )
+            ),
         )
     }
     TextAlignmentRow(source, onUpdate)
     CanvasColorField(
         color = source.fontColor,
         onColorChange = { onUpdate(source.copy(fontColor = it)) },
-        label = stringResource(Res.string.canvas_font)
+        label = stringResource(Res.string.canvas_font),
     )
     // One field for the background: None leaves it out, and a color may be see-through.
     CanvasColorField(
@@ -276,25 +276,25 @@ private fun TextContentEditor(source: SceneSource.TextSource, onUpdate: (SceneSo
         },
         label = stringResource(Res.string.canvas_text_content),
         multiline = true,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     )
     Text(
         text = stringResource(Res.string.canvas_expand_text_field),
         style = AppTheme.typography.captionSmall,
         color = AppTheme.colors.primary,
-        modifier = Modifier.linkClick { showTextDialog = true }.padding(vertical = 2.dp)
+        modifier = Modifier.linkClick { showTextDialog = true }.padding(vertical = 2.dp),
     )
     if (showTextDialog) {
         OwnedDialogWindow(
             onCloseRequest = { showTextDialog = false },
             state = rememberDialogState(size = uiScaledWindowSize(600.dp, 450.dp)),
             title = stringResource(Res.string.canvas_text_content),
-            resizable = true
+            resizable = true,
         ) {
             ProvideUiScale {
                 Panel(
                     modifier = Modifier.fillMaxSize(),
-                    color = AppTheme.colors.background
+                    color = AppTheme.colors.background,
                 ) {
                     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
                         TextField(
@@ -337,7 +337,7 @@ internal fun ColorProperties(source: SceneSource.ColorSource, onUpdate: (SceneSo
     Text(
         stringResource(Res.string.canvas_source_color),
         style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     CanvasColorOpacityField(
         source.color,
@@ -364,7 +364,7 @@ internal fun ColorProperties(source: SceneSource.ColorSource, onUpdate: (SceneSo
             source.gradientAngle,
             0f,
             MAX_ANGLE_DEGREES,
-            "°"
+            "°",
         ) { v ->
             onUpdate(source.copy(gradientAngle = v))
         }
@@ -373,7 +373,7 @@ internal fun ColorProperties(source: SceneSource.ColorSource, onUpdate: (SceneSo
             source.gradientPosition * PERCENT_SCALE,
             0f,
             PERCENT_SCALE,
-            "%"
+            "%",
         ) { v ->
             onUpdate(source.copy(gradientPosition = (v / 100f).coerceIn(0f, 1f)))
         }
@@ -395,11 +395,11 @@ internal fun VideoProperties(
     Text(
         stringResource(Res.string.canvas_source_video),
         style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         PropertyTextField(strFilePath, source.filePath, Modifier.weight(1f)) { v ->
             onUpdate(source.copy(filePath = v))
@@ -411,7 +411,7 @@ internal fun VideoProperties(
                 scope.launch {
                     val videoFilter = FileNameExtensionFilter(
                         strVideoFiles,
-                        "mp4", "mov", "avi", "mkv", "wmv", "flv", "webm", "m4v"
+                        "mp4", "mov", "avi", "mkv", "wmv", "flv", "webm", "m4v",
                     )
                     val startPath = if (source.filePath.isNotEmpty()) {
                         try { Path(source.filePath).parent } catch (_: Exception) { null }
@@ -422,7 +422,7 @@ internal fun VideoProperties(
                         path = startPath,
                         filters = listOf(videoFilter),
                         title = strSelectVideo,
-                        selectDirectory = false
+                        selectDirectory = false,
                     )
                     if (file != null) {
                         onUpdate(source.copy(filePath = file.absolutePathString()))
@@ -450,7 +450,7 @@ internal fun BrowserProperties(source: SceneSource.BrowserSource, onUpdate: (Sce
     Text(
         stringResource(Res.string.canvas_source_browser),
         style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     PropertyTextField(stringResource(Res.string.website_url_label), source.url) { v ->
         onUpdate(source.copy(url = v))
@@ -465,7 +465,7 @@ internal fun BrowserProperties(source: SceneSource.BrowserSource, onUpdate: (Sce
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
                 maxLines = 1,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
     }
@@ -474,13 +474,13 @@ internal fun BrowserProperties(source: SceneSource.BrowserSource, onUpdate: (Sce
             stringResource(Res.string.canvas_render_width),
             source.renderWidth,
             MIN_RENDER_WIDTH..MAX_RENDER_WIDTH,
-            Modifier.weight(1f)
+            Modifier.weight(1f),
         ) { onUpdate(source.copy(renderWidth = it)) }
         PropertyIntField(
             stringResource(Res.string.canvas_render_height),
             source.renderHeight,
             MIN_RENDER_HEIGHT..MAX_RENDER_HEIGHT,
-            Modifier.weight(1f)
+            Modifier.weight(1f),
         ) { onUpdate(source.copy(renderHeight = it)) }
     }
     PropertyIntField(stringResource(Res.string.canvas_fps), source.fps, 1..MAX_FPS) {

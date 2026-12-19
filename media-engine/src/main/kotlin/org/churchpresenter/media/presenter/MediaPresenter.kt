@@ -50,7 +50,7 @@ fun MediaPresenter(
         modifier = modifier
             .fillMaxSize()
             .background(Color.Black)
-            .alpha(transitionAlpha)
+            .alpha(transitionAlpha),
     ) {
         if (viewModel.isLoaded && isVisible) {
             // No VLC instance here — the single master SoftwareVideoPlayer (hosted in

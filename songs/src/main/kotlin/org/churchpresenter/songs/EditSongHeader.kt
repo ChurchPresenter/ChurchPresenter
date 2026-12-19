@@ -76,7 +76,7 @@ internal fun EditSongMetadata(
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceContainerLow)
             .padding(horizontal = 18.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         EditSongTitleRow(state, names, songbooks, isVisible)
         EditSongDetailsRow(state, tuning)

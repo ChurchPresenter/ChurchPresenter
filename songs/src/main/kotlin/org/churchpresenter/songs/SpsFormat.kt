@@ -31,7 +31,7 @@ internal fun loadSpsSqlite(file: java.io.File): List<SongItem> {
 
         // Load all items
         val result = JdbcDatabase.executeQuery(c,
-            "SELECT number, title, category, tune, words, music, song_text FROM Songs ORDER BY number")
+            "SELECT number, title, category, tune, words, music, song_text FROM Songs ORDER BY number",)
         for (row in result) {
             val songText = row.getString(6)
             val lyrics = parseSqliteLyrics(songText)
@@ -43,8 +43,8 @@ internal fun loadSpsSqlite(file: java.io.File): List<SongItem> {
                     tune = row.getString(SQLITE_COL_TUNE).trim(),
                     author = row.getString(SQLITE_COL_AUTHOR).trim(),
                     composer = row.getString(SQLITE_COL_COMPOSER).trim(),
-                    lyrics = lyrics
-                )
+                    lyrics = lyrics,
+                ),
             )
         }
     }
@@ -100,7 +100,7 @@ internal fun parseLyrics(lyricsText: String): List<String> {
                     firstLine.startsWith("{") -> Constants.SECTION_TYPE_CHORUS
                     else -> Constants.OTHER
                 },
-                lines = sectionLines
+                lines = sectionLines,
             )
 
             sections.add(section)
@@ -189,7 +189,7 @@ private fun spsLineFor(existingLine: String, song: SongItem): String {
     val categoryId = parts.getOrElse(2) { "" }
     val lyricsText = spsLyricsText(song.lyrics)
     return listOf(
-        song.number, song.title, categoryId, song.tune, song.author, song.composer, lyricsText
+        song.number, song.title, categoryId, song.tune, song.author, song.composer, lyricsText,
     ).joinToString(SPS_FIELD_SEPARATOR)
 }
 
@@ -219,7 +219,7 @@ private fun spsLyricsText(lyrics: List<String>): String {
             currentSection = StringBuilder()
             // Start new section with the marker (strip [] or {} wrapping for SPS format)
             currentSection.append(
-                trimmedLine.removePrefix("[").removePrefix("{").removeSuffix("]").removeSuffix("}")
+                trimmedLine.removePrefix("[").removePrefix("{").removeSuffix("]").removeSuffix("}"),
             )
         } else if (trimmedLine.isNotEmpty()) {
             if (currentSection.isNotEmpty()) currentSection.append("@%")

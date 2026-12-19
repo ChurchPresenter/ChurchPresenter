@@ -91,13 +91,13 @@ internal fun CanvasTabScope.CanvasLeftPanel(sceneViewModel: SceneViewModel) {
             .fillMaxHeight()
             .padding(start = 4.dp, top = 4.dp, bottom = 4.dp)
             .bibleListCard()
-            .padding(8.dp)
+            .padding(8.dp),
     ) {
         // Scene selector section
         Text(
             stringResource(Res.string.canvas_scenes),
             style = AppTheme.typography.subtitle,
-            color = AppTheme.colors.onSurface
+            color = AppTheme.colors.onSurface,
         )
         Spacer(Modifier.height(4.dp))
         CanvasSceneList(sceneViewModel, Modifier.weight(CANVAS_SCENE_LIST_WEIGHT).fillMaxWidth())
@@ -117,7 +117,7 @@ internal fun CanvasTabScope.CanvasLeftPanel(sceneViewModel: SceneViewModel) {
         Text(
             stringResource(Res.string.canvas_sources),
             style = AppTheme.typography.subtitle,
-            color = AppTheme.colors.onSurface
+            color = AppTheme.colors.onSurface,
         )
         Spacer(Modifier.height(4.dp))
 
@@ -210,7 +210,7 @@ private fun CanvasTabScope.SceneRow(
             .background(sceneColors.background)
             .hoverable(sceneHover)
             .padding(start = 10.dp, end = 8.dp, top = rowPad(4.dp), bottom = rowPad(4.dp)),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         if (isRenaming) {
             TextField(
@@ -240,8 +240,8 @@ private fun CanvasTabScope.SceneRow(
                         onDoubleClick = {
                             renamingSceneId = scene.id
                             renameText = scene.name
-                        }
-                    )
+                        },
+                    ),
             )
             if (isMismatched) {
                 Icon(
@@ -343,7 +343,7 @@ private fun CanvasTabScope.CanvasSourcePanel(
     // Source toolbar
     Row(
         horizontalArrangement = Arrangement.spacedBy(2.dp),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     ) {
         AddSourceButton(sceneViewModel)
         SelectedSourceButtons(sceneViewModel)
@@ -370,7 +370,7 @@ private fun CanvasTabScope.SourceRow(
             .background(sourceColors.background)
             .hoverable(sourceHover)
             .padding(start = 4.dp, end = 4.dp, top = rowPad(2.dp), bottom = rowPad(2.dp)),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         SourceRowToggles(sceneViewModel, source)
 
@@ -379,7 +379,7 @@ private fun CanvasTabScope.SourceRow(
             style = AppTheme.typography.caption,
             color = AppTheme.colors.onSurface,
             modifier = Modifier.weight(1f).alpha(if (source.visible) 1f else CANVAS_HIDDEN_SOURCE_ALPHA)
-                .initialPassClickable { sceneViewModel.selectSource(source.id) }
+                .initialPassClickable { sceneViewModel.selectSource(source.id) },
         )
         // The canvas clips what it draws, so a layer past an edge is cut off or gone
         // with nothing else on screen saying it is still there.
@@ -395,7 +395,7 @@ private fun CanvasTabScope.SourceRow(
                     Icons.Filled.Warning,
                     contentDescription = placementText,
                     modifier = Modifier.size(14.dp),
-                    tint = AppTheme.colors.error
+                    tint = AppTheme.colors.error,
                 )
             }
         }

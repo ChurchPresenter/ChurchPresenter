@@ -102,11 +102,11 @@ class TabSectionTest {
             val shown = renderedText()
             assertEquals(
                 Tabs.entries.size, shown.size,
-                "one label per tab, no more and no fewer — saw $shown"
+                "one label per tab, no more and no fewer — saw $shown",
             )
             assertEquals(
                 shown.size, shown.toSet().size,
-                "every tab needs a distinct label or two of them are indistinguishable: $shown"
+                "every tab needs a distinct label or two of them are indistinguishable: $shown",
             )
             assertTrue(shown.none { it.isBlank() }, "a tab with no label is unclickable in practice: $shown")
         }
@@ -335,7 +335,7 @@ class TabSectionTest {
 
             assertEquals(
                 1, arrowCount(),
-                "only the forward arrow: the row starts at the left edge, so there is nothing behind it yet"
+                "only the forward arrow: the row starts at the left edge, so there is nothing behind it yet",
             )
         }
     }

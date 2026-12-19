@@ -70,7 +70,7 @@ private fun InstanceLinkStatusRows(link: InstanceLinkBridge) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             // 1s ticker so the "reconnecting in Xs" countdown stays current while
             // the link is down; idle (single recomposition) otherwise.
@@ -91,7 +91,7 @@ private fun InstanceLinkStatusRows(link: InstanceLinkBridge) {
                 },
                 errorLabel = retrySecondsLeft?.let {
                     stringResource(Res.string.instance_link_status_reconnecting_in, it.toInt())
-                }
+                },
             )
             // != DISCONNECTED (not just CONNECTED/CONNECTING) so the operator can
             // stop an ERROR-state retry loop without reopening the dialog.
@@ -114,7 +114,7 @@ private fun InstanceLinkStatusRows(link: InstanceLinkBridge) {
         ConnectionStatusRow(
             status = InstanceLinkStatus.CONNECTED,
             connectedLabel = stringResource(Res.string.instance_link_primary_badge, link.followerCount),
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
         )
     }
 }
@@ -145,7 +145,7 @@ private fun ScheduleSidebarCompanionPanel(
                 CompanionConnectionChipRow(
                     connections = leftSidebarConnections,
                     selectedId = selectedLeftSidebarId,
-                    onSelect = { selectedLeftSidebarId = it }
+                    onSelect = { selectedLeftSidebarId = it },
                 )
                 Spacer(modifier = Modifier.height(8.dp))
             }

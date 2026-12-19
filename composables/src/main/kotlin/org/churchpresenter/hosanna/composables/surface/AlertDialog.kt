@@ -75,7 +75,7 @@ fun AlertDialog(
                         Box(
                             Modifier
                                 .weight(1f, fill = false)
-                                .padding(bottom = AlertDialogDefaults.Padding)
+                                .padding(bottom = AlertDialogDefaults.Padding),
                         ) { text() }
                     }
                 }

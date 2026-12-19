@@ -13,7 +13,7 @@ fun main(args: Array<String>) = application {
         LaunchMode.BAND -> Window(
             onCloseRequest = ::exitApplication,
             title = Strings.bandAppTitle,
-            state = rememberWindowState(width = 1320.dp, height = 760.dp)
+            state = rememberWindowState(width = 1320.dp, height = 760.dp),
         ) {
             // The band generator on its own, saving nowhere: for looking at it without the app.
             BibleLottieGenApp(outputDir = null, onFileSaved = null, embedded = false)
@@ -21,14 +21,14 @@ fun main(args: Array<String>) = application {
         LaunchMode.EDITOR -> Window(
             onCloseRequest = ::exitApplication,
             title = Strings.editorWindowTitle,
-            state = rememberWindowState(width = 1500.dp, height = 950.dp)
+            state = rememberWindowState(width = 1500.dp, height = 950.dp),
         ) {
             StyleEditorApp(standalone = true)
         }
         LaunchMode.GENERATOR -> Window(
             onCloseRequest = ::exitApplication,
             title = Strings.appTitle,
-            state = rememberWindowState(width = 1200.dp, height = 800.dp)
+            state = rememberWindowState(width = 1200.dp, height = 800.dp),
         ) {
             App()
         }

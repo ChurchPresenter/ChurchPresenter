@@ -141,7 +141,7 @@ fun detectScreensFromAwt(): List<DetectedScreen> {
             boundsX = bounds.x,
             boundsY = bounds.y,
             boundsW = bounds.width,
-            boundsH = bounds.height
+            boundsH = bounds.height,
         )
     }
 }
@@ -293,14 +293,14 @@ fun ProjectionSettingsTab(
         modifier = Modifier
             .fillMaxSize()
             .background(AppTheme.colors.surfaceVariant)
-            .padding(14.dp)
+            .padding(14.dp),
     ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(scrollState)
             .padding(end = SettingsScrollbarGutter),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
     ScreenAssignmentCard(
         settings = settings,
@@ -373,7 +373,7 @@ private fun WindowPositionCard(
         // Visual representation box with position fields
         Column(
             modifier = Modifier.fillMaxWidth(HALF_WIDTH),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // Top position
             NumberSettingsTextField(
@@ -384,14 +384,14 @@ private fun WindowPositionCard(
                         s.copy(projectionSettings = s.projectionSettings.copy(windowTop = value))
                     }
                 },
-                range = 0..10000
+                range = 0..10000,
             )
 
             // Middle row - Left, TV, Right
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 // Left position
                 NumberSettingsTextField(
@@ -402,7 +402,7 @@ private fun WindowPositionCard(
                             s.copy(projectionSettings = s.projectionSettings.copy(windowLeft = value))
                         }
                     },
-                    range = 0..10000
+                    range = 0..10000,
                 )
 
                 TvScreenBox(
@@ -418,7 +418,7 @@ private fun WindowPositionCard(
                         Text(
                             text = stringResource(Res.string.screen),
                             style = AppTheme.typography.captionSmall,
-                            color = AppTheme.colors.onSurfaceVariant
+                            color = AppTheme.colors.onSurfaceVariant,
                         )
                     }
                 }
@@ -432,7 +432,7 @@ private fun WindowPositionCard(
                             s.copy(projectionSettings = s.projectionSettings.copy(windowRight = value))
                         }
                     },
-                    range = 0..10000
+                    range = 0..10000,
                 )
             }
 
@@ -445,7 +445,7 @@ private fun WindowPositionCard(
                         s.copy(projectionSettings = s.projectionSettings.copy(windowBottom = value))
                     }
                 },
-                range = 0..10000
+                range = 0..10000,
             )
         }
 
@@ -456,7 +456,7 @@ private fun WindowPositionCard(
             text = stringResource(Res.string.projection_position_help),
             style = AppTheme.typography.caption,
             color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }
@@ -520,12 +520,12 @@ private fun AudioDeviceRow(
         } else {
             Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
                 text = stringResource(Res.string.audio_output_device),
                 style = AppTheme.typography.body,
-                color = AppTheme.colors.onSurface
+                color = AppTheme.colors.onSurface,
             )
 
             Box {
@@ -565,7 +565,7 @@ private fun AudioDeviceRow(
                                 expanded = false
                                 onSettingsChange { s ->
                                     s.copy(
-                                        projectionSettings = s.projectionSettings.copy(audioOutputDeviceId = device.id)
+                                        projectionSettings = s.projectionSettings.copy(audioOutputDeviceId = device.id),
                                     )
                                 }
                             },
@@ -581,17 +581,17 @@ private fun AudioDeviceRow(
                 .fillMaxWidth()
                 .background(
                     AppTheme.colors.errorContainer.copy(alpha = 0.3f),
-                    AppTheme.shapes.tag
+                    AppTheme.shapes.tag,
                 )
                 .padding(12.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Column {
                 Text(
                     text = stringResource(Res.string.media_vlc_required),
                     style = AppTheme.typography.body,
-                    color = AppTheme.colors.onSurface
+                    color = AppTheme.colors.onSurface,
                 )
                 Text(
                     text = if (isVlcLoadFailed) {
@@ -600,7 +600,7 @@ private fun AudioDeviceRow(
                         stringResource(Res.string.media_vlc_install)
                     },
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.onSurfaceVariant
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
         }
@@ -628,12 +628,12 @@ private fun VlcPathRow(
     Text(
         text = stringResource(Res.string.vlc_custom_path),
         style = AppTheme.typography.caption,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     ) {
         TextField(
             value = vlcPathText,
@@ -693,7 +693,7 @@ private fun rememberDisplayOptions(
                 label = noneLabel,
                 targetDisplay = Constants.KEY_TARGET_NONE,
                 targetType = Constants.TARGET_TYPE_SCREEN,
-            )
+            ),
         )
         // Add physical displays, skipping the primary monitor
         var displayNum = 1
@@ -716,7 +716,7 @@ private fun rememberDisplayOptions(
                     boundsW = screen.boundsW,
                     boundsH = screen.boundsH,
                     unused = unused,
-                )
+                ),
             )
             displayNum++
         }
@@ -727,8 +727,8 @@ private fun rememberDisplayOptions(
                     label = "DeckLink ${i + 1}: ${device.name}",
                     shortLabel = "DK${i + 1}: ${device.name}",
                     targetDisplay = device.index,
-                    targetType = Constants.TARGET_TYPE_DECKLINK
-                )
+                    targetType = Constants.TARGET_TYPE_DECKLINK,
+                ),
             )
         }
         options.toList()
@@ -787,7 +787,7 @@ internal fun reconcileAssignments(
                     targetBoundsX = device.boundsX,
                     targetBoundsY = device.boundsY,
                     targetBoundsW = device.boundsW,
-                    targetBoundsH = device.boundsH
+                    targetBoundsH = device.boundsH,
                 )
             } else {
                 // No physical display available for this slot (e.g. DeckLink-only) — set to
@@ -800,7 +800,7 @@ internal fun reconcileAssignments(
                     targetBoundsX = Int.MIN_VALUE,
                     targetBoundsY = Int.MIN_VALUE,
                     targetBoundsW = 0,
-                    targetBoundsH = 0
+                    targetBoundsH = 0,
                 )
             }
             changed = true
@@ -819,7 +819,7 @@ internal fun reconcileAssignments(
                 targetBoundsX = Int.MIN_VALUE,
                 targetBoundsY = Int.MIN_VALUE,
                 targetBoundsW = 0,
-                targetBoundsH = 0
+                targetBoundsH = 0,
             )
             changed = true
         }

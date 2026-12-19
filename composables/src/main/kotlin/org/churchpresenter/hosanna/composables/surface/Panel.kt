@@ -74,7 +74,7 @@ fun Panel(
                         }
                     } else {
                         Modifier
-                    }
+                    },
                 )
                 .then(if (border != null) Modifier.border(border, shape) else Modifier)
                 .background(fill, shape)

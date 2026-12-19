@@ -129,7 +129,7 @@ class CompanionSurfaceTabTest {
             setContent {
                 CompanionSurfaceTab(
                     appSettings = AppSettings(
-                        companionSatelliteConnections = listOf(connection("hidden", "Booth", showInTab = false))
+                        companionSatelliteConnections = listOf(connection("hidden", "Booth", showInTab = false)),
                     ),
                     viewModel = model,
                 )
@@ -170,7 +170,7 @@ class CompanionSurfaceTabTest {
             setContent {
                 CompanionSurfaceTab(
                     appSettings = AppSettings(
-                        companionSatelliteConnections = listOf(connection("a", "Booth"), connection("b", "Stage"))
+                        companionSatelliteConnections = listOf(connection("a", "Booth"), connection("b", "Stage")),
                     ),
                     viewModel = model,
                 )

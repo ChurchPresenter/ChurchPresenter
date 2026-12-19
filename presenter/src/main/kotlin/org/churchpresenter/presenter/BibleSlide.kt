@@ -278,7 +278,7 @@ internal fun BibleFrame.TextContent(verses: List<SelectedVerse>, innerModifier: 
             // Lower third: side-by-side Row layout (50/50) with matched auto-fit
             BoxWithConstraints(
                 modifier = innerModifier,
-                contentAlignment = Alignment.BottomCenter
+                contentAlignment = Alignment.BottomCenter,
             ) {
                 BibleBandSplit(slide, sec)
             }
@@ -288,7 +288,7 @@ internal fun BibleFrame.TextContent(verses: List<SelectedVerse>, innerModifier: 
             // every !isLowerThird case, whatever the stack holds.
             BoxWithConstraints(
                 modifier = innerModifier,
-                contentAlignment = if (isLowerThird) Alignment.BottomCenter else contentAlignment
+                contentAlignment = if (isLowerThird) Alignment.BottomCenter else contentAlignment,
             ) {
                 BibleBandStack(slide)
             }

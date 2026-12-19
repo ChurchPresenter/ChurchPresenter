@@ -239,7 +239,7 @@ class ScheduleTabActionsTest {
         // A host that does not take pictures itself still gets the output switched, so the operator
         // is not left looking at the previous content with nothing having visibly happened.
         scheduleTab(
-            seed = { addPicture(folderPath = "/tmp/slides", folderName = "Slides", imageCount = 3) }
+            seed = { addPicture(folderPath = "/tmp/slides", folderName = "Slides", imageCount = 3) },
         ) { _, reports ->
             buttonAt(ScheduleLabel.GO_LIVE, 0).performClick()
             waitForIdle()

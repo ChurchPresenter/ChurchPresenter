@@ -132,7 +132,7 @@ internal class PresentationStore(
                 _presentationCatalog.value = catalog
                 broadcast(WebSocketMessage(
                     type = Constants.WS_EVENT_PRESENTATION_UPDATED,
-                    payload = json.encodeToString(PresentationCatalogResponse.serializer(), catalog)
+                    payload = json.encodeToString(PresentationCatalogResponse.serializer(), catalog),
                 ))
             } catch (e: IOException) {
                 e.printStackTrace()
@@ -170,12 +170,12 @@ internal class PresentationStore(
                     tags = mapOf(
                         "subsystem" to "presentation",
                         "file.type" to file.extension.lowercase(),
-                        "failure.reason" to result.error.name.lowercase()
+                        "failure.reason" to result.error.name.lowercase(),
                     ),
                     extras = mapOf(
                         "detail" to (result.detail ?: "none"),
                         "file.size" to file.length().toString(),
-                    )
+                    ),
                 )
                 return null
             }
@@ -226,7 +226,7 @@ internal class PresentationStore(
                     image = rasterizer.renderFinalFrame(slide.index),
                     note = slide.notes,
                     fidelity = slide.fidelity,
-                    hasTimeline = slide.timeline != null
+                    hasTimeline = slide.timeline != null,
                 ).readBytes()
             }
         }
@@ -253,7 +253,7 @@ internal class PresentationStore(
                 fileName = file.nameWithoutExtension,
                 fileType = file.extension.lowercase(),
                 slideTotal = jpegSlides.size,
-                slides = slideDtos
+                slides = slideDtos,
             )
         } catch (oom: OutOfMemoryError) {
             // A background companion-API render must never take down the live app. OOM is an
@@ -266,8 +266,8 @@ internal class PresentationStore(
                 throwable = oom,
                 tags = mapOf(
                     "subsystem" to "presentation",
-                    "file.type" to file.extension.lowercase()
-                )
+                    "file.type" to file.extension.lowercase(),
+                ),
             )
         } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
             // A slide is drawn by POI, PDFBox and AWT, which throw whatever their internals do (NPEs and

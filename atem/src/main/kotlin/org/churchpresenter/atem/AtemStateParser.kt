@@ -21,7 +21,7 @@ private val VIDEO_MODES: Map<Int, Pair<String, Double>> = mapOf(
     14 to ("2160p23.98" to 24000.0 / 1001.0),
     15 to ("2160p24" to 24.0),
     16 to ("2160p25" to 25.0),
-    17 to ("2160p29.97" to 30000.0 / 1001.0)
+    17 to ("2160p29.97" to 30000.0 / 1001.0),
 )
 
 private const val OFFSET_TOP_DOWNSTREAM_KEYERS = 2
@@ -96,7 +96,7 @@ internal fun AtemClient.parseAtemState(m: Map<String, List<ByteArray>>): AtemSta
         unassigned,
         mixEffectCount,
         keyersPerMe,
-        downstreamKeyers
+        downstreamKeyers,
     )
 }
 

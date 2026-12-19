@@ -57,9 +57,9 @@ class LinearProgressTest {
             HosannaSurface {
                 Column {
                     LinearProgress(0.6f, width, label = "A", status = ProgressStatus.Failed, statusText = "Failed",
-                        retryText = "Retry", onRetry = { retries++ })
+                        retryText = "Retry", onRetry = { retries++ },)
                     LinearProgress(0.6f, width, label = "B", status = ProgressStatus.Paused, statusText = "Paused",
-                        retryText = "Retry")
+                        retryText = "Retry",)
                 }
             }
         }

@@ -72,7 +72,7 @@ class PlanningCenterAuthServerTest {
         }
         throw AssertionError(
             "port ${Constants.PLANNING_CENTER_OAUTH_PORT} never became bindable within 10s; " +
-                "last bind failure: ${lastFailure?.message}"
+                "last bind failure: ${lastFailure?.message}",
         )
     }
 

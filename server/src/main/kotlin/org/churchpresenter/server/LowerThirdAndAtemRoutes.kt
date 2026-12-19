@@ -44,7 +44,7 @@ private fun Route.lowerThirdRoutes(
                         } catch (_: Exception) { 0L }
                         val nameJson = json.encodeToString(
                             kotlinx.serialization.serializer<String>(),
-                            f.nameWithoutExtension
+                            f.nameWithoutExtension,
                         )
                         """{"name":$nameJson,"durationMs":$dur}"""
                     }
@@ -67,7 +67,7 @@ private fun Route.lowerThirdRoutes(
                         server.logRest(
                             "/api/lowerthirds/{name}/json",
                             HttpStatusCode.NotFound.value,
-                            "lower_third_not_found"
+                            "lower_third_not_found",
                         )
                         call.respond(HttpStatusCode.NotFound, """{"error":"lower third not found"}""")
                         return@get
@@ -76,7 +76,7 @@ private fun Route.lowerThirdRoutes(
                         server.logRest(
                             "/api/lowerthirds/{name}/json",
                             HttpStatusCode.InternalServerError.value,
-                            "could_not_read_lottie_file"
+                            "could_not_read_lottie_file",
                         )
                         call.respond(HttpStatusCode.InternalServerError, """{"error":"could not read lottie file"}""")
                         return@get
@@ -169,14 +169,14 @@ private fun Route.atemClipRoutes(
                             "$clipCapacity frames (≈$secs s); use a shorter clip or lower fps"
                         call.respond(
                             HttpStatusCode.UnprocessableEntity,
-                            """{"error":${server.atem.jsonStr(message)}}"""
+                            """{"error":${server.atem.jsonStr(message)}}""",
                         )
                         return@post
                     }
                     server.atem.trackUpload(
                         scope.launch {
                             uploadClipFrames(AtemClip(file, name, lottieJson, fps, frameCount), atem, slot, key)
-                        }
+                        },
                     )
                     val keyInfoClip = when {
                         !key.on -> ""
@@ -186,7 +186,7 @@ private fun Route.atemClipRoutes(
                     call.respondText(
                         """{"status":"uploading","type":"clip","name":${server.atem.jsonStr(name)},"slot":""" +
                             """${slot + 1}$keyInfoClip}""",
-                        ContentType.Application.Json
+                        ContentType.Application.Json,
                     )
                 }
 

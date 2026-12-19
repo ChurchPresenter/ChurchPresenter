@@ -152,7 +152,7 @@ private fun BibleSelector(viewModel: DictionaryViewModel) {
             .padding(horizontal = 12.dp)
             .padding(bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Dropdown(
             entries = bibleOptions.map { MenuEntry.Item(key = it.first, label = it.second) },

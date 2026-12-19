@@ -27,7 +27,7 @@ import kotlin.test.assertTrue
 class PresentationTabHintTest {
 
     private fun unbound(vararg actions: ShortcutAction) = ShortcutMap.from(
-        KeyboardShortcutSettings(overrides = actions.associate { it.name to emptyList<KeyChord>() })
+        KeyboardShortcutSettings(overrides = actions.associate { it.name to emptyList<KeyChord>() }),
     )
 
     private fun withSlides(shortcuts: ShortcutMap, width: Dp, block: ComposeUiTest.() -> Unit) {

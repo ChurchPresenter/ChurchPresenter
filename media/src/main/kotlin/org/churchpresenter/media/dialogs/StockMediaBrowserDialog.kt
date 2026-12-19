@@ -155,7 +155,7 @@ fun StockMediaBrowserDialog(
         onCloseRequest = onDismiss,
         state = dialogState,
         title = stringResource(titleRes),
-        resizable = true
+        resizable = true,
     ) {
         ProvideUiScale {
             StockMediaBrowserDialogContent(
@@ -213,7 +213,7 @@ internal fun StockMediaBrowserDialogContent(
                 Text(
                     text = stringResource(titleRes),
                     style = AppTheme.typography.headline,
-                    color = AppTheme.colors.onSurface
+                    color = AppTheme.colors.onSurface,
                 )
                 Spacer(Modifier.height(12.dp))
                 HorizontalDivider()
@@ -242,7 +242,7 @@ internal fun StockMediaBrowserDialogContent(
                             searchPlaceholder = stringResource(searchPlaceholderRes),
                             openUrl = openUrl,
                             copyText = copyText,
-                            onMediaDownloaded = onDownloadedAndClose
+                            onMediaDownloaded = onDownloadedAndClose,
                         )
                     } else {
                         StockSourcePane(
@@ -257,7 +257,7 @@ internal fun StockMediaBrowserDialogContent(
                             searchPlaceholder = stringResource(searchPlaceholderRes),
                             openUrl = openUrl,
                             copyText = copyText,
-                            onMediaDownloaded = onDownloadedAndClose
+                            onMediaDownloaded = onDownloadedAndClose,
                         )
                     }
                 }
@@ -319,7 +319,7 @@ private fun StockSourcePane(
                 Text(
                     text = stringResource(Res.string.stock_photo_key_required_hint, sourceLabel),
                     style = AppTheme.typography.body,
-                    color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
+                    color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
                 )
             }
         } else {
@@ -330,7 +330,7 @@ private fun StockSourcePane(
                     placeholder = searchPlaceholder,
                     modifier = Modifier.weight(1f),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    keyboardActions = KeyboardActions(onSearch = { viewModel.search(apiKey) })
+                    keyboardActions = KeyboardActions(onSearch = { viewModel.search(apiKey) }),
                 )
                 Spacer(Modifier.width(8.dp))
                 IconButton(
@@ -353,7 +353,7 @@ private fun StockSourcePane(
                         Text(
                             text = stringResource(Res.string.stock_photo_no_results),
                             modifier = Modifier.align(Alignment.Center),
-                            color = AppTheme.colors.onSurface.copy(alpha = 0.6f)
+                            color = AppTheme.colors.onSurface.copy(alpha = 0.6f),
                         )
                     }
                     else -> StockResultsGrid(
@@ -420,7 +420,7 @@ private fun StockPaneErrors(viewModel: StockMediaViewModel) {
         Text(
             text = stringResource(searchErrorStringRes(error)),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.error
+            color = AppTheme.colors.error,
         )
         Spacer(Modifier.height(8.dp))
     }
@@ -433,7 +433,7 @@ private fun StockPaneErrors(viewModel: StockMediaViewModel) {
         Text(
             text = stringResource(res),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.error
+            color = AppTheme.colors.error,
         )
         Spacer(Modifier.height(8.dp))
     }
@@ -455,7 +455,7 @@ private fun StockMediaThumbnail(
         modifier = Modifier
             .aspectRatio(THUMB_ASPECT_W / THUMB_ASPECT_H)
             .clip(AppTheme.shapes.chip)
-            .background(AppTheme.colors.surfaceVariant)
+            .background(AppTheme.colors.surfaceVariant),
     ) {
         val loadedBitmap = bitmap
         if (loadedBitmap != null) {
@@ -463,7 +463,7 @@ private fun StockMediaThumbnail(
                 bitmap = loadedBitmap,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
             )
         } else {
             ProgressSpinner(modifier = Modifier.align(Alignment.Center), size = ProgressSpinnerSize.Inline)
@@ -474,7 +474,7 @@ private fun StockMediaThumbnail(
                 imageVector = Icons.Default.PlayArrow,
                 contentDescription = null,
                 tint = AppTheme.colors.onScreen,
-                modifier = Modifier.align(Alignment.Center).size(32.dp)
+                modifier = Modifier.align(Alignment.Center).size(32.dp),
             )
         }
 
@@ -524,12 +524,12 @@ private fun ApiKeyField(
                 IconButton(
                     icon = if (showKey) Icons.Default.VisibilityOff else Icons.Default.Visibility,
                     contentDescription = stringResource(
-                            if (showKey) Res.string.stock_photo_hide_key else Res.string.stock_photo_show_key
+                            if (showKey) Res.string.stock_photo_hide_key else Res.string.stock_photo_show_key,
                         ),
                     onClick = { showKey = !showKey },
                     hierarchy = ButtonHierarchy.Tertiary,
                 )
-            }
+            },
         )
         Spacer(Modifier.width(8.dp))
         Tooltip(text = hintStr) {

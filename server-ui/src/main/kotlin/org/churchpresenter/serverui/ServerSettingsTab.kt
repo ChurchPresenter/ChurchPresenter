@@ -114,7 +114,7 @@ fun ServerSettingsTab(
     LaunchedEffect(settings.serverSettings.apiKeyEnabled, settings.serverSettings.apiKey) {
         companionServer.updateApiKey(
             enabled = settings.serverSettings.apiKeyEnabled,
-            key = settings.serverSettings.apiKey
+            key = settings.serverSettings.apiKey,
         )
     }
 
@@ -139,14 +139,14 @@ fun ServerSettingsTab(
         modifier = Modifier
             .fillMaxSize()
             .background(AppTheme.colors.surfaceVariant)
-            .padding(14.dp)
+            .padding(14.dp),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
                 .padding(end = SettingsScrollbarGutter),
-            verticalArrangement = Arrangement.spacedBy(CARD_GAP)
+            verticalArrangement = Arrangement.spacedBy(CARD_GAP),
         ) {
             val server: @Composable () -> Unit = {
                 ServerCard(

@@ -19,6 +19,6 @@ fun ScenePresenter(
         selectedSourceId = null,
         onSourceSelected = {},
         onTransformChanged = { _, _ -> },
-        isInteractive = false
+        isInteractive = false,
     )
 }

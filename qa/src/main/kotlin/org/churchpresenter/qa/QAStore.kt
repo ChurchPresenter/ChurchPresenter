@@ -136,7 +136,7 @@ internal class QAStore(val usage: UsageEventStore) {
                     startedAt = startedAt,
                     endedAt = endedAt,
                     questions = questions.toList(),
-                )
+                ),
             )
             questions.clear()
         }

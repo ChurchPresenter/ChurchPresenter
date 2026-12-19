@@ -59,7 +59,7 @@ data class CalendarDocument(
                 services.toMutableList().also { it[index] = service }
             } else {
                 services + service
-            }
+            },
         )
     }
 
@@ -85,7 +85,7 @@ data class CalendarDocument(
                 templates.toMutableList().also { it[index] = template }
             } else {
                 templates + template
-            }
+            },
         )
     }
 

@@ -26,7 +26,7 @@ internal fun FollowedLayers(followed: List<String>, onFollow: (String, Boolean) 
     Text(
         stringResource(Res.string.instance_link_follow_layers),
         style = AppTheme.typography.label,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     LinkLayers.ALL.forEach { layer ->
         LabeledCheckbox(

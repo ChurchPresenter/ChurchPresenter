@@ -79,7 +79,7 @@ fun OffscreenOutputContent(
         // for MEDIA playback — the same CompositionLocal the real windows provide.
         CompositionLocalProvider(
             LocalTransparentBlanking provides transparentBlanking,
-            LocalMediaViewModel provides mediaViewModel
+            LocalMediaViewModel provides mediaViewModel,
         ) {
             val globalSettings by appSettingsState
             val rawScreenAssignment by screenAssignmentState
@@ -133,12 +133,12 @@ fun OffscreenOutputContent(
                     appSettings = appSettings,
                     outputRole = outputRole,
                     isLowerThird = isLowerThird,
-                    showBackground = showBg
+                    showBackground = showBg,
                 ) {
                     // Mode-to-mode crossfade, as the real output windows do it.
                     val modeCrossfadeDuration = BrowserSourceVideoRenderer.crossfadeDurationMs(
                         appSettings.bibleSettings.crossfade, appSettings.bibleSettings.transitionDuration.toInt(),
-                        appSettings.songSettings.crossfade, appSettings.songSettings.transitionDuration.toInt()
+                        appSettings.songSettings.crossfade, appSettings.songSettings.transitionDuration.toInt(),
                     )
                     val screenCrossfadeActive = rememberScreenCrossfadeActive(appSettings, effectiveMode)
                     val modeContent: @Composable (Presenting) -> Unit = { mode ->
@@ -174,7 +174,7 @@ fun OffscreenOutputContent(
                     }
                     Crossfade(
                         targetState = effectiveMode,
-                        animationSpec = if (screenCrossfadeActive) tween(modeCrossfadeDuration) else snap()
+                        animationSpec = if (screenCrossfadeActive) tween(modeCrossfadeDuration) else snap(),
                     ) { mode -> modeContent(mode) }
                     OverlayModes(presenterManager, profile, effectiveMode, modeContent)
                 }
@@ -193,7 +193,7 @@ private fun rememberScreenCrossfadeActive(appSettings: AppSettings, effectiveMod
     var prevEffectiveMode by remember { mutableStateOf(effectiveMode) }
     val active = BrowserSourceVideoRenderer.isScreenCrossfadeActive(
         appSettings.bibleSettings.crossfade, appSettings.songSettings.crossfade,
-        effectiveMode, prevEffectiveMode
+        effectiveMode, prevEffectiveMode,
     )
     if (effectiveMode != prevEffectiveMode) prevEffectiveMode = effectiveMode
     return active
@@ -204,7 +204,7 @@ private fun rememberScreenCrossfadeActive(appSettings: AppSettings, effectiveMod
 private fun IdentifyCard(label: String) {
     Box(
         modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.75f)),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         BasicText(
             text = label,
@@ -212,8 +212,8 @@ private fun IdentifyCard(label: String) {
                 color = Color.White,
                 fontSize = 96.sp,
                 fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center
-            )
+                textAlign = TextAlign.Center,
+            ),
         )
     }
 }
@@ -259,7 +259,7 @@ private fun OffscreenStageMonitor(
         displayedQuestion = presenterManager.displayedQuestion.value,
         qaSettings = appSettings.qaSettings,
         displayedDictionaryEntry = presenterManager.displayedDictionaryEntry.value,
-        dictionarySettings = appSettings.dictionarySettings
+        dictionarySettings = appSettings.dictionarySettings,
     )
 }
 

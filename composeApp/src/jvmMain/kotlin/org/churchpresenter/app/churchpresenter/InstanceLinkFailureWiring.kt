@@ -39,7 +39,7 @@ internal fun InstanceLinkFailureWiring(
             }
             InstanceLinkLogger.log(
                 InstanceLinkLogSide.FOLLOWER, "cache_invalidated",
-                mapOf("kind" to "pictures", "trigger" to "pictures_updated")
+                mapOf("kind" to "pictures", "trigger" to "pictures_updated"),
             )
         }
     }

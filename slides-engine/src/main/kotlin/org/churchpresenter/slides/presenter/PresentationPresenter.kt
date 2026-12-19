@@ -51,7 +51,7 @@ fun PresentationPresenter(
             transitionAlpha = transitionAlpha,
             slideOffset = slideOffset,
             animationType = animationType,
-            outputRole = outputRole
+            outputRole = outputRole,
         )
         return
     }
@@ -172,7 +172,7 @@ private fun DrawScope.drawLayer(frame: PresentationFrame, layer: PlacedLayer, al
         rotate(state.rotationDeg.toFloat(), pivot = Offset(bitmapW / 2f, bitmapH / 2f)) {
             scale(
                 state.scaleX.toFloat(), state.scaleY.toFloat(),
-                pivot = Offset(bitmapW / 2f, bitmapH / 2f)
+                pivot = Offset(bitmapW / 2f, bitmapH / 2f),
             ) {
                 val clip = state.clip
                 if (clip != null) {
@@ -180,7 +180,7 @@ private fun DrawScope.drawLayer(frame: PresentationFrame, layer: PlacedLayer, al
                         left = (clip.left * bitmapW).toFloat(),
                         top = (clip.top * bitmapH).toFloat(),
                         right = (clip.right * bitmapW).toFloat(),
-                        bottom = (clip.bottom * bitmapH).toFloat()
+                        bottom = (clip.bottom * bitmapH).toFloat(),
                     ) {
                         drawImage(image = layer.bitmap, alpha = alpha)
                     }

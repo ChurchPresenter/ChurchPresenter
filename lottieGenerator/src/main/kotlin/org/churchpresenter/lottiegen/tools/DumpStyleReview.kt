@@ -97,8 +97,8 @@ object DumpStyleReview {
             renderStill(
                 toJsonString(
                     LottieGenerator.generate(
-                        base.copy(align = align, hideDetail = false, detailText = SAMPLE_DETAIL_TEXT)
-                    )
+                        base.copy(align = align, hideDetail = false, detailText = SAMPLE_DETAIL_TEXT),
+                    ),
                 ),
                 canvasW,
                 canvasH,

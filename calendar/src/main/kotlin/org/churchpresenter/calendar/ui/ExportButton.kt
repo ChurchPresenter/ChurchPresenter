@@ -90,7 +90,7 @@ internal fun ExportSplitButton(
                     .width(1.dp)
                     .fillMaxHeight()
                     .padding(vertical = 7.dp)
-                    .background(ink.copy(alpha = DIVIDER_ALPHA))
+                    .background(ink.copy(alpha = DIVIDER_ALPHA)),
             )
             val choose = stringResource(Res.string.calendar_export_choose)
             SplitHalf(
@@ -117,7 +117,7 @@ internal fun ExportSplitButton(
                             Res.string.calendar_export_public_sub
                         } else {
                             Res.string.calendar_export_staff_sub
-                        }
+                        },
                     ),
                     supportingLines = SUB_LINES,
                     selected = entry == audience,
@@ -168,7 +168,7 @@ private fun SplitText(text: String, color: Color) {
 
 @Composable
 private fun audienceLabel(audience: PdfAudience): String = stringResource(
-    if (audience == PdfAudience.PUBLIC) Res.string.calendar_export_public else Res.string.calendar_export_staff
+    if (audience == PdfAudience.PUBLIC) Res.string.calendar_export_public else Res.string.calendar_export_staff,
 )
 
 private val SPLIT_HEIGHT = 34.dp

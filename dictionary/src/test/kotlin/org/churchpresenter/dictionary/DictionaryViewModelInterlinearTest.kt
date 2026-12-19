@@ -94,7 +94,7 @@ class DictionaryViewModelInterlinearTest {
         assertEquals(
             listOf("43:3:16", "40:5:3", "43:3:17", "40:22:39"),
             d.interlinearVerses.refs(),
-            "verses arrive in repository order; the view model does not re-sort them"
+            "verses arrive in repository order; the view model does not re-sort them",
         )
     }
 
@@ -217,7 +217,7 @@ class DictionaryViewModelInterlinearTest {
         assertEquals(
             listOf("40:5:3", "40:22:39", "43:3:16", "43:3:17"),
             d.sortedInterlinearVerses.refs(),
-            "the verses the operator filtered to should be the ones they see first"
+            "the verses the operator filtered to should be the ones they see first",
         )
     }
 
@@ -248,7 +248,7 @@ class DictionaryViewModelInterlinearTest {
         assertEquals(
             d.interlinearVerses.refs().sorted(),
             d.sortedInterlinearVerses.refs().sorted(),
-            "the passage filter reorders the pane; hiding is the card filter's job"
+            "the passage filter reorders the pane; hiding is the card filter's job",
         )
     }
 

@@ -132,12 +132,12 @@ private fun ChapterButton(state: BibleEditorState, open: Boolean, onClick: () ->
     ) {
         Text(stringResource(Res.string.bible_editor_chapter), fontSize = AppTheme.typography.label.fontSize,
             fontWeight = FontWeight.SemiBold,
-            color = colors.dim)
+            color = colors.dim,)
         Text(state.chapter.toString(), fontSize = AppTheme.typography.label.fontSize, fontWeight = FontWeight.Bold,
-            color = colors.ink)
+            color = colors.ink,)
         Text(stringResource(Res.string.bible_editor_chapter_of, state.chapterCount),
             fontSize = AppTheme.typography.caption.fontSize,
-            color = colors.faint)
+            color = colors.faint,)
         if (state.bookHasMissing) Box(Modifier.semantics { contentDescription = flag }) { Dot(colors.warn) }
         Icon(painterResource(IconRes.drawable.ic_arrow_down), null, Modifier.size(10.dp), tint = colors.faint)
     }
@@ -154,14 +154,14 @@ private fun ChapterPicker(state: BibleEditorState, onDone: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(state.bookName, fontSize = AppTheme.typography.label.fontSize, fontWeight = FontWeight.Bold,
-                color = colors.ink, maxLines = 1)
+                color = colors.ink, maxLines = 1,)
             Text(
                 "· " + stringResource(Res.string.bible_editor_chapter_count, state.chapterCount), Modifier.weight(1f),
                 fontSize = AppTheme.typography.label.fontSize, color = colors.faint, maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
             )
             Text(stringResource(Res.string.bible_editor_go_to), fontSize = AppTheme.typography.caption.fontSize,
-                color = colors.dim)
+                color = colors.dim,)
             GoToField(state, onDone)
         }
         if (state.bookHasMissing) Legend()

@@ -123,7 +123,7 @@ fun ToggleMenuItem(
             .alpha(if (enabled) 1f else DISABLED_ALPHA)
             .clip(ToggleItemShape)
             .background(
-                if (hovered && toggleEnabled) scheme.onSurface.copy(alpha = ITEM_HOVER_ALPHA) else Color.Transparent
+                if (hovered && toggleEnabled) scheme.onSurface.copy(alpha = ITEM_HOVER_ALPHA) else Color.Transparent,
             )
             .hoverable(interaction, enabled = toggleEnabled)
             .menuItemToggle(

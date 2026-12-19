@@ -29,7 +29,9 @@ class SpsSqliteTest {
         name: String = "library",
         songbookTitle: String? = "Hymns of Grace",
         songs: List<Array<String?>> = listOf(
-            arrayOf("1", "Amazing Grace", "cat", "New Britain", "John Newton", "Traditional", "Amazing grace how sweet")
+            arrayOf(
+                "1", "Amazing Grace", "cat", "New Britain", "John Newton", "Traditional", "Amazing grace how sweet",
+            ),
         ),
     ): File {
         val file = File(temp, "$name.sps")
@@ -39,7 +41,7 @@ class SpsSqliteTest {
                 s.executeUpdate("CREATE TABLE SongBook (title TEXT)")
                 s.executeUpdate(
                     "CREATE TABLE Songs (number TEXT, title TEXT, category TEXT, tune TEXT, " +
-                        "words TEXT, music TEXT, song_text TEXT)"
+                        "words TEXT, music TEXT, song_text TEXT)",
                 )
             }
             if (songbookTitle != null) {
@@ -84,8 +86,8 @@ class SpsSqliteTest {
                     arrayOf("3", "Third", "c", "t", "a", "m", "Lyric"),
                     arrayOf("1", "First", "c", "t", "a", "m", "Lyric"),
                     arrayOf("2", "Second", "c", "t", "a", "m", "Lyric"),
-                )
-            )
+                ),
+            ),
         )
         assertEquals(listOf("1", "2", "3"), parsed.songs.map { it.number })
     }
@@ -93,7 +95,7 @@ class SpsSqliteTest {
     @Test
     fun `null columns become empty strings rather than the literal null`() {
         val song = SpsToSongConverter.parse(
-            sqliteSps(songs = listOf(arrayOf("1", "Title", null, null, null, null, null)))
+            sqliteSps(songs = listOf(arrayOf("1", "Title", null, null, null, null, null))),
         ).songs.single()
         assertEquals("", song.tune)
         assertEquals("", song.author)
@@ -105,8 +107,8 @@ class SpsSqliteTest {
     fun `surrounding whitespace is trimmed off every field`() {
         val song = SpsToSongConverter.parse(
             sqliteSps(
-                songs = listOf(arrayOf("  7  ", "  Padded  ", "c", "  tune  ", "  author  ", "  music  ", "Lyric"))
-            )
+                songs = listOf(arrayOf("  7  ", "  Padded  ", "c", "  tune  ", "  author  ", "  music  ", "Lyric")),
+            ),
         ).songs.single()
         assertEquals("7", song.number)
         assertEquals("Padded", song.title)
@@ -129,7 +131,7 @@ class SpsSqliteTest {
             songs = listOf(
                 arrayOf("1", "First", "c", "t", "a", "m", "Lyric one"),
                 arrayOf("25", "Twenty Fifth", "c", "t", "a", "m", "Lyric two"),
-            )
+            ),
         )
         val result = SpsToSongConverter.convert(file, temp)
         assertEquals(2, result.songsConverted)
@@ -141,7 +143,7 @@ class SpsSqliteTest {
     fun `control characters in stored lyrics are cleaned up on the way out`() {
         // SoftProjector wrote vertical tabs where newlines belong; they render as junk if kept.
         val song = SpsToSongConverter.parse(
-            sqliteSps(songs = listOf(arrayOf("1", "T", "c", "t", "a", "m", "line one\u000Bline two")))
+            sqliteSps(songs = listOf(arrayOf("1", "T", "c", "t", "a", "m", "line one\u000Bline two"))),
         ).songs.single()
         assertTrue(song.lyrics.none { it.contains('\u000B') }, "got ${song.lyrics}")
         assertTrue(song.lyrics.size >= 2, "the vertical tab became a line break: ${song.lyrics}")

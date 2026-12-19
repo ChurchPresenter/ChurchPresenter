@@ -86,7 +86,7 @@ class BlockingCallOnEventThread(
                 Entity.from(expression),
                 "`$call` in the composable `$name` runs on the event thread, which every output window " +
                     "composes on. Load it in a Dispatchers.IO coroutine that writes state.",
-            )
+            ),
         )
     }
 
@@ -98,7 +98,7 @@ class BlockingCallOnEventThread(
                     Entity.from(root),
                     "The live-safe allowlist names `${stale.call}` in `${stale.function}`, which this file no " +
                         "longer calls there: delete the line (${source.ifEmpty { "the allowlist" }}).",
-                )
+                ),
             )
         }
     }

@@ -39,13 +39,13 @@ internal fun Route.certificateRoutes() {
         if (bytes == null) {
             call.respond(
                 HttpStatusCode.NotFound,
-                "CA certificate is not available (server may be running in plain-HTTP fallback mode)"
+                "CA certificate is not available (server may be running in plain-HTTP fallback mode)",
             )
             return@get
         }
         call.response.headers.append(
             HttpHeaders.ContentDisposition,
-            """attachment; filename="ChurchPresenter-CA.crt""""
+            """attachment; filename="ChurchPresenter-CA.crt"""",
         )
         call.respondBytes(bytes, ContentType("application", "x-x509-ca-cert"))
     }
@@ -64,13 +64,13 @@ internal fun Route.certificateRoutes() {
         if (pem == null) {
             call.respond(
                 HttpStatusCode.NotFound,
-                "CA certificate is not available (server may be running in plain-HTTP fallback mode)"
+                "CA certificate is not available (server may be running in plain-HTTP fallback mode)",
             )
             return@get
         }
         call.response.headers.append(
             HttpHeaders.ContentDisposition,
-            """attachment; filename="ChurchPresenter-CA.pem""""
+            """attachment; filename="ChurchPresenter-CA.pem"""",
         )
         call.respondText(pem, ContentType("application", "x-pem-file"))
     }

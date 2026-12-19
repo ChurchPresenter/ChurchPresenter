@@ -56,8 +56,8 @@ class LayeredRenderTest {
                 slide,
                 listOf(
                     Fixtures.TimingTarget(animatedRect.shapeId.toLong()),
-                    Fixtures.TimingTarget(textBox.shapeId.toLong(), paragraphs = listOf(0, 1, 2))
-                )
+                    Fixtures.TimingTarget(textBox.shapeId.toLong(), paragraphs = listOf(0, 1, 2)),
+                ),
             )
             file.outputStream().use { ppt.write(it) }
         }
@@ -97,7 +97,7 @@ class LayeredRenderTest {
         val outlierFraction = outliers.toDouble() / total
         assertTrue(
             meanPerChannel < 2.0 && outlierFraction < 0.005,
-            "Composite deviates from full render: mean/channel=$meanPerChannel outliers=${outlierFraction * 100}%"
+            "Composite deviates from full render: mean/channel=$meanPerChannel outliers=${outlierFraction * 100}%",
         )
     }
 
@@ -110,7 +110,7 @@ class LayeredRenderTest {
         assertEquals(
             listOf("Background", "Shape", "ParagraphText", "ParagraphText", "ParagraphText", "Background"),
             kinds,
-            "unexpected layer decomposition: $layers"
+            "unexpected layer decomposition: $layers",
         )
         assertEquals(layers.indices.toList(), layers.map { it.zIndex }, "zIndex must be contiguous bottom-up")
         val band0 = layers[0] as LayerSpec.Background
@@ -140,7 +140,7 @@ class LayeredRenderTest {
                 for (x in 0 until before.width) {
                     assertEquals(
                         before.getRGB(x, y), after.getRGB(x, y),
-                        "pixel ($x,$y) changed after layer rasterization — mutation not restored"
+                        "pixel ($x,$y) changed after layer rasterization — mutation not restored",
                     )
                 }
             }

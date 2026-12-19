@@ -176,12 +176,12 @@ internal fun LyricLines(
                     if (onLineClick != null) {
                         Modifier.initialPassCombinedClickable(
                         onClick = { onLineClick(lineIndex) },
-                        onDoubleClick = { onLineDoubleClick?.invoke(lineIndex) }
+                        onDoubleClick = { onLineDoubleClick?.invoke(lineIndex) },
                     )
                     } else {
                         Modifier
-                    }
-                )
+                    },
+                ),
         )
     }
 }

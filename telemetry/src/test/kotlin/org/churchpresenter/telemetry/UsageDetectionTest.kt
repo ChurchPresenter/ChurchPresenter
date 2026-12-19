@@ -56,7 +56,7 @@ class UsageDetectionTest {
             isDualLanguagePresentation(
                 song(),
                 listOf(out(songMode = Constants.SONG_LANG_PRIMARY), out(songMode = Constants.SONG_LANG_OFF)),
-            )
+            ),
         )
     }
 
@@ -66,7 +66,7 @@ class UsageDetectionTest {
             isDualLanguagePresentation(
                 song(),
                 listOf(out(songMode = Constants.SONG_LANG_PRIMARY), out(songMode = Constants.SONG_LANG_BOTH)),
-            )
+            ),
         )
         // A switched-off output is filtered out by the caller before it ever reaches here -- an
         // empty list is what that looks like once the identity filtering has happened.
@@ -111,7 +111,7 @@ class UsageDetectionTest {
             isSplitScreenBible(
                 2,
                 listOf(out(bibleTranslations = listOf(0)), out(bibleTranslations = listOf(1))),
-            )
+            ),
         )
     }
 
@@ -122,7 +122,7 @@ class UsageDetectionTest {
             isSplitScreenBible(
                 2,
                 listOf(out(bibleTranslations = listOf(1)), out(bibleTranslations = listOf(1))),
-            )
+            ),
         )
     }
 
@@ -147,13 +147,13 @@ class UsageDetectionTest {
     fun `songs split when one screen shows the primary and another the secondary`() {
         assertTrue(
             isSplitScreenSong(
-                listOf(out(songMode = Constants.SONG_LANG_PRIMARY), out(songMode = Constants.SONG_LANG_SECONDARY))
-            )
+                listOf(out(songMode = Constants.SONG_LANG_PRIMARY), out(songMode = Constants.SONG_LANG_SECONDARY)),
+            ),
         )
         assertFalse(
             isSplitScreenSong(
-                listOf(out(songMode = Constants.SONG_LANG_BOTH), out(songMode = Constants.SONG_LANG_BOTH))
-            )
+                listOf(out(songMode = Constants.SONG_LANG_BOTH), out(songMode = Constants.SONG_LANG_BOTH)),
+            ),
         )
     }
 
@@ -161,8 +161,8 @@ class UsageDetectionTest {
     fun `a screen with songs switched off does not make a split`() {
         assertFalse(
             isSplitScreenSong(
-                listOf(out(songMode = Constants.SONG_LANG_BOTH), out(songMode = Constants.SONG_LANG_OFF))
-            )
+                listOf(out(songMode = Constants.SONG_LANG_BOTH), out(songMode = Constants.SONG_LANG_OFF)),
+            ),
         )
     }
 
@@ -177,7 +177,7 @@ class UsageDetectionTest {
             isChordChartPresentation(
                 song(lyrics = withChords),
                 outputs = listOf(out(displayMode = Constants.DISPLAY_MODE_STAGE_MONITOR)),
-            )
+            ),
         )
     }
 
@@ -187,9 +187,9 @@ class UsageDetectionTest {
             isChordChartPresentation(
                 song(lyrics = withChords),
                 outputs = listOf(
-                    out(displayMode = Constants.DISPLAY_MODE_STAGE_MONITOR, showChords = false)
+                    out(displayMode = Constants.DISPLAY_MODE_STAGE_MONITOR, showChords = false),
                 ),
-            )
+            ),
         )
     }
 
@@ -202,7 +202,7 @@ class UsageDetectionTest {
                     out(displayMode = Constants.DISPLAY_MODE_STAGE_MONITOR, showChords = false),
                     out(displayMode = Constants.DISPLAY_MODE_STAGE_MONITOR, showChords = true),
                 ),
-            )
+            ),
         )
     }
 
@@ -212,9 +212,9 @@ class UsageDetectionTest {
             isChordChartPresentation(
                 song(lyrics = withChords),
                 outputs = listOf(
-                    out(displayMode = Constants.DISPLAY_MODE_FULLSCREEN, showChords = true)
+                    out(displayMode = Constants.DISPLAY_MODE_FULLSCREEN, showChords = true),
                 ),
-            )
+            ),
         )
     }
 
@@ -224,13 +224,13 @@ class UsageDetectionTest {
             isChordChartPresentation(
                 song(lyrics = withChords),
                 outputs = listOf(out(displayMode = Constants.DISPLAY_MODE_LOWER_THIRD_HORIZONTAL, showChords = true)),
-            )
+            ),
         )
         assertTrue(
             isChordChartPresentation(
                 song(lyrics = withChords),
                 outputs = listOf(out(displayMode = Constants.DISPLAY_MODE_LOWER_THIRD_VERTICAL, showChords = true)),
-            )
+            ),
         )
     }
 
@@ -240,7 +240,7 @@ class UsageDetectionTest {
             isChordChartPresentation(
                 song(),
                 outputs = listOf(out(displayMode = Constants.DISPLAY_MODE_STAGE_MONITOR)),
-            )
+            ),
         )
     }
 
@@ -280,7 +280,7 @@ class UsageDetectionTest {
                 listOf(screen(targetDisplay = Constants.KEY_TARGET_NONE)),
                 screenCount = 3,
                 deckLinkDeviceCount = 2,
-            )
+            ),
         )
         assertFalse(hasAudienceOutput(emptyList(), screenCount = 3, deckLinkDeviceCount = 2))
     }

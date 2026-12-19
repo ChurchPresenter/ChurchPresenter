@@ -83,7 +83,7 @@ private fun ScheduleRowActionsChip(actions: List<Action>, rows: List<ScheduleIte
             .padding(start = 38.dp, end = 8.dp, bottom = 7.dp)
             .background(AppTheme.colors.primaryContainer.copy(alpha = 0.35f), AppTheme.shapes.chip)
             .padding(start = 6.dp, end = 2.dp, top = 2.dp, bottom = 2.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             rememberVectorPainter(Icons.Outlined.Bolt),
@@ -97,7 +97,7 @@ private fun ScheduleRowActionsChip(actions: List<Action>, rows: List<ScheduleIte
             color = AppTheme.colors.onPrimaryContainer,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f).padding(start = 6.dp)
+            modifier = Modifier.weight(1f).padding(start = 6.dp),
         )
         ScheduleRowActionButton(
             painter = painterResource(IconRes.drawable.ic_edit),
@@ -118,13 +118,13 @@ private fun ScheduleRowNoteChip(note: String, onEdit: () -> Unit) {
             .padding(start = 38.dp, end = 8.dp, bottom = 7.dp)
             .background(AppTheme.colors.tertiaryContainer.copy(alpha = 0.35f), AppTheme.shapes.chip)
             .padding(start = 8.dp, end = 2.dp, top = 4.dp, bottom = 4.dp),
-        verticalAlignment = Alignment.Top
+        verticalAlignment = Alignment.Top,
     ) {
         Text(
             text = note,
             style = AppTheme.typography.caption,
             color = AppTheme.colors.onTertiaryContainer,
-            modifier = Modifier.weight(1f).padding(top = 2.dp, bottom = 2.dp)
+            modifier = Modifier.weight(1f).padding(top = 2.dp, bottom = 2.dp),
         )
         ScheduleRowActionButton(
             painter = painterResource(IconRes.drawable.ic_edit),
@@ -148,7 +148,7 @@ private fun ScheduleRowNoteEditor(
 ) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(start = 38.dp, end = 8.dp, bottom = 7.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         TextField(
             value = noteText,

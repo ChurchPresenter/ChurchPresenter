@@ -121,8 +121,8 @@ internal fun picturesTab(
 ) {
     val appSettings = settings(
         AppSettings(
-            pictureSettings = PictureSettings(storageDirectory = folder?.absolutePath ?: "")
-        )
+            pictureSettings = PictureSettings(storageDirectory = folder?.absolutePath ?: ""),
+        ),
     )
     val storeDir = Files.createTempDirectory("cp-pictures-audio").toFile()
     val vm = PicturesViewModel(

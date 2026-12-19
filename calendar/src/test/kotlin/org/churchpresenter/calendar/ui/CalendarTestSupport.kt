@@ -53,7 +53,7 @@ internal fun withCalendar(
     try {
         if (document != CalendarDocument()) {
             File(folder, "calendar.json").writeText(
-                documentJson.encodeToString(CalendarDocument.serializer(), document)
+                documentJson.encodeToString(CalendarDocument.serializer(), document),
             )
         }
         runComposeUiTest {
@@ -91,7 +91,7 @@ internal fun withCalendarEditor(
     val folder = Files.createTempDirectory("calendar-editor").toFile()
     try {
         File(folder, "calendar.json").writeText(
-            documentJson.encodeToString(CalendarDocument.serializer(), document)
+            documentJson.encodeToString(CalendarDocument.serializer(), document),
         )
         runComposeUiTest {
             setContent {

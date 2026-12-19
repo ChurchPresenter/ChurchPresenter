@@ -126,7 +126,7 @@ internal fun SongListScope.SongListBody(hScrollState: ScrollState, contentMinWid
                     Text(
                         stringResource(Res.string.songs_indexing),
                         style = AppTheme.typography.caption,
-                        color = AppTheme.colors.onSurfaceVariant
+                        color = AppTheme.colors.onSurfaceVariant,
                     )
                 }
             }
@@ -147,7 +147,7 @@ internal fun SongListScope.SongListBody(hScrollState: ScrollState, contentMinWid
             modifier = Modifier
                 .weight(1f)
                 .fillMaxHeight()
-                .horizontalScroll(hScrollState)
+                .horizontalScroll(hScrollState),
         ) {
         LazyColumn(
             state = lazyListState,
@@ -166,14 +166,14 @@ internal fun SongListScope.SongListBody(hScrollState: ScrollState, contentMinWid
         } // end song list Row (spacer + scroll box)
         VerticalScrollbar(
             modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-            adapter = rememberScrollbarAdapter(scrollState = lazyListState)
+            adapter = rememberScrollbarAdapter(scrollState = lazyListState),
         )
         }
     }
     Row(modifier = Modifier.fillMaxWidth()) {
         HorizontalScrollbar(
             modifier = Modifier.weight(1f).padding(end = 8.dp),
-            adapter = rememberScrollbarAdapter(hScrollState)
+            adapter = rememberScrollbarAdapter(hScrollState),
         )
     }
     } // end Column (song list + horizontal scrollbar)
@@ -208,7 +208,7 @@ private fun SongListScope.SongRow(index: Int, song: SongItem) {
                     }
                 } else {
                     Modifier
-                }
+                },
             )
             .finalPassCombinedClickable(
                 onClick = {
@@ -326,7 +326,7 @@ private fun SongListScope.SongDataCell(
                 .padding(horizontal = 8.dp),
             maxLines = if (colId == SongColumnId.NUMBER) Int.MAX_VALUE else 1,
             overflow = TextOverflow.Ellipsis,
-            color = textColor
+            color = textColor,
         )
     }
     Box(modifier = Modifier.width(6.dp))
@@ -341,20 +341,20 @@ private fun SongCellTooltip(text: String, content: @Composable () -> Unit) {
                 Panel(
                     color = AppTheme.colors.inverseSurface,
                     shape = AppTheme.shapes.xs,
-                    tonalElevation = 4.dp
+                    tonalElevation = 4.dp,
                 ) {
                     Text(
                         text,
                         color = AppTheme.colors.inverseOnSurface,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                        style = AppTheme.typography.caption
+                        style = AppTheme.typography.caption,
                     )
                 }
             }
         },
         tooltipPlacement = TooltipPlacement.ComponentRect(
             anchor = Alignment.BottomStart,
-            offset = DpOffset(0.dp, 4.dp)
+            offset = DpOffset(0.dp, 4.dp),
         ),
         content = content,
     )
@@ -404,7 +404,7 @@ private fun SongListScope.SongActionCell(colId: String, song: SongItem) {
             val isFav = song.songId in favorites
             IconButton(
                 icon = painterResource(
-                        if (isFav) IconRes.drawable.ic_star_filled else IconRes.drawable.ic_star
+                        if (isFav) IconRes.drawable.ic_star_filled else IconRes.drawable.ic_star,
                     ),
                 contentDescription = if (isFav) {
                     stringResource(Res.string.remove_from_favorites)

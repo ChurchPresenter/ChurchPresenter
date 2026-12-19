@@ -361,8 +361,8 @@ class InstallHelpersTest {
     fun `a disk with no room left is the operator's too`() {
         assertTrue(
             isEnvironment(
-                BibleInstallSupport.InsufficientDiskSpaceException(0, IOException("write failed"))
-            )
+                BibleInstallSupport.InsufficientDiskSpaceException(0, IOException("write failed")),
+            ),
         )
     }
 
@@ -381,7 +381,7 @@ class InstallHelpersTest {
         // crash from the Bible tab. Matched on ktor's wording, which unlike an OS message is the
         // same in every locale; anything else with that type still has to be thrown.
         val truncated = IllegalStateException(
-            "Content-Length mismatch: expected 731082 bytes, but received 20192 bytes"
+            "Content-Length mismatch: expected 731082 bytes, but received 20192 bytes",
         )
 
         assertTrue(with(BibleInstallSupport) { truncated.isContentLengthMismatch() })

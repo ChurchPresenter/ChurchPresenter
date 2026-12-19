@@ -189,7 +189,7 @@ internal class QAAudience(private val store: QAStore) : QAAudienceActions {
             text = text.trim(),
             submitterName = name.trim(),
             submitterDeviceId = deviceId,
-            timestamp = timestamp
+            timestamp = timestamp,
         )
         store.questions.add(question)
         store.emit(QAEvent.QuestionSubmitted(question))
@@ -203,7 +203,7 @@ internal class QAAudience(private val store: QAStore) : QAAudienceActions {
         val question = Question(
             id = UUID.randomUUID().toString(),
             text = text.trim(),
-            timestamp = timestamp
+            timestamp = timestamp,
         )
         store.questions.add(question)
         store.emit(QAEvent.QuestionSubmitted(question))
@@ -238,7 +238,7 @@ internal class QAAudience(private val store: QAStore) : QAAudienceActions {
             questions[index] = question.copy(
                 upvotes = newUp,
                 downvotes = newDown,
-                voteCount = newUp - newDown
+                voteCount = newUp - newDown,
             )
             store.emit(QAEvent.QuestionUpdated(questions[index]))
             store.save()

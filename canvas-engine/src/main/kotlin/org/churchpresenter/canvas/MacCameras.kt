@@ -34,7 +34,7 @@ internal fun avfoundationFormatsFrom(deviceIndex: String, run: CommandRunner): L
                 "-video_size", "1x1", "-i", "$deviceIndex:none",
             ),
             AVF_FORMAT_PROBE_TIMEOUT_S,
-        ).output
+        ).output,
     )
 
 /**
@@ -120,7 +120,7 @@ private fun avfoundationCamerasFrom(ffmpegOutput: String): List<CameraDevice> {
             val name = quotedMatch.groupValues[1]
             if (name.lowercase() !in seenNames) {
                 devices.add(
-                    CameraDevice(name = name, path = "avfoundation://${devices.size}", displayName = name)
+                    CameraDevice(name = name, path = "avfoundation://${devices.size}", displayName = name),
                 )
                 seenNames.add(name.lowercase())
             }

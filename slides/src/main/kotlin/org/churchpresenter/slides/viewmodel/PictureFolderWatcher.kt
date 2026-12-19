@@ -168,7 +168,7 @@ internal class PictureFolderWatcher(
         // is fully written, so the first decode of it legitimately fails.
         launch {
             thumbnails.reportThumbnailFailures(
-                listOfNotNull(thumbnails.decodeThumbnail(file, attempts = THUMBNAIL_RETRY_ATTEMPTS))
+                listOfNotNull(thumbnails.decodeThumbnail(file, attempts = THUMBNAIL_RETRY_ATTEMPTS)),
             )
         }
         return true

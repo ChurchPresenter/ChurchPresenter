@@ -72,16 +72,16 @@ fun StyleSpec.addElement(kind: NewElementKind): StyleSpec {
     val element: ElementSpec = when (kind) {
         NewElementKind.RECT -> RectElement(
             id = uniqueElementId("rect"),
-            placement = Placement(slot = defaultSlot)
+            placement = Placement(slot = defaultSlot),
         )
         NewElementKind.ELLIPSE -> EllipseElement(
             id = uniqueElementId("ellipse"),
-            placement = Placement(slot = defaultSlot)
+            placement = Placement(slot = defaultSlot),
         )
         NewElementKind.POLYGON -> PolygonElement(
             id = uniqueElementId("polygon"),
             placement = Placement(slot = defaultSlot),
-            verticesEm = listOf(listOf(0.0, -1.0), listOf(1.0, 1.0), listOf(-1.0, 1.0))
+            verticesEm = listOf(listOf(0.0, -1.0), listOf(1.0, 1.0), listOf(-1.0, 1.0)),
         )
         // A gentle S-curve with a draw-on TRIM track, so a fresh path demos growth
         // immediately.
@@ -91,33 +91,33 @@ fun StyleSpec.addElement(kind: NewElementKind): StyleSpec {
             verticesEm = listOf(
                 CurveVertex(0.0, 2.0, outX = 0.6, outY = -0.8),
                 CurveVertex(0.8, 0.0, inX = -0.6, inY = 0.8, outX = 0.6, outY = -0.8),
-                CurveVertex(0.0, -2.0, inX = 0.6, inY = 0.8)
+                CurveVertex(0.0, -2.0, inX = 0.6, inY = 0.8),
             ),
             tracks = listOf(
                 AnimTrack(
                     AnimProperty.TRIM,
-                    listOf(SpecKeyframe(0.0, listOf(0.0, 0.0)), SpecKeyframe(100.0, listOf(0.0, 1.0)))
-                )
-            )
+                    listOf(SpecKeyframe(0.0, listOf(0.0, 0.0)), SpecKeyframe(100.0, listOf(0.0, 1.0))),
+                ),
+            ),
         )
         NewElementKind.NAME_TEXT -> TextElement(
             id = uniqueElementId("name"),
             name = "Name",
             field = TextFieldRef.NAME,
             visibleWhen = listOf(VisibilityRule.NAME_VISIBLE),
-            placement = Placement(slot = "text", anchorIn = AnchorIn.START, line = LineAnchor.NAME_LINE)
+            placement = Placement(slot = "text", anchorIn = AnchorIn.START, line = LineAnchor.NAME_LINE),
         )
         NewElementKind.INFO_TEXT -> TextElement(
             id = uniqueElementId("info"),
             name = "Info",
             field = TextFieldRef.INFO,
             visibleWhen = listOf(VisibilityRule.INFO_VISIBLE),
-            placement = Placement(slot = "text", anchorIn = AnchorIn.START, line = LineAnchor.INFO_LINE)
+            placement = Placement(slot = "text", anchorIn = AnchorIn.START, line = LineAnchor.INFO_LINE),
         )
         NewElementKind.LOGO -> LogoElement(id = uniqueElementId("logo"))
         NewElementKind.IMAGE -> ImageElement(
             id = uniqueElementId("image"),
-            placement = Placement(slot = defaultSlot)
+            placement = Placement(slot = defaultSlot),
         )
         NewElementKind.BACKGROUND -> BackgroundElement(id = uniqueElementId("background"))
     }

@@ -76,7 +76,7 @@ class SourcePropertiesPanelTest {
     @Test
     fun `the position fields show the stored transform in canvas pixels`() {
         val placed = Fixture.text().copy(
-            transform = SourceTransform(x = 0.25f, y = 0.5f, width = 0.125f, height = 0.75f)
+            transform = SourceTransform(x = 0.25f, y = 0.5f, width = 0.125f, height = 0.75f),
         )
         sourcePanel(placed) { _ ->
             assertFieldShows("480", "X")

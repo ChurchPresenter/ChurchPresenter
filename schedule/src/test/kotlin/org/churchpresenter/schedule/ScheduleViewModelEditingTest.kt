@@ -258,7 +258,7 @@ class ScheduleViewModelEditingTest {
             onPresentLowerThird = { d.items.add(it) },
             onPresentWebsite = { d.items.add(it) },
             onPresentScene = { d.items.add(it) },
-            onPresentDictionary = { d.items.add(it) }
+            onPresentDictionary = { d.items.add(it) },
         )
         return d
     }
@@ -298,7 +298,7 @@ class ScheduleViewModelEditingTest {
             word = "agathos",
             transliteration = "agathos",
             definition = "good",
-        )
+        ),
     )
 
     @Test
@@ -323,7 +323,7 @@ class ScheduleViewModelEditingTest {
             "announcement" to Presenting.ANNOUNCEMENTS,
             "website" to Presenting.WEBSITE,
             "scene" to Presenting.CANVAS,
-            "dict" to Presenting.ANNOUNCEMENTS
+            "dict" to Presenting.ANNOUNCEMENTS,
         )
         allItemTypes().filter { it.id in expected }.forEach { item ->
             assertEquals(listOf(expected.getValue(item.id)), vm.presentBare(item), "wrong tab for ${item.id}")
@@ -336,7 +336,7 @@ class ScheduleViewModelEditingTest {
         val lowerThird = allItemTypes().single { it.id == "lt" }
         assertTrue(
             vm.presentBare(lowerThird).isEmpty(),
-            "a lower third overlays the current output; it must not take the screen over"
+            "a lower third overlays the current output; it must not take the screen over",
         )
     }
 

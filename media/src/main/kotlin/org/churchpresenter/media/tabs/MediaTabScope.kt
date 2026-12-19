@@ -113,13 +113,13 @@ internal fun MediaTabScope.MediaTabEffects(
             val effectiveUrl = followerMediaUrl(
                 mediaType = it.mediaType,
                 localUrl = it.mediaUrl,
-                remoteStreamUrl = instanceLinkMediaStreamUrl?.invoke(it.id)
+                remoteStreamUrl = instanceLinkMediaStreamUrl?.invoke(it.id),
             )
             viewModel.loadMediaFromSchedule(
                 url = effectiveUrl,
                 title = it.mediaTitle,
                 type = it.mediaType,
-                subtitleUrl = it.subtitleUrl
+                subtitleUrl = it.subtitleUrl,
             )
             // The other half of the blanking above: the new file is loaded, so show it.
             if (wasLive) presenterManager.setPresentingMode(Presenting.MEDIA)

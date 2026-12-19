@@ -140,9 +140,9 @@ fun UpdateAvailableDialog(
         onCloseRequest = onDismiss,
         state = rememberCenteredDialogState(mainWindowState, UPDATE_DIALOG_WIDTH, dialogHeight),
         title = stringResource(
-            if (hasUpdate) Res.string.update_dialog_title else Res.string.update_dialog_up_to_date_title
+            if (hasUpdate) Res.string.update_dialog_title else Res.string.update_dialog_up_to_date_title,
         ),
-        resizable = false
+        resizable = false,
     ) {
         ProvideUiScale {
             UpdateAvailableContent(
@@ -158,7 +158,7 @@ fun UpdateAvailableDialog(
                 onInstall = flow::install,
                 onSkipVersion = onSkipVersion,
                 onOpenReleasePage = { UrlOpener.launch(it) },
-                onDismiss = onDismiss
+                onDismiss = onDismiss,
             )
         }
     }
@@ -213,7 +213,7 @@ internal fun UpdateAvailableContent(
 
     Panel(
         modifier = Modifier.fillMaxSize(),
-        color = AppTheme.colors.surface
+        color = AppTheme.colors.surface,
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             if (updateInfo != null) {
@@ -229,17 +229,17 @@ internal fun UpdateAvailableContent(
             if (isManualCheck) {
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 28.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         text = stringResource(Res.string.update_dialog_check_interval),
                         style = AppTheme.typography.body,
                         fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f),
                     )
                     UpdateIntervalDropdown(
                         selected = updateCheckInterval,
-                        onSelected = onUpdateCheckIntervalChange
+                        onSelected = onUpdateCheckIntervalChange,
                     )
                 }
             }

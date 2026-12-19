@@ -110,11 +110,11 @@ class PicturesViewModelRemoteTest {
         assertEquals(
             "/Volumes/primary-only/Sunday",
             vm.selectedFolderDisplayPath,
-            "the folder shown is the primary's path, even though the bytes live in the local cache"
+            "the folder shown is the primary's path, even though the bytes live in the local cache",
         )
         assertTrue(
             vm.images.all { it.parentFile == cacheDir("folder-a") },
-            "downloaded images must land in the cache directory keyed by folder id"
+            "downloaded images must land in the cache directory keyed by folder id",
         )
         awaitUntil("thumbnails for every mirrored image") { vm.thumbnails.size == 3 }
     }
@@ -237,11 +237,11 @@ class PicturesViewModelRemoteTest {
         assertEquals(listOf("image_0000.jpg", "image_0002.jpg"), vm.names)
         assertFalse(
             File(cacheDir("folder-gap"), "image_0001.jpg").exists(),
-            "a failed fetch must not leave a file behind for the next run to trust"
+            "a failed fetch must not leave a file behind for the next run to trust",
         )
         assertTrue(
             cacheDir("folder-gap").listFiles().orEmpty().none { it.name.endsWith(".tmp") },
-            "the download temp file must not survive"
+            "the download temp file must not survive",
         )
     }
 
@@ -387,7 +387,7 @@ class PicturesViewModelRemoteTest {
         awaitUntil("the mirrored image") { vm.images.size == 1 }
         assertNull(
             pm.selectedImagePath.value,
-            "downloading a folder in the background must not take over what is on screen"
+            "downloading a folder in the background must not take over what is on screen",
         )
     }
 

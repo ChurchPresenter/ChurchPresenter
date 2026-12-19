@@ -113,7 +113,7 @@ class BibleScheduleSelectionTest {
         bibleSettings = BibleSettings(
             storageDirectory = dir.absolutePath,
             primaryBible = "test.spb",
-        )
+        ),
     )
 
     private val johnThreeSixteen = ScheduleItem.BibleVerseItem(

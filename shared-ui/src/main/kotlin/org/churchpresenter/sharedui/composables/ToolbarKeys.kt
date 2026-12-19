@@ -133,7 +133,7 @@ fun ToolbarKey(
                         .padding(bottom = OPEN_DOT_INSET)
                         .size(OPEN_DOT)
                         .clip(CircleShape)
-                        .background(palette.accent.bottom)
+                        .background(palette.accent.bottom),
                 )
             }
         }

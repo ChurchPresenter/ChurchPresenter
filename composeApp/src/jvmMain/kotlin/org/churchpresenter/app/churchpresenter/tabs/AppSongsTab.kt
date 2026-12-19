@@ -112,7 +112,7 @@ fun recordSongWentLive(song: SongItem, appSettings: AppSettings, statisticsManag
         songNumber = song.number.toIntOrNull() ?: 0,
         title = song.title,
         songbook = song.songbook,
-        author = song.author
+        author = song.author,
     )
     val proj = appSettings.projectionSettings
     val outputs = proj.screenAssignments

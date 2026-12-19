@@ -91,7 +91,7 @@ internal object EasyWorshipSchedule {
                         ),
                         ccli = string(bytes, entry + ENTRY_SONG_NUMBER, ENTRY_SONG_NUMBER_LENGTH),
                         rtf = rtf,
-                    )
+                    ),
                 )
             }
             entry += entryLength

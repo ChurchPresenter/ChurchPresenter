@@ -57,7 +57,7 @@ class RemoteEventLabelTest {
     @Test
     fun `a song is labelled by number and title, detailed by its songbook`() {
         val (title, detail) = remoteEventLabel(
-            ScheduleItem.SongItem(id = "1", songNumber = 42, title = "Amazing Grace", songbook = "Hymnal")
+            ScheduleItem.SongItem(id = "1", songNumber = 42, title = "Amazing Grace", songbook = "Hymnal"),
         )
 
         assertEquals("42 - Amazing Grace", title)
@@ -67,7 +67,7 @@ class RemoteEventLabelTest {
     @Test
     fun `a cue is labelled by what it does, detailed by when`() {
         val (title, detail) = remoteEventLabel(
-            ScheduleItem.CueItem(id = "1", action = "clear", label = "Clear for prayer", absoluteTime = "09:45")
+            ScheduleItem.CueItem(id = "1", action = "clear", label = "Clear for prayer", absoluteTime = "09:45"),
         )
 
         assertEquals("Clear for prayer", title)
@@ -77,7 +77,7 @@ class RemoteEventLabelTest {
     @Test
     fun `a ministry slot is labelled by its title, detailed by who`() {
         val (title, detail) = remoteEventLabel(
-            ScheduleItem.MinistryItem(id = "1", title = "Offertory", detail = "Anna, violin")
+            ScheduleItem.MinistryItem(id = "1", title = "Offertory", detail = "Anna, violin"),
         )
 
         assertEquals("Offertory", title)
@@ -90,7 +90,7 @@ class RemoteEventLabelTest {
             ScheduleItem.BibleVerseItem(
                 id = "1", bookName = "John", chapter = 3, verseNumber = 16,
                 verseText = "For God so loved the world.",
-            )
+            ),
         )
 
         assertEquals("John 3:16", title)
@@ -103,7 +103,7 @@ class RemoteEventLabelTest {
             ScheduleItem.BibleVerseItem(
                 id = "1", bookName = "John", chapter = 3, verseNumber = 16,
                 verseText = "…", verseRange = "16-18",
-            )
+            ),
         )
 
         // Approving "John 3:16" when the request was for three verses would put the wrong thing up.
@@ -116,7 +116,7 @@ class RemoteEventLabelTest {
             ScheduleItem.BibleVerseItem(
                 id = "1", bookName = "Psalm", chapter = 119, verseNumber = 1,
                 verseText = "x".repeat(500),
-            )
+            ),
         )
 
         // The banner is one line; an untruncated psalm would push the buttons off it.
@@ -168,7 +168,7 @@ class RemoteEventLabelTest {
     @Test
     fun `a picture folder is detailed by how many images it holds`() {
         val (title, detail) = remoteEventLabel(
-            ScheduleItem.PictureItem(id = "3", folderPath = "/p", folderName = "Advent", imageCount = 12)
+            ScheduleItem.PictureItem(id = "3", folderPath = "/p", folderName = "Advent", imageCount = 12),
         )
 
         assertEquals("Advent", title)
@@ -178,7 +178,7 @@ class RemoteEventLabelTest {
     @Test
     fun `a website is detailed by its url so the operator can see where it leads`() {
         val (title, detail) = remoteEventLabel(
-            ScheduleItem.WebsiteItem(id = "9", url = "https://example.org/notices", title = "Notices")
+            ScheduleItem.WebsiteItem(id = "9", url = "https://example.org/notices", title = "Notices"),
         )
 
         // Approving a website request without seeing the URL would be approving a link unseen.

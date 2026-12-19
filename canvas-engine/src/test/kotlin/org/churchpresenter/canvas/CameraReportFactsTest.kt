@@ -211,7 +211,7 @@ class CameraReportFactsTest {
     fun `a machine without ffmpeg is not reported here`() {
         assertFalse(
             shouldReportBlindFfmpeg(
-                facts(CameraEnumerator.PNP_FALLBACK, fallbackListed = 2, ffmpegAvailable = false)
+                facts(CameraEnumerator.PNP_FALLBACK, fallbackListed = 2, ffmpegAvailable = false),
             ),
             "that is the ffmpeg-missing report's business, and reporting both would double-count it",
         )

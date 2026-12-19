@@ -15,7 +15,7 @@ import kotlin.test.assertTrue
 class PresenterTransitionEffectsTest {
 
     private val verse = SelectedVerse(
-        bookName = "John", chapter = 3, verseNumber = 16, verseText = "For God so loved the world"
+        bookName = "John", chapter = 3, verseNumber = 16, verseText = "For God so loved the world",
     )
     private val section = LyricSection(type = "verse", lines = listOf("Amazing grace"))
 

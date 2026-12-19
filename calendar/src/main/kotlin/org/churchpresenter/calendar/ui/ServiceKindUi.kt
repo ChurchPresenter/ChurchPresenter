@@ -34,7 +34,7 @@ fun kindLabel(kind: ServiceKind): String = stringResource(
         ServiceKind.SUNDAY -> Res.string.calendar_kind_sunday
         ServiceKind.MIDWEEK -> Res.string.calendar_kind_midweek
         ServiceKind.SPECIAL -> Res.string.calendar_kind_special
-    }
+    },
 )
 
 /** `#RRGGBB` to an opaque [Color]. Anything unparseable is grey rather than a crash — the file is
@@ -52,7 +52,7 @@ fun kindShortLabel(kind: ServiceKind): String = stringResource(
         ServiceKind.SUNDAY -> Res.string.calendar_kind_sunday_short
         ServiceKind.MIDWEEK -> Res.string.calendar_kind_midweek_short
         ServiceKind.SPECIAL -> Res.string.calendar_kind_special_short
-    }
+    },
 )
 
 /** `1 item` / `4 items` — one place, so the chip and the run-of-show header cannot disagree. */

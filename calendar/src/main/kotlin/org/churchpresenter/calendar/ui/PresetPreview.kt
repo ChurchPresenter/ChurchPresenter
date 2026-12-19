@@ -147,7 +147,7 @@ private fun PicturePreview(item: ScheduleItem.PictureItem) {
             stringResource(Res.string.calendar_preview_pictures_cap, shown.size, total)
         } else {
             stringResource(Res.string.calendar_preview_pictures, total)
-        }
+        },
     )
     // The audio the slideshow plays with it (#1175).
     item.soundtrack?.takeIf { it.tracks.isNotEmpty() }?.let { st ->
@@ -155,7 +155,7 @@ private fun PicturePreview(item: ScheduleItem.PictureItem) {
             stringResource(
                 if (st.fitToAudio) Res.string.calendar_preview_audio_fit else Res.string.calendar_preview_audio,
                 st.tracks.size,
-            )
+            ),
         )
     }
 }
@@ -184,7 +184,7 @@ private fun SlidePreview(item: ScheduleItem.PresentationItem, sources: PreviewSo
             stringResource(Res.string.calendar_preview_slides_cap, shown.size, item.slideCount)
         } else {
             stringResource(Res.string.calendar_preview_slides, item.slideCount)
-        }
+        },
     )
 }
 
@@ -220,7 +220,7 @@ private fun TimerPreview(item: ScheduleItem.AnnouncementItem, now: LocalTime = L
         TimerModes.CLOCK -> formatDuration(secondsUntil(now, target))
         TimerModes.CLOCK_DISPLAY -> clockText(now, use24Hour)
         else -> formatDuration(
-            item.timerHours * SECONDS_PER_HOUR + item.timerMinutes * SECONDS_PER_MINUTE + item.timerSeconds
+            item.timerHours * SECONDS_PER_HOUR + item.timerMinutes * SECONDS_PER_MINUTE + item.timerSeconds,
         )
     }
     PreviewFrame(background = AppTheme.colors.projector) {
@@ -238,7 +238,7 @@ private fun TimerPreview(item: ScheduleItem.AnnouncementItem, now: LocalTime = L
             TimerModes.CLOCK -> stringResource(Res.string.calendar_preview_timer_clock, clockText(target, use24Hour))
             TimerModes.CLOCK_DISPLAY -> stringResource(Res.string.calendar_preview_timer_clock_display)
             else -> stringResource(Res.string.calendar_preview_timer_duration, readout)
-        }
+        },
     )
     if (item.timerExpiredText.isNotBlank()) {
         Caption(stringResource(Res.string.calendar_preview_timer_then, item.timerExpiredText))

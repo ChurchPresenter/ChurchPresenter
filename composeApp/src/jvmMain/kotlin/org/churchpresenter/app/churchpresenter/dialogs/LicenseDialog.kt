@@ -80,7 +80,7 @@ fun LicenseDialog(
             state = state,
             resizable = true,
             alwaysOnTop = true,
-            content = content
+            content = content,
         )
     },
 ) {
@@ -88,7 +88,7 @@ fun LicenseDialog(
 
     val windowState = rememberWindowState(
         size = uiScaledWindowSize(760.dp, 600.dp),
-        position = WindowPosition(Alignment.Center)
+        position = WindowPosition(Alignment.Center),
     )
 
     var licenseText by remember { mutableStateOf("") }
@@ -100,7 +100,7 @@ fun LicenseDialog(
         stringResource(Res.string.license_title),
         painterResource(IconRes.drawable.ic_app_icon),
         windowState,
-        onDecline
+        onDecline,
     ) {
         MacMenuBarActivationFix()
         ProvideUiScale {
@@ -113,27 +113,27 @@ fun LicenseDialog(
 internal fun LicenseDialogContent(licenseText: String, onAccept: () -> Unit, onDecline: () -> Unit) {
     Panel(
         modifier = Modifier.fillMaxSize(),
-        color = AppTheme.colors.background
+        color = AppTheme.colors.background,
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(AppTheme.colors.primaryContainer)
-                    .padding(horizontal = 24.dp, vertical = 16.dp)
+                    .padding(horizontal = 24.dp, vertical = 16.dp),
             ) {
                 Column {
                     Text(
                         text = stringResource(Res.string.license_title),
                         style = AppTheme.typography.title,
                         fontWeight = FontWeight.Bold,
-                        color = AppTheme.colors.onPrimaryContainer
+                        color = AppTheme.colors.onPrimaryContainer,
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = stringResource(Res.string.license_prompt),
                         style = AppTheme.typography.caption,
-                        color = AppTheme.colors.onPrimaryContainer
+                        color = AppTheme.colors.onPrimaryContainer,
                     )
                 }
             }
@@ -146,15 +146,15 @@ internal fun LicenseDialogContent(licenseText: String, onAccept: () -> Unit, onD
                     .fillMaxWidth()
                     .background(AppTheme.colors.surfaceVariant)
                     .padding(horizontal = 20.dp, vertical = 12.dp)
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(rememberScrollState()),
             ) {
                 Text(
                     text = licenseText,
                     style = AppTheme.typography.caption.copy(
                         fontFamily = AppTheme.typography.code.fontFamily,
-                        lineHeight = 18.sp
+                        lineHeight = 18.sp,
                     ),
-                    color = AppTheme.colors.onSurfaceVariant
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
 
@@ -166,7 +166,7 @@ internal fun LicenseDialogContent(licenseText: String, onAccept: () -> Unit, onD
                     .background(AppTheme.colors.surface)
                     .padding(horizontal = 24.dp, vertical = 16.dp),
                 horizontalArrangement = Arrangement.End,
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 StandardButton(
                     text = stringResource(Res.string.license_decline_button),

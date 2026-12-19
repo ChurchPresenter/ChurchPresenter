@@ -98,7 +98,7 @@ internal class STTTranscript(private val scope: CoroutineScope) {
             _translationSegments.clear()
             // STT app sends "translated_text" for translation segments
             _translationSegments.addAll(
-                segmentsFrom(array) { seg -> seg.stringOr("translated_text").ifBlank { seg.stringOr("text") } }
+                segmentsFrom(array) { seg -> seg.stringOr("translated_text").ifBlank { seg.stringOr("text") } },
             )
         }
 
@@ -156,7 +156,7 @@ internal class STTTranscript(private val scope: CoroutineScope) {
                 text = textOf(seg),
                 start = seg.optDouble("start", 0.0),
                 end = seg.optDouble("end", 0.0),
-                completed = seg.optBoolean("completed", true)
+                completed = seg.optBoolean("completed", true),
             )
         }
 
@@ -189,7 +189,7 @@ internal class STTTranscript(private val scope: CoroutineScope) {
                     word = w.stringOr("word"),
                     color = w.stringOr("color", DEFAULT_HIGHLIGHT_COLOR),
                     caseSensitive = w.optBoolean("case_sensitive", false),
-                    isRegex = w.optBoolean("is_regex", false)
+                    isRegex = w.optBoolean("is_regex", false),
                 )
             }
     }

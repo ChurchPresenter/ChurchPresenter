@@ -53,11 +53,11 @@ fun FileImagePicker(
                         filters = listOf(
                             FileNameExtensionFilter(
                                 imageFilesFilterStr,
-                                "jpg", "jpeg", "png", "gif", "bmp"
-                            )
+                                "jpg", "jpeg", "png", "gif", "bmp",
+                            ),
                         ),
                         title = "",
-                        selectDirectory = false
+                        selectDirectory = false,
                     )
                     if (file != null) {
                         onImagePathChange(file.toString())
@@ -66,16 +66,16 @@ fun FileImagePicker(
             }
             .background(
                 color = AppTheme.colors.surface,
-                shape = AppTheme.shapes.tag
+                shape = AppTheme.shapes.tag,
             )
             .border(
                 width = 1.dp,
                 color = AppTheme.colors.outline,
-                shape = AppTheme.shapes.tag
+                shape = AppTheme.shapes.tag,
             )
             .padding(horizontal = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = if (imagePath.isEmpty()) {
@@ -91,12 +91,12 @@ fun FileImagePicker(
             },
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         Icon(
             painter = painterResource(IconRes.drawable.ic_folder),
             contentDescription = null,
-            tint = AppTheme.colors.primary
+            tint = AppTheme.colors.primary,
         )
     }
 }

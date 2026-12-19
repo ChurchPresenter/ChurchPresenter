@@ -41,7 +41,7 @@ internal fun Modifier.raisedKey(
                 Modifier.raised(shape, fill, palette, pressed = pressed, hovered = hovered, lift = lift)
             } else {
                 Modifier.flatDisabled(shape, palette)
-            }
+            },
         )
         .clickable(
             interactionSource = interaction,

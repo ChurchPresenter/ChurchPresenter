@@ -97,7 +97,7 @@ class SlideDiskCacheTest {
             manifestFile.readText().replace(
                 "\"rendererVersion\": ${SlideDiskCache.RENDERER_VERSION}",
                 "\"rendererVersion\": ${SlideDiskCache.RENDERER_VERSION - 1}",
-            )
+            ),
         )
         assertNull(cache.lookup(source, 1920))
     }
@@ -114,7 +114,7 @@ class SlideDiskCacheTest {
         manifestFile.writeText(
             manifestFile.readText().lines()
                 .filterNot { it.contains("\"rendererVersion\"") }
-                .joinToString("\n")
+                .joinToString("\n"),
         )
         assertNull(cache.lookup(source, 1920), "a missing version reads as 0, which is stale")
     }
@@ -206,7 +206,7 @@ class SlideDiskCacheTest {
             val failure = assertFailsWith<IOException> { cache.beginWrite(source, DeckFormat.PPTX, 1920) }
             assertTrue(
                 cache.dirFor(source).absolutePath in (failure.message ?: ""),
-                "message was: ${failure.message}"
+                "message was: ${failure.message}",
             )
         } finally {
             base.setWritable(true)

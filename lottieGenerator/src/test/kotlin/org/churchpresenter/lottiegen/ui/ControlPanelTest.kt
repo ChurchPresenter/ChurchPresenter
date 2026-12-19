@@ -124,7 +124,7 @@ class ControlPanelTest {
         choose(Strings.infoTransform, Strings.uppercase)
         choose(Strings.detailTransform, Strings.uppercase)
         assertEquals(listOf("none", "uppercase", "uppercase"),
-            listOf(state.config.nameTransform, state.config.infoTransform, state.config.detailTransform))
+            listOf(state.config.nameTransform, state.config.infoTransform, state.config.detailTransform),)
         choose(Strings.nameTransform, Strings.uppercase)
         choose(Strings.infoTransform, Strings.none)
         choose(Strings.detailTransform, Strings.none)
@@ -158,7 +158,7 @@ class ControlPanelTest {
         openAll(this)
         val before = state.config
         listOf(Strings.scale, Strings.corners, Strings.borderThickness, Strings.logoSize,
-            Strings.marginH, Strings.marginV, Strings.lineSpacing).forEach { tapBelow(it, 17.dp, 0.9f) }
+            Strings.marginH, Strings.marginV, Strings.lineSpacing,).forEach { tapBelow(it, 17.dp, 0.9f) }
         val after = state.config
         assertTrue(after.scaleFactor > before.scaleFactor)
         assertTrue(after.corners > before.corners)

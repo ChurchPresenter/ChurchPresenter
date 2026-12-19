@@ -65,7 +65,7 @@ class CopyOptionsTest {
         documentWith(
             service(),
             service(id = "next", name = "Next week", date = TODAY.plusDays(7)),
-        )
+        ),
     ) {
         awaitText("Amazing Grace")
         clickIcon("Copy this service")

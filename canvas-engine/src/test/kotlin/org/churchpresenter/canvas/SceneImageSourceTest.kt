@@ -127,7 +127,7 @@ class SceneImageSourceTest {
                                 name = "P",
                                 filePath = file.absolutePath,
                                 contentScale = scale,
-                            )
+                            ),
                         )
                     }
                 }

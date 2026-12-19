@@ -72,12 +72,12 @@ internal fun ColumnScope.BibleSearchResults(
         Column(
             modifier = Modifier.fillMaxWidth().weight(1f)
                 .padding(start = 4.dp, end = 4.dp, bottom = 4.dp)
-                .bibleListCard()
+                .bibleListCard(),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth().height(40.dp)
                     .padding(horizontal = 16.dp),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     text = if (scopeBook == null) {
@@ -110,7 +110,7 @@ internal fun ColumnScope.BibleSearchResults(
                                 .fillMaxWidth()
                                 .clip(BibleVerseRowShape)
                                 .background(
-                                    bibleRowColors(selected = index == highlightedIndex, hovered = hovered).background
+                                    bibleRowColors(selected = index == highlightedIndex, hovered = hovered).background,
                                 )
                                 .hoverable(hover)
                                 .initialPassClickable { onResultChosen(result) }
@@ -125,7 +125,7 @@ internal fun ColumnScope.BibleSearchResults(
                 }
                 VerticalScrollbar(
                     modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-                    adapter = rememberScrollbarAdapter(scrollState = listState)
+                    adapter = rememberScrollbarAdapter(scrollState = listState),
                 )
             }
         }

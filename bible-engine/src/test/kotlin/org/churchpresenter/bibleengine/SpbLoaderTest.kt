@@ -29,7 +29,7 @@ class SpbLoaderTest {
 
     private fun requireBibles() = assumeTrue(
         kjv != null && rst != null,
-        "KJV/RST not found at Config.bibleRoot='${Config.bibleRoot}' — install ChurchPresenter or set bible.root"
+        "KJV/RST not found at Config.bibleRoot='${Config.bibleRoot}' — install ChurchPresenter or set bible.root",
     )
 
     @Test fun `defaults load successfully`() {

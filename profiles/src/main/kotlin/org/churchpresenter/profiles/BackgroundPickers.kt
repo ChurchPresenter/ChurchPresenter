@@ -243,12 +243,12 @@ internal fun ImagePickerRow(
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         FileImagePicker(
             imagePath = imagePath,
             onImagePathChange = onImagePathChange,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         TooltipIconButton(Icons.Default.PhotoLibrary, libraryTooltip) { showLibrary = true }
         TooltipIconButton(Icons.Default.Search, browseTooltip) { showBrowser = true }
@@ -258,14 +258,14 @@ internal fun ImagePickerRow(
                 tooltip = uploadTooltip1,
                 imagePath = imagePath,
                 atemSettings = atemSettings,
-                slot = atemSettings.backgroundSlot1
+                slot = atemSettings.backgroundSlot1,
             )
             AtemUploadIconButton(
                 badge = "2",
                 tooltip = uploadTooltip2,
                 imagePath = imagePath,
                 atemSettings = atemSettings,
-                slot = atemSettings.backgroundSlot2
+                slot = atemSettings.backgroundSlot2,
             )
         }
     }
@@ -277,14 +277,14 @@ internal fun ImagePickerRow(
             pixabayApiKey = pixabayApiKey,
             onPixabayApiKeyChange = onPixabayApiKeyChange,
             onDismiss = { showBrowser = false },
-            onMediaDownloaded = onImagePathChange
+            onMediaDownloaded = onImagePathChange,
         )
     }
     if (showLibrary) {
         LocalLibraryDialog(
             mediaType = StockMediaClient.StockMediaType.PHOTO,
             onDismiss = { showLibrary = false },
-            onMediaSelected = onImagePathChange
+            onMediaSelected = onImagePathChange,
         )
     }
 }
@@ -306,12 +306,12 @@ internal fun VideoPickerRow(
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         FileVideoPicker(
             videoPath = videoPath,
             onVideoPathChange = onVideoPathChange,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         TooltipIconButton(Icons.Default.PhotoLibrary, libraryTooltip) { showLibrary = true }
         TooltipIconButton(Icons.Default.Search, browseTooltip) { showBrowser = true }
@@ -324,14 +324,14 @@ internal fun VideoPickerRow(
             pixabayApiKey = pixabayApiKey,
             onPixabayApiKeyChange = onPixabayApiKeyChange,
             onDismiss = { showBrowser = false },
-            onMediaDownloaded = onVideoPathChange
+            onMediaDownloaded = onVideoPathChange,
         )
     }
     if (showLibrary) {
         LocalLibraryDialog(
             mediaType = StockMediaClient.StockMediaType.VIDEO,
             onDismiss = { showLibrary = false },
-            onMediaSelected = onVideoPathChange
+            onMediaSelected = onVideoPathChange,
         )
     }
 }

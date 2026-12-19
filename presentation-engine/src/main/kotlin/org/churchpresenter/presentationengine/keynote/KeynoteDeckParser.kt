@@ -103,7 +103,7 @@ internal object KeynoteDeckParser {
             builtDrawableIds = builds?.builtDrawableIds ?: emptySet(),
             paragraphBuiltDrawableIds = builds?.paragraphBuiltDrawableIds ?: emptySet(),
             transition = transition,
-            gateReason = gate.reason
+            gateReason = gate.reason,
         )
     }
 
@@ -120,7 +120,7 @@ internal object KeynoteDeckParser {
     private fun drawableIds(slide: IwaMessage): List<Long> {
         val placeholders = listOf(
             F.SLIDE_TITLE_PLACEHOLDER, F.SLIDE_BODY_PLACEHOLDER,
-            F.SLIDE_OBJECT_PLACEHOLDER, F.SLIDE_SLIDE_NUMBER_PLACEHOLDER
+            F.SLIDE_OBJECT_PLACEHOLDER, F.SLIDE_SLIDE_NUMBER_PLACEHOLDER,
         ).mapNotNull { slide.message(it)?.varint(F.REFERENCE_IDENTIFIER) }
         val zOrder = slide.messages(F.SLIDE_DRAWABLES_Z_ORDER).mapNotNull { it.varint(F.REFERENCE_IDENTIFIER) }
         if (zOrder.isNotEmpty()) {

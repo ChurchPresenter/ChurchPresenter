@@ -22,7 +22,7 @@ internal fun openWindowsFor(osName: String, run: CommandRunner): List<WindowInfo
 
 internal fun linuxWindowsFrom(run: CommandRunner): List<WindowInfo> {
     val windowIds = parseXpropWindowIds(
-        run(listOf("xprop", "-root", "_NET_CLIENT_LIST_STACKING"), 0L).output
+        run(listOf("xprop", "-root", "_NET_CLIENT_LIST_STACKING"), 0L).output,
     )
     if (windowIds.isNotEmpty()) {
         val windows = windowIds

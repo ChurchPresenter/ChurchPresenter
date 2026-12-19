@@ -51,7 +51,7 @@ fun ScheduleViewModel.updateLabel(id: String, text: String, textColor: String, b
             id = id,
             text = text,
             textColor = textColor,
-            backgroundColor = backgroundColor
+            backgroundColor = backgroundColor,
         )
         notifyChanged()
     }
