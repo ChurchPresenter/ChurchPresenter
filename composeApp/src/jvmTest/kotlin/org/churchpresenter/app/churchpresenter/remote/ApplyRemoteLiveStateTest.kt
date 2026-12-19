@@ -25,7 +25,7 @@ import kotlin.test.assertTrue
  * An overflow room, a second campus or a foyer screen runs this on every push from the primary. If a
  * branch picks the wrong renderer or drops its payload, that room shows the wrong thing, or last
  * week's thing, while the main auditorium looks fine — the failure is invisible from where anyone is
- * watching. Nothing exercised any of it until this suite: it lived in `main.kt`, excluded from the
+ * watching. Nothing exercised any of it until this suite: it lived in `Main.kt`, excluded from the
  * coverage gate as app-entry wiring and sitting at 0%.
  *
  * Two rules run through every branch, and both are asserted repeatedly:

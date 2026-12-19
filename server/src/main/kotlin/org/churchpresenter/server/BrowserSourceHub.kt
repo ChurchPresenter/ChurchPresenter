@@ -53,7 +53,7 @@ internal class BrowserSourceHub(
     // Every page carries them hidden; only an output whose profile turns them on ever shows them,
     // or is sent anything below. An OBS/vMix output on an ordinary profile never learns of them.
 
-    /** Semitones each output's chords are moved by, fed from PresenterManager by main.kt. */
+    /** Semitones each output's chords are moved by, fed from PresenterManager by Main.kt. */
     internal val transposes = MutableStateFlow<Map<Int, Int>>(emptyMap())
 
     /** The outputs whose profile offers the transpose buttons (`OutputProfile.offersTranspose`). */

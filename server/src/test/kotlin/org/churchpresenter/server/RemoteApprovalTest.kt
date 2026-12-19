@@ -10,7 +10,7 @@ import kotlin.test.assertNotEquals
  *
  * Pairs with [RemoteAccessDecisionTest], which covers *whether* a device is trusted. This covers what
  * that verdict means for the request. The two were written out by hand together in eight handlers in
- * `main.kt`, all at 0% coverage.
+ * `Main.kt`, all at 0% coverage.
  *
  * The property worth having a test for is the last one here: `RemoteActivityNotification` and
  * `RemoteEvent` carry **identical fields**, and each handler used to build one in its approve branch

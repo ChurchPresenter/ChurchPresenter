@@ -30,7 +30,7 @@ import kotlin.test.assertSame
  * The tray under the live preview: a live control that writes nothing.
  *
  * What matters here is that a tile reports the entry it stands for and that "back to normal"
- * reports null — the whole override lives on that one nullable value in `main.kt`.
+ * reports null — the whole override lives on that one nullable value in `Main.kt`.
  */
 class QuickBackgroundTrayTest {
 

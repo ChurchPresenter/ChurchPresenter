@@ -32,7 +32,7 @@ import java.io.File
 import org.churchpresenter.slides.PresentationSlidesLoaded
 
 /*
- * The inputs MainDesktop takes, grouped by concern. main.kt builds one of each per composition, so a
+ * The inputs MainDesktop takes, grouped by concern. Main.kt builds one of each per composition, so a
  * holder carries the same values and the same lambda instances a flat parameter list used to.
  */
 

@@ -258,7 +258,7 @@ private fun NdiRuntimeRow(
             )
             StandardButton(
                 text = stringResource(Res.string.ndi_runtime_check_again),
-                // Off the UI thread for the same reason main.kt's first start is: this is a
+                // Off the UI thread for the same reason Main.kt's first start is: this is a
                 // `Native.load`, and on the click handler it would freeze the dialog while it ran.
                 onClick = { scope.launch(Dispatchers.IO) { NdiManager.ensureStarted(path) } },
                 hierarchy = ButtonHierarchy.Secondary,

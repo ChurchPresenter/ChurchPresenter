@@ -16,7 +16,7 @@ enum class RemoteAccess {
  * Decides whether a remote request runs, is refused, or goes to the operator.
  *
  * This is what stands between any phone on the church WiFi and the live output, and it was written
- * out seven times across `main.kt`'s request collectors — in two different spellings, since some
+ * out seven times across `Main.kt`'s request collectors — in two different spellings, since some
  * copies split the two block checks and others fused them. Same outcome each way, but a rule that
  * important is worth having in one place with tests on it.
  *

@@ -23,7 +23,7 @@ internal fun transposeControlOutputs(projection: ProjectionSettings): Set<Int> =
  * Tells connected companions what is live and keeps the Browser Source outputs and background
  * settings in step with the app's own.
  *
- * Lifted out of `main()`: ordinary effects with no window attached, so unlike the rest of main.kt
+ * Lifted out of `main()`: ordinary effects with no window attached, so unlike the rest of Main.kt
  * they can be composed — and tested — on their own.
  */
 @Composable

@@ -57,7 +57,7 @@ fun coverableAppClasses() = fileTree(layout.buildDirectory.dir("classes/kotlin/j
             //    theory that composables dilute branch coverage. They do not: those packages are at
             //    76.1% branch against 76.2% for the whole, so excluding all of them moves branch
             //    coverage from 76.2% to 76.4%. They are also hand-written, screenshot-tested UI, not
-            //    generated code. The single largest drag is main.kt at 0.3% branch (711 of 28,137
+            //    generated code. The single largest drag is Main.kt at 0.3% branch (711 of 28,137
             //    missed branches, 10.6% of the total), and the gate below already excludes it.
 
             // The app entry point: `main` itself, which opens real windows and binds real ports and
@@ -71,7 +71,7 @@ fun coverableAppClasses() = fileTree(layout.buildDirectory.dir("classes/kotlin/j
             // out of the enforced number. Counting it costs the gate about half a point against a
             // ~14 point margin. This list is only worth reading if every entry on it is still true.
             exclude("org/churchpresenter/app/churchpresenter/MainKt*")
-            // The rest of main.kt, split out of it into its own files: the same window, menu and
+            // The rest of Main.kt, split out of it into its own files: the same window, menu and
             // dialog construction, which only runs under a display. Its decisions are pulled out
             // into CalendarLogic.kt and MainWindowLogic.kt, which are counted and tested. Temporary:
             // it comes off this list once display-driven tests cover these files.
@@ -135,7 +135,7 @@ tasks.register<JacocoReport>("jacocoTestReport") {
 // This started as a single 75% LINE floor, on the reasoning that the View layer
 // (tabs/dialogs/composables) is a large share of the lines but low-logic, so 75% was the honest
 // ceiling. That reasoning is now out of date in one specific way: it was measured against the
-// REPORT scope, which includes main.kt and the rest of the permanently-uncoverable app entry. The
+// REPORT scope, which includes Main.kt and the rest of the permanently-uncoverable app entry. The
 // gated scope below excludes those and stands at 90.2% line, so an 85% line floor is a floor, not a
 // stretch. What the original note got right still holds for BRANCH, which is the counter the UI
 // layer genuinely does cap -- see the table in violationRules.

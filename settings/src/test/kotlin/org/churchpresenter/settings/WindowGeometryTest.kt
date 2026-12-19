@@ -52,7 +52,7 @@ class WindowGeometryTest {
             placement = "maximized", isFloating = false, width = 100, height = 100, x = 5, y = 5,
         )
 
-        // main.kt restores a saved position only when windowX >= 0.
+        // Main.kt restores a saved position only when windowX >= 0.
         assertEquals(true, saved.windowX < 0, "the sentinel must fail the launch path's own check")
     }
 

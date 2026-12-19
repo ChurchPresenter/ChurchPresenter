@@ -92,7 +92,7 @@ fun LivePreviewPanel(
     val proj = appSettings.projectionSettings
     val deckLinkCount = DeckLinkManager.knownDevices.collectAsState().value?.size ?: 0
     val realWindowCount = ((rememberScreenDevices().size - 1) + deckLinkCount).coerceAtLeast(0)
-    // Mirror main.kt's dev-fallback: with no real output, preview the dev fallback window(s) so the
+    // Mirror Main.kt's dev-fallback: with no real output, preview the dev fallback window(s) so the
     // right-pane preview matches what's actually opened. devWindowCount lets several be previewed.
     val simulatedCount = simulatedOutputCount(
         realWindowCount, proj.devWindowCount,
@@ -275,7 +275,7 @@ internal fun SingleDisplayPreview(
 
     // Session-only, and deliberately not persisted: collapsing is something an operator does to get
     // a long sidebar out of the way for a moment, not a property of the output. Nothing here is
-    // needed by the real presenter window, which main.kt drives on its own -- a collapsed preview
+    // needed by the real presenter window, which Main.kt drives on its own -- a collapsed preview
     // stops drawing and nothing else changes.
     var expanded by remember { mutableStateOf(true) }
     val profiles = appSettings.projectionSettings.outputProfiles

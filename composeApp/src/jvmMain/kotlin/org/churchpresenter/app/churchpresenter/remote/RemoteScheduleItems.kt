@@ -156,7 +156,7 @@ internal suspend fun emitRemoteTabSelection(
 /**
  * Adds a remotely-requested [item] to the schedule, reporting whether anything was added.
  *
- * The same eight-way dispatch was written out four times in `main.kt` — twice for the single-add
+ * The same eight-way dispatch was written out four times in `Main.kt` — twice for the single-add
  * path and twice for the batch path — and the batch copies were missing the dictionary,
  * announcement and website branches. `RemoteItemDto.toScheduleItem` produces all three and
  * `POST /api/schedule/add-batch` answers `{"ok":true,"added":N}` counting every item it parsed, so

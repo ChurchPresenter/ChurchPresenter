@@ -85,7 +85,7 @@ fun CompanionServer.broadcastFreezeChange(frozen: Boolean) {
 
 /**
  * Publishes a presentation and its slides to connected companions.
- * The work is [PresentationStore]'s; this is the API main.kt calls.
+ * The work is [PresentationStore]'s; this is the API Main.kt calls.
  */
 fun CompanionServer.updatePresentation(
     id: String,

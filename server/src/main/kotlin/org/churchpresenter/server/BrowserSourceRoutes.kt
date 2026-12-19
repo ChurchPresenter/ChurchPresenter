@@ -74,7 +74,7 @@ internal fun Route.browserSourceRoutes(
                 }
 
                 // WebSocket delta stream of this output's off-screen-rendered content — see
-                // BrowserSourceVideoRenderer in main.kt. A frame is only pushed when its pixels
+                // BrowserSourceVideoRenderer in Main.kt. A frame is only pushed when its pixels
                 // actually changed since the previous tick, so a static slide costs one frame,
                 // not continuous encoding. Each message is usually just the changed sub-rectangle,
                 // not the full frame — see server.browserSource.encodeBrowserSourceFrameMessage for the binary layout.

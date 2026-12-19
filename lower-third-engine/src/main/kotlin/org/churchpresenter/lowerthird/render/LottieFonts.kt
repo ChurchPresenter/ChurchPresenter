@@ -50,7 +50,7 @@ object LottieFonts : LottieFontManager {
 
     /**
      * Classpath resource paths of every bundled font file — registered into the slide-rendering
-     * font registry at startup (see main.kt) so POI resolves the same families Lottie does.
+     * font registry at startup (see Main.kt) so POI resolves the same families Lottie does.
      */
     fun bundledFontResources(): List<String> =
         fontFiles.values.flatMap { (regular, bold) -> listOfNotNull(regular, bold) }

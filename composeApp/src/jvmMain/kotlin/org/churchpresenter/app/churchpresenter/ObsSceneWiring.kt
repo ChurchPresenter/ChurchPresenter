@@ -15,7 +15,7 @@ import org.churchpresenter.liveoutput.PresenterManager
  * the presented content changes.
  *
  * Lifted out of `main()`: an ordinary effect with no window attached, so unlike the rest of
- * main.kt it can be composed — and tested — on its own.
+ * Main.kt it can be composed — and tested — on its own.
  */
 @Composable
 internal fun ObsSceneWiring(

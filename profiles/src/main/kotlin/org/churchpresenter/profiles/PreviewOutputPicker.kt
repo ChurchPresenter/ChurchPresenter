@@ -78,7 +78,7 @@ internal fun rememberRealWindowCount(): Int {
  * operator may still want to preview or style that output's shape; [mode] of `null` means no single
  * content type applies (a Background "Default" surface, say), so nothing is ever marked off.
  *
- * Also includes any dev-fallback window(s): on a single-monitor dev machine, `main.kt` opens
+ * Also includes any dev-fallback window(s): on a single-monitor dev machine, `Main.kt` opens
  * `devWindowCount` extra windowed outputs whose assignment slots are auto-resolved to "None" only
  * because no hardware exists to assign them to -- `LivePreviewPanel` exempts those slots from the
  * "None" skip for the same reason, and this does the same, or they would be open at runtime but
@@ -99,7 +99,7 @@ fun outputsShowing(
     val outputs = mutableListOf<PreviewOutput>()
 
     // Mirrors LivePreviewPanel's own dev-fallback detection, so the picker lists exactly what
-    // main.kt actually opens on this machine, dev fallback windows included.
+    // Main.kt actually opens on this machine, dev fallback windows included.
     val simulatedCount = simulatedOutputCount(
         realWindowCount, proj.devWindowCount,
         developmentFallback = LocalDevelopmentBuild.current || DevFlags.forceDevWindow,
@@ -111,7 +111,7 @@ fun outputsShowing(
     for (index in 0 until displayCount) {
         val assignment = proj.getAssignment(index)
         val isDevFallbackSlot = devWindowedFallback && index >= realWindowCount
-        // None, or a monitor marked "Don't use": either way main.kt opens no window for it.
+        // None, or a monitor marked "Don't use": either way Main.kt opens no window for it.
         if (!isDevFallbackSlot && proj.drivesNothing(assignment)) continue
         val profile = proj.profileFor(assignment) ?: OutputProfile()
         outputs += PreviewOutput(

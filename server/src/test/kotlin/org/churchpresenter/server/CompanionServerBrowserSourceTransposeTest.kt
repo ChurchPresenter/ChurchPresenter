@@ -37,7 +37,7 @@ import org.churchpresenter.core.models.output.FrameRect
  * the desktop, the press route, and the state the page is sent back.
  *
  * The desktop's answer is played by a collector on [CompanionServer.onMusicianConnect] — the same
- * flow main.kt answers from — so the real approve/deny path runs with no dialog.
+ * flow Main.kt answers from — so the real approve/deny path runs with no dialog.
  */
 class CompanionServerBrowserSourceTransposeTest {
 

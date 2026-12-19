@@ -53,7 +53,7 @@ internal fun leaveSession() {
 internal class STTCapture(private val scope: CoroutineScope) {
 
     // Read live from a background loop, not observed by Compose — kept in sync with the
-    // "Help Dev" checkbox (BibleEngineSettings.helpDevMode) by a LaunchedEffect in main.kt, since
+    // "Help Dev" checkbox (BibleEngineSettings.helpDevMode) by a LaunchedEffect in Main.kt, since
     // connect() (and therefore startDbCapture()) only runs once per explicit Connect click.
     var helpDevModeEnabled: Boolean = false
     private var dbCaptureJob: Job? = null

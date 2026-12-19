@@ -29,7 +29,7 @@ import java.io.IOException
  * The key cuts are invisible because the app's output is transparent at both
  * moments — the lottie's own animate-in/out is all the viewer sees.
  *
- * The actual go-live/clear happen in the UI layer: main.kt collects [onShow] and
+ * The actual go-live/clear happen in the UI layer: Main.kt collects [onShow] and
  * [onClear] next to the other CompanionServer remote-control flows. ATEM failures
  * never block the lower third itself — the sequence continues without the key.
  */

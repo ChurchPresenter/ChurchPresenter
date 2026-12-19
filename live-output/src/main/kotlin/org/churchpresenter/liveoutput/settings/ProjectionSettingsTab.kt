@@ -242,8 +242,8 @@ fun ProjectionSettingsTab(
     LaunchedEffect(Unit) { withContext(Dispatchers.IO) { DeckLinkManager.listDevices() } }
     val deckLinkDeviceCount = deckLinkDevices.size
     val realWindowCount = screenDevicesAll.count { !it.isPrimary } + deckLinkDeviceCount
-    // Dev convenience: mirrors main.kt's devWindowedFallback — on a single-monitor dev machine
-    // with no DeckLink device, main.kt opens an extra windowed "dev" output at assignment slot 0.
+    // Dev convenience: mirrors Main.kt's devWindowedFallback — on a single-monitor dev machine
+    // with no DeckLink device, Main.kt opens an extra windowed "dev" output at assignment slot 0.
     // Without this, that window would have no row here to configure it.
     val developmentFallback = !isRelease || DevFlags.forceDevWindow
     val simulateMissing = LocalSimulateMissingOutputs.current

@@ -34,7 +34,7 @@ fun CompanionServer.updateAtemConfig(atem: AtemSettings, lowerThirdFolder: Strin
 }
 
 // ── Browser Source outputs (OBS/vMix overlay) ─────────────────────────────
-// Content is rendered off-screen in main.kt (BrowserSourceVideoRenderer, the same
+// Content is rendered off-screen in Main.kt (BrowserSourceVideoRenderer, the same
 // BiblePresenter/SongPresenter/etc composables used everywhere else) and streamed here over
 // a WebSocket as binary-framed PNG deltas — this class only owns serving, never
 // PresenterManager/content state. (Previously HTTP multipart/x-mixed-replace; switched to
@@ -44,7 +44,7 @@ fun CompanionServer.updateAtemConfig(atem: AtemSettings, lowerThirdFolder: Strin
 // even on localhost. WebSocket is what the rest of this server already uses for real-time
 // push, and has none of that legacy baggage.)
 
-/** Publishes the configured Browser Source outputs. Called from main.kt. */
+/** Publishes the configured Browser Source outputs. Called from Main.kt. */
 fun CompanionServer.updateBrowserSourceOutputs(outputs: List<ScreenAssignment>) {
     browserSource.updateBrowserSourceOutputs(outputs)
     InstanceLinkLogger.log(
@@ -56,16 +56,16 @@ fun CompanionServer.updateBrowserSourceOutputs(outputs: List<ScreenAssignment>) 
 /** The output configured at [index], or null. */
 fun CompanionServer.browserSourceOutput(index: Int): ScreenAssignment? = browserSource.browserSourceOutput(index)
 
-/** Registers the frame flow an output's renderer produces. Called from main.kt. */
+/** Registers the frame flow an output's renderer produces. Called from Main.kt. */
 fun CompanionServer.registerBrowserSourceFrames(index: Int, frames: SharedFlow<BrowserSourceFrame>) =
     browserSource.registerBrowserSourceFrames(index, frames)
 
-/** Publishes each output's current transpose to the pages that show it. Called from main.kt. */
+/** Publishes each output's current transpose to the pages that show it. Called from Main.kt. */
 fun CompanionServer.updateBrowserSourceTranspose(transposes: Map<Int, Int>) {
     browserSource.transposes.value = transposes
 }
 
-/** Publishes which outputs' pages offer the transpose buttons at all. Called from main.kt. */
+/** Publishes which outputs' pages offer the transpose buttons at all. Called from Main.kt. */
 fun CompanionServer.updateTransposeControls(indices: Set<Int>) {
     browserSource.transposeControls.value = indices
 }

@@ -36,7 +36,7 @@ private const val MAX_LIVE_THREADS_CHARS = 2_000
 /**
  * Exit code for a fatal uncaught exception, once it has been logged and flushed to Sentry.
  *
- * Distinct from the clean-shutdown `0` (`main.kt`'s "already running" bail-out) so a supervisor or
+ * Distinct from the clean-shutdown `0` (`Main.kt`'s "already running" bail-out) so a supervisor or
  * a developer reading a terminal can tell "the app closed on purpose" from "the app died". `70` is
  * `EX_SOFTWARE` in the BSD sysexits convention — an internal software error, which is exactly what
  * an uncaught exception on any thread is by the time it reaches this handler.
@@ -74,7 +74,7 @@ private const val DISPLAYS_CONTEXT = "displays"
  * and whether it is a release.
  *
  * A parameter rather than a `BuildConfig` read because `BuildConfig` is generated into
- * `:composeApp` and does not exist here. `main.kt` passes the real values to [CrashReporter
+ * `:composeApp` and does not exist here. `Main.kt` passes the real values to [CrashReporter
  * .initialize]; the defaults are what an uninitialised reporter reports, which is what the
  * `try { BuildConfig… } catch { "unknown" }` around every former read already produced.
  */

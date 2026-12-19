@@ -17,7 +17,7 @@ import kotlin.test.assertTrue
  * instance gets to change what the congregation sees. A label naming the wrong song, or an action
  * classified as the wrong type, means approving something other than what was asked for.
  *
- * These lived in `main.kt` until the extraction that added this file, where nothing could reach them:
+ * These lived in `Main.kt` until the extraction that added this file, where nothing could reach them:
  * excluded from the coverage gate as app-entry wiring *and* sitting at 0%.
  */
 class RemoteEventLabelTest {

@@ -27,7 +27,7 @@ import org.churchpresenter.liveoutput.isOverlay
  * outlives the composition that installs it, and reading a captured value would freeze it at the
  * moment of installation.
  *
- * Lifted out of `main()`: ordinary effects with no window attached, so unlike the rest of main.kt
+ * Lifted out of `main()`: ordinary effects with no window attached, so unlike the rest of Main.kt
  * they can be composed — and tested — on their own.
  */
 @Composable
