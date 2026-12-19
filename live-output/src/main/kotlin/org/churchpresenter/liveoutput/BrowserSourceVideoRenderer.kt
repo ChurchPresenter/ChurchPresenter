@@ -249,7 +249,7 @@ class BrowserSourceVideoRenderer(
             return out.toByteArray()
         }
 
-        /** Same formula as the real output windows (main.kt): fades only when a crossfade is enabled. */
+        /** Same formula as the real output windows (Main.kt): fades only when a crossfade is enabled. */
         internal fun crossfadeDurationMs(
             bibleCrossfadeEnabled: Boolean,
             bibleTransitionDurationMs: Int,

@@ -20,7 +20,7 @@ The settings that belong to the app as a whole rather than to one feature:
 
 A real Gradle module of this build: `include(":app-settings")`, `implementation(projects.appSettings)`.
 `:composeApp` is its only consumer: `OptionsDialog` draws the System page, `MainWindow` opens the
-wizard, and `main.kt` refreshes the auto-start entry.
+wizard, and `Main.kt` refreshes the auto-start entry.
 
 It sits above the feature modules it configures (`:live-output`, `:media`, `:songs`, `:bible-tab`,
 `:server`, `:updater`, `:profiles`) and takes nothing of `:composeApp`'s.

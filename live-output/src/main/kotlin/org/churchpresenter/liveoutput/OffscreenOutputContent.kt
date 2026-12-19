@@ -113,7 +113,7 @@ fun OffscreenOutputContent(
             val isStageMonitor = profile.displayMode == Constants.DISPLAY_MODE_STAGE_MONITOR
             val outputRole = Constants.OUTPUT_ROLE_NORMAL
             // General per-output background toggle — same field/logic as native output
-            // (main.kt). look.background.bible/songs below are an additional
+            // (Main.kt). look.background.bible/songs below are an additional
             // layer on top of this, not a replacement for it.
             val showBg = if (isLowerThird) profile.look.background.lowerThird else profile.look.background.fullscreen
             // One tile of a merged picture shows only its own part of it -- see MergeTile.kt. The

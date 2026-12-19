@@ -18,7 +18,7 @@ internal val instanceLinkBackgroundCacheDir: File by lazy {
 
 /**
  * Whether this instance mirrors the primary's live output onto its own presenter — the single
- * decision behind every "does the follower follow?" gate in `main.kt` (live state, the dedicated
+ * decision behind every "does the follower follow?" gate in `Main.kt` (live state, the dedicated
  * presentation-slide broadcast, and display_cleared).
  *
  * Only [InstanceLinkRole.CONTROLLED] mirrors. A [InstanceLinkRole.CONTROLLER] drives the primary

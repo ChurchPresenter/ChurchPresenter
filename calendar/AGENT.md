@@ -70,7 +70,7 @@ The rows below marked *core* are there; the rest are here.
 | *core* `model/ReferenceParser.kt` | `John 3:16-17` → a `BibleVerseItem`; and the browsed-verse builder |
 | *core* `model/RowIdentity.kt` | Re-keying rows, and the unique-id pass every load goes through |
 | *core* `model/ServiceTemplate.kt` | What a new service starts from |
-| *core* `model/ServiceEdits.kt`, `model/RowEdits.kt`, `model/SectionEdits.kt` | Every edit the planner makes, as a function of the document: `CalendarState` and the web planner (`:server`'s `PlannerEdits.kt`) both call them. Pure |
+| *core* `model/ServiceEdits.kt`, `model/RowEdits.kt`, `model/SectionEdits.kt` | Every edit the planner makes, as a function of the document: `CalendarState` and the web planner (`:server`'s `PlannerEditResult.kt`) both call them. Pure |
 | *core* `model/RunOfShowPdf.kt` | The PDF export, via PDFBox |
 | `CalendarStore.kt` | `calendar.json`, its three backups and its corrupt-file quarantine |
 | `CalendarState.kt` | What the window is showing; the only thing that writes the store |

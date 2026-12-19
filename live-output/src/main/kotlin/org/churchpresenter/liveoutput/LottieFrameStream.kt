@@ -35,7 +35,7 @@ class LottieFrame(
  * Streams decoded lower-third frames out of a [LottieRenderCache] file during playback.
  *
  * One instance per play, owned by PresenterManager. A single-threaded worker observes the
- * frame index requested by main.kt's vsync playback clock, decodes that frame from the cache
+ * frame index requested by Main.kt's vsync playback clock, decodes that frame from the cache
  * file off the UI thread, uploads it into a native bitmap once, and publishes the resulting
  * [LottieFrame] for every output window to draw — replacing the old design where each window
  * re-did an ~8 MB pixel install on the composition thread for every frame. Peak memory is a

@@ -15,7 +15,7 @@ private const val SEEK_SETTLE_MS = 500L
  * controls do here, and what the desktop reports back as the media state changes.
  *
  * Lifted out of `main()` as a composable. These are ordinary `LaunchedEffect` collectors with no
- * window attached, so unlike the rest of main.kt they can be composed — and therefore tested —
+ * window attached, so unlike the rest of Main.kt they can be composed — and therefore tested —
  * on their own.
  */
 @Composable

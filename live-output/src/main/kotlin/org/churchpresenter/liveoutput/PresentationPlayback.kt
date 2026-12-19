@@ -47,7 +47,7 @@ interface PresentationPlayback {
     fun clearPresentationPlayback()
 
     /**
-     * Frame clock body, driven from main.kt (same pattern as the Lottie clock): publishes the
+     * Frame clock body, driven from Main.kt (same pattern as the Lottie clock): publishes the
      * evaluated frame on every display frame while a step animates, and idles cheaply when
      * settled or when no animated presentation is live.
      */

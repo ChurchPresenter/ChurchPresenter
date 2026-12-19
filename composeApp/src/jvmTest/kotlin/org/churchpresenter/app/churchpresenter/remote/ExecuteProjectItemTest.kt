@@ -28,7 +28,7 @@ import kotlin.test.assertTrue
  * covers. Each case is driven with a real [PresenterManager] and a fake [ScheduleActions] — the
  * latter is a data class of lambdas, so recording what it was asked to add needs no mock.
  *
- * Lived in `main.kt` until the extraction that added this file.
+ * Lived in `Main.kt` until the extraction that added this file.
  */
 class ExecuteProjectItemTest {
 

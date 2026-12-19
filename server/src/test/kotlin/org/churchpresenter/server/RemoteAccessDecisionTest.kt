@@ -7,7 +7,7 @@ import kotlin.test.assertEquals
  * Whether a remote request runs, is refused, or goes to the operator.
  *
  * This is the gate between any phone on the church WiFi and the live output. It was written out
- * seven times across `main.kt`'s request collectors — in two spellings, since some copies split the
+ * seven times across `Main.kt`'s request collectors — in two spellings, since some copies split the
  * block checks and others fused them — with no tests on any of them.
  *
  * The two properties worth pinning are both about what happens when the lists disagree or the device

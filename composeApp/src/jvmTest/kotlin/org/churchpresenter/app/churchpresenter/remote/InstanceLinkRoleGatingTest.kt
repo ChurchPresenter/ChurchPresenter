@@ -12,7 +12,7 @@ import kotlin.test.assertTrue
  * primary's output, sources content from it, and replaces its backgrounds with it. Where it plays a
  * schedule item's media from is `:media`'s `FollowerMediaUrlTest`.
  *
- * These used to be conditions inlined in `main.kt`'s root composable, unreachable from any test, and
+ * These used to be conditions inlined in `Main.kt`'s root composable, unreachable from any test, and
  * they were wrong: everything that drives the *presenter* was gated on the connection alone, so a
  * Controller — which is defined as staying independent — mirrored the primary anyway. That is a
  * feedback loop rather than a cosmetic slip. A Controller going live sets its own presenter *and*

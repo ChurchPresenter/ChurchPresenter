@@ -163,7 +163,7 @@ internal fun appPreview(
             setContent {
                 PinnedFonts {
                     ChurchPresenterTheme(themeMode = mode) {
-                        // main.kt provides this around the whole window; MediaTab returns early
+                        // Main.kt provides this around the whole window; MediaTab returns early
                         // without it and the tab draws as an empty pane.
                         CompositionLocalProvider(LocalMediaViewModel provides MediaViewModel()) {
                         MainDesktop(
@@ -177,7 +177,7 @@ internal fun appPreview(
                             sttManager = STTManager(),
                             theme = mode,
                             live = LiveOutputCallbacks(
-                                // What main.kt does: without it nothing ever goes live and the preview
+                                // What Main.kt does: without it nothing ever goes live and the preview
                                 // panel stays on the background.
                                 presenting = { presenterManager.setPresentingMode(it) },
                                 onVerseSelected = { presenterManager.setSelectedVerses(it) },
@@ -222,7 +222,7 @@ internal fun appPreview(
 }
 
 /**
- * What main.kt's transition effects do and MainDesktop does not: moves what is selected to
+ * What Main.kt's transition effects do and MainDesktop does not: moves what is selected to
  * displayed and raises the fade alphas, so what went live reaches the outputs.
  */
 internal fun ComposeUiTest.settleLive(presenterManager: PresenterManager) {

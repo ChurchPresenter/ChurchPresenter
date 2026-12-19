@@ -79,7 +79,7 @@ object UpdateChecker {
     @Volatile
     private var identity = UpdaterIdentity()
 
-    /** Tells the updater which build is running. `main.kt` calls it once, before any check. */
+    /** Tells the updater which build is running. `Main.kt` calls it once, before any check. */
     fun initialize(identity: UpdaterIdentity) {
         this.identity = identity
     }

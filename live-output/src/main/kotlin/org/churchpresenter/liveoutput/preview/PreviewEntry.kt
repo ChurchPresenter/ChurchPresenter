@@ -67,7 +67,7 @@ internal fun previewEntries(
 
             // Skip displays the user set to "None" — but never skip dev-fallback slots (i >=
             // realWindowCount): those are auto-resolved to None only because no hardware exists,
-            // yet main.kt still opens a window for them, so they must appear in the preview too.
+            // yet Main.kt still opens a window for them, so they must appear in the preview too.
             val isDevFallbackSlot = devWindowedFallback && i >= realWindowCount
             // A row on a monitor marked "Don't use" opens no window either, so it is skipped the same way.
             if (!isDevFallbackSlot && proj.drivesNothing(screenAssignment)) continue
@@ -92,7 +92,7 @@ internal fun previewEntries(
 
         // NDI outputs — virtual in exactly the same way as the Browser Source ones above, so they
         // get their own loop over ProjectionSettings.ndiOutputs and their own lock index space.
-        // A disabled output is skipped: main.kt renders nothing for it, so a preview would show a
+        // A disabled output is skipped: Main.kt renders nothing for it, so a preview would show a
         // picture the network is not actually receiving.
         proj.ndiOutputs.forEachIndexed { i, output ->
             if (!output.ndiEnabled) return@forEachIndexed

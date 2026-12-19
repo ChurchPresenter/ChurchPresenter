@@ -16,7 +16,7 @@ import org.churchpresenter.sharedui.utils.addGuardedShutdownHook
  *
  * A process-level object for the same reason
  * [org.churchpresenter.canvas.DeckLinkManager] is one: the runtime is a
- * global in the native library, it is brought up once, and both the render wiring in `main.kt` and
+ * global in the native library, it is brought up once, and both the render wiring in `Main.kt` and
  * the settings card that reports on it need to see the same instance without one being threaded
  * through the other.
  *

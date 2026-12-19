@@ -121,7 +121,7 @@ internal class InstanceLinkState {
     val backgroundsUpdatedSignal: StateFlow<Int> = _backgroundsUpdatedSignal.asStateFlow()
 
     // Controller-mode command failures (rejected, undeliverable, or never acked) — collected by
-    // main.kt and surfaced as a toast; what used to be a silent drop.
+    // Main.kt and surfaced as a toast; what used to be a silent drop.
     private val _commandFailures = MutableSharedFlow<InstanceLinkCommandFailure>(extraBufferCapacity = 8)
     val commandFailures: SharedFlow<InstanceLinkCommandFailure> = _commandFailures.asSharedFlow()
 

@@ -22,12 +22,12 @@ import org.churchpresenter.app.churchpresenter.viewmodel.rawHeader
  * Applying what a *remote* instance sends to this one: the Instance Link follower path, and the
  * approved remote requests that arrive from a phone or a linked controller.
  *
- * This is behaviour, not window construction, and it used to live in `main.kt` where nothing could
+ * This is behaviour, not window construction, and it used to live in `Main.kt` where nothing could
  * reach it -- excluded from the coverage gate as app-entry wiring *and* sitting at 0%, so a defect
  * here was invisible twice over. What a follower does with the primary's live state decides what an
  * overflow room shows mid-service; it is worth testing on its own terms.
  *
- * Moved verbatim from `main.kt`; only visibility changed (private -> internal) so tests can reach it.
+ * Moved verbatim from `Main.kt`; only visibility changed (private -> internal) so tests can reach it.
  * This file is the follower applying the primary's live state; whether it mirrors at all is
  * `RemoteMirroring.kt`, a remote request's schedule rows are `RemoteScheduleItems.kt`, and
  * projecting one straight onto the presenter is `RemoteProjection.kt`.

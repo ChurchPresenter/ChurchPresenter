@@ -137,8 +137,6 @@ formatting:
     active: false
   TrailingCommaOnDeclarationSite:
     active: false
-  Filename:
-    active: false
   MaximumLineLength:
     active: false
   FinalNewline:

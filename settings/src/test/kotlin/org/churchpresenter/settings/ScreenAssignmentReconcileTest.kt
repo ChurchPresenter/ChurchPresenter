@@ -11,7 +11,7 @@ import kotlin.test.assertNull
  *
  * This runs once at startup, before the UI renders, and decides **which physical screen each output
  * goes to**. Getting it wrong is not a cosmetic bug: the congregation sees the wrong thing, or an
- * output lands on the operator's own laptop screen mid-service. It lived in `main.kt` inside a
+ * output lands on the operator's own laptop screen mid-service. It lived in `Main.kt` inside a
  * `remember { }` at 0% coverage, mixed in with the `GraphicsEnvironment` calls that made it look
  * untestable — those stay at the call site; everything below is the decision.
  *

@@ -508,7 +508,7 @@ class LivePreviewPanelTest {
 
     @Test
     fun `a disabled ndi output is not previewed`() = runComposeUiTest {
-        // main.kt renders nothing for a switched-off output, so a preview would show the operator a
+        // Main.kt renders nothing for a switched-off output, so a preview would show the operator a
         // picture the network is not actually receiving.
         val settings = AppSettings(
             projectionSettings = ProjectionSettings(ndiOutputs = listOf(

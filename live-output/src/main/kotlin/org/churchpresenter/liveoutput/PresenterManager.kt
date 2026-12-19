@@ -152,7 +152,7 @@ class PresenterManager private constructor(
     fun isLive(mode: Presenting): Boolean = mode in liveContent.value
 
     /** Notified whenever live-content state changes (mode, verse, lyric section, picture, media,
-     *  announcement, website, scene, Q&A, dictionary) — wired in main.kt to broadcast an
+     *  announcement, website, scene, Q&A, dictionary) — wired in Main.kt to broadcast an
      *  InstanceLink live-state update via CompanionServer.updateLiveState(). Excludes purely
      *  visual transition/animation state (alphas, offsets) so it doesn't fire on every frame.
      *
@@ -202,7 +202,7 @@ class PresenterManager private constructor(
      * The settings dialog edits a draft copy that reaches the app only on Apply or OK, and the
      * output windows are fed the saved `appSettings` -- so an on-screen preview that pushed only
      * content would style it with the styling being replaced, and show nothing of the edit. This is
-     * the channel for the draft: main.kt folds it over `appSettings` when it is non-null, and the
+     * the channel for the draft: Main.kt folds it over `appSettings` when it is non-null, and the
      * dialog clears it on the way out.
      *
      * Deliberately here and not a callback threaded through the dialog: this class is already the
@@ -253,7 +253,7 @@ class PresenterManager private constructor(
         context.notify(mode)
     }
 
-    /** Request a fade-out before clearing the display. The LaunchedEffect in main.kt
+    /** Request a fade-out before clearing the display. The LaunchedEffect in Main.kt
      *  watches this flag, animates bibleTransitionAlpha/songTransitionAlpha to 0,
      *  then clears the display. */
     fun requestClearDisplay() {
@@ -331,7 +331,7 @@ class PresenterManager private constructor(
      * plain field writes rather than the notifying setters for the same reason -- one broadcast, at
      * the end, describing a state that is actually true.
      *
-     * Not [requestClearDisplay]: that only raises a flag for main.kt to fade out on, is a no-op when
+     * Not [requestClearDisplay]: that only raises a flag for Main.kt to fade out on, is a no-op when
      * the mode is already NONE, and would blank a screen that was showing something before the
      * preview started.
      */

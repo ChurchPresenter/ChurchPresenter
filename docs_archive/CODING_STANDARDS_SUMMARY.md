@@ -7,7 +7,7 @@ All `import ... .*` statements have been replaced with explicit imports across t
 
 **Files Fixed:**
 - ✅ `composables/AlignmentButtons.kt` - Fixed resource imports
-- ✅ `main.kt` - Fixed runtime imports  
+- ✅ `Main.kt` - Fixed runtime imports  
 - ✅ `viewmodel/SongsViewModel.kt` - Fixed runtime imports
 - ✅ `viewmodel/BibleViewModel.kt` - Fixed runtime imports
 - ✅ `viewmodel/PresenterManager.kt` - Fixed runtime imports

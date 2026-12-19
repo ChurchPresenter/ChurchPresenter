@@ -5,7 +5,7 @@ import org.churchpresenter.settings.utils.Constants
 
 /**
  * Self-contained HTML page for an OBS/vMix Browser Source input. The actual content is
- * rendered off-screen in main.kt (BrowserSourceVideoRenderer,
+ * rendered off-screen in Main.kt (BrowserSourceVideoRenderer,
  * using the same BiblePresenter/SongPresenter/AnnouncementsPresenter/PicturePresenter/
  * StageMonitorScreen composables as everywhere else) and streamed as binary-framed PNG
  * deltas over a WebSocket — so styling is pixel-identical to the native output by

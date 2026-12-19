@@ -18,7 +18,7 @@ import kotlin.test.assertTrue
  * missing from the dispatch therefore goes live as an **empty screen**: the mode changes and nothing
  * loads. That is the failure these tests exist to catch, and it is silent.
  *
- * The dispatch was written twice in `main.kt` — once in the auto-approved branch and once in the
+ * The dispatch was written twice in `Main.kt` — once in the auto-approved branch and once in the
  * approval dialog's allow lambda — so the two could drift and a request would behave differently
  * depending on whether the operator had already trusted the device.
  *

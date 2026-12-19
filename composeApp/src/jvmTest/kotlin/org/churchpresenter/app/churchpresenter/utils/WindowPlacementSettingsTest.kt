@@ -9,7 +9,7 @@ import kotlin.test.assertEquals
 /**
  * How the main window's placement and geometry survive a restart.
  *
- * These were two hand-written `when` blocks in `main.kt` pointing in opposite directions — enum to
+ * These were two hand-written `when` blocks in `Main.kt` pointing in opposite directions — enum to
  * string on close, string to enum on launch — with nothing tying them together. That is the shape
  * that produced the Studio theme bug: a pair where one side is compiler-checked and the other is not.
  * `every placement survives a save and reload` is the test that ties them, and it fails the moment

@@ -213,7 +213,7 @@ private fun OmtLibraryRow(
                             directory = true,
                         ) ?: return@launch
                         val selected = chosen.absolutePathString()
-                        // Only written back: main.kt's effect is keyed on this path and loads it.
+                        // Only written back: Main.kt's effect is keyed on this path and loads it.
                         onSettingsChange { s ->
                             s.copy(projectionSettings = s.projectionSettings.copy(omtLibraryPath = selected))
                         }

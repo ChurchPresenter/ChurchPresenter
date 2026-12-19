@@ -11,7 +11,7 @@ import kotlin.test.assertTrue
  * How a batch add-to-schedule request is described to the operator.
  *
  * This is what the approval prompt and the activity toast both show, and it was computed twice in
- * `main.kt` — once for the auto-approved path and once for the prompt — in two spellings of the same
+ * `Main.kt` — once for the auto-approved path and once for the prompt — in two spellings of the same
  * logic. The two are now one function, which is what these tests drive.
  *
  * The two properties that fail quietly if the shared version drifts: a single item is described by

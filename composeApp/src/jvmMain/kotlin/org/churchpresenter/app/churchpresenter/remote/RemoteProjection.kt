@@ -32,7 +32,7 @@ internal fun executeProjectItem(
         is ScheduleItem.PictureItem -> {
             // Deliberately does NOT call setSelectedImagePath(item.folderPath) — that setter expects
             // a single image FILE path, not a folder, and a folder path can never render. The actual
-            // image push happens via remoteSelectPictureFlow in main.kt (MainDesktop loads the folder
+            // image push happens via remoteSelectPictureFlow in Main.kt (MainDesktop loads the folder
             // into PicturesViewModel, whose own reactive effect pushes the current image once loaded).
             schedule.addPicture(item.folderPath, item.folderName, item.imageCount, item.soundtrack)
             presenterManager.setPresentingMode(Presenting.PICTURES)

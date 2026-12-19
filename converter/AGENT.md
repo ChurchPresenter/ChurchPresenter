@@ -20,7 +20,7 @@ Only these symbols — keep them public, and treat a signature change here as an
 
 | Symbol | Used by |
 |---|---|
-| `ui.App` (as `ConverterApp`), `ui.Strings`, `ui.ConverterTab` | `dialogs/AboutDialog.kt`, `main.kt` — the Help-menu window |
+| `ui.App` (as `ConverterApp`), `ui.Strings`, `ui.ConverterTab` | `dialogs/AboutDialog.kt`, `Main.kt` — the Help-menu window |
 | `ui.SongSources`, `ui.BIBLE_CONVERSION` | `utils/UsageEventMappings.kt` — naming a conversion in usage events |
 
 The Bible converters (`XmlToSpbConverter`, `UsfxToSpbConverter`, the catalogue
