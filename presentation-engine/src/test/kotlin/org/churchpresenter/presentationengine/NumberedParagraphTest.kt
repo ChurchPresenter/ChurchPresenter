@@ -63,7 +63,7 @@ class NumberedParagraphTest {
             val slide = ppt.createSlide()
             val box = slide.createTextBox()
             box.anchor = Rectangle(40, 40, 640, 300)
-            box.clearText()
+            box.removeAllParagraphs()
             LINES.forEachIndexed { index, words ->
                 val paragraph = box.addNewTextParagraph()
                 paragraph.leftMargin = HANGING_PT
