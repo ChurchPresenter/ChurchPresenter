@@ -1,8 +1,5 @@
 package org.churchpresenter.bibleeditor.ui
 
-import org.churchpresenter.hosanna.composables.interaction.tabSelect
-import org.churchpresenter.hosanna.composables.interaction.iconClick
-import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -16,8 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -37,10 +32,15 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.theme.keyboardFocusRing
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.buttonClick
+import org.churchpresenter.hosanna.composables.interaction.iconClick
+import org.churchpresenter.hosanna.composables.interaction.tabSelect
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.TypeSizes
+import org.churchpresenter.theme.keyboardFocusRing
 
 /** The window's colors, every one a role of the app's theme. */
 @Immutable

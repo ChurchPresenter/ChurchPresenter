@@ -1,8 +1,5 @@
 package org.churchpresenter.liveoutput.settings
 
-import org.churchpresenter.hosanna.composables.field.MenuItem
-import org.churchpresenter.hosanna.composables.field.Menu
-import org.churchpresenter.sharedui.composables.HintTooltip
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -12,16 +9,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.settings.BLANK_OUTPUT_PROFILE_ID
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.sharedui.composables.HintTooltip
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.output_profile_blank
 import org.churchpresenter.strings.generated.resources.output_profile_dont_use
 import org.churchpresenter.strings.generated.resources.projection_merged_by_profile
-import org.churchpresenter.settings.BLANK_OUTPUT_PROFILE_ID
-import org.churchpresenter.settings.OutputProfile
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
 
 /** How wide every output profile picker on the Projection tab is: room for a profile's name. */
 internal val OUTPUT_PROFILE_PICKER_WIDTH = 160.dp

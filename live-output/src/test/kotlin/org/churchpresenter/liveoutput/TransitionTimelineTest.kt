@@ -1,21 +1,21 @@
 package org.churchpresenter.liveoutput
 
-import org.churchpresenter.presenter.BibleBandPhase
-import org.churchpresenter.presenter.LottieBandTestSupport
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.lottiegen.band.BibleLottieGenConfig
+import org.churchpresenter.presenter.BibleBandPhase
+import org.churchpresenter.presenter.LottieBandTestSupport
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 import java.nio.file.Files
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.models.Presenting
 
 /**
  * What the text does over the course of every kind of transition, frame by frame.

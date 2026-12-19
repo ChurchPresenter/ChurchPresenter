@@ -8,12 +8,12 @@
  */
 package org.churchpresenter.profiles
 
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.presenter.lowerThirdBandFraction
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 
 /** The three headings the surface rail groups its rows under. */
 internal enum class BackgroundScopeGroup { DEFAULTS, BIBLE, SONGS }

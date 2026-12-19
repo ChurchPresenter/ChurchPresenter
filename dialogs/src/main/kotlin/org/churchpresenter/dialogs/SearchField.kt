@@ -1,11 +1,11 @@
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.hosanna.composables.field.SearchField as HosannaSearchField
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.search_clear
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.field.SearchField as HosannaSearchField
 
 /**
  * The app's standard search box: leading magnifier, inline placeholder, trailing clear button.

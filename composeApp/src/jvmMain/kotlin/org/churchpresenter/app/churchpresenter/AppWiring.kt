@@ -1,35 +1,35 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.liveoutput.withPreviewMode
-import org.churchpresenter.server.broadcastFreezeChange
-import org.churchpresenter.server.clearPresentationState
-import org.churchpresenter.server.updateAutoScrollInterval
-import org.churchpresenter.server.updateLoopingState
-import org.churchpresenter.server.updatePresentationRemoteSettings
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.setValue
 import androidx.compose.foundation.Image
-import androidx.compose.ui.graphics.toComposeImageBitmap
-import org.jetbrains.skia.Image
-import androidx.compose.ui.input.key.type
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.toComposeImageBitmap
+import androidx.compose.ui.input.key.type
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.withContext
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.statistics.asDurationRow
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.server.InstanceLinkLogSide
-import org.churchpresenter.server.InstanceLinkLogger
 import org.churchpresenter.app.churchpresenter.remote.applyRemoteLiveState
 import org.churchpresenter.app.churchpresenter.remote.downloadMirroredBackgroundSettings
 import org.churchpresenter.app.churchpresenter.remote.instanceLinkBackgroundCacheDir
 import org.churchpresenter.app.churchpresenter.remote.shouldMirrorRemoteBackgrounds
 import org.churchpresenter.app.churchpresenter.remote.shouldMirrorRemoteOutput
+import org.churchpresenter.liveoutput.withPreviewMode
+import org.churchpresenter.server.InstanceLinkLogSide
+import org.churchpresenter.server.InstanceLinkLogger
 import org.churchpresenter.server.TunnelStatus
+import org.churchpresenter.server.broadcastFreezeChange
+import org.churchpresenter.server.clearPresentationState
+import org.churchpresenter.server.updateAutoScrollInterval
+import org.churchpresenter.server.updateLoopingState
+import org.churchpresenter.server.updatePresentationRemoteSettings
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.statistics.asDurationRow
+import org.jetbrains.skia.Image
 
 /** Effects driven straight off the settings: the ATEM render, the STT dev mode and Companion Satellite. */
 @Composable

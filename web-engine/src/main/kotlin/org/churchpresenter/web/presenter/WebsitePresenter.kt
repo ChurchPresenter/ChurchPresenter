@@ -14,15 +14,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.awt.SwingPanel
 import androidx.compose.ui.graphics.Color
-import org.churchpresenter.sharedui.composables.LocalOutputCursorHidden
-import org.churchpresenter.sharedui.composables.outputCursorScript
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.web.offscreen.OffscreenPage
-import org.churchpresenter.web.offscreen.OffscreenWebControl
-import org.churchpresenter.web.offscreen.OwnOffscreenPage
-import org.churchpresenter.web.offscreen.OffscreenWebView
-import org.churchpresenter.web.offscreen.SentMessagePump
 import androidx.compose.ui.graphics.ImageBitmap
+import kotlinx.coroutines.delay
 import me.friwi.jcefmaven.CefAppBuilder
 import me.friwi.jcefmaven.MavenCefAppHandlerAdapter
 import me.friwi.jcefmaven.impl.progress.ConsoleProgressHandler
@@ -31,15 +24,22 @@ import org.cef.CefClient
 import org.cef.browser.CefBrowser
 import org.cef.browser.CefFrame
 import org.cef.network.CefRequest
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.LocalOutputCursorHidden
+import org.churchpresenter.sharedui.composables.outputCursorScript
+import org.churchpresenter.web.offscreen.OffscreenPage
+import org.churchpresenter.web.offscreen.OffscreenWebControl
+import org.churchpresenter.web.offscreen.OffscreenWebView
+import org.churchpresenter.web.offscreen.OwnOffscreenPage
+import org.churchpresenter.web.offscreen.SentMessagePump
 import java.awt.Component
 import java.awt.Rectangle
 import java.awt.Robot
 import java.awt.image.BufferedImage
 import java.io.File
-import kotlin.system.exitProcess
-import javax.swing.Timer
-import kotlinx.coroutines.delay
 import java.lang.invoke.MethodHandles
+import javax.swing.Timer
+import kotlin.system.exitProcess
 
 /**
  * Free space JCEF needs to unpack, with room to spare — the download is a bundled Chromium and runs

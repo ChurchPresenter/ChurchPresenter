@@ -21,8 +21,8 @@ import org.churchpresenter.liveshow.Layer
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.ClearGroup
 import org.churchpresenter.settings.MessageTemplate
-import org.churchpresenter.settings.PropDefinition
 import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.PropDefinition
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.showcontrol.ActionRunner

@@ -1,15 +1,16 @@
 package org.churchpresenter.liveoutput
 
-import org.churchpresenter.core.models.output.BrowserSourceFrame
-import org.churchpresenter.core.models.output.FrameRect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.ImageComposeScene
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.CoroutineScope
+import org.churchpresenter.core.models.output.BrowserSourceFrame
+import org.churchpresenter.core.models.output.FrameRect
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.sharedui.utils.UsageEventStore
 import org.churchpresenter.sharedui.utils.UsageEvents
@@ -17,7 +18,6 @@ import java.awt.image.BufferedImage
 import java.io.ByteArrayOutputStream
 import javax.imageio.ImageIO
 import javax.imageio.stream.MemoryCacheImageOutputStream
-import org.churchpresenter.sharedui.models.Presenting
 
 private const val ALPHA_SHIFT = 24
 private const val OPAQUE_ALPHA = 0xFF

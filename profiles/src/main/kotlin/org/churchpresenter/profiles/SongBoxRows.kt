@@ -1,17 +1,10 @@
 package org.churchpresenter.profiles
 
+import androidx.compose.runtime.Composable
 import org.churchpresenter.presenter.SongStyleElement
+import org.churchpresenter.presenter.boxedPerLanguage
 import org.churchpresenter.presenter.hasPosition
 import org.churchpresenter.presenter.numberCorner
-import androidx.compose.runtime.Composable
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.profile_box
-import org.churchpresenter.strings.generated.resources.profile_box_pick_language
-import org.churchpresenter.strings.generated.resources.profile_second_voice_color
-import org.churchpresenter.strings.generated.resources.profile_second_voice_color_sub
-import org.churchpresenter.strings.generated.resources.profile_third_voice_color
-import org.churchpresenter.strings.generated.resources.profile_third_voice_color_sub
-import org.churchpresenter.presenter.boxedPerLanguage
 import org.churchpresenter.presenter.songBoxKey
 import org.churchpresenter.presenter.titleSlideBoxKey
 import org.churchpresenter.settings.SongSettings
@@ -19,6 +12,13 @@ import org.churchpresenter.settings.TextBox
 import org.churchpresenter.settings.boxAt
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.withBox
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.profile_box
+import org.churchpresenter.strings.generated.resources.profile_box_pick_language
+import org.churchpresenter.strings.generated.resources.profile_second_voice_color
+import org.churchpresenter.strings.generated.resources.profile_second_voice_color_sub
+import org.churchpresenter.strings.generated.resources.profile_third_voice_color
+import org.churchpresenter.strings.generated.resources.profile_third_voice_color_sub
 import org.jetbrains.compose.resources.stringResource
 
 /** The song elements that can be given a box -- every one a lyric slide draws. */

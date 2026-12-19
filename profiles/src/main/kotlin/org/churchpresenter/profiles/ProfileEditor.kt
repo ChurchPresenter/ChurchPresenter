@@ -1,6 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.presenter.SongStyleElement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,9 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -23,6 +19,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.presenter.SongStyleElement
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.OutputStyleScope
+import org.churchpresenter.settings.overrideCount
+import org.churchpresenter.settings.resolvedFor
+import org.churchpresenter.settings.withValueAt
+import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.ok
@@ -32,17 +41,8 @@ import org.churchpresenter.strings.generated.resources.output_profile_delete_con
 import org.churchpresenter.strings.generated.resources.profile_delete_blocked_master
 import org.churchpresenter.strings.generated.resources.profile_mode_locked_sub
 import org.churchpresenter.strings.generated.resources.profile_page_not_shown
-import org.churchpresenter.sharedui.composables.SettingsScrollbar
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.OutputStyleScope
-import org.churchpresenter.settings.overrideCount
-import org.churchpresenter.settings.resolvedFor
-import org.churchpresenter.settings.withValueAt
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Everything to the right of the profile list: the section list, the page of settings, and the

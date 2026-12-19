@@ -2,11 +2,6 @@
 
 package org.churchpresenter.app.churchpresenter.dialogs
 
-import org.churchpresenter.dialogs.MEMORY_MONITOR_WINDOW_HEIGHT
-import org.churchpresenter.dialogs.MEMORY_MONITOR_WINDOW_WIDTH
-import org.churchpresenter.dialogs.MemoryMonitorWindow
-import org.churchpresenter.dialogs.ToolWindowFrame
-import org.churchpresenter.dialogs.ToolWindowSpec
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -14,6 +9,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.dialogs.MEMORY_MONITOR_WINDOW_HEIGHT
+import org.churchpresenter.dialogs.MEMORY_MONITOR_WINDOW_WIDTH
+import org.churchpresenter.dialogs.MemoryMonitorWindow
+import org.churchpresenter.dialogs.ToolWindowFrame
+import org.churchpresenter.dialogs.ToolWindowSpec
 import org.churchpresenter.theme.ThemeMode
 import java.nio.file.Files
 import kotlin.test.Test

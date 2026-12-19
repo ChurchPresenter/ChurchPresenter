@@ -9,29 +9,29 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.cancel
-import org.churchpresenter.strings.generated.resources.contact_open_browser
-import org.churchpresenter.strings.generated.resources.contact_send
-import org.churchpresenter.strings.generated.resources.contact_sending
-import org.churchpresenter.telemetry.ContactReporter
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_copy
-import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.cancel
+import org.churchpresenter.strings.generated.resources.contact_open_browser
+import org.churchpresenter.strings.generated.resources.contact_send
+import org.churchpresenter.strings.generated.resources.contact_sending
 import org.churchpresenter.strings.generated.resources.tooltip_copy_link
+import org.churchpresenter.telemetry.ContactReporter
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /**
  * What the send attempt has to say, if anything.

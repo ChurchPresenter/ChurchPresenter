@@ -1,16 +1,5 @@
 package org.churchpresenter.liveoutput
 
-import org.churchpresenter.presenter.LocalBandOutgoing
-import org.churchpresenter.presenter.LocalBandSongLineIndex
-import org.churchpresenter.presenter.LocalLottieBandClock
-import org.churchpresenter.presenter.LocalTitleSlideClock
-import org.churchpresenter.presenter.LocalTransparentBlanking
-import org.churchpresenter.presenter.LowerThirdLayout
-import org.churchpresenter.presenter.MergedTile
-import org.churchpresenter.presenter.showsContentFor
-import org.churchpresenter.canvas.liveMerges
-import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.settings.AppSettings
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
@@ -32,11 +21,22 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.canvas.liveMerges
+import org.churchpresenter.media.viewmodel.LocalMediaViewModel
+import org.churchpresenter.presenter.LocalBandOutgoing
+import org.churchpresenter.presenter.LocalBandSongLineIndex
+import org.churchpresenter.presenter.LocalLottieBandClock
+import org.churchpresenter.presenter.LocalTitleSlideClock
+import org.churchpresenter.presenter.LocalTransparentBlanking
+import org.churchpresenter.presenter.LowerThirdLayout
+import org.churchpresenter.presenter.MergedTile
+import org.churchpresenter.presenter.showsContentFor
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.profileFor
 import org.churchpresenter.settings.resolvedFor
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.media.viewmodel.LocalMediaViewModel
 import org.churchpresenter.sharedui.models.Presenting
 
 /**

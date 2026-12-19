@@ -1,9 +1,9 @@
 package org.churchpresenter.app.churchpresenter.remote
 
-import org.churchpresenter.liveoutput.setPropsOn
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.liveoutput.clearMessage
 import org.churchpresenter.liveoutput.messageOnAir
+import org.churchpresenter.liveoutput.setPropsOn
 import org.churchpresenter.liveoutput.showMessage
 import org.churchpresenter.liveshow.Cue
 import org.churchpresenter.server.LiveStateDto

@@ -1,5 +1,7 @@
 package org.churchpresenter.controlin
 
+import kotlinx.serialization.json.Json
+import org.churchpresenter.showcontrol.Action
 import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.InetAddress
@@ -8,8 +10,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import kotlinx.serialization.json.Json
-import org.churchpresenter.showcontrol.Action
 
 class ControlHubTest {
 

@@ -8,11 +8,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.focusRequester
-import org.churchpresenter.strings.generated.resources.chapter
-import org.churchpresenter.sharedui.composables.rememberTokenGate
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.sharedui.composables.rememberTokenGate
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.strings.generated.resources.chapter
 
 /** Reloads on a settings change, resolves a scheduled verse, and takes focus back after a dialog. */
 @Composable

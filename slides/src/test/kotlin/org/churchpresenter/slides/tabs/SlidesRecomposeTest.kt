@@ -1,6 +1,5 @@
 package org.churchpresenter.slides.tabs
 
-import kotlinx.coroutines.runBlocking
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -18,12 +17,13 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runComposeUiTest
+import kotlinx.coroutines.runBlocking
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.KeyboardShortcutSettings
 import org.churchpresenter.settings.PictureSettings
-import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.sharedui.utils.ShortcutMap
 import org.churchpresenter.slides.FakeSlidesOutput

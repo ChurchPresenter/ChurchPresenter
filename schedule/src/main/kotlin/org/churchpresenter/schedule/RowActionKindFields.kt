@@ -1,11 +1,10 @@
 package org.churchpresenter.schedule
 
-import org.churchpresenter.hosanna.composables.model.NumberRange
 import androidx.compose.runtime.Composable
 import org.churchpresenter.core.models.schedule.TimerModes
-import org.churchpresenter.showcontrol.Action
+import org.churchpresenter.hosanna.composables.model.NumberRange
 import org.churchpresenter.sharedui.models.labelRes
-import org.churchpresenter.strings.generated.resources.action_field_tab
+import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.action_field_button
 import org.churchpresenter.strings.generated.resources.action_field_connection
@@ -18,6 +17,7 @@ import org.churchpresenter.strings.generated.resources.action_field_mode
 import org.churchpresenter.strings.generated.resources.action_field_prop
 import org.churchpresenter.strings.generated.resources.action_field_screen
 import org.churchpresenter.strings.generated.resources.action_field_seconds
+import org.churchpresenter.strings.generated.resources.action_field_tab
 import org.churchpresenter.strings.generated.resources.action_field_text
 import org.churchpresenter.strings.generated.resources.action_field_until
 import org.churchpresenter.strings.generated.resources.action_hold_mode_black

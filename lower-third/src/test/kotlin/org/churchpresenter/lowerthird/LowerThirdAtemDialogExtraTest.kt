@@ -2,19 +2,19 @@
 
 package org.churchpresenter.lowerthird
 
-import kotlinx.coroutines.CompletableDeferred
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import kotlinx.coroutines.CompletableDeferred
 import org.churchpresenter.atem.AtemMediaSlot
 import org.churchpresenter.atem.AtemState
+import org.churchpresenter.sharedui.testing.renderedText
+import org.churchpresenter.sharedui.testing.showsContainingText
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.renderedText
-import org.churchpresenter.sharedui.testing.showsContainingText
 
 /**
  * The rest of the ATEM upload dialog's content: the design-vs-switcher size warnings, the slot

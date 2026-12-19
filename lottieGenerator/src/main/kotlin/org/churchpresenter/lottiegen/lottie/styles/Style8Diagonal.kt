@@ -1,10 +1,10 @@
 package org.churchpresenter.lottiegen.lottie.styles
 
-import org.churchpresenter.lottiegen.lottie.TextRun
 import kotlinx.serialization.json.buildJsonArray
 import org.churchpresenter.lottiegen.lottie.Easing
 import org.churchpresenter.lottiegen.lottie.KeyframeInput
 import org.churchpresenter.lottiegen.lottie.LottieBuilder
+import org.churchpresenter.lottiegen.lottie.TextRun
 import org.churchpresenter.lottiegen.lottie.buildKeyframes
 import org.churchpresenter.lottiegen.lottie.emToPx
 import org.churchpresenter.lottiegen.lottie.hexToLottie

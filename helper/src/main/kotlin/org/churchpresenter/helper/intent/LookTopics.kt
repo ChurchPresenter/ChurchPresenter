@@ -1,7 +1,5 @@
 package org.churchpresenter.helper.intent
 
-import org.churchpresenter.strings.generated.resources.profile_group_transition
-import org.churchpresenter.strings.generated.resources.helper_hint_look_transition
 import org.churchpresenter.helper.action.GuideStep
 import org.churchpresenter.helper.action.GuideTour
 import org.churchpresenter.helper.action.HelperAction
@@ -19,20 +17,22 @@ import org.churchpresenter.strings.generated.resources.helper_hint_look_alignmen
 import org.churchpresenter.strings.generated.resources.helper_hint_look_bible_page
 import org.churchpresenter.strings.generated.resources.helper_hint_look_element
 import org.churchpresenter.strings.generated.resources.helper_hint_look_end_marker
-import org.churchpresenter.strings.generated.resources.helper_hint_look_margins
-import org.churchpresenter.strings.generated.resources.profile_text_font
 import org.churchpresenter.strings.generated.resources.helper_hint_look_font
+import org.churchpresenter.strings.generated.resources.helper_hint_look_margins
 import org.churchpresenter.strings.generated.resources.helper_hint_look_profile
 import org.churchpresenter.strings.generated.resources.helper_hint_look_shadow
 import org.churchpresenter.strings.generated.resources.helper_hint_look_size
 import org.churchpresenter.strings.generated.resources.helper_hint_look_songs_title
 import org.churchpresenter.strings.generated.resources.helper_hint_look_style
+import org.churchpresenter.strings.generated.resources.helper_hint_look_transition
 import org.churchpresenter.strings.generated.resources.helper_hint_look_vertical
 import org.churchpresenter.strings.generated.resources.helper_hint_pick_and_edit
 import org.churchpresenter.strings.generated.resources.helper_hint_song_lyrics
 import org.churchpresenter.strings.generated.resources.profile_end_marker
+import org.churchpresenter.strings.generated.resources.profile_group_transition
 import org.churchpresenter.strings.generated.resources.profile_margins
 import org.churchpresenter.strings.generated.resources.profile_text_alignment
+import org.churchpresenter.strings.generated.resources.profile_text_font
 import org.churchpresenter.strings.generated.resources.profile_text_shadow
 import org.churchpresenter.strings.generated.resources.profile_text_size
 import org.churchpresenter.strings.generated.resources.profile_text_style

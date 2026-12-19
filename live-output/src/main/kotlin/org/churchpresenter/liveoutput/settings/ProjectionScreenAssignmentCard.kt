@@ -1,20 +1,12 @@
 package org.churchpresenter.liveoutput.settings
 
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.settings.ProjectionSettings
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.settings.mergingProfileOf
-import org.churchpresenter.settings.withScreenUnused
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -24,17 +16,25 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.core.models.scene.Scene
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.mergingProfileOf
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.withScreenUnused
+import org.churchpresenter.sharedui.composables.SettingsSection
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.dev_window_label
 import org.churchpresenter.strings.generated.resources.screen_assignment
 import org.churchpresenter.strings.generated.resources.screen_col_label
-import org.churchpresenter.sharedui.composables.SettingsSection
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.core.models.scene.Scene
-import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * The "Screen assignment" card of the Projection settings tab: which physical display or DeckLink

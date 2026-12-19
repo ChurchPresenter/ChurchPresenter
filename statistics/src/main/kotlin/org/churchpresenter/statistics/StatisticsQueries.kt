@@ -1,5 +1,9 @@
 package org.churchpresenter.statistics
 
+import org.apache.poi.hssf.usermodel.HSSFWorkbook
+import org.apache.poi.ss.usermodel.FillPatternType
+import org.apache.poi.ss.usermodel.IndexedColors
+import org.apache.poi.ss.usermodel.Row
 import org.churchpresenter.core.models.songs.SongFileParser
 import org.churchpresenter.settings.SettingsManager
 import java.io.File
@@ -10,10 +14,6 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
-import org.apache.poi.hssf.usermodel.HSSFWorkbook
-import org.apache.poi.ss.usermodel.FillPatternType
-import org.apache.poi.ss.usermodel.IndexedColors
-import org.apache.poi.ss.usermodel.Row
 
 // ── All-time aggregate queries ─────────────────────────────────────────────
 //

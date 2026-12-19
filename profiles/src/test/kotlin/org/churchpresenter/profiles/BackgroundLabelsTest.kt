@@ -1,18 +1,18 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.background_camera_option
-import org.churchpresenter.strings.generated.resources.canvas_source_color
 import org.churchpresenter.strings.generated.resources.background_default
 import org.churchpresenter.strings.generated.resources.background_follow_default_option
-import org.churchpresenter.strings.generated.resources.customize_type_image
 import org.churchpresenter.strings.generated.resources.background_scope_default_lower_third
 import org.churchpresenter.strings.generated.resources.background_transparent_option
 import org.churchpresenter.strings.generated.resources.background_video_option
+import org.churchpresenter.strings.generated.resources.canvas_source_color
+import org.churchpresenter.strings.generated.resources.customize_type_image
 import org.churchpresenter.strings.generated.resources.display_lower_third
 import org.churchpresenter.strings.generated.resources.full_screen
 import org.churchpresenter.strings.generated.resources.gradient_enabled
-import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertSame

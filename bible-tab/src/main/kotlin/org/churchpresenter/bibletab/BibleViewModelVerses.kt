@@ -3,8 +3,8 @@ package org.churchpresenter.bibletab
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.bibletab.BibleViewModel.Companion.CANONICAL_BOOK_COUNT
+import org.churchpresenter.core.models.bible.SelectedVerse
 
 suspend fun BibleViewModel.getVersesForDisplay(bookName: String, chapter: Int, verseNum: Int): List<SelectedVerse> {
     val primaryBible = _primaryBible.value ?: return emptyList()

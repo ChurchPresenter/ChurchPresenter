@@ -11,8 +11,8 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.canvas.OmtProperties
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.omt.OmtRuntimeStatus
-import kotlin.test.Test
 import org.churchpresenter.sharedui.screenshot.captureComponent
+import kotlin.test.Test
 
 private val READY = OmtRuntimeStatus.Ready("/app/omt/libomt.dylib", bundled = true)
 

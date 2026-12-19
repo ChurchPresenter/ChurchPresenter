@@ -1,9 +1,9 @@
 package org.churchpresenter.profiles
 
+import org.churchpresenter.settings.BibleSettings
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.sharedui.utils.bibleFilesIn
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.settings.BibleSettings
 import java.io.File
 import java.io.IOException
 import java.nio.file.Path

@@ -2,12 +2,11 @@
 
 package org.churchpresenter.app.churchpresenter.composables
 
-import androidx.compose.ui.test.ComposeUiTest
-import org.churchpresenter.sharedui.utils.FALLBACK_STAGE_ASPECT
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -15,10 +14,11 @@ import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongBackgroundType
-import org.churchpresenter.settings.QuickBackground
 import org.churchpresenter.profiles.SONG_BACKGROUND_VIDEO_BADGE_TAG
 import org.churchpresenter.profiles.SONG_BACKGROUND_VIDEO_STILL_TAG
 import org.churchpresenter.profiles.seedVideoFrame
+import org.churchpresenter.settings.QuickBackground
+import org.churchpresenter.sharedui.utils.FALLBACK_STAGE_ASPECT
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.Test

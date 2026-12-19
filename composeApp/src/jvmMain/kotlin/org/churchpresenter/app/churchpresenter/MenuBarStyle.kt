@@ -5,6 +5,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.window.FrameWindowScope
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.LocalThemeCustomization
 import java.awt.Component
 import java.awt.Font
@@ -30,7 +31,6 @@ import javax.swing.plaf.basic.BasicPopupMenuSeparatorUI
 import javax.swing.plaf.basic.BasicPopupMenuUI
 import javax.swing.plaf.basic.BasicRadioButtonMenuItemUI
 import java.awt.Color as AwtColor
-import org.churchpresenter.theme.AppTheme
 
 /** What the menu bar is painted with: the theme's colours as AWT colours, and the menus' font. */
 internal data class MenuBarStyle(

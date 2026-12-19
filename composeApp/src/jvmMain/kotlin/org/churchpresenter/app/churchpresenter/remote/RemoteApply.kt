@@ -1,23 +1,23 @@
 package org.churchpresenter.app.churchpresenter.remote
 
-import org.churchpresenter.server.LiveStateDto
-import java.io.File
+import org.churchpresenter.app.churchpresenter.viewmodel.rawHeader
 import org.churchpresenter.bible.Bible
+import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.core.models.dictionary.StrongsEntry
-import org.churchpresenter.settings.BibleSyncMode
-import org.churchpresenter.settings.LinkLayers
-import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.qa.Question
 import org.churchpresenter.core.models.qa.QuestionStatus
 import org.churchpresenter.core.models.scene.Scene
-import org.churchpresenter.core.models.bible.SelectedVerse
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.server.InstanceLinkLogSide
 import org.churchpresenter.server.InstanceLinkLogger
 import org.churchpresenter.server.InstanceLinkViewModel
-import org.churchpresenter.liveoutput.PresenterManager
-import org.churchpresenter.app.churchpresenter.viewmodel.rawHeader
+import org.churchpresenter.server.LiveStateDto
+import org.churchpresenter.settings.BibleSyncMode
+import org.churchpresenter.settings.LinkLayers
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
+import java.io.File
 /**
  * Applying what a *remote* instance sends to this one: the Instance Link follower path, and the
  * approved remote requests that arrive from a phone or a linked controller.

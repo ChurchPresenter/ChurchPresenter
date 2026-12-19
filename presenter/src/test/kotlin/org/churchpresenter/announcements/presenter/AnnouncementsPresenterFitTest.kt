@@ -16,8 +16,8 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.AnnouncementsSettings
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.utils.Constants
-import kotlin.math.abs
 import org.churchpresenter.sharedui.presenter.referenceScale
+import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertTrue
 

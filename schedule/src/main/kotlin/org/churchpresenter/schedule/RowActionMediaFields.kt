@@ -1,11 +1,11 @@
 package org.churchpresenter.schedule
 
-import org.churchpresenter.hosanna.composables.model.NumberRange
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import org.churchpresenter.hosanna.composables.model.NumberRange
 import org.churchpresenter.settings.OutputScaleMode
 import org.churchpresenter.sharedui.utils.label
 import org.churchpresenter.showcontrol.Action

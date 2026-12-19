@@ -1,7 +1,7 @@
 package org.churchpresenter.lottiegen.spec
 
-import java.io.IOException
 import kotlinx.serialization.Serializable
+import java.io.IOException
 
 /**
  * The bundled spec-style registry (`/styles/registry.json`): maps style ids to spec

@@ -8,16 +8,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.app.churchpresenter.dialogs.ShareYourStoryContent
 import org.churchpresenter.dialogs.SHARE_STORY_DIALOG_HEIGHT
 import org.churchpresenter.dialogs.SHARE_STORY_DIALOG_WIDTH
-import org.churchpresenter.app.churchpresenter.dialogs.ShareYourStoryContent
-import org.churchpresenter.theme.ChurchPresenterTheme
-import java.io.File
-import kotlin.test.Test
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
 import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
 import org.churchpresenter.sharedui.screenshot.THEMES
 import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.theme.ChurchPresenterTheme
+import java.io.File
+import kotlin.test.Test
 
 private const val ROOT = "$SCREENSHOT_ROOT/shareYourStory"
 

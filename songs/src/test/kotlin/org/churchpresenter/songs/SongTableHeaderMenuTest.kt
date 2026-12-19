@@ -4,20 +4,20 @@ package org.churchpresenter.songs
 
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Offset
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.SongColumnId
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.click
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.rightClick
+import androidx.compose.ui.unit.dp
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.SongColumnId
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

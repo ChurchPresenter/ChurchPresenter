@@ -4,8 +4,8 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.state.ToggleableState
-import org.churchpresenter.theme.ThemeColors
 import org.churchpresenter.theme.StateAlpha
+import org.churchpresenter.theme.ThemeColors
 
 @Immutable
 internal data class CheckboxColors(

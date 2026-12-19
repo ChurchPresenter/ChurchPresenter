@@ -2,12 +2,12 @@ package org.churchpresenter.dictionary.data
 
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
+import org.churchpresenter.core.models.dictionary.StrongsEntry
+import java.io.FileNotFoundException
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
-import java.io.FileNotFoundException
-import org.churchpresenter.core.models.dictionary.StrongsEntry
 
 /**
  * The files this module ships, as the app reads them: every name [DictionaryFiles] defines is on the

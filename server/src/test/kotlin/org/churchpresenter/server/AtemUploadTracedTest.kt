@@ -3,15 +3,15 @@ package org.churchpresenter.server
 import io.sentry.NoOpTransportFactory
 import io.sentry.Sentry
 import kotlinx.coroutines.runBlocking
+import org.churchpresenter.atem.AtemClient
+import org.churchpresenter.atem.EncodedFrame
+import org.churchpresenter.atem.FakeAtemSwitcher
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
-import org.churchpresenter.atem.AtemClient
-import org.churchpresenter.atem.EncodedFrame
-import org.churchpresenter.atem.FakeAtemSwitcher
 
 class AtemUploadTracedTest {
 

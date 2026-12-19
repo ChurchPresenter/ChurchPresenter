@@ -1,18 +1,18 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.liveoutput.clearFromOperator
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.liveoutput.PresenterManager
-import org.churchpresenter.liveoutput.cueOrSetAnnouncementText
-import org.churchpresenter.liveoutput.showLowerThird
-import org.churchpresenter.presentationengine.model.Deck
-import org.churchpresenter.settings.stageMonitorScreenIndices
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.ProjectionSettings
-import org.churchpresenter.sharedui.models.Presenting
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.liveoutput.clearFromOperator
+import org.churchpresenter.liveoutput.cueOrSetAnnouncementText
+import org.churchpresenter.liveoutput.showLowerThird
+import org.churchpresenter.presentationengine.model.Deck
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.stageMonitorScreenIndices
+import org.churchpresenter.sharedui.models.Presenting
 
 /*
  * What the main window's output actions do, over only the collaborators each one uses -- so they can

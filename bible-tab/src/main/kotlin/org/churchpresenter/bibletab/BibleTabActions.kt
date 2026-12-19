@@ -1,16 +1,16 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.focusRequester
+import kotlinx.coroutines.launch
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.strings.generated.resources.book
 import org.churchpresenter.strings.generated.resources.chapter
 import org.churchpresenter.strings.generated.resources.scope
 import org.churchpresenter.strings.generated.resources.verse
-import kotlinx.coroutines.launch
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.sharedui.utils.SystemClipboard
 
 /* What the Bible tab's clicks do, pulled out of the browser pane's long argument list. */
 

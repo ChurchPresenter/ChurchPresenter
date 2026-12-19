@@ -1,13 +1,13 @@
 package org.churchpresenter.schedule
 
-import java.io.File
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 import org.churchpresenter.core.models.schedule.CueAction
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.core.models.text.TextOutline
+import java.io.File
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 /**
  * `MainDesktop` holds a `ScheduleTabActions()` built from every default before the tab's own

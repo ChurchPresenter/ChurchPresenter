@@ -1,6 +1,5 @@
 package org.churchpresenter.server
 
-import org.churchpresenter.core.models.songs.SongItem
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -11,8 +10,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.settings.BackgroundSettings
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test

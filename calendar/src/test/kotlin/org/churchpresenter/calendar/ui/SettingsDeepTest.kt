@@ -2,12 +2,12 @@
 
 package org.churchpresenter.calendar.ui
 
-import org.churchpresenter.calendar.model.AUTO_LOAD_LEAD_MAX
-import org.churchpresenter.calendar.model.AUTO_LOAD_LEAD_MIN
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import org.churchpresenter.calendar.CalendarStore
 import org.churchpresenter.calendar.PresetStore
+import org.churchpresenter.calendar.model.AUTO_LOAD_LEAD_MAX
+import org.churchpresenter.calendar.model.AUTO_LOAD_LEAD_MIN
 import org.churchpresenter.calendar.model.CalendarPreferences
 import org.churchpresenter.calendar.model.ItemPreset
 import org.churchpresenter.calendar.model.SavedTemplate

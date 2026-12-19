@@ -7,15 +7,15 @@ import org.churchpresenter.helper.helperText
 import org.churchpresenter.helper.intent.helperTabName
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.Tabs
-import org.churchpresenter.strings.generated.resources.message_title
-import org.churchpresenter.strings.generated.resources.props_title
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.helper_live_announcement
-import org.churchpresenter.strings.generated.resources.helper_live_drawing
 import org.churchpresenter.strings.generated.resources.helper_live_countdown
+import org.churchpresenter.strings.generated.resources.helper_live_drawing
 import org.churchpresenter.strings.generated.resources.helper_live_nothing
 import org.churchpresenter.strings.generated.resources.helper_live_now
 import org.churchpresenter.strings.generated.resources.helper_version
+import org.churchpresenter.strings.generated.resources.message_title
+import org.churchpresenter.strings.generated.resources.props_title
 import org.churchpresenter.updater.UpdateChecker
 
 // What the helper says when asked what is live or which version this is.

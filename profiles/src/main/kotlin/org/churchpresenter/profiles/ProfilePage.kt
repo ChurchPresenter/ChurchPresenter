@@ -1,8 +1,6 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.material.icons.Icons
-import org.churchpresenter.sharedui.guide.GuideTarget
-import org.churchpresenter.sharedui.guide.GuideTargets
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.ClosedCaption
@@ -16,24 +14,26 @@ import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.background
-import org.churchpresenter.strings.generated.resources.bible
-import org.churchpresenter.strings.generated.resources.songs
-import org.churchpresenter.strings.generated.resources.media_subtitles
-import org.churchpresenter.strings.generated.resources.setup_rail_appearance
-import org.churchpresenter.strings.generated.resources.profile_nav_content
-import org.churchpresenter.strings.generated.resources.profile_nav_general
-import org.churchpresenter.strings.generated.resources.profile_nav_live_captions
-import org.churchpresenter.strings.generated.resources.profile_outputs_group
-import org.churchpresenter.strings.generated.resources.profile_nav_profile
-import org.churchpresenter.strings.generated.resources.profile_nav_stage_layout
-import org.churchpresenter.strings.generated.resources.profile_mode_stage
-import org.churchpresenter.strings.generated.resources.tab_dictionary
-import org.churchpresenter.strings.generated.resources.tab_qa
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ProfileSection
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.guide.GuideTarget
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.background
+import org.churchpresenter.strings.generated.resources.bible
+import org.churchpresenter.strings.generated.resources.media_subtitles
+import org.churchpresenter.strings.generated.resources.profile_mode_stage
+import org.churchpresenter.strings.generated.resources.profile_nav_content
+import org.churchpresenter.strings.generated.resources.profile_nav_general
+import org.churchpresenter.strings.generated.resources.profile_nav_live_captions
+import org.churchpresenter.strings.generated.resources.profile_nav_profile
+import org.churchpresenter.strings.generated.resources.profile_nav_stage_layout
+import org.churchpresenter.strings.generated.resources.profile_outputs_group
+import org.churchpresenter.strings.generated.resources.setup_rail_appearance
+import org.churchpresenter.strings.generated.resources.songs
+import org.churchpresenter.strings.generated.resources.tab_dictionary
+import org.churchpresenter.strings.generated.resources.tab_qa
 import org.jetbrains.compose.resources.stringResource
 
 /**

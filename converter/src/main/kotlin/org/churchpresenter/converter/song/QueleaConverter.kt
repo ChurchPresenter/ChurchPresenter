@@ -1,7 +1,6 @@
 package org.churchpresenter.converter.song
 
 import org.churchpresenter.songchords.ChordSheetImporter
-
 import org.w3c.dom.Element
 import java.io.File
 import java.util.zip.ZipFile

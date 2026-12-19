@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import org.churchpresenter.diagnostics.Log
+import org.churchpresenter.theme.AppTheme
 import java.awt.AWTEvent
 import java.awt.Dialog
 import java.awt.Frame
@@ -14,7 +15,6 @@ import java.awt.Window
 import java.awt.event.HierarchyEvent
 import javax.swing.SwingUtilities
 import java.awt.Color as AwtColor
-import org.churchpresenter.theme.AppTheme
 
 /** What the windows' title bars are painted with: the theme's surface, its text, and which it is. */
 internal data class TitleBarStyle(val dark: Boolean, val caption: AwtColor, val text: AwtColor)

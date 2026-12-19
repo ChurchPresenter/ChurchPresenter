@@ -2,21 +2,21 @@
 
 package org.churchpresenter.songs
 
-import org.churchpresenter.core.models.songs.SongItem
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.performKeyInput
-import androidx.compose.ui.test.pressKey
-import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.settings.utils.Constants
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
-import org.churchpresenter.settings.KeyboardShortcutSettings
-import org.churchpresenter.core.models.shortcuts.KeyChord
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.shortcuts.KeyChord
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.settings.KeyboardShortcutSettings
+import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.utils.ShortcutMap
 import kotlin.test.Test

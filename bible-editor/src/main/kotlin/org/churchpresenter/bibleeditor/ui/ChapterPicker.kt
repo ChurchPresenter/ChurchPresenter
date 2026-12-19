@@ -1,8 +1,5 @@
 package org.churchpresenter.bibleeditor.ui
 
-import org.churchpresenter.hosanna.composables.interaction.buttonClick
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -21,8 +18,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,16 +44,20 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.bibleeditor.BibleEditorState
 import org.churchpresenter.bibleeditor.ChapterStatus
 import org.churchpresenter.bibleeditor.bookHasMissing
+import org.churchpresenter.bibleeditor.bookNameOf
 import org.churchpresenter.bibleeditor.chapterStatus
 import org.churchpresenter.bibleeditor.goToNextMissing
 import org.churchpresenter.bibleeditor.isRestored
 import org.churchpresenter.bibleeditor.nextMissing
-import org.churchpresenter.bibleeditor.bookNameOf
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.buttonClick
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.icons.generated.resources.ic_arrow_left
 import org.churchpresenter.icons.generated.resources.ic_arrow_right
 import org.churchpresenter.sharedui.composables.HintTooltip
-import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_editor_book_flag
 import org.churchpresenter.strings.generated.resources.bible_editor_chapter
@@ -76,11 +75,12 @@ import org.churchpresenter.strings.generated.resources.bible_editor_no_next_miss
 import org.churchpresenter.strings.generated.resources.bible_editor_previous_chapter
 import org.churchpresenter.strings.generated.resources.bible_editor_some_chapters_missing
 import org.churchpresenter.strings.generated.resources.bible_editor_state_restored
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.hosanna.composables.field.Menu
-import org.churchpresenter.theme.DefaultAppShapes
 
 private const val MAX_CHAPTER_DIGITS = 3
 private const val GRID_COLUMNS = 7

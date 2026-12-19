@@ -10,8 +10,8 @@ import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.core.models.scene.SceneSource
+import org.churchpresenter.sharedui.filechooser.FileChooser
 import java.nio.file.Files
 import java.nio.file.Path
 import javax.swing.filechooser.FileNameExtensionFilter

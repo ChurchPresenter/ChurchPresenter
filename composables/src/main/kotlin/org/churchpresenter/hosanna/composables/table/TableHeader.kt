@@ -35,8 +35,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import org.churchpresenter.theme.StateAlpha
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.defaults.TableDefaults
 import org.churchpresenter.hosanna.composables.model.SortDirection
 import org.churchpresenter.hosanna.composables.model.TableBulk
@@ -49,6 +47,8 @@ import org.churchpresenter.hosanna.composables.model.resizedWidth
 import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.icons.generated.resources.ic_arrow_up
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.StateAlpha
 import org.jetbrains.compose.resources.painterResource
 
 @Composable

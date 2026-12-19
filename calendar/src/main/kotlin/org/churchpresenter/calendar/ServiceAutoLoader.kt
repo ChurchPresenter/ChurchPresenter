@@ -3,12 +3,12 @@ package org.churchpresenter.calendar
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import org.churchpresenter.calendar.model.CalendarDocument
 import org.churchpresenter.calendar.model.PlannedService
 import org.churchpresenter.calendar.model.UpcomingLoad
@@ -16,12 +16,12 @@ import org.churchpresenter.calendar.model.firstRowStart
 import org.churchpresenter.calendar.model.holdsOnlyPlannedRows
 import org.churchpresenter.calendar.model.isInSchedule
 import org.churchpresenter.calendar.model.nextAutoLoad
-import org.churchpresenter.calendar.model.serviceInSchedule
-import org.churchpresenter.calendar.model.withScheduleRows
 import org.churchpresenter.calendar.model.rowsForSchedule
+import org.churchpresenter.calendar.model.serviceInSchedule
 import org.churchpresenter.calendar.model.serviceToAutoLoad
 import org.churchpresenter.calendar.model.storedDate
 import org.churchpresenter.calendar.model.timingForSchedule
+import org.churchpresenter.calendar.model.withScheduleRows
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import java.time.LocalDateTime
 

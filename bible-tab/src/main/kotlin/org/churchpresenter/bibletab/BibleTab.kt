@@ -5,37 +5,37 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import kotlinx.coroutines.flow.Flow
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
-import org.churchpresenter.theme.keyboardFocusRing
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.flow.Flow
+import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.composables.focusRescuePressHook
+import org.churchpresenter.sharedui.composables.rememberFocusLostRescue
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.strings.generated.resources.book
 import org.churchpresenter.strings.generated.resources.chapter
 import org.churchpresenter.strings.generated.resources.scope
 import org.churchpresenter.strings.generated.resources.verse
-import java.awt.Window as AwtWindow
-import org.churchpresenter.sharedui.composables.focusRescuePressHook
-import org.churchpresenter.sharedui.composables.rememberFocusLostRescue
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.core.models.bible.SelectedVerse
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.stt.STTManager
+import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
+import java.awt.Window as AwtWindow
 
 internal val CROSS_REF_MIN_WIDTH = 200.dp
 

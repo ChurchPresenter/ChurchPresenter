@@ -2,7 +2,6 @@ package org.churchpresenter.bibletab
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.cio.CIO
-import io.ktor.client.plugins.websocket.WebSockets as ClientWebSockets
 import io.ktor.client.plugins.websocket.webSocket
 import io.ktor.server.application.install
 import io.ktor.server.engine.embeddedServer
@@ -27,6 +26,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import io.ktor.client.plugins.websocket.WebSockets as ClientWebSockets
 
 /**
  * The link to the Bible Lookup Engine, driven against a REAL WebSocket server.

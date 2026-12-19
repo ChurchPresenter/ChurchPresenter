@@ -1,15 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.toggleRow
-import org.churchpresenter.hosanna.composables.interaction.linkClick
-import androidx.compose.ui.graphics.RectangleShape
-import org.churchpresenter.theme.bottom
-import org.churchpresenter.theme.top
-import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.hosanna.composables.selection.SwitchControl
-import org.churchpresenter.sharedui.guide.GuideTarget
-import org.churchpresenter.sharedui.guide.LocalGuideSession
-import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -27,8 +17,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.RestartAlt
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
@@ -37,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
@@ -49,11 +38,22 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.linkClick
+import org.churchpresenter.hosanna.composables.interaction.toggleRow
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.guide.GuideTarget
+import org.churchpresenter.sharedui.guide.LocalGuideSession
+import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_group_fold
 import org.churchpresenter.strings.generated.resources.profile_group_open
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.bottom
+import org.churchpresenter.theme.top
+import org.jetbrains.compose.resources.stringResource
 
 private val GROUP_GAP = 16.dp
 private val CAPTION_GAP = 6.dp

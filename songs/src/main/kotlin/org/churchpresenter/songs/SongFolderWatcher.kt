@@ -14,9 +14,9 @@ import java.nio.file.ClosedWatchServiceException
 import java.nio.file.FileSystems
 import java.nio.file.InvalidPathException
 import java.nio.file.Path
+import java.nio.file.StandardWatchEventKinds
 import java.nio.file.WatchEvent
 import java.nio.file.WatchKey
-import java.nio.file.StandardWatchEventKinds
 import java.nio.file.WatchService
 
 private const val DEBOUNCE_MS = 300L

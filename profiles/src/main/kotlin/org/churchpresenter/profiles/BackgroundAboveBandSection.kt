@@ -13,6 +13,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BackgroundConfig
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.background_above_band_caption
 import org.churchpresenter.strings.generated.resources.background_above_band_fill
@@ -21,9 +24,6 @@ import org.churchpresenter.strings.generated.resources.background_above_band_opa
 import org.churchpresenter.strings.generated.resources.background_camera_option
 import org.churchpresenter.strings.generated.resources.background_image_file
 import org.churchpresenter.strings.generated.resources.background_video_file
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.BackgroundConfig
-import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 

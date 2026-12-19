@@ -1,16 +1,16 @@
 package org.churchpresenter.bibleformats.catalog
 
-import org.churchpresenter.bibleformats.XmlToSpbConverter
 import io.ktor.client.HttpClient
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.churchpresenter.bibleformats.ParsedBible
+import org.churchpresenter.bibleformats.XmlToSpbConverter
 import org.churchpresenter.diagnostics.CrashReporter
+import org.xml.sax.SAXException
 import java.io.File
 import java.io.IOException
-import org.xml.sax.SAXException
 import java.nio.channels.UnresolvedAddressException
-import org.churchpresenter.bibleformats.ParsedBible
 
 /**
  * The Zefania XML archive: a preservation mirror of the SourceForge Zefania project.

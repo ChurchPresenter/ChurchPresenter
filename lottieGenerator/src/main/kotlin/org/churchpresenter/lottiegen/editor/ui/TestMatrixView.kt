@@ -1,7 +1,5 @@
 package org.churchpresenter.lottiegen.editor.ui
 
-import org.churchpresenter.lottiegen.render.rememberTextGrouping
-import org.churchpresenter.lottiegen.render.rememberShapedLottiePainter
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -15,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
@@ -26,8 +23,11 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import io.github.alexzhirkevich.compottie.LottieCompositionSpec
 import io.github.alexzhirkevich.compottie.rememberLottieComposition
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.editor.EditorState
 import org.churchpresenter.lottiegen.editor.MatrixCell
+import org.churchpresenter.lottiegen.render.rememberShapedLottiePainter
+import org.churchpresenter.lottiegen.render.rememberTextGrouping
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.theme.AppTheme
 

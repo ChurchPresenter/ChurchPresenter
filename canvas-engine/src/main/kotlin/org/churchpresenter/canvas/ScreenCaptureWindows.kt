@@ -3,7 +3,6 @@ package org.churchpresenter.canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-
 import org.churchpresenter.sharedui.utils.CommandRunner
 import org.churchpresenter.sharedui.utils.readCommandOutput
 

@@ -4,9 +4,6 @@ package org.churchpresenter.app.churchpresenter
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.v2.runComposeUiTest
-import kotlin.test.Test
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -18,6 +15,9 @@ import org.churchpresenter.liveoutput.clearFromOperator
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.showcontrol.ActionRunner
+import kotlin.test.Test
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 /** An operator's clear stops the action lists still waiting. */
 class ShowControlEffectsTest {

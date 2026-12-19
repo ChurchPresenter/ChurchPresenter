@@ -7,11 +7,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.churchpresenter.lottiegen.lottie.LottieTextShaping
+import org.churchpresenter.lowerthird.render.LottieRenderCache
 import org.churchpresenter.presenter.BandOutgoing
 import org.churchpresenter.presenter.BibleBandClock
 import org.churchpresenter.presenter.BibleBandPhase
-import org.churchpresenter.lottiegen.lottie.LottieTextShaping
-import org.churchpresenter.lowerthird.render.LottieRenderCache
 import org.churchpresenter.settings.AtemSettings
 import org.churchpresenter.sharedui.models.Presenting
 import java.io.IOException

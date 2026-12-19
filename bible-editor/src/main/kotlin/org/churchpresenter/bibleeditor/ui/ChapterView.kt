@@ -1,5 +1,6 @@
 package org.churchpresenter.bibleeditor.ui
 
+import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,7 +18,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -31,27 +33,25 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.bibleeditor.BibleEditorState
 import org.churchpresenter.bibleeditor.ChapterRow
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_editor_care_body
 import org.churchpresenter.strings.generated.resources.bible_editor_care_title
 import org.churchpresenter.strings.generated.resources.bible_editor_chapter_changes_one
 import org.churchpresenter.strings.generated.resources.bible_editor_chapter_changes_other
-import org.churchpresenter.strings.generated.resources.bible_editor_matches
+import org.churchpresenter.strings.generated.resources.bible_editor_checking
 import org.churchpresenter.strings.generated.resources.bible_editor_double_click_hint
 import org.churchpresenter.strings.generated.resources.bible_editor_hide_note
+import org.churchpresenter.strings.generated.resources.bible_editor_matches
 import org.churchpresenter.strings.generated.resources.bible_editor_missing_one
 import org.churchpresenter.strings.generated.resources.bible_editor_missing_other
+import org.churchpresenter.strings.generated.resources.bible_editor_numbering_caution
 import org.churchpresenter.strings.generated.resources.bible_editor_verses_present
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.bible_editor_numbering_caution
-import org.churchpresenter.strings.generated.resources.bible_editor_checking
-import androidx.compose.foundation.VerticalScrollbar
-import androidx.compose.foundation.rememberScrollbarAdapter
-import androidx.compose.foundation.layout.fillMaxHeight
-import org.churchpresenter.theme.AppTheme
 
 /** Rows before the first verse in the list: the title and the care note. */
 private const val LEADING_ITEMS = 2

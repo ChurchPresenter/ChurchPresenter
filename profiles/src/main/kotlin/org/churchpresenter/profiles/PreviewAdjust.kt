@@ -2,11 +2,11 @@ package org.churchpresenter.profiles
 
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.sharedui.presenter.PresentedBlock
 import org.churchpresenter.settings.ContentRegion
 import org.churchpresenter.settings.TextBox
 import org.churchpresenter.settings.TextBoxOptions
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.presenter.PresentedBlock
 
 /**
  * What the Adjust handles over the preview change, for the page being edited: its margins, where

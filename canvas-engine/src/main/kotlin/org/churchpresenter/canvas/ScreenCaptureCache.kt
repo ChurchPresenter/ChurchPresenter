@@ -9,18 +9,17 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-
 import org.churchpresenter.core.models.scene.SceneSource
+import org.churchpresenter.diagnostics.Log
+import org.churchpresenter.sharedui.composables.mode
 import java.awt.Rectangle
 import java.awt.Robot
 import java.awt.image.BufferedImage
-import org.churchpresenter.diagnostics.Log
-import org.churchpresenter.sharedui.composables.mode
 
 /** The floor on how often a capture repeats, whatever the source asks for. */
 private const val MIN_CAPTURE_INTERVAL_MS = 33L

@@ -2,10 +2,10 @@ package org.churchpresenter.updater
 
 import java.time.Instant
 import kotlin.test.Test
-import kotlin.test.assertNull
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**

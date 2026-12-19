@@ -8,28 +8,28 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.scene.SceneSource
-import org.churchpresenter.core.models.scene.SourceTransform
 import org.churchpresenter.canvas.CANVAS_DUAL_LAYOUT_TAG
 import org.churchpresenter.canvas.CANVAS_SIZE_BUTTON_TAG
-import org.churchpresenter.canvas.editLayout
 import org.churchpresenter.canvas.CanvasLabel
+import org.churchpresenter.canvas.SceneViewModel
+import org.churchpresenter.canvas.addSource
 import org.churchpresenter.canvas.canvasButton
 import org.churchpresenter.canvas.canvasButtonAt
 import org.churchpresenter.canvas.canvasTab
-import org.churchpresenter.canvas.SceneViewModel
+import org.churchpresenter.canvas.editLayout
+import org.churchpresenter.canvas.selectSource
+import org.churchpresenter.canvas.updateTransform
+import org.churchpresenter.core.models.scene.SceneSource
+import org.churchpresenter.core.models.scene.SourceTransform
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import java.awt.Color
 import java.awt.GradientPaint
 import java.awt.image.BufferedImage
 import java.io.File
 import javax.imageio.ImageIO
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
-import org.churchpresenter.canvas.updateTransform
-import org.churchpresenter.canvas.selectSource
-import org.churchpresenter.canvas.addSource
 
 /**
  * Every state of the Canvas tab, in both themes.

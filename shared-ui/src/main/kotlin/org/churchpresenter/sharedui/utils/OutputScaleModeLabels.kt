@@ -1,12 +1,12 @@
 package org.churchpresenter.sharedui.utils
 
 import androidx.compose.runtime.Composable
+import org.churchpresenter.settings.OutputScaleMode
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.media_scale_mode_all
 import org.churchpresenter.strings.generated.resources.media_scale_mode_mixed_all
 import org.churchpresenter.strings.generated.resources.picture_scale_mode_all
 import org.churchpresenter.strings.generated.resources.picture_scale_mode_mixed_all
-import org.churchpresenter.settings.OutputScaleMode
 import org.jetbrains.compose.resources.stringResource
 
 /**

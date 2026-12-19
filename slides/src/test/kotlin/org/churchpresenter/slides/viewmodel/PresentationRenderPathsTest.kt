@@ -13,7 +13,6 @@ import org.churchpresenter.presentationengine.model.Step
 import org.churchpresenter.presentationengine.model.Timeline
 import org.churchpresenter.presentationengine.model.pdfDeck
 import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.slides.pdfDeck as realPdf
 import org.churchpresenter.slides.tempDir
 import java.awt.image.BufferedImage
 import java.io.File
@@ -24,6 +23,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import org.churchpresenter.slides.pdfDeck as realPdf
 
 @OptIn(ExperimentalTestApi::class)
 class PresentationRenderPathsTest {

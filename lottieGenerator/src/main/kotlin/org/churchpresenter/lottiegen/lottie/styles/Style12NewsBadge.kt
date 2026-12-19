@@ -1,6 +1,5 @@
 package org.churchpresenter.lottiegen.lottie.styles
 
-import org.churchpresenter.lottiegen.lottie.TextRun
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonArray
@@ -9,6 +8,7 @@ import org.churchpresenter.lottiegen.lottie.FULL_PERCENT_D
 import org.churchpresenter.lottiegen.lottie.KeyframeInput
 import org.churchpresenter.lottiegen.lottie.LottieBuilder
 import org.churchpresenter.lottiegen.lottie.PERCENT_SCALE
+import org.churchpresenter.lottiegen.lottie.TextRun
 import org.churchpresenter.lottiegen.lottie.buildKeyframes
 import org.churchpresenter.lottiegen.lottie.emToPx
 import org.churchpresenter.lottiegen.lottie.hexToLottie

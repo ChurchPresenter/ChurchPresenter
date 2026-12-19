@@ -1,9 +1,9 @@
 package org.churchpresenter.server
 
-import java.io.File
-import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.settings.utils.Constants
+import java.io.File
 
 /**
  * Infer a [ScheduleItem] from the flat [RemoteItemDto] by detecting which fields are present.

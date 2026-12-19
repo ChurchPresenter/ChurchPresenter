@@ -2,9 +2,9 @@
 
 package org.churchpresenter.slides.tabs
 
-import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performKeyInput

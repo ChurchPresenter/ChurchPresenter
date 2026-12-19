@@ -1,9 +1,9 @@
 package org.churchpresenter.songs
 
+import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongBackgroundType
 import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.songs.SongTuning
 import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test

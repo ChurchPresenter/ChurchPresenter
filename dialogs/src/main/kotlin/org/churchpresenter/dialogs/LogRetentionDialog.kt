@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.History
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -24,11 +22,18 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.churchpresenter.calendar.ui.FieldLabel
 import org.churchpresenter.calendar.ui.SheetScaffold
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.list.ListRow
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_check
 import org.churchpresenter.settings.DEFAULT_LOG_RETENTION_DAYS
 import org.churchpresenter.settings.LOG_RETENTION_FOREVER
 import org.churchpresenter.strings.generated.resources.Res
@@ -39,15 +44,10 @@ import org.churchpresenter.strings.generated.resources.log_retention_note
 import org.churchpresenter.strings.generated.resources.log_retention_subtitle
 import org.churchpresenter.strings.generated.resources.log_retention_title
 import org.churchpresenter.strings.generated.resources.log_retention_year
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.list.ListRow
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.icons.generated.resources.ic_check
-import org.jetbrains.compose.resources.painterResource
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.selected
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private val DIALOG_WIDTH = 360.dp
 private const val DAYS_IN_A_YEAR = 365

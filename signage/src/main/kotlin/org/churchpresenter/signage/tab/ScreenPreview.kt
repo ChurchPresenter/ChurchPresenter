@@ -9,13 +9,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -24,6 +20,12 @@ import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.signage.core.PlayerMessage
 import org.churchpresenter.signage.hub.ScreenLink
 import org.churchpresenter.strings.generated.resources.Res
@@ -31,13 +33,11 @@ import org.churchpresenter.strings.generated.resources.signage_no_preview
 import org.churchpresenter.strings.generated.resources.signage_preview
 import org.churchpresenter.strings.generated.resources.signage_preview_close
 import org.churchpresenter.strings.generated.resources.signage_preview_large
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.skia.Image as SkiaImage
 import java.util.Base64
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.theme.AppTheme
+import org.jetbrains.skia.Image as SkiaImage
 
 /**
  * A small picture of what a screen shows, as it last sent one; black with [placeholder] until the

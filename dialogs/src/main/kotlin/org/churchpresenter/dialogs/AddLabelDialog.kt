@@ -1,6 +1,5 @@
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,10 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,27 +16,32 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.add_label
-import org.churchpresenter.strings.generated.resources.canvas_text_bg_color
-import org.churchpresenter.strings.generated.resources.cancel
-import org.churchpresenter.strings.generated.resources.edit_label
-import org.churchpresenter.strings.generated.resources.enter_label_text
-import org.churchpresenter.strings.generated.resources.label_text
-import org.churchpresenter.strings.generated.resources.ok
-import org.churchpresenter.strings.generated.resources.text_color
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.LabelColorColumns
 import org.churchpresenter.sharedui.composables.LabelColors
 import org.churchpresenter.sharedui.composables.RecentLabelColors
 import org.churchpresenter.sharedui.composables.matches
 import org.churchpresenter.sharedui.composables.themeLabelPresets
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.add_label
+import org.churchpresenter.strings.generated.resources.cancel
+import org.churchpresenter.strings.generated.resources.canvas_text_bg_color
+import org.churchpresenter.strings.generated.resources.edit_label
+import org.churchpresenter.strings.generated.resources.enter_label_text
+import org.churchpresenter.strings.generated.resources.label_text
+import org.churchpresenter.strings.generated.resources.ok
+import org.churchpresenter.strings.generated.resources.text_color
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ProvideUiScale
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun AddLabelDialog(

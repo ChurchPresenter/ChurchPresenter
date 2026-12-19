@@ -1,10 +1,5 @@
 package org.churchpresenter.app.churchpresenter.dialogs
 
-import org.churchpresenter.dialogs.DialogFrame
-import org.churchpresenter.dialogs.DialogFrameSpec
-import org.churchpresenter.dialogs.SHARE_STORY_DIALOG_HEIGHT
-import org.churchpresenter.dialogs.SHARE_STORY_DIALOG_WIDTH
-import org.churchpresenter.dialogs.appDialogFrame
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
@@ -24,10 +19,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
@@ -43,14 +34,26 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import churchpresenter.composeapp.generated.resources.Res as AppRes
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
 import churchpresenter.composeapp.generated.resources.cormorant_garamond_italic
+import org.churchpresenter.dialogs.DialogFrame
+import org.churchpresenter.dialogs.DialogFrameSpec
+import org.churchpresenter.dialogs.SHARE_STORY_DIALOG_HEIGHT
+import org.churchpresenter.dialogs.SHARE_STORY_DIALOG_WIDTH
+import org.churchpresenter.dialogs.appDialogFrame
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_check
 import org.churchpresenter.icons.generated.resources.ic_mail
 import org.churchpresenter.icons.generated.resources.share_story_screenshot_dark
 import org.churchpresenter.icons.generated.resources.share_story_screenshot_light
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.story_prompt_badge
 import org.churchpresenter.strings.generated.resources.story_prompt_body_1
 import org.churchpresenter.strings.generated.resources.story_prompt_body_2
@@ -66,16 +69,13 @@ import org.churchpresenter.strings.generated.resources.story_prompt_reassurance
 import org.churchpresenter.strings.generated.resources.story_prompt_screenshot
 import org.churchpresenter.strings.generated.resources.story_prompt_share
 import org.churchpresenter.strings.generated.resources.story_prompt_window_title
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.theme.AppTheme
+import churchpresenter.composeapp.generated.resources.Res as AppRes
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private val STORY_IMAGE_COLUMN_WIDTH = 250.dp
 private const val STORY_MONITOR_NECK_FRACTION = 0.14f

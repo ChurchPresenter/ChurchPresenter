@@ -1,6 +1,7 @@
 package org.churchpresenter.app.churchpresenter
 
 import kotlinx.coroutines.runBlocking
+import org.junit.Assume.assumeTrue
 import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
@@ -13,7 +14,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.junit.Assume.assumeTrue
 
 class StartupArchiveTest {
     private lateinit var root: File

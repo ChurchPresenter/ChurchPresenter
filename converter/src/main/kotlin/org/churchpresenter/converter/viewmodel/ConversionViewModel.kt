@@ -1,7 +1,5 @@
 package org.churchpresenter.converter.viewmodel
 
-import org.churchpresenter.converter.ui.ConvertState
-import org.churchpresenter.converter.ui.anyConverted
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -13,6 +11,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.converter.song.SongFormatConverter
 import org.churchpresenter.converter.song.findFormatInputs
+import org.churchpresenter.converter.ui.ConvertState
+import org.churchpresenter.converter.ui.anyConverted
 import java.io.File
 
 /**

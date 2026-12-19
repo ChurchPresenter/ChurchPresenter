@@ -2,17 +2,17 @@
 
 package org.churchpresenter.signage.tab
 
-import org.churchpresenter.theme.FocusVisibility
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.CompositionLocalProvider
-import org.churchpresenter.theme.LocalFocusVisibility
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.sharedui.testing.FakeFileChooser
 import org.churchpresenter.theme.ChurchPresenterTheme
+import org.churchpresenter.theme.FocusVisibility
+import org.churchpresenter.theme.LocalFocusVisibility
 import org.churchpresenter.theme.ThemeMode
 import java.awt.image.BufferedImage
 import java.io.ByteArrayOutputStream

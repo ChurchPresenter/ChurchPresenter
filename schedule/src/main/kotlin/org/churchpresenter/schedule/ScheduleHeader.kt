@@ -1,15 +1,12 @@
 package org.churchpresenter.schedule
 
-import org.churchpresenter.theme.AppRadius
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -21,46 +18,49 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.automirrored.filled.List
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.surface.Panel
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsHoveredAsState
-import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_add
-import org.churchpresenter.strings.generated.resources.schedule
-import org.churchpresenter.strings.generated.resources.schedule_item_count
-import org.churchpresenter.strings.generated.resources.schedule_add_files
 import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
+import org.churchpresenter.sharedui.composables.bibleListCardFill
+import org.churchpresenter.sharedui.composables.topBarCard
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.schedule
+import org.churchpresenter.strings.generated.resources.schedule_add_files
+import org.churchpresenter.strings.generated.resources.schedule_item_count
+import org.churchpresenter.theme.AppRadius
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.keyboardFocusRing
+import org.churchpresenter.theme.raised
+import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
-import org.churchpresenter.theme.elevationPalette
-import org.churchpresenter.theme.keyboardFocusRing
-import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.raised
-import org.churchpresenter.sharedui.composables.bibleListCardFill
-import org.churchpresenter.sharedui.composables.topBarCard
-import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private const val MENU_OFFSET_DP = 8
 private const val TOOLTIP_GAP_DP = 4

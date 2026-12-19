@@ -1,56 +1,53 @@
 package org.churchpresenter.canvas
 
-import org.churchpresenter.sharedui.utils.ShortcutMap
-import androidx.compose.ui.input.key.KeyEvent
-import org.churchpresenter.sharedui.composables.handleGoLiveKey
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.runtime.remember
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.window.WindowPlacement
-import org.churchpresenter.sharedui.composables.LocalWentLive
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
-import org.churchpresenter.theme.keyboardFocusRing
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.foundation.focusable
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
-
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.sharedui.utils.LocalShortcuts
+import androidx.compose.ui.window.WindowPlacement
 import org.churchpresenter.core.models.scene.Scene
-
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.composables.DragHandle
+import org.churchpresenter.sharedui.composables.LocalWentLive
+import org.churchpresenter.sharedui.composables.handleGoLiveKey
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.sharedui.utils.ShortcutMap
+import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.canvas_dual_layout_off_confirm
+import org.churchpresenter.strings.generated.resources.canvas_layer_outside
+import org.churchpresenter.strings.generated.resources.canvas_layer_partly_outside
 import org.churchpresenter.strings.generated.resources.canvas_layer_placement_in
 import org.churchpresenter.strings.generated.resources.canvas_layout_landscape_short
 import org.churchpresenter.strings.generated.resources.canvas_layout_portrait_short
 import org.churchpresenter.strings.generated.resources.remove
-import org.churchpresenter.strings.generated.resources.canvas_layer_outside
-import org.churchpresenter.strings.generated.resources.canvas_layer_partly_outside
-import org.churchpresenter.sharedui.composables.DragHandle
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.keyboardFocusRing
+import org.jetbrains.compose.resources.stringResource
 
 internal const val CANVAS_SCENE_LIST_WEIGHT = 0.4f
 internal const val CANVAS_SOURCE_LIST_WEIGHT = 0.6f

@@ -3,9 +3,9 @@ package org.churchpresenter.liveoutput
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.Test
 import kotlin.test.assertEquals

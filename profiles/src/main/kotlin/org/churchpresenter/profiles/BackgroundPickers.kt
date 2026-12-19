@@ -1,10 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
-import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -19,8 +14,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Search
-import org.churchpresenter.canvas.CenteredGlyphLine
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,23 +27,31 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.churchpresenter.atem.AtemClient
+import org.churchpresenter.atem.AtemFrameEncoder
+import org.churchpresenter.atem.AtemUploadStatus
+import org.churchpresenter.canvas.CenteredGlyphLine
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.media.composables.FileVideoPicker
+import org.churchpresenter.media.data.StockMediaClient
+import org.churchpresenter.media.dialogs.StockMediaBrowserDialog
+import org.churchpresenter.settings.AtemSettings
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.atem_upload_background_1_tooltip
 import org.churchpresenter.strings.generated.resources.atem_upload_background_2_tooltip
 import org.churchpresenter.strings.generated.resources.stock_library_tooltip
 import org.churchpresenter.strings.generated.resources.stock_photo_browse_tooltip
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import kotlinx.coroutines.CancellationException
-import org.churchpresenter.media.composables.FileVideoPicker
-import org.churchpresenter.media.data.StockMediaClient
-import org.churchpresenter.media.dialogs.StockMediaBrowserDialog
-import org.churchpresenter.atem.AtemClient
-import org.churchpresenter.atem.AtemFrameEncoder
-import org.churchpresenter.atem.AtemUploadStatus
-import org.churchpresenter.settings.AtemSettings
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 import java.awt.RenderingHints
 import java.awt.image.BufferedImage
@@ -58,7 +59,6 @@ import java.io.File
 import java.io.IOException
 import javax.imageio.ImageIO
 import kotlin.math.roundToInt
-import org.churchpresenter.theme.AppTheme
 
 // ── The quick tray's shelf ───────────────────────────────────────────────────────────────────
 

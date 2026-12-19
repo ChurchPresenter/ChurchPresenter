@@ -20,12 +20,12 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.churchpresenter.settings.utils.Constants
+import org.junit.AfterClass
+import org.junit.BeforeClass
 import java.io.File
 import java.nio.file.Files
 import java.util.Base64
 import java.util.concurrent.CopyOnWriteArrayList
-import org.junit.AfterClass
-import org.junit.BeforeClass
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test

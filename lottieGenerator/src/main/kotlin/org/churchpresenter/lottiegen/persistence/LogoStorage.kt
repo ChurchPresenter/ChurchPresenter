@@ -1,7 +1,7 @@
 package org.churchpresenter.lottiegen.persistence
 
-import java.io.IOException
 import java.io.File
+import java.io.IOException
 import java.util.Base64
 import javax.imageio.ImageIO
 

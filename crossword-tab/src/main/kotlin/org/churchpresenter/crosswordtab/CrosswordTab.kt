@@ -13,16 +13,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -36,22 +33,25 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.utf16CodePoint
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.churchpresenter.crosswordtab.data.CrosswordCell
+import org.churchpresenter.crosswordtab.data.CrosswordDecoder
+import org.churchpresenter.crosswordtab.data.CrosswordLayoutEngine
+import org.churchpresenter.crosswordtab.data.RenderedCrossword
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.crossword_all_done
 import org.churchpresenter.strings.generated.resources.crossword_ask_more
 import org.churchpresenter.strings.generated.resources.crossword_correct
 import org.churchpresenter.strings.generated.resources.crossword_wrong
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.crosswordtab.data.CrosswordCell
-import org.churchpresenter.crosswordtab.data.CrosswordDecoder
-import org.churchpresenter.crosswordtab.data.CrosswordLayoutEngine
-import org.churchpresenter.crosswordtab.data.RenderedCrossword
-import org.jetbrains.compose.resources.stringResource
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 private const val SETTLE_MS = 500L
 

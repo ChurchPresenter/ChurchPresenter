@@ -4,8 +4,8 @@ package org.churchpresenter.app.churchpresenter.happypath
 
 import androidx.compose.ui.graphics.toAwtImage
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.doubleClick
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput

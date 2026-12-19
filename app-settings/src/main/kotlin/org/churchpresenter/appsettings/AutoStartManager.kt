@@ -1,14 +1,14 @@
 package org.churchpresenter.appsettings
 
-import org.churchpresenter.appsettings.AutoStartManager.Platform
 import com.sun.jna.platform.win32.Advapi32Util
 import com.sun.jna.platform.win32.Win32Exception
 import com.sun.jna.platform.win32.WinError
 import com.sun.jna.platform.win32.WinReg
-import java.io.File
+import org.churchpresenter.appsettings.AutoStartManager.Platform
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.updater.StorePackage
+import java.io.File
 
 /** How a change to Launch at login ended. */
 enum class AutoStartChange {

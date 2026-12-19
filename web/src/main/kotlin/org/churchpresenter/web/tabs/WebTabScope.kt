@@ -2,16 +2,16 @@ package org.churchpresenter.web.tabs
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.web.presenter.WebNavController
 import org.churchpresenter.web.WebOutput
-import androidx.compose.runtime.Stable
-import androidx.compose.ui.Modifier
+import org.churchpresenter.web.presenter.WebNavController
 
 /** What the Web tab remembers while it is composed: the address, the page, and the preview's mode. */
 @Stable

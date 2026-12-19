@@ -1,8 +1,8 @@
 package org.churchpresenter.liveoutput
 
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals

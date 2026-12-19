@@ -1,13 +1,13 @@
 package org.churchpresenter.helper.intent
 
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.helper_book_not_found
-import org.churchpresenter.helper.helperText
 import org.churchpresenter.helper.HelperText
 import org.churchpresenter.helper.action.HelperAction
+import org.churchpresenter.helper.helperText
 import org.churchpresenter.sharedui.guide.SettingsPage
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.models.Tabs
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.helper_book_not_found
 
 // The rules that go somewhere: a question about where something is, a page, a verse, a tab, a slide.
 

@@ -1,13 +1,13 @@
 package org.churchpresenter.app.churchpresenter
 
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 import org.churchpresenter.app.churchpresenter.remote.SlideCommand
 import org.churchpresenter.app.churchpresenter.remote.SlideshowSettings
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.Tabs
-import androidx.compose.runtime.snapshotFlow
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 
 /**

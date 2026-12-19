@@ -1,6 +1,5 @@
 package org.churchpresenter.updater
 
-import org.churchpresenter.hosanna.composables.interaction.linkClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,8 +15,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Download
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,6 +25,11 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.linkClick
+import org.churchpresenter.hosanna.composables.model.SwitchLayout
+import org.churchpresenter.hosanna.composables.selection.Switch
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.update_already_latest
 import org.churchpresenter.strings.generated.resources.update_dialog_beta_hint
@@ -40,6 +42,7 @@ import org.churchpresenter.strings.generated.resources.update_dialog_released
 import org.churchpresenter.strings.generated.resources.update_dialog_size_mb
 import org.churchpresenter.strings.generated.resources.update_dialog_up_to_date_title
 import org.churchpresenter.strings.generated.resources.update_dialog_whats_new
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.stringResource
 import java.time.Instant
@@ -47,9 +50,6 @@ import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
-import org.churchpresenter.hosanna.composables.model.SwitchLayout
-import org.churchpresenter.hosanna.composables.selection.Switch
-import org.churchpresenter.theme.AppTheme
 
 private val HeroTileShape = DefaultAppShapes.hero
 private val PillShape = DefaultAppShapes.full

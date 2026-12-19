@@ -1,25 +1,25 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.liveoutput.propsOnAir
-import org.churchpresenter.liveoutput.messageOnAir
-import org.churchpresenter.server.updateLiveState
-import org.churchpresenter.server.LiveContent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
-import java.io.File
-import java.util.Locale
 import org.churchpresenter.bible.Bible
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.liveoutput.isOverlay
+import org.churchpresenter.liveoutput.messageOnAir
+import org.churchpresenter.liveoutput.propsOnAir
+import org.churchpresenter.server.CompanionServer
+import org.churchpresenter.server.LiveContent
+import org.churchpresenter.server.updateLiveState
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.sharedui.utils.LiveHistoryEntry
 import org.churchpresenter.sharedui.utils.LiveHistoryLogger
 import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.sharedui.utils.UsageEvents
 import org.churchpresenter.telemetry.hasAudienceOutput
-import org.churchpresenter.liveoutput.PresenterManager
-import org.churchpresenter.liveoutput.isOverlay
+import java.io.File
+import java.util.Locale
 /**
  * Broadcasts this instance's live content to any connected InstanceLink follower.
  *

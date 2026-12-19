@@ -11,8 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
-import org.churchpresenter.theme.StateAlpha
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.button.icon
 import org.churchpresenter.hosanna.composables.defaults.ChipDefaults
 import org.churchpresenter.hosanna.composables.foundation.ChipCircleButton
@@ -24,6 +22,8 @@ import org.churchpresenter.hosanna.composables.model.ChipSize
 import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_star
 import org.churchpresenter.icons.generated.resources.ic_star_filled
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.StateAlpha
 import org.jetbrains.compose.resources.painterResource
 
 /**

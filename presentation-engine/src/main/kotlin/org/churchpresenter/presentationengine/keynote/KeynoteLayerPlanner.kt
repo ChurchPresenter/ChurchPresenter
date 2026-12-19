@@ -3,12 +3,12 @@ package org.churchpresenter.presentationengine.keynote
 import org.churchpresenter.presentationengine.model.EffectSpec
 import org.churchpresenter.presentationengine.model.LayerSpec
 import org.churchpresenter.presentationengine.model.RectPt
+import org.churchpresenter.presentationengine.model.Step
 import org.churchpresenter.presentationengine.model.Timeline
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.sin
-import org.churchpresenter.presentationengine.model.Step
 
 /**
  * Layer decomposition for a native Keynote slide — same z-band flattening as the PPTX planner:

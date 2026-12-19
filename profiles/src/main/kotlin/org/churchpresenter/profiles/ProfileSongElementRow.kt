@@ -1,8 +1,8 @@
 package org.churchpresenter.profiles
 
+import androidx.compose.runtime.Composable
 import org.churchpresenter.presenter.SongStyleElement
 import org.churchpresenter.presenter.SongStyleTarget
-import androidx.compose.runtime.Composable
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
 

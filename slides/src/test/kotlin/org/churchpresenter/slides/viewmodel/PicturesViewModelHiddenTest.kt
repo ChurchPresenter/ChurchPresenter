@@ -1,9 +1,9 @@
 package org.churchpresenter.slides.viewmodel
 
 import kotlinx.coroutines.runBlocking
-import org.churchpresenter.slides.data.HiddenItemsStore
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.PictureSettings
+import org.churchpresenter.slides.data.HiddenItemsStore
 import java.awt.image.BufferedImage
 import java.io.File
 import java.nio.file.Files

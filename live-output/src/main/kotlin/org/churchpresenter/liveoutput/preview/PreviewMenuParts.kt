@@ -1,7 +1,5 @@
 package org.churchpresenter.liveoutput.preview
 
-import org.churchpresenter.hosanna.composables.interaction.menuItemClick
-import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -17,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -32,12 +29,15 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import org.churchpresenter.hosanna.composables.interaction.menuItemClick
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.PreviewArea
 import org.churchpresenter.settings.SPLIT_ACROSS
-import org.churchpresenter.theme.components.toggleRow
-import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.DefaultAppShapes
+import org.churchpresenter.theme.components.toggleRow
+import org.churchpresenter.theme.keyboardFocusRing
 
 internal val ROW_HEIGHT = 32.dp
 private val ROW_SHAPE = DefaultAppShapes.m

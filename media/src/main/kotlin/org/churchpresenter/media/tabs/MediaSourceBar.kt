@@ -5,31 +5,6 @@
 
 package org.churchpresenter.media.tabs
 
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.sharedui.utils.label
-import org.churchpresenter.sharedui.utils.LocalShortcuts
-import org.churchpresenter.icons.generated.resources.ic_playlist_add
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import androidx.compose.material.icons.filled.Tv
-import androidx.compose.material.icons.filled.BookmarkAdd
-import androidx.compose.material.icons.Icons
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.settings.BackgroundContent
-import java.io.File
-import org.churchpresenter.sharedui.composables.ContextMenu
-import org.churchpresenter.sharedui.composables.SetAsBackgroundItems
-import org.churchpresenter.strings.generated.resources.set_as_background
-import org.churchpresenter.icons.generated.resources.ic_layer_image
-import androidx.compose.ui.platform.testTag
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import org.churchpresenter.media.viewmodel.MediaViewModel
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,27 +16,56 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items as lazyItems
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BookmarkAdd
+import androidx.compose.material.icons.filled.Tv
 import androidx.compose.runtime.Composable
-import org.churchpresenter.media.MediaOutput
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import kotlinx.coroutines.launch
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_close
+import org.churchpresenter.icons.generated.resources.ic_folder
+import org.churchpresenter.icons.generated.resources.ic_layer_image
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.media.MediaOutput
+import org.churchpresenter.media.viewmodel.MediaViewModel
+import org.churchpresenter.settings.BackgroundContent
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.ContextMenu
+import org.churchpresenter.sharedui.composables.RecentChip
+import org.churchpresenter.sharedui.composables.SetAsBackgroundItems
+import org.churchpresenter.sharedui.composables.topBarCard
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.sharedui.utils.label
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_to_schedule
-import org.churchpresenter.strings.generated.resources.save_preset
 import org.churchpresenter.strings.generated.resources.clear
 import org.churchpresenter.strings.generated.resources.clear_recents
 import org.churchpresenter.strings.generated.resources.go_live
-import org.churchpresenter.icons.generated.resources.ic_close
-import org.churchpresenter.icons.generated.resources.ic_folder
 import org.churchpresenter.strings.generated.resources.media_load
 import org.churchpresenter.strings.generated.resources.media_no_source
 import org.churchpresenter.strings.generated.resources.media_now_playing
@@ -69,22 +73,18 @@ import org.churchpresenter.strings.generated.resources.media_select_file
 import org.churchpresenter.strings.generated.resources.media_url_placeholder
 import org.churchpresenter.strings.generated.resources.play
 import org.churchpresenter.strings.generated.resources.recent
-import org.churchpresenter.hosanna.composables.button.SegmentedButton
-import org.churchpresenter.hosanna.composables.model.SegmentedOption
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.strings.generated.resources.save_preset
+import org.churchpresenter.strings.generated.resources.set_as_background
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import java.io.File
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
 import kotlin.io.path.extension
-import kotlinx.coroutines.launch
-import org.churchpresenter.sharedui.composables.RecentChip
-import org.churchpresenter.sharedui.composables.topBarCard
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.theme.AppTheme
+import androidx.compose.foundation.lazy.items as lazyItems
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** The top card: the source bar, the recent files, and the playback controls. */
 @Composable

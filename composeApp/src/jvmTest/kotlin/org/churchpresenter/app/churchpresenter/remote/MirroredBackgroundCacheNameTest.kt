@@ -2,10 +2,10 @@ package org.churchpresenter.app.churchpresenter.remote
 
 import kotlinx.coroutines.runBlocking
 import org.churchpresenter.app.churchpresenter.TestSingletons
+import org.churchpresenter.server.InstanceLinkViewModel
 import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.server.InstanceLinkViewModel
 import java.io.File
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest

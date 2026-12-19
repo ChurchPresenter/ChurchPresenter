@@ -5,6 +5,7 @@ import org.apache.pdfbox.pdmodel.PDPage
 import org.churchpresenter.presentationengine.LoadResult
 import org.churchpresenter.presentationengine.PresentationLoader
 import org.churchpresenter.presentationengine.model.Deck
+import org.churchpresenter.slides.presenter.PresentationFrame
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -15,7 +16,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.slides.presenter.PresentationFrame
 
 /**
  * A static (never-animated) PDF deck has no timeline and no slide transitions, so it exercises

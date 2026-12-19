@@ -1,10 +1,6 @@
 package org.churchpresenter.server
 
 import io.ktor.serialization.kotlinx.json.json
-import java.io.File
-import java.io.FileNotFoundException
-import java.io.IOException
-import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
@@ -19,8 +15,12 @@ import org.churchpresenter.presentationengine.PresentationLoader
 import org.churchpresenter.presentationengine.cache.SlideCacheSupersededException
 import org.churchpresenter.presentationengine.cache.SlideDiskCache
 import org.churchpresenter.presentationengine.model.Deck
-import org.churchpresenter.slides.utils.reportDegradedSlide
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.slides.utils.reportDegradedSlide
+import java.io.File
+import java.io.FileNotFoundException
+import java.io.IOException
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Presentations as the companion API serves them: the catalogue, the per-slide JPEG cache and the

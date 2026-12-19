@@ -1,12 +1,12 @@
 package org.churchpresenter.app.churchpresenter
 
 import org.churchpresenter.core.models.schedule.PictureSoundtrack
-import java.nio.file.Path
-import java.io.File
-import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.schedule.ScheduleTabActions
+import org.churchpresenter.showcontrol.Action
+import java.io.File
+import java.nio.file.Path
 
 // A suspend lambda is a new object each time it is written, so the defaults are shared: two
 // instances built alike must stay equal.

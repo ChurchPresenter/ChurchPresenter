@@ -1,6 +1,5 @@
 package org.churchpresenter.server
 
-import org.churchpresenter.lowerthird.render.LottieRenderCache
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.cio.CIO
 import io.ktor.client.request.post
@@ -9,6 +8,10 @@ import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
+import org.churchpresenter.atem.AtemConnectionManager
+import org.churchpresenter.atem.AtemUploadStatus
+import org.churchpresenter.atem.FakeAtemSwitcher
+import org.churchpresenter.lowerthird.render.LottieRenderCache
 import org.churchpresenter.settings.AtemSettings
 import org.junit.AfterClass
 import org.junit.BeforeClass
@@ -20,9 +23,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.atem.AtemConnectionManager
-import org.churchpresenter.atem.AtemUploadStatus
-import org.churchpresenter.atem.FakeAtemSwitcher
 
 /**
  * `POST /api/atem/still/{name}` all the way to a switcher: render the named lower third, then push

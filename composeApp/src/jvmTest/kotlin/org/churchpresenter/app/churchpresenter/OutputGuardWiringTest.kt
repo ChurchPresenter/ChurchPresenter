@@ -5,6 +5,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.compose.ui.window.ApplicationScope
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.serialization.json.Json
 import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.liveoutput.PresenterManager
@@ -16,15 +20,11 @@ import org.churchpresenter.outputguard.OutputGuardLink
 import org.churchpresenter.outputguard.RELAUNCHED_ARGUMENT
 import org.churchpresenter.sharedui.models.Presenting
 import java.awt.Rectangle
-import javax.swing.JPanel
-import androidx.compose.ui.window.ApplicationScope
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
 import java.io.File
 import java.time.Duration
 import java.time.Instant
 import java.util.Optional
+import javax.swing.JPanel
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals

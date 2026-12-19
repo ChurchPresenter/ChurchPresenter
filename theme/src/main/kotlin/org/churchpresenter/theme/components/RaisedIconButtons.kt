@@ -1,7 +1,5 @@
 package org.churchpresenter.theme.components
 
-import androidx.compose.ui.graphics.Color
-import org.churchpresenter.theme.AppTheme
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -11,7 +9,6 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LocalContentColor
@@ -23,13 +20,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.flatDisabled
-import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.keyboardFocusRing
+import org.churchpresenter.theme.raised
 
 private val ICON_BUTTON_SIZE = 40.dp
 private val ICON_KEY_INSET = 3.dp

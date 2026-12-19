@@ -3,8 +3,8 @@
 package org.churchpresenter.songs
 
 import kotlinx.coroutines.flow.MutableSharedFlow
-import org.churchpresenter.settings.languageDisplayOrder
 import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.settings.languageDisplayOrder
 import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test
 import kotlin.test.assertEquals

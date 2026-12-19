@@ -6,10 +6,10 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import org.churchpresenter.bible.SpbFixture
+import org.churchpresenter.bibleeditor.EditorFixture.Companion.MATTHEW
 import org.churchpresenter.bibleedits.EditEntry
 import org.churchpresenter.bibleedits.VerseAddress
 import org.churchpresenter.bibleedits.VerseChange
-import org.churchpresenter.bibleeditor.EditorFixture.Companion.MATTHEW
 import java.io.File
 import kotlin.test.AfterTest
 import kotlin.test.Test

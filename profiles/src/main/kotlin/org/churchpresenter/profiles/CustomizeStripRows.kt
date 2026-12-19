@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -14,13 +13,14 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.ElementOffset
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.profile_song_position
 import org.churchpresenter.strings.generated.resources.element_offset_x
 import org.churchpresenter.strings.generated.resources.element_offset_y
-import org.churchpresenter.settings.ElementOffset
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.profile_song_position
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * The rows the category strips are built from: margins, motion, the content region, and the caption

@@ -4,14 +4,14 @@ package org.churchpresenter.qa
 
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.performClick
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.core.models.qa.QuestionStatus
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.testing.renderedText
+import org.churchpresenter.sharedui.testing.showsExactly
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.renderedText
-import org.churchpresenter.sharedui.testing.showsExactly
 
 /**
  * The Q&A moderation queue.

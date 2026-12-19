@@ -7,13 +7,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.dialogs.factor
 import org.churchpresenter.settings.ListRowSpacing
+import org.churchpresenter.sharedui.composables.rowPad
+import org.churchpresenter.sharedui.composables.rowSpan
 import org.churchpresenter.theme.LocalThemeCustomization
 import org.churchpresenter.theme.ThemeCustomization
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.composables.rowPad
-import org.churchpresenter.sharedui.composables.rowSpan
 
 /**
  * [rowPad] and [rowSpan], through which every list row takes the Margin chosen in Customize Theme.

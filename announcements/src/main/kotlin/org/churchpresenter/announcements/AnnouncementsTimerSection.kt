@@ -1,10 +1,5 @@
 package org.churchpresenter.announcements
 
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.sharedui.composables.tabMovesFocus
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,7 +9,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Tv
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -23,44 +19,48 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.tooltip_add_to_schedule
-import org.churchpresenter.strings.generated.resources.tooltip_go_live
-import org.churchpresenter.strings.generated.resources.tooltip_send_to_stage_monitor
-import org.churchpresenter.strings.generated.resources.tooltip_hide_from_stage_monitor
-import androidx.compose.material.icons.Icons
-import org.churchpresenter.icons.generated.resources.ic_refresh
+import org.churchpresenter.core.models.schedule.formatTimer
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_pause
 import org.churchpresenter.icons.generated.resources.ic_play
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.icons.generated.resources.ic_refresh
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.DropdownSettingsField
+import org.churchpresenter.sharedui.composables.tabMovesFocus
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.canvas_source_clock
 import org.churchpresenter.strings.generated.resources.timer_am
 import org.churchpresenter.strings.generated.resources.timer_clock_format
-import org.churchpresenter.strings.generated.resources.timer_clock_format_12h_sec
 import org.churchpresenter.strings.generated.resources.timer_clock_format_12h
-import org.churchpresenter.strings.generated.resources.timer_clock_format_24h_sec
+import org.churchpresenter.strings.generated.resources.timer_clock_format_12h_sec
 import org.churchpresenter.strings.generated.resources.timer_clock_format_24h
-import org.churchpresenter.strings.generated.resources.timer_pm
+import org.churchpresenter.strings.generated.resources.timer_clock_format_24h_sec
 import org.churchpresenter.strings.generated.resources.timer_expired_text_hint
 import org.churchpresenter.strings.generated.resources.timer_expired_text_label
-import org.churchpresenter.strings.generated.resources.timer_title
-import org.churchpresenter.strings.generated.resources.timer_mode_duration
 import org.churchpresenter.strings.generated.resources.timer_mode_clock
+import org.churchpresenter.strings.generated.resources.timer_mode_duration
+import org.churchpresenter.strings.generated.resources.timer_pm
 import org.churchpresenter.strings.generated.resources.timer_target_time
-import org.churchpresenter.sharedui.composables.DropdownSettingsField
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.strings.generated.resources.timer_title
+import org.churchpresenter.strings.generated.resources.tooltip_add_to_schedule
+import org.churchpresenter.strings.generated.resources.tooltip_go_live
+import org.churchpresenter.strings.generated.resources.tooltip_hide_from_stage_monitor
+import org.churchpresenter.strings.generated.resources.tooltip_send_to_stage_monitor
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.core.models.schedule.formatTimer
-import org.churchpresenter.theme.AppTheme
-import androidx.compose.material.icons.filled.Tv
-import org.churchpresenter.icons.generated.resources.ic_playlist_add
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /* The Announcements tab's timer: its mode, its display, its steppers, its controls. */
 

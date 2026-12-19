@@ -43,15 +43,15 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.defaults.NavigationDefaults
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.foundation.TabColors
 import org.churchpresenter.hosanna.composables.foundation.buttonState
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 import org.churchpresenter.hosanna.composables.foundation.tabColors
 import org.churchpresenter.hosanna.composables.model.NavigationTab
 import org.churchpresenter.hosanna.composables.model.TabStyle
-import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
+import org.churchpresenter.theme.AppTheme
 
 @Composable
 internal fun TabItem(

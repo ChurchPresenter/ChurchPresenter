@@ -2,12 +2,12 @@ package org.churchpresenter.liveoutput
 
 import androidx.compose.runtime.State
 import kotlinx.coroutines.CoroutineScope
-import org.churchpresenter.sharedui.utils.UsageEvent
-import org.churchpresenter.sharedui.utils.UsageEvents
 import org.churchpresenter.ndi.NdiOutputMode
 import org.churchpresenter.ndi.NdiSender
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.utils.UsageEvent
+import org.churchpresenter.sharedui.utils.UsageEvents
 
 private const val NANOS_PER_MILLI = 1_000_000L
 

@@ -1,11 +1,11 @@
 package org.churchpresenter.hosanna.composables.icon
 
-import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.testing.hosannaComponent
 import org.churchpresenter.hosanna.composables.testing.testIcon
 import org.churchpresenter.theme.AppTheme

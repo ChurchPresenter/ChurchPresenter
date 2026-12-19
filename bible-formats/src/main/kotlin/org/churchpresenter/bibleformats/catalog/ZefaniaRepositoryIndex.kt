@@ -1,23 +1,23 @@
 package org.churchpresenter.bibleformats.catalog
 
-import org.churchpresenter.bibleformats.BibleCatalogNaming
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.engine.cio.CIO
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.request.get
 import io.ktor.client.request.header
+import io.ktor.client.statement.HttpResponse
 import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import org.churchpresenter.bibleformats.BibleCatalogNaming
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.settings.utils.Constants
-import io.ktor.client.statement.HttpResponse
 import java.io.File
-import java.net.URLEncoder
 import java.io.IOException
+import java.net.URLEncoder
 import java.nio.channels.UnresolvedAddressException
 import java.security.GeneralSecurityException
 

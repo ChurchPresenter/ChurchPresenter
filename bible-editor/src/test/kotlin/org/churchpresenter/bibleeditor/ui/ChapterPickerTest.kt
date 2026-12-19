@@ -4,11 +4,11 @@ package org.churchpresenter.bibleeditor.ui
 
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.performKeyInput
-import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.pressKey
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.KJV_17
 import kotlin.test.Test
 import kotlin.test.assertFalse

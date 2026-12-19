@@ -23,19 +23,19 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.icons.generated.resources.ic_arrow_left
-import org.churchpresenter.icons.generated.resources.ic_arrow_right
-import org.churchpresenter.strings.generated.resources.tooltip_collapse_schedule
-import org.churchpresenter.strings.generated.resources.tooltip_expand_schedule
 import org.churchpresenter.app.churchpresenter.composables.PanelResizeHandle
 import org.churchpresenter.app.churchpresenter.composables.resizedPanelWidth
+import org.churchpresenter.icons.generated.resources.ic_arrow_left
+import org.churchpresenter.icons.generated.resources.ic_arrow_right
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.tooltip_collapse_schedule
+import org.churchpresenter.strings.generated.resources.tooltip_expand_schedule
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private const val PANEL_COLLAPSE_ANIM_MS = 220
 private val SCHEDULE_MIN_WIDTH = 160.dp

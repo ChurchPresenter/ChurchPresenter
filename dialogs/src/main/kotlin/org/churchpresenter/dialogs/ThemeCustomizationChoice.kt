@@ -1,11 +1,11 @@
 package org.churchpresenter.dialogs
 
 import androidx.compose.ui.graphics.Color
+import org.churchpresenter.settings.CustomThemeColors
+import org.churchpresenter.settings.ListRowSpacing
 import org.churchpresenter.sharedui.composables.cpColorToHex
 import org.churchpresenter.sharedui.composables.cpTryParseHex
 import org.churchpresenter.sharedui.utils.Utils
-import org.churchpresenter.settings.CustomThemeColors
-import org.churchpresenter.settings.ListRowSpacing
 import org.churchpresenter.theme.DEFAULT_ROW_SPACING
 import org.churchpresenter.theme.DefaultCustomAccent
 import org.churchpresenter.theme.ThemeCustomization

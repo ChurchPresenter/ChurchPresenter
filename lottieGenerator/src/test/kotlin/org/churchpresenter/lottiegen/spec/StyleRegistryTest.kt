@@ -4,12 +4,12 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.churchpresenter.lottiegen.lottie.LottieGenerator
-import org.churchpresenter.lottiegen.model.AnimationStyle
-import org.churchpresenter.lottiegen.model.StyleCatalog
-import org.churchpresenter.lottiegen.model.StyleInfo
 import org.churchpresenter.lottiegen.lottie.styles.Style1Bar
 import org.churchpresenter.lottiegen.lottie.styles.StyleGenerator
+import org.churchpresenter.lottiegen.model.AnimationStyle
 import org.churchpresenter.lottiegen.model.LottieGenConfig
+import org.churchpresenter.lottiegen.model.StyleCatalog
+import org.churchpresenter.lottiegen.model.StyleInfo
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

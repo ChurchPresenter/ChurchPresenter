@@ -1,9 +1,9 @@
 package org.churchpresenter.presentationengine.model
 
-import org.churchpresenter.presentationengine.keynote.KeynoteScene
-import java.io.File
 import org.churchpresenter.presentationengine.DeckRasterizer
 import org.churchpresenter.presentationengine.PresentationLoader
+import org.churchpresenter.presentationengine.keynote.KeynoteScene
+import java.io.File
 
 /** Source format of a loaded presentation. */
 enum class DeckFormat { PDF, PPTX, PPT, KEYNOTE }

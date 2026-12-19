@@ -1,6 +1,5 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.theme.AppTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,20 +8,20 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.settings.resolvedFor
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.settings.resolvedFor
 import org.churchpresenter.sharedui.utils.AppWindowRoot
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.author
@@ -31,11 +30,12 @@ import org.churchpresenter.strings.generated.resources.ccli_number
 import org.churchpresenter.strings.generated.resources.duplicate_song_error
 import org.churchpresenter.strings.generated.resources.edit_song
 import org.churchpresenter.strings.generated.resources.new_song
-import org.churchpresenter.strings.generated.resources.song_editor_ok
 import org.churchpresenter.strings.generated.resources.simple_editor_full_editor
 import org.churchpresenter.strings.generated.resources.simple_editor_slide_count
+import org.churchpresenter.strings.generated.resources.song_editor_ok
 import org.churchpresenter.strings.generated.resources.song_number
 import org.churchpresenter.strings.generated.resources.song_title
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.stringResource
 

@@ -1,7 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.chipClick
-import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,8 +16,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.LinkOff
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,6 +27,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.chipClick
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.output_profile_badge_full
 import org.churchpresenter.strings.generated.resources.output_profile_badge_lower_third
@@ -42,10 +43,9 @@ import org.churchpresenter.strings.generated.resources.profile_link_standalone
 import org.churchpresenter.strings.generated.resources.profile_not_in_use
 import org.churchpresenter.strings.generated.resources.profile_page_title
 import org.churchpresenter.strings.generated.resources.profile_shown_on
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
+import org.jetbrains.compose.resources.stringResource
 
 private const val BADGE_FILL_ALPHA = 0.16f
 

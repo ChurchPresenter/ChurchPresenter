@@ -1,10 +1,10 @@
 package org.churchpresenter.presentationengine
 
 import org.apache.poi.xslf.usermodel.XMLSlideShow
-import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.io.TempDir
 import org.churchpresenter.presentationengine.model.LayerSpec
 import org.churchpresenter.presentationengine.model.RasterLayer
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.io.TempDir
 import java.awt.Color
 import java.awt.Rectangle
 import java.awt.image.BufferedImage

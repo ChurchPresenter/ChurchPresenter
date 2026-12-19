@@ -2,19 +2,9 @@
 
 package org.churchpresenter.songs
 
-import androidx.compose.ui.test.hasText
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.test.performSemanticsAction
-import org.churchpresenter.core.models.songs.SongBackground
-import kotlin.test.assertTrue
-import androidx.compose.ui.test.pressKey
-import androidx.compose.ui.test.withKeyDown
-import androidx.compose.ui.test.performKeyInput
-import androidx.compose.ui.input.key.Key
-import org.churchpresenter.profiles.SONG_BACKGROUND_BUTTON_TAG
-import org.churchpresenter.profiles.SONG_BACKGROUND_SAVE_TAG
-import org.churchpresenter.profiles.SONG_BACKGROUND_SCOPE_TAG
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -27,20 +17,30 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.compose.ui.test.withKeyDown
+import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.SongTuning
+import org.churchpresenter.profiles.SONG_BACKGROUND_BUTTON_TAG
+import org.churchpresenter.profiles.SONG_BACKGROUND_SAVE_TAG
+import org.churchpresenter.profiles.SONG_BACKGROUND_SCOPE_TAG
 import org.churchpresenter.theme.ThemeMode
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 /**
  * The song editor's rules: what it puts in the fields when it opens, when it will let a song be

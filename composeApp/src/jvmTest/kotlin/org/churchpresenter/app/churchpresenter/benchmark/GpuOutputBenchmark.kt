@@ -1,7 +1,5 @@
 package org.churchpresenter.app.churchpresenter.benchmark
 
-import org.churchpresenter.diagnostics.UiStallReporter
-import org.churchpresenter.diagnostics.UiWatchdog
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,6 +19,8 @@ import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import org.churchpresenter.app.churchpresenter.preferredRenderApi
+import org.churchpresenter.diagnostics.UiStallReporter
+import org.churchpresenter.diagnostics.UiWatchdog
 import org.churchpresenter.sharedui.utils.DevFlags
 import java.awt.GraphicsEnvironment
 import java.io.File

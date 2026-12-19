@@ -1,11 +1,11 @@
 package org.churchpresenter.liveoutput
 
-import org.churchpresenter.sharedui.models.Presenting
+import kotlinx.serialization.json.Json
 import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.SongSettings
-import kotlinx.serialization.json.Json
+import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

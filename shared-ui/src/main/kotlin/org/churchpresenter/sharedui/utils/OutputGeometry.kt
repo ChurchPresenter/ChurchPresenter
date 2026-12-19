@@ -1,7 +1,7 @@
 package org.churchpresenter.sharedui.utils
 
-import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.ScreenAssignment
 
 /** Standing in for an output whose real size nothing has reported yet. */
 private const val FALLBACK_OUTPUT_WIDTH = 1920

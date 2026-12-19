@@ -1,9 +1,9 @@
 package org.churchpresenter.presentationengine.keynote
 
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import java.awt.geom.Path2D
 import kotlin.math.PI
 import kotlin.math.abs
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 /** The first reason a slide cannot be drawn natively; later ones are not recorded. */
 internal class KnGate {

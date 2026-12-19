@@ -1,9 +1,17 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.runtime.Composable
-import org.churchpresenter.sharedui.guide.GuideTargets
 import androidx.compose.runtime.key
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.settings.StageMonitorSettings
+import org.churchpresenter.settings.StageMonitorStyleZone
+import org.churchpresenter.settings.StageMonitorZoneStyle
+import org.churchpresenter.settings.toZone
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.ShadowDetailRow
+import org.churchpresenter.sharedui.composables.TextStyleButtons
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.utils.rememberSystemFonts
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bottom
 import org.churchpresenter.strings.generated.resources.center
@@ -22,14 +30,6 @@ import org.churchpresenter.strings.generated.resources.profile_text_style
 import org.churchpresenter.strings.generated.resources.profile_vertical_alignment
 import org.churchpresenter.strings.generated.resources.right
 import org.churchpresenter.strings.generated.resources.top
-import org.churchpresenter.sharedui.composables.ShadowDetailRow
-import org.churchpresenter.sharedui.composables.TextStyleButtons
-import org.churchpresenter.sharedui.utils.rememberSystemFonts
-import org.churchpresenter.settings.StageMonitorSettings
-import org.churchpresenter.settings.StageMonitorStyleZone
-import org.churchpresenter.settings.StageMonitorZoneStyle
-import org.churchpresenter.settings.toZone
-import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
 
 private val STAGE_FONT_SIZES = 8..200

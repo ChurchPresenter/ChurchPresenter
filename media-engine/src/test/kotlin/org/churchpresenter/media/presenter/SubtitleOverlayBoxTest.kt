@@ -7,8 +7,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.compose.ui.unit.dp
 import org.churchpresenter.media.subtitles.SubtitleCue
 import org.churchpresenter.settings.MediaSettings
 import org.churchpresenter.settings.SUBTITLE_BOX

@@ -1,25 +1,25 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.settings.SongColumnId
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.SongTuning
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.sharedui.utils.LiveHistoryLogger
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.SongColumnId
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.operatorSongSettings
-import androidx.compose.runtime.Stable
-import androidx.compose.ui.unit.Density
 import org.churchpresenter.sharedui.composables.FocusLostRescueState
 import org.churchpresenter.sharedui.composables.SearchFieldFocus
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.LiveHistoryLogger
 
 /**
  * The Songs tab's state and behaviour between compositions: what is live, which dialog is open,

@@ -3,8 +3,8 @@ package org.churchpresenter.canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import org.churchpresenter.sharedui.utils.FfmpegBinary
 import org.churchpresenter.sharedui.utils.CommandRunner
+import org.churchpresenter.sharedui.utils.FfmpegBinary
 
 /** How long to wait for the format probe. It answers in well under a second or it is not going to. */
 private const val AVF_FORMAT_PROBE_TIMEOUT_S = 5L

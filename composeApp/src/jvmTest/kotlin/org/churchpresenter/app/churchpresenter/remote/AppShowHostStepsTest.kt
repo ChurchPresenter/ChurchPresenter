@@ -9,12 +9,12 @@ import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.MessageTemplate
 import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.OutputScaleMode
 import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.PropDefinition
 import org.churchpresenter.settings.cycleBibleTranslations
 import org.churchpresenter.settings.orderBibleTranslations
 import org.churchpresenter.settings.swapBibleTranslations
-import org.churchpresenter.settings.OutputScaleMode
-import org.churchpresenter.settings.PropDefinition
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.Tabs

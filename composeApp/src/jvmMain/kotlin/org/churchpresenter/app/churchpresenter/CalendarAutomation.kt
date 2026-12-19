@@ -3,15 +3,15 @@ package org.churchpresenter.app.churchpresenter
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.launch
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.calendar.CalendarHost
-import org.churchpresenter.core.models.schedule.RowTiming
-import org.churchpresenter.sharedui.utils.UsageEvent
-import org.churchpresenter.sharedui.utils.UsageEvents
-import org.churchpresenter.settings.shown
 import org.churchpresenter.app.churchpresenter.remote.emitRemoteTabSelection
 import org.churchpresenter.app.churchpresenter.remote.executeProjectItem
 import org.churchpresenter.app.churchpresenter.remote.withAnnouncement
+import org.churchpresenter.calendar.CalendarHost
+import org.churchpresenter.core.models.schedule.RowTiming
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.settings.shown
+import org.churchpresenter.sharedui.utils.UsageEvent
+import org.churchpresenter.sharedui.utils.UsageEvents
 
 /*
  * What the calendar and its cue automation do to the live app. Plain functions over the app's

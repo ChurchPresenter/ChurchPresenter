@@ -1,7 +1,6 @@
 package org.churchpresenter.presentationengine
 
 import org.churchpresenter.presentationengine.Fixtures.ProtoWriter
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import org.churchpresenter.presentationengine.model.Deck
 import org.churchpresenter.presentationengine.model.Fidelity
 import org.churchpresenter.presentationengine.model.LayerSpec
@@ -17,6 +16,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 /**
  * Which source a Keynote deck actually renders from.

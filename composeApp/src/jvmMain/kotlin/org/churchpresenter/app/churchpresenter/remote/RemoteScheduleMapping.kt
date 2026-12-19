@@ -1,11 +1,11 @@
 package org.churchpresenter.app.churchpresenter.remote
 
-import org.churchpresenter.server.pictureItem
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.schedule.ScheduleViewModel
 import org.churchpresenter.server.InstanceLinkLogSide
 import org.churchpresenter.server.InstanceLinkLogger
 import org.churchpresenter.server.ScheduleItemDto
+import org.churchpresenter.server.pictureItem
 
 /** Follows the primary's schedule: maps its `schedule_updated` broadcast and logs what survived. */
 internal fun ScheduleViewModel.applyRemoteSchedule(dtos: List<ScheduleItemDto>) {

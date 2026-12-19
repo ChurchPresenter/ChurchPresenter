@@ -1,9 +1,5 @@
 package org.churchpresenter.appsettings
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
-import org.churchpresenter.hosanna.composables.interaction.chipClick
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -27,12 +23,11 @@ import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Tv
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.field.SearchField
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -42,11 +37,17 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.search_clear
-import org.churchpresenter.strings.generated.resources.background
+import org.churchpresenter.hosanna.composables.field.SearchField
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.chipClick
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_app_icon
+import org.churchpresenter.sharedui.language.Language
+import org.churchpresenter.sharedui.utils.themeDisplayName
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.background
+import org.churchpresenter.strings.generated.resources.search_clear
 import org.churchpresenter.strings.generated.resources.setup_language_none
 import org.churchpresenter.strings.generated.resources.setup_language_search
 import org.churchpresenter.strings.generated.resources.setup_step0_subtitle
@@ -65,14 +66,13 @@ import org.churchpresenter.strings.generated.resources.setup_welcome_projection_
 import org.churchpresenter.strings.generated.resources.setup_welcome_projection_title
 import org.churchpresenter.strings.generated.resources.setup_welcome_songs_body
 import org.churchpresenter.strings.generated.resources.setup_welcome_songs_title
-import org.churchpresenter.sharedui.language.Language
-import org.churchpresenter.sharedui.utils.themeDisplayName
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.ThemeMode
 import org.churchpresenter.theme.colorSchemeFor
 import org.churchpresenter.theme.isLightTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /**
  * Every interface language as a chip, with a search field above them.

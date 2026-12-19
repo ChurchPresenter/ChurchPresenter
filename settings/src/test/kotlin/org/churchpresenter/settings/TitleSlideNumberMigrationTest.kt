@@ -1,11 +1,11 @@
 package org.churchpresenter.settings
 
+import org.churchpresenter.settings.utils.Constants
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
-import org.churchpresenter.settings.utils.Constants
 import kotlin.test.assertEquals
 
 /**

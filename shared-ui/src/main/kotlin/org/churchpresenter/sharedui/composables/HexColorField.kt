@@ -3,10 +3,9 @@ package org.churchpresenter.sharedui.composables
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import org.churchpresenter.settings.utils.Constants
-import kotlin.math.roundToInt
 import org.churchpresenter.hosanna.composables.field.ColorField
 import org.churchpresenter.hosanna.composables.model.ColorFieldLabels
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.canvas_opacity
 import org.churchpresenter.strings.generated.resources.color_field_invalid
@@ -15,6 +14,7 @@ import org.churchpresenter.strings.generated.resources.dialog_choose_color
 import org.churchpresenter.strings.generated.resources.none
 import org.churchpresenter.strings.generated.resources.theme
 import org.jetbrains.compose.resources.stringResource
+import kotlin.math.roundToInt
 
 /**
  * A color setting stored as hex, edited with the kit's color field. With [allowOpacity] a color

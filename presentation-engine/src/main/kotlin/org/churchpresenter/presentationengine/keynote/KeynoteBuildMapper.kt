@@ -1,6 +1,5 @@
 package org.churchpresenter.presentationengine.keynote
 
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import org.churchpresenter.presentationengine.model.Direction
 import org.churchpresenter.presentationengine.model.EffectInterval
 import org.churchpresenter.presentationengine.model.EffectSpec
@@ -8,6 +7,7 @@ import org.churchpresenter.presentationengine.model.SlideTransitionSpec
 import org.churchpresenter.presentationengine.model.Step
 import org.churchpresenter.presentationengine.model.Timeline
 import org.churchpresenter.presentationengine.model.TransitionType
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 /**
  * Maps Keynote builds and transitions onto the engine's shared effect model.

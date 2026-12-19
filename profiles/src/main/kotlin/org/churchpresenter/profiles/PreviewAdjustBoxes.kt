@@ -1,6 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -21,12 +20,13 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.settings.TextBox
 import org.churchpresenter.sharedui.presenter.overlapsOf
 import org.churchpresenter.sharedui.presenter.rectIn
-import org.churchpresenter.settings.TextBox
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import java.awt.Cursor
 import kotlin.math.abs
-import org.churchpresenter.theme.AppTheme
 
 private val BOX_HANDLE = 9.dp
 private const val BOX_PICKED_BORDER = 2

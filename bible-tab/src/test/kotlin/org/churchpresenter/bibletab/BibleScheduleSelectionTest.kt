@@ -10,10 +10,10 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import org.churchpresenter.bible.SpbFixture
+import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.sharedui.models.Presenting
 import java.io.File
 import java.nio.file.Files

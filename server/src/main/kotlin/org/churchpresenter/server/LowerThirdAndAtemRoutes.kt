@@ -1,7 +1,5 @@
 package org.churchpresenter.server
 
-import org.churchpresenter.lowerthird.LowerThirdSequencer
-import org.churchpresenter.lowerthird.render.LottieRenderCache
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
@@ -14,6 +12,8 @@ import io.ktor.websocket.readText
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
+import org.churchpresenter.lowerthird.LowerThirdSequencer
+import org.churchpresenter.lowerthird.render.LottieRenderCache
 
 /**
  * Routes for lower-third triggers and the ATEM upstream/downstream key.

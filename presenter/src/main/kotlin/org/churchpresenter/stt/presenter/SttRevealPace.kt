@@ -4,12 +4,12 @@ import org.churchpresenter.core.models.stt.STTSegment
 import org.churchpresenter.settings.CAPTION_STYLE_POP_ON
 import org.churchpresenter.settings.CAPTION_STYLE_RSVP
 import org.churchpresenter.settings.CAPTION_STYLE_TICKER
-import org.churchpresenter.settings.READING_UNIT_WPM
-import org.churchpresenter.settings.RSVP_FLASH_PHRASE
 import org.churchpresenter.settings.CHARS_PER_WORD
 import org.churchpresenter.settings.CaptionReading
-import org.churchpresenter.settings.dripFeedMsPerChar
+import org.churchpresenter.settings.READING_UNIT_WPM
+import org.churchpresenter.settings.RSVP_FLASH_PHRASE
 import org.churchpresenter.settings.STTSettings
+import org.churchpresenter.settings.dripFeedMsPerChar
 import kotlin.math.roundToLong
 
 /**

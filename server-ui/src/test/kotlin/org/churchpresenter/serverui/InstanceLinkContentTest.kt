@@ -2,9 +2,6 @@
 
 package org.churchpresenter.serverui
 
-import org.churchpresenter.settings.LinkLayers
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.SemanticsNodeInteraction
@@ -16,16 +13,19 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.isToggleable
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
+import org.churchpresenter.server.InstanceLinkStatus
+import org.churchpresenter.server.LiveStateDto
 import org.churchpresenter.settings.BibleSyncMode
 import org.churchpresenter.settings.InstanceLinkRole
 import org.churchpresenter.settings.InstanceLinkSettings
-import org.churchpresenter.server.InstanceLinkStatus
-import org.churchpresenter.server.LiveStateDto
+import org.churchpresenter.settings.LinkLayers
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

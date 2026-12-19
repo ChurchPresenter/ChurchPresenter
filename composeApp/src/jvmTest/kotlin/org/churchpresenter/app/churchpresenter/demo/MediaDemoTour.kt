@@ -2,15 +2,15 @@
 
 package org.churchpresenter.app.churchpresenter.demo
 
-import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
+import org.churchpresenter.app.churchpresenter.screenshot.LIBRARY
+import org.churchpresenter.app.churchpresenter.screenshot.library
 import org.churchpresenter.media.tabs.RecentMediaFiles
 import java.io.File
 import kotlin.test.Test
-import org.churchpresenter.app.churchpresenter.screenshot.LIBRARY
-import org.churchpresenter.app.churchpresenter.screenshot.library
 
 /** The Media tour: a video from the recents, played on the big screen, with its sound and subtitles. */
 class MediaDemoTour {

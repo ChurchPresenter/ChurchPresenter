@@ -11,6 +11,7 @@ import kotlinx.coroutines.runBlocking
 import org.churchpresenter.bibleformats.catalog.BebliaSource.toBibleModule
 import java.io.File
 import java.nio.file.Files
+import java.security.cert.CertificateException
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -18,7 +19,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
-import java.security.cert.CertificateException
 
 /**
  * Installing a translation from the Holy Bible XML archive.

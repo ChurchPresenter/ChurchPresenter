@@ -4,8 +4,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -14,6 +12,26 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.createLinkedProfile
+import org.churchpresenter.settings.deleteOutputProfile
+import org.churchpresenter.settings.dropOutputProfile
+import org.churchpresenter.settings.duplicateOutputProfile
+import org.churchpresenter.settings.editProfile
+import org.churchpresenter.settings.linkProfile
+import org.churchpresenter.settings.masterOf
+import org.churchpresenter.settings.moveOutputProfileBy
+import org.churchpresenter.settings.newOutputProfile
+import org.churchpresenter.settings.renameOutputProfile
+import org.churchpresenter.settings.revertToMaster
+import org.churchpresenter.settings.setSectionMaster
+import org.churchpresenter.settings.unlinkProfile
+import org.churchpresenter.settings.withLinksResolved
+import org.churchpresenter.sharedui.guide.LocalGuideSession
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.browser_source_output_label
 import org.churchpresenter.strings.generated.resources.ndi_output_numbered
@@ -22,26 +40,8 @@ import org.churchpresenter.strings.generated.resources.output_profile_empty_stat
 import org.churchpresenter.strings.generated.resources.output_profile_new_name_default
 import org.churchpresenter.strings.generated.resources.profile_linked_name
 import org.churchpresenter.strings.generated.resources.screen_number
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.ProjectionSettings
-import org.churchpresenter.settings.deleteOutputProfile
-import org.churchpresenter.settings.duplicateOutputProfile
-import org.churchpresenter.settings.createLinkedProfile
-import org.churchpresenter.settings.dropOutputProfile
-import org.churchpresenter.settings.editProfile
-import org.churchpresenter.settings.linkProfile
-import org.churchpresenter.settings.masterOf
-import org.churchpresenter.settings.moveOutputProfileBy
-import org.churchpresenter.settings.revertToMaster
-import org.churchpresenter.settings.setSectionMaster
-import org.churchpresenter.settings.unlinkProfile
-import org.churchpresenter.settings.withLinksResolved
-import org.churchpresenter.settings.newOutputProfile
-import org.churchpresenter.settings.renameOutputProfile
-import org.churchpresenter.sharedui.guide.LocalGuideSession
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * The Profiles tab: every named [OutputProfile] down the left, and the one selected in four

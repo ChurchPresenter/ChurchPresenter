@@ -1,8 +1,8 @@
 package org.churchpresenter.canvas
 
+import kotlinx.coroutines.runBlocking
 import org.churchpresenter.sharedui.utils.CommandResult
 import org.churchpresenter.sharedui.utils.CommandRunner
-import kotlinx.coroutines.runBlocking
 import java.awt.Rectangle
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.test.Test

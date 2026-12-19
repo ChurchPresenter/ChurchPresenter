@@ -2,7 +2,6 @@
 
 package org.churchpresenter.app.churchpresenter.dialogs
 
-import org.churchpresenter.dialogs.text
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.awt.ComposeWindow
 import androidx.compose.ui.test.ComposeUiTest
@@ -11,8 +10,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.window.FrameWindowScope
-import javax.swing.SwingUtilities
 import kotlinx.coroutines.runBlocking
+import org.churchpresenter.dialogs.text
+import javax.swing.SwingUtilities
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

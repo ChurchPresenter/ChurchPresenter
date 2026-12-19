@@ -6,8 +6,8 @@ import kotlinx.coroutines.yield
 import org.churchpresenter.signage.core.Features
 import org.churchpresenter.signage.core.KioskPin
 import org.churchpresenter.signage.core.PowerAction
-import org.churchpresenter.signage.core.ServerMessage
 import org.churchpresenter.signage.core.ScreenSettings
+import org.churchpresenter.signage.core.ServerMessage
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals

@@ -6,8 +6,6 @@ import io.ktor.server.websocket.DefaultWebSocketServerSession
 import io.ktor.server.websocket.webSocket
 import io.ktor.websocket.Frame
 import io.ktor.websocket.readText
-import java.io.IOException
-import java.security.MessageDigest
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.cancel
@@ -19,6 +17,8 @@ import kotlinx.serialization.json.Json
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.sharedui.utils.UsageEvents
+import java.io.IOException
+import java.security.MessageDigest
 
 /**
  * The companion WebSocket: snapshot on connect, then the live command/event stream.

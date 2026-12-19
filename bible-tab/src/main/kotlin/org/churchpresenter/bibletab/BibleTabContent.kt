@@ -1,36 +1,16 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.settings.BracketMarkupFeature
-import org.churchpresenter.strings.generated.resources.bible_no_match_inside_words
-import org.churchpresenter.strings.generated.resources.bible_no_match_body_exact
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import org.churchpresenter.sharedui.composables.EmptyStateSecondaryButton
-import org.churchpresenter.strings.generated.resources.bible_no_match_clear
-import org.churchpresenter.strings.generated.resources.bible_no_match_body_book
-import org.churchpresenter.strings.generated.resources.bible_no_match_body
-import org.churchpresenter.strings.generated.resources.bible_no_match_title_book
-import org.churchpresenter.strings.generated.resources.bible_no_match_title
-import org.churchpresenter.strings.generated.resources.bible_empty_open_settings
-import org.churchpresenter.strings.generated.resources.bible_empty_body
-import org.churchpresenter.strings.generated.resources.bible_empty_title
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.icons.generated.resources.ic_close
-import org.churchpresenter.icons.generated.resources.ic_search
-import org.churchpresenter.icons.generated.resources.ic_settings
-import org.churchpresenter.icons.generated.resources.ic_storage_bible
-import org.churchpresenter.sharedui.composables.EmptyStateContent
-import org.churchpresenter.sharedui.composables.EmptyStateButton
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.guide.GuideTargets
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,9 +20,35 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.icons.generated.resources.ic_close
+import org.churchpresenter.icons.generated.resources.ic_search
+import org.churchpresenter.icons.generated.resources.ic_settings
+import org.churchpresenter.icons.generated.resources.ic_storage_bible
+import org.churchpresenter.settings.BracketMarkupFeature
+import org.churchpresenter.settings.moveBibleTranslation
+import org.churchpresenter.settings.swapBibleTranslations
+import org.churchpresenter.sharedui.composables.EmptyStateButton
+import org.churchpresenter.sharedui.composables.EmptyStateContent
+import org.churchpresenter.sharedui.composables.EmptyStateSecondaryButton
+import org.churchpresenter.sharedui.composables.FocusLostBanner
+import org.churchpresenter.sharedui.composables.FocusLostRescueState
+import org.churchpresenter.sharedui.composables.SearchKeyboardBanner
+import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_cross_references_count
 import org.churchpresenter.strings.generated.resources.bible_cross_references_popover_title
+import org.churchpresenter.strings.generated.resources.bible_empty_body
+import org.churchpresenter.strings.generated.resources.bible_empty_open_settings
+import org.churchpresenter.strings.generated.resources.bible_empty_title
+import org.churchpresenter.strings.generated.resources.bible_no_match_body
+import org.churchpresenter.strings.generated.resources.bible_no_match_body_book
+import org.churchpresenter.strings.generated.resources.bible_no_match_body_exact
+import org.churchpresenter.strings.generated.resources.bible_no_match_clear
+import org.churchpresenter.strings.generated.resources.bible_no_match_inside_words
+import org.churchpresenter.strings.generated.resources.bible_no_match_title
+import org.churchpresenter.strings.generated.resources.bible_no_match_title_book
 import org.churchpresenter.strings.generated.resources.bible_smart_search_hint
 import org.churchpresenter.strings.generated.resources.chapter
 import org.churchpresenter.strings.generated.resources.contains_phrase
@@ -50,15 +56,9 @@ import org.churchpresenter.strings.generated.resources.current_book
 import org.churchpresenter.strings.generated.resources.entire_bible
 import org.churchpresenter.strings.generated.resources.exact_match
 import org.churchpresenter.strings.generated.resources.tab_focus_lost
-import org.churchpresenter.sharedui.composables.FocusLostBanner
-import org.churchpresenter.sharedui.composables.SearchKeyboardBanner
-import org.churchpresenter.settings.moveBibleTranslation
-import org.churchpresenter.settings.swapBibleTranslations
 import org.churchpresenter.stt.STTManager
 import org.jetbrains.compose.resources.stringResource
-import androidx.compose.foundation.layout.ColumnScope
-import org.churchpresenter.sharedui.composables.FocusLostRescueState
-import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** The tab's body under its key handler: the search row, detections, and the browser or a notice. */
 @Composable

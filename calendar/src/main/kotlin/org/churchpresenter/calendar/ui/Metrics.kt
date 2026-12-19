@@ -1,6 +1,5 @@
 package org.churchpresenter.calendar.ui
 
-import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.text.TextStyle
@@ -8,6 +7,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 
 /**
  * The window's metrics and type, taken from the design it was drawn from.

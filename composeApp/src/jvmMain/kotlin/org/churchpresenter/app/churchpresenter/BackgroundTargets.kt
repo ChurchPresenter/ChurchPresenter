@@ -1,19 +1,11 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.surface.AlertDialog
 import org.churchpresenter.hosanna.composables.text.Text
-import androidx.compose.runtime.Immutable
-import org.churchpresenter.strings.generated.resources.background_default
-import org.churchpresenter.strings.generated.resources.bible
-import org.churchpresenter.strings.generated.resources.cancel
-import org.churchpresenter.strings.generated.resources.set_as_background
-import org.churchpresenter.strings.generated.resources.set_as_background_all_outputs
-import org.churchpresenter.strings.generated.resources.set_as_background_confirm
-import org.churchpresenter.strings.generated.resources.set_as_background_set
-import org.churchpresenter.strings.generated.resources.songs
-import androidx.compose.runtime.Composable
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BLANK_OUTPUT_PROFILE_ID
 import org.churchpresenter.settings.BackgroundContent
@@ -23,10 +15,18 @@ import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.withBackgroundSet
 import org.churchpresenter.sharedui.composables.BackgroundTarget
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.background_default
+import org.churchpresenter.strings.generated.resources.bible
 import org.churchpresenter.strings.generated.resources.browser_source_output_label
+import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.ndi_output_numbered
 import org.churchpresenter.strings.generated.resources.omt_output_numbered
 import org.churchpresenter.strings.generated.resources.screen_number
+import org.churchpresenter.strings.generated.resources.set_as_background
+import org.churchpresenter.strings.generated.resources.set_as_background_all_outputs
+import org.churchpresenter.strings.generated.resources.set_as_background_confirm
+import org.churchpresenter.strings.generated.resources.set_as_background_set
+import org.churchpresenter.strings.generated.resources.songs
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 

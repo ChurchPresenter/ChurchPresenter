@@ -15,8 +15,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.awt.image.BufferedImage
 import org.churchpresenter.diagnostics.Log
+import java.awt.image.BufferedImage
 
 /**
  * How long without a frame it takes to decide a source has stopped sending rather than paused.

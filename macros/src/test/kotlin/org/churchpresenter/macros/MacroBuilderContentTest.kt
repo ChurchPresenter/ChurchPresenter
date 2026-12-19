@@ -24,15 +24,13 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performMouseInput
-import org.churchpresenter.strings.generated.resources.macro_builder_untitled
-import org.churchpresenter.strings.generated.resources.macro_builder_drag_step
-import androidx.compose.ui.test.rightClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.test.rightClick
 import androidx.compose.ui.test.runDesktopComposeUiTest
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.test.withKeyDown
@@ -50,6 +48,7 @@ import org.churchpresenter.strings.generated.resources.apply
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.macro_builder_copy_link
 import org.churchpresenter.strings.generated.resources.macro_builder_delete
+import org.churchpresenter.strings.generated.resources.macro_builder_drag_step
 import org.churchpresenter.strings.generated.resources.macro_builder_duplicate
 import org.churchpresenter.strings.generated.resources.macro_builder_empty
 import org.churchpresenter.strings.generated.resources.macro_builder_list_title
@@ -65,6 +64,7 @@ import org.churchpresenter.strings.generated.resources.macro_builder_run_from_sc
 import org.churchpresenter.strings.generated.resources.macro_builder_summary
 import org.churchpresenter.strings.generated.resources.macro_builder_test
 import org.churchpresenter.strings.generated.resources.macro_builder_title
+import org.churchpresenter.strings.generated.resources.macro_builder_untitled
 import org.churchpresenter.strings.generated.resources.ok
 import kotlin.test.Test
 import kotlin.test.assertEquals

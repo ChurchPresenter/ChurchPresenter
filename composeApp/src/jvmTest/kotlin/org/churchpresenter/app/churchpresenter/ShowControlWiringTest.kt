@@ -1,24 +1,24 @@
 package org.churchpresenter.app.churchpresenter
 
-import kotlin.test.assertTrue
 import org.churchpresenter.core.models.companion.CompanionSurfacePlacement
 import org.churchpresenter.core.models.companion.CompanionSurfaceSlot
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.liveoutput.clearFromOperator
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.AtemSettings
 import org.churchpresenter.settings.ClearGroup
 import org.churchpresenter.settings.Macro
 import org.churchpresenter.settings.MessageTemplate
 import org.churchpresenter.settings.PropDefinition
-import org.churchpresenter.showcontrol.ActionRunner
-import org.churchpresenter.showcontrol.MediaCommand
-import org.churchpresenter.liveoutput.clearFromOperator
-import org.churchpresenter.liveoutput.PresenterManager
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.showcontrol.Action
+import org.churchpresenter.showcontrol.ActionRunner
+import org.churchpresenter.showcontrol.MediaCommand
 import java.nio.file.Files
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 /** A row's actions reaching the air with it, and the lower-third presets the editor offers. */
 class ShowControlWiringTest {

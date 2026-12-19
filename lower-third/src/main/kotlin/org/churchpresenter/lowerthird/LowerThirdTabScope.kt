@@ -1,36 +1,36 @@
 package org.churchpresenter.lowerthird
 
-import org.churchpresenter.hosanna.composables.feedback.Tooltip as KitTooltip
-import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.sharedui.utils.FallbackOutputSize
-import org.churchpresenter.sharedui.utils.PreviewOutput
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import org.churchpresenter.atem.AtemState
-import org.churchpresenter.strings.generated.resources.cancel
-import kotlinx.coroutines.delay
+import androidx.compose.ui.unit.Density
+import io.github.alexzhirkevich.compottie.LottieComposition
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.lowerthird.render.LottieRenderCache
+import org.churchpresenter.atem.AtemState
 import org.churchpresenter.atem.AtemUploadStatus
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.lowerthird.render.LottieRenderCache
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.sharedui.utils.FallbackOutputSize
+import org.churchpresenter.sharedui.utils.PreviewOutput
+import org.churchpresenter.strings.generated.resources.cancel
 import java.io.File
-import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.Stable
-import androidx.compose.runtime.State
-import androidx.compose.ui.unit.Density
-import kotlinx.coroutines.CoroutineScope
-import io.github.alexzhirkevich.compottie.LottieComposition
+import org.churchpresenter.hosanna.composables.feedback.Tooltip as KitTooltip
 
 /** The state the Lower Third tab remembers for as long as it is composed. */
 @Stable

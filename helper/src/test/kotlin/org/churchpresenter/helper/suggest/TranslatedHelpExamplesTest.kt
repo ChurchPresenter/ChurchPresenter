@@ -1,11 +1,11 @@
 package org.churchpresenter.helper.suggest
 
 import org.churchpresenter.helper.action.HelperAction
+import org.churchpresenter.helper.intent.Resolution
 import org.churchpresenter.helper.intent.ResolveContext
+import org.churchpresenter.helper.intent.RuleIntentResolver
 import org.churchpresenter.helper.intent.glossary.Glossaries
 import org.churchpresenter.helper.intent.normalize
-import org.churchpresenter.helper.intent.Resolution
-import org.churchpresenter.helper.intent.RuleIntentResolver
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 import kotlin.test.Test

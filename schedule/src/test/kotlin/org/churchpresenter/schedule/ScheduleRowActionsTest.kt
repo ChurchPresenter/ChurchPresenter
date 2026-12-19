@@ -3,9 +3,9 @@ package org.churchpresenter.schedule
 import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.schedule.TimerModes
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.showcontrol.MediaCommand
-import org.churchpresenter.sharedui.models.Presenting
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest

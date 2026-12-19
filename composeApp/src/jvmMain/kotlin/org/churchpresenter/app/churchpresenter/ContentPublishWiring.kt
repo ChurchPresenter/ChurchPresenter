@@ -1,12 +1,12 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.songs.selectSection
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import org.churchpresenter.sharedui.composables.FontPreviewText
+import org.churchpresenter.songs.selectSection
 import java.io.File
 
 /**

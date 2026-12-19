@@ -1,8 +1,8 @@
 package org.churchpresenter.presenter
 
-import org.churchpresenter.core.models.songs.SectionTranslation
 import androidx.compose.ui.graphics.Color
 import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.core.models.songs.SectionTranslation
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.languageDisplayOrder
 import org.churchpresenter.settings.songLanguageSelection

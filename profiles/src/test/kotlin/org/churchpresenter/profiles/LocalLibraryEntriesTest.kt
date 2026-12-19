@@ -1,8 +1,8 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.profiles.generated.resources.Res
 import kotlinx.coroutines.runBlocking
 import org.churchpresenter.media.data.StockMediaClient
+import org.churchpresenter.profiles.generated.resources.Res
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest

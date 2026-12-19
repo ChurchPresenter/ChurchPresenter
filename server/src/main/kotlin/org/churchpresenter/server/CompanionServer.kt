@@ -6,6 +6,7 @@ import io.ktor.http.HttpMethod
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.Application
 import io.ktor.server.application.install
+import io.ktor.server.application.pluginOrNull
 import io.ktor.server.engine.EmbeddedServer
 import io.ktor.server.engine.connector
 import io.ktor.server.engine.embeddedServer
@@ -16,17 +17,12 @@ import io.ktor.server.plugins.cors.routing.CORS
 import io.ktor.server.plugins.partialcontent.PartialContent
 import io.ktor.server.plugins.statuspages.StatusPages
 import io.ktor.server.response.respondText
-import io.ktor.server.application.pluginOrNull
 import io.ktor.server.routing.RoutingNode
 import io.ktor.server.routing.RoutingRoot
 import io.ktor.server.routing.get
 import io.ktor.server.routing.getAllRoutes
 import io.ktor.server.routing.routing
 import io.ktor.server.websocket.WebSockets
-import java.io.File
-import java.io.IOException
-import java.net.ServerSocket
-import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -43,19 +39,23 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import org.churchpresenter.bible.Bible
-import org.churchpresenter.qa.QAManager
 import org.churchpresenter.core.models.qa.Question
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.diagnostics.CrashReporter
-import org.churchpresenter.settings.MessageTemplate
-import org.churchpresenter.settings.WallCommand
+import org.churchpresenter.qa.QAManager
+import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.ClearGroup
 import org.churchpresenter.settings.Macro
+import org.churchpresenter.settings.MessageTemplate
 import org.churchpresenter.settings.PropDefinition
-import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.SERVER_PORTS
+import org.churchpresenter.settings.WallCommand
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.signage.hub.SignageHub
+import java.io.File
+import java.io.IOException
+import java.net.ServerSocket
+import java.util.concurrent.ConcurrentHashMap
 
 private const val PORT_SCAN_RANGE = 40
 

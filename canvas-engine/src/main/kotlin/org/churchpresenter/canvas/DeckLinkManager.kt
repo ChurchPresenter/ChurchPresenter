@@ -1,25 +1,25 @@
 package org.churchpresenter.canvas
 
-import org.churchpresenter.core.models.io.LatestWriteQueue
-import org.churchpresenter.core.models.scene.Scene
-import org.churchpresenter.core.models.scene.SceneSource
-import org.churchpresenter.sharedui.utils.addGuardedShutdownHook
-import org.churchpresenter.sharedui.utils.UsageEvent
-import org.churchpresenter.sharedui.utils.UsageEvents
-import org.churchpresenter.sharedui.composables.mode
-import org.churchpresenter.app.churchpresenter.composables.DeckLinkManager as DeckLinkJni
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import org.churchpresenter.canvas.DeckLinkManager.AudioFrame
 import org.churchpresenter.canvas.DeckLinkManager.DeckLinkDevice
 import org.churchpresenter.canvas.DeckLinkManager.DeviceStatus
 import org.churchpresenter.canvas.DeckLinkManager.InputMode
 import org.churchpresenter.canvas.DeckLinkManager.OutputInfo
 import org.churchpresenter.canvas.DeckLinkManager.VideoConnection
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import org.churchpresenter.core.models.io.LatestWriteQueue
+import org.churchpresenter.core.models.scene.Scene
+import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.diagnostics.Log
+import org.churchpresenter.sharedui.composables.mode
+import org.churchpresenter.sharedui.utils.UsageEvent
+import org.churchpresenter.sharedui.utils.UsageEvents
+import org.churchpresenter.sharedui.utils.addGuardedShutdownHook
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
+import org.churchpresenter.app.churchpresenter.composables.DeckLinkManager as DeckLinkJni
 
 /** How many black frames an output is sent before it closes, and how long the card is given to show them. */
 private const val BLACK_FRAMES = 3

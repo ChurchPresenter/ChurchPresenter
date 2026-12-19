@@ -1,11 +1,11 @@
 package org.churchpresenter.sharedui.utils
 
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.createFontFamilyResolver
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.songs.LyricSection

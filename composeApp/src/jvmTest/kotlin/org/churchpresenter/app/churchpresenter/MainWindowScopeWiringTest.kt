@@ -20,11 +20,11 @@ import org.churchpresenter.controlin.Trigger
 import org.churchpresenter.controlin.TriggerKinds
 import org.churchpresenter.liveoutput.clearFromOperator
 import org.churchpresenter.schedule.ActionChoices
+import org.churchpresenter.server.CalendarSyncService
 import org.churchpresenter.server.DrawingFrame
 import org.churchpresenter.server.PendingDrawingRequest
 import org.churchpresenter.server.PendingPlannerConnect
 import org.churchpresenter.server.RemoteEventType
-import org.churchpresenter.server.CalendarSyncService
 import org.churchpresenter.server.TunnelStatus
 import org.churchpresenter.settings.CalendarSyncSettings
 import org.churchpresenter.sharedui.models.Presenting

@@ -1,27 +1,27 @@
 package org.churchpresenter.presenter
 
-import androidx.compose.ui.unit.Dp
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.core.models.songs.SectionTranslation
+import org.churchpresenter.core.models.songs.shownNumber
+import org.churchpresenter.settings.sideBySideLanguageGap
+import org.churchpresenter.settings.stackedLanguageGap
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.utils.bilingualGrid
 import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
 import org.churchpresenter.sharedui.utils.calculateAutoFitForAllSections
 import org.churchpresenter.sharedui.utils.spacingEm
 import org.churchpresenter.sharedui.utils.voicedDisplayText
 import org.churchpresenter.songchords.SecondVoice
-import org.churchpresenter.core.models.songs.LyricSection
-import org.churchpresenter.core.models.songs.SectionTranslation
-import org.churchpresenter.settings.sideBySideLanguageGap
-import org.churchpresenter.settings.stackedLanguageGap
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.settings.utils.bilingualGrid
-import androidx.compose.ui.text.TextMeasurer
-import org.churchpresenter.core.models.songs.shownNumber
 
 /*
  * The song's auto-fit: the largest lyric size at which every slide (or, slide by slide, the one on

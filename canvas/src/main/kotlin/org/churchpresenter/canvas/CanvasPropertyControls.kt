@@ -7,20 +7,19 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.field.ColorField
 import org.churchpresenter.hosanna.composables.field.NumberField
-import org.churchpresenter.hosanna.composables.model.ColorFieldLabels
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.composables.cpTryParseHex
 import org.churchpresenter.hosanna.composables.field.UnitField
+import org.churchpresenter.hosanna.composables.model.ColorFieldLabels
 import org.churchpresenter.hosanna.composables.model.NumberFieldActions
 import org.churchpresenter.hosanna.composables.model.NumberRange
 import org.churchpresenter.hosanna.composables.selection.Slider
 import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.cpTryParseHex
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.canvas_opacity
 import org.churchpresenter.strings.generated.resources.color_field_invalid
@@ -30,6 +29,7 @@ import org.churchpresenter.strings.generated.resources.none
 import org.churchpresenter.strings.generated.resources.theme
 import org.churchpresenter.strings.generated.resources.timer_step_decrease
 import org.churchpresenter.strings.generated.resources.timer_step_increase
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 

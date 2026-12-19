@@ -1,11 +1,11 @@
 package org.churchpresenter.sharedui.utils
 
 import androidx.compose.ui.input.key.Key
-import org.churchpresenter.settings.KeyboardShortcutSettings
+import org.churchpresenter.app.churchpresenter.utils.keyDown
 import org.churchpresenter.core.models.shortcuts.KeyChord
+import org.churchpresenter.settings.KeyboardShortcutSettings
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.models.ShortcutScope
-import org.churchpresenter.app.churchpresenter.utils.keyDown
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

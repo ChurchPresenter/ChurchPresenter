@@ -9,25 +9,24 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Videocam
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.no_video_selected
 import org.churchpresenter.strings.generated.resources.video_files_filter
-import kotlinx.coroutines.launch
-import org.churchpresenter.sharedui.filechooser.FileChooser
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
-
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
-import org.churchpresenter.theme.AppTheme
 
 @Composable
 fun FileVideoPicker(

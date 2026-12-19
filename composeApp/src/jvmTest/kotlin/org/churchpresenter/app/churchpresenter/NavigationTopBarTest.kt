@@ -10,6 +10,7 @@ import io.mockk.mockk
 import io.mockk.slot
 import org.churchpresenter.sharedui.language.Language
 import org.churchpresenter.theme.ThemeMode
+import java.awt.event.KeyEvent
 import javax.swing.JCheckBoxMenuItem
 import javax.swing.JMenu
 import javax.swing.JMenuBar
@@ -20,7 +21,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import java.awt.event.KeyEvent
 
 private fun navigationTopBar(
     theme: (ThemeMode) -> Unit = {},

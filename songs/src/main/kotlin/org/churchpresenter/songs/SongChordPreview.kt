@@ -1,15 +1,5 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.hosanna.composables.interaction.linkClick
-import org.churchpresenter.hosanna.composables.interaction.iconClick
-import org.churchpresenter.presenter.ChordLine
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.composables.SongSectionKind
-import org.churchpresenter.sharedui.composables.sectionKindOf
-import org.churchpresenter.sharedui.composables.SectionLabelRow
-import org.churchpresenter.sharedui.composables.SettingsScrollbar
-import org.churchpresenter.sharedui.composables.ZoneLabel
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -27,12 +17,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -41,33 +30,44 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.iconClick
+import org.churchpresenter.hosanna.composables.interaction.linkClick
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_add
+import org.churchpresenter.icons.generated.resources.ic_arrow_down
+import org.churchpresenter.icons.generated.resources.ic_arrow_up
+import org.churchpresenter.icons.generated.resources.ic_remove
+import org.churchpresenter.presenter.ChordLine
+import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
+import org.churchpresenter.sharedui.composables.SectionLabelRow
+import org.churchpresenter.sharedui.composables.SettingsScrollbar
+import org.churchpresenter.sharedui.composables.SongSectionKind
+import org.churchpresenter.sharedui.composables.ZoneLabel
+import org.churchpresenter.sharedui.composables.sectionKindOf
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.songchords.ChordSegment
+import org.churchpresenter.songchords.ChordTransposer
+import org.churchpresenter.songchords.SecondVoice
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.preview
+import org.churchpresenter.strings.generated.resources.song_chords_in
 import org.churchpresenter.strings.generated.resources.song_chords_used
 import org.churchpresenter.strings.generated.resources.song_insert_chord
+import org.churchpresenter.strings.generated.resources.song_key_down
+import org.churchpresenter.strings.generated.resources.song_key_up
+import org.churchpresenter.strings.generated.resources.song_transpose
 import org.churchpresenter.strings.generated.resources.song_transpose_down
 import org.churchpresenter.strings.generated.resources.song_transpose_reset
 import org.churchpresenter.strings.generated.resources.song_transpose_up
-import org.churchpresenter.songchords.ChordSegment
-import org.churchpresenter.songchords.ChordTransposer
-import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.DrawableResource
-import org.churchpresenter.strings.generated.resources.song_transpose
-import org.churchpresenter.strings.generated.resources.song_key_up
-import org.churchpresenter.strings.generated.resources.song_key_down
-import org.churchpresenter.strings.generated.resources.song_chords_in
-import org.churchpresenter.icons.generated.resources.ic_remove
-import org.churchpresenter.icons.generated.resources.ic_arrow_up
-import org.churchpresenter.icons.generated.resources.ic_arrow_down
-import org.churchpresenter.icons.generated.resources.ic_add
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
-import org.churchpresenter.songchords.SecondVoice
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /**
  * A section of the song as the preview draws it: a label, and its lines already split into runs.

@@ -1,9 +1,9 @@
 package org.churchpresenter.bibletab
 
+import kotlinx.coroutines.Dispatchers
 import org.churchpresenter.bible.SpbFixture
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
-import kotlinx.coroutines.Dispatchers
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest

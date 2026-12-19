@@ -6,13 +6,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.presentation.AnimationType
-import org.churchpresenter.sharedui.testing.showsContainingText
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputScaleMode
+import org.churchpresenter.sharedui.testing.showsContainingText
 import org.churchpresenter.sharedui.utils.withPictureScaleEverywhere
 import org.churchpresenter.slides.FakeSlidesOutput
 import org.churchpresenter.slides.viewmodel.PicturesViewModel

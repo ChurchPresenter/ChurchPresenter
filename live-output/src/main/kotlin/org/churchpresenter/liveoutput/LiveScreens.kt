@@ -2,12 +2,12 @@ package org.churchpresenter.liveoutput
 
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
+import org.churchpresenter.core.models.dictionary.StrongsEntry
 import org.churchpresenter.core.models.qa.Question
 import org.churchpresenter.core.models.scene.Scene
-import org.churchpresenter.core.models.dictionary.StrongsEntry
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.sharedui.utils.UsageEvents
-import org.churchpresenter.sharedui.models.Presenting
 
 /**
  * The rest of what an output can show, each a few fields of its own: the Canvas scene, the Q&A

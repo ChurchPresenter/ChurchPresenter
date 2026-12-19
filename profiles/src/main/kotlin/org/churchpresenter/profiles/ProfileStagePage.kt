@@ -1,11 +1,6 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -14,16 +9,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.profile_layout
-import org.churchpresenter.strings.generated.resources.profile_group_what_goes_where
-import org.churchpresenter.strings.generated.resources.profile_stage_arrangement
-import org.churchpresenter.strings.generated.resources.profile_stage_zones
-import org.churchpresenter.strings.generated.resources.stage_monitor_bible_all_translations
-import org.churchpresenter.strings.generated.resources.stage_monitor_layout_stranded
-import org.churchpresenter.strings.generated.resources.stage_monitor_metronome_position
-import org.churchpresenter.strings.generated.resources.stage_monitor_size_hint
-import org.churchpresenter.strings.generated.resources.stage_monitor_size_reset
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.MetronomePosition
 import org.churchpresenter.settings.StageMonitorContentType
@@ -42,8 +30,20 @@ import org.churchpresenter.settings.withZoneHeight
 import org.churchpresenter.settings.withZoneWidth
 import org.churchpresenter.settings.zoneHeightPercent
 import org.churchpresenter.settings.zoneWidthPercent
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.profile_group_what_goes_where
+import org.churchpresenter.strings.generated.resources.profile_layout
+import org.churchpresenter.strings.generated.resources.profile_stage_arrangement
+import org.churchpresenter.strings.generated.resources.profile_stage_zones
+import org.churchpresenter.strings.generated.resources.stage_monitor_bible_all_translations
+import org.churchpresenter.strings.generated.resources.stage_monitor_layout_stranded
+import org.churchpresenter.strings.generated.resources.stage_monitor_metronome_position
+import org.churchpresenter.strings.generated.resources.stage_monitor_size_hint
+import org.churchpresenter.strings.generated.resources.stage_monitor_size_reset
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /** Where the stage monitor's settings live on a profile. */
 internal const val STAGE_PATH = "stageMonitorSettings"

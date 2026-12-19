@@ -12,9 +12,9 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import org.churchpresenter.atem.FakeAtemSwitcher
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import org.churchpresenter.atem.FakeAtemSwitcher
 
 /**
  * The connection card: the four boxes that say where the ATEM is and what to render for it, plus the

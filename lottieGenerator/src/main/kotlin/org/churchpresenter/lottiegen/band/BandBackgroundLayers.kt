@@ -42,10 +42,10 @@ import org.churchpresenter.lottiegen.lottie.hexToLottie
 import org.churchpresenter.lottiegen.lottie.jsonArrayOf
 import org.churchpresenter.lottiegen.lottie.makeFill
 import org.churchpresenter.lottiegen.lottie.makeGradientFill
+import org.churchpresenter.lottiegen.lottie.makeGradientFillStops
 import org.churchpresenter.lottiegen.lottie.makeGroup
 import org.churchpresenter.lottiegen.lottie.makeRect
 import org.churchpresenter.lottiegen.lottie.makeStroke
-import org.churchpresenter.lottiegen.lottie.makeGradientFillStops
 
 /**
  * The band itself, one layer per piece so any piece can be a picture: the style's decorations in

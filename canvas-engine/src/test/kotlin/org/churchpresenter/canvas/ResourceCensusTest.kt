@@ -1,12 +1,12 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.diagnostics.CrashReportSweep
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.diagnostics.CrashReportSweep
 
 /**
  * The high-water marks of the native resources the app holds on someone else's behalf.

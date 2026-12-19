@@ -1,10 +1,10 @@
 package org.churchpresenter.songlibrary.ui
 
+import org.churchpresenter.core.models.songs.SongItem
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
-import org.churchpresenter.core.models.songs.SongItem
 
 /**
  * The request a row's Edit button hands to whoever is hosting the window.

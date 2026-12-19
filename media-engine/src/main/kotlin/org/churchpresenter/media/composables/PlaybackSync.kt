@@ -1,17 +1,17 @@
 package org.churchpresenter.media.composables
 
-import java.util.concurrent.Executors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlin.coroutines.resume
 import org.churchpresenter.media.viewmodel.MediaViewModel
 import uk.co.caprica.vlcj.player.base.MediaPlayer
 import java.io.File
+import java.util.concurrent.Executors
 import javax.swing.SwingUtilities
+import kotlin.coroutines.resume
 
 /** What VLC is asked to open: a file that exists by its absolute path, anything else as given. */
 internal fun mediaResourceLocator(url: String): String = try {

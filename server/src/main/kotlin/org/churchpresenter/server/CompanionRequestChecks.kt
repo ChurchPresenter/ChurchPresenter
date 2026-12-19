@@ -3,9 +3,9 @@ package org.churchpresenter.server
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.ApplicationCall
 import io.ktor.server.response.respond
-import java.security.MessageDigest
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.utils.Constants
+import java.security.MessageDigest
 
 /*
  * The checks a request passes before a route acts on it: a blocked device, the API key, and the

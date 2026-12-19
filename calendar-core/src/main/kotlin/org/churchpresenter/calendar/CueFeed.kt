@@ -1,11 +1,11 @@
 package org.churchpresenter.calendar
 
-import java.time.LocalTime
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import java.time.LocalTime
 
 /**
  * One row that went off on its own — a cue, or a row that starts by itself — and when.

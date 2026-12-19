@@ -1,8 +1,9 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.bible.BibleSearch
-import org.churchpresenter.bible.BibleLoadError
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -14,24 +15,23 @@ import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.WindowPlacement
+import kotlinx.coroutines.CoroutineScope
+import org.churchpresenter.bible.BibleLoadError
+import org.churchpresenter.bible.BibleSearch
+import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.composables.SearchFieldFocus
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.sharedui.utils.ShortcutMap
 import org.churchpresenter.strings.generated.resources.book
 import org.churchpresenter.strings.generated.resources.chapter
 import org.churchpresenter.strings.generated.resources.verse
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.bible.SelectedVerse
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.stt.STTManager
-import androidx.compose.runtime.MutableState
-import org.churchpresenter.sharedui.composables.SearchFieldFocus
-import androidx.compose.runtime.Stable
-import androidx.compose.runtime.State
-import androidx.compose.ui.unit.Density
-import kotlinx.coroutines.CoroutineScope
-import org.churchpresenter.sharedui.utils.ShortcutMap
 
 /**
  * Everything the Bible tab's pieces read, for one composition: its parameters, the view model's

@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,15 +19,16 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.lottiegen.band.ui.BandControlPanel
 import org.churchpresenter.lottiegen.band.ui.BandPreviewPanel
 import org.churchpresenter.lottiegen.ui.LottieGenTheme
 import org.churchpresenter.lottiegen.ui.ProvideLottieGenPalette
-import org.churchpresenter.lottiegen.ui.paletteFrom
 import org.churchpresenter.lottiegen.ui.Tokens
+import org.churchpresenter.lottiegen.ui.paletteFrom
+import org.churchpresenter.theme.AppTheme
 import java.awt.Cursor
 import java.io.File
-import org.churchpresenter.theme.AppTheme
 
 /** A font picker a host lends the generator: the current family, where a pick goes, and the field's modifier. */
 typealias BandFontPicker = @Composable (value: String, onValueChange: (String) -> Unit, modifier: Modifier) -> Unit

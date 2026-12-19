@@ -1,10 +1,5 @@
 package org.churchpresenter.macros
 
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
@@ -21,8 +16,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Edit
-import org.churchpresenter.hosanna.composables.surface.LocalContentColor
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
@@ -32,6 +25,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.surface.LocalContentColor
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.schedule.actionDetail
 import org.churchpresenter.schedule.kind
 import org.churchpresenter.settings.Macro
@@ -40,6 +40,7 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.action_unknown
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.macros_deck_ask
+import org.churchpresenter.strings.generated.resources.macros_deck_continue
 import org.churchpresenter.strings.generated.resources.macros_deck_empty
 import org.churchpresenter.strings.generated.resources.macros_deck_hint
 import org.churchpresenter.strings.generated.resources.macros_deck_idle
@@ -50,12 +51,11 @@ import org.churchpresenter.strings.generated.resources.macros_deck_running
 import org.churchpresenter.strings.generated.resources.macros_deck_step
 import org.churchpresenter.strings.generated.resources.macros_deck_stop
 import org.churchpresenter.strings.generated.resources.macros_deck_waiting
-import org.churchpresenter.strings.generated.resources.macros_deck_continue
 import org.churchpresenter.strings.generated.resources.macros_run
-import org.churchpresenter.theme.top
-import org.churchpresenter.theme.elevationPalette
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.top
+import org.jetbrains.compose.resources.stringResource
 
 /** A macro run going on: which macro, the step it is on (from 0) and how many it has. */
 data class MacroRunStatus(val macroId: String, val step: Int, val steps: Int) {

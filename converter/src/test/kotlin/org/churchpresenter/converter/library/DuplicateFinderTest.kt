@@ -3,7 +3,6 @@ package org.churchpresenter.converter.library
 import org.churchpresenter.converter.song.MarkdownToSongConverter
 import org.churchpresenter.converter.song.ParsedSong
 import org.churchpresenter.converter.song.SongSection
-
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest

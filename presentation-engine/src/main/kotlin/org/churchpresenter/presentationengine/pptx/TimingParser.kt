@@ -2,6 +2,7 @@ package org.churchpresenter.presentationengine.pptx
 
 import org.apache.poi.xslf.usermodel.XSLFSlide
 import org.apache.xmlbeans.XmlObject
+import org.churchpresenter.presentationengine.timeline.PresetCatalog
 import org.openxmlformats.schemas.presentationml.x2006.main.CTTLAnimateBehavior
 import org.openxmlformats.schemas.presentationml.x2006.main.CTTLAnimateEffectBehavior
 import org.openxmlformats.schemas.presentationml.x2006.main.CTTLAnimateMotionBehavior
@@ -17,7 +18,6 @@ import org.openxmlformats.schemas.presentationml.x2006.main.CTTLTimeNodeParallel
 import org.openxmlformats.schemas.presentationml.x2006.main.CTTLTimeNodeSequence
 import org.openxmlformats.schemas.presentationml.x2006.main.CTTLTimeTargetElement
 import org.openxmlformats.schemas.presentationml.x2006.main.CTTimeNodeList
-import org.churchpresenter.presentationengine.timeline.PresetCatalog
 
 /**
  * Parses a slide's `<p:timing>` tree into [TimeNode]s, preserving document order (which encodes

@@ -2,37 +2,37 @@
 
 package org.churchpresenter.lowerthird
 
-import androidx.compose.ui.test.onNodeWithText
-import org.churchpresenter.settings.StreamingSettings
-import org.churchpresenter.atem.AtemUploadStatus
-import androidx.compose.ui.test.performMouseInput
-import org.churchpresenter.sharedui.testing.showsContainingText
-import org.churchpresenter.settings.AppSettings
-import androidx.compose.ui.test.v2.runComposeUiTest
-import org.churchpresenter.settings.WindowLayoutSettings
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.geometry.Offset
-import org.churchpresenter.sharedui.utils.OutputSize
-import org.churchpresenter.sharedui.utils.PreviewOutput
-import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.getBoundsInRoot
-import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.onAllNodesWithContentDescription
-import androidx.compose.ui.test.performClick
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.WindowState
+import org.churchpresenter.atem.AtemUploadStatus
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.StreamingSettings
+import org.churchpresenter.settings.WindowLayoutSettings
+import org.churchpresenter.sharedui.testing.renderedText
+import org.churchpresenter.sharedui.testing.showsContainingText
+import org.churchpresenter.sharedui.testing.showsExactly
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.sharedui.utils.OutputSize
+import org.churchpresenter.sharedui.utils.PreviewOutput
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.sharedui.testing.renderedText
-import org.churchpresenter.sharedui.testing.showsExactly
 
 /** 3 frames at 30fps = 100ms — fast enough to play through to completion inside a test. */
 private const val QUICK_LOTTIE = """{"v":"5.7.4","fr":30,"ip":0,"op":3,"w":1920,"h":1080,"layers":[]}"""

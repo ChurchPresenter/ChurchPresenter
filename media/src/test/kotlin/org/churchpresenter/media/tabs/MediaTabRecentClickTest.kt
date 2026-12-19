@@ -4,9 +4,9 @@ package org.churchpresenter.media.tabs
 
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.media.FakeMediaOutput
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test

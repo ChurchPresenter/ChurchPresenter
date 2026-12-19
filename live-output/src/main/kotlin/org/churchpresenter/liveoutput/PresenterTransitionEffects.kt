@@ -1,27 +1,27 @@
 package org.churchpresenter.liveoutput
 
-import org.churchpresenter.settings.AnnouncementsSettings
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.graphics.ImageBitmap
 import kotlinx.coroutines.delay
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.settings.operatorSongSettings
-import org.churchpresenter.settings.operatorBibleSettings
-import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.presenter.BibleBandClock
 import org.churchpresenter.presenter.BibleBandPhase
 import org.churchpresenter.presenter.BibleLottieTemplate
+import org.churchpresenter.presenter.rememberBibleLottieTemplate
+import org.churchpresenter.settings.AnnouncementsSettings
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.operatorBibleSettings
+import org.churchpresenter.settings.operatorSongSettings
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.utils.ANNOUNCEMENT_FADE_MS
-import org.churchpresenter.presenter.rememberBibleLottieTemplate
 /**
  * The cross-fades and slide transitions that move selected content to displayed content: the fade
  * on clear, and the per-type animations for verses, lyrics, pictures, slides and announcements.

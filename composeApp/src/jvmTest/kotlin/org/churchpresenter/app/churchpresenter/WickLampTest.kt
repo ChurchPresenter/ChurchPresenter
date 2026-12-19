@@ -5,10 +5,10 @@ package org.churchpresenter.app.churchpresenter
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
@@ -20,11 +20,11 @@ import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.cancel
 import org.churchpresenter.helper.suggest.SuggestionIds
 import org.churchpresenter.settings.HelperSettings
+import org.churchpresenter.settings.SettingsManager
 import org.churchpresenter.sharedui.models.Presenting
-import java.util.concurrent.Executor
 import java.io.File
 import java.nio.file.Files
-import org.churchpresenter.settings.SettingsManager
+import java.util.concurrent.Executor
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals

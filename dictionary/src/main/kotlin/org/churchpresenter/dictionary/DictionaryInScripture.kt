@@ -1,11 +1,5 @@
 package org.churchpresenter.dictionary
 
-import org.churchpresenter.hosanna.composables.interaction.linkClick
-import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
-import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.model.ChipSize
-import org.churchpresenter.hosanna.composables.chip.FilterChip
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
@@ -18,13 +12,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -36,7 +25,22 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.core.models.dictionary.StrongsEntry
+import org.churchpresenter.dictionary.data.InterlinearVerse
+import org.churchpresenter.dictionary.data.InterlinearWord
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.interaction.linkClick
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ChipSize
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.chapter
 import org.churchpresenter.strings.generated.resources.dictionary_filter_all
 import org.churchpresenter.strings.generated.resources.dictionary_go_to_verse
 import org.churchpresenter.strings.generated.resources.dictionary_in_scripture_count
@@ -44,13 +48,9 @@ import org.churchpresenter.strings.generated.resources.dictionary_in_scripture_h
 import org.churchpresenter.strings.generated.resources.dictionary_in_scripture_loading
 import org.churchpresenter.strings.generated.resources.dictionary_in_scripture_none
 import org.churchpresenter.strings.generated.resources.dictionary_in_scripture_show_more
-import org.churchpresenter.strings.generated.resources.chapter
 import org.churchpresenter.strings.generated.resources.verse
-import org.churchpresenter.dictionary.data.InterlinearVerse
-import org.churchpresenter.dictionary.data.InterlinearWord
-import org.churchpresenter.core.models.dictionary.StrongsEntry
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 private const val DEFINITION_PREVIEW_CHARS = 200
 

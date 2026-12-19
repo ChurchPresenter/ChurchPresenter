@@ -13,9 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.theme.keyboardFocusRing
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,12 +28,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.hoverTint
+import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.sunken
 import kotlin.math.roundToInt
-import org.churchpresenter.theme.AppTheme
 
 private const val CHECKERBOARD_COLOR = 0xFFCCCCCC
 private const val CHECKER_CELLS = 4

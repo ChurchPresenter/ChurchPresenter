@@ -1,10 +1,10 @@
 package org.churchpresenter.settings
 
-import org.churchpresenter.controlin.ControlSettings
 import kotlinx.serialization.Serializable
+import org.churchpresenter.controlin.ControlSettings
+import org.churchpresenter.core.models.songs.SongTuning
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.utils.UpdateCheckInterval
-import org.churchpresenter.core.models.songs.SongTuning
 
 @Serializable
 data class AppSettings(

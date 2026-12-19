@@ -12,11 +12,11 @@ import org.churchpresenter.dialogs.CUSTOMIZE_THEME_DIALOG_WIDTH
 import org.churchpresenter.dialogs.CustomizeThemeContent
 import org.churchpresenter.dialogs.ThemeCustomizationChoice
 import org.churchpresenter.settings.CustomThemeColors
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.theme.ChurchPresenterTheme
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * The Customize Theme window, opened from View → Customize Theme…, in both themes.

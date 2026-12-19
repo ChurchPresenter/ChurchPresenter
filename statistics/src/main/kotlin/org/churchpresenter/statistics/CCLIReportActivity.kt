@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,11 +22,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import org.churchpresenter.theme.top
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -42,16 +39,19 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.ccli_activity_title
 import org.churchpresenter.strings.generated.resources.ccli_legend_bible
-import org.churchpresenter.strings.generated.resources.obs_mode_songs
 import org.churchpresenter.strings.generated.resources.ccli_no_data
 import org.churchpresenter.strings.generated.resources.ccli_stat_bible_verses
 import org.churchpresenter.strings.generated.resources.ccli_stat_busiest
 import org.churchpresenter.strings.generated.resources.ccli_stat_songs_presented
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.obs_mode_songs
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.top
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun ActivityContent(activity: List<ActivityPoint>) {

@@ -1,12 +1,12 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.sharedui.testing.FakeCommandRunner
+import org.churchpresenter.sharedui.utils.CommandResult
+import org.churchpresenter.sharedui.utils.CommandRunner
+import org.churchpresenter.sharedui.utils.FfmpegBinary
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.utils.FfmpegBinary
-import org.churchpresenter.sharedui.utils.CommandResult
-import org.churchpresenter.sharedui.utils.CommandRunner
-import org.churchpresenter.sharedui.testing.FakeCommandRunner
 
 /**
  * How the camera and window listings *drive* the tools whose output

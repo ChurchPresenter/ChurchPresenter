@@ -1,10 +1,11 @@
 package org.churchpresenter.schedule
 
-import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.sharedui.models.Presenting
 import java.io.File
 import java.nio.file.Files
-import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -12,7 +13,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.core.models.schedule.RowTiming
 
 /**
  * The schedule is the spine of a service: every item the operator will present, in order, with

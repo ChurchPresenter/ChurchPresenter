@@ -1,13 +1,13 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.presenter.withElementStyle
-import org.churchpresenter.presenter.elementStyle
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import org.churchpresenter.presenter.SongElementStyle
 import org.churchpresenter.presenter.SongStyleElement
 import org.churchpresenter.presenter.SongStyleTarget
 import org.churchpresenter.presenter.defaultSongElementStyle
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import org.churchpresenter.presenter.elementStyle
+import org.churchpresenter.presenter.withElementStyle
 import org.churchpresenter.settings.SongSettings
 
 /**

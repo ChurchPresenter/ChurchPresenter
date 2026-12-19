@@ -12,19 +12,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.sharedui.composables.SegmentedButton
+import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.preview_background_actual
 import org.churchpresenter.strings.generated.resources.preview_background_checker
-import org.churchpresenter.strings.generated.resources.profile_value_off
 import org.churchpresenter.strings.generated.resources.preview_sample_long
 import org.churchpresenter.strings.generated.resources.preview_sample_medium
 import org.churchpresenter.strings.generated.resources.preview_sample_short
 import org.churchpresenter.strings.generated.resources.profile_preview_caption
-import org.churchpresenter.sharedui.composables.SegmentedButton
-import org.churchpresenter.sharedui.composables.SegmentedButtonItem
-import org.churchpresenter.settings.OutputProfile
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.profile_value_off
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 private val MODE_SEGMENT_WIDTH = 64.dp
 private val SAMPLE_SEGMENT_WIDTH = 66.dp

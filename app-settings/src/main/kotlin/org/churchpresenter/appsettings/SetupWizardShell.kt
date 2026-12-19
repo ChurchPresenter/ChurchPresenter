@@ -1,6 +1,5 @@
 package org.churchpresenter.appsettings
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -16,34 +15,35 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.setup_wizard_next
-import org.churchpresenter.strings.generated.resources.setup_wizard_skip
-import org.churchpresenter.strings.generated.resources.setup_step_count
-import org.churchpresenter.strings.generated.resources.setup_wizard_back
-import org.churchpresenter.strings.generated.resources.setup_wizard_step
-import org.churchpresenter.strings.generated.resources.setup_wizard_title
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.setup_step_count
+import org.churchpresenter.strings.generated.resources.setup_wizard_back
+import org.churchpresenter.strings.generated.resources.setup_wizard_next
+import org.churchpresenter.strings.generated.resources.setup_wizard_skip
+import org.churchpresenter.strings.generated.resources.setup_wizard_step
+import org.churchpresenter.strings.generated.resources.setup_wizard_title
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
+import org.jetbrains.compose.resources.stringResource
 
 /*
  * The wizard's chrome: the left step rail and the right panel's header and footer.

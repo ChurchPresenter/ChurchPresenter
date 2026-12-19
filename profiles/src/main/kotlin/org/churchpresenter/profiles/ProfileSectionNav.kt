@@ -1,10 +1,6 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
-import org.churchpresenter.strings.generated.resources.search_clear
-import org.churchpresenter.hosanna.composables.field.SearchField as HosannaSearchField
 import androidx.compose.foundation.background
-import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,8 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,13 +22,19 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.sharedui.composables.SettingsScrollbar
+import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_nav_no_matches
 import org.churchpresenter.strings.generated.resources.profile_search_settings
-import org.churchpresenter.sharedui.composables.SettingsScrollbar
-import org.churchpresenter.settings.OutputProfile
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.search_clear
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.field.SearchField as HosannaSearchField
 
 /** The section list is this wide: the longest page name and a count beside it. */
 private val SECTION_NAV_WIDTH = 200.dp

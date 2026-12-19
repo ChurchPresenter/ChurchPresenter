@@ -4,26 +4,26 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.churchpresenter.core.models.songs.SongFileName
+import org.churchpresenter.core.models.songs.SongFileParser
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.planningcenter.PcoItemType
+import org.churchpresenter.planningcenter.PlanningCenterClient
+import org.churchpresenter.planningcenter.PlanningCenterLyricsFormatter
+import org.churchpresenter.settings.SettingsManager
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.planning_center_error_not_connected
 import org.churchpresenter.strings.generated.resources.planning_center_error_plan_items
 import org.churchpresenter.strings.generated.resources.planning_center_error_plans
 import org.churchpresenter.strings.generated.resources.planning_center_error_service_types
 import org.churchpresenter.strings.generated.resources.planning_center_error_session_expired
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import org.churchpresenter.planningcenter.PcoItemType
-import org.churchpresenter.planningcenter.PlanningCenterClient
-import org.churchpresenter.planningcenter.PlanningCenterLyricsFormatter
-import org.churchpresenter.settings.SettingsManager
-import org.churchpresenter.core.models.songs.SongFileName
-import org.churchpresenter.core.models.songs.SongFileParser
-import org.churchpresenter.core.models.songs.SongItem
-import java.io.File
 import org.jetbrains.compose.resources.StringResource
+import java.io.File
 
 private const val TOKEN_REFRESH_MARGIN_MS = 60_000
 

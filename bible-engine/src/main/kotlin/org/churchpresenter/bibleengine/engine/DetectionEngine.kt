@@ -1,5 +1,6 @@
 package org.churchpresenter.bibleengine.engine
 
+import kotlinx.serialization.Serializable
 import org.churchpresenter.bibleengine.Config
 import org.churchpresenter.bibleengine.bible.BibleIndex
 import org.churchpresenter.bibleengine.bible.EngineTranslation
@@ -8,7 +9,6 @@ import org.churchpresenter.bibleengine.detection.ReferenceWatcher
 import org.churchpresenter.bibleengine.detection.ReverseLookup
 import org.churchpresenter.bibleengine.version.VersionCorpus
 import org.churchpresenter.bibleengine.version.VersionDetector
-import kotlinx.serialization.Serializable
 
 @Serializable
 data class ScriptureReference(

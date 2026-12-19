@@ -1,10 +1,10 @@
 package org.churchpresenter.slides.viewmodel
 
+import kotlinx.coroutines.runBlocking
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.slides.solidImage
 import org.churchpresenter.slides.tempDir
 import java.awt.Color
-import kotlinx.coroutines.runBlocking
 import java.io.File
 import kotlin.test.AfterTest
 import kotlin.test.Test

@@ -10,9 +10,9 @@ import org.churchpresenter.lottiegen.band.BibleLottieGenViewModel
 import org.churchpresenter.lottiegen.ui.LottiePreviewProbe
 import java.io.File
 import java.nio.file.Files
+import kotlin.math.abs
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
-import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertTrue
 

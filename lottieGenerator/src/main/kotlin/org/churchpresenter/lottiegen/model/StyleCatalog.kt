@@ -1,8 +1,8 @@
 package org.churchpresenter.lottiegen.model
 
-import org.churchpresenter.lottiegen.ui.EditorStrings
 import org.churchpresenter.lottiegen.spec.RegistryEntry
 import org.churchpresenter.lottiegen.spec.StyleRegistry
+import org.churchpresenter.lottiegen.ui.EditorStrings
 import org.churchpresenter.lottiegen.ui.Strings
 import java.util.MissingResourceException
 

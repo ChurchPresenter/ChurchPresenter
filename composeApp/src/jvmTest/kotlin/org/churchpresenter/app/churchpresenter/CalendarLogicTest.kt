@@ -1,9 +1,9 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.server.CalendarEnrollDecision
-import org.churchpresenter.server.RemoteAccess
 import org.churchpresenter.core.models.schedule.PictureSoundtrack
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.server.CalendarEnrollDecision
+import org.churchpresenter.server.RemoteAccess
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

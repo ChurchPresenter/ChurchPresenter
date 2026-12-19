@@ -1,7 +1,6 @@
 package org.churchpresenter.converter.song
 
 import org.churchpresenter.converter.library.TextUtils
-
 import java.io.File
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files

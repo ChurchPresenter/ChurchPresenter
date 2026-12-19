@@ -6,8 +6,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.v2.runComposeUiTest
-import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.core.models.shortcuts.KeyChord
+import org.churchpresenter.sharedui.models.ShortcutAction
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

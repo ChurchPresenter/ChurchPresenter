@@ -2,10 +2,10 @@
 
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.diagnostics.CrashReportSweep
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import org.churchpresenter.diagnostics.CrashReportSweep
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleTranslationSettings
 import kotlin.test.AfterTest

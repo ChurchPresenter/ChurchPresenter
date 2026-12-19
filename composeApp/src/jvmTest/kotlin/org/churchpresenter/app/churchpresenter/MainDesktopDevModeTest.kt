@@ -2,10 +2,10 @@
 
 package org.churchpresenter.app.churchpresenter
 
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsEnabled
@@ -14,14 +14,10 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
-import org.churchpresenter.dialogs.clearGroupItemTag
-import org.churchpresenter.dialogs.clearLayerItemTag
 import org.churchpresenter.companionsurface.CompanionSatelliteViewModel
 import org.churchpresenter.core.models.shortcuts.KeyChord
+import org.churchpresenter.dialogs.clearGroupItemTag
+import org.churchpresenter.dialogs.clearLayerItemTag
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.liveoutput.clearMessage
 import org.churchpresenter.liveoutput.messageOnAir
@@ -39,6 +35,10 @@ import org.churchpresenter.settings.PropDefinition
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.showcontrol.Action
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 /**
  * The dev mode only features on the root: the sidebar's box, preview mode and Take, and the macro

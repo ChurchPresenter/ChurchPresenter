@@ -11,9 +11,6 @@ import org.churchpresenter.sharedui.guide.SettingsPage
 import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.sharedui.models.labelRes
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.show_qr_code
-import org.churchpresenter.strings.generated.resources.helper_hint_server_qr
-import org.churchpresenter.strings.generated.resources.helper_hint_server_enable
 import org.churchpresenter.strings.generated.resources.enable_server
 import org.churchpresenter.strings.generated.resources.helper_hint_background
 import org.churchpresenter.strings.generated.resources.helper_hint_clear
@@ -21,11 +18,14 @@ import org.churchpresenter.strings.generated.resources.helper_hint_live_preview
 import org.churchpresenter.strings.generated.resources.helper_hint_new_song
 import org.churchpresenter.strings.generated.resources.helper_hint_projection_page
 import org.churchpresenter.strings.generated.resources.helper_hint_schedule
+import org.churchpresenter.strings.generated.resources.helper_hint_server_enable
 import org.churchpresenter.strings.generated.resources.helper_hint_server_page
+import org.churchpresenter.strings.generated.resources.helper_hint_server_qr
 import org.churchpresenter.strings.generated.resources.helper_hint_settings
 import org.churchpresenter.strings.generated.resources.helper_hint_tab
 import org.churchpresenter.strings.generated.resources.helper_hint_take
 import org.churchpresenter.strings.generated.resources.helper_hint_toggle_outputs
+import org.churchpresenter.strings.generated.resources.show_qr_code
 import org.jetbrains.compose.resources.StringResource
 
 /**

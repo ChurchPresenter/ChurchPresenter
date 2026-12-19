@@ -2,10 +2,10 @@ package org.churchpresenter.profiles
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import kotlin.math.roundToInt
 import org.churchpresenter.sharedui.composables.HexColorField
 import org.churchpresenter.sharedui.composables.cpColorToHex
 import org.churchpresenter.sharedui.composables.cpTryParseHex
+import kotlin.math.roundToInt
 
 /**
  * A color whose opacity is stored apart from it, edited in one kit color field with its opacity

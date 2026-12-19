@@ -1,28 +1,28 @@
 package org.churchpresenter.app.churchpresenter
 
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.Modifier
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.serverui.RemoteClientManager
-import org.churchpresenter.serverui.permissionsFor
-import org.churchpresenter.server.DevicePermission
-import org.churchpresenter.server.RemoteActivityNotification
-import org.churchpresenter.server.RemoteEvent
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.theme.ThemeCustomization
-import org.churchpresenter.server.CalendarInvite
-import org.churchpresenter.server.CalendarSyncService
+import androidx.compose.ui.awt.ComposeWindow
+import androidx.compose.ui.window.FrameWindowScope
 import org.churchpresenter.calendar.CalendarHost
 import org.churchpresenter.calendar.ServiceAutoLoader
 import org.churchpresenter.calendar.fireCue
-import java.io.File
-import androidx.compose.runtime.Stable
-import androidx.compose.ui.awt.ComposeWindow
-import androidx.compose.ui.window.FrameWindowScope
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.server.CalendarInvite
+import org.churchpresenter.server.CalendarSyncService
+import org.churchpresenter.server.DevicePermission
+import org.churchpresenter.server.RemoteActivityNotification
+import org.churchpresenter.server.RemoteEvent
 import org.churchpresenter.server.TunnelStatus
+import org.churchpresenter.serverui.RemoteClientManager
+import org.churchpresenter.serverui.permissionsFor
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.theme.ThemeCustomization
+import java.io.File
 
 /**
  * The main window's own state: the queue of remote requests waiting for the operator, which

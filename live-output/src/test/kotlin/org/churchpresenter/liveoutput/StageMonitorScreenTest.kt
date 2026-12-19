@@ -2,8 +2,6 @@
 
 package org.churchpresenter.liveoutput
 
-import org.churchpresenter.settings.textBoxKey
-import org.churchpresenter.settings.TextBox
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -16,27 +14,32 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.core.models.dictionary.StrongsEntry
+import org.churchpresenter.core.models.qa.Question
+import org.churchpresenter.core.models.scene.Scene
+import org.churchpresenter.core.models.scene.SceneSource
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.media.viewmodel.LocalMediaViewModel
+import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.settings.DictionarySettings
 import org.churchpresenter.settings.MetronomePosition
 import org.churchpresenter.settings.QASettings
 import org.churchpresenter.settings.StageMonitorContentType
 import org.churchpresenter.settings.StageMonitorSettings
-import org.churchpresenter.settings.StageMonitorZone
 import org.churchpresenter.settings.StageMonitorStyleZone
+import org.churchpresenter.settings.StageMonitorZone
 import org.churchpresenter.settings.StageMonitorZoneStyle
-import org.churchpresenter.core.models.songs.LyricSection
-import org.churchpresenter.songchords.ChordTransposer
-import org.churchpresenter.core.models.qa.Question
-import org.churchpresenter.core.models.scene.Scene
-import org.churchpresenter.core.models.scene.SceneSource
-import org.churchpresenter.core.models.bible.SelectedVerse
-import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.settings.TextBox
+import org.churchpresenter.settings.textBoxKey
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.media.viewmodel.LocalMediaViewModel
-import org.churchpresenter.media.viewmodel.MediaViewModel
+import org.churchpresenter.settings.withZoneHeight
+import org.churchpresenter.settings.withZoneWidth
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.songchords.ChordTransposer
 import java.awt.image.BufferedImage
 import java.io.File
 import javax.imageio.ImageIO
@@ -44,9 +47,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import androidx.compose.ui.test.onNodeWithText
-import org.churchpresenter.settings.withZoneWidth
-import org.churchpresenter.settings.withZoneHeight
 
 /**
  * What the platform sees on the stage monitor.

@@ -1,13 +1,5 @@
 package org.churchpresenter.serverui
 
-import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.field.NumberField
-import org.churchpresenter.hosanna.composables.model.NumberFieldActions
-import org.churchpresenter.hosanna.composables.model.NumberRange
-import org.churchpresenter.strings.generated.resources.timer_step_decrease
-import org.churchpresenter.strings.generated.resources.timer_step_increase
-import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,6 +31,15 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
+import org.churchpresenter.hosanna.composables.model.NumberFieldActions
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.server.CalendarSyncService
 import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.server.ServerAddress
@@ -60,8 +61,6 @@ import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.allow_file_upload
-import org.churchpresenter.strings.generated.resources.open_tab_on_deck_upload
-import org.churchpresenter.strings.generated.resources.open_tab_on_deck_upload_description
 import org.churchpresenter.strings.generated.resources.allow_file_upload_description
 import org.churchpresenter.strings.generated.resources.api_key_hint
 import org.churchpresenter.strings.generated.resources.api_key_label
@@ -75,6 +74,8 @@ import org.churchpresenter.strings.generated.resources.max_media_upload_descript
 import org.churchpresenter.strings.generated.resources.max_media_upload_label
 import org.churchpresenter.strings.generated.resources.max_media_upload_minutes
 import org.churchpresenter.strings.generated.resources.max_media_upload_under_minute
+import org.churchpresenter.strings.generated.resources.open_tab_on_deck_upload
+import org.churchpresenter.strings.generated.resources.open_tab_on_deck_upload_description
 import org.churchpresenter.strings.generated.resources.server_description
 import org.churchpresenter.strings.generated.resources.server_host_hint
 import org.churchpresenter.strings.generated.resources.server_host_label
@@ -87,13 +88,12 @@ import org.churchpresenter.strings.generated.resources.server_stopped
 import org.churchpresenter.strings.generated.resources.server_url_interface
 import org.churchpresenter.strings.generated.resources.server_url_label
 import org.churchpresenter.strings.generated.resources.server_url_next_address
+import org.churchpresenter.strings.generated.resources.timer_step_decrease
+import org.churchpresenter.strings.generated.resources.timer_step_increase
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 import java.util.UUID
 import kotlin.math.roundToInt
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.theme.AppTheme
 
 @Composable
 fun ServerSettingsTab(

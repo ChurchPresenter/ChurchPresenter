@@ -7,10 +7,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.v2.runComposeUiTest
-import java.util.concurrent.CopyOnWriteArrayList
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 import org.churchpresenter.controlin.ControlHub
 import org.churchpresenter.controlin.ControlOutput
 import org.churchpresenter.controlin.ControlPorts
@@ -25,6 +21,10 @@ import org.churchpresenter.liveoutput.clearLayer
 import org.churchpresenter.liveoutput.showLowerThird
 import org.churchpresenter.liveshow.Layer
 import org.churchpresenter.sharedui.models.Presenting
+import java.util.concurrent.CopyOnWriteArrayList
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 /** The MIDI/OSC effects: ports follow the settings, and going live, clearing and Take are sent out. */
 class ControlInEffectsTest {

@@ -1,8 +1,8 @@
 package org.churchpresenter.liveoutput
 
 import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.models.Presenting
 
 /** Whether going live with [mode] should also raise the output windows — clearing must not. */

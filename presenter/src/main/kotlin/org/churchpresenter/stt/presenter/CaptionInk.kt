@@ -6,9 +6,9 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.em
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.core.models.stt.HighlightedWord
 import org.churchpresenter.settings.CaptionReading
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 
 /** What a side's caption is painted with: its colour, the words to highlight, and its word spacing. */
 internal class CaptionInk(val baseColor: Color, val highlights: List<HighlightedWord>, val spaceTrackingEm: Float?)

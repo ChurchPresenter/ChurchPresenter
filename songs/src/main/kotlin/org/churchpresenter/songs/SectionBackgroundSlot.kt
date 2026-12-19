@@ -1,14 +1,14 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.sharedui.utils.isHeaderLine
-import org.churchpresenter.sharedui.utils.sectionLabelOf
-import org.churchpresenter.sharedui.utils.songBackgroundDirectiveOf
 import org.churchpresenter.core.models.songs.SONG_BACKGROUND_PREFIX
 import org.churchpresenter.core.models.songs.SONG_LOWER_THIRD_BACKGROUND_PREFIX
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.songBackgroundFields
 import org.churchpresenter.core.models.songs.songBackgroundFrom
 import org.churchpresenter.core.models.songs.songBackgroundKeys
+import org.churchpresenter.sharedui.utils.isHeaderLine
+import org.churchpresenter.sharedui.utils.sectionLabelOf
+import org.churchpresenter.sharedui.utils.songBackgroundDirectiveOf
 
 /**
  * One authored section of a lyric, as the background panel addresses it.

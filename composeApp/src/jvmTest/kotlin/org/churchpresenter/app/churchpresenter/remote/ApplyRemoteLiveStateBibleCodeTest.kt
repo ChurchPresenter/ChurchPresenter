@@ -1,14 +1,14 @@
 package org.churchpresenter.app.churchpresenter.remote
 
-import org.churchpresenter.server.LiveStateDto
 import kotlinx.coroutines.runBlocking
 import org.churchpresenter.app.churchpresenter.TestSingletons
 import org.churchpresenter.bible.Bible
 import org.churchpresenter.bible.SpbFixture
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.server.InstanceLinkViewModel
+import org.churchpresenter.server.LiveStateDto
 import org.churchpresenter.settings.BibleSyncMode
 import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.server.InstanceLinkViewModel
-import org.churchpresenter.liveoutput.PresenterManager
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest

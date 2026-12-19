@@ -1,7 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.hosanna.composables.text.LocalTextStyle
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -9,7 +8,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
@@ -21,6 +19,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.text.TextBackdrop
+import org.churchpresenter.hosanna.composables.text.LocalTextStyle
+import org.churchpresenter.hosanna.composables.text.Text
 
 /**
  * The two things a `Text` needs to carry a [TextBackdrop]: a modifier that paints it, and the

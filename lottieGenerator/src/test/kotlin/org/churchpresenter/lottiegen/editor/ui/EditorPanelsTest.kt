@@ -3,9 +3,9 @@
 package org.churchpresenter.lottiegen.editor.ui
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -39,6 +39,8 @@ import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.choose
 import org.churchpresenter.lottiegen.ui.click
 import org.churchpresenter.lottiegen.ui.clickDescription
+import org.churchpresenter.lottiegen.ui.components.FakePickers
+import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
 import org.churchpresenter.lottiegen.ui.hasNode
 import org.churchpresenter.lottiegen.ui.node
 import org.churchpresenter.lottiegen.ui.pick
@@ -46,8 +48,6 @@ import org.churchpresenter.lottiegen.ui.showDark
 import org.churchpresenter.lottiegen.ui.tapBelow
 import org.churchpresenter.lottiegen.ui.type
 import org.churchpresenter.lottiegen.ui.typeLast
-import org.churchpresenter.lottiegen.ui.components.FakePickers
-import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
 import java.awt.image.BufferedImage
 import java.io.File
 import java.nio.file.Files

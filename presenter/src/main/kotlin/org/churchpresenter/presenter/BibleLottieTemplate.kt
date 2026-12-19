@@ -17,10 +17,10 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.longOrNull
-import java.io.File
-import java.io.IOException
 import org.churchpresenter.lottiegen.lottie.LottieTextShaping
 import org.churchpresenter.lottiegen.lottie.TextShaping
+import java.io.File
+import java.io.IOException
 
 /** A named span of a template's timeline, in frames. */
 data class LottieSegment(val startFrame: Float, val durationFrames: Float) {

@@ -1,14 +1,13 @@
 package org.churchpresenter.converter.song
 
 import org.churchpresenter.converter.library.TextUtils
-
 import org.w3c.dom.Element
 import org.w3c.dom.Node
+import org.xml.sax.InputSource
 import java.io.File
 import java.io.StringReader
 import java.nio.charset.Charset
 import javax.xml.parsers.DocumentBuilderFactory
-import org.xml.sax.InputSource
 
 data class FreeWorshipSection(val label: String, val text: String)
 

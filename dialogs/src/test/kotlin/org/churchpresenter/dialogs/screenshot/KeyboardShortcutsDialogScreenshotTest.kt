@@ -7,8 +7,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onNodeWithTag
@@ -18,22 +18,22 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runSkikoComposeUiTest
 import androidx.compose.ui.unit.Density
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.KeyboardShortcutSettings
+import org.churchpresenter.core.models.shortcuts.KeyChord
 import org.churchpresenter.dialogs.KeyboardShortcutsDialogContent
 import org.churchpresenter.dialogs.SHORTCUT_CONFLICTS_FILTER_TAG
 import org.churchpresenter.dialogs.SHORTCUT_PRESS_MODE_TAG
 import org.churchpresenter.dialogs.SHORTCUT_PRESS_PANEL_TAG
 import org.churchpresenter.dialogs.shortcutCategoryTag
 import org.churchpresenter.dialogs.shortcutChipTag
-import org.churchpresenter.core.models.shortcuts.KeyChord
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.KeyboardShortcutSettings
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.models.ShortcutScope
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.theme.ChurchPresenterTheme
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * The Keyboard Shortcuts dialog (Help → Keyboard Shortcuts, F1), in both themes.

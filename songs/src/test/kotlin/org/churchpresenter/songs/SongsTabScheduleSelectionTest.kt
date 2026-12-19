@@ -2,17 +2,17 @@
 
 package org.churchpresenter.songs
 
-import org.churchpresenter.core.models.songs.SongItem
 import androidx.compose.runtime.mutableStateOf
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.sharedui.models.Presenting
-import kotlin.test.assertTrue
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 /**
  * Clicking a song in the schedule, and what the Songs tab does about it.

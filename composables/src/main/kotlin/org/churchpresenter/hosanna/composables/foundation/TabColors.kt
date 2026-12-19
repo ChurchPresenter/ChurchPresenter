@@ -2,8 +2,8 @@ package org.churchpresenter.hosanna.composables.foundation
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
-import org.churchpresenter.theme.ThemeColors
 import org.churchpresenter.theme.StateAlpha
+import org.churchpresenter.theme.ThemeColors
 
 @Immutable
 internal data class TabColors(

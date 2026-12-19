@@ -3,8 +3,8 @@ package org.churchpresenter.songs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.util.IdentityHashMap
 import org.churchpresenter.core.models.songs.SongItem
+import java.util.IdentityHashMap
 
 internal fun SongsViewModel.fetchRemoteDetailIfNeeded(index: Int) {
     val fetchLyrics = remoteFetchLyrics ?: return

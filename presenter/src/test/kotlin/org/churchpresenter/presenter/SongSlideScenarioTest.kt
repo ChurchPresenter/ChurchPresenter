@@ -10,14 +10,14 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.songs.SectionTranslation
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.core.models.songs.SongTuning
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.SongCreditStyle
 import org.churchpresenter.settings.SongLayoutExtras
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.SongTitleSlideNumber
 import org.churchpresenter.settings.TextBox
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.core.models.songs.SongTuning
 import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test
 import kotlin.test.assertTrue

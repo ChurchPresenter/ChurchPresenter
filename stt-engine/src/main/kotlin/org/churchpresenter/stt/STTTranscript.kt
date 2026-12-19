@@ -1,20 +1,20 @@
 package org.churchpresenter.stt
 
-import org.churchpresenter.sharedui.utils.SttClock
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import org.churchpresenter.core.models.stt.HighlightedWord
+import org.churchpresenter.core.models.stt.STTSegment
+import org.churchpresenter.sharedui.utils.SttClock
 import org.json.JSONArray
 import org.json.JSONObject
 import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
-import org.churchpresenter.core.models.stt.STTSegment
-import org.churchpresenter.core.models.stt.HighlightedWord
 
 private const val HTTP_OK = 200
 private const val DEFAULT_HIGHLIGHT_COLOR = "#ffff00"

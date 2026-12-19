@@ -13,6 +13,7 @@ import org.churchpresenter.app.churchpresenter.TestSingletons
 import org.churchpresenter.schedule.ScheduleTab
 import org.churchpresenter.schedule.ScheduleViewModel
 import org.churchpresenter.schedule.seedEveryItemType
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
 import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
 import org.churchpresenter.sharedui.screenshot.THEMES
 import org.churchpresenter.sharedui.screenshot.captureTo
@@ -20,7 +21,6 @@ import org.churchpresenter.theme.ChurchPresenterTheme
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 class AppPreviewScheduleScreenshotTest {
 

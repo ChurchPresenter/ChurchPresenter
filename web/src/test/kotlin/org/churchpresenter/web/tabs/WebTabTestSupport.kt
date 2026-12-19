@@ -2,12 +2,13 @@
 
 package org.churchpresenter.web.tabs
 
-import org.churchpresenter.web.offscreen.OffscreenPage
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsNodeInteraction
@@ -15,15 +16,14 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.Dp
-import org.churchpresenter.settings.AppSettings
+import org.cef.browser.CefBrowser
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.theme.ChurchPresenterTheme
 import org.churchpresenter.theme.ThemeMode
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.graphics.ImageBitmap
-import org.cef.browser.CefBrowser
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.web.WebOutput
+import org.churchpresenter.web.offscreen.OffscreenPage
 
 /**
  * A [WebOutput] that only remembers what it is told, standing in for the app's `PresenterManager`.

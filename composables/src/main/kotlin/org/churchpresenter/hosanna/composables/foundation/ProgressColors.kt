@@ -2,8 +2,8 @@ package org.churchpresenter.hosanna.composables.foundation
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
-import org.churchpresenter.theme.ThemeColors
 import org.churchpresenter.hosanna.composables.model.ProgressStatus
+import org.churchpresenter.theme.ThemeColors
 
 @Immutable
 internal data class ProgressColors(

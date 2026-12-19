@@ -1,8 +1,8 @@
 package org.churchpresenter.app.churchpresenter
 
 import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.QuickBackground
 import org.churchpresenter.settings.BackgroundSettings
+import org.churchpresenter.settings.QuickBackground
 
 /**
  * Whether a slide announced by the primary is one that can actually be fetched.

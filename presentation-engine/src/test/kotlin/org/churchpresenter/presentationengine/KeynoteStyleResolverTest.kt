@@ -4,7 +4,6 @@ import org.churchpresenter.presentationengine.Fixtures.ProtoWriter
 import org.churchpresenter.presentationengine.keynote.IwaMessage
 import org.churchpresenter.presentationengine.keynote.KeynoteStyleResolver
 import org.churchpresenter.presentationengine.keynote.KeynoteTextBoxStyle
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import org.churchpresenter.presentationengine.keynote.KnPadding
 import org.churchpresenter.presentationengine.keynote.ObjectIndex
 import java.awt.Color
@@ -15,6 +14,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 class KeynoteStyleResolverTest {
 

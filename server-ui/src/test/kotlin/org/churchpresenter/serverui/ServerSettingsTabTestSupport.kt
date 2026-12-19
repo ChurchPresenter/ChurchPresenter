@@ -2,8 +2,6 @@
 
 package org.churchpresenter.serverui
 
-import org.churchpresenter.profiles.awaitFolderScan
-import org.churchpresenter.profiles.awaitLowerThirdRows
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,17 +24,19 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
-import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runComposeUiTest
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.ServerSettings
+import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.profiles.awaitFolderScan
+import org.churchpresenter.profiles.awaitLowerThirdRows
 import org.churchpresenter.server.CalendarSyncService
 import org.churchpresenter.server.CompanionServer
-import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.server.InstanceLinkLogSide
 import org.churchpresenter.server.InstanceLinkLogger
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.ServerSettings
 import java.io.File
 import java.net.ServerSocket
 import java.nio.file.Files

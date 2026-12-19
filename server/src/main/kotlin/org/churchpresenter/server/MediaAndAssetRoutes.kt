@@ -15,10 +15,6 @@ import io.ktor.server.routing.Route
 import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import io.ktor.utils.io.writeFully
-import java.io.File
-import java.io.FileNotFoundException
-import java.io.IOException
-import java.util.Base64
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
@@ -26,6 +22,10 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.HeicDecoder
+import java.io.File
+import java.io.FileNotFoundException
+import java.io.IOException
+import java.util.Base64
 
 /** nginx's convention for a request the client abandoned before its response finished. */
 private const val STATUS_CLIENT_CLOSED_REQUEST = 499

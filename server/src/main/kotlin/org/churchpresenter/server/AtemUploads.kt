@@ -1,6 +1,5 @@
 package org.churchpresenter.server
 
-import org.churchpresenter.lowerthird.render.LottieRenderCache
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.ApplicationCall
@@ -18,6 +17,7 @@ import org.churchpresenter.atem.AtemKey
 import org.churchpresenter.atem.AtemUploadStatus
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.diagnostics.Log
+import org.churchpresenter.lowerthird.render.LottieRenderCache
 import org.churchpresenter.settings.AtemSettings
 import java.io.IOException
 

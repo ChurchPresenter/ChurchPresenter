@@ -1,15 +1,12 @@
 package org.churchpresenter.sharedui.composables
 
-import androidx.compose.foundation.shape.CornerSize
-import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.theme.AppTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -21,10 +18,13 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.core.models.text.TextBackdrop
-import org.churchpresenter.theme.components.ControlTooltip
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.TypeSizes
+import org.churchpresenter.theme.components.ControlTooltip
 
 /** A stored `#RRGGBB` at a stored 0-100 opacity, as the renderers read the same pair. */
 internal fun String.backdropColor(opacity: Int): Color =

@@ -1,20 +1,6 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.runtime.Composable
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.media_subtitle_settings_hint
-import org.churchpresenter.strings.generated.resources.percent_suffix
-import org.churchpresenter.strings.generated.resources.profile_group_qr
-import org.churchpresenter.strings.generated.resources.profile_box_item_qr_message
-import org.churchpresenter.strings.generated.resources.profile_box_item_question
-import org.churchpresenter.strings.generated.resources.profile_box_item_subtitle
-import org.churchpresenter.strings.generated.resources.profile_box_opacity
-import org.churchpresenter.strings.generated.resources.profile_caption_lines
-import org.churchpresenter.strings.generated.resources.profile_group_position
-import org.churchpresenter.strings.generated.resources.profile_group_text
-import org.churchpresenter.strings.generated.resources.profile_line_spacing
-import org.churchpresenter.strings.generated.resources.profile_qr_background
-import org.churchpresenter.strings.generated.resources.profile_qr_foreground
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.MediaSettings
 import org.churchpresenter.settings.QASettings
@@ -23,6 +9,20 @@ import org.churchpresenter.settings.QA_QR_MESSAGE_BOX
 import org.churchpresenter.settings.QA_QUESTION_BOX
 import org.churchpresenter.settings.SUBTITLE_BOX
 import org.churchpresenter.settings.TextBox
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.media_subtitle_settings_hint
+import org.churchpresenter.strings.generated.resources.percent_suffix
+import org.churchpresenter.strings.generated.resources.profile_box_item_qr_message
+import org.churchpresenter.strings.generated.resources.profile_box_item_question
+import org.churchpresenter.strings.generated.resources.profile_box_item_subtitle
+import org.churchpresenter.strings.generated.resources.profile_box_opacity
+import org.churchpresenter.strings.generated.resources.profile_caption_lines
+import org.churchpresenter.strings.generated.resources.profile_group_position
+import org.churchpresenter.strings.generated.resources.profile_group_qr
+import org.churchpresenter.strings.generated.resources.profile_group_text
+import org.churchpresenter.strings.generated.resources.profile_line_spacing
+import org.churchpresenter.strings.generated.resources.profile_qr_background
+import org.churchpresenter.strings.generated.resources.profile_qr_foreground
 import org.jetbrains.compose.resources.stringResource
 
 private const val MEDIA = "mediaSettings"

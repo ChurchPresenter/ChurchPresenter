@@ -27,7 +27,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import org.churchpresenter.hosanna.composables.defaults.FieldDefaults
 import org.churchpresenter.hosanna.composables.foundation.FieldState
-import org.churchpresenter.theme.asOverline
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 import org.churchpresenter.hosanna.composables.foundation.fieldColors
 import org.churchpresenter.hosanna.composables.foundation.fieldState
 import org.churchpresenter.hosanna.composables.foundation.focusRing
@@ -35,8 +35,8 @@ import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.asOverline
 import org.jetbrains.compose.resources.painterResource
-import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 
 /**
  * The closed field of a dropdown whose panel the caller draws itself, such as a font picker or a list that

@@ -7,8 +7,8 @@ import org.churchpresenter.helper.HelperText
 import org.churchpresenter.helper.action.GuideStep
 import org.churchpresenter.helper.action.GuideTour
 import org.churchpresenter.helper.action.HelperAction
-import org.churchpresenter.helper.intent.ResolveContext
 import org.churchpresenter.helper.intent.Resolution
+import org.churchpresenter.helper.intent.ResolveContext
 import org.churchpresenter.helper.intent.RuleIntentResolver
 import org.churchpresenter.helper.intent.semantic.CatalogEntry
 import org.churchpresenter.helper.intent.semantic.CatalogTarget

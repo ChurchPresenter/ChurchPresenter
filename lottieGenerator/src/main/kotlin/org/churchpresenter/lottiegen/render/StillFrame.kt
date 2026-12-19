@@ -1,6 +1,5 @@
 package org.churchpresenter.lottiegen.render
 
-import org.churchpresenter.lottiegen.lottie.LottieTextShaping
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.SideEffect
@@ -16,9 +15,10 @@ import androidx.compose.ui.unit.Density
 import io.github.alexzhirkevich.compottie.LottieCompositionSpec
 import io.github.alexzhirkevich.compottie.rememberLottieComposition
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.swing.Swing
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.swing.Swing
 import kotlinx.coroutines.withContext
+import org.churchpresenter.lottiegen.lottie.LottieTextShaping
 
 /**
  * One still of a Lottie, rendered off screen, and the arithmetic for cutting the drawn part out of

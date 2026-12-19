@@ -28,8 +28,8 @@ import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.settings.withTitleSlideBackground
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.withTitleSlideBackground
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertTrue

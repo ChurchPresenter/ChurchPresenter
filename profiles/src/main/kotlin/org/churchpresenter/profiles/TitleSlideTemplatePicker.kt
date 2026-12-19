@@ -1,13 +1,13 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.lower_third_animation_none
 import org.churchpresenter.strings.generated.resources.title_slide_animation_kind_band

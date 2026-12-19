@@ -4,14 +4,14 @@ package org.churchpresenter.calendar.ui
 
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import org.churchpresenter.calendar.CalendarStore
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performClick
 
 /**
  * Copying a service to other dates, and everything the settings dialog can change.

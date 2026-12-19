@@ -1,17 +1,17 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.liveoutput.setPropOn
-import org.churchpresenter.liveshow.Cue
-import org.churchpresenter.liveoutput.showMessage
-import org.churchpresenter.liveoutput.clearMessage
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
+import org.churchpresenter.diagnostics.UiStallReporter
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.liveoutput.clearMessage
+import org.churchpresenter.liveoutput.setPropOn
+import org.churchpresenter.liveoutput.showMessage
+import org.churchpresenter.liveshow.Cue
+import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.server.CompanionServer
-import org.churchpresenter.liveoutput.PresenterManager
-import org.churchpresenter.diagnostics.UiStallReporter
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull

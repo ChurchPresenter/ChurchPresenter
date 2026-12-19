@@ -1,9 +1,12 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.hosanna.composables.interaction.tabClick
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -11,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -21,46 +23,44 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.core.models.text.TextBackdrop
+import org.churchpresenter.core.models.text.TextOutline
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.tabClick
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.arrow_down
+import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.backdrop_title
+import org.churchpresenter.strings.generated.resources.text_outline
 import org.churchpresenter.strings.generated.resources.text_style_backdrop
 import org.churchpresenter.strings.generated.resources.text_style_bold
 import org.churchpresenter.strings.generated.resources.text_style_italic
-import org.churchpresenter.strings.generated.resources.text_style_shadow
 import org.churchpresenter.strings.generated.resources.text_style_outline
+import org.churchpresenter.strings.generated.resources.text_style_shadow
 import org.churchpresenter.strings.generated.resources.text_style_strikethrough
 import org.churchpresenter.strings.generated.resources.text_style_underline
 import org.churchpresenter.strings.generated.resources.tooltip_backdrop_options
 import org.churchpresenter.strings.generated.resources.tooltip_bold
 import org.churchpresenter.strings.generated.resources.tooltip_italic
-import org.churchpresenter.strings.generated.resources.text_outline
 import org.churchpresenter.strings.generated.resources.tooltip_outline_options
 import org.churchpresenter.strings.generated.resources.tooltip_shadow
 import org.churchpresenter.strings.generated.resources.tooltip_strikethrough
 import org.churchpresenter.strings.generated.resources.tooltip_underline
-import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.core.models.text.TextBackdrop
-import org.churchpresenter.core.models.text.TextOutline
 import org.churchpresenter.theme.components.TextStyleToggleButton
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.raised
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import org.churchpresenter.theme.raised
-import org.churchpresenter.theme.elevationPalette
-import androidx.compose.foundation.hoverable
-import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /**
  * A row of toggle buttons for text style: Bold, Italic, Underline, Shadow.

@@ -1,17 +1,17 @@
 package org.churchpresenter.hosanna.composables.progress
 
-import org.churchpresenter.theme.AppTheme
-import androidx.compose.ui.Modifier
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
 import org.churchpresenter.hosanna.composables.model.ProgressStatus
 import org.churchpresenter.hosanna.composables.testing.hosannaComponent
+import org.churchpresenter.theme.AppTheme
 import kotlin.test.Test
 
 class CircularProgressScreenshotTest {

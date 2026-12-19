@@ -1,8 +1,8 @@
 package org.churchpresenter.helper.report
 
 import org.churchpresenter.helper.action.HelperAction
-import org.churchpresenter.helper.intent.ResolveContext
 import org.churchpresenter.helper.intent.Resolution
+import org.churchpresenter.helper.intent.ResolveContext
 import org.churchpresenter.helper.intent.RuleIntentResolver
 
 /** One line of a chat as it will be sent: who said it, and what. */

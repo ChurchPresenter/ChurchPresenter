@@ -1,5 +1,6 @@
 package org.churchpresenter.presentationengine
 
+import io.airlift.compress.snappy.SnappyCompressor
 import org.apache.pdfbox.pdmodel.PDDocument
 import org.apache.pdfbox.pdmodel.PDPage
 import org.apache.pdfbox.pdmodel.PDPageContentStream
@@ -10,7 +11,6 @@ import org.apache.poi.openxml4j.opc.PackagingURIHelper
 import org.apache.poi.xslf.usermodel.XMLSlideShow
 import org.apache.poi.xslf.usermodel.XSLFSlide
 import org.apache.poi.xslf.usermodel.XSLFTextShape
-import io.airlift.compress.snappy.SnappyCompressor
 import org.apache.xmlbeans.XmlObject
 import java.awt.Color
 import java.awt.Rectangle

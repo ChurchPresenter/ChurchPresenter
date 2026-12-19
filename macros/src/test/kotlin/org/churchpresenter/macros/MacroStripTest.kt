@@ -18,11 +18,11 @@ import kotlinx.serialization.json.JsonObject
 import org.churchpresenter.settings.Macro
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.action_next
 import org.churchpresenter.strings.generated.resources.action_unknown
 import org.churchpresenter.strings.generated.resources.action_wait
 import org.churchpresenter.strings.generated.resources.action_wait_seconds
 import org.churchpresenter.strings.generated.resources.cancel
-import org.churchpresenter.strings.generated.resources.action_next
 import org.churchpresenter.strings.generated.resources.macros_deck_ask
 import org.churchpresenter.strings.generated.resources.macros_deck_continue
 import org.churchpresenter.strings.generated.resources.macros_deck_empty

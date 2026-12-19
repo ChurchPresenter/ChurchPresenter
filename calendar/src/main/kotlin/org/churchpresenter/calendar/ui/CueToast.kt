@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Bolt
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,24 +25,26 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.calendar.FiredCue
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_cue_fired_title
+import org.churchpresenter.calendar.generated.resources.calendar_cue_loops
 import org.churchpresenter.calendar.generated.resources.calendar_cue_skipped_reason
 import org.churchpresenter.calendar.generated.resources.calendar_cue_skipped_title
-import org.churchpresenter.calendar.generated.resources.calendar_cue_loops
 import org.churchpresenter.calendar.generated.resources.calendar_cue_times
 import org.churchpresenter.calendar.generated.resources.calendar_cue_toast_close
-import org.churchpresenter.core.models.schedule.LOOP_FOREVER
 import org.churchpresenter.calendar.model.canPlayRepeatedly
 import org.churchpresenter.calendar.model.clockText
+import org.churchpresenter.core.models.schedule.LOOP_FOREVER
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_close
-import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private val TOAST_WIDTH = 310.dp
 private val TOAST_ICON = 24.dp

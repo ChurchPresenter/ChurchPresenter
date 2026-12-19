@@ -1,10 +1,10 @@
 package org.churchpresenter.core.models.schedule
 
-import org.churchpresenter.core.models.songs.SongItem
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import org.churchpresenter.core.models.songs.SongItem
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs

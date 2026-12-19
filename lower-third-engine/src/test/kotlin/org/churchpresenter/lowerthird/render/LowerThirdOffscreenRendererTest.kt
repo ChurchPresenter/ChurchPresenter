@@ -1,14 +1,14 @@
 package org.churchpresenter.lowerthird.render
 
-import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertNotSame
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import org.churchpresenter.lottiegen.lottie.LottieGenerator
 import org.churchpresenter.lottiegen.model.LottieGenConfig
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNotSame
+import kotlin.test.assertTrue
 
 class LowerThirdOffscreenRendererTest {
 

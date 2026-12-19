@@ -1,9 +1,5 @@
 package org.churchpresenter.hosanna.composables.foundation
 
-import org.churchpresenter.hosanna.composables.model.BubblePositionProvider
-import androidx.compose.ui.window.PopupProperties
-import androidx.compose.ui.window.Popup
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -15,10 +11,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
-import org.churchpresenter.theme.ElevationLevel
-import org.churchpresenter.theme.AppTheme
+import androidx.compose.ui.window.Popup
+import androidx.compose.ui.window.PopupProperties
 import org.churchpresenter.hosanna.composables.defaults.SliderDefaults
+import org.churchpresenter.hosanna.composables.model.BubblePositionProvider
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ElevationLevel
 import org.churchpresenter.theme.elevationShadow
 import org.churchpresenter.theme.tabular
 
