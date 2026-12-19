@@ -43,7 +43,6 @@ object CalendarMetrics {
 
     val dayCellRadius = DefaultAppShapes.tile
     val rowRadius = DefaultAppShapes.row
-    val chipRadius = 9.dp
     val smallRadius = DefaultAppShapes.swatch
     val buttonRadius = DefaultAppShapes.control
 

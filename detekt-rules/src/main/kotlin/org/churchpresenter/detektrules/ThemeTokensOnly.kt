@@ -18,7 +18,8 @@ import org.jetbrains.kotlin.psi.KtValueArgument
 
 /**
  * A look written into feature code instead of read from the theme: a Material import, a color,
- * corner shape, corner radius, text size or font family literal. Everything the app draws itself with comes from
+ * corner shape, corner radius (also one held in a `…Corner` or
+ * `…CornerRadius` name), text size or font family literal. Everything the app draws itself with comes from
  * `AppTheme` and `:composables`, so that changing one token restyles the whole app.
  *
  * It reads names, not types. Where a literal is right -- `:theme`, `:composables`, what the outputs
@@ -77,6 +78,7 @@ class ThemeTokensOnly(config: Config = Config.empty) : Rule(config) {
     override fun visitProperty(property: KtProperty) {
         super.visitProperty(property)
         val value = property.initializer?.text ?: return
+        checkCorner(property, property.name.orEmpty(), value)
         if (property.name.orEmpty().contains("size", ignoreCase = true) && SP_LITERAL.matches(value)) {
             smell(property, "`${property.name} = $value` is a text size. Take it from AppTheme.typography.")
         }
@@ -84,6 +86,7 @@ class ThemeTokensOnly(config: Config = Config.empty) : Rule(config) {
 
     private fun check(element: KtElement, name: String, value: String?) {
         if (value == null) return
+        checkCorner(element, name, value)
         if (name == "fontSize" && SP_LITERAL.containsMatchIn(value)) {
             smell(element, "`fontSize = $value` is a text size. Take it from AppTheme.typography.")
         }
@@ -92,10 +95,18 @@ class ThemeTokensOnly(config: Config = Config.empty) : Rule(config) {
         }
     }
 
+    private fun checkCorner(element: KtElement, name: String, value: String) {
+        val plain = name.replace("_", "").lowercase()
+        if (CORNER_NAMES.any { plain.endsWith(it) } && DP_LITERAL.matches(value)) {
+            smell(element, "`$name = $value` is a radius literal. Read it from AppRadius.")
+        }
+    }
+
     private fun smell(element: KtElement, message: String) = report(CodeSmell(issue, Entity.from(element), message))
 
     private companion object {
         val NEUTRAL_COLORS = setOf("Transparent", "Unspecified")
+        val CORNER_NAMES = listOf("corner", "cornerradius")
         val DP_LITERAL = Regex("""(?<![\w.])\d+(\.\d+)?f?\.dp\b""")
         val SP_LITERAL = Regex("""(?<![\w.])\d+(\.\d+)?f?\.sp\b""")
     }
