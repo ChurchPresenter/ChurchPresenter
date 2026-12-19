@@ -14,13 +14,13 @@ data class ColorThemeColors(
     val infoColorAlpha: Int = 100,
     val accentColorAlpha: Int = 100,
     val bgColorAlpha: Int = 100,
-    val borderColorAlpha: Int = 100
+    val borderColorAlpha: Int = 100,
 )
 
 @Serializable
 data class ColorTheme(
     val name: String,
-    val colors: ColorThemeColors
+    val colors: ColorThemeColors,
 )
 
 fun defaultColorThemes(): List<ColorTheme> = listOf(

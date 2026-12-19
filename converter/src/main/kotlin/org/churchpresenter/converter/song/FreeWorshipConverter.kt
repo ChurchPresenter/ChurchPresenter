@@ -17,7 +17,7 @@ data class FreeWorshipSong(
     val author: String,
     val copyright: String,
     val verseOrder: List<String>,
-    val sections: List<FreeWorshipSection>
+    val sections: List<FreeWorshipSection>,
 )
 
 /**

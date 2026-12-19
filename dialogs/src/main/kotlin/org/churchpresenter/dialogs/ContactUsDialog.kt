@@ -213,7 +213,7 @@ fun ContactUsDialogContent(
     // falls back to the OS's own open command, which a headless test JVM does not stop.
     openUrl: (String) -> Unit = { UrlOpener.launch(it) },
     // Same reason as openUrl: a test watches the copy instead of taking the real clipboard.
-    copyText: (String) -> Unit = { SystemClipboard.copy(it) }
+    copyText: (String) -> Unit = { SystemClipboard.copy(it) },
 ) {
         Panel(
             modifier = Modifier.fillMaxWidth(),

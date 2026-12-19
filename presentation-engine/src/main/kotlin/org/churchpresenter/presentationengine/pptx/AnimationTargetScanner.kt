@@ -17,7 +17,7 @@ internal object AnimationTargetScanner {
         /** Shape ids (`spid`) that any behavior targets. */
         val shapeIds: Set<Long>,
         /** Shape ids whose targeting uses paragraph ranges (`<p:pRg>`) — by-paragraph builds. */
-        val paragraphBuiltShapeIds: Set<Long>
+        val paragraphBuiltShapeIds: Set<Long>,
     ) {
         val isEmpty: Boolean get() = shapeIds.isEmpty()
 

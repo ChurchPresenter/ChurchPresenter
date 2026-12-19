@@ -95,7 +95,7 @@ object LottieRenderCache : LottieRenderPolicy by LottieRenderSizes {
         val width: Int,
         val height: Int,
         val fps: Double = 0.0,
-        val frameCount: Int = 1
+        val frameCount: Int = 1,
     )
 
     // ── Preparation ────────────────────────────────────────────────────────────

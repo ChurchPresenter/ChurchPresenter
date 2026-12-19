@@ -128,7 +128,7 @@ fun StockMediaBrowserDialog(
     pixabayApiKey: String,
     onPixabayApiKeyChange: (String) -> Unit,
     onDismiss: () -> Unit,
-    onMediaDownloaded: (filePath: String) -> Unit
+    onMediaDownloaded: (filePath: String) -> Unit,
 ) {
     val pexelsViewModel = remember { StockMediaViewModel(mediaType, StockMediaClient.StockSource.PEXELS) }
     val pixabayViewModel = remember { StockMediaViewModel(mediaType, StockMediaClient.StockSource.PIXABAY) }
@@ -198,7 +198,7 @@ internal fun StockMediaBrowserDialogContent(
      */
     openUrl: (String) -> Unit = { UrlOpener.launch(it) },
     /** How the signup address is copied, for the same reason [openUrl] is a parameter. */
-    copyText: (String) -> Unit = { SystemClipboard.copy(it) }
+    copyText: (String) -> Unit = { SystemClipboard.copy(it) },
 ) {
         // Typed keys are drafts until Save (or Enter), so a half-typed key never fires a search.
         var pexelsDraft by remember(pexelsApiKey) { mutableStateOf(pexelsApiKey) }
@@ -299,7 +299,7 @@ private fun StockSourcePane(
     searchPlaceholder: String,
     openUrl: (String) -> Unit,
     copyText: (String) -> Unit,
-    onMediaDownloaded: (filePath: String) -> Unit
+    onMediaDownloaded: (filePath: String) -> Unit,
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
         ApiKeyField(
@@ -445,7 +445,7 @@ private fun StockMediaThumbnail(
     bitmap: ImageBitmap?,
     loadThumbnail: suspend () -> Unit,
     isDownloading: Boolean,
-    onDownload: () -> Unit
+    onDownload: () -> Unit,
 ) {
     LaunchedEffect(item.thumbnailUrl) { loadThumbnail() }
 
@@ -506,7 +506,7 @@ private fun ApiKeyField(
     signupUrl: String,
     openUrl: (String) -> Unit,
     copyText: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     var showKey by remember { mutableStateOf(false) }
     val getKeyStr = stringResource(Res.string.stock_photo_get_key)

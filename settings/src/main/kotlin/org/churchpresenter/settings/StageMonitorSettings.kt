@@ -19,7 +19,7 @@ enum class StageMonitorContentType {
     ANNOUNCEMENT_TEXT,
 
     /** Next Bible verse (when presenting Bible) or next song line/section (when presenting Songs). */
-    NEXT
+    NEXT,
 }
 
 /**
@@ -110,7 +110,8 @@ enum class StageMonitorLayout(val rows: List<StageMonitorRow>) {
                 StageMonitorStyleZone.E,
             ),
         )
-    );
+    ),
+    ;
 
     /** The slots this layout draws, in drawing order. */
     val slots: List<StageMonitorStyleZone> get() = rows.flatMap { r -> r.cells.map { it.slot } }
@@ -158,7 +159,7 @@ data class StageMonitorZoneStyle(
      * them — face, size, weight — follows [color] and [fontType], so a chart reads as this zone's
      * own words with the chords lifted above them; only the colour separates the two.
      */
-    val chordColor: String = "#4FD3E8"
+    val chordColor: String = "#4FD3E8",
 )
 
 private const val DEFAULT_TRANSITION_MS = 500f

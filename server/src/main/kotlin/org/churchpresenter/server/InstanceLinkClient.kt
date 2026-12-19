@@ -59,7 +59,7 @@ class InstanceLinkClient(
     private val onDisplayCleared: () -> Unit,
     private val onSongSectionSelected: (Int) -> Unit,
     private val onPresentationSlideChanged: (id: String, index: Int, total: Int, isPlaying: Boolean,
-        isLive: Boolean) -> Unit,
+        isLive: Boolean,) -> Unit,
     /** The primary's song catalogue, sent on connect and whenever it changes. */
     private val onSongsUpdated: (SongCatalogResponse) -> Unit = {},
     /** Every decoded WS message — application-level liveness ("last update Xs ago" in the UI). */

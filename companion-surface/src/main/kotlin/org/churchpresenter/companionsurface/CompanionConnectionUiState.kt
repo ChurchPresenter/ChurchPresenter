@@ -9,5 +9,5 @@ data class CompanionConnectionUiState(
     val status: CompanionConnectionStatus = CompanionConnectionStatus.DISCONNECTED,
     val errorMessage: String = "",
     /** Last brightness percent Companion pushed for this surface (display only). */
-    val brightness: Int = 100
+    val brightness: Int = 100,
 )

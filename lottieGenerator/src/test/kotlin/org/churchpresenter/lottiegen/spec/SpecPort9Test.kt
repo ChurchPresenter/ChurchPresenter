@@ -201,7 +201,7 @@ class SpecPort9Test {
         inFrames: Int,
         scaledBase: Double,
         expectClear: Boolean,
-        label: String
+        label: String,
     ) {
         val maskX = mask.restValues("p", inFrames)[0]
         val vertexXs = mask["shapes"]!!.jsonArray[0].jsonObject["it"]!!.jsonArray[0].jsonObject

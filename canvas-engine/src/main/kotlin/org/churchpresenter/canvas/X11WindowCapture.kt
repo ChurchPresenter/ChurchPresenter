@@ -139,7 +139,7 @@ object X11WindowCapture {
         // A JNA binding: the parameters are Xlib's own, and cannot be grouped.
         @Suppress("LongParameterList")
         fun XGetImage(display: Pointer, drawable: NativeLong, x: Int, y: Int,
-                      width: Int, height: Int, planeMask: NativeLong, format: Int): Pointer?
+                      width: Int, height: Int, planeMask: NativeLong, format: Int,): Pointer?
         fun XDestroyImage(image: Pointer): Int
         fun XGetPixel(image: Pointer, x: Int, y: Int): NativeLong
         fun XCompositeRedirectWindow(display: Pointer, window: NativeLong, update: Int)

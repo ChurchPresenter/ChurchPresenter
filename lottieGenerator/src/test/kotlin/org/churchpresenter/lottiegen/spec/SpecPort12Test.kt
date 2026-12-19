@@ -215,7 +215,7 @@ class SpecPort12Test {
         sizeEm: Float,
         weight: Int,
         transform: String,
-        scaledBase: Int
+        scaledBase: Int,
     ): Double = TextMeasurer.measure(
         text, cfg.fontFamily, sizeEm * scaledBase, weight, transform
     ).width.toDouble()

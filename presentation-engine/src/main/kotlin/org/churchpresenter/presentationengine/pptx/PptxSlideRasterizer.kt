@@ -50,7 +50,7 @@ internal object PptxSlideRasterizer {
         slide: XSLFSlide,
         spec: LayerSpec,
         scale: Double,
-        extractedTempFiles: MutableMap<String, File?> = mutableMapOf()
+        extractedTempFiles: MutableMap<String, File?> = mutableMapOf(),
     ): RasterLayer {
         return when (spec) {
             is LayerSpec.Background -> RasterLayer(
@@ -93,7 +93,7 @@ internal object PptxSlideRasterizer {
     private fun extractVideoFile(
         slide: XSLFSlide,
         shape: XSLFPictureShape,
-        cache: MutableMap<String, File?>
+        cache: MutableMap<String, File?>,
     ): File? {
         if (!shape.isVideoFile) return null
         val relId = shape.videoFileLink ?: return null
@@ -150,7 +150,7 @@ internal object PptxSlideRasterizer {
         spec: LayerSpec,
         boundsPt: RectPt,
         scale: Double,
-        draw: (Graphics2D) -> Unit
+        draw: (Graphics2D) -> Unit,
     ): RasterLayer {
         val offsetX = floor(boundsPt.x * scale).toInt()
         val offsetY = floor(boundsPt.y * scale).toInt()

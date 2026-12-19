@@ -15,7 +15,7 @@ data class PlacedLayer(
     val bitmap: ImageBitmap,
     val offsetXPx: Int,
     val offsetYPx: Int,
-    val state: LayerState
+    val state: LayerState,
 )
 
 /**
@@ -28,7 +28,7 @@ data class TransitionOverlay(
     val direction: Direction?,
     /** 0..1. */
     val progress: Float,
-    val fromLayers: List<PlacedLayer>
+    val fromLayers: List<PlacedLayer>,
 )
 
 /** The fully evaluated animated frame all output windows draw. */
@@ -44,5 +44,5 @@ data class PresentationFrame(
     val completedSteps: Int,
     val stepCount: Int,
     /** Non-null while the deck-defined transition into this slide is still running. */
-    val transition: TransitionOverlay? = null
+    val transition: TransitionOverlay? = null,
 )

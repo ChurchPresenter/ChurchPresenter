@@ -180,7 +180,7 @@ fun SongsViewModel.deleteSong(song: SongItem): Boolean {
  * Returns true if successfully added, false otherwise.
  */
 fun SongsViewModel.addCurrentSongToSchedule(
-    onAdd: (songNumber: Int, title: String, songbook: String, songId: String) -> Unit
+    onAdd: (songNumber: Int, title: String, songbook: String, songId: String) -> Unit,
 ): Boolean {
     val items = filteredSongItemsState.value
     val idx = selectedSongIndexState.value

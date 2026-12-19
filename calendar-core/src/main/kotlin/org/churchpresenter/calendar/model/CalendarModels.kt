@@ -325,7 +325,8 @@ data class ServiceCue(
 enum class ServiceKind(val id: String, val colorHex: String) {
     SUNDAY("sunday", "#5B9DF5"),
     MIDWEEK("midweek", "#C9A2F0"),
-    SPECIAL("special", "#E8A33D");
+    SPECIAL("special", "#E8A33D"),
+    ;
 
     companion object {
         /** Unknown ids fall back to [SUNDAY] rather than throwing — a hand-edited file still opens. */
@@ -343,7 +344,8 @@ enum class ServiceRepeat(val id: String) {
     NONE(""),
     WEEKLY("weekly"),
     BIWEEKLY("biweekly"),
-    MONTHLY("monthly");
+    MONTHLY("monthly"),
+    ;
 
     companion object {
         fun from(id: String): ServiceRepeat = entries.firstOrNull { it.id == id } ?: NONE

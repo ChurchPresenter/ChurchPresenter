@@ -292,7 +292,7 @@ internal fun SlideThumbnail(
     isHidden: Boolean = false,
     onToggleHidden: () -> Unit = {},
     onClick: () -> Unit,
-    onDoubleClick: () -> Unit = {}
+    onDoubleClick: () -> Unit = {},
 ) {
     val borderColor = if (isSelected) AppTheme.colors.secondary else AppTheme.colors.outlineVariant
     Column(

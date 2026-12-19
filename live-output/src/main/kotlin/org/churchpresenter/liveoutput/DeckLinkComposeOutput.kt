@@ -76,7 +76,7 @@ fun DeckLinkComposeOutput(
     mergeOutput: String = "",
     /** Where the device is opened and closed; the app's own [DeckLinkManager.outputs] unless a test gives a fake. */
     outputs: DeckLinkOutputSessions = DeckLinkManager.outputs,
-    content: @Composable BoxScope.() -> Unit
+    content: @Composable BoxScope.() -> Unit,
 ) {
     val currentAppSettings by rememberUpdatedState(appSettings)
     val currentIsLowerThird by rememberUpdatedState(isLowerThird)

@@ -169,7 +169,7 @@ internal suspend fun materializeBundledEntry(fileName: String): File = withConte
 fun LocalLibraryDialog(
     mediaType: StockMediaClient.StockMediaType,
     onDismiss: () -> Unit,
-    onMediaSelected: (filePath: String) -> Unit
+    onMediaSelected: (filePath: String) -> Unit,
 ) {
     val titleRes = if (mediaType == StockMediaClient.StockMediaType.PHOTO) {
         Res.string.stock_library_title_photos
@@ -210,7 +210,7 @@ internal fun LocalLibraryDialogContent(
     downloadedFiles: List<File>,
     bundledFileNames: List<String>,
     onDismiss: () -> Unit,
-    onMediaSelected: (filePath: String) -> Unit
+    onMediaSelected: (filePath: String) -> Unit,
 ) {
     val titleRes = if (mediaType == StockMediaClient.StockMediaType.PHOTO) {
         Res.string.stock_library_title_photos
@@ -315,7 +315,7 @@ internal suspend fun loadThumbnailBitmap(entry: LibraryEntry): ImageBitmap? = tr
 private fun LibraryThumbnail(
     entry: LibraryEntry,
     isVideo: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     var bitmap by remember(entry.key) { mutableStateOf<ImageBitmap?>(null) }
     LaunchedEffect(entry.key) {

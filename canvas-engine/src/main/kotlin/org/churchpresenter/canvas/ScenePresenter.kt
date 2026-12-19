@@ -9,7 +9,7 @@ import org.churchpresenter.core.models.scene.Scene
 @Composable
 fun ScenePresenter(
     modifier: Modifier = Modifier,
-    scene: Scene?
+    scene: Scene?,
 ) {
     if (scene == null) return
 

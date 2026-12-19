@@ -22,7 +22,7 @@ data class EffectInterval(
     val durMs: Long,
     val repeat: RepeatSpec = RepeatSpec.Once,
     val fill: FillMode = FillMode.HOLD,
-    val autoReverse: Boolean = false
+    val autoReverse: Boolean = false,
 )
 
 sealed interface RepeatSpec {
@@ -38,5 +38,5 @@ enum class FillMode {
     HOLD,
 
     /** Layer snaps back to its pre-effect state when the interval completes (`fill="remove"`). */
-    REMOVE
+    REMOVE,
 }

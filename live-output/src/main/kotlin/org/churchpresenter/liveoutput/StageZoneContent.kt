@@ -180,7 +180,7 @@ internal fun ZoneContent(
     content: StageMonitorContentType,
     style: StageMonitorZoneStyle,
     data: ZoneRenderData,
-    mediaViewModel: MediaViewModel?
+    mediaViewModel: MediaViewModel?,
 ) {
     when (content) {
         // Fitted, like the song beside it: a zone's configured size is a ceiling, and a verse long
@@ -226,7 +226,8 @@ internal fun ZoneContent(
         // No live data is plumbed through to the stage monitor for these yet.
         StageMonitorContentType.LOWER_THIRD,
         StageMonitorContentType.WEB,
-        StageMonitorContentType.STT -> {}
+        StageMonitorContentType.STT,
+        -> {}
     }
 }
 

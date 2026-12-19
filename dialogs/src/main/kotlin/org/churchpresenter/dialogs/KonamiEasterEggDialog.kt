@@ -54,7 +54,7 @@ private data class ConfettiParticle(
     val size: Float,
     val rotation: Float,
     val rotationSpeed: Float,
-    val wobble: Float
+    val wobble: Float,
 )
 
 private val confettiColors = listOf(

@@ -59,7 +59,7 @@ fun CompanionSurfacePanel(
      * whatever's left via its own `weight(1f)`, rather than the two being forced into a fixed
      * 50/50 split regardless of how few rows this grid actually needs. False (the Tab placement,
      * which has the whole tab to itself) keeps the panel filling all available space. */
-    sizeToContent: Boolean = false
+    sizeToContent: Boolean = false,
 ) {
     val slot = CompanionSurfaceSlot(connection.id, placement)
     val state = viewModel.connectionStates[slot] ?: CompanionConnectionUiState(slot)
@@ -171,7 +171,7 @@ private fun CompanionButtonCell(
     button: CompanionButtonState,
     dimAlpha: Float,
     enabled: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     val backgroundColor = button.color?.let { Utils.parseHexColor(it) }
         ?: AppTheme.colors.surfaceVariant

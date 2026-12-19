@@ -54,13 +54,13 @@ object DeckLinkManager : DeckLinkBridge(DeckLinkJni, ::loadDeckLinkLibrary) {
     data class DeviceStatus(
         val signalLocked: Boolean,
         val busy: Int,
-        val detectedModeCode: Int
+        val detectedModeCode: Int,
     )
 
     data class AudioFrame(
         val sampleFrames: Int,
         val channels: Int,
-        val samples: ShortArray
+        val samples: ShortArray,
     )
 }
 

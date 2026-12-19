@@ -44,7 +44,7 @@ private const val INSTANCE_LINK_TOAST_AUTO_DISMISS_MS = 6_000L
 @Composable
 fun InstanceLinkToastHost(
     failures: List<InstanceLinkCommandFailure>,
-    onDismiss: (InstanceLinkCommandFailure) -> Unit
+    onDismiss: (InstanceLinkCommandFailure) -> Unit,
 ) {
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
         val current = failures.lastOrNull()

@@ -28,7 +28,7 @@ import org.churchpresenter.theme.AppTheme
 fun CompanionSurfaceTab(
     modifier: Modifier = Modifier,
     appSettings: AppSettings,
-    viewModel: CompanionSatelliteViewModel
+    viewModel: CompanionSatelliteViewModel,
 ) {
     val connections = appSettings.companionSatelliteConnections.filter { it.showInTab }
     var selectedId by remember { mutableStateOf(connections.firstOrNull()?.id) }

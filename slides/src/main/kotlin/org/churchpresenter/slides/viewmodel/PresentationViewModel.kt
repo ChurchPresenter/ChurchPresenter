@@ -202,7 +202,7 @@ class PresentationViewModel private constructor(
         scheduleItemId: String,
         filePath: String,
         slideCount: Int,
-        fetchBytes: suspend (index: Int) -> ByteArray?
+        fetchBytes: suspend (index: Int) -> ByteArray?,
     ) {
         val syntheticFile = File(filePath)
         val existingFile = state.presentations.find { it.absolutePath == syntheticFile.absolutePath }

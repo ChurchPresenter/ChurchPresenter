@@ -27,7 +27,7 @@ val LocalMainWindowState = compositionLocalOf<WindowState?> { null }
 fun centeredOnMainWindow(
     mainWindowState: WindowState?,
     dialogWidth: Dp,
-    dialogHeight: Dp
+    dialogHeight: Dp,
 ): WindowPosition {
     val ws = mainWindowState ?: return WindowPosition.PlatformDefault
     val pos = ws.position

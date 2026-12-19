@@ -157,7 +157,7 @@ internal fun ChartPanelHeader(title: String, subtitle: String) {
 internal fun TopItemsChart(
     data: List<Pair<String, Int>>,
     accent: Color,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val maxValue = data.maxOfOrNull { it.second }?.coerceAtLeast(1) ?: 1
     val trackColor = AppTheme.colors.surfaceVariant.copy(alpha = 0.5f)
@@ -219,7 +219,7 @@ private fun ActivityBarChart(
     data: List<ActivityPoint>,
     songColor: Color,
     verseColor: Color,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val maxTotal = data.maxOf { it.songCount + it.verseCount }.coerceAtLeast(1)
     val gridColor = AppTheme.colors.outlineVariant.copy(alpha = 0.4f)

@@ -207,7 +207,7 @@ object SslCertificateManager {
     // ── Server cert generation ────────────────────────────────────────────────
 
     private fun getOrCreateServerKeyStore(
-        caKey: PrivateKey, caCert: X509Certificate, serverHost: String
+        caKey: PrivateKey, caCert: X509Certificate, serverHost: String,
     ): KeyStore {
         if (serverKeystoreFile.exists()) {
             reusableServerKeyStore(serverHost)?.let { return it }
@@ -217,7 +217,7 @@ object SslCertificateManager {
     }
 
     private fun generateServerKeyStore(
-        caKey: PrivateKey, caCert: X509Certificate, serverHost: String
+        caKey: PrivateKey, caCert: X509Certificate, serverHost: String,
     ): KeyStore {
         val serverKeyPair = generateEcKeyPair()
         val now           = Instant.now()

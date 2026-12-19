@@ -15,7 +15,7 @@ import java.io.File
 data class ExtractionResult(
     val success: Boolean,
     val text: String,
-    val errorMessage: String? = null
+    val errorMessage: String? = null,
 )
 
 object DocumentTextExtractor {

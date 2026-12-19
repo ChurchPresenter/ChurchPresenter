@@ -471,7 +471,7 @@ class AtemClient(
         slot: Int,
         frame: EncodedFrame,
         name: String,
-        onProgress: (Float) -> Unit = {}
+        onProgress: (Float) -> Unit = {},
     ) = withContext(Dispatchers.IO) {
         require(frame.data.isNotEmpty()) { "Nothing to upload — frame rendering produced no pixels" }
         val knownStills = lastKnownState?.stillSlots
@@ -515,7 +515,7 @@ class AtemClient(
         frameCount: Int,
         name: String,
         nextFrame: suspend (Int) -> EncodedFrame,
-        onProgress: (Float) -> Unit = {}
+        onProgress: (Float) -> Unit = {},
     ) = withContext(Dispatchers.IO) {
         require(frameCount > 0) { "Nothing to upload — clip rendering produced no frames" }
         // Locking a nonexistent store is silently ignored by the ATEM (LKOB never comes),
@@ -577,7 +577,7 @@ class AtemClient(
         slot: Int,
         expectedFrames: Int,
         timeoutMs: Long = 15_000,
-        onProgress: (Float) -> Unit = {}
+        onProgress: (Float) -> Unit = {},
     ): Boolean = withContext(Dispatchers.IO) {
         if (expectedFrames <= 0) return@withContext true
         opMutex.withLock {
@@ -613,7 +613,7 @@ class AtemClient(
         frameIndex: Int,
         frame: EncodedFrame,
         name: String?,
-        onProgress: (Float) -> Unit
+        onProgress: (Float) -> Unit,
     ) {
         val data = frame.data
         val dataBuf = java.nio.ByteBuffer.wrap(data)
@@ -750,7 +750,7 @@ class AtemClient(
         name: String,
         data: ByteArray,
         expectedResponse: String?,
-        timeout: Long = commandTimeoutMs
+        timeout: Long = commandTimeoutMs,
     ) {
         val pktId = sendCommand(name, data)
         if (expectedResponse == null) {

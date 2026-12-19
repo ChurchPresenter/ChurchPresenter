@@ -9,7 +9,7 @@ import java.io.File
 internal data class PdfMetadata(
     val pageCount: Int,
     val pageWidthPt: Double,
-    val pageHeightPt: Double
+    val pageHeightPt: Double,
 )
 
 internal sealed interface PdfMetadataResult {

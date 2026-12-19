@@ -7,17 +7,17 @@ import javax.xml.parsers.DocumentBuilderFactory
 data class BibleBook(
     val number: Int,
     val name: String,
-    val chapters: List<BibleChapter>
+    val chapters: List<BibleChapter>,
 )
 
 data class BibleChapter(
     val number: Int,
-    val verses: List<BibleVerse>
+    val verses: List<BibleVerse>,
 )
 
 data class BibleVerse(
     val number: Int,
-    val text: String
+    val text: String,
 )
 
 data class ParsedBible(
@@ -29,7 +29,7 @@ data class ParsedBible(
     val title: String = "",
     val identifier: String = "",
     val rights: String = "",
-    val source: String = ""
+    val source: String = "",
 ) {
     val hasVerses: Boolean
         get() = books.isNotEmpty() && books.sumOf { b -> b.chapters.sumOf { it.verses.size } } > 0

@@ -26,7 +26,7 @@ class TimelineEvaluator(
     private val slideHeightPt: Double,
     /** Layer bounds in points — used for fly-style offscreen offsets. */
     private val layerBounds: Map<String, RectPt>,
-    initiallyHiddenLayerIds: Set<String>
+    initiallyHiddenLayerIds: Set<String>,
 ) {
 
     data class StepStatus(
@@ -35,7 +35,7 @@ class TimelineEvaluator(
         /** An indefinite-repeat interval keeps animating (never blocks [settled]). */
         val indefiniteActive: Boolean,
         /** Elapsed ms at which the step settles (0 for an empty step). */
-        val settleAtMs: Long
+        val settleAtMs: Long,
     )
 
     data class Frame(val layerStates: Map<String, LayerState>, val status: StepStatus)

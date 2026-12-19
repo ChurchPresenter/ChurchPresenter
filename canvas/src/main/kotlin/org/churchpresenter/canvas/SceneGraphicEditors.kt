@@ -409,7 +409,7 @@ private fun ClockTimerTransport(
     sourceId: String,
     seedSeconds: Int,
     canStart: Boolean,
-    countUp: Boolean = false
+    countUp: Boolean = false,
 ) {
     val timerState = TimerStateManager.getState(sourceId, seedSeconds)
     val isRunning = timerState.isRunning

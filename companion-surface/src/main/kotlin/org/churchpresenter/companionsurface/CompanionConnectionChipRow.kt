@@ -22,7 +22,7 @@ fun CompanionConnectionChipRow(
     connections: List<CompanionSatelliteSettings>,
     selectedId: String?,
     onSelect: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),

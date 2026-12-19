@@ -53,7 +53,7 @@ data class BibleModule(
      */
     val otBookCount: Int = 0,
     val ntBookCount: Int = 0,
-    val fileStem: String
+    val fileStem: String,
 ) {
     val fileName: String get() = "$fileStem.${Constants.EXTENSION_SPB}"
 

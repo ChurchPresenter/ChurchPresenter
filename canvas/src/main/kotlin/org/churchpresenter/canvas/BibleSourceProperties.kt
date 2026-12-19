@@ -66,7 +66,7 @@ private const val MAX_LETTER_SPACING = 100f
 internal fun BibleProperties(
     source: SceneSource.BibleSource,
     onUpdate: (SceneSource) -> Unit,
-    appSettings: AppSettings?
+    appSettings: AppSettings?,
 ) {
     val availableFonts = rememberSystemFonts()
 

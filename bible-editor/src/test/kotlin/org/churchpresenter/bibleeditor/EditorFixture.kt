@@ -121,7 +121,7 @@ class EditorFixture(rstContent: String = rst()) {
         )
 
         private fun entry(id: Long, ago: Long, verse: Int, before: VerseChange?, after: VerseChange?,
-            revertOf: Long? = null) =
+            revertOf: Long? = null,) =
             EditEntry(id, NOW - ago, "rst.spb", MATTHEW, 17, verse, before, after, revertOf,
                 original = "Original $verse.")
 

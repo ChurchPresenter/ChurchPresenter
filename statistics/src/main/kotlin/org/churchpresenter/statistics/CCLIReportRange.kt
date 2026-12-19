@@ -275,7 +275,7 @@ private fun DatePicker(
     month: Int,
     day: Int,
     yearRange: IntRange,
-    onChanged: (Int, Int, Int) -> Unit
+    onChanged: (Int, Int, Int) -> Unit,
 ) {
     val daysInMonth = remember(year, month) { LocalDate.of(year, month, 1).lengthOfMonth() }
     val safeDay = day.coerceAtMost(daysInMonth)
@@ -342,7 +342,7 @@ private fun DropdownPicker(
     modifier: Modifier,
     // Keyed by the option itself: a label that is none of them (the "Year" prompt) shows as the placeholder.
     selected: String,
-    onSelected: (Int) -> Unit
+    onSelected: (Int) -> Unit,
 ) {
     Dropdown(
         entries = options.map { MenuEntry.Item(it, it) },

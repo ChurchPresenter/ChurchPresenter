@@ -10,7 +10,7 @@ data class RemoteEvent(
     /** The value of the X-Device-Id header sent by the remote client. Empty if none provided. */
     val clientId: String = "",
     /** Human-readable label saved for this device. Empty if none has been set. */
-    val clientLabel: String = ""
+    val clientLabel: String = "",
 )
 
 enum class RemoteEventType {

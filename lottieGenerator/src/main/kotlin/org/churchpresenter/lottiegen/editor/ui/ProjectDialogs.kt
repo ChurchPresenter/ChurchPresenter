@@ -357,7 +357,7 @@ private fun ExportDialog(
     state: EditorState,
     onClose: () -> Unit,
     onExported: (String) -> Unit,
-    onRegistered: (RegisterResult) -> Unit
+    onRegistered: (RegisterResult) -> Unit,
 ) {
     val issues = state.validateForExport()
     val pickers = LocalLottieGenPickers.current

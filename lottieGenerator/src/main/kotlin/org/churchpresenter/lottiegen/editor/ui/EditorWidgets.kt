@@ -48,7 +48,7 @@ fun NumberField(
     label: String,
     value: Double,
     onCommit: (Double) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     LottieNumberField(
         label = label,
@@ -68,7 +68,7 @@ fun <T> OptionDropdown(
     selected: T,
     display: (T) -> String,
     onSelect: (T) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Dropdown(
         entries = options.mapIndexed { index, option -> MenuEntry.Item(index.toString(), display(option)) },
@@ -87,7 +87,7 @@ fun <T> OptionDropdown(
 @Composable
 fun ScrollableDialogColumn(
     maxHeight: Dp = 400.dp,
-    content: @Composable ColumnScope.() -> Unit
+    content: @Composable ColumnScope.() -> Unit,
 ) {
     Box(modifier = Modifier.heightIn(max = maxHeight)) {
         val scrollState = rememberScrollState()
@@ -111,7 +111,7 @@ fun CheckboxRow(
     label: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Row(
         modifier = modifier

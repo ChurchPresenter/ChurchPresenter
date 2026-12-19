@@ -292,7 +292,7 @@ private fun MediaTabScope.MediaSubtitlesButton(
 
 /** A mute key with the slider beside it, both always in the bar. */
 @Composable
-private fun MediaTabScope.MediaVolume(viewModel: MediaViewModel,) {
+private fun MediaTabScope.MediaVolume(viewModel: MediaViewModel) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)

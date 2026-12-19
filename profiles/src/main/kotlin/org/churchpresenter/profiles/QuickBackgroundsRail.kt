@@ -73,7 +73,7 @@ import org.churchpresenter.theme.AppTheme
 @Composable
 internal fun QuickBackgroundsRail(
     settings: AppSettings,
-    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ) {
     val entries = settings.quickBackgrounds
     // A quick background is a full-screen background, so its tile is a picture of the output. It
@@ -157,7 +157,7 @@ private fun QuickBackgroundStrip(
     onAdd: () -> Unit,
     onChange: (QuickBackground) -> Unit,
     onRemove: (String) -> Unit,
-    onReorder: (Int, Int) -> Unit
+    onReorder: (Int, Int) -> Unit,
 ) {
     val stridePx = with(LocalDensity.current) { (QUICK_STRIP_TILE_WIDTH + QUICK_STRIP_GAP).toPx() }
     var draggedIndex by remember { mutableStateOf(-1) }
@@ -225,7 +225,7 @@ private fun QuickBackgroundStripTile(
     onOpenChange: (Boolean) -> Unit,
     onChange: (QuickBackground) -> Unit,
     onRemove: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     // What the panel is editing, kept aside until OK. A tile is a saved thing, so abandoning an
     // edit has to put it back exactly — which the tab's own buffer cannot do on its own, since it

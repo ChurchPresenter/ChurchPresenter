@@ -13,12 +13,12 @@ data class CrosswordClue(
     val number: Int,
     val direction: CrosswordDirection,
     val clue: String,
-    val answer: String
+    val answer: String,
 )
 
 data class CrosswordCell(
     val answer: Char?,          // null = black/blocked cell
-    val clueNumber: Int? = null // smallest clue number starting at this cell
+    val clueNumber: Int? = null, // smallest clue number starting at this cell
 )
 
 data class RenderedCrossword(
@@ -26,7 +26,7 @@ data class RenderedCrossword(
     val title: String,
     val grid: List<List<CrosswordCell>>,
     val acrossClues: List<Pair<Int, String>>,
-    val downClues: List<Pair<Int, String>>
+    val downClues: List<Pair<Int, String>>,
 )
 
 internal data class PlacedEntry(
@@ -34,7 +34,7 @@ internal data class PlacedEntry(
     val answer: String,
     val row: Int,
     val col: Int,
-    val direction: CrosswordDirection
+    val direction: CrosswordDirection,
 )
 
 // ---------------------------------------------------------------------------
@@ -50,7 +50,7 @@ object CrosswordDecoder {
      * Layout is null when the file predates the LAYOUT section.
      */
     fun decodeFile(
-        base64Content: String
+        base64Content: String,
     ): Triple<String, List<CrosswordClue>, Map<Pair<Int, CrosswordDirection>, Pair<Int, Int>>?>? = try {
         val bytes = Base64.getDecoder().decode(base64Content.trim())
         val keyBytes = CROSSWORD_XOR_KEY.encodeToByteArray()
@@ -85,7 +85,7 @@ object CrosswordDecoder {
     }
 
     private fun parseText(
-        text: String
+        text: String,
     ): Triple<String, List<CrosswordClue>, Map<Pair<Int, CrosswordDirection>, Pair<Int, Int>>?>? {
         var title = "Crossword"
         val clues = mutableListOf<CrosswordClue>()
@@ -154,7 +154,7 @@ object CrosswordLayoutEngine {
         level: Int,
         title: String,
         clues: List<CrosswordClue>,
-        precomputedLayout: Map<Pair<Int, CrosswordDirection>, Pair<Int, Int>>? = null
+        precomputedLayout: Map<Pair<Int, CrosswordDirection>, Pair<Int, Int>>? = null,
     ): RenderedCrossword? {
         if (clues.isEmpty()) return null
 
@@ -205,7 +205,7 @@ object CrosswordLayoutEngine {
     private fun placeWord(
         grid: MutableMap<Pair<Int, Int>, Char>,
         word: String, row: Int, col: Int,
-        dir: CrosswordDirection
+        dir: CrosswordDirection,
     ) {
         word.forEachIndexed { i, ch ->
             val pos = if (dir == CrosswordDirection.ACROSS) row to col + i else row + i to col
@@ -219,7 +219,7 @@ object CrosswordLayoutEngine {
     internal fun findPlacement(
         grid: Map<Pair<Int, Int>, Char>,
         placed: List<PlacedEntry>,
-        clue: CrosswordClue
+        clue: CrosswordClue,
     ): Triple<Int, Int, CrosswordDirection>? {
         val opposite = if (clue.direction == CrosswordDirection.ACROSS) {
             CrosswordDirection.DOWN
@@ -241,7 +241,7 @@ object CrosswordLayoutEngine {
         grid: Map<Pair<Int, Int>, Char>,
         clue: CrosswordClue,
         pw: PlacedEntry,
-        dir: CrosswordDirection
+        dir: CrosswordDirection,
     ): Triple<Int, Int, CrosswordDirection>? {
         for ((i, ch) in clue.answer.withIndex()) {
             for ((j, pwCh) in pw.answer.withIndex()) {
@@ -266,7 +266,7 @@ object CrosswordLayoutEngine {
     internal fun isValid(
         grid: Map<Pair<Int, Int>, Char>,
         word: String, row: Int, col: Int,
-        dir: CrosswordDirection
+        dir: CrosswordDirection,
     ): Boolean {
         // Cells immediately before and after the word must be empty
         val before = if (dir == CrosswordDirection.ACROSS) row to col - 1 else row - 1 to col
@@ -286,7 +286,7 @@ object CrosswordLayoutEngine {
         grid: Map<Pair<Int, Int>, Char>,
         r: Int, c: Int,
         letter: Char,
-        dir: CrosswordDirection
+        dir: CrosswordDirection,
     ): Boolean {
         val existing = grid[r to c]
         if (existing != null) return existing != letter  // letter conflict
@@ -300,7 +300,7 @@ object CrosswordLayoutEngine {
         level: Int, title: String,
         placed: List<PlacedEntry>,
         grid: Map<Pair<Int, Int>, Char>,
-        originalClues: List<CrosswordClue>
+        originalClues: List<CrosswordClue>,
     ): RenderedCrossword {
         val minRow = grid.keys.minOf { it.first }
         val maxRow = grid.keys.maxOf { it.first }

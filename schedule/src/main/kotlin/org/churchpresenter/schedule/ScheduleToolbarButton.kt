@@ -24,7 +24,8 @@ enum class ScheduleToolbarButton {
 enum class ScheduleToolbarIconSize(val buttonSize: Dp, val iconSize: Dp) {
     SMALL(26.dp, 14.dp),
     MEDIUM(32.dp, 18.dp),
-    LARGE(40.dp, 22.dp);
+    LARGE(40.dp, 22.dp),
+    ;
 
     /** The menu's own test tag for this entry. */
     val menuTag: String get() = "schedule_options_icon_size_${name.lowercase()}"

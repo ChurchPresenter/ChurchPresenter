@@ -124,7 +124,8 @@ fun resolveRemoteEventPresentation(
         RemoteEventType.PRESENTATION_CONNECT,
         RemoteEventType.CALENDAR_ENROLL,
         RemoteEventType.QA_ADMIN_CONNECT,
-        RemoteEventType.MUSICIAN_CONNECT -> Icons.Filled.Smartphone
+        RemoteEventType.MUSICIAN_CONNECT,
+        -> Icons.Filled.Smartphone
         RemoteEventType.PLANNER_CONNECT -> Icons.Filled.Computer
         RemoteEventType.QA_ADD,
         RemoteEventType.QA_EDIT,
@@ -134,13 +135,15 @@ fun resolveRemoteEventPresentation(
         RemoteEventType.QA_DONE,
         RemoteEventType.QA_DISPLAY,
         RemoteEventType.QA_CLEAR_DISPLAY,
-        RemoteEventType.QA_CLEAR_ALL -> Icons.Filled.QuestionAnswer
+        RemoteEventType.QA_CLEAR_ALL,
+        -> Icons.Filled.QuestionAnswer
         else                            -> Icons.Filled.Notifications
     }
     // Go-live/project actions read as blue; schedule edits read as amber, matching the design.
     val typeAccent: Color = when (event.type) {
         RemoteEventType.ADD_TO_SCHEDULE,
-        RemoteEventType.REMOVE_FROM_SCHEDULE -> AppTheme.colors.warning
+        RemoteEventType.REMOVE_FROM_SCHEDULE,
+        -> AppTheme.colors.warning
         else -> AppTheme.colors.primary
     }
     val bodyTitle = event.title.ifBlank {
@@ -372,7 +375,7 @@ private enum class ActionIconStyle {
     Outlined,
     PrimaryOutlined,
     SuccessFilled,
-    PrimaryFilled
+    PrimaryFilled,
 }
 
 @Composable
@@ -380,7 +383,7 @@ private fun ActionIconButton(
     tooltip: String,
     onClick: () -> Unit,
     icon: ImageVector,
-    style: ActionIconStyle
+    style: ActionIconStyle,
 ) {
     Tooltip(text = tooltip) {
         when (style) {

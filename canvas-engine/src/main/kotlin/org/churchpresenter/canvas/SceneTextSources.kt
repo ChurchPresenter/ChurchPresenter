@@ -206,7 +206,7 @@ private fun CurvedBibleText(
     textColor: Color,
     refColor: Color,
     fontFamily: FontFamily,
-    fontScale: Float
+    fontScale: Float,
 ) {
     Column(modifier = Modifier.fillMaxSize().padding(8.dp)) {
         CurvedText(

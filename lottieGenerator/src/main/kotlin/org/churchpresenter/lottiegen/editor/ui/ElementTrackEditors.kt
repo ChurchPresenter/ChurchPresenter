@@ -197,7 +197,7 @@ internal fun KeyframeTable(
     label: String?,
     keyframes: List<SpecKeyframe>,
     arity: Int,
-    onChange: (List<SpecKeyframe>) -> Unit
+    onChange: (List<SpecKeyframe>) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         if (label != null) {

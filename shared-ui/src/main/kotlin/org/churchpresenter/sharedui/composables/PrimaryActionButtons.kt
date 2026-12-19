@@ -134,7 +134,7 @@ fun GoLiveButton(
     enabled: Boolean = true,
     dimmed: Boolean = false,
     showsShortcut: Boolean = false,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val key = if (showsShortcut) LocalShortcuts.current.label(ShortcutAction.GO_LIVE) else ""
     val tooltip = if (key.isEmpty()) {
@@ -165,7 +165,7 @@ fun SavePresetButton(
     onClick: () -> Unit,
     tooltipText: String,
     enabled: Boolean = true,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     ActionIconButton(
         onClick = onClick,
@@ -185,7 +185,7 @@ fun AddToScheduleButton(
     onClick: () -> Unit,
     tooltipText: String,
     enabled: Boolean = true,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     ActionIconButton(
         onClick = onClick,

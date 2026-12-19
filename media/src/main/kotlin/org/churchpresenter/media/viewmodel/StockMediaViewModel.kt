@@ -27,7 +27,7 @@ enum class StockDownloadError { NETWORK_ERROR, FAILURE }
  */
 class StockMediaViewModel(
     private val mediaType: StockMediaClient.StockMediaType,
-    private val source: StockMediaClient.StockSource
+    private val source: StockMediaClient.StockSource,
 ) {
     private val viewModelScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
 

@@ -28,7 +28,7 @@ import org.churchpresenter.sharedui.filechooser.FileChooser
 /** Saves to the current file if known, otherwise prompts like Save As. */
 suspend fun ScheduleViewModel.saveSchedule(
     dialogTitle: String = "Save Schedule As",
-    fileFilterDescription: String = "Church Presenter Schedule (*.cps)"
+    fileFilterDescription: String = "Church Presenter Schedule (*.cps)",
 ) {
     val existing = currentFilePath
     if (existing != null) {
@@ -65,7 +65,7 @@ internal fun ScheduleViewModel.scheduleDialogStart(): Path? =
 /** Always opens a save-file dialog and serializes the schedule to a .cps file. */
 suspend fun ScheduleViewModel.saveScheduleAs(
     dialogTitle: String = "Save Schedule As",
-    fileFilterDescription: String = "Church Presenter Schedule (*.cps)"
+    fileFilterDescription: String = "Church Presenter Schedule (*.cps)",
 ) {
     val start = withContext(Dispatchers.IO) { scheduleDialogStart() }
     val file = FileChooser.platformInstance.save(
@@ -89,7 +89,7 @@ suspend fun ScheduleViewModel.saveScheduleAs(
 /** Opens an open-file dialog and loads a schedule from a .cps file. */
 suspend fun ScheduleViewModel.loadSchedule(
     dialogTitle: String = "Open Schedule",
-    fileFilterDescription: String = "Church Presenter Schedule (*.cps)"
+    fileFilterDescription: String = "Church Presenter Schedule (*.cps)",
 ) {
     if (_isFollowingRemote.value) return
     val start = withContext(Dispatchers.IO) { scheduleDialogStart() }

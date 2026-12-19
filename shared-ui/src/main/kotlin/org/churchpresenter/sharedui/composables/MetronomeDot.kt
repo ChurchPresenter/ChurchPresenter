@@ -46,7 +46,7 @@ fun MetronomeDot(
     active: Boolean,
     modifier: Modifier = Modifier,
     size: Dp = 18.dp,
-    color: Color = AppTheme.colors.shine
+    color: Color = AppTheme.colors.shine,
 ) {
     var flashOn by remember { mutableStateOf(false) }
     LaunchedEffect(bpm, active) {

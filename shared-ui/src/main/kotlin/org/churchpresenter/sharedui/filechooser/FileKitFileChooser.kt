@@ -71,7 +71,7 @@ object FileKitFileChooser : FileChooser() {
         filters: List<FileNameExtensionFilter>,
         selectDirectory: Boolean,
         multiple: Boolean,
-        openNative: suspend (PickerMode, FileKitType, PlatformFile) -> List<File>?
+        openNative: suspend (PickerMode, FileKitType, PlatformFile) -> List<File>?,
     ): List<Path>? {
         val mode = pickerMode(selectDirectory, multiple)
         val picked = openNative(mode, filters.toFileKitType(), PlatformFile(path.toFile()))
@@ -96,8 +96,8 @@ object FileKitFileChooser : FileChooser() {
             baseName: String,
             defaultExtension: String?,
             allowed: Set<String>?,
-            directory: PlatformFile
-        ) -> File?
+            directory: PlatformFile,
+        ) -> File?,
     ): Path? {
         val extensions = filters.allExtensions()
         val (baseName, extension) = saveNameParts(suggestedName, extensions)
@@ -110,7 +110,7 @@ object FileKitFileChooser : FileChooser() {
         filters: List<FileNameExtensionFilter>,
         title: String,
         selectDirectory: Boolean,
-        multiple: Boolean
+        multiple: Boolean,
     ): List<Path>? = withNativeDialog(
         context = "FileKitFileChooser.chooseImpl",
         attempt = {
@@ -143,7 +143,7 @@ object FileKitFileChooser : FileChooser() {
         location: Path,
         suggestedName: String,
         filters: List<FileNameExtensionFilter>,
-        title: String
+        title: String,
     ): Path? = withNativeDialog(
         context = "FileKitFileChooser.saveImpl",
         attempt = {
@@ -243,7 +243,7 @@ internal fun allowedExtensions(extensions: List<String>): Set<String>? =
  */
 internal fun chooseParentWindow(
     activeWindow: java.awt.Window?,
-    windows: Array<java.awt.Window>
+    windows: Array<java.awt.Window>,
 ): java.awt.Window? =
     activeWindow
         ?: windows.firstOrNull { it.isShowing && it.isFocused }

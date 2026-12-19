@@ -33,7 +33,7 @@ fun ShadowDetailRow(
     onColorChange: (String) -> Unit,
     onSizeChange: (Int) -> Unit,
     onOpacityChange: (Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     FlowRow(
         modifier = modifier.fillMaxWidth(),

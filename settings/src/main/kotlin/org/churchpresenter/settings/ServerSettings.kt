@@ -25,7 +25,7 @@ data class ServerSettings(
     /** Serves the web planner at /planner to the local network, for planning Calendar services. */
     val webPlannerEnabled: Boolean = false,
     /** Maximum media-file upload size (in MB) accepted from companion devices. */
-    val maxMediaUploadMb: Int = Constants.DEFAULT_MAX_MEDIA_UPLOAD_MB
+    val maxMediaUploadMb: Int = Constants.DEFAULT_MAX_MEDIA_UPLOAD_MB,
 )
 
 /** The ports a TCP server can listen on. */

@@ -67,7 +67,7 @@ object PlanningCenterClient {
     data class TokenSet(
         val accessToken: String,
         val refreshToken: String,
-        val expiresAtEpochMs: Long
+        val expiresAtEpochMs: Long,
     )
 
     data class ConnectedPerson(val displayName: String)
@@ -123,7 +123,7 @@ object PlanningCenterClient {
     internal data class TokenResponse(
         @SerialName("access_token") val accessToken: String = "",
         @SerialName("refresh_token") val refreshToken: String = "",
-        @SerialName("expires_in") val expiresIn: Long = 0L
+        @SerialName("expires_in") val expiresIn: Long = 0L,
     )
 
     suspend fun exchangeCodeForToken(
@@ -216,7 +216,7 @@ object PlanningCenterClient {
     internal data class PersonAttributes(
         val name: String? = null,
         @SerialName("first_name") val firstName: String? = null,
-        @SerialName("last_name") val lastName: String? = null
+        @SerialName("last_name") val lastName: String? = null,
     )
 
     @Serializable
@@ -283,7 +283,7 @@ object PlanningCenterClient {
         val arrangementId: String? = null,
         val songTitle: String? = null,
         val songAuthor: String? = null,
-        val songCcliNumber: String? = null
+        val songCcliNumber: String? = null,
     )
 
     data class ArrangementDetail(val chordChart: String, val lyrics: String)

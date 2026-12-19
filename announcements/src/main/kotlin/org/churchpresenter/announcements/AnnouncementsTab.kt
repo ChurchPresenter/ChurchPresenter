@@ -240,7 +240,7 @@ internal fun TimerColumn(
     label: String,
     onIncrement: () -> Unit,
     onDecrement: () -> Unit,
-    onValueChange: (String) -> Unit
+    onValueChange: (String) -> Unit,
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,

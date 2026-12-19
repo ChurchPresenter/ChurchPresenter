@@ -38,7 +38,7 @@ class SpecTrackAndPlacementTest {
         tracks: List<AnimTrack> = emptyList(),
         placement: Placement = Placement(),
         paint: PaintSpec = PaintSpec(),
-        growFrom: GrowOrigin = GrowOrigin.CENTER
+        growFrom: GrowOrigin = GrowOrigin.CENTER,
     ) = RectElement(
         id = "r", size = SizeSpec.Em(2.0, 1.0),
         tracks = tracks, placement = placement, paint = paint, growFrom = growFrom

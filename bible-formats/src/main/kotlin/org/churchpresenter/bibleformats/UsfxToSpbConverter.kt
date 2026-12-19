@@ -61,7 +61,7 @@ object UsfxToSpbConverter {
         name: String,
         language: String?,
         rights: String = "",
-        source: String = ""
+        source: String = "",
     ): ParsedBible {
         val factory = DocumentBuilderFactory.newInstance()
         factory.isNamespaceAware = false
@@ -139,7 +139,7 @@ object UsfxToSpbConverter {
     /** Accumulates the running text into books/chapters/verses as the milestones go past. */
     private class Collector(
         private val bookNames: Map<String, String>,
-        private val language: String?
+        private val language: String?,
     ) {
         private var bookNumber: Int? = null
         private var bookName: String = ""

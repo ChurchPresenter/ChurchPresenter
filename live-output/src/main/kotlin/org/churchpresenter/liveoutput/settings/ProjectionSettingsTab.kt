@@ -116,7 +116,7 @@ data class DetectedScreen(
     val boundsX: Int = Int.MIN_VALUE,
     val boundsY: Int = Int.MIN_VALUE,
     val boundsW: Int = 0,
-    val boundsH: Int = 0
+    val boundsH: Int = 0,
 ) {
     /** What a name typed for this monitor is stored against — see [ProjectionSettings.screenNames]. */
     val key: String get() = screenKey(boundsX, boundsY, boundsW, boundsH)

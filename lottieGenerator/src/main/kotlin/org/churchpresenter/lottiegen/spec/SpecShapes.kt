@@ -85,7 +85,7 @@ internal class SpecShapes(
     }
 
     fun buildPolygon(
-        element: PolygonElement
+        element: PolygonElement,
     ) {
         val flow = layout.flowSign(element.placement)
         val naturalXs = element.verticesEm.map { layout.em(it.getOrElse(0) { 0.0 }) }
@@ -110,7 +110,7 @@ internal class SpecShapes(
     }
 
     fun buildPath(
-        element: PathElement
+        element: PathElement,
     ) {
         // The flow sign flips vertex AND tangent x-components, so a curve keeps its
         // handedness mirrored on right alignment; the fit factor stretches both so a
@@ -146,7 +146,7 @@ internal class SpecShapes(
         element: ElementSpec,
         rest: SpecPoint,
         w: Double,
-        h: Double
+        h: Double,
     ): JsonObject {
         val flow = layout.flowSign(element.placement)
         val pivotX = layout.em(element.placement.pivotXEm) * flow

@@ -75,7 +75,7 @@ object AppDataDir {
         homeDir: String? = System.getProperty("user.home"),
         osName: String = System.getProperty("os.name", ""),
         tempDir: String? = System.getProperty("java.io.tmpdir"),
-        env: (String) -> String? = { System.getenv(it) }
+        env: (String) -> String? = { System.getenv(it) },
     ): File {
         val candidates = candidates(homeDir, osName, tempDir, env)
         return candidates.firstOrNull { isUsable(it) } ?: candidates.first()
@@ -85,7 +85,7 @@ object AppDataDir {
         homeDir: String?,
         osName: String,
         tempDir: String?,
-        env: (String) -> String?
+        env: (String) -> String?,
     ): List<File> {
         val home = homeCandidate(homeDir)
         val platform = if (osName.lowercase().contains("win")) {

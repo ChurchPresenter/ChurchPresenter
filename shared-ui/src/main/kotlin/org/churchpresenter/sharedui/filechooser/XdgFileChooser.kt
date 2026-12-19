@@ -55,7 +55,7 @@ object XdgFileChooser : FileChooser() {
         filters: List<FileNameExtensionFilter>,
         title: String,
         selectDirectory: Boolean,
-        multiple: Boolean
+        multiple: Boolean,
     ): List<Path>? = withNativeDialog(
         context = "XdgFileChooser.chooseImpl",
         attempt = {
@@ -69,7 +69,7 @@ object XdgFileChooser : FileChooser() {
         location: Path,
         suggestedName: String,
         filters: List<FileNameExtensionFilter>,
-        title: String
+        title: String,
     ): Path? = withNativeDialog(
         context = "XdgFileChooser.saveImpl",
         attempt = {
@@ -155,7 +155,7 @@ object XdgFileChooser : FileChooser() {
         request: DialogRequest,
         uniqueName: String,
         token: String,
-        ask: suspend (options: Map<String, Variant<*>>, requestPath: String) -> List<String>?
+        ask: suspend (options: Map<String, Variant<*>>, requestPath: String) -> List<String>?,
     ): List<Path>? = toPaths(
         ask(
             buildOptions(request, token),
@@ -166,7 +166,7 @@ object XdgFileChooser : FileChooser() {
     private suspend inline fun openFileChooser(
         request: DialogRequest,
         // crossinline: invoked from inside the request lambda below, so it cannot return non-locally
-        crossinline dbusMethod: DBusFileChooser.(String, String, Map<String, Variant<*>>) -> DBusPath
+        crossinline dbusMethod: DBusFileChooser.(String, String, Map<String, Variant<*>>) -> DBusPath,
     ): List<Path>? {
         // Created before the connection so a bus that drops can end the wait — see cancelOnDisconnect.
         val response = CompletableDeferred<List<String>?>()
@@ -207,11 +207,11 @@ object XdgFileChooser : FileChooser() {
     @Suppress("unused")
     internal class DBusFilter(
         @Position(0) val name: String,
-        @Position(1) val patterns: Array<Pattern>
+        @Position(1) val patterns: Array<Pattern>,
     ) : Struct() {
         internal class Pattern(
             @Position(0) val type: UInt32,
-            @Position(1) val pattern: String
+            @Position(1) val pattern: String,
         ) : Struct()
     }
 
@@ -221,7 +221,7 @@ object XdgFileChooser : FileChooser() {
         fun OpenFile(
             parentWindow: String,
             title: String,
-            options: Map<String, Variant<*>>
+            options: Map<String, Variant<*>>,
         ): DBusPath
 
         fun SaveFile(

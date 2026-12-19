@@ -47,7 +47,7 @@ object AtemConnectionManager {
         host: String,
         port: Int = 9910,
         needsState: Boolean = false,
-        block: suspend (AtemClient) -> T
+        block: suspend (AtemClient) -> T,
     ): T = mutex.withLock {
         runInvalidatingOnFailure(ensureConnected(host, port, needsState), block)
     }
@@ -62,7 +62,7 @@ object AtemConnectionManager {
         host: String,
         port: Int = 9910,
         needsState: Boolean = false,
-        block: suspend (AtemClient) -> Unit
+        block: suspend (AtemClient) -> Unit,
     ): Boolean {
         if (!mutex.tryLock()) return false
         try {

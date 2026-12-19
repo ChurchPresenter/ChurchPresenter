@@ -97,7 +97,7 @@ fun SceneSourceRenderer(
     source: SceneSource,
     modifier: Modifier = Modifier,
     fontScale: Float = 1f,
-    showDiagnostics: Boolean = true
+    showDiagnostics: Boolean = true,
 ) {
     when (source) {
         is SceneSource.ImageSource -> ImageSourceContent(source, modifier)

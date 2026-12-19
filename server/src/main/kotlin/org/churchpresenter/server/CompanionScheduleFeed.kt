@@ -39,7 +39,7 @@ fun CompanionServer.updatePictures(
     folderId: String,
     folderName: String,
     folderPath: String,
-    imageFiles: List<File>
+    imageFiles: List<File>,
 ) {
     val catalog = pictures.update(folderId, folderName, folderPath, imageFiles)
     broadcast(WebSocketMessage(

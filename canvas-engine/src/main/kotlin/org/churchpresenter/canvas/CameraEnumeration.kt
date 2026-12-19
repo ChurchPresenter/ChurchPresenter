@@ -21,7 +21,7 @@ data class CameraDevice(
     val path: String,
     val displayName: String,
     val isDeckLink: Boolean = false,
-    val deckLinkIndex: Int = -1
+    val deckLinkIndex: Int = -1,
 )
 
 internal fun listCameraDevicesWithDeckLink(deckLinkDeviceFormat: String = "DeckLink: %1\$s"): List<CameraDevice> =
@@ -127,7 +127,7 @@ internal fun List<CameraDevice>.asListing(enumerator: CameraEnumerator): CameraL
 
 internal fun listLinuxCameras(
     devDir: File = File("/dev"),
-    v4l2ClassDir: File = File("/sys/class/video4linux")
+    v4l2ClassDir: File = File("/sys/class/video4linux"),
 ): List<CameraDevice> {
     return try {
         devDir.listFiles { f -> f.name.startsWith("video") }

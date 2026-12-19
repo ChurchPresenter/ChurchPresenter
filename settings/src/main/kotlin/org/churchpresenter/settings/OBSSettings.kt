@@ -9,5 +9,5 @@ data class OBSSettings(
     val port: Int = 4455,
     val password: String = "",
     val defaultScene: String = "",
-    val sceneMappings: Map<String, String> = emptyMap()
+    val sceneMappings: Map<String, String> = emptyMap(),
 )

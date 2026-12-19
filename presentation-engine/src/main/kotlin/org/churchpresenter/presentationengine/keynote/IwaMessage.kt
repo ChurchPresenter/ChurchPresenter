@@ -7,7 +7,7 @@ package org.churchpresenter.presentationengine.keynote
  * schema drift across Keynote versions.
  */
 internal class IwaMessage private constructor(
-    private val fields: Map<Int, List<Value>>
+    private val fields: Map<Int, List<Value>>,
 ) {
 
     internal sealed interface Value {

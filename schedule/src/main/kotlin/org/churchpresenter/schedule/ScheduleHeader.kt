@@ -99,7 +99,7 @@ internal fun ScheduleHeader(
     hiddenButtons: Set<String> = emptySet(),
     onToggleButton: (ScheduleToolbarButton) -> Unit = {},
     toolbarIconSize: ScheduleToolbarIconSize = ScheduleToolbarIconSize.SMALL,
-    onToolbarIconSizeChange: (ScheduleToolbarIconSize) -> Unit = {}
+    onToolbarIconSizeChange: (ScheduleToolbarIconSize) -> Unit = {},
 ) {
     Column(
         modifier = Modifier

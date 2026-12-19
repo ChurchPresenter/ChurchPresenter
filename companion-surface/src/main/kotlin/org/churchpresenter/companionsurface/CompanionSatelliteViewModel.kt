@@ -237,7 +237,7 @@ private data class SlotRegistrationParams(
     val columns: Int,
     val bitmapSize: Int,
     val productName: String,
-    val reconnectDelayMs: Int
+    val reconnectDelayMs: Int,
 )
 
 private fun CompanionSatelliteViewModel.paramsFor(

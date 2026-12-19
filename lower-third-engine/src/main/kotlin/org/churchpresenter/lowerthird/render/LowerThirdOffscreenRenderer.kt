@@ -94,7 +94,7 @@ class LowerThirdOffscreenRenderer(
     suspend fun <T> withSession(
         lottieJson: String,
         initialProgress: Float = 0f,
-        block: suspend (renderFrame: suspend (Float) -> IntArray) -> T
+        block: suspend (renderFrame: suspend (Float) -> IntArray) -> T,
     ): T = withContext(Dispatchers.Default) {
         var currentProgress by mutableStateOf(initialProgress)
         var compositionLoaded by mutableStateOf(false)

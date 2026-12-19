@@ -9,5 +9,5 @@ data class CompanionButtonState(
     val text: String = "",
     val color: String? = null,
     val textColor: String? = null,
-    val pressed: Boolean = false
+    val pressed: Boolean = false,
 )

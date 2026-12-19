@@ -114,5 +114,5 @@ internal fun openSpbReader(resourcePath: String): java.io.BufferedReader {
 /** Encodes (bookId, chapterNum) as a single Long key for the HashMap. */
 internal fun chapterKey(
     book: Int,
-    chapter: Int
+    chapter: Int,
 ): Long = book.toLong().shl(CHAPTER_KEY_BOOK_SHIFT) or chapter.toLong()

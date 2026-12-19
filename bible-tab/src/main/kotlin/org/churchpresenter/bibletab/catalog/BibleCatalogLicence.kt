@@ -58,7 +58,7 @@ internal fun LicenceConfirmation(
     module: BibleModule,
     isReinstall: Boolean,
     onConfirm: () -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
 ) {
     val showsEnglishBookNames = module.sourceId == BibleSourceId.BEBLIA &&
         !BebliaSource.hasLocalisedBookNames(module.language)

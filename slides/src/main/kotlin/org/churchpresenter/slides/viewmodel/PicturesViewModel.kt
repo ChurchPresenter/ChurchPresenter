@@ -221,7 +221,7 @@ class PicturesViewModel private constructor(
         folderPath: String,
         imageCount: Int,
         presenterManager: SlidesOutput? = null,
-        fetchBytes: suspend (index: Int) -> ByteArray?
+        fetchBytes: suspend (index: Int) -> ByteArray?,
     ) {
         clearImages()
         val displayFolder = File(folderPath)

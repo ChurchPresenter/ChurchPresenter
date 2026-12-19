@@ -182,7 +182,7 @@ object Fixtures {
     data class TimingTarget(
         val shapeId: Long,
         /** Paragraph indices when the shape builds by paragraph; empty = whole-shape target. */
-        val paragraphs: List<Int> = emptyList()
+        val paragraphs: List<Int> = emptyList(),
     )
 
     /**
@@ -317,7 +317,7 @@ object Fixtures {
         previewPdf: ByteArray?,
         thumbnails: Map<String, ByteArray>,
         slideIwaIds: List<Long>,
-        name: String = "fixture.key"
+        name: String = "fixture.key",
     ): File {
         val file = File(dir, name)
         ZipOutputStream(file.outputStream()).use { zip ->

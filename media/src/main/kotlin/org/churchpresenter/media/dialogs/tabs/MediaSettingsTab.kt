@@ -50,7 +50,7 @@ import org.churchpresenter.theme.AppTheme
 @Composable
 fun MediaSettingsTab(
     settings: AppSettings,
-    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ) {
     Box(
         modifier = Modifier
@@ -254,7 +254,7 @@ private fun SectionHeader(text: String) {
 @Composable
 private fun SettingRow(
     label: String,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),

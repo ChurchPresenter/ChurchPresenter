@@ -107,7 +107,7 @@ internal class SpecBuild(
     }
 
     private fun buildLogo(
-        element: LogoElement
+        element: LogoElement,
     ) {
         val logoData = cfg.logoData ?: return
         if (cfg.logoW <= 0 || cfg.logoH <= 0) return
@@ -141,7 +141,7 @@ internal class SpecBuild(
      */
 
     private fun buildImage(
-        element: ImageElement
+        element: ImageElement,
     ) {
         if (element.dataUri.isEmpty() || element.naturalW <= 0 || element.naturalH <= 0) return
         val (w, h) = layout.resolveSize(element)
@@ -194,7 +194,7 @@ internal class SpecBuild(
     // ------------------------------------------------------------------ text
 
     private fun buildText(
-        element: TextElement
+        element: TextElement,
     ) {
         val text: String
         val sizePx: Double

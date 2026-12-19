@@ -203,7 +203,8 @@ internal object KeynoteTextPainter {
         for (char in text) {
             when (Character.getDirectionality(char)) {
                 Character.DIRECTIONALITY_RIGHT_TO_LEFT,
-                Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC -> return true
+                Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC,
+                -> return true
                 Character.DIRECTIONALITY_LEFT_TO_RIGHT -> return false
                 else -> {}
             }

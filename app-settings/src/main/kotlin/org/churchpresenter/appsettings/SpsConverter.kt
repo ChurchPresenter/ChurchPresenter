@@ -9,7 +9,7 @@ import java.sql.SQLException
 data class ConversionResult(
     val songsConverted: Int,
     val songbookFolder: String,
-    val errors: List<String>
+    val errors: List<String>,
 )
 
 class SpsConverter {

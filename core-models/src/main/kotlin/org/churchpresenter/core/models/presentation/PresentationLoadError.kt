@@ -4,5 +4,5 @@ enum class PresentationLoadError {
     PASSWORD_PROTECTED,
     EMPTY_DOCUMENT,
     LIBRARY_MISSING,
-    RENDER_FAILED
+    RENDER_FAILED,
 }

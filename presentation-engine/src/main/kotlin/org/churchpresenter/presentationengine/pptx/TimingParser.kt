@@ -152,7 +152,7 @@ internal object TimingParser {
 
     private inline fun behaviorNode(
         cBhvr: CTTLCommonBehaviorData,
-        build: (CTTLCommonBehaviorData, Long?, Long) -> TimingBehavior
+        build: (CTTLCommonBehaviorData, Long?, Long) -> TimingBehavior,
     ): TimeNode {
         val cTn = cBhvr.cTn
         val dur = if (cTn.isSetDur) TimingValues.parseTlTime(cTn.dur) else null

@@ -46,5 +46,5 @@ enum class Language(val code: String, val nativeName: String, val rightToLeft: B
     TAMIL("ta", "தமிழ்"),
     TAGALOG("tl", "Tagalog"),
     SWAHILI("sw", "Kiswahili"),
-    TAHITIAN("ty", "Reo Tahiti")
+    TAHITIAN("ty", "Reo Tahiti"),
 }

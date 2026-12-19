@@ -53,7 +53,7 @@ private const val HANDLE_MIDPOINT = 0.5f
 
 data class SnapLine(
     val orientation: SnapOrientation,
-    val position: Float // normalized 0-1
+    val position: Float, // normalized 0-1
 )
 
 enum class SnapOrientation { HORIZONTAL, VERTICAL }
@@ -467,7 +467,7 @@ internal data class ResizeHandleDef(
     /** 0, 0.5 or 1 along the source's height — 0 is its top edge. */
     val anchorY: Float,
     val cursor: Int,
-    val onDrag: (SourceTransform, Offset) -> SourceTransform
+    val onDrag: (SourceTransform, Offset) -> SourceTransform,
 )
 
 /**
@@ -522,7 +522,7 @@ internal fun ResizeHandles(
     transform: SourceTransform,
     canvasWidth: Float,
     canvasHeight: Float,
-    onTransformChanged: (SourceTransform) -> Unit
+    onTransformChanged: (SourceTransform) -> Unit,
 ) {
     val handleSize = 8.dp
     val density = LocalDensity.current
@@ -579,7 +579,7 @@ internal fun RotateHandle(
     transform: SourceTransform,
     canvasWidth: Float,
     canvasHeight: Float,
-    onTransformChanged: (SourceTransform) -> Unit
+    onTransformChanged: (SourceTransform) -> Unit,
 ) {
     val handleSize = 10.dp
     val handleOffset = 25.dp

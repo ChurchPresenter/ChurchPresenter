@@ -19,7 +19,8 @@ enum class UpdateCheckInterval(private val days: Int?) {
     EVERY_2_MONTHS(60),
     EVERY_3_MONTHS(90),
     EVERY_6_MONTHS(180),
-    NEVER(null);
+    NEVER(null),
+    ;
 
     fun isDueSince(lastCheckedAtMillis: Long): Boolean {
         val intervalDays = days ?: return false

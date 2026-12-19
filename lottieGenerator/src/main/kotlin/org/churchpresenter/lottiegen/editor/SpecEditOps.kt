@@ -28,7 +28,7 @@ fun ElementSpec.withCommon(
     name: String = this.name,
     visibleWhen: List<VisibilityRule> = this.visibleWhen,
     placement: Placement = this.placement,
-    tracks: List<AnimTrack> = this.tracks
+    tracks: List<AnimTrack> = this.tracks,
 ): ElementSpec = when (this) {
     is RectElement -> copy(name = name, visibleWhen = visibleWhen, placement = placement, tracks = tracks)
     is EllipseElement -> copy(name = name, visibleWhen = visibleWhen, placement = placement, tracks = tracks)

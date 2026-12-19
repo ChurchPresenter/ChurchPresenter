@@ -78,7 +78,7 @@ fun SectionCard(
     title: String,
     modifier: Modifier = Modifier,
     trailing: @Composable (() -> Unit)? = null,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     Column(
         modifier = modifier
@@ -120,7 +120,7 @@ fun CollapsibleSection(
     modifier: Modifier = Modifier,
     hint: String = "",
     initiallyExpanded: Boolean = false,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     var expanded by remember { mutableStateOf(initiallyExpanded) }
     val interaction = remember { MutableInteractionSource() }

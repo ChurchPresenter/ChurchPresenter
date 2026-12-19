@@ -120,7 +120,7 @@ internal object MotionPathFlattener {
         p1: Pair<Double, Double>,
         p2: Pair<Double, Double>,
         p3: Pair<Double, Double>,
-        t: Double
+        t: Double,
     ): Pair<Double, Double> {
         val u = 1 - t
         val x = u * u * u * p0.first + 3 * u * u * t * p1.first + 3 * u * t * t * p2.first + t * t * t * p3.first

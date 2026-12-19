@@ -164,7 +164,7 @@ internal fun PresenterWindows(
     val presenterOutputContent: @Composable (
         screenAssignment: ScreenAssignment,
         effectiveMode: Presenting,
-        screenNumber: Int?
+        screenNumber: Int?,
     ) -> Unit = { screenAssignment, effectiveMode, screenNumber ->
         HeldOutputFrame(hold = screenNumber?.let { screenHolds[it - 1] }) {
             PresenterOutputContent(

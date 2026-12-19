@@ -53,7 +53,7 @@ object BebliaSource : BibleSource {
      */
     internal fun BebliaCatalogIndex.Module.toBibleModule(
         commit: String,
-        languageNames: Map<String, LanguageNaming> = emptyMap()
+        languageNames: Map<String, LanguageNaming> = emptyMap(),
     ) = BibleModule(
         sourceId = BibleSourceId.BEBLIA,
         downloadKey = "$commit/$file",

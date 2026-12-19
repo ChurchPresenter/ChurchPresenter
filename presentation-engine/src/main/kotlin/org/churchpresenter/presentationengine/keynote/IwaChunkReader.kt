@@ -25,7 +25,7 @@ internal object IwaChunkReader {
     data class IwaObject(
         val identifier: Long,
         val type: Int,
-        val payload: ByteArray
+        val payload: ByteArray,
     )
 
     private const val ARCHIVE_INFO_IDENTIFIER = 1

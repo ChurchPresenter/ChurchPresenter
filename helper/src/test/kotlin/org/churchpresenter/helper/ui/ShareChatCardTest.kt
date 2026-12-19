@@ -42,7 +42,7 @@ class ShareChatCardTest {
     private fun ComposeUiTest.wick(state: HelperState, sender: ChatSender? = { message, email ->
         sent += message to email
         result
-    }) {
+    },) {
         setContent {
             ChurchPresenterTheme(themeMode = ThemeMode.DARK) {
                 HelperOverlay(

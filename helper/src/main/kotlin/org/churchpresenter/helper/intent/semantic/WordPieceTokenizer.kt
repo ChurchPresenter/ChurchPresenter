@@ -116,7 +116,8 @@ private fun isPunctuation(c: Int): Boolean {
         Character.CONNECTOR_PUNCTUATION.toInt(), Character.DASH_PUNCTUATION.toInt(),
         Character.START_PUNCTUATION.toInt(), Character.END_PUNCTUATION.toInt(),
         Character.INITIAL_QUOTE_PUNCTUATION.toInt(), Character.FINAL_QUOTE_PUNCTUATION.toInt(),
-        Character.OTHER_PUNCTUATION.toInt() -> true
+        Character.OTHER_PUNCTUATION.toInt(),
+        -> true
         else -> false
     }
 }

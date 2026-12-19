@@ -144,7 +144,8 @@ enum class ShortcutScope(val titleRes: StringResource, val hintRes: StringResour
     CANVAS(Res.string.shortcut_category_canvas, Res.string.shortcut_scope_canvas_hint),
 
     /** The macro keys: answered by the root handler, as [GLOBAL] is, and listed on their own. */
-    MACROS(Res.string.shortcut_category_macros, Res.string.shortcut_scope_macros_hint);
+    MACROS(Res.string.shortcut_category_macros, Res.string.shortcut_scope_macros_hint),
+    ;
 
     /**
      * Whether a binding in this scope competes with one in [other].
@@ -383,7 +384,8 @@ enum class ShortcutAction(
     CLEAR_GROUP_6(ShortcutScope.GLOBAL, Res.string.shortcut_description_clear_group_6, emptyList()),
     CLEAR_GROUP_7(ShortcutScope.GLOBAL, Res.string.shortcut_description_clear_group_7, emptyList()),
     CLEAR_GROUP_8(ShortcutScope.GLOBAL, Res.string.shortcut_description_clear_group_8, emptyList()),
-    CLEAR_GROUP_9(ShortcutScope.GLOBAL, Res.string.shortcut_description_clear_group_9, emptyList());
+    CLEAR_GROUP_9(ShortcutScope.GLOBAL, Res.string.shortcut_description_clear_group_9, emptyList()),
+    ;
 
     /**
      * Whether this belongs to a feature that is not ready for production yet: it is offered, and

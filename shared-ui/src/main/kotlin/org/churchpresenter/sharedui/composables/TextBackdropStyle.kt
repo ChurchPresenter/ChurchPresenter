@@ -25,7 +25,8 @@ enum class TextBackdropMode(val label: StringResource) {
     OFF(Res.string.backdrop_mode_off),
     FILL(Res.string.backdrop_mode_fill),
     BORDER(Res.string.backdrop_mode_border),
-    BOTH(Res.string.backdrop_mode_both);
+    BOTH(Res.string.backdrop_mode_both),
+    ;
 
     val drawsFill: Boolean get() = this == FILL || this == BOTH
     val drawsBorder: Boolean get() = this == BORDER || this == BOTH

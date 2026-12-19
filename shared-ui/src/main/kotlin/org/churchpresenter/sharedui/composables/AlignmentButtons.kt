@@ -69,7 +69,7 @@ fun HorizontalAlignmentButtons(
     leftValue: String,
     centerValue: String,
     rightValue: String,
-    buttonSize: Dp = 28.dp
+    buttonSize: Dp = 28.dp,
 ) {
     val right = stringResource(Res.string.align_right)
     val center = stringResource(Res.string.align_center)
@@ -96,7 +96,7 @@ fun VerticalAlignmentButtons(
     topValue: String,
     middleValue: String,
     bottomValue: String,
-    buttonSize: Dp = 28.dp
+    buttonSize: Dp = 28.dp,
 ) {
     val bottom = stringResource(Res.string.align_bottom)
     val middle = stringResource(Res.string.align_middle)

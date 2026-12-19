@@ -74,7 +74,7 @@ fun SourcePropertiesPanel(
     layouts: SourceLayouts? = null,
     /** The scene's main canvas, in pixels: the box is shown in its pixels, turned for the second layout. */
     canvasSize: IntSize = IntSize(DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT),
-    onSourceUpdate: (SceneSource) -> Unit
+    onSourceUpdate: (SceneSource) -> Unit,
 ) = Box(modifier) {
     val scroll = rememberScrollState()
     Column(

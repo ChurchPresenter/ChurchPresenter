@@ -12,7 +12,7 @@ import java.util.zip.ZipFile
 internal class ObjectIndex private constructor(
     private val objects: Map<Long, IwaObject>,
     /** TSP.DataInfo identifier → file name under Data/. */
-    val dataFileNames: Map<Long, String>
+    val dataFileNames: Map<Long, String>,
 ) {
 
     fun typeOf(identifier: Long): Int? = objects[identifier]?.type

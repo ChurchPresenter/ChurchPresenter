@@ -90,7 +90,7 @@ fun makeCurvedPath(
     vertices: List<List<Double>>,
     inTangents: List<List<Double>>,
     outTangents: List<List<Double>>,
-    closed: Boolean = false
+    closed: Boolean = false,
 ): JsonObject = buildJsonObject {
     put("ty", JsonPrimitive("sh"))
     put("d", JsonPrimitive(1))

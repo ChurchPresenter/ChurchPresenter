@@ -22,7 +22,9 @@ enum class OutputStyleScope {
     FULL_SCREEN,
 
     /** One output in either lower-third orientation: the `*LowerThird*` profile alone. */
-    LOWER_THIRD;
+    LOWER_THIRD,
+
+    ;
 
     val showsFullScreen: Boolean get() = this != LOWER_THIRD
 
@@ -47,7 +49,8 @@ enum class OutputStyleScope {
          */
         fun forDisplayMode(mode: String): OutputStyleScope = when (mode) {
             Constants.DISPLAY_MODE_LOWER_THIRD_HORIZONTAL,
-            Constants.DISPLAY_MODE_LOWER_THIRD_VERTICAL -> LOWER_THIRD
+            Constants.DISPLAY_MODE_LOWER_THIRD_VERTICAL,
+            -> LOWER_THIRD
             else -> FULL_SCREEN
         }
     }

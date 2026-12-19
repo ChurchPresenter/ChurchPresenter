@@ -95,7 +95,7 @@ fun PicturesTab(
     selectedPictureItemVersion: Int = 0,
     presenterManager: SlidesOutput? = null,
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit = {},
-    viewModel: PicturesViewModel = remember { PicturesViewModel(appSettings) }
+    viewModel: PicturesViewModel = remember { PicturesViewModel(appSettings) },
 ) {
     val folderDialogTitle = stringResource(Res.string.select_image_folder_dialog)
     val focusRequester = remember { FocusRequester() }

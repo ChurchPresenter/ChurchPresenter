@@ -64,7 +64,7 @@ fun AddWebsiteDialog(
 @Composable
 internal fun AddWebsiteDialogContent(
     onDismiss: () -> Unit,
-    onConfirm: (url: String, title: String) -> Unit
+    onConfirm: (url: String, title: String) -> Unit,
 ) {
     var url by remember { mutableStateOf("https://") }
     var displayTitle by remember { mutableStateOf("") }

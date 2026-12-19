@@ -38,7 +38,7 @@ class LowerThirdSequencerTest {
     /** Subscribe to [flow], guarantee the subscription is live, then run [block] and await one item. */
     private inline fun <T> captureFirst(
         flow: kotlinx.coroutines.flow.MutableSharedFlow<T>,
-        crossinline block: suspend () -> Unit
+        crossinline block: suspend () -> Unit,
     ): T = runBlocking {
         val received = Channel<T>(capacity = 1)
         val collector = launch { flow.collect { received.trySend(it) } }
