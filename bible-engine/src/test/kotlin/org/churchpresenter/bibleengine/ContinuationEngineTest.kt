@@ -28,8 +28,13 @@ class ContinuationEngineTest {
         )
     }
 
-    private fun stateWithSticky(book: Int?, chapter: Int?, transcript: String, translation: String = "",
-                                expiresAt: Long = System.currentTimeMillis() + 60_000L,): UtteranceState {
+    private fun stateWithSticky(
+        book: Int?,
+        chapter: Int?,
+        transcript: String,
+        translation: String = "",
+                                expiresAt: Long = System.currentTimeMillis() + 60_000L,
+    ): UtteranceState {
         val state = UtteranceState(id = "test")
         state.watchBook = book
         state.watchChapter = chapter
@@ -159,8 +164,14 @@ class ContinuationEngineTest {
     // A book/chapter/verse reference plus the utterance and its clock: six values because the state
     // being built has six, and defaulting any of them would hide what a test is pinning.
     @Suppress("LongParameterList")
-    private fun stateWithLastDetected(t: EngineTranslation, book: Int, chapter: Int, verse: Int,
-                                      transcript: String, now: Long,): UtteranceState {
+    private fun stateWithLastDetected(
+        t: EngineTranslation,
+        book: Int,
+        chapter: Int,
+        verse: Int,
+                                      transcript: String,
+        now: Long,
+    ): UtteranceState {
         val state = UtteranceState(id = "test")
         state.lastDetected = UtteranceLastRef(book, chapter, verse)
         state.lastDetectedAt = now

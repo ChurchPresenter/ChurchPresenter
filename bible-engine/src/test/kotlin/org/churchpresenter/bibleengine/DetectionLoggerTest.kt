@@ -63,8 +63,13 @@ class DetectionLoggerTest {
     // ── Detection and candidate logs ──────────────────────────────────────────
 
     private fun event(
-        bookId: Int = 43, chapter: Int = 3, verseStart: Int = 16, verseEnd: Int? = null,
-        displayRef: String = "John 3:16", confidence: Double = 0.92, matchType: String = "explicit",
+        bookId: Int = 43,
+        chapter: Int = 3,
+        verseStart: Int = 16,
+        verseEnd: Int? = null,
+        displayRef: String = "John 3:16",
+        confidence: Double = 0.92,
+        matchType: String = "explicit",
     ) = ScriptureEvent(
         type = "scripture",
         id = "evt-1",

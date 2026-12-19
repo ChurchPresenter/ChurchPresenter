@@ -39,10 +39,13 @@ class ShareChatCardTest {
     private val sent = mutableListOf<Pair<String, String>>()
     private var result = ChatSendResult.SENT
 
-    private fun ComposeUiTest.wick(state: HelperState, sender: ChatSender? = { message, email ->
+    private fun ComposeUiTest.wick(
+        state: HelperState,
+        sender: ChatSender? = { message, email ->
         sent += message to email
         result
-    },) {
+    },
+    ) {
         setContent {
             ChurchPresenterTheme(themeMode = ThemeMode.DARK) {
                 HelperOverlay(

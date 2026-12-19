@@ -51,8 +51,13 @@ class PcoImportSelectionTest {
         home.deleteRecursively()
     }
 
-    private fun item(id: String, type: String, title: String = "Item $id", description: String = "",
-        songTitle: String? = null,) =
+    private fun item(
+        id: String,
+        type: String,
+        title: String = "Item $id",
+        description: String = "",
+        songTitle: String? = null,
+    ) =
         PlanningCenterClient.PlanItem(
             id = id, title = title, description = description, itemType = type, sequence = 0,
             songTitle = songTitle,

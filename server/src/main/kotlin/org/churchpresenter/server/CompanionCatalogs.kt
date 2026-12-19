@@ -119,8 +119,12 @@ internal fun buildBibleCatalog(bible: Bible, translation: String): BibleCatalogR
         bookTotal = bookDtos.size, verseTotal = totalVerses)
 }
 
-internal fun buildPresentationCatalog(id: String, fileName: String, fileType: String,
-                                     slideCount: Int,): PresentationCatalogResponse {
+internal fun buildPresentationCatalog(
+    id: String,
+    fileName: String,
+    fileType: String,
+                                     slideCount: Int,
+): PresentationCatalogResponse {
     val slides = (0 until slideCount).map { index ->
         SlideDto(slideIndex = index,
             thumbnailUrl = "${Constants.ENDPOINT_PRESENTATIONS}/$id/slides/$index")

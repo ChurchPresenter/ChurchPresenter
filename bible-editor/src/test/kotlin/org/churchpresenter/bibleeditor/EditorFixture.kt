@@ -120,8 +120,14 @@ class EditorFixture(rstContent: String = rst()) {
             } + chapter(ROMANS, 14, ROMANS_14_SYNODAL) + chapter(ROMANS, 16, ROMANS_16_SYNODAL),
         )
 
-        private fun entry(id: Long, ago: Long, verse: Int, before: VerseChange?, after: VerseChange?,
-            revertOf: Long? = null,) =
+        private fun entry(
+            id: Long,
+            ago: Long,
+            verse: Int,
+            before: VerseChange?,
+            after: VerseChange?,
+            revertOf: Long? = null,
+        ) =
             EditEntry(id, NOW - ago, "rst.spb", MATTHEW, 17, verse, before, after, revertOf,
                 original = "Original $verse.")
 

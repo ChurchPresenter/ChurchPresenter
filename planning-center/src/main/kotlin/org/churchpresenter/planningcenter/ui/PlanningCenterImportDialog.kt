@@ -145,8 +145,14 @@ fun PlanningCenterImportDialog(
     onAddPicture: (folderPath: String, folderName: String, imageCount: Int) -> Unit,
     onAddMedia: (mediaUrl: String, mediaTitle: String, mediaType: String) -> Unit,
     onAddAnnouncement: (text: String) -> Unit,
-    onAddBibleVerse: (bookName: String, chapter: Int, verseNumber: Int, verseText: String,
-        verseRange: String, bookId: Int,) -> Unit,
+    onAddBibleVerse: (
+        bookName: String,
+        chapter: Int,
+        verseNumber: Int,
+        verseText: String,
+        verseRange: String,
+        bookId: Int,
+    ) -> Unit,
     onConnected: (accessToken: String, refreshToken: String, expiresAtEpochMs: Long, personName: String) -> Unit,
     onDisconnect: () -> Unit,
 ) {
@@ -326,8 +332,14 @@ internal fun PlanningCenterImportDialogContent(
     onAddPicture: (folderPath: String, folderName: String, imageCount: Int) -> Unit,
     onAddMedia: (mediaUrl: String, mediaTitle: String, mediaType: String) -> Unit,
     onAddAnnouncement: (text: String) -> Unit,
-    onAddBibleVerse: (bookName: String, chapter: Int, verseNumber: Int, verseText: String,
-        verseRange: String, bookId: Int,) -> Unit,
+    onAddBibleVerse: (
+        bookName: String,
+        chapter: Int,
+        verseNumber: Int,
+        verseText: String,
+        verseRange: String,
+        bookId: Int,
+    ) -> Unit,
     onAddSongRequested: (pco: PlanningCenterClient.PlanItem, prefill: SongItem) -> Unit,
 ) {
     var isFetchingArrangement by remember { mutableStateOf<String?>(null) }

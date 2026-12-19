@@ -17,7 +17,11 @@ class DetectionEngineTracksTest {
     // The shape of EngineTranslation itself: naming five of its fields is what building one takes.
     @Suppress("LongParameterList")
     private fun translation(
-        id: String, abbrev: String, lang: String, script: Script, bookName: String,
+        id: String,
+        abbrev: String,
+        lang: String,
+        script: Script,
+        bookName: String,
         texts: Map<Int, String>,
     ): EngineTranslation {
         val verses = texts.map { (v, text) -> EngineVerse("B043C003V%03d".format(v), 43, 3, v, text, false) }

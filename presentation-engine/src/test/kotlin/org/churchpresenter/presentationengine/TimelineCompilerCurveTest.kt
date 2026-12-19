@@ -175,9 +175,12 @@ class TimelineCompilerCurveTest {
     // ── Scale ─────────────────────────────────────────────────────────────────
 
     private fun animateScale(
-        fromX: Double? = null, fromY: Double? = null,
-        toX: Double? = null, toY: Double? = null,
-        byX: Double? = null, byY: Double? = null,
+        fromX: Double? = null,
+        fromY: Double? = null,
+        toX: Double? = null,
+        toY: Double? = null,
+        byX: Double? = null,
+        byY: Double? = null,
     ) = TimingBehavior.AnimateScale(target(), 500, 0, fromX, fromY, toX, toY, byX, byY)
 
     @Test

@@ -30,7 +30,12 @@ data class ScheduleActions(
     // Remote-API add helpers (populated from ScheduleTabActions)
     val addSong: (songNumber: Int, title: String, songbook: String, songId: String) -> Unit = { _, _, _, _ -> },
     val addBibleVerse: (
-        bookName: String, chapter: Int, verseNumber: Int, verseText: String, verseRange: String, bookId: Int,
+        bookName: String,
+        chapter: Int,
+        verseNumber: Int,
+        verseText: String,
+        verseRange: String,
+        bookId: Int,
     ) -> Unit = { _, _, _, _, _, _ -> },
     val addPicture: (folderPath: String, folderName: String, imageCount: Int, soundtrack: PictureSoundtrack?) -> Unit =
         { _, _, _, _ -> },
