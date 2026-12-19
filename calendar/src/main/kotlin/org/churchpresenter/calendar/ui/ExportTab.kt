@@ -53,6 +53,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.hosanna.composables.model.SwitchLayout
 import org.churchpresenter.hosanna.composables.selection.Switch
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
 
 private val LOGO_PREVIEW = 44.dp
 private val TEXT_FIELD = 300.dp
@@ -93,7 +94,7 @@ internal fun ExportTab(
         SettingCard { CardText(title = stringResource(Res.string.calendar_export_sections_empty), subtitle = null) }
         return
     }
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
         sections.forEach { section ->
             SettingCard(verticalPadding = 5.dp) {
                 Box(

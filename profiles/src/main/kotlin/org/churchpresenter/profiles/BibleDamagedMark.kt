@@ -24,6 +24,8 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 /** The warning mark's size; the row reserves this much room for it while any Bible in the stack shows one. */
 internal val DamagedMarkSize: Dp = 18.dp
@@ -64,7 +66,7 @@ internal fun DamagedVersesMark(count: Int) {
                     text = stringResource(Res.string.bible_row_warning_tooltip, count),
                     color = AppTheme.colors.inverseOnSurface,
                     style = AppTheme.typography.caption,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                    modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04),
                 )
             }
         },

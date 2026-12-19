@@ -9,7 +9,6 @@ import androidx.compose.material.icons.outlined.Computer
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.calendar.sync.JoinedComputer
 import org.churchpresenter.settings.CalendarSyncSettings
 import org.churchpresenter.strings.generated.resources.Res
@@ -42,6 +41,7 @@ import java.util.Locale
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
 
 /**
  * The main computer's list of the computers that joined its calendar, with adding one and joining
@@ -65,7 +65,7 @@ internal fun ComputersSection(actions: ComputerActions, clock: LocalTimeText, ca
             if (computers.isEmpty()) {
                 EmptyNote(stringResource(Res.string.calendar_computers_none))
             } else {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
                     computers.forEach { computer -> ComputerRow(computer, clock, actions.onRemove, actions.onMakeMain) }
                 }
             }

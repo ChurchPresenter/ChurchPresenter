@@ -85,6 +85,12 @@ import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /* The Canvas tab's centre: the toolbar, the warnings, and the scene's canvas (or both layouts). */
 
@@ -93,9 +99,9 @@ internal fun CanvasTabScope.CanvasCenterPanel(sceneViewModel: SceneViewModel, mo
     Column(
         modifier = modifier
             .fillMaxHeight()
-            .padding(vertical = 4.dp)
+            .padding(vertical = spacing04)
             .bibleListCard()
-            .padding(8.dp),
+            .padding(spacing08),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         val currentScene = sceneViewModel.currentScene
@@ -106,7 +112,7 @@ internal fun CanvasTabScope.CanvasCenterPanel(sceneViewModel: SceneViewModel, mo
             val canvasLayouts = remember(currentScene) { currentScene.editorLayouts() }
             val outsideLayers = currentScene.sources.filter { canvasLayouts.misplacements(it.id).isNotEmpty() }
             CanvasOutsideLayers(sceneViewModel, outsideLayers, canvasLayouts)
-            CanvasEditorArea(sceneViewModel, canvasLayouts, Modifier.weight(1f).fillMaxWidth().padding(8.dp))
+            CanvasEditorArea(sceneViewModel, canvasLayouts, Modifier.weight(1f).fillMaxWidth().padding(spacing08))
         } else {
             Box(
                 modifier = Modifier.fillMaxSize(),
@@ -133,12 +139,12 @@ internal fun CanvasTabScope.CanvasCenterPanel(sceneViewModel: SceneViewModel, mo
 @Composable
 private fun CanvasTabScope.CanvasToolbar(currentScene: Scene) {
     // Top toolbar
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
         // Wraps rather than squeezes: on a narrow canvas the scene actions take a second line.
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(spacing04),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             CanvasDrawingTools()
@@ -154,7 +160,7 @@ private fun CanvasTabScope.CanvasToolbar(currentScene: Scene) {
 private fun CanvasTabScope.CanvasDrawingTools() {
     // Drawing tools (left)
     Row(
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing02),
         verticalAlignment = Alignment.CenterVertically
     ) {
         data class ToolDef(val id: String, val label: String, val icon: ImageVector)
@@ -187,7 +193,7 @@ private fun CanvasTabScope.CanvasDrawingTools() {
 @Composable
 private fun CanvasTabScope.CanvasDrawingColors() {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically
     ) {
         CanvasColorField(
@@ -212,7 +218,7 @@ private fun CanvasTabScope.CanvasDrawingColors() {
 private fun CanvasTabScope.CanvasSceneActions(currentScene: Scene) {
     // Action buttons (right)
     Row(
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (onSavePreset != null) {
@@ -278,7 +284,7 @@ private fun CanvasTabScope.CanvasAspectWarning(sceneViewModel: SceneViewModel, c
             modifier = Modifier
                 .fillMaxWidth()
                 .background(AppTheme.colors.errorContainer, AppTheme.shapes.tag)
-                .padding(horizontal = 8.dp, vertical = 4.dp),
+                .padding(horizontal = spacing08, vertical = spacing04),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
@@ -319,9 +325,9 @@ private fun CanvasTabScope.CanvasOutsideLayers(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 4.dp)
+                .padding(top = spacing04)
                 .background(AppTheme.colors.errorContainer, AppTheme.shapes.tag)
-                .padding(horizontal = 8.dp, vertical = 4.dp),
+                .padding(horizontal = spacing08, vertical = spacing04),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
@@ -383,7 +389,7 @@ private fun CanvasTabScope.CanvasEditorArea(
             // Weighted by shape, so the two stand at the same height and both fit.
             Row(
                 modifier = Modifier.fillMaxSize(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing12),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 canvasLayouts.forEach { layout ->
@@ -401,7 +407,7 @@ private fun CanvasTabScope.CanvasEditorArea(
                             ),
                             style = AppTheme.typography.captionSmall,
                             color = AppTheme.colors.onSurfaceVariant,
-                            modifier = Modifier.padding(bottom = 4.dp),
+                            modifier = Modifier.padding(bottom = spacing04),
                         )
                         val tag = CANVAS_LAYOUT_TAG_PREFIX + if (layout.isAlternate) "alternate" else "main"
                         EditorCanvas(
@@ -428,7 +434,7 @@ internal fun CanvasTabScope.CanvasPropertiesPanel(sceneViewModel: SceneViewModel
         modifier = Modifier
             .width(with(density) { rightPanelPx.toDp() })
             .fillMaxHeight()
-            .padding(end = 4.dp, top = 4.dp, bottom = 4.dp)
+            .padding(end = spacing04, top = spacing04, bottom = spacing04)
             .bibleListCard()
     ) {
         val selectedSource = sceneViewModel.selectedSource
@@ -448,7 +454,7 @@ internal fun CanvasTabScope.CanvasPropertiesPanel(sceneViewModel: SceneViewModel
             )
         } else {
             Box(
-                modifier = Modifier.fillMaxSize().padding(16.dp),
+                modifier = Modifier.fillMaxSize().padding(spacing16),
                 contentAlignment = Alignment.Center
             ) {
                 Text(

@@ -41,6 +41,7 @@ import kotlin.random.Random
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing32
 
 private const val WOBBLE_FREQUENCY = 20f
 private const val CONFETTI_HEIGHT_DIVISOR = 4
@@ -94,7 +95,7 @@ fun KonamiEasterEggDialog(
 @Composable
 internal fun KonamiEasterEggDialogContent(onDismiss: () -> Unit) {
     Column(
-        modifier = Modifier.fillMaxSize().padding(32.dp),
+        modifier = Modifier.fillMaxSize().padding(spacing32),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {

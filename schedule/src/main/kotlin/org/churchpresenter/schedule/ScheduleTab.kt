@@ -1,6 +1,9 @@
 package org.churchpresenter.schedule
 
 import kotlinx.coroutines.withContext
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 import kotlinx.coroutines.Dispatchers
 import org.churchpresenter.calendar.model.UpcomingLoad
 import org.churchpresenter.calendar.ScheduleServiceLink
@@ -264,9 +267,9 @@ private fun ScheduleTabFooter(
     val scope = rememberCoroutineScope()
     Column(
         modifier = Modifier.fillMaxWidth()
-            .padding(10.dp),
+            .padding(spacing10),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         ScheduleAddFilesButton(
             onClick = {
@@ -420,7 +423,7 @@ internal val ACTION_ICON_SIZE = 13.dp
 internal val SECTION_ACTION_BUTTON_SIZE = 22.dp
 internal val SECTION_ACTION_ICON_SIZE = 12.dp
 
-internal val SECTION_ROW_PADDING = 3.dp
+internal val SECTION_ROW_PADDING = spacing02
 
 /** How every row is drawn: the density and layout chosen, when each is due, and which is live. */
 @Composable

@@ -3,6 +3,11 @@ package org.churchpresenter.sharedui.composables
 import org.churchpresenter.hosanna.composables.interaction.chipClick
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -125,7 +130,7 @@ fun ValueDialog(
                         else -> false
                     }
                 }
-                .padding(start = 22.dp, end = 22.dp, top = 22.dp, bottom = 18.dp),
+                .padding(start = spacing20, end = spacing20, top = spacing20, bottom = spacing16),
         ) {
             ValueDialogHeader(title, hint, icon, accent)
             Spacer(Modifier.height(18.dp))
@@ -139,7 +144,7 @@ fun ValueDialog(
                 onStep = { step(it * spec.step) },
             )
             Spacer(Modifier.height(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing06)) {
                 spec.presets.forEach { preset ->
                     ValuePresetChip(
                         label = "$preset ${spec.unit}",
@@ -152,13 +157,15 @@ fun ValueDialog(
             if (!valid) {
                 Text(
                     stringResource(Res.string.value_dialog_out_of_range, spec.min, spec.max, spec.unit),
-                    modifier = Modifier.padding(top = 9.dp),
+                    modifier = Modifier.padding(top = spacing08),
                     style = AppTheme.typography.captionStrong,
                     color = AppTheme.colors.error,
                 )
             }
             Spacer(Modifier.height(20.dp))
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08),
+            ) {
                 Text(
                     stringResource(Res.string.value_dialog_keys_hint),
                     modifier = Modifier.weight(1f),
@@ -184,7 +191,7 @@ fun ValueDialog(
 @Composable
 private fun ValueDialogHeader(title: String, hint: String, icon: Painter, accent: Color) {
     val chipAlpha = if (AppTheme.colors.isDark) VALUE_CHIP_ALPHA_DARK else VALUE_CHIP_ALPHA_LIGHT
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(11.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing10)) {
         Box(
             modifier = Modifier.size(34.dp).clip(AppTheme.shapes.card).background(accent.copy(alpha = chipAlpha)),
             contentAlignment = Alignment.Center,
@@ -215,7 +222,7 @@ private fun ValueStepper(
     val scheme = AppTheme.colors
     val focusRequester = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         ValueStepKey(painterResource(IconRes.drawable.ic_remove), stringResource(Res.string.value_dialog_decrease)) {
             onStep(-1)
         }

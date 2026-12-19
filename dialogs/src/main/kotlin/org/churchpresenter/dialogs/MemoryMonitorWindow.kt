@@ -49,6 +49,8 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.progress.LinearProgress
 import androidx.compose.foundation.layout.fillMaxSize
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing16
 
 private const val BYTES_PER_MB = 1024L * 1024L
 private const val REFRESH_INTERVAL_MS = 1000L
@@ -190,7 +192,7 @@ internal fun MemoryMonitorDialogContent(
         // scrolls at ordinary sizes; this is what stops the Force GC row disappearing silently if
         // that budget is ever exceeded again, whether by scaling, translation, or the window being
         // dragged short.
-        Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp)) {
+        Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(spacing16)) {
             Text(
                 text = stringResource(Res.string.memory_monitor_heap),
                 style = AppTheme.typography.title,
@@ -247,7 +249,7 @@ internal fun MemoryMonitorDialogContent(
 @Composable
 private fun StatRow(label: String, value: String) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = spacing02),
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Text(label, style = AppTheme.typography.body)

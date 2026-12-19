@@ -32,6 +32,11 @@ import org.churchpresenter.strings.generated.resources.helper_commands_wick_does
 import org.churchpresenter.strings.generated.resources.helper_commands_you_type
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.DefaultAppShapes
 
 private val TableShape = DefaultAppShapes.l
@@ -53,7 +58,7 @@ internal fun CommandsTable(ask: Ask) {
             .border(1.dp, colors.outlineVariant.copy(alpha = LINE_ALPHA), TableShape)
             .testTag("helper.commands"),
     ) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing08)) {
             HeaderCell(stringResource(Res.string.helper_commands_you_type), Modifier.weight(EXAMPLE_WEIGHT))
             HeaderCell(stringResource(Res.string.helper_commands_wick_does), Modifier.weight(DOES_WEIGHT))
         }
@@ -64,7 +69,7 @@ internal fun CommandsTable(ask: Ask) {
                 style = AppTheme.typography.captionStrong,
                 fontWeight = FontWeight.SemiBold,
                 color = colors.primary,
-                modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 4.dp),
+                modifier = Modifier.padding(start = spacing12, end = spacing12, top = spacing10, bottom = spacing04),
             )
             section.commands.forEach { CommandRow(it, ask) }
         }
@@ -93,9 +98,9 @@ private fun CommandRow(command: HelperCommand, ask: Ask) {
             .background(if (hovered) lifted(ROW_HOVER_LIFT) else Color.Transparent)
             .hoverable(interaction)
             .rowClick(interactionSource = interaction, wash = false) { ask(example, command.request) }
-            .padding(horizontal = 12.dp, vertical = 6.dp),
+            .padding(horizontal = spacing12, vertical = spacing06),
         verticalAlignment = Alignment.Top,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Text(
             "“$example”",

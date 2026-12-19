@@ -1,6 +1,12 @@
 package org.churchpresenter.converter.ui
 
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -114,8 +120,8 @@ internal fun EasyWorshipPanel(source: SongSource, onConverted: (sourceId: String
     val shown = remember(all, query) { filterSongs(all, query) }
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        contentPadding = PaddingValues(start = spacing16, end = spacing16, top = spacing16, bottom = spacing20),
+        verticalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         item {
             Column {
@@ -183,9 +189,9 @@ internal fun EasyWorshipPanel(source: SongSource, onConverted: (sourceId: String
 @Composable
 private fun PickerBar(query: String, onQuery: (String) -> Unit, count: String, onAll: () -> Unit, onNone: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = spacing06),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         TextField(
             value = query,
@@ -206,9 +212,9 @@ private fun SongRow(song: EasyWorshipSong, checked: Boolean, onChecked: (Boolean
         modifier = Modifier
             .fillMaxWidth()
             .clickable(role = Role.Checkbox) { onChecked(!checked) }
-            .padding(vertical = 2.dp),
+            .padding(vertical = spacing02),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         RaisedCheckbox(checked = checked, onCheckedChange = null)
         Column(Modifier.weight(1f)) {

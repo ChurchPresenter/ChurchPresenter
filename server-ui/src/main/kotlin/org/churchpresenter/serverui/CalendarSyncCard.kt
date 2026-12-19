@@ -75,6 +75,10 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /** The card that enrolls phones to this computer's calendar and says how the sync is doing. */
 @Composable
@@ -179,8 +183,8 @@ internal fun CalendarSyncCardContent(
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceContainer, AppTheme.shapes.panel)
             .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.panel)
-            .padding(start = 18.dp, end = 18.dp, top = 16.dp, bottom = if (current.enabled) 18.dp else 16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(spacing16),
+        verticalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         CardHeader(
             enabled = current.enabled,
@@ -244,10 +248,12 @@ private fun CardHeader(
     computers: Boolean,
     onEnabledChange: (Boolean) -> Unit,
 ) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing12)) {
         IconChip(Icons.Outlined.CalendarMonth, AppTheme.colors.info, size = 40.dp, iconSize = 20.dp)
         Column(modifier = Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing10),
+            ) {
                 Text(
                     stringResource(Res.string.calendar_sync_card_title),
                     style = AppTheme.typography.title,
@@ -312,7 +318,7 @@ private fun PhonesCard(
         if (devices.isEmpty()) {
             EmptyNote(stringResource(Res.string.calendar_sync_phones_none))
         } else {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
                 devices.forEach { device ->
                     // Whose it is comes first, from the label the operator gave the device in Remote
                     // Clients; the name the phone calls itself follows, so "Anna · Anna's iPhone".
@@ -397,7 +403,7 @@ private fun ColumnScope.CardFooter(
 
 @Composable
 private fun DetailLine(label: String, value: String) {
-    Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing12)) {
         Text(
             label,
             style = AppTheme.typography.captionSmall,

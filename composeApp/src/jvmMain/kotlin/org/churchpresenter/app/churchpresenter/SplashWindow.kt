@@ -71,6 +71,8 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 // The splash looks the same whatever the theme: the launcher shows a picture of it
 // (appResources/common/splash.png) before any setting has been read, and this takes its place.
@@ -196,7 +198,7 @@ internal fun SplashCard(message: String, dotsAtMs: (() -> Long)? = null) {
     Box(Modifier.size(SPLASH_WIDTH.dp, SPLASH_HEIGHT.dp)) {
         Box(
             Modifier
-                .padding(horizontal = 10.dp, vertical = 12.dp)
+                .padding(horizontal = spacing10, vertical = spacing12)
                 .size(420.dp, 116.dp)
                 .clip(CARD_SHAPE)
                 .background(Brush.linearGradient(listOf(CARD_TOP_LEFT, CARD_BOTTOM_RIGHT), Offset.Zero))

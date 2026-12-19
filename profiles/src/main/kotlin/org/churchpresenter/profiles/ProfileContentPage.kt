@@ -65,6 +65,8 @@ import org.churchpresenter.settings.withSlide
 import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 /** One content switch: its caption, whether it is on, and how to write it onto a profile. */
 private class ContentSwitch(
@@ -321,9 +323,9 @@ private fun ContentSummary(
         )
     }
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 4.dp),
+        modifier = Modifier.fillMaxWidth().padding(start = spacing04, end = spacing04, top = spacing04),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Text(
             summary,

@@ -2,6 +2,13 @@ package org.churchpresenter.bibleeditor.ui
 
 import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -94,14 +101,14 @@ private val CardShape = DefaultAppShapes.l
 @Composable
 internal fun GapRow(verse: Int, joinedTo: Int?, onAdd: () -> Unit) {
     val colors = editorColors()
-    Row(Modifier.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.padding(vertical = spacing04), verticalAlignment = Alignment.CenterVertically) {
         VerseNumber(verse, colors.warn, top = 0)
         Row(
             Modifier.weight(1f).heightIn(min = 46.dp).clip(GapShape).background(colors.warnBg)
                 .border(1.5.dp, colors.warnLine, GapShape)
-                .padding(start = 14.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
+                .padding(start = spacing12, end = spacing08, top = spacing06, bottom = spacing06),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing10),
         ) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(Res.string.bible_editor_gap, verse), fontSize = AppTheme.typography.label.fontSize,
@@ -110,7 +117,7 @@ internal fun GapRow(verse: Int, joinedTo: Int?, onAdd: () -> Unit) {
                 if (joinedTo != null) {
                     Text(
                         stringResource(Res.string.bible_editor_gap_end_caution, joinedTo),
-                        Modifier.padding(top = 2.dp), fontSize = AppTheme.typography.captionSmall.fontSize,
+                        Modifier.padding(top = spacing02), fontSize = AppTheme.typography.captionSmall.fontSize,
                             lineHeight = 16.sp, color = colors.dim,
                     )
                 }
@@ -136,13 +143,13 @@ internal fun VerseEditorCard(state: BibleEditorState, row: ChapterRow) {
     val canSave = typed.isNotEmpty() && typed != current
     val focus = remember { FocusRequester() }
     LaunchedEffect(row.verse) { focus.requestFocus() }
-    Row(Modifier.padding(vertical = 6.dp)) {
+    Row(Modifier.padding(vertical = spacing06)) {
         VerseNumber(row.verse, colors.accent, top = 14)
         Column(
             Modifier.weight(1f).clip(CardShape).background(colors.raise).border(1.dp, colors.accentLine, CardShape)
-                .padding(12.dp),
+                .padding(spacing12),
         ) {
-            Row(Modifier.padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.padding(bottom = spacing08), verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     stringResource(
                         if (isNew) Res.string.bible_editor_type_missing_title else Res.string.bible_editor_edit_title,
@@ -156,15 +163,15 @@ internal fun VerseEditorCard(state: BibleEditorState, row: ChapterRow) {
             }
             DraftField(state, focus, onSave = { if (canSave) state.saveDraft(row) })
             if (!isNew && canSave) {
-                Column(Modifier.padding(top = 8.dp).fillMaxWidth().clip(AppTheme.shapes.m)
+                Column(Modifier.padding(top = spacing08).fillMaxWidth().clip(AppTheme.shapes.m)
                     .background(colors.well)
-                    .padding(horizontal = 10.dp, vertical = 8.dp)) {
-                    Caption(stringResource(Res.string.bible_editor_your_change), Modifier.padding(bottom = 3.dp),
+                    .padding(horizontal = spacing10, vertical = spacing08)) {
+                    Caption(stringResource(Res.string.bible_editor_your_change), Modifier.padding(bottom = spacing02),
                         fontSize = AppTheme.typography.micro.fontSize)
                     DiffText(wordDiff(verse.original.orEmpty(), typed))
                 }
             }
-            Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.padding(top = spacing10), verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     if (isNew) stringResource(Res.string.bible_editor_new_hint, row.verse)
                     else stringResource(Res.string.bible_editor_edit_hint),
@@ -234,7 +241,7 @@ internal fun VerseLine(state: BibleEditorState, row: ChapterRow.Verse, now: Long
             .hoverable(interaction)
             .onFocusChanged { focusInside = it.hasFocus }
             .pointerInput(row.verse, row.removed) { detectTapGestures(onDoubleTap = { startEdit() }) }
-            .padding(top = 9.dp, bottom = 9.dp, end = 8.dp),
+            .padding(top = spacing08, bottom = spacing08, end = spacing08),
     ) {
         VerseNumber(row.verse, numberInk)
         Column(Modifier.weight(1f)) {
@@ -248,7 +255,7 @@ internal fun VerseLine(state: BibleEditorState, row: ChapterRow.Verse, now: Long
             if (row.change != null) VerseTag(row, now, openHistory)
         }
         Row(Modifier.alpha(if (hovered || focusInside) 1f else 0f),
-            horizontalArrangement = Arrangement.spacedBy(1.dp)) {
+            horizontalArrangement = Arrangement.spacedBy(spacing01)) {
             VerseActions(row, startEdit, openHistory, onRemove = { state.toggleRemoved(row) })
         }
     }
@@ -264,10 +271,10 @@ private fun VerseTag(row: ChapterRow.Verse, now: Long, onClick: () -> Unit) {
     }
     val tip = stringResource(Res.string.bible_editor_see_history)
     Row(
-        Modifier.padding(top = 6.dp).clip(AppTheme.shapes.xs)
+        Modifier.padding(top = spacing06).clip(AppTheme.shapes.xs)
             .buttonClick(role = Role.Button, onClickLabel = tip, onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(7.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         Pill(label, bg, ink)
         row.last?.let { Text(stamp(it.time, now), fontSize = AppTheme.typography.captionSmall.fontSize,

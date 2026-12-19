@@ -74,6 +74,12 @@ import org.churchpresenter.bible.bibleDisplayNames
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing16
 
 /** The narrowest the "Left off" note gets before the buttons wrap below it. */
 private val LEFT_OFF_MIN_WIDTH = 220.dp
@@ -111,10 +117,10 @@ internal fun BibleVerseHeader(
         // center line and all three lists start level.
         modifier = Modifier.fillMaxWidth().heightIn(min = BIBLE_HEADER_HEIGHT)
             .guideTarget(GuideTargets.BIBLE_VERSES)
-            .padding(start = 16.dp, end = 10.dp),
+            .padding(start = spacing16, end = spacing10),
         itemVerticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
-        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+        horizontalArrangement = Arrangement.spacedBy(spacing06, Alignment.End),
+        verticalArrangement = Arrangement.spacedBy(spacing04, Alignment.CenterVertically),
     ) {
         // Without the label the spacer keeps the actions right-aligned, as the label's weight did.
         // Its own vertical padding is lost inside the 48dp row and only shows when a narrow card
@@ -125,13 +131,13 @@ internal fun BibleVerseHeader(
             Row(
                 modifier = Modifier.weight(1f).widthIn(min = LEFT_OFF_MIN_WIDTH),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 if (showLabel) BibleListHeaderLabel(verseLabel)
-                BibleLeftOffField(leftOff, Modifier.weight(1f).padding(vertical = 3.dp))
+                BibleLeftOffField(leftOff, Modifier.weight(1f).padding(vertical = spacing02))
             }
         } else if (showLabel) {
-            BibleListHeaderLabel(verseLabel, Modifier.weight(1f).padding(vertical = 7.dp))
+            BibleListHeaderLabel(verseLabel, Modifier.weight(1f).padding(vertical = spacing06))
         } else Spacer(Modifier.weight(1f))
 
         if (crossRefsVisible) {
@@ -322,7 +328,7 @@ private fun HeaderTooltip(text: String) {
         Text(
             text,
             color = AppTheme.colors.inverseOnSurface,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+            modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04),
             style = AppTheme.typography.caption,
         )
     }
@@ -334,7 +340,7 @@ internal val BIBLE_HEADER_HEIGHT = 48.dp
 /** The swap button's tooltip: the hint, then the two Bibles in their current order. */
 @Composable
 private fun SwapBiblesTooltip(translations: List<BibleTranslationSettings>) {
-    Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
+    Column(modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04)) {
         Text(
             stringResource(Res.string.swap_bibles_hint),
             color = AppTheme.colors.inverseOnSurface,

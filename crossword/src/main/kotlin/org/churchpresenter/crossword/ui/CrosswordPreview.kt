@@ -21,12 +21,14 @@ import org.churchpresenter.crossword.data.ClueEntry
 import org.churchpresenter.crossword.data.CrosswordEngine
 import org.churchpresenter.crossword.data.Direction
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing12
 
 @Composable
 fun CrosswordPreview(clues: List<ClueEntry>, modifier: Modifier = Modifier) {
     val puzzle = CrosswordEngine.build(clues)
 
-    Column(modifier = modifier.padding(12.dp).verticalScroll(rememberScrollState())) {
+    Column(modifier = modifier.padding(spacing12).verticalScroll(rememberScrollState())) {
         if (puzzle == null) {
             Text(Strings.previewEmpty, style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant)
@@ -73,7 +75,7 @@ private fun PreviewCell(letter: Char?, clueNumber: Int?) {
                     text = clueNumber.toString(),
                     fontSize = AppTheme.typography.gridNumber.fontSize,
                     color = AppTheme.colors.onPaper,
-                    modifier = Modifier.align(Alignment.TopStart).padding(1.dp)
+                    modifier = Modifier.align(Alignment.TopStart).padding(spacing01)
                 )
             }
             Text(

@@ -51,6 +51,8 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 
 /**
  * Edits a picture or video added on its own: its name, and which file it plays. A file chosen here
@@ -122,7 +124,7 @@ internal fun FolderDialog(
     ) {
         val shown = chosen?.toString() ?: initial.path
         SourceCard(stringResource(Res.string.signage_folder_caption), TileKind.FOLDER, shown) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 StandardButton(
                     text = stringResource(Res.string.signage_open_folder),
                     onClick = { location?.let { scope.launch(Dispatchers.IO) { desktop.openFolder(it) } } },
@@ -145,7 +147,7 @@ internal fun FolderDialog(
                 )
             }
         }
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing12)) {
             NumberSettingsTextField(
                 label = stringResource(Res.string.signage_picture_seconds),
                 initialText = initial.pictureSeconds,
@@ -171,9 +173,9 @@ private fun SourceCard(caption: String, kind: TileKind, path: String, action: @C
             modifier = Modifier.fillMaxWidth()
                 .background(AppTheme.colors.onSurface.copy(alpha = CARD_WASH), shape)
                 .border(1.dp, AppTheme.colors.outlineVariant, shape)
-                .padding(12.dp),
+                .padding(spacing12),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing12),
         ) {
             KindTile(kind, size = 38.dp)
             Text(
@@ -205,7 +207,7 @@ private fun NameDialog(
         onDismissRequest = onDismiss,
         title = { SignageDialogTitle(title, subtitle, kind = kind) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.width(DIALOG_WIDTH)) {
+            Column(verticalArrangement = Arrangement.spacedBy(spacing12), modifier = Modifier.width(DIALOG_WIDTH)) {
                 TextField(
                     value = name,
                     onValueChange = { name = it },

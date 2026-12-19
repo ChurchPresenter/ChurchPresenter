@@ -83,6 +83,9 @@ import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing24
 
 private const val STATUS_POLL_MS = 1000L
 private const val SECONDS_PER_MINUTE = 60
@@ -180,7 +183,7 @@ fun InstanceLinkDialogContent(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(24.dp)
+                    .padding(spacing24)
             ) {
                 Text(
                     text = stringResource(Res.string.instance_link_title),
@@ -201,13 +204,13 @@ fun InstanceLinkDialogContent(
 
                 Row(
                     modifier = Modifier.weight(1f),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    horizontalArrangement = Arrangement.spacedBy(spacing16)
                 ) {
                     Column(
                         modifier = Modifier
                             .weight(1f)
                             .verticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        verticalArrangement = Arrangement.spacedBy(spacing12)
                     ) {
                         ConnectionStatusRow(connectionStatus)
                         if (connectionStatus == InstanceLinkStatus.CONNECTED) {
@@ -222,7 +225,7 @@ fun InstanceLinkDialogContent(
                         modifier = Modifier
                             .weight(1f)
                             .verticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        verticalArrangement = Arrangement.spacedBy(spacing12)
                     ) {
                         RoleOptions(form)
                     }

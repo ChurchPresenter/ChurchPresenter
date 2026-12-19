@@ -24,6 +24,8 @@ import org.churchpresenter.strings.generated.resources.songs_settings_holy_names
 import org.churchpresenter.strings.generated.resources.songs_settings_simple_editor
 import org.churchpresenter.strings.generated.resources.songs_settings_simple_editor_sub
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -43,11 +45,11 @@ fun SongsSettingsTab(
         onSettingsChange { s -> s.copy(songSettings = transform(s.songSettings)) }
     }
     val scrollState = rememberScrollState()
-    Box(modifier = Modifier.fillMaxSize().background(AppTheme.colors.surfaceVariant).padding(14.dp)) {
+    Box(modifier = Modifier.fillMaxSize().background(AppTheme.colors.surfaceVariant).padding(spacing12)) {
         Box(modifier = Modifier.widthIn(max = 420.dp).fillMaxSize()) {
             Column(
                 modifier = Modifier.fillMaxSize().verticalScroll(scrollState).padding(end = SettingsScrollbarGutter),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 SettingsSection(title = stringResource(Res.string.songs_settings_editor)) {
                     SettingsSwitchRow(

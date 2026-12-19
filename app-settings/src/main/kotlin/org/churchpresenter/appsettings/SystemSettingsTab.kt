@@ -110,6 +110,13 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
 
 @Composable
 fun SystemSettingsTab(
@@ -129,7 +136,7 @@ fun SystemSettingsTab(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
-                .padding(start = 16.dp, top = 16.dp, bottom = 22.dp)
+                .padding(start = spacing16, top = spacing16, bottom = spacing20)
                 .padding(end = SettingsScrollbarGutter)
         ) {
             // Side by side once there is room for the storage rows at full width beside the
@@ -146,11 +153,11 @@ fun SystemSettingsTab(
                 )
             }
             if (sideBySide) {
-                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(spacing12)) {
                     Box(modifier = Modifier.weight(1f)) { storage() }
                     Column(
                         modifier = Modifier.width(SIDE_COLUMN_WIDTH),
-                        verticalArrangement = Arrangement.spacedBy(14.dp)
+                        verticalArrangement = Arrangement.spacedBy(spacing12)
                     ) {
                         GeneralCard(settings, onSettingsChange)
                         if (LocalSettingsDevMode.current) DevModeCard(settings, onSettingsChange)
@@ -159,7 +166,7 @@ fun SystemSettingsTab(
                     }
                 }
             } else {
-                Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing12)) {
                     storage()
                     GeneralCard(settings, onSettingsChange)
                     if (LocalSettingsDevMode.current) DevModeCard(settings, onSettingsChange)
@@ -181,7 +188,7 @@ private fun HelperCard(
     val helper = settings.helper
     val update: (HelperSettings) -> Unit = { next -> onSettingsChange { s -> s.copy(helper = next) } }
     SettingsCard(title = stringResource(Res.string.settings_helper_title)) {
-        Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+        Column(modifier = Modifier.padding(horizontal = spacing16)) {
             GeneralToggleRow(
                 label = Res.string.settings_helper_show,
                 checked = helper.enabled,
@@ -197,7 +204,7 @@ private fun HelperCard(
             StandardButton(
                 text = stringResource(Res.string.settings_helper_reset),
                 onClick = { update(helper.resettingSuggestions()) },
-                modifier = Modifier.padding(vertical = 4.dp),
+                modifier = Modifier.padding(vertical = spacing04),
                 hierarchy = ButtonHierarchy.Tertiary,
                 enabled = helper.dismissedSuggestions.isNotEmpty() || helper.snoozedUntil.isNotEmpty(),
             )
@@ -228,7 +235,7 @@ internal fun GeneralToggleRow(
         modifier = Modifier
             .guideTarget(GuideTargets.settingsRow(label.key))
             .fillMaxWidth()
-            .padding(vertical = 11.dp),
+            .padding(vertical = spacing10),
         description = hint,
         error = problem,
         layout = SwitchLayout.Row,
@@ -245,7 +252,7 @@ private fun GeneralCard(
 ) {
     val scope = rememberCoroutineScope()
     SettingsCard(title = stringResource(Res.string.general)) {
-        Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+        Column(modifier = Modifier.padding(horizontal = spacing16)) {
             // Launch at login — the OS registration is the source of truth, not settings.json
             val autoStart = LocalAutoStart.current
             // Asked off the event thread: on Windows it is the registry, through JNA's first load.
@@ -359,7 +366,7 @@ private fun DevModeCard(
         subtitle = stringResource(Res.string.dev_mode_only_hint),
         modifier = Modifier.testTag(DEV_MODE_CARD_TAG),
     ) {
-        Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+        Column(modifier = Modifier.padding(horizontal = spacing16)) {
             GeneralToggleRow(
                 label = Res.string.preview_mode,
                 hint = stringResource(Res.string.preview_mode_hint),
@@ -413,8 +420,8 @@ private fun TestEventRow(scope: CoroutineScope, enabled: Boolean) {
     val testEventSentMsg = stringResource(Res.string.test_event_sent)
     val testEventFailedMsg = stringResource(Res.string.test_event_failed)
     Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 11.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = spacing10),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
@@ -427,7 +434,7 @@ private fun TestEventRow(scope: CoroutineScope, enabled: Boolean) {
                 text = stringResource(Res.string.test_event_dev_only),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
-                modifier = Modifier.padding(top = 2.dp)
+                modifier = Modifier.padding(top = spacing02)
             )
         }
         StandardButton(
@@ -481,8 +488,10 @@ private fun ManageSettingsCard(companionServer: CompanionServer?) {
         // between them in one wrapping row stranded a red button at the far end of whichever line
         // it wrapped onto.
         Column(
-            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 13.dp, bottom = 15.dp),
-            verticalArrangement = Arrangement.spacedBy(9.dp),
+            modifier = Modifier.fillMaxWidth().padding(
+                start = spacing16, end = spacing16, top = spacing12, bottom = spacing16,
+            ),
+            verticalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             ManageRow {
                 ManageButton(exportTitle) {
@@ -517,8 +526,8 @@ private fun ManageSettingsCard(companionServer: CompanionServer?) {
 private fun ManageRow(content: @Composable FlowRowScope.() -> Unit) {
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(9.dp),
-        verticalArrangement = Arrangement.spacedBy(9.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
         itemVerticalAlignment = Alignment.CenterVertically,
         content = content,
     )

@@ -31,11 +31,14 @@ import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.raisedHover
 import org.churchpresenter.theme.flatDisabled
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 private const val DISABLED_INK_ALPHA = 0.35f
-private val KEY_INSET = 2.dp
+private val KEY_INSET = spacing02
 private val OPEN_DOT = 4.dp
-private val OPEN_DOT_INSET = 3.dp
+private val OPEN_DOT_INSET = spacing02
 
 /** How a [ToolbarKey] sits in its toolbar. */
 enum class ToolbarKeyStyle {
@@ -81,7 +84,7 @@ fun ToolbarKey(
                     text = text,
                     color = AppTheme.colors.inverseOnSurface,
                     style = AppTheme.typography.caption,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                    modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04),
                 )
             }
         },

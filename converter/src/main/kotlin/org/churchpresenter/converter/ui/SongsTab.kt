@@ -62,6 +62,14 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.hosanna.composables.field.SearchField
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
+import org.churchpresenter.theme.spacing28
 
 // =============================================================================
 // Songs Tab — "convert from" rail plus a stepped conversion panel
@@ -107,7 +115,7 @@ private fun SourceRail(
 ) {
     val matches = SongSources.matching(query)
     Column(modifier = modifier.background(AppTheme.colors.surfaceContainerLow)) {
-        Column(modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 11.dp, bottom = 9.dp)) {
+        Column(modifier = Modifier.padding(start = spacing12, end = spacing12, top = spacing10, bottom = spacing08)) {
             Text(
                 Strings.convertFrom.uppercase(),
                 style = AppTheme.typography.captionSmall,
@@ -128,7 +136,7 @@ private fun SourceRail(
                 Strings.noFormatMatches(query),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 30.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing28),
                 textAlign = TextAlign.Center
             )
             return@Column
@@ -137,7 +145,7 @@ private fun SourceRail(
         Box(modifier = Modifier.weight(1f)) {
             LazyColumn(
                 state = railState,
-                modifier = Modifier.fillMaxSize().padding(start = 8.dp, end = 8.dp, bottom = 12.dp)
+                modifier = Modifier.fillMaxSize().padding(start = spacing08, end = spacing08, bottom = spacing12)
             ) {
                 for (group in SourceGroup.entries) {
                     val items = matches.filter { it.group == group }
@@ -168,15 +176,17 @@ private fun SourceRail(
 private fun SourceHeader(source: SongSource) {
     Column {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 14.dp),
+            modifier = Modifier.fillMaxWidth().padding(
+                start = spacing16, end = spacing16, top = spacing16, bottom = spacing12,
+            ),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing12)
         ) {
             SourceInitialsTile(source.initials, selected = true, size = 38.dp)
             Column(modifier = Modifier.weight(1f)) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(spacing08)
                 ) {
                     Text(
                         source.name,
@@ -193,7 +203,7 @@ private fun SourceHeader(source: SongSource) {
                     source.description,
                     style = AppTheme.typography.caption,
                     color = AppTheme.colors.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 3.dp)
+                    modifier = Modifier.padding(top = spacing02)
                 )
             }
         }
@@ -225,8 +235,8 @@ private fun BatchFilePanel(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        contentPadding = PaddingValues(start = spacing16, end = spacing16, top = spacing16, bottom = spacing20),
+        verticalArrangement = Arrangement.spacedBy(spacing12)
     ) {
         item {
             Column {
@@ -353,8 +363,8 @@ private fun SoftProjectorPanel(onConverted: (sourceId: String) -> Unit) {
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        contentPadding = PaddingValues(start = spacing16, end = spacing16, top = spacing16, bottom = spacing20),
+        verticalArrangement = Arrangement.spacedBy(spacing12)
     ) {
         item {
             Column {
@@ -517,8 +527,8 @@ private fun DocumentsPanel(source: SongSource, onConverted: (sourceId: String) -
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        contentPadding = PaddingValues(start = spacing16, end = spacing16, top = spacing16, bottom = spacing20),
+        verticalArrangement = Arrangement.spacedBy(spacing12)
     ) {
         item {
             Column {
@@ -604,7 +614,7 @@ private fun DocumentsPanel(source: SongSource, onConverted: (sourceId: String) -
                 Column {
                     Text(Strings.songsExtracted(parsedSongs.size), style = AppTheme.typography.subtitle)
                     Spacer(Modifier.height(4.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
                         FilterChip(
                             label = Strings.docPreviewSong,
                             selected = !showMarkdown,
@@ -628,7 +638,7 @@ private fun DocumentsPanel(source: SongSource, onConverted: (sourceId: String) -
                         Text(
                             markdown,
                             style = AppTheme.typography.caption.copy(fontFamily = AppTheme.typography.code.fontFamily),
-                            modifier = Modifier.padding(10.dp).horizontalScroll(rememberScrollState())
+                            modifier = Modifier.padding(spacing10).horizontalScroll(rememberScrollState())
                         )
                     }
                 }
@@ -639,7 +649,7 @@ private fun DocumentsPanel(source: SongSource, onConverted: (sourceId: String) -
                         modifier = Modifier.fillMaxWidth(),
                         color = AppTheme.colors.surfaceContainer
                     ) {
-                        Column(modifier = Modifier.padding(10.dp)) {
+                        Column(modifier = Modifier.padding(spacing10)) {
                             Text(song.title, style = AppTheme.typography.body)
                             val details = mutableListOf<String>()
                             if (song.author.isNotBlank()) details.add(song.author)
@@ -690,8 +700,8 @@ private fun ConversionActionBar(
     onStartOver: () -> Unit
 ) {
     Column {
-        HorizontalDivider(modifier = Modifier.padding(bottom = 14.dp))
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+        HorizontalDivider(modifier = Modifier.padding(bottom = spacing12))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             when (state) {
                 ConvertState.SELECT, ConvertState.PREVIEW -> {
                     StandardButton(

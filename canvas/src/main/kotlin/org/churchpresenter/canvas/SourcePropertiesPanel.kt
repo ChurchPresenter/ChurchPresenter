@@ -55,6 +55,9 @@ import org.churchpresenter.sharedui.composables.updateTransform
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
 
 private const val MIN_SOURCE_SIZE = 0.01f
 private val SCROLLBAR_GUTTER = 14.dp
@@ -82,8 +85,8 @@ fun SourcePropertiesPanel(
             .fillMaxSize()
             .verticalScroll(scroll)
             // Room on the right for the scrollbar, so it never sits over a field.
-            .padding(start = 8.dp, top = 8.dp, bottom = 8.dp, end = SCROLLBAR_GUTTER),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+            .padding(start = spacing08, top = spacing08, bottom = spacing08, end = SCROLLBAR_GUTTER),
+        verticalArrangement = Arrangement.spacedBy(spacing06)
     ) {
         Text(
             text = stringResource(Res.string.canvas_properties),
@@ -95,11 +98,11 @@ fun SourcePropertiesPanel(
             onSourceUpdate(updateName(source, newName))
         }
 
-        HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+        HorizontalDivider(modifier = Modifier.padding(vertical = spacing04))
 
         TransformSection(source, layouts, canvasSize, onSourceUpdate)
 
-        HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+        HorizontalDivider(modifier = Modifier.padding(vertical = spacing04))
 
         when (source) {
             is SceneSource.ImageSource -> ImageProperties(source, onSourceUpdate, fileChooser)
@@ -119,7 +122,7 @@ fun SourcePropertiesPanel(
     }
     VerticalScrollbar(
         adapter = rememberScrollbarAdapter(scroll),
-        modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(vertical = 8.dp),
+        modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(vertical = spacing08),
     )
 }
 
@@ -178,7 +181,7 @@ private fun TransformSection(
     // The second layout's canvas is the main one turned sideways.
     val wide = if (alternate) canvasSize.height else canvasSize.width
     val tall = if (alternate) canvasSize.width else canvasSize.height
-    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
         PropertyPixelField(stringResource(Res.string.canvas_transform_x), t.x, wide, Modifier.weight(1f)) { v ->
             set(t.copy(x = v))
         }
@@ -186,7 +189,7 @@ private fun TransformSection(
             set(t.copy(y = v))
         }
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
         PropertyPixelField(stringResource(Res.string.canvas_transform_w), t.width, wide, Modifier.weight(1f)) { v ->
             set(t.copy(width = v.coerceAtLeast(MIN_SOURCE_SIZE)))
         }
@@ -196,7 +199,7 @@ private fun TransformSection(
     }
     // With two layouts each canvas is set up on its own, so the box can be fitted to the one being
     // edited -- or, in the second, put back where it starts.
-    if (layouts != null) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    if (layouts != null) Row(horizontalArrangement = Arrangement.spacedBy(spacing06)) {
         StandardButton(
             text = stringResource(Res.string.canvas_fill_canvas),
             onClick = { set(t.copy(x = 0f, y = 0f, width = 1f, height = 1f)) },

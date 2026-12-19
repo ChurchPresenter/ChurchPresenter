@@ -74,6 +74,12 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 @Composable
 internal fun RemoteClientsCard(companionServer: CompanionServer, remoteClientManager: RemoteClientManager) {
@@ -93,10 +99,10 @@ internal fun RemoteClientsCard(companionServer: CompanionServer, remoteClientMan
                 style = AppTheme.typography.caption,
                 fontWeight = FontWeight.SemiBold,
                 color = AppTheme.colors.primary,
-                modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 10.dp),
+                modifier = Modifier.padding(start = spacing16, end = spacing16, top = spacing10),
             )
         }
-        Row(modifier = Modifier.padding(horizontal = 12.dp).padding(top = 4.dp)) {
+        Row(modifier = Modifier.padding(horizontal = spacing12).padding(top = spacing04)) {
             CardTab(
                 icon = Icons.Outlined.Check,
                 iconTint = AppTheme.colors.success,
@@ -155,7 +161,7 @@ private fun ClientList(
     if (clients.isEmpty()) {
         EmptyNote(emptyText)
     } else {
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
             clients.forEach { clientId ->
                 key(clientId) {
                     ClientRow(
@@ -233,9 +239,9 @@ private fun ClientRowLine(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 54.dp)
-            .padding(start = 12.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+            .padding(start = spacing12, end = spacing08, top = spacing08, bottom = spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(11.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         IconChip(
             Icons.Outlined.PhoneIphone,
@@ -335,9 +341,9 @@ fun ConnectionQrDialogContent(serverUrl: String, apiKey: String?, onDismiss: () 
         color = AppTheme.colors.background
     ) {
         Column(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
+            modifier = Modifier.fillMaxSize().padding(spacing16),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            verticalArrangement = Arrangement.spacedBy(spacing10)
         ) {
             if (qrBitmap != null) {
                 Image(
@@ -351,8 +357,8 @@ fun ConnectionQrDialogContent(serverUrl: String, apiKey: String?, onDismiss: () 
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(AppTheme.colors.surfaceVariant, AppTheme.shapes.tag)
-                    .padding(horizontal = 10.dp, vertical = 6.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
+                    .padding(horizontal = spacing10, vertical = spacing06),
+                verticalArrangement = Arrangement.spacedBy(spacing04)
             ) {
                 SelectionContainer {
                     Text(
@@ -376,7 +382,7 @@ private fun ClientIdentity(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             Text(
                 text = label.ifBlank { stringResource(Res.string.remote_clients_unnamed) },
                 style = AppTheme.typography.body,

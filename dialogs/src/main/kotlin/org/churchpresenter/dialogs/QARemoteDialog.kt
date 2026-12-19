@@ -91,6 +91,9 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing16
 
 @Composable
 fun QARemoteDialog(
@@ -205,7 +208,7 @@ internal fun QARemoteContent(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
-                .padding(16.dp),
+                .padding(spacing16),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
@@ -220,7 +223,7 @@ internal fun QARemoteContent(
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    horizontalArrangement = Arrangement.spacedBy(spacing16)
                 ) {
                     // ── Left: Submission QR ──────────────────────────
                     QaQrColumn(
@@ -275,7 +278,7 @@ internal fun QARemoteContent(
                 Spacer(Modifier.height(12.dp))
                 // What the QR code's link page says -- one message for the install. How a question
                 // and its QR code look on each output is styled per profile, on the Profiles tab.
-                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(spacing16)) {
                     QrMessageField(qaSettings, onSettingsChange, Modifier.weight(1f))
                     QaAdminPasswordField(qaSettings, onSettingsChange, Modifier.weight(1f))
                 }
@@ -346,7 +349,7 @@ private fun QaTunnelControls(
                 color = AppTheme.colors.error,
                 style = AppTheme.typography.caption,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(bottom = 4.dp)
+                modifier = Modifier.padding(bottom = spacing04)
             )
             StandardButton(
                 text = stringResource(Res.string.qa_retry),
@@ -461,7 +464,7 @@ Text(
 Spacer(Modifier.height(4.dp))
 
 Row(
-    horizontalArrangement = Arrangement.spacedBy(6.dp),
+    horizontalArrangement = Arrangement.spacedBy(spacing06),
     modifier = Modifier.fillMaxWidth()
 ) {
     val isLocal = qaDisplayUrl.isEmpty() || qaDisplayUrl == serverUrl

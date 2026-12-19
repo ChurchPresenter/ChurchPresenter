@@ -58,7 +58,7 @@ the `:theme` module, whatever the component's source:
 | Color | `AppTheme.colors` |
 | Corner radius | `AppTheme.shapes`; as a `Dp`, `AppRadius` |
 | Type style | `AppTheme.typography` |
-| Spacing, padding, gap | the `:theme` module's spacing tokens (it has none yet: add them there first) |
+| Spacing, padding, gap (never a height or width) | `spacing00`, `01`, `02`, `04`, `06`, `08`, `10`, `12`, then steps of 4 to `spacing100` |
 | Elevation | `AppTheme.elevation` |
 | Hover, pressed, disabled | `StateAlpha` |
 

@@ -28,6 +28,8 @@ import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 
 @Composable
 fun FileVideoPicker(
@@ -65,8 +67,8 @@ fun FileVideoPicker(
                 color = AppTheme.colors.outline,
                 shape = AppTheme.shapes.tag
             )
-            .padding(horizontal = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(horizontal = spacing12),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(

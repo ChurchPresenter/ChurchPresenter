@@ -23,7 +23,6 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.songlibrary.generated.resources.Res
 import org.churchpresenter.songlibrary.generated.resources.new_song_book_menu
@@ -32,6 +31,8 @@ import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 /**
  * A cell that is text until it is clicked, and a field while it is being typed in.
@@ -56,7 +57,7 @@ fun EditableCell(value: String, strong: Boolean = false, onCommit: (String) -> U
                     draft = value
                     editing = true
                 }
-                .padding(horizontal = 8.dp),
+                .padding(horizontal = spacing08),
             contentAlignment = Alignment.CenterStart,
         ) {
             Text(
@@ -77,7 +78,7 @@ fun EditableCell(value: String, strong: Boolean = false, onCommit: (String) -> U
     }
 
     Box(
-        Modifier.fillMaxWidth().height(LibraryMetrics.rowHeight).padding(horizontal = 4.dp),
+        Modifier.fillMaxWidth().height(LibraryMetrics.rowHeight).padding(horizontal = spacing04),
         contentAlignment = Alignment.CenterStart,
     ) {
         TextField(
@@ -128,7 +129,7 @@ fun SongbookCell(
     onNewBook: () -> Unit,
 ) {
     Box(
-        Modifier.fillMaxWidth().height(LibraryMetrics.rowHeight).padding(horizontal = 4.dp),
+        Modifier.fillMaxWidth().height(LibraryMetrics.rowHeight).padding(horizontal = spacing04),
         contentAlignment = Alignment.CenterStart,
     ) {
         SongbookDropdown(

@@ -1,6 +1,7 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.foundation.layout.Arrangement
+import org.churchpresenter.theme.spacing08
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -9,7 +10,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
@@ -128,7 +128,7 @@ private fun MaskRows(c: TileCorrection, edit: ((TileCorrection) -> TileCorrectio
         onCheckedChange = { v -> edit { it.copy(mask = it.mask.copy(invert = v)) } },
     )
     SettingsWideRow {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             StandardButton(
                 text = stringResource(Res.string.wall_mask_remove),
                 onClick = { edit { it.copy(mask = it.mask.withoutLastPoint()) } },

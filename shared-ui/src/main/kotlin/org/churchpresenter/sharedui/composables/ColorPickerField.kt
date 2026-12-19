@@ -37,6 +37,9 @@ import org.churchpresenter.theme.hoverTint
 import org.churchpresenter.theme.sunken
 import kotlin.math.roundToInt
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
 
 private const val CHECKERBOARD_COLOR = 0xFFCCCCCC
 private const val CHECKER_CELLS = 4
@@ -80,7 +83,7 @@ fun ColorPickerField(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null
             ) { showDialog = true }
-            .padding(start = 8.dp, end = 8.dp, top = 2.dp, bottom = 2.dp),
+            .padding(start = spacing08, end = spacing08, top = spacing02, bottom = spacing02),
         verticalArrangement = Arrangement.Center
     ) {
         if (label.isNotEmpty()) {
@@ -98,7 +101,7 @@ fun ColorPickerField(
         }
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing06)
         ) {
             // A checkerboard under the color, so a translucent one shows its opacity rather than
             // reading as the solid color it is not.

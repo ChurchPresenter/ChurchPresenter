@@ -21,6 +21,8 @@ import org.churchpresenter.strings.generated.resources.element_offset_y
 import org.churchpresenter.settings.ElementOffset
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
 
 /**
  * The rows the category strips are built from: margins, motion, the content region, and the caption
@@ -99,8 +101,8 @@ internal fun StripRow(label: String, content: @Composable () -> Unit) {
         )
         FlowRow(
             modifier = Modifier.weight(1f),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
+            verticalArrangement = Arrangement.spacedBy(spacing06),
             // A line's height is set by its tallest item -- the boxed number field -- and FlowRow
             // tops its items out by default, so the fade checkboxes beside one sat against the top
             // of the line rather than on its centre line.

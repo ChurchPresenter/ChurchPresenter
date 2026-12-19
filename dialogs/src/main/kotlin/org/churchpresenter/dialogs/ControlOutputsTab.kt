@@ -37,13 +37,15 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 /** The saved outputs: each sends its note, control change or OSC message when its show event happens. */
 @Composable
 internal fun ControlOutputsTab(outputs: List<ControlOutput>, onChange: (List<ControlOutput>) -> Unit) {
     var editing by remember { mutableStateOf<ControlOutput?>(null) }
     val events = outputEventOptions()
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         if (outputs.isEmpty() && editing == null) {
             Text(stringResource(Res.string.control_outputs_empty), style = AppTheme.typography.body)
         }
@@ -60,7 +62,7 @@ internal fun ControlOutputsTab(outputs: List<ControlOutput>, onChange: (List<Con
             HorizontalDivider()
             OutputEditor(draft) { editing = it }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing08), verticalAlignment = Alignment.CenterVertically) {
             StandardButton(
                 text = stringResource(Res.string.control_output_add),
                 onClick = { editing = ControlOutput(id = nextControlId("output", outputs.map { it.id })) },
@@ -96,7 +98,7 @@ internal fun ControlOutputsTab(outputs: List<ControlOutput>, onChange: (List<Con
 @Composable
 private fun OutputEditor(draft: ControlOutput, onChange: (ControlOutput) -> Unit) {
     val message = draft.message
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing10)) {
         ControlDropdown(
             label = stringResource(Res.string.control_output_when),
             value = draft.on,
@@ -109,7 +111,7 @@ private fun OutputEditor(draft: ControlOutput, onChange: (ControlOutput) -> Unit
             options = outputKindOptions(),
             onPick = { onChange(draft.copy(message = OutMessage(kind = it))) },
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             OutputFields(message) { onChange(draft.copy(message = it)) }
         }
     }

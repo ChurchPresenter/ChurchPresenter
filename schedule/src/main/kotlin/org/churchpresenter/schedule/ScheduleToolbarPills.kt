@@ -30,7 +30,6 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_add
@@ -64,6 +63,8 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
 
 // The pills of the Schedule header's two rows -- each group of its toolbar, and the zoom pill --
 // drawn by ScheduleHeader in the order TOOLBAR_GROUPS gives them.
@@ -82,7 +83,7 @@ internal fun ScheduleZoomPill(
     Row(
         modifier = Modifier
             .sunken(AppTheme.shapes.card, elevationPalette())
-            .padding(2.dp),
+            .padding(spacing02),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         ZoomButton(
@@ -101,7 +102,7 @@ internal fun ScheduleZoomPill(
             ScheduleDensity.DETAILED, ScheduleDensity.EXTRA_DETAILED -> detailedName
         }
         Box(
-            modifier = Modifier.padding(horizontal = 4.dp),
+            modifier = Modifier.padding(horizontal = spacing04),
             contentAlignment = Alignment.Center
         ) {
             // The three names are laid out invisibly so the pill keeps one width whichever is shown.

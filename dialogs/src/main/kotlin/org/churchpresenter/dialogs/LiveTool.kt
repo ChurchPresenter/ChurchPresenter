@@ -5,6 +5,10 @@ import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
 import org.churchpresenter.theme.StateAlpha
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -88,8 +92,8 @@ fun LiveToolChip(
 fun LiveToolDialogHeader(tool: LiveTool, painter: Painter, title: String, purpose: String, onClose: () -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier.fillMaxWidth().padding(start = 22.dp, end = 14.dp, top = 20.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
+        modifier = Modifier.fillMaxWidth().padding(start = spacing20, end = spacing12, top = spacing20),
     ) {
         LiveToolChip(tool, painter, size = 36.dp, iconSize = 18.dp)
         Column(modifier = Modifier.weight(1f)) {
@@ -130,8 +134,10 @@ fun LiveToolDialogFooter(content: @Composable RowScope.() -> Unit) {
         HorizontalDivider(color = AppTheme.colors.outlineVariant)
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 22.dp, top = 12.dp, bottom = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
+            modifier = Modifier.fillMaxWidth().padding(
+                start = spacing16, end = spacing20, top = spacing12, bottom = spacing16,
+            ),
             content = content,
         )
     }
@@ -170,4 +176,4 @@ fun LiveActionButton(
 private const val ON_AIR_CHIP_ALPHA = 0.16f
 
 /** Padding the body of a live tool dialog takes at its sides. */
-val LIVE_TOOL_BODY_PADDING = 22.dp
+val LIVE_TOOL_BODY_PADDING = spacing20

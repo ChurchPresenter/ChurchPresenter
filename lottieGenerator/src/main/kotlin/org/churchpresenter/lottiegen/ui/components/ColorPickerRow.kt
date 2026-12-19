@@ -1,6 +1,8 @@
 package org.churchpresenter.lottiegen.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing10
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -8,7 +10,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.field.ColorField
 import org.churchpresenter.hosanna.composables.model.ColorFieldLabels
 import org.churchpresenter.lottiegen.ui.Strings
@@ -45,7 +46,7 @@ fun ColorPickerRow(
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         ColorField(
             color = hexColor(color, if (showAlpha) alpha else FULLY_OPAQUE_PERCENT),
@@ -59,7 +60,7 @@ fun ColorPickerRow(
             label = label,
             labels = colorFieldLabels(),
             allowOpacity = showAlpha,
-            modifier = Modifier.weight(1f).padding(vertical = 2.dp),
+            modifier = Modifier.weight(1f).padding(vertical = spacing02),
         )
         trailing?.invoke()
     }

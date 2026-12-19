@@ -30,6 +30,9 @@ import org.churchpresenter.lottiegen.editor.EditorState
 import org.churchpresenter.lottiegen.editor.MatrixCell
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 private val CellBorderColor = Color(0xFF2A2D35)
 private val CellBackgroundColor = Color(0xFF10131A)
@@ -46,8 +49,8 @@ fun TestMatrixView(state: EditorState, modifier: Modifier = Modifier) {
     val aspect = state.testConfig.canvasW.toFloat() / state.testConfig.canvasH.toFloat()
 
     Column(
-        modifier = modifier.padding(16.dp).verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        modifier = modifier.padding(spacing16).verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(spacing12)
     ) {
         if (cells.isEmpty()) {
             Text(
@@ -60,7 +63,7 @@ fun TestMatrixView(state: EditorState, modifier: Modifier = Modifier) {
         for (align in listOf("left", "center", "right")) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(spacing08)
             ) {
                 for (cell in cells.filter { it.align == align }) {
                     MatrixCellView(cell, endOfInProgress, aspect, Modifier.weight(1f))

@@ -58,6 +58,13 @@ import org.churchpresenter.strings.generated.resources.pictures_audio_summary_fi
 import org.churchpresenter.strings.generated.resources.pictures_audio_summary_fixed
 import org.churchpresenter.strings.generated.resources.pictures_audio_summary_unknown
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.tabular
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -82,15 +89,15 @@ private fun PicturesAudioStrip(viewModel: PicturesViewModel, soundtrack: Picture
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 4.dp)
+            .padding(horizontal = spacing16, vertical = spacing04)
             .clip(shape)
             .background(AppTheme.colors.surfaceContainerHigh)
             .border(1.dp, AppTheme.colors.outlineVariant, shape),
     ) {
         FlowRow(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = spacing10, vertical = spacing06),
+            horizontalArrangement = Arrangement.spacedBy(spacing10),
+            verticalArrangement = Arrangement.spacedBy(spacing06),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             AudioNowPlaying(viewModel, soundtrack, status)
@@ -120,7 +127,7 @@ private fun AudioSeek(viewModel: PicturesViewModel, soundtrack: PictureSoundtrac
     Row(
         modifier = Modifier.widthIn(min = 200.dp, max = 400.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Text(
             text = audioClock(status.positionMs / MILLIS_PER_SECOND.toLong()),
@@ -154,7 +161,7 @@ private fun AudioNowPlaying(viewModel: PicturesViewModel, soundtrack: PictureSou
         // never moves; a narrower panel gets what it has.
         modifier = Modifier.widthIn(max = NOW_PLAYING_WIDTH).fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         val playing = status.playing && !status.fading
         val label = stringResource(
@@ -234,7 +241,7 @@ private fun AudioChip(text: String) {
         color = AppTheme.colors.primary,
         modifier = Modifier
             .border(1.dp, AppTheme.colors.primary, AppTheme.shapes.full)
-            .padding(horizontal = 8.dp, vertical = 2.dp),
+            .padding(horizontal = spacing08, vertical = spacing02),
     )
 }
 
@@ -273,8 +280,8 @@ private fun AudioSummary(viewModel: PicturesViewModel, soundtrack: PictureSoundt
         else -> stringResource(Res.string.pictures_audio_loops_none)
     }
     FlowRow(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 5.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         Text(text = summary, style = AppTheme.typography.captionSmall, color = AppTheme.colors.onSurfaceVariant)
         Text(text = loops, style = AppTheme.typography.captionSmall, color = AppTheme.colors.onSurfaceVariant)

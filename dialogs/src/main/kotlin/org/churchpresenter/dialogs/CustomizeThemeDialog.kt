@@ -102,11 +102,15 @@ import org.churchpresenter.strings.generated.resources.theme
 import org.churchpresenter.strings.generated.resources.color_field_recent
 import org.churchpresenter.strings.generated.resources.color_field_invalid
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 private val PREVIEW_COLUMN_WIDTH = 320.dp
-private val SECTION_GAP = 8.dp
-private val SECTION_PADDING = 10.dp
-private val ROW_GAP = 6.dp
+private val SECTION_GAP = spacing08
+private val SECTION_PADDING = spacing10
+private val ROW_GAP = spacing06
 private val BASE_TRACK_WIDTH = 150.dp
 private const val COLOR_GRID_COLUMNS = 3
 
@@ -191,8 +195,8 @@ internal fun CustomizeThemeContent(
     Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.surfaceVariant) {
         Column(modifier = Modifier.fillMaxSize()) {
             Row(
-                modifier = Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.weight(1f).padding(horizontal = spacing12, vertical = spacing10),
+                horizontalArrangement = Arrangement.spacedBy(spacing12),
             ) {
                 // Scrolls only as a fallback — at the larger text sizes on a short screen.
                 Column(
@@ -251,7 +255,7 @@ internal fun CustomizeThemeContent(
 @Composable
 private fun DialogButtons(onReset: () -> Unit, onCancel: () -> Unit, onApply: () -> Unit, onOk: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing08),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         StandardButton(
@@ -310,7 +314,7 @@ private fun BaseRow(
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+        horizontalArrangement = Arrangement.spacedBy(spacing08, Alignment.End),
     ) {
         FieldLabel(stringResource(Res.string.customize_theme_base))
         val options = listOf(
@@ -390,7 +394,7 @@ private fun MoreColorsGrid(
             }
         }
         cells.chunked(COLOR_GRID_COLUMNS).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 row.forEach { cell -> cell(Modifier.weight(1f)) }
                 repeat(COLOR_GRID_COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }
             }
@@ -472,7 +476,9 @@ private fun TextSection(
     val fonts = rememberSystemFonts()
     SettingsSection(title = stringResource(Res.string.profile_text_font)) {
         Column(modifier = Modifier.padding(SECTION_PADDING), verticalArrangement = Arrangement.spacedBy(ROW_GAP)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08),
+            ) {
                 FontSettingsDropdown(
                     modifier = Modifier.weight(1f),
                     value = fontFamily.ifBlank { defaultLabel },
@@ -488,7 +494,9 @@ private fun TextSection(
                     enabled = fontFamily.isNotBlank(),
                 )
             }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08),
+            ) {
                 FieldLabel(stringResource(Res.string.profile_box_size))
                 SegmentedButton(
                     options = FONT_SCALE_LABELS.map { SegmentedOption(stringResource(it)) },
@@ -498,7 +506,9 @@ private fun TextSection(
                     fillWidth = true,
                 )
             }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08),
+            ) {
                 FieldLabel(stringResource(Res.string.customize_theme_interface_size))
                 SegmentedButton(
                     options = sizes.uiScales.map { SegmentedOption("${(it * PERCENT).roundToInt()}%") },
@@ -508,7 +518,9 @@ private fun TextSection(
                     fillWidth = true,
                 )
             }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08),
+            ) {
                 FieldLabel(stringResource(Res.string.customize_theme_margin))
                 SegmentedButton(
                     options = ListRowSpacing.entries.map {

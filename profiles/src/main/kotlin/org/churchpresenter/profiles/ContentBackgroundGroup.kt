@@ -47,6 +47,11 @@ import org.churchpresenter.settings.BackgroundSurface
 import org.churchpresenter.settings.fieldKeys
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 
 /**
  * [profile] carrying its own copy of [scope], set to [config].
@@ -228,9 +233,9 @@ private fun ComesFromStrip(
         modifier = Modifier
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceContainerHigh)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+            .padding(horizontal = spacing12, vertical = spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         Text(stringResource(Res.string.profile_bg_comes_from), fontSize = AppTheme.typography.captionSmall.fontSize,
@@ -260,9 +265,9 @@ private fun LevelChip(text: String, inEffect: Boolean) {
             .clip(shape)
             .background(if (inEffect) scheme.primaryContainer else profilesPalette().card)
             .border(1.dp, if (inEffect) scheme.primary else profilesPalette().cardBorder, shape)
-            .padding(horizontal = 8.dp, vertical = 2.dp),
+            .padding(horizontal = spacing08, vertical = spacing02),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         if (inEffect) Icon(
             Icons.Filled.Check,
@@ -288,7 +293,9 @@ internal fun LinkText(text: String, onClick: () -> Unit, modifier: Modifier = Mo
         fontSize = AppTheme.typography.captionSmall.fontSize,
         color = AppTheme.colors.primary,
         textDecoration = TextDecoration.Underline,
-        modifier = modifier.clip(AppTheme.shapes.tag).linkClick(onClick = onClick).testTag(linkTag(text)).padding(2.dp),
+        modifier = modifier.clip(
+            AppTheme.shapes.tag,
+        ).linkClick(onClick = onClick).testTag(linkTag(text)).padding(spacing02),
     )
 }
 

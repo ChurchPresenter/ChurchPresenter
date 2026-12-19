@@ -50,6 +50,8 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 private const val SELECTION_BAR_WIDTH = 4f
 
@@ -66,11 +68,11 @@ internal fun BibleHistoryPanel(
 ) {
         if (entries.isEmpty()) return
     // Its own card under the verse card; the gap lives here so an empty history leaves none.
-    Column(modifier = Modifier.fillMaxWidth().padding(top = 8.dp).bibleListCard()) {
+    Column(modifier = Modifier.fillMaxWidth().padding(top = spacing08).bibleListCard()) {
             Row(
                 modifier = Modifier.fillMaxWidth()
                     .clickable(onClick = onToggleExpanded)
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                    .padding(horizontal = spacing08, vertical = spacing04),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
@@ -83,7 +85,7 @@ internal fun BibleHistoryPanel(
                     text = stringResource(Res.string.bible_history),
                     style = AppTheme.typography.captionStrong,
                     color = AppTheme.colors.onSurface,
-                    modifier = Modifier.padding(start = 4.dp)
+                    modifier = Modifier.padding(start = spacing04)
                 )
                 Spacer(modifier = Modifier.weight(1f))
                 Tooltip(text = stringResource(Res.string.bible_history_clear)) {
@@ -100,7 +102,7 @@ internal fun BibleHistoryPanel(
                 LaunchedEffect(entries.size) { historyListState.scrollToItem(0) }
                 val markerColor = AppTheme.colors.marker
                 Box(modifier = Modifier.fillMaxWidth().height(120.dp)) {
-                    LazyColumn(state = historyListState, modifier = Modifier.fillMaxSize().padding(end = 8.dp)) {
+                    LazyColumn(state = historyListState, modifier = Modifier.fillMaxSize().padding(end = spacing08)) {
                         itemsIndexed(entries) { idx, entry ->
                             Text(
                                 text = buildAnnotatedString {
@@ -130,7 +132,7 @@ internal fun BibleHistoryPanel(
                                         onClick = { onEntryClick(idx) },
                                         onDoubleClick = { onEntryDoubleClick(idx) }
                                     )
-                                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                                    .padding(horizontal = spacing08, vertical = spacing04),
                                 overflow = TextOverflow.Ellipsis
                             )
                         }

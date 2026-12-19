@@ -73,6 +73,12 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 private val DIALOG_SHAPE = DefaultAppShapes.panel
 private const val BANNER_FILL_ALPHA = 0.08f
@@ -159,7 +165,9 @@ internal fun BookNamesContent(
 @Composable
 private fun DialogHeader(title: String, onClose: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 12.dp),
+        modifier = Modifier.fillMaxWidth().padding(
+            start = spacing16, end = spacing16, top = spacing16, bottom = spacing12,
+        ),
         verticalAlignment = Alignment.Top,
     ) {
         Column(modifier = Modifier.weight(1f)) {
@@ -204,14 +212,14 @@ private fun SourceBanner(module: ModuleBookNames) {
     val shape = AppTheme.shapes.control
     Row(
         modifier = Modifier
-            .padding(start = 18.dp, end = 18.dp, bottom = 12.dp)
+            .padding(start = spacing16, end = spacing16, bottom = spacing12)
             .fillMaxWidth()
             .background(tone.copy(alpha = BANNER_FILL_ALPHA), shape)
             .border(1.dp, tone.copy(alpha = BANNER_RIM_ALPHA), shape)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(horizontal = spacing12, vertical = spacing10),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
-        Box(Modifier.padding(top = 5.dp).size(8.dp).background(tone, CircleShape))
+        Box(Modifier.padding(top = spacing04).size(8.dp).background(tone, CircleShape))
         Column {
             Text(
                 stringResource(title),
@@ -237,10 +245,10 @@ private fun FilterBar(
     onQuery: (String) -> Unit,
 ) {
     Column(
-        modifier = Modifier.padding(start = 18.dp, end = 18.dp, bottom = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.padding(start = spacing16, end = spacing16, bottom = spacing10),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             FilterKey(stringResource(Res.string.book_names_filter_all), BOOK_COUNT, filter == BookNameFilter.ALL) {
                 onFilter(BookNameFilter.ALL)
             }
@@ -298,9 +306,9 @@ private fun DialogFooter(
         modifier = Modifier
             .fillMaxWidth()
             .border(1.dp, AppTheme.colors.outlineVariant)
-            .padding(horizontal = 18.dp, vertical = 12.dp),
+            .padding(horizontal = spacing16, vertical = spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         Text(summary, fontSize = AppTheme.typography.caption.fontSize, color = AppTheme.colors.onSurfaceVariant)
         if (overrideCount > 0) {

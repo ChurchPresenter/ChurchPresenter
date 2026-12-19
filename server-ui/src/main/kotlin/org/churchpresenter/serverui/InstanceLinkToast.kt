@@ -33,6 +33,10 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing96
 
 private const val INSTANCE_LINK_TOAST_AUTO_DISMISS_MS = 6_000L
 
@@ -56,14 +60,14 @@ fun InstanceLinkToastHost(
             if (current != null) {
                 Panel(
                     modifier = Modifier
-                        .padding(bottom = 96.dp, start = 16.dp, end = 16.dp)
+                        .padding(bottom = spacing96, start = spacing16, end = spacing16)
                         .widthIn(max = 560.dp),
                     shape = AppTheme.shapes.panel,
                     shadowElevation = 8.dp,
                     color = AppTheme.colors.surfaceContainerHigh
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                        modifier = Modifier.padding(horizontal = spacing12, vertical = spacing08),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(

@@ -16,13 +16,14 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.sharedui.utils.FallbackOutputSize
 import org.churchpresenter.sharedui.utils.OutputSize
 import org.churchpresenter.presenter.ScaledOutputBox
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.stageMonitorScreenIndices
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing06
 
 /**
  * Chrome shared by the Song and Bible settings previews.
@@ -176,7 +177,7 @@ internal fun PreviewBadge(label: String, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .background(AppTheme.colors.projector.copy(alpha = BADGE_ALPHA), AppTheme.shapes.tag)
-            .padding(horizontal = 6.dp, vertical = 2.dp),
+            .padding(horizontal = spacing06, vertical = spacing02),
     ) {
         Text(
             text = label,

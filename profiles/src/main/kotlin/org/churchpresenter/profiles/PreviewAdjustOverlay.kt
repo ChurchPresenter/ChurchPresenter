@@ -43,6 +43,8 @@ import org.churchpresenter.sharedui.utils.OutputSize
 import org.churchpresenter.settings.ContentRegion
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing04
 
 private val MARGIN_BAR_LONG = 32.dp
 private val MARGIN_BAR_SHORT = 10.dp
@@ -260,7 +262,7 @@ private fun ValueChip(text: String, x: Dp, y: Dp, accent: Boolean) {
         modifier = Modifier
             .offset(x, y)
             .background(if (accent) semantic.adjustAccent else semantic.adjustHandle, AppTheme.shapes.tag)
-            .padding(horizontal = 4.dp, vertical = 1.dp),
+            .padding(horizontal = spacing04, vertical = spacing01),
     )
 }
 

@@ -22,7 +22,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.content_bible_translations_all
 import org.churchpresenter.strings.generated.resources.profile_default_value
@@ -48,6 +47,9 @@ import org.churchpresenter.settings.withDefaultAt
 import org.churchpresenter.settings.withValueAt
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 /** How many of a linked profile's changes the card lists before "Show N more". */
 private const val SHOWN_CHANGES = 6
@@ -79,7 +81,7 @@ internal fun LinkContextCard(
                             .fillMaxWidth()
                             .clip(AppTheme.shapes.chip)
                             .rowClick { actions.onSelectProfile(follower.id) }
-                            .padding(vertical = 4.dp),
+                            .padding(vertical = spacing04),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
@@ -239,7 +241,7 @@ private fun DifferencesCard(
 
 @Composable
 private fun CardTitle(text: String, count: Int) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         Text(text, fontSize = AppTheme.typography.label.fontSize, fontWeight = FontWeight.SemiBold,
             modifier = Modifier.weight(1f, fill = false))
         if (count > 0) ChangesChip(count, short = true)
@@ -267,8 +269,8 @@ private fun ChangeRow(
 ) {
     val on = stringResource(Res.string.profile_value_on)
     val off = stringResource(Res.string.profile_value_off)
-    Column(Modifier.fillMaxWidth().testTag(changeRowTag(path)), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.fillMaxWidth().testTag(changeRowTag(path)), verticalArrangement = Arrangement.spacedBy(spacing02)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             Text(
                 text = label,
                 fontSize = AppTheme.typography.caption.fontSize,
@@ -283,7 +285,7 @@ private fun ChangeRow(
                 ?.takeIf { it.isNotBlank() }
                 ?.let { MasterValueText(sourceName, it) }
         }
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             InlineValue(profile, path, names, on, off, onValueChange, Modifier.weight(1f))
             RevertLink(onRevert)
         }

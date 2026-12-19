@@ -105,6 +105,9 @@ import org.churchpresenter.strings.generated.resources.helper_send_chat
 import org.churchpresenter.strings.generated.resources.helper_status
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /** How long nothing has to be live before the lamp offers a tip. */
 private const val TIP_IDLE_MS = 60_000L
@@ -301,8 +304,8 @@ private fun HelperPanel(
                 Column(
                     Modifier
                         .verticalScroll(scroll)
-                        .padding(start = 14.dp, end = 14.dp, top = 4.dp, bottom = 14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                        .padding(start = spacing12, end = spacing12, top = spacing04, bottom = spacing12),
+                    verticalArrangement = Arrangement.spacedBy(spacing10),
                 ) {
                     ThreadLines(state.thread.entries)
                     ReplyBody(state, inputs, executor, tip, ask)
@@ -335,9 +338,9 @@ private fun PanelHeader(
     onClose: () -> Unit,
 ) {
     Row(
-        Modifier.fillMaxWidth().padding(start = 14.dp, end = 10.dp, top = 13.dp, bottom = 11.dp),
+        Modifier.fillMaxWidth().padding(start = spacing12, end = spacing10, top = spacing12, bottom = spacing10),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(11.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         Avatar(animate)
         Column(Modifier.weight(1f)) {
@@ -346,7 +349,9 @@ private fun PanelHeader(
                 style = AppTheme.typography.subtitle,
                 fontWeight = FontWeight.Bold,
             )
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04),
+            ) {
                 Box(Modifier.size(6.dp).background(AppTheme.colors.success, CircleShape))
                 Text(
                     stringResource(Res.string.helper_status),
@@ -463,7 +468,7 @@ private fun Composer(state: HelperState, ask: Ask) {
         },
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp)
+            .padding(start = spacing12, end = spacing12, top = spacing10, bottom = spacing12)
             .testTag("helper.input")
             .onPreviewKeyEvent { event -> state.onComposerKey(event, send) },
         interactionSource = interaction,

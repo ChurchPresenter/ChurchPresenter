@@ -42,6 +42,12 @@ import org.churchpresenter.strings.generated.resources.shortcut_unbound
 import org.churchpresenter.strings.generated.resources.system_storage_status_not_found
 import org.churchpresenter.strings.generated.resources.system_storage_status_read_only
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -60,8 +66,8 @@ internal fun WizardCard(
             .clip(shape)
             .border(1.dp, AppTheme.colors.outlineVariant, shape)
             .background(AppTheme.colors.surfaceContainer)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(horizontal = spacing16, vertical = spacing12),
+        verticalArrangement = Arrangement.spacedBy(spacing10),
         content = content,
     )
 }
@@ -89,7 +95,7 @@ internal fun WizardFolderCard(
     WizardCard {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing10),
         ) {
             Box(
                 modifier = Modifier
@@ -116,7 +122,7 @@ internal fun WizardFolderCard(
         }
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             StoragePathField(path, status, modifier = Modifier.weight(1f))
             StandardButton(
@@ -215,9 +221,9 @@ internal fun ConverterCard(
     WizardCard {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing12),
         ) {
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing02)) {
                 Text(
                     text = title,
                     style = AppTheme.typography.body,
@@ -246,13 +252,13 @@ internal fun ConverterCard(
 @Composable
 internal fun LaterNote(template: String, vararg places: String) {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.Top,
     ) {
         Icon(
             painter = painterResource(IconRes.drawable.ic_info),
             contentDescription = null,
-            modifier = Modifier.padding(top = 1.dp).size(15.dp),
+            modifier = Modifier.padding(top = spacing01).size(15.dp),
             tint = AppTheme.colors.onSurfaceVariant,
         )
         Text(

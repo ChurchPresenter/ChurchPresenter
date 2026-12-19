@@ -101,6 +101,7 @@ import org.churchpresenter.profiles.LocalApplySettings
 import androidx.compose.runtime.collectAsState
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing16
 
 /** The Options dialog's size when the screen has not reported a real one. */
 private val FALLBACK_WIDTH = 1400.dp
@@ -470,7 +471,7 @@ private fun SettingsDialogButtons(onCancel: () -> Unit, onApply: () -> Unit, onO
         modifier = Modifier
             .fillMaxWidth()
             .background(AppTheme.colors.surface)
-            .padding(16.dp),
+            .padding(spacing16),
         horizontalArrangement = Arrangement.End,
         verticalAlignment = Alignment.CenterVertically
     ) {

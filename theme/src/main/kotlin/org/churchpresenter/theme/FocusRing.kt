@@ -24,7 +24,6 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalInputModeManager
-import androidx.compose.ui.unit.dp
 
 /**
  * The keyboard focus ring: a [RING_WIDTH] line in the theme's primary, [FOCUS_RING_GAP] outside
@@ -98,4 +97,4 @@ fun Modifier.noteTabNavigation(visibility: FocusVisibility?): Modifier = onPrevi
     false
 }
 
-private val FOCUS_RING_GAP = 2.dp
+private val FOCUS_RING_GAP = spacing02

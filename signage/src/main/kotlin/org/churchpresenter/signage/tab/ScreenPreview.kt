@@ -38,6 +38,7 @@ import java.util.Base64
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 
 /**
  * A small picture of what a screen shows, as it last sent one; black with [placeholder] until the
@@ -75,7 +76,7 @@ internal fun PreviewThumbnail(
                 style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.shine.copy(alpha = NO_PREVIEW_ALPHA),
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(8.dp),
+                modifier = Modifier.padding(spacing08),
             )
         }
     }

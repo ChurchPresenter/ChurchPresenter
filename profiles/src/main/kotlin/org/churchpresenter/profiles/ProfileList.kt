@@ -88,6 +88,13 @@ import org.churchpresenter.settings.OWN_SECTION
 import org.churchpresenter.settings.OutputProfile
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /** The profile list is this wide: a name, its badge, and what uses it under them. */
 private val PROFILE_LIST_WIDTH = 250.dp
@@ -95,7 +102,7 @@ private val PROFILE_LIST_WIDTH = 250.dp
 private const val HOVER_WASH_ALPHA = 0.06f
 private const val DRAGGED_ALPHA = 0.85f
 private val DROP_LINE = 2.dp
-private val ROW_GAP = 3.dp
+private val ROW_GAP = spacing02
 
 /** How far a linked profile sits in from its master. */
 private val LINKED_INDENT = 18.dp
@@ -159,7 +166,7 @@ internal fun ProfilesList(
         val scrollState = rememberScrollState()
         Box(modifier = Modifier.weight(1f)) {
             Column(
-                modifier = Modifier.fillMaxWidth().verticalScroll(scrollState).padding(horizontal = 8.dp),
+                modifier = Modifier.fillMaxWidth().verticalScroll(scrollState).padding(horizontal = spacing08),
                 verticalArrangement = Arrangement.spacedBy(ROW_GAP),
             ) {
                 profiles.forEach { profile ->
@@ -248,7 +255,9 @@ internal fun ProfilesList(
 @Composable
 private fun ProfileListHeader(onNew: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 10.dp, top = 12.dp, bottom = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(
+            start = spacing16, end = spacing10, top = spacing12, bottom = spacing08,
+        ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         GroupCaption(stringResource(Res.string.output_profiles_tab), Modifier.weight(1f))
@@ -271,7 +280,7 @@ private fun ProfileListHint() {
         fontSize = AppTheme.typography.captionSmall.fontSize,
         lineHeight = 15.sp,
         color = palette.faintText,
-        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 14.dp),
+        modifier = Modifier.padding(start = spacing16, end = spacing16, top = spacing08, bottom = spacing12),
     )
 }
 
@@ -309,7 +318,7 @@ private fun DropLine(topPx: Float, scroll: Int) {
     val y = with(density) { (topPx - scroll).toDp() } - DROP_LINE
     Box(
         modifier = Modifier
-            .padding(horizontal = 12.dp)
+            .padding(horizontal = spacing12)
             .fillMaxWidth()
             .offset(y = y)
             .height(DROP_LINE)
@@ -363,9 +372,9 @@ private fun ProfileListRow(
                 }
                 .rowClick(onClick = onSelect)
                 .testTag(profileRowTag(profile.id))
-                .padding(start = 4.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+                .padding(start = spacing04, end = spacing08, top = spacing08, bottom = spacing08),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             val linked = profile.parentId != null
             if (linked) Spacer(Modifier.width(LINKED_INDENT))

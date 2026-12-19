@@ -40,6 +40,7 @@ import org.churchpresenter.calendar.ui.SheetScaffold
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing16
 
 private val DIALOG_WIDTH = 400.dp
 
@@ -99,7 +100,7 @@ fun SavePresetDialogContent(
             StandardButton(text = stringResource(Res.string.ok), onClick = confirm, enabled = canSave)
         },
     ) {
-        Column(Modifier.fillMaxWidth().padding(16.dp)) {
+        Column(Modifier.fillMaxWidth().padding(spacing16)) {
             FieldLabel(stringResource(Res.string.preset_name))
             Spacer(Modifier.height(6.dp))
             TextField(

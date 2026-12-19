@@ -92,6 +92,15 @@ import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
+import org.churchpresenter.theme.spacing24
 import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.SpeechFromStartShape
 
@@ -152,12 +161,14 @@ fun WickIntro(onDone: () -> Unit, animate: Boolean = true, modifier: Modifier = 
             shape = CardShape,
             color = AppTheme.colors.surfaceContainerHigh,
             border = BorderStroke(1.dp, AppTheme.colors.outlineVariant.copy(alpha = LINE_ALPHA)),
-            modifier = Modifier.padding(20.dp).width(500.dp).floating(CardShape),
+            modifier = Modifier.padding(spacing20).width(500.dp).floating(CardShape),
         ) {
             Column {
                 IntroHero(onSkip = onDone, animate = animate)
                 Column(
-                    Modifier.fillMaxWidth().heightIn(min = 178.dp).padding(start = 26.dp, end = 26.dp, top = 20.dp),
+                    Modifier.fillMaxWidth().heightIn(min = 178.dp).padding(
+                        start = spacing24, end = spacing24, top = spacing20,
+                    ),
                 ) {
                     when (step) {
                         0 -> IntroText(Res.string.helper_intro_title_1, Res.string.helper_intro_body_1)
@@ -224,11 +235,11 @@ private fun IntroHero(onSkip: () -> Unit, animate: Boolean) {
             color = Color.White.copy(alpha = SKIP_INK),
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .padding(12.dp)
+                .padding(spacing12)
                 .clip(AppTheme.shapes.m)
                 .background(Color.White.copy(alpha = SKIP_FILL))
                 .clickable(onClick = onSkip)
-                .padding(horizontal = 10.dp, vertical = 5.dp)
+                .padding(horizontal = spacing10, vertical = spacing04)
                 .testTag("helper.intro.skip"),
         )
     }
@@ -275,7 +286,7 @@ private fun IntroText(title: StringResource, body: StringResource) {
         fontSize = AppTheme.typography.subtitle.fontSize,
         lineHeight = 21.sp,
         color = AppTheme.colors.onSurfaceVariant,
-        modifier = Modifier.padding(top = 8.dp),
+        modifier = Modifier.padding(top = spacing08),
     )
 }
 
@@ -304,9 +315,9 @@ private fun IntroAsk(animate: Boolean) {
     val colors = AppTheme.colors
     IntroText(Res.string.helper_intro_title_2, Res.string.helper_intro_body_2)
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(7.dp),
-        verticalArrangement = Arrangement.spacedBy(7.dp),
-        modifier = Modifier.padding(top = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
+        modifier = Modifier.padding(top = spacing12),
     ) {
         QUESTIONS.forEach { question ->
             val picked = asked == question
@@ -319,8 +330,8 @@ private fun IntroAsk(animate: Boolean) {
     }
     asked?.let { question ->
         Row(
-            Modifier.padding(top = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(9.dp),
+            Modifier.padding(top = spacing12),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
             verticalAlignment = Alignment.Top,
         ) {
             Box(Modifier.size(22.dp).clip(CircleShape)) { LampMascot(size = 22.dp, animate = animate) }
@@ -334,7 +345,7 @@ private fun IntroAsk(animate: Boolean) {
                         lifted(BUBBLE_LIFT),
                         SpeechFromStartShape,
                     )
-                    .padding(horizontal = 11.dp, vertical = 8.dp),
+                    .padding(horizontal = spacing10, vertical = spacing08),
             )
         }
     }
@@ -344,7 +355,7 @@ private fun IntroAsk(animate: Boolean) {
 @Composable
 private fun IntroQuiet() {
     IntroTitle(Res.string.helper_intro_title_3)
-    Column(Modifier.padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(11.dp)) {
+    Column(Modifier.padding(top = spacing12), verticalArrangement = Arrangement.spacedBy(spacing10)) {
         IntroPoint(Icons.Filled.NightsStay, Res.string.helper_intro_point_live)
         IntroPoint(Icons.Filled.Circle, Res.string.helper_intro_point_badge)
         IntroPoint(Icons.Filled.VisibilityOff, Res.string.helper_intro_point_hide)
@@ -354,7 +365,7 @@ private fun IntroQuiet() {
 @Composable
 private fun IntroPoint(icon: ImageVector, text: StringResource) {
     val colors = AppTheme.colors
-    Row(horizontalArrangement = Arrangement.spacedBy(11.dp), verticalAlignment = Alignment.Top) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing10), verticalAlignment = Alignment.Top) {
         Box(
             Modifier.size(26.dp).background(colors.primary.copy(alpha = CHIP_TINT), AppTheme.shapes.m),
             contentAlignment = Alignment.Center,
@@ -366,7 +377,7 @@ private fun IntroPoint(icon: ImageVector, text: StringResource) {
             fontSize = AppTheme.typography.body.fontSize,
             lineHeight = 19.sp,
             color = colors.onSurface,
-            modifier = Modifier.padding(top = 3.dp),
+            modifier = Modifier.padding(top = spacing02),
         )
     }
 }
@@ -376,11 +387,11 @@ private fun IntroPoint(icon: ImageVector, text: StringResource) {
 private fun IntroFooter(step: Int, onStep: (Int) -> Unit, onNext: () -> Unit) {
     val colors = AppTheme.colors
     Row(
-        Modifier.fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 14.dp, bottom = 18.dp),
+        Modifier.fillMaxWidth().padding(start = spacing20, end = spacing20, top = spacing12, bottom = spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
-        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             repeat(STEPS) { i ->
                 val width by animateDpAsState(if (i == step) 20.dp else 7.dp, label = "dot")
                 Box(

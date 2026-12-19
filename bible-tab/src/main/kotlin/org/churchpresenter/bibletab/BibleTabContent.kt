@@ -1,6 +1,8 @@
 package org.churchpresenter.bibletab
 
 import org.churchpresenter.settings.BracketMarkupFeature
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 import org.churchpresenter.strings.generated.resources.bible_no_match_inside_words
 import org.churchpresenter.strings.generated.resources.bible_no_match_body_exact
 import androidx.compose.foundation.layout.Arrangement
@@ -72,7 +74,7 @@ internal fun ColumnScope.BibleTabContent(
         if (loadErrors.isNotEmpty()) {
             BibleLoadErrorBanner(
                 errors = loadErrors,
-                modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 4.dp),
+                modifier = Modifier.fillMaxWidth().padding(start = spacing04, end = spacing04, top = spacing04),
             )
         }
 
@@ -97,7 +99,7 @@ internal fun ColumnScope.BibleTabContent(
                         ))
                     }
                 },
-                modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 4.dp),
+                modifier = Modifier.fillMaxWidth().padding(start = spacing04, end = spacing04, top = spacing04),
                 onFix = onFixDamagedVerses?.let { fix -> { warning -> fix(warning.path) } },
             )
         }
@@ -226,8 +228,8 @@ private fun ColumnScope.BibleNoMatch(
             ),
         ) {
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing08, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 if (wholeWords) {
                     EmptyStateButton(
@@ -322,12 +324,12 @@ private fun BibleTabScope.BibleTabDetection(viewModel: BibleViewModel, sttManage
                 ?.let { viewModel.applyDetectedReference(it, goLiveSource = "detection") }
             focusRequester.requestFocus()
         },
-        modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 8.dp).bibleListCard(),
+        modifier = Modifier.padding(start = spacing04, end = spacing04, bottom = spacing08).bibleListCard(),
     )
 }
 
 /** The banners' side inset: the same 4dp the search card and the browser columns sit in by. */
-private val BANNER_SIDE_PADDING = 4.dp
+private val BANNER_SIDE_PADDING = spacing04
 
 /** The banners that say why the step keys are not driving the live verse. */
 @Composable

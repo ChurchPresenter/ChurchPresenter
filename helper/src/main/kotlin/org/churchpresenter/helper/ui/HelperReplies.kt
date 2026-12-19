@@ -51,7 +51,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.helper.action.HelperAction
 import org.churchpresenter.strings.generated.resources.helper_change_shortcut
 import org.churchpresenter.helper.intent.SetupTopics
@@ -101,6 +100,7 @@ import org.churchpresenter.strings.generated.resources.helper_yes
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 
 /** How long Not now, Show me or the teaser's × puts a suggestion away. */
 internal const val SNOOZE_MS = 24L * 60L * 60L * 1000L
@@ -183,7 +183,7 @@ internal fun ThreadLines(thread: List<ThreadEntry>) {
                     BubbleText(entry.text.resolve(), AppTheme.colors.onSurface)
                 }
             } else {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
                     entry.topic?.let { BubbleHeading(stringResource(it), topicIcon(entry.about)) }
                     Said(entry.text)
                 }

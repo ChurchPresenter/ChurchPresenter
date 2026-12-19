@@ -74,6 +74,14 @@ import java.awt.Window as AwtWindow
 import java.io.File
 import org.churchpresenter.sharedui.composables.hoverLift
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 internal const val PRESENTATION_MILLIS_PER_SECOND = 1000
 internal const val PRESENTATION_MAX_AUTO_SCROLL_SECONDS = 30
@@ -257,15 +265,15 @@ fun PresentationTab(
 @Composable
 internal fun VlcMissingBanner(detail: String, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
     Panel(
-        modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        modifier = modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing08),
         color = AppTheme.colors.tertiaryContainer,
         contentColor = AppTheme.colors.onTertiaryContainer,
         shape = AppTheme.shapes.m
     ) {
         Row(
-            modifier = Modifier.padding(start = 16.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
+            modifier = Modifier.padding(start = spacing16, end = spacing04, top = spacing10, bottom = spacing10),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing12)
         ) {
             Icon(Icons.Default.Warning, contentDescription = null)
             Column(modifier = Modifier.weight(1f)) {
@@ -315,7 +323,7 @@ internal fun SlideThumbnail(
                 modifier = Modifier.fillMaxSize().alpha(if (isHidden) HIDDEN_TILE_ALPHA else 1f),
                 contentScale = ContentScale.Fit
             )
-            if (isHidden) HiddenBadge(Modifier.align(Alignment.TopStart).padding(6.dp))
+            if (isHidden) HiddenBadge(Modifier.align(Alignment.TopStart).padding(spacing06))
             // Build-step badge: the slide animates in N click steps.
             if (buildCount > 0) {
                 Text(
@@ -324,9 +332,9 @@ internal fun SlideThumbnail(
                     color = AppTheme.colors.onPrimary,
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .padding(4.dp)
+                        .padding(spacing04)
                         .background(AppTheme.colors.primary.copy(alpha = 0.85f), AppTheme.shapes.tag)
-                        .padding(horizontal = 5.dp, vertical = 1.dp)
+                        .padding(horizontal = spacing04, vertical = spacing01)
                 )
             }
         }
@@ -334,7 +342,7 @@ internal fun SlideThumbnail(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(AppTheme.colors.surfaceVariant)
-                .padding(start = 10.dp, end = 4.dp, top = 2.dp, bottom = 2.dp),
+                .padding(start = spacing10, end = spacing04, top = spacing02, bottom = spacing02),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(

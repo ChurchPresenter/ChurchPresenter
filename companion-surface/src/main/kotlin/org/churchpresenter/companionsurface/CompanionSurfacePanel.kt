@@ -41,6 +41,10 @@ import org.churchpresenter.core.models.companion.CompanionSurfaceSlot
 import org.churchpresenter.settings.CompanionSatelliteSettings
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 
 /**
  * Renders one Companion Satellite connection's live button grid at a given [placement] — status
@@ -72,7 +76,7 @@ fun CompanionSurfacePanel(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(spacing12)
             ) {
                 val (statusText, statusColor) = when (state.status) {
                     CompanionConnectionStatus.CONNECTING ->
@@ -111,8 +115,8 @@ fun CompanionSurfacePanel(
         val columns = connection.columnsFor(placement)
         val rows = connection.rowsFor(placement)
         val maxButtonSizeDp = connection.maxButtonSizeDpFor(placement)
-        val gridSpacing = 6.dp
-        val verticalContentPadding = 8.dp
+        val gridSpacing = spacing06
+        val verticalContentPadding = spacing08
 
         val buttonCells: LazyGridScope.() -> Unit = {
             itemsIndexed(viewModel.buttonsFor(slot)) { _, button ->
@@ -198,7 +202,7 @@ private fun CompanionButtonCell(
                 style = AppTheme.typography.caption,
                 color = textColor,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(4.dp)
+                modifier = Modifier.padding(spacing04)
             )
         }
         if (dimAlpha > 0f) {

@@ -1,6 +1,7 @@
 package org.churchpresenter.theme.components
 
 import androidx.compose.animation.core.animateDpAsState
+import org.churchpresenter.theme.spacing02
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -346,6 +347,6 @@ private const val GHOST_PRESS_ALPHA = 0.6f
 private const val GHOST_HOVER_ALPHA = 0.08f
 private val SWITCH_WIDTH = 44.dp
 private val SWITCH_HEIGHT = 24.dp
-private val SWITCH_INSET = 3.dp
+private val SWITCH_INSET = spacing02
 private val SWITCH_KNOB = 18.dp
 private val SWITCH_TRAVEL = 20.dp

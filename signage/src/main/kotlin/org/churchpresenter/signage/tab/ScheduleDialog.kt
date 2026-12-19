@@ -78,6 +78,12 @@ import java.util.UUID
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /** One time of a schedule as it is being edited: the times as typed, checked when it is saved. */
 private data class Draft(
@@ -143,14 +149,14 @@ internal fun ScheduleDialog(
                         stringResource(Res.string.signage_schedule_outside, plays),
                         style = AppTheme.typography.caption,
                         color = AppTheme.colors.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 4.dp),
+                        modifier = Modifier.padding(top = spacing04),
                     )
                 }
             }
         },
         text = {
             Column(
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(spacing10),
                 modifier = Modifier.width(DIALOG_WIDTH)
                     .heightIn(max = DIALOG_MAX_HEIGHT)
                     .verticalScroll(rememberScrollState()),
@@ -202,10 +208,10 @@ private fun TimeBlock(
     onRemove: () -> Unit,
 ) {
     Column(
-        modifier = Modifier.fillMaxWidth().bibleListCard().padding(10.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth().bibleListCard().padding(spacing10),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing04), verticalAlignment = Alignment.CenterVertically) {
             Day.entries.forEach { day ->
                 FilterChip(
                     label = day.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()),
@@ -223,7 +229,7 @@ private fun TimeBlock(
                 onClick = onRemove,
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing08), verticalAlignment = Alignment.Bottom) {
             TimeField(stringResource(Res.string.signage_schedule_from), draft.start) {
                 onChange(draft.copy(start = it))
             }
@@ -231,7 +237,7 @@ private fun TimeBlock(
                 Icons.AutoMirrored.Filled.ArrowForward,
                 contentDescription = null,
                 tint = AppTheme.colors.outline,
-                modifier = Modifier.padding(bottom = 12.dp).size(14.dp),
+                modifier = Modifier.padding(bottom = spacing12).size(14.dp),
             )
             TimeField(stringResource(Res.string.signage_schedule_to), draft.end) { onChange(draft.copy(end = it)) }
             if (draft.block()?.crossesMidnight == true) {
@@ -241,12 +247,12 @@ private fun TimeBlock(
                     fontWeight = FontWeight.Bold,
                     color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
-                    modifier = Modifier.padding(bottom = 10.dp)
+                    modifier = Modifier.padding(bottom = spacing10)
                         .background(
                             AppTheme.colors.onSurface.copy(alpha = TAG_ALPHA),
                             AppTheme.shapes.xs,
                         )
-                        .padding(horizontal = 6.dp, vertical = 2.dp),
+                        .padding(horizontal = spacing06, vertical = spacing02),
                 )
             }
             ShowsPicker(
@@ -330,10 +336,10 @@ private fun WeekOverview(blocks: List<ScheduleBlock>, colours: ScheduleColours) 
         modifier = Modifier.fillMaxWidth()
             .background(scheme.onSurface.copy(alpha = PANEL_ALPHA), AppTheme.shapes.l)
             .border(1.dp, scheme.outlineVariant, AppTheme.shapes.l)
-            .padding(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 10.dp)
+            .padding(start = spacing12, end = spacing12, top = spacing12, bottom = spacing10)
             // A picture of the times below, read out as one thing rather than every day and label again.
             .clearAndSetSemantics { contentDescription = name },
-        verticalArrangement = Arrangement.spacedBy(5.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         val spans = blocks.map { block -> block to colours.of(block.action) }
         Day.entries.forEachIndexed { index, day ->
@@ -367,7 +373,7 @@ private fun WeekOverview(blocks: List<ScheduleBlock>, colours: ScheduleColours) 
                 }
             }
         }
-        Row(Modifier.padding(start = DAY_LABEL_WIDTH, top = 2.dp)) {
+        Row(Modifier.padding(start = DAY_LABEL_WIDTH, top = spacing02)) {
             AXIS_HOURS.forEachIndexed { i, hour ->
                 Text(
                     hours.format(LocalTime.of(hour, 0)),
@@ -385,9 +391,9 @@ private fun WeekOverview(blocks: List<ScheduleBlock>, colours: ScheduleColours) 
         val shown = spans.distinctBy { it.first.action }
         if (shown.isNotEmpty()) {
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-                modifier = Modifier.padding(top = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing12),
+                verticalArrangement = Arrangement.spacedBy(spacing04),
+                modifier = Modifier.padding(top = spacing06),
             ) {
                 shown.forEach { (block, colour) ->
                     Row(verticalAlignment = Alignment.CenterVertically) {

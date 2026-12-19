@@ -97,6 +97,11 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 private const val DISABLED_ALPHA = 0.5f
 private val NAME_FIELD_WIDTH = 150.dp
@@ -186,15 +191,15 @@ private fun OmtLibraryRow(
     val proj = settings.projectionSettings
     val path = proj.omtLibraryPath
     Column(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = spacing10),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         OmtLibraryMessage(status)
 
         val scope = rememberCoroutineScope()
         val pathChooser = LocalPathChooser.current
         val folderTitle = stringResource(Res.string.omt_library_path)
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             // Read-only plus a Browse button, as the NDI and VLC folders on this tab are.
             TextField(
                 value = path,
@@ -302,15 +307,15 @@ private fun OmtDiscoveryServerRow(
     val committed = settings.projectionSettings.omtDiscoveryServer
     var draft by remember(committed) { mutableStateOf(committed) }
     Column(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         Text(
             text = stringResource(Res.string.omt_discovery_server),
             style = AppTheme.typography.caption,
             color = AppTheme.colors.primary,
         )
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             TextField(
                 value = draft,
                 onValueChange = { draft = it },
@@ -363,18 +368,18 @@ private fun OmtOutputRow(
     }
 
     Column(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = spacing10),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing12),
         ) {
             Row(
                 modifier = Modifier.weight(1f),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing12),
             ) {
                 LabeledSwitch(
                     checked = output.omtEnabled,
@@ -473,7 +478,7 @@ private fun OmtOutputRow(
 
         // Dimmed rather than disabled while the output is off, as the NDI card does.
         Column(modifier = Modifier.alpha(if (output.omtEnabled) 1f else DISABLED_ALPHA)) {
-            Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
                 val mode = OmtVideoRenderer.modeOf(output)
                 LabeledDropdownCell(
                     label = stringResource(Res.string.ndi_mode),

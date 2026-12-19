@@ -1,6 +1,7 @@
 package org.churchpresenter.lottiegen.band.ui
 
 import org.churchpresenter.hosanna.composables.model.ChipSize
+import org.churchpresenter.theme.spacing08
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
@@ -10,7 +11,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.lottiegen.band.BandTextAlign
 import org.churchpresenter.lottiegen.band.BibleLottieGenViewModel
 import org.churchpresenter.lottiegen.band.ReferencePlacement
@@ -30,8 +30,8 @@ internal fun LayoutSection(viewModel: BibleLottieGenViewModel) {
         if (it == BandTextAlign.FOLLOW_SETTINGS) Strings.bandLabel("align_follow_settings", kind)
         else Strings.bandEnumLabel("align", it.name)
     }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             EnumDropdown(
                 Strings.bandLayout, cfg.layout, SlotLayout.entries, { Strings.bandEnumLabel("layout", it.name) },
                 modifier = Modifier.weight(1f),
@@ -42,7 +42,7 @@ internal fun LayoutSection(viewModel: BibleLottieGenViewModel) {
                 modifier = Modifier.weight(1f),
             ) { v -> viewModel.updateConfig { it.copy(referencePlacement = v) } }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             EnumDropdown(
                 Strings.bandLabel("text_align", kind), cfg.textAlign, BandTextAlign.entries, alignLabel,
                 modifier = Modifier.weight(1f),
@@ -54,7 +54,7 @@ internal fun LayoutSection(viewModel: BibleLottieGenViewModel) {
         }
     }
     Hairline()
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         Caption(Strings.bandTextArea, Modifier.weight(1f))
         // Linked, one margin slider moves all four.
         FilterChip(

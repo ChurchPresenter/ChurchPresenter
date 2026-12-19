@@ -1,11 +1,11 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.foundation.layout.Arrangement
+import org.churchpresenter.theme.spacing08
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_fold_all
@@ -59,7 +59,7 @@ internal fun rememberFoldedGroups(
 @Composable
 internal fun FoldLinks(onFoldAll: (() -> Unit)?, onOpenAll: (() -> Unit)?) {
     if (onFoldAll == null || onOpenAll == null) return
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         LinkText(stringResource(Res.string.profile_fold_all), onFoldAll)
         LinkText(stringResource(Res.string.profile_open_all), onOpenAll)
     }

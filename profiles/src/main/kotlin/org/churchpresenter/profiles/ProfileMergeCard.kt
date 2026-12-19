@@ -60,6 +60,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
 
 private val MAP_HEIGHT = 120.dp
 
@@ -316,7 +317,7 @@ private fun MergeMap(
     Column(
         Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         val ratio = spanW.toFloat() / spanH.coerceAtLeast(1)
         // Shaped like the picture, so the labels sit right under it; no wider than MAP_HEIGHT and

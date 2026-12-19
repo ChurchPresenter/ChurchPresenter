@@ -13,7 +13,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.server.DevicePermission
 import org.churchpresenter.server.DevicePermissions
 import org.churchpresenter.strings.generated.resources.Res
@@ -39,6 +38,10 @@ import org.churchpresenter.theme.components.toggleRow
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing52
 
 /** The permissions that refuse something when switched off; the toasts are not one of them. */
 private val GATES = DevicePermission.entries - DevicePermission.SHOW_TOASTS
@@ -72,8 +75,10 @@ internal fun ClientPermissionsPanel(
     onPermissionChange: (DevicePermission, Boolean) -> Unit,
 ) {
     Column(
-        modifier = Modifier.fillMaxWidth().padding(start = 53.dp, end = 12.dp, top = 8.dp, bottom = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth().padding(
+            start = spacing52, end = spacing12, top = spacing08, bottom = spacing10,
+        ),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         DimText(stringResource(Res.string.remote_client_permissions_note), small = true)
         DevicePermission.entries.forEach { permission ->
@@ -99,7 +104,7 @@ private fun PermissionSwitch(
     Row(
         modifier = Modifier.fillMaxWidth().toggleRow(checked, onCheckedChange, interaction),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(title, style = AppTheme.typography.caption, fontWeight = FontWeight.SemiBold)

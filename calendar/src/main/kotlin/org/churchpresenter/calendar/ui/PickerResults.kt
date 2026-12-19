@@ -83,6 +83,10 @@ import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.hosanna.composables.chip.Tag
 import org.churchpresenter.hosanna.composables.list.ListRow
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing24
 
 private val RESULT_ICON = 24.dp
 private const val DEFAULT_SECTION_COLOR = "#5B9DF5"
@@ -110,7 +114,7 @@ internal fun SongResults(
 
         else -> ScrollableList(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(3.dp),
+            verticalArrangement = Arrangement.spacedBy(spacing02),
         ) {
             // A reference typed into the song box is still a reference — offering it here saves
             // switching tabs to add the passage somebody just typed out in full.
@@ -154,7 +158,7 @@ internal fun SectionResults(sections: List<SectionStyle>, query: String, onAdd: 
         EmptyBody(stringResource(Res.string.calendar_no_results), stringResource(Res.string.calendar_pick_empty_hint))
         return
     }
-    ScrollableList(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+    ScrollableList(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(spacing02)) {
         items(matches, key = { it.name }) { section ->
             ResultRow(
                 title = section.name,
@@ -202,10 +206,10 @@ internal fun MinistryResults(
             false
         }
     }
-    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(spacing08)) {
         // One row: what, who, and how long -- the three things a slot on the plan is.
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Column(Modifier.weight(WHAT_WEIGHT), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing08)) {
+            Column(Modifier.weight(WHAT_WEIGHT), verticalArrangement = Arrangement.spacedBy(spacing04)) {
                 FieldLabel(stringResource(Res.string.calendar_ministry_what))
                 TextField(
                     value = title,
@@ -214,7 +218,7 @@ internal fun MinistryResults(
                     placeholder = stringResource(Res.string.calendar_ministry_hint),
                 )
             }
-            Column(Modifier.weight(WHO_WEIGHT), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(Modifier.weight(WHO_WEIGHT), verticalArrangement = Arrangement.spacedBy(spacing04)) {
                 FieldLabel(stringResource(Res.string.calendar_ministry_who))
                 TextField(
                     value = detail,
@@ -227,7 +231,7 @@ internal fun MinistryResults(
             // translation of "Duration" broke onto a second line and threw the row's fields out of line.
             Column(
                 Modifier.widthIn(min = DURATION_FIELD).width(IntrinsicSize.Max),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(spacing04),
             ) {
                 FieldLabel(stringResource(Res.string.calendar_duration))
                 TextField(
@@ -288,7 +292,7 @@ internal fun PresetResults(
         EmptyBody(stringResource(Res.string.calendar_no_results), "")
         return
     }
-    ScrollableList(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+    ScrollableList(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(spacing02)) {
         itemsIndexed(shown, key = { _, preset -> preset.id }) { _, preset ->
             val look = lookFor(preset.item)
             val open = expanded == preset.id
@@ -311,7 +315,7 @@ internal fun PresetResults(
 internal fun EmptyBody(title: String, hint: String) {
     val scheme = AppTheme.colors
     Column(
-        Modifier.fillMaxWidth().padding(vertical = 26.dp),
+        Modifier.fillMaxWidth().padding(vertical = spacing24),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(

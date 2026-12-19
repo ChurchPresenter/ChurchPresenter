@@ -1,6 +1,8 @@
 package org.churchpresenter.theme.components
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.selection.toggleable
@@ -108,7 +110,7 @@ fun ControlTooltip(text: String) {
             text = text,
             color = MaterialTheme.colorScheme.inverseOnSurface,
             style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+            modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04),
         )
     }
 }

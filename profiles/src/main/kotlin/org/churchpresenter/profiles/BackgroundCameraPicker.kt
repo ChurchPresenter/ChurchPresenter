@@ -21,7 +21,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.background_camera_auto
 import org.churchpresenter.strings.generated.resources.background_camera_connection
@@ -58,6 +57,7 @@ import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.settings.BackgroundConfig
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
 
 /**
  * The device this background draws, and the format it is asked for.
@@ -93,7 +93,7 @@ internal fun CameraPickerRow(
     LaunchedEffect(Unit) { if (host == null) probedFfmpeg = withContext(Dispatchers.IO) { isFfmpegAvailable() } }
     val ffmpegAvailable = host?.ffmpegAvailable ?: probedFfmpeg
 
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
         PanelCaption(stringResource(Res.string.background_camera_device))
         // Displays are dropped from what is offered, not from the catalog — see `selectableCameras`.
         // The hints below still read the unfiltered list: they are about what enumeration found.

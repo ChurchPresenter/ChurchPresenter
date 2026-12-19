@@ -40,6 +40,8 @@ import org.churchpresenter.strings.generated.resources.Res as StringsRes
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 private const val DIMMED_ALPHA = 0.5f
 
@@ -81,7 +83,7 @@ fun ActionIconButton(
                         text = tooltipText,
                         color = AppTheme.colors.inverseOnSurface,
                         style = AppTheme.typography.caption,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                        modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04)
                     )
                 }
             }

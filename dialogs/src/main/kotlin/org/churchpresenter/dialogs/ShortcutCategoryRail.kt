@@ -24,6 +24,8 @@ import org.churchpresenter.sharedui.models.ShortcutScope
 import org.churchpresenter.hosanna.composables.list.ListRow
 import androidx.compose.ui.draw.alpha
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing08
 
 /** Wide enough for "Presentation Tab" at the rail's text size without ellipsis. */
 private val RAIL_WIDTH = 178.dp
@@ -71,8 +73,8 @@ internal fun ShortcutCategoryRail(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scroll)
-                .padding(horizontal = 8.dp, vertical = 9.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
+                .padding(horizontal = spacing08, vertical = spacing08),
+            verticalArrangement = Arrangement.spacedBy(spacing02),
         ) {
             categories.forEach { category ->
                 // Dimmed rather than hidden while a filter spans every category: the counts are still

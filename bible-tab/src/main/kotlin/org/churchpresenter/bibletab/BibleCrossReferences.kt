@@ -80,6 +80,14 @@ import org.churchpresenter.sharedui.composables.bibleRowColors
 import org.churchpresenter.sharedui.composables.rememberRowHover
 import org.churchpresenter.sharedui.composables.rowPad
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing24
 
 private val CROSS_REF_POPOVER_WIDTH = 380.dp
 
@@ -149,7 +157,7 @@ private fun CrossReferenceCard(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 6.dp, vertical = rowPad(1.dp))
+            .padding(horizontal = spacing06, vertical = rowPad(spacing01))
             .clip(BibleListRowShape)
             .background(colors.background)
             .hoverable(hover),
@@ -164,12 +172,14 @@ private fun CrossReferenceCard(
                         onDoubleClick = onDoubleClick,
                     ) else Modifier
                 )
-                .padding(start = rowPad(9.dp), top = rowPad(7.dp), bottom = rowPad(7.dp), end = 4.dp),
-            verticalArrangement = Arrangement.spacedBy(rowPad(3.dp)),
+                .padding(
+                    start = rowPad(spacing08), top = rowPad(spacing06), bottom = rowPad(spacing06), end = spacing04,
+                ),
+            verticalArrangement = Arrangement.spacedBy(rowPad(spacing02)),
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing06),
             ) {
                 if (showLearnedDot) {
                     Box(
@@ -205,7 +215,7 @@ private fun CrossReferenceCard(
         }
         if (row.available) {
             val addStr = stringResource(Res.string.add_to_schedule)
-            Box(modifier = Modifier.padding(top = 5.dp, end = 5.dp)) {
+            Box(modifier = Modifier.padding(top = spacing04, end = spacing04)) {
                 CrossRefActionButton(
                     painter = painterResource(IconRes.drawable.ic_playlist_add),
                     tooltipText = addStr,
@@ -278,7 +288,7 @@ internal fun CrossReferencePanel(
         Box(modifier = Modifier.fillMaxSize()) {
             LazyColumn(
                 state = listState,
-                modifier = Modifier.fillMaxSize().padding(top = 4.dp, bottom = 4.dp, end = 8.dp),
+                modifier = Modifier.fillMaxSize().padding(top = spacing04, bottom = spacing04, end = spacing08),
             ) {
                 itemsIndexed(rows) { idx, row ->
                     if (idx == firstLearned) {
@@ -286,7 +296,7 @@ internal fun CrossReferencePanel(
                             text = stringResource(Res.string.bible_cross_references_often_next),
                             style = AppTheme.typography.captionSmall,
                             color = AppTheme.colors.onSurfaceVariant,
-                            modifier = Modifier.padding(start = 12.dp, top = 2.dp, bottom = 2.dp),
+                            modifier = Modifier.padding(start = spacing12, top = spacing02, bottom = spacing02),
                         )
                     }
                     CrossReferenceCard(
@@ -316,9 +326,11 @@ private fun CrossReferenceHeader(
     dockTooltip: String = "",
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 10.dp, end = 6.dp, top = 5.dp, bottom = 5.dp),
+        modifier = Modifier.fillMaxWidth().padding(
+            start = spacing10, end = spacing06, top = spacing04, bottom = spacing04,
+        ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(7.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         Icon(
             painter = painterResource(IconRes.drawable.ic_link),
@@ -355,9 +367,9 @@ private fun CrossReferenceHeader(
 @Composable
 private fun CrossReferenceEmptyState(modifier: Modifier = Modifier) {
     Column(
-        modifier = modifier.padding(24.dp),
+        modifier = modifier.padding(spacing24),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(9.dp, Alignment.CenterVertically),
+        verticalArrangement = Arrangement.spacedBy(spacing08, Alignment.CenterVertically),
     ) {
         Icon(
             painter = painterResource(IconRes.drawable.ic_link),
@@ -414,7 +426,7 @@ internal fun CrossReferencePopover(
                         Column(
                             modifier = Modifier
                                 .verticalScroll(scrollState)
-                                .padding(vertical = 4.dp),
+                                .padding(vertical = spacing04),
                         ) {
                             rows.forEach { row ->
                                 CrossReferenceCard(
@@ -440,7 +452,7 @@ internal fun CrossReferencePopover(
                     text = stringResource(Res.string.bible_cross_references_dismiss_hint),
                     style = AppTheme.typography.captionSmall,
                     color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                    modifier = Modifier.padding(horizontal = spacing10, vertical = spacing04),
                 )
             }
         }
@@ -489,9 +501,9 @@ internal fun CrossRefChip(
                     AppTheme.shapes.card,
                 )
                 .initialPassClickable(onClick)
-                .padding(horizontal = 6.dp),
+                .padding(horizontal = spacing06),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(3.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing02),
         ) {
             Icon(
                 painter = painterResource(IconRes.drawable.ic_link),

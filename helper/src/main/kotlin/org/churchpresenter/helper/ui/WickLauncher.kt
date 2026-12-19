@@ -69,6 +69,11 @@ import org.churchpresenter.strings.generated.resources.helper_open
 import org.churchpresenter.theme.elevationPalette
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.SpeechFromEndShape
 
 // Wick's own colours: the teal of its lamp and the gold of its flame, the same in every theme.
@@ -163,7 +168,7 @@ internal fun Launcher(open: Boolean, waiting: Int, animate: Boolean, mood: LampM
                     .widthIn(min = 19.dp)
                     .background(AppTheme.colors.error, AppTheme.shapes.m)
                     .border(2.dp, AppTheme.colors.surface, AppTheme.shapes.m)
-                    .padding(horizontal = 5.dp)
+                    .padding(horizontal = spacing04)
                     .testTag("helper.badge"),
                 contentAlignment = Alignment.Center,
             ) {
@@ -266,19 +271,19 @@ internal fun Teaser(text: HelperText, caption: String, onOpen: () -> Unit, onDis
         color = AppTheme.colors.tertiaryContainer,
         border = BorderStroke(1.dp, AppTheme.colors.outlineVariant.copy(alpha = LINE_ALPHA)),
         modifier = Modifier
-            .padding(top = 8.dp)
+            .padding(top = spacing08)
             .widthIn(max = 250.dp)
             .floating(SpeechFromEndShape)
             .testTag("helper.teaser"),
     ) {
-        Column(Modifier.padding(start = 13.dp, end = 4.dp, top = 4.dp, bottom = 10.dp)) {
+        Column(Modifier.padding(start = spacing12, end = spacing04, top = spacing04, bottom = spacing10)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     stringResource(Res.string.helper_name),
                     style = AppTheme.typography.captionStrong,
                     fontWeight = FontWeight.Bold,
                 )
-                NoticeCaption(caption, Modifier.padding(start = 8.dp).weight(1f))
+                NoticeCaption(caption, Modifier.padding(start = spacing08).weight(1f))
                 IconButton(
                     icon = Icons.Filled.Close,
                     contentDescription = stringResource(Res.string.helper_teaser_dismiss),
@@ -295,7 +300,7 @@ internal fun Teaser(text: HelperText, caption: String, onOpen: () -> Unit, onDis
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(top = 2.dp, end = 9.dp),
+                modifier = Modifier.padding(top = spacing02, end = spacing08),
             )
         }
     }
@@ -310,19 +315,19 @@ internal fun IntroPointer(onOpen: () -> Unit, onReplay: () -> Unit) {
         color = AppTheme.colors.surfaceContainerHigh,
         border = BorderStroke(1.dp, AppTheme.colors.outlineVariant.copy(alpha = LINE_ALPHA)),
         modifier = Modifier
-            .padding(top = 8.dp)
+            .padding(top = spacing08)
             .widthIn(max = 250.dp)
             .floating(SpeechFromEndShape)
             .testTag("helper.introPointer"),
     ) {
-        Column(Modifier.padding(horizontal = 13.dp, vertical = 10.dp)) {
+        Column(Modifier.padding(horizontal = spacing12, vertical = spacing10)) {
             Text(stringResource(Res.string.helper_intro_pointer), style = AppTheme.typography.caption)
             Text(
                 stringResource(Res.string.helper_intro_replay),
                 style = AppTheme.typography.captionStrong,
                 fontWeight = FontWeight.SemiBold,
                 color = AppTheme.colors.primary,
-                modifier = Modifier.padding(top = 5.dp).clickable(onClick = onReplay),
+                modifier = Modifier.padding(top = spacing04).clickable(onClick = onReplay),
             )
         }
     }
@@ -373,7 +378,7 @@ internal fun Modifier.floating(shape: Shape): Modifier = composed {
 
 private val FAR_SHADOW = 24.dp
 private val NEAR_SHADOW = 4.dp
-private val TOP_LIGHT_INSET = 14.dp
+private val TOP_LIGHT_INSET = spacing12
 private const val DEEP_SHADOW_DARK = 0.55f
 private const val DEEP_SHADOW_LIGHT = 0.18f
 private const val TOP_LIGHT_ALPHA = 0.05f

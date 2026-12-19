@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
 
 private const val SKELETON_COUNT = 5
 private const val SKELETON_ALPHA_LOW = 0.08f
@@ -33,7 +34,9 @@ private val CAPTION_SKELETON_HEIGHT = 10.dp
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun SkeletonStrip(count: Int = SKELETON_COUNT) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(spacing04), verticalArrangement = Arrangement.spacedBy(spacing04),
+    ) {
         repeat(count) {
             SkeletonBox(Modifier.width(THUMB_WIDTH).height(THUMB_HEIGHT))
         }

@@ -80,6 +80,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.sharedui.composables.hoverLift
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /** The thumbnail grid, its drag-to-reorder ghost, and the scroll to the selected picture. */
 @Composable
@@ -96,16 +103,16 @@ internal fun PicturesTabScope.PicturesGrid(viewModel: PicturesViewModel) {
 
     Box(
         modifier = Modifier.fillMaxSize()
-            .padding(start = 4.dp, end = 4.dp, bottom = 4.dp)
+            .padding(start = spacing04, end = spacing04, bottom = spacing04)
             .bibleListCard()
     ) {
         LazyVerticalGrid(
             columns = GridCells.Adaptive(200.dp),
             state = gridState,
-            modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-            contentPadding = PaddingValues(vertical = 18.dp)
+            modifier = Modifier.fillMaxSize().padding(horizontal = spacing16),
+            horizontalArrangement = Arrangement.spacedBy(spacing12),
+            verticalArrangement = Arrangement.spacedBy(spacing12),
+            contentPadding = PaddingValues(vertical = spacing16)
         ) {
             items(shownImages, key = { it.absolutePath }) { imageFile ->
                 PictureThumbnail(viewModel, shownImages, imageFile, drag, Modifier.animateItem())
@@ -116,7 +123,7 @@ internal fun PicturesTabScope.PicturesGrid(viewModel: PicturesViewModel) {
         PictureDragPreview(viewModel, drag)
         VerticalScrollbar(
             adapter = rememberScrollbarAdapter(gridState),
-            modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(vertical = 8.dp),
+            modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(vertical = spacing08),
         )
     }
 
@@ -382,7 +389,7 @@ private fun PicturesTabScope.PictureTileImage(viewModel: PicturesViewModel, imag
                 color = AppTheme.colors.onSurfaceVariant
             )
         }
-        if (isHidden) HiddenBadge(Modifier.align(Alignment.TopStart).padding(6.dp))
+        if (isHidden) HiddenBadge(Modifier.align(Alignment.TopStart).padding(spacing06))
     }
 }
 
@@ -398,7 +405,7 @@ private fun PicturesTabScope.PictureNameplate(
         modifier = Modifier
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceVariant)
-            .padding(start = 10.dp, end = 4.dp, top = 2.dp, bottom = 2.dp),
+            .padding(start = spacing10, end = spacing04, top = spacing02, bottom = spacing02),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(

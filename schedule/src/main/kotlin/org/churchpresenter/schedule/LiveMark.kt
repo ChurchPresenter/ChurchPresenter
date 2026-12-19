@@ -21,6 +21,9 @@ import org.churchpresenter.strings.generated.resources.schedule_left_off
 import org.churchpresenter.strings.generated.resources.schedule_live_badge
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 
 /*
  * Which Schedule row is on screen (#1049). The row last put live from here keeps a LIVE mark while
@@ -58,7 +61,7 @@ internal fun ScheduleRowLiveBadge() {
             .testTag(SCHEDULE_ROW_LIVE_BADGE_TAG)
             .clip(AppTheme.shapes.tag)
             .background(tone.copy(alpha = LIVE_BADGE_TINT))
-            .padding(horizontal = 5.dp, vertical = 1.dp),
+            .padding(horizontal = spacing04, vertical = spacing01),
     )
 }
 
@@ -79,9 +82,9 @@ internal fun ScheduleLeftOffBar() {
         modifier = Modifier
             .fillMaxWidth()
             .testTag(SCHEDULE_LEFT_OFF_TAG)
-            .padding(start = 6.dp, end = 6.dp, top = 4.dp),
+            .padding(start = spacing06, end = spacing06, top = spacing04),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         Text(
             text = stringResource(Res.string.schedule_left_off),

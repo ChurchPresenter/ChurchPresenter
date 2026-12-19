@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 
 // The measured Duration column: read only, since the number comes from the services a song was
 // sung in and there is nothing to correct by hand. Its own file so SongTable stays under the
@@ -20,7 +21,7 @@ import org.churchpresenter.theme.AppTheme
 internal fun DurationCell(seconds: Int?) {
     val scheme = AppTheme.colors
     Box(
-        Modifier.width(DURATION_WIDTH).height(LibraryMetrics.rowHeight).padding(horizontal = 8.dp),
+        Modifier.width(DURATION_WIDTH).height(LibraryMetrics.rowHeight).padding(horizontal = spacing08),
         contentAlignment = Alignment.CenterStart,
     ) {
         Text(

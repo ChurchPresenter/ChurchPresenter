@@ -70,6 +70,9 @@ import org.churchpresenter.settings.SongTitleSlideNumber
 import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing16
 
 private val SCOPE_BUTTON_WIDTH = 82.dp
 
@@ -126,10 +129,10 @@ internal fun SongElementOptions(
     // with its own control so the pair moves as one -- flowing them separately puts a lone "Lang"
     // at the end of the first line and its buttons at the start of the next.
     FlowRow(
-        modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
+        modifier = Modifier.fillMaxWidth().padding(bottom = spacing04),
         itemVerticalAlignment = Alignment.CenterVertically,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         LabeledControl(stringResource(Res.string.song_chunk)) {
         SegmentedButton(
@@ -169,10 +172,10 @@ private fun SongTitleSlideOptions(
 ) {
     val song = settings.songSettings
         FlowRow(
-            modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
+            modifier = Modifier.fillMaxWidth().padding(bottom = spacing04),
             itemVerticalAlignment = Alignment.CenterVertically,
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(spacing04),
+            horizontalArrangement = Arrangement.spacedBy(spacing16),
         ) {
             LabeledCheckbox(
                 checked = song.shownOnTitleSlide(element) == true,
@@ -257,7 +260,7 @@ private fun TitleSlideNumberPlacement(
     }
     if (number.cornerFor(lowerThird) != Constants.NONE) {
         val offset = number.offsetFor(lowerThird)
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing16)) {
             ControlColumn(stringResource(Res.string.song_number_offset_x), Modifier.weight(1f)) {
                 SliderNumberField(
                     value = offset.xPercent,
@@ -311,10 +314,10 @@ private fun SongAppearanceRow(
     // off the right edge of a narrow pane -- three options plus the ordering checkbox is the widest
     // line the card ever draws.
     FlowRow(
-        modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
+        modifier = Modifier.fillMaxWidth().padding(bottom = spacing04),
         itemVerticalAlignment = Alignment.CenterVertically,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         LabeledControl(
             stringResource(
@@ -383,7 +386,7 @@ internal fun TitleCreditsControls(
     val songs = settings.songSettings
     val credits = songs.layoutExtras.titleCredits
     LabeledControl(stringResource(Res.string.song_title_credits)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing10), verticalAlignment = Alignment.CenterVertically) {
             LabeledCheckbox(
                 checked = credits.showAuthor,
                 onCheckedChange = { on ->
@@ -461,7 +464,7 @@ private fun SongNumberOffsetControls(
         return
     }
     val offset = settings.songSettings.numberOffset(target.isLowerThird)
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing16)) {
         ControlColumn(stringResource(Res.string.song_number_offset_x), Modifier.weight(1f)) {
             SliderNumberField(
                 value = offset.xPercent,

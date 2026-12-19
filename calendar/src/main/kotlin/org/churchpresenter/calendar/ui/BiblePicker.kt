@@ -37,6 +37,8 @@ import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.list.ListRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
 
 /** The trail back out of a book and a chapter, as the design draws it. */
 @Composable
@@ -47,7 +49,7 @@ internal fun BibleCrumbs(
     onBook: () -> Unit,
     wholeChapter: (() -> Unit)?,
 ) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04)) {
         Crumb(stringResource(Res.string.calendar_pick_all_bible_books), onAllBooks)
         if (book != null) Crumb(book.shortName, onBook)
         if (chapter != null) Crumb(chapter.toString()) {}
@@ -106,7 +108,7 @@ internal fun BibleResults(
     val reference = remember(query) { parseReference(query) }
 
     if (books.isEmpty()) {
-        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(spacing02)) {
             if (reference != null) {
                 ResultRow(
                     title = reference.display,
@@ -132,8 +134,8 @@ internal fun BibleResults(
             ScrollableGrid(
                 columns = GridCells.Adaptive(96.dp),
                 modifier = Modifier.fillMaxSize(),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing04),
+                verticalArrangement = Arrangement.spacedBy(spacing04),
             ) {
                 // A fully typed reference still wins: it is more specific than any book tile.
                 if (reference != null) {
@@ -181,8 +183,8 @@ private fun NumberGrid(values: List<Int>, selected: IntRange?, onPick: (Int) -> 
     ScrollableGrid(
         columns = GridCells.Adaptive(64.dp),
         modifier = Modifier.fillMaxSize(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         items(values, key = { it }) { value ->
             val on = selected?.contains(value) == true

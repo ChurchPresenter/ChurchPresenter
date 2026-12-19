@@ -9,7 +9,6 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.background_above_band_caption
 import org.churchpresenter.strings.generated.resources.bible_letter_spacing
@@ -100,6 +99,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.Locale
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 
 /** The rows every text page has. */
 private val TEXT_ROWS = listOf(
@@ -215,7 +215,7 @@ internal fun profileSearchIndex(profile: OutputProfile): Map<ProfilePage, String
 @Composable
 internal fun StandaloneContextCard(onOpenGeneral: () -> Unit) {
     PreviewSideCard(Modifier.testTag(CONTEXT_CARD_TAG)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             Text(
                 stringResource(Res.string.profile_context_standalone),
                 fontSize = AppTheme.typography.caption.fontSize,

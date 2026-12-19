@@ -32,6 +32,11 @@ import org.churchpresenter.strings.generated.resources.helper_hide_where
 import org.churchpresenter.strings.generated.resources.helper_live_warning
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.FallbackColors
 
 /** What the helper is about to do, and the operator's yes or no. */
@@ -65,14 +70,14 @@ internal fun HideCard(onCancel: () -> Unit, onHide: () -> Unit) {
             .fillMaxWidth()
             .background(lifted(CARD_LIFT), shape)
             .border(1.dp, colors.outlineVariant, shape)
-            .padding(start = 13.dp, end = 13.dp, top = 13.dp, bottom = 12.dp)
+            .padding(start = spacing12, end = spacing12, top = spacing12, bottom = spacing12)
             .testTag("helper.confirmHide"),
-        verticalArrangement = Arrangement.spacedBy(11.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         Text(stringResource(Res.string.helper_confirm_hide), style = AppTheme.typography.subtitle)
         FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
+            verticalArrangement = Arrangement.spacedBy(spacing04),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -86,7 +91,7 @@ internal fun HideCard(onCancel: () -> Unit, onHide: () -> Unit) {
                 color = colors.onSurface,
                 modifier = Modifier
                     .background(colors.onSurface.copy(alpha = KEY_ALPHA), AppTheme.shapes.xs)
-                    .padding(horizontal = 6.dp, vertical = 1.dp),
+                    .padding(horizontal = spacing06, vertical = spacing01),
             )
         }
         Actions(

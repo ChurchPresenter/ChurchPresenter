@@ -23,7 +23,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.tooltip_add_to_schedule
@@ -55,6 +54,10 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.core.models.schedule.formatTimer
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 import androidx.compose.material.icons.filled.Tv
 import org.churchpresenter.icons.generated.resources.ic_playlist_add
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
@@ -69,7 +72,7 @@ internal fun AnnouncementsTabScope.AnnouncementsTimerSection(viewModel: Announce
     // ── TIMER section ──────────────────────────────────────
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(spacing12)
     ) {
         val timerLabel = stringResource(Res.string.timer_title)
         val timerModeDurationLabel = stringResource(Res.string.timer_mode_duration)
@@ -176,7 +179,7 @@ private fun AnnouncementsTabScope.DurationSteppers(viewModel: AnnouncementsViewM
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement =
-            Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally),
+            Arrangement.spacedBy(spacing02, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.Top
     ) {
         TimerColumn(hrText, hrLabel,
@@ -239,7 +242,7 @@ private fun AnnouncementsTabScope.ClockSteppers(
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement =
-            Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally),
+            Arrangement.spacedBy(spacing02, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.Top
     ) {
         TimerColumn(tHrText, hrLabel,
@@ -322,8 +325,8 @@ private fun AnnouncementsTabScope.TimerControls(viewModel: AnnouncementsViewMode
     @OptIn(ExperimentalLayoutApi::class)
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing06, Alignment.End),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
         itemVerticalAlignment = Alignment.CenterVertically
     ) {
         val total = viewModel.timerHours * 3600 + viewModel.timerMinutes * 60 + viewModel.timerSeconds

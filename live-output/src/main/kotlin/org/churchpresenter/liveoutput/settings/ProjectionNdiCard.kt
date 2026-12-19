@@ -96,6 +96,10 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 private const val DISABLED_ALPHA = 0.5f
 private val NAME_FIELD_WIDTH = 150.dp
@@ -219,15 +223,15 @@ private fun NdiRuntimeRow(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+            .padding(vertical = spacing10),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         NdiRuntimeMessage(status)
 
         val scope = rememberCoroutineScope()
         val pathChooser = LocalPathChooser.current
         val ndiFolderTitle = stringResource(Res.string.ndi_runtime_path)
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             // Read-only plus a Browse button, exactly as the VLC path field on this same tab is: a
             // folder is picked, not typed, and a path typed halfway is a path that does not exist.
             TextField(
@@ -350,18 +354,18 @@ private fun NdiOutputRow(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+            .padding(vertical = spacing10),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing12),
         ) {
             Row(
                 modifier = Modifier.weight(1f),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing12),
             ) {
                 LabeledSwitch(
                     checked = output.ndiEnabled,
@@ -452,7 +456,7 @@ private fun NdiOutputRow(
         // Dimmed rather than disabled while the output is off, as the Browser Source card does: it
         // is obvious at a glance which outputs are inactive, and the controls still work.
         Column(modifier = Modifier.alpha(if (output.ndiEnabled) 1f else DISABLED_ALPHA)) {
-            Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
                 NdiModePicker(
                     output = output,
                     defaultLabel = outputLabel,

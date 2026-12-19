@@ -11,8 +11,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 
 /**
  * Tags every one of these rows, so a test can wait for "no scan is still running" in one place
@@ -35,8 +37,8 @@ const val SCANNING_ROW_TAG = "scanningRow"
 @Composable
 fun ScanningRow(scanningText: String) {
     Row(
-        modifier = Modifier.testTag(SCANNING_ROW_TAG).padding(top = 4.dp, start = 2.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.testTag(SCANNING_ROW_TAG).padding(top = spacing04, start = spacing02),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
         verticalAlignment = Alignment.CenterVertically
     ) {
         ProgressSpinner(size = ProgressSpinnerSize.Small)

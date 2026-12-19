@@ -33,6 +33,7 @@ import org.churchpresenter.songchords.SecondVoice
 import org.churchpresenter.sharedui.utils.VoiceColors
 import org.churchpresenter.sharedui.utils.voicedDisplayText
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
 
 /** The toolbar button that adds the *selected* song, as opposed to any other "Add to Schedule". */
 internal const val SONGS_ADD_SELECTED_TAG = "songs_addSelectedToSchedule"
@@ -171,7 +172,7 @@ internal fun LyricLines(
             fontWeight = if (isActiveLine) FontWeight.Bold else FontWeight.Normal,
             color = if (isActiveLine) AppTheme.colors.primary else textColor,
             modifier = Modifier
-                .padding(vertical = 2.dp)
+                .padding(vertical = spacing02)
                 .then(
                     if (onLineClick != null) Modifier.initialPassCombinedClickable(
                         onClick = { onLineClick(lineIndex) },

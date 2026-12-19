@@ -85,6 +85,10 @@ import org.churchpresenter.sharedui.composables.RecentChip
 import org.churchpresenter.sharedui.composables.topBarCard
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing16
 
 /** The top card: the source bar, the recent files, and the playback controls. */
 @Composable
@@ -110,12 +114,12 @@ private fun MediaTabScope.MediaSourceBar(viewModel: MediaViewModel) {
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
-            .padding(horizontal = 16.dp, vertical = 4.dp),
+            .padding(horizontal = spacing16, vertical = spacing04),
         itemVerticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
         // The centre alignment matters: a bare spacedBy anchors the lines to the top of the
         // heightIn box, so the controls sat high in the bar instead of centred in it.
-        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
+        verticalArrangement = Arrangement.spacedBy(spacing04, Alignment.CenterVertically)
     ) {
         val sourceOptions = remember(sourceTypeItems) { sourceTypeItems.map { SegmentedOption(it.label) } }
         SegmentedButton(
@@ -228,7 +232,7 @@ private fun MediaTabScope.MediaUrlSource(viewModel: MediaViewModel, modifier: Mo
 /** "Now playing", Save preset, Add to Schedule and Go Live, which wrap together. */
 @Composable
 private fun MediaTabScope.MediaSourceActions(viewModel: MediaViewModel) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
         if (viewModel.isLoaded) {
             Text(
                 text = stringResource(Res.string.media_now_playing),
@@ -337,9 +341,9 @@ private fun MediaTabScope.MediaRecentBar(viewModel: MediaViewModel) {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(40.dp)
-                .padding(horizontal = 16.dp),
+                .padding(horizontal = spacing16),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing08)
         ) {
             Text(
                 stringResource(Res.string.recent),
@@ -357,7 +361,7 @@ private fun MediaTabScope.MediaRecentBar(viewModel: MediaViewModel) {
             }
             LazyRow(
                 modifier = Modifier.weight(1f),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing04),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 lazyItems(recentOrdered) { path ->

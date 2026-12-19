@@ -38,6 +38,8 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import org.churchpresenter.songlibrary.menuMaxHeight
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 
 /**
  * A box that works out how tall a menu opened under it may be, and hands that to [content].
@@ -77,12 +79,12 @@ fun LibraryPopup(width: Dp, maxHeight: Dp, onDismiss: () -> Unit, content: @Comp
         onDismissRequest = onDismiss,
         properties = PopupProperties(focusable = true),
     ) {
-        Box(Modifier.padding(top = 5.dp).width(width).heightIn(max = maxHeight)) {
+        Box(Modifier.padding(top = spacing04).width(width).heightIn(max = maxHeight)) {
             Column(
                 Modifier.clip(AppTheme.shapes.card)
                     .background(scheme.surfaceContainerHigh)
                     .border(1.dp, scheme.outlineVariant, AppTheme.shapes.card)
-                    .padding(4.dp)
+                    .padding(spacing04)
                     .verticalScroll(scroll),
             ) {
                 content()
@@ -92,7 +94,7 @@ fun LibraryPopup(width: Dp, maxHeight: Dp, onDismiss: () -> Unit, content: @Comp
             if (scroll.maxValue > 0) {
                 VerticalScrollbar(
                     adapter = rememberScrollbarAdapter(scroll),
-                    modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(vertical = 5.dp),
+                    modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(vertical = spacing04),
                 )
             }
         }
@@ -103,7 +105,7 @@ fun LibraryPopup(width: Dp, maxHeight: Dp, onDismiss: () -> Unit, content: @Comp
 fun MenuDivider() {
     Box(
         Modifier.fillMaxWidth()
-            .padding(horizontal = 6.dp, vertical = 4.dp)
+            .padding(horizontal = spacing06, vertical = spacing04)
             .height(1.dp)
             .background(AppTheme.colors.outlineVariant)
     )

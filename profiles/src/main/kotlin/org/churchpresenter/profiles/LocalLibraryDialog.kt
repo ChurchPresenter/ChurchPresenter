@@ -67,6 +67,10 @@ import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing20
 
 private const val THUMB_ASPECT_W = 4f
 private const val THUMB_ASPECT_H = 3f
@@ -226,7 +230,7 @@ internal fun LocalLibraryDialogContent(
     val coroutineScope = rememberCoroutineScope()
 
     Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.surface) {
-        Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
+        Column(modifier = Modifier.fillMaxSize().padding(spacing20)) {
             Text(
                 text = stringResource(titleRes),
                 style = AppTheme.typography.headline,
@@ -255,9 +259,9 @@ internal fun LocalLibraryDialogContent(
                     LazyVerticalGrid(
                         state = gridState,
                         columns = GridCells.Adaptive(160.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.fillMaxSize().padding(end = 12.dp)
+                        horizontalArrangement = Arrangement.spacedBy(spacing08),
+                        verticalArrangement = Arrangement.spacedBy(spacing08),
+                        modifier = Modifier.fillMaxSize().padding(end = spacing12)
                     ) {
                         items(entries, key = { it.key }) { entry ->
                             LibraryThumbnail(
@@ -348,7 +352,7 @@ private fun LibraryThumbnail(
                         style = AppTheme.typography.captionSmall,
                         color = AppTheme.colors.onSurfaceVariant,
                         maxLines = 1,
-                        modifier = Modifier.padding(horizontal = 4.dp)
+                        modifier = Modifier.padding(horizontal = spacing04)
                     )
                 }
             }

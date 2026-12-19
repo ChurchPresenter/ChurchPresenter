@@ -1,11 +1,11 @@
 package org.churchpresenter.lottiegen.editor.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import org.churchpresenter.theme.spacing08
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.lottiegen.editor.EditorState
 import org.churchpresenter.lottiegen.model.CANVAS_PRESETS
 import org.churchpresenter.lottiegen.persistence.LogoStorage
@@ -23,7 +23,7 @@ import org.churchpresenter.lottiegen.ui.components.SliderWithLabel
 @Composable
 fun TestConfigPanel(state: EditorState) {
     CollapsibleSection(Strings.editorTestConfig) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
             TestTextFields(state)
             TestLogoFields(state)
             TestColorFields(state)
@@ -42,7 +42,7 @@ private fun TestTextFields(state: EditorState) {
         display = { EditorLabels.align(it) },
         onSelect = { new -> state.updateTestConfig { it.copy(align = new) } }
     )
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         LottieTextField(
             value = cfg.nameText,
             onValueChange = { new -> state.updateTestConfig { it.copy(nameText = new) } },

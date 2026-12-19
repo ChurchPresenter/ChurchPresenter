@@ -52,6 +52,10 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /** Which of the three output lists a tile stands for. */
 internal enum class OutputKind { SCREEN, NDI, OMT, BROWSER_SOURCE }
@@ -183,7 +187,7 @@ internal fun ProfileOutputsPage(
                 )
             }
             tiles.chunked(2).forEach { pair ->
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(spacing10)) {
                     pair.forEach { tile ->
                         OutputTileCard(
                             tile = tile,
@@ -233,12 +237,12 @@ private fun OutputTileCard(
             .border(if (mine) 2.dp else 1.dp, if (mine) scheme.primary else palette.cardBorder, shape)
             .clickable(enabled = !tile.notUsed, onClick = onClick)
             .testTag(outputTileTag(tile.kind, tile.index))
-            .padding(12.dp),
+            .padding(spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         Icon(tile.kind.icon, contentDescription = null, tint = scheme.onSurfaceVariant, modifier = Modifier.size(22.dp))
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing02)) {
             Text(
                 tile.label,
                 fontSize = AppTheme.typography.label.fontSize,
@@ -253,7 +257,9 @@ private fun OutputTileCard(
                 Text(description.joinToString(" · "), fontSize = AppTheme.typography.captionSmall.fontSize,
                     color = palette.faintText, maxLines = 1)
             }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04),
+            ) {
                 when {
                     tile.notUsed -> Text(
                         stringResource(Res.string.profile_outputs_not_used),

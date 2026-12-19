@@ -70,6 +70,11 @@ import org.churchpresenter.sharedui.composables.RecentChip
 import org.churchpresenter.sharedui.composables.topBarCard
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing16
 
 /** The top card: the folder bar, the recent folders, the playback controls and the key hints. */
 @Composable
@@ -94,9 +99,9 @@ private fun PicturesTabScope.PicturesFolderBar(viewModel: PicturesViewModel) {
         modifier = Modifier
             .fillMaxWidth()
             .height(48.dp)
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing06)
     ) {
         StandardButton(
             text = stringResource(Res.string.select_folder),
@@ -173,9 +178,9 @@ private fun PicturesTabScope.PicturesRecentBar(viewModel: PicturesViewModel) {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(PICTURES_RECENT_BAR_HEIGHT)
-                .padding(horizontal = 16.dp),
+                .padding(horizontal = spacing16),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing08)
         ) {
             Text(
                 text = stringResource(Res.string.recent),
@@ -193,9 +198,9 @@ private fun PicturesTabScope.PicturesRecentBar(viewModel: PicturesViewModel) {
             }
             LazyRow(
                 modifier = Modifier.weight(1f),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
                 verticalAlignment = Alignment.CenterVertically,
-                contentPadding = PaddingValues(vertical = 5.dp, horizontal = 4.dp)
+                contentPadding = PaddingValues(vertical = spacing04, horizontal = spacing04)
             ) {
                 lazyItems(recentOrdered) { path ->
                     val isPinned = path in RecentPictureFolders.pinned
@@ -230,9 +235,9 @@ private fun PicturesTabScope.PicturesHintRow(withAudio: Boolean) {
     FlowRow(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 18.dp, vertical = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp)
+            .padding(horizontal = spacing16, vertical = spacing06),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
+        verticalArrangement = Arrangement.spacedBy(spacing02)
     ) {
         // Drawn from the live bindings, so a rebind is reflected here rather than the hint
         // going on describing the arrow keys. Hidden entirely when the user has unbound

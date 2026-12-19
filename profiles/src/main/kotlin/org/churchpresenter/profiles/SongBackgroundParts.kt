@@ -48,6 +48,11 @@ import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 /** The design's section caption: 9px, bold, wide-tracked, upper case. */
 @Composable
@@ -69,8 +74,8 @@ internal fun SegmentedRow(content: @Composable RowScope.() -> Unit) {
     Row(
         modifier = Modifier
             .sunken(AppTheme.shapes.control, elevationPalette())
-            .padding(2.dp),
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
+            .padding(spacing02),
+        horizontalArrangement = Arrangement.spacedBy(spacing02),
         verticalAlignment = Alignment.CenterVertically,
         content = content,
     )
@@ -85,7 +90,7 @@ internal fun Segment(label: String, selected: Boolean, enabled: Boolean = true, 
             .clip(AppTheme.shapes.chip)
             .background(if (selected) AppTheme.colors.primary else Color.Transparent)
             .tabClick(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 11.dp),
+            .padding(horizontal = spacing10),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -119,7 +124,7 @@ internal fun CategoryPill(label: String, selected: Boolean, onClick: () -> Unit)
                 AppTheme.shapes.tile,
             )
             .chipClick(onClick = onClick)
-            .padding(horizontal = 9.dp),
+            .padding(horizontal = spacing08),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -179,7 +184,7 @@ internal fun SwatchTile(
     onClick: () -> Unit,
     fill: @Composable () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing02)) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -201,7 +206,7 @@ internal fun SwatchTile(
             }
             if (selected) {
                 Box(
-                    modifier = Modifier.align(Alignment.TopEnd).padding(4.dp)
+                    modifier = Modifier.align(Alignment.TopEnd).padding(spacing04)
                         .size(15.dp).clip(CircleShape).background(AppTheme.colors.primary),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -261,8 +266,8 @@ internal fun PanelSlider(label: String, readout: String, value: Int, max: Int, o
     // write back the background as it stood when the panel opened: set the dim, then the blur, and
     // the blur's write puts the old dim back. SlimSlider carries the same fix for the same reason.
     val currentOnChange by rememberUpdatedState(onChange)
-    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing02)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             PanelCaption(label, Modifier.weight(1f))
             Text(
                 text = readout,

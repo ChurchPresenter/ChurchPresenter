@@ -1,12 +1,12 @@
 package org.churchpresenter.slides.tabs
 
 import org.churchpresenter.strings.generated.resources.pictures_cant_open_choose
+import org.churchpresenter.theme.spacing08
 import org.churchpresenter.strings.generated.resources.pictures_cant_open_retry
 import org.churchpresenter.strings.generated.resources.pictures_cant_open_body
 import org.churchpresenter.strings.generated.resources.pictures_cant_open_title
 import org.churchpresenter.icons.generated.resources.ic_refresh
 import org.churchpresenter.icons.generated.resources.ic_warning_outline
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -71,8 +71,8 @@ internal fun PicturesTabScope.PicturesEmptyState(viewModel: PicturesViewModel) {
                 body = stringResource(Res.string.pictures_cant_open_body, folder.name),
             ) {
                 FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing08, Alignment.CenterHorizontally),
+                    verticalArrangement = Arrangement.spacedBy(spacing08),
                 ) {
                     EmptyStateButton(stringResource(Res.string.pictures_cant_open_retry), IconRes.drawable.ic_refresh) {
                         viewModel.retryFolder()

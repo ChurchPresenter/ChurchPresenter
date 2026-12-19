@@ -50,6 +50,10 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
+import org.churchpresenter.theme.spacing24
 
 /** The EULA text shown in [LicenseDialog], read from the bundled resource file. */
 internal suspend fun loadEulaText(): String = AppRes.readBytes("files/eula.txt").toString(Charsets.UTF_8)
@@ -120,7 +124,7 @@ internal fun LicenseDialogContent(licenseText: String, onAccept: () -> Unit, onD
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(AppTheme.colors.primaryContainer)
-                    .padding(horizontal = 24.dp, vertical = 16.dp)
+                    .padding(horizontal = spacing24, vertical = spacing16)
             ) {
                 Column {
                     Text(
@@ -145,7 +149,7 @@ internal fun LicenseDialogContent(licenseText: String, onAccept: () -> Unit, onD
                     .weight(1f)
                     .fillMaxWidth()
                     .background(AppTheme.colors.surfaceVariant)
-                    .padding(horizontal = 20.dp, vertical = 12.dp)
+                    .padding(horizontal = spacing20, vertical = spacing12)
                     .verticalScroll(rememberScrollState())
             ) {
                 Text(
@@ -164,7 +168,7 @@ internal fun LicenseDialogContent(licenseText: String, onAccept: () -> Unit, onD
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(AppTheme.colors.surface)
-                    .padding(horizontal = 24.dp, vertical = 16.dp),
+                    .padding(horizontal = spacing24, vertical = spacing16),
                 horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically
             ) {

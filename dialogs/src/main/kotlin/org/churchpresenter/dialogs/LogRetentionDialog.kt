@@ -48,6 +48,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing16
 
 private val DIALOG_WIDTH = 360.dp
 private const val DAYS_IN_A_YEAR = 365
@@ -84,7 +85,7 @@ fun LogRetentionDialogContent(days: Int, onSelect: (Int) -> Unit, onDismiss: () 
         width = DIALOG_WIDTH,
         onDismiss = onDismiss,
     ) {
-        Column(Modifier.fillMaxWidth().padding(16.dp)) {
+        Column(Modifier.fillMaxWidth().padding(spacing16)) {
             FieldLabel(stringResource(Res.string.log_retention_keep))
             Spacer(Modifier.height(6.dp))
             Column(Modifier.selectableGroup()) {

@@ -73,6 +73,10 @@ import org.churchpresenter.sharedui.utils.pairLabel
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /* The Presentation tab's playback controls: transport, counter, loop, timings, animation and the key hint. */
 
@@ -100,10 +104,10 @@ internal fun PresentationTabScope.PresentationControlsBar(viewModel: Presentatio
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 52.dp)
-            .padding(horizontal = 16.dp, vertical = 5.dp),
+            .padding(horizontal = spacing16, vertical = spacing04),
         itemVerticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
+        verticalArrangement = Arrangement.spacedBy(spacing04)
     ) {
         PresentationTransport(viewModel)
         PresentationSlideCounter(viewModel)
@@ -148,7 +152,7 @@ internal fun PresentationTabScope.PresentationControlsBar(viewModel: Presentatio
             color = hintColor,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 6.dp)
+            modifier = Modifier.fillMaxWidth().padding(start = spacing16, end = spacing16, bottom = spacing06)
         )
     }
 }

@@ -35,6 +35,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.sharedui.composables.ZoneLabel
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /**
  * The colour a kind of playlist is told apart by: a soft tile and the icon on it. The hue says which
@@ -97,7 +103,7 @@ internal fun CountedHeading(text: String, count: Int?, modifier: Modifier = Modi
     Row(
         modifier = modifier.height(24.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         ZoneLabel(text)
         if (count != null) {
@@ -108,7 +114,7 @@ internal fun CountedHeading(text: String, count: Int?, modifier: Modifier = Modi
                 color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier
                     .background(AppTheme.colors.onSurface.copy(alpha = TAG_ALPHA), CircleShape)
-                    .padding(horizontal = 7.dp, vertical = 1.dp),
+                    .padding(horizontal = spacing06, vertical = spacing01),
             )
         }
     }
@@ -119,7 +125,7 @@ internal fun CountedHeading(text: String, count: Int?, modifier: Modifier = Modi
 internal fun StatusPill(text: String, color: Color) {
     Row(
         modifier = Modifier.background(color.copy(alpha = SOFT_ALPHA), CircleShape)
-            .padding(horizontal = 8.dp, vertical = 2.dp),
+            .padding(horizontal = spacing08, vertical = spacing02),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Spacer(Modifier.size(6.dp).background(color, CircleShape))
@@ -139,7 +145,7 @@ internal fun HealthChip(name: String, value: String, warn: Color?) {
                 warn?.copy(alpha = SOFT_ALPHA) ?: scheme.onSurface.copy(alpha = TAG_ALPHA),
                 AppTheme.shapes.s,
             )
-            .padding(horizontal = 8.dp, vertical = 3.dp),
+            .padding(horizontal = spacing08, vertical = spacing02),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(name, fontSize = AppTheme.typography.captionSmall.fontSize, color = warn ?: scheme.onSurfaceVariant)
@@ -166,9 +172,9 @@ internal fun TintedBanner(
         modifier = Modifier.fillMaxWidth()
             .background(color.copy(alpha = BANNER_ALPHA), shape)
             .border(1.dp, color.copy(alpha = BANNER_EDGE_ALPHA), shape)
-            .padding(start = 16.dp, end = 14.dp, top = 12.dp, bottom = 12.dp),
+            .padding(start = spacing16, end = spacing12, top = spacing12, bottom = spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         Box(
             modifier = Modifier.size(36.dp).background(color.copy(alpha = BANNER_ALPHA), AppTheme.shapes.m),
@@ -183,7 +189,7 @@ internal fun TintedBanner(
                     hint,
                     style = AppTheme.typography.caption,
                     color = AppTheme.colors.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 2.dp),
+                    modifier = Modifier.padding(top = spacing02),
                 )
             }
         }

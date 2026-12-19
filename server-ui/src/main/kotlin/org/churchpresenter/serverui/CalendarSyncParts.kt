@@ -31,6 +31,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 // The calendar card's and its dialogs' own pieces: tinted icon chips, the inner cards the phones
 // and the computers sit in, pills, banners and the dashed "nothing here yet" box.
@@ -59,9 +65,9 @@ internal fun Pill(text: String, color: Color, dot: Boolean = false, round: Boole
         modifier = Modifier
             .heightIn(min = 20.dp)
             .background(color.copy(alpha = CHIP_ALPHA), if (round) CircleShape else AppTheme.shapes.chip)
-            .padding(horizontal = 8.dp, vertical = 2.dp),
+            .padding(horizontal = spacing08, vertical = spacing02),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         if (dot) Box(Modifier.size(7.dp).background(color, CircleShape))
         Text(text, color = color, fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold,
@@ -77,8 +83,8 @@ internal fun SubCard(content: @Composable ColumnScope.() -> Unit) {
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceContainerHigh, AppTheme.shapes.card)
             .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.card)
-            .padding(14.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(spacing12),
+        verticalArrangement = Arrangement.spacedBy(spacing10),
         content = content,
     )
 }
@@ -93,10 +99,12 @@ internal fun SubCardHeader(
     hint: String,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(11.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing10)) {
         IconChip(icon, tint)
         Column(modifier = Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08),
+            ) {
                 Text(title, style = AppTheme.typography.subtitle, fontWeight = FontWeight.Bold)
                 if (count != null) {
                     Text(
@@ -128,13 +136,15 @@ internal fun ListRow(
             .heightIn(min = 52.dp)
             .background(AppTheme.colors.surfaceContainerLow, AppTheme.shapes.control)
             .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.control)
-            .padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+            .padding(start = spacing12, end = spacing06, top = spacing06, bottom = spacing06),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(11.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         Box(Modifier.size(8.dp).background(dot, CircleShape))
         Column(modifier = Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08),
+            ) {
                 Text(
                     title,
                     style = AppTheme.typography.body,
@@ -180,7 +190,7 @@ internal fun EmptyNote(text: String) {
                     ),
                 )
             }
-            .padding(12.dp),
+            .padding(spacing12),
     )
 }
 
@@ -202,10 +212,10 @@ internal fun Banner(
             .fillMaxWidth()
             .background(tint.copy(alpha = BANNER_ALPHA), AppTheme.shapes.card)
             .border(1.dp, tint.copy(alpha = BANNER_LINE_ALPHA), AppTheme.shapes.card)
-            .padding(start = 14.dp, end = 12.dp, top = 11.dp, bottom = 11.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(start = spacing12, end = spacing12, top = spacing10, bottom = spacing10),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(11.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing10)) {
             IconChip(icon, tint, size = 26.dp, iconSize = 15.dp)
             Column(modifier = Modifier.weight(1f)) {
                 Text(title, style = AppTheme.typography.body, fontWeight = FontWeight.Bold)
@@ -237,8 +247,8 @@ internal fun CodeBox(modifier: Modifier = Modifier, content: @Composable ColumnS
         modifier = modifier
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceContainerLowest, AppTheme.shapes.control)
-            .padding(horizontal = 10.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(horizontal = spacing10, vertical = spacing08),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
         content = content,
     )
 }

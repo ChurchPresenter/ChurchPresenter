@@ -85,6 +85,10 @@ import org.churchpresenter.profiles.SettingsCard
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /** What a chosen folder turned out to be, once the check on it has run. */
 internal enum class DirStatus { NOT_SET, CHECKING, WRITABLE, READ_ONLY, NOT_FOUND, INVALID }
@@ -379,10 +383,10 @@ private val NAME_COLUMN_WIDTH = 152.dp
 internal val STORAGE_DETAIL_INDENT = 180.dp
 
 /** The gap between a storage row's controls, which the detail strip under it keeps too. */
-internal val STORAGE_ROW_GAP = 12.dp
+internal val STORAGE_ROW_GAP = spacing12
 
 /** A storage row's side padding; Browse's measured start is inside it. */
-internal val STORAGE_ROW_PADDING = 16.dp
+internal val STORAGE_ROW_PADDING = spacing16
 internal val CONTROL_HEIGHT = 34.dp
 
 /** What a row says about itself: [healthy] wins when the folder is fine and has something to add. */
@@ -416,13 +420,13 @@ private fun StorageRow(
 ) {
     val scope = rememberCoroutineScope()
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = STORAGE_ROW_PADDING, vertical = 11.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = STORAGE_ROW_PADDING, vertical = spacing10),
         horizontalArrangement = Arrangement.spacedBy(STORAGE_ROW_GAP),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(
             modifier = Modifier.width(NAME_COLUMN_WIDTH),
-            horizontalArrangement = Arrangement.spacedBy(9.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
@@ -489,8 +493,8 @@ internal fun StoragePathField(path: String, status: DirStatus, modifier: Modifie
             .clip(AppTheme.shapes.control)
             .background(AppTheme.colors.surfaceContainerLowest)
             .border(1.dp, borderColor, AppTheme.shapes.control)
-            .padding(horizontal = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(horizontal = spacing10),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         StorageStatusDot(status)

@@ -1,6 +1,8 @@
 package org.churchpresenter.bibletab
 
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
@@ -88,7 +90,7 @@ internal fun BibleSearchRow(
         val searchIsNarrow = maxWidth < 440.dp
 
         if (searchIsNarrow) {
-            Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing04)) {
                 BibleSearchField(
                     value = searchQuery,
                     placeholder = searchPlaceholder,
@@ -108,7 +110,7 @@ internal fun BibleSearchRow(
                 )
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.spacedBy(spacing06)
                 ) {
                     Dropdown(
                         entries = scopeOptions.map { MenuEntry.Item(key = it, label = it) },
@@ -135,7 +137,7 @@ internal fun BibleSearchRow(
         } else {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing06),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 BibleSearchField(

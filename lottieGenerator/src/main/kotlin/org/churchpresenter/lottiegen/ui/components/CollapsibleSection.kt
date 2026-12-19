@@ -40,6 +40,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /** The amber marker that opens every section header. */
 @Composable
@@ -91,9 +95,9 @@ fun SectionCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(Tokens.SectionHeaderHeight)
-                .padding(horizontal = 12.dp),
+                .padding(horizontal = spacing12),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(9.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing08)
         ) {
             SectionTick()
             SectionTitle(title, Modifier.weight(1f))
@@ -101,8 +105,10 @@ fun SectionCard(
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(Tokens.Divider))
         Column(
-            modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 11.dp, bottom = 13.dp),
-            verticalArrangement = Arrangement.spacedBy(7.dp)
+            modifier = Modifier.fillMaxWidth().padding(
+                start = spacing12, end = spacing12, top = spacing10, bottom = spacing12,
+            ),
+            verticalArrangement = Arrangement.spacedBy(spacing06)
         ) {
             content()
         }
@@ -154,9 +160,9 @@ fun CollapsibleSection(
                 .background(headBg)
                 .hoverable(interaction)
                 .clickable { expanded = !expanded }
-                .padding(horizontal = 12.dp),
+                .padding(horizontal = spacing12),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(9.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing08)
         ) {
             SectionTick()
             SectionTitle(title, Modifier.weight(1f))
@@ -186,8 +192,8 @@ fun CollapsibleSection(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = 12.dp, end = 12.dp, top = 11.dp, bottom = 13.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                        .padding(start = spacing12, end = spacing12, top = spacing10, bottom = spacing12),
+                    verticalArrangement = Arrangement.spacedBy(spacing12)
                 ) {
                     content()
                 }

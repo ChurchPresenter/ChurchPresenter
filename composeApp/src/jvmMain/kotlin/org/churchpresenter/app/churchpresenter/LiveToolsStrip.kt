@@ -40,6 +40,11 @@ import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.DefaultAppShapes
 
 /** Whether the live tools show their names beside their chips -- only where the sidebar has room. */
@@ -51,10 +56,10 @@ internal fun LiveToolStrip(content: @Composable RowScope.() -> Unit) {
     val palette = elevationPalette()
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing02),
         modifier = Modifier
             .raised(STRIP_SHAPE, palette.key, palette, moves = false, lift = 1.dp)
-            .padding(4.dp),
+            .padding(spacing04),
         content = content,
     )
 }
@@ -67,7 +72,7 @@ private val CHIP_ICON_SIZE = 14.dp
 internal fun LiveToolDivider() {
     Box(
         Modifier
-            .padding(horizontal = 4.dp)
+            .padding(horizontal = spacing04)
             .width(1.dp)
             .height(22.dp)
             .background(AppTheme.colors.outlineVariant),
@@ -106,7 +111,7 @@ internal fun LiveToolButton(
     val button: @Composable () -> Unit = {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(7.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
             modifier = modifier
                 .height(BUTTON_HEIGHT)
                 .keyboardFocusRing(BUTTON_SHAPE)
@@ -118,7 +123,7 @@ internal fun LiveToolButton(
                     contentDescription = label
                     if (selected != null) this.selected = on
                 }
-                .padding(start = 6.dp, end = if (showLabel) 10.dp else 6.dp),
+                .padding(start = spacing06, end = if (showLabel) spacing10 else spacing06),
         ) {
             if (chip) {
                 LiveToolChip(tool, painter, onAir = onAir)
@@ -161,7 +166,7 @@ private fun ToolTooltip(text: String) {
             text = text,
             color = AppTheme.colors.inverseOnSurface,
             style = AppTheme.typography.caption,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+            modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04),
         )
     }
 }

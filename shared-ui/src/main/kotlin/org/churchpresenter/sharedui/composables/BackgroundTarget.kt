@@ -39,6 +39,9 @@ import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
 
 /**
  * One place a picture or clip can be set as the background: the outputs on profile [profileId],
@@ -85,8 +88,10 @@ private fun BackgroundTargetRow(
     // The outputs' names on a line of their own, the three choices under them: side by side, a
     // name like "Screen 1 + NDI Output 1" was cut off in a menu this narrow.
     Column(
-        modifier = Modifier.fillMaxWidth().padding(start = TARGET_INDENT, end = 8.dp, top = 4.dp, bottom = 4.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        modifier = Modifier.fillMaxWidth().padding(
+            start = TARGET_INDENT, end = spacing08, top = spacing04, bottom = spacing04,
+        ),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         Text(
             target.label,
@@ -94,7 +99,7 @@ private fun BackgroundTargetRow(
             fontWeight = if (target.profileId == null) FontWeight.SemiBold else FontWeight.Normal,
             color = AppTheme.colors.onSurface,
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             BackgroundContent.entries.forEach { content ->
                 ContentChip(
                     label = stringResource(content.label()),
@@ -119,7 +124,7 @@ private fun ContentChip(label: String, current: Boolean, modifier: Modifier, onC
             .background(AppTheme.colors.secondaryContainer)
             .semantics { selected = current }
             .chipClick(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 8.dp, vertical = 4.dp),
+            .padding(horizontal = spacing08, vertical = spacing04),
         contentAlignment = Alignment.Center,
     ) {
         Text(

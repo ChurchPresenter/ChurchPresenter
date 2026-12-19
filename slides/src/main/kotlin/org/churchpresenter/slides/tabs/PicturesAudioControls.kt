@@ -80,6 +80,9 @@ import org.churchpresenter.strings.generated.resources.pictures_audio_volume
 import org.churchpresenter.strings.generated.resources.pictures_loop_audio_off
 import org.churchpresenter.strings.generated.resources.pictures_loop_audio_on
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
@@ -103,7 +106,7 @@ internal fun AudioButtons(
     onToggleList: () -> Unit,
 ) {
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         val playlist = soundtrack.tracks.size > 1
@@ -248,7 +251,7 @@ internal fun AudioTrackList(
     status: SoundtrackStatus,
 ) {
     val add = rememberAudioChooser(viewModel, multiple = true, onChosen = viewModel::addTracks)
-    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp)) {
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = spacing06, vertical = spacing04)) {
         soundtrack.tracks.forEachIndexed { index, path ->
             AudioTrackRow(viewModel, index, path, current = status.currentTrack == path, playing = status.playing)
         }
@@ -278,9 +281,9 @@ private fun AudioTrackRow(
             .height(TRACK_ROW_HEIGHT)
             .clip(AppTheme.shapes.m)
             .background(if (current) AppTheme.colors.surfaceContainer else AppTheme.colors.surfaceContainerHigh)
-            .padding(horizontal = 6.dp),
+            .padding(horizontal = spacing06),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Icon(
             painter = painterResource(IconRes.drawable.ic_drag_handle),

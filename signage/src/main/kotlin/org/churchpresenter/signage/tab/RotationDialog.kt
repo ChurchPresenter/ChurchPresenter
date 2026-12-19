@@ -72,6 +72,12 @@ import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing00
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 /**
  * Makes or edits a rotation: a name, and steps picked from the other entries of the list, each for
@@ -105,7 +111,7 @@ internal fun RotationDialog(
         },
         text = {
             Column(
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(spacing10),
                 modifier = Modifier.width(DIALOG_WIDTH)
                     .heightIn(max = DIALOG_MAX_HEIGHT)
                     .verticalScroll(rememberScrollState()),
@@ -116,7 +122,7 @@ internal fun RotationDialog(
                     label = stringResource(Res.string.signage_rotation_name),
                     modifier = Modifier.fillMaxWidth().testTag(ROTATION_NAME_TAG),
                 )
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
                     Row(verticalAlignment = Alignment.Bottom) {
                         FieldCaption(stringResource(Res.string.signage_rotation_steps), Modifier.weight(1f))
                         roundText(steps, byId)?.let {
@@ -124,7 +130,7 @@ internal fun RotationDialog(
                                 it,
                                 style = AppTheme.typography.caption,
                                 color = AppTheme.colors.onSurfaceVariant,
-                                modifier = Modifier.padding(bottom = 6.dp),
+                                modifier = Modifier.padding(bottom = spacing06),
                             )
                         }
                     }
@@ -183,9 +189,9 @@ private fun StepRow(
         modifier = Modifier.fillMaxWidth()
             .background(AppTheme.colors.onSurface.copy(alpha = ROW_WASH), shape)
             .border(1.dp, AppTheme.colors.outlineVariant, shape)
-            .padding(start = 8.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+            .padding(start = spacing08, end = spacing04, top = spacing06, bottom = spacing06),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         Text(
             number.toString(),
@@ -286,8 +292,8 @@ private fun RoundBar(steps: List<RotationStep>, byId: Map<String, PlaylistSummar
     if (steps.isEmpty()) return
     val dark = AppTheme.colors.isDark
     Row(
-        modifier = Modifier.fillMaxWidth().height(10.dp).clip(AppTheme.shapes.xs).padding(bottom = 0.dp),
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        modifier = Modifier.fillMaxWidth().height(10.dp).clip(AppTheme.shapes.xs).padding(bottom = spacing00),
+        horizontalArrangement = Arrangement.spacedBy(spacing02),
     ) {
         steps.forEach { step ->
             val hue = byId[step.sourceId]?.let { tileKindOf(it.kind).hue } ?: TileKind.SCREEN.hue

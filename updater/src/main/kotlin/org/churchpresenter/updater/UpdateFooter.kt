@@ -43,6 +43,11 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.progress.LinearProgress
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing28
 
 private const val PERCENT = 100
 
@@ -161,7 +166,7 @@ private fun DownloadBar(progress: Float, downloadSize: Long?, modifier: Modifier
 private fun ReadyToInstall(modifier: Modifier) {
     Row(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
@@ -204,8 +209,10 @@ internal fun UpToDateFooter(onOpenReleasePage: (String) -> Unit, onDismiss: () -
 @Composable
 private fun FooterRow(content: @Composable RowScope.() -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 28.dp, end = 28.dp, top = 14.dp, bottom = 18.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = Modifier.fillMaxWidth().padding(
+            start = spacing28, end = spacing28, top = spacing12, bottom = spacing16,
+        ),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
         verticalAlignment = Alignment.CenterVertically,
         content = content,
     )

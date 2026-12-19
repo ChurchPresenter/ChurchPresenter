@@ -79,6 +79,10 @@ import org.churchpresenter.icons.generated.resources.ic_add
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 private val DIALOG_WIDTH = 720.dp
 private val BODY_HEIGHT = 340.dp
@@ -138,8 +142,8 @@ fun CalendarSettingsDialog(
         ) {
             ScrollableColumn(
                 modifier = Modifier.heightIn(min = BODY_HEIGHT, max = BODY_HEIGHT),
-                verticalArrangement = Arrangement.spacedBy(9.dp),
-                contentPadding = PaddingValues(horizontal = 15.dp, vertical = 13.dp),
+                verticalArrangement = Arrangement.spacedBy(spacing08),
+                contentPadding = PaddingValues(horizontal = spacing16, vertical = spacing12),
             ) {
                 when (tab) {
                     SettingsTab.SECTIONS -> SectionsTab(
@@ -188,7 +192,7 @@ private fun TemplatesTab(templates: List<SavedTemplate>, onRemove: (String) -> U
         return
     }
     NoteLine(stringResource(Res.string.calendar_templates_note))
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
         templates.forEach { template ->
             SettingCard {
                 CardText(
@@ -221,7 +225,7 @@ private fun PresetsTab(presets: List<ItemPreset>, onRemove: (String) -> Unit) {
         return
     }
     NoteLine(stringResource(Res.string.calendar_presets_note))
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
         presets.forEach { preset ->
             val look = lookFor(preset.item)
             SettingCard {
@@ -260,7 +264,7 @@ private fun SectionsTab(
     onInsert: (SectionStyle) -> Unit,
 ) {
     NoteLine(stringResource(Res.string.calendar_sections_note))
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
         sections.forEach { section ->
             SectionRow(
                 section = section,
@@ -364,7 +368,7 @@ private fun AddSectionRow(existing: List<SectionStyle>, onAdd: (String, String) 
         )
         return
     }
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         TextField(
             value = draft,
             onValueChange = { draft = it },

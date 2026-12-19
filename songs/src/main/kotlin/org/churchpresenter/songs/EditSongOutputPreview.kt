@@ -50,6 +50,8 @@ import org.churchpresenter.strings.generated.resources.song_output_nothing
 import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 
 /** Test handles for the editor's two output previews. */
 internal const val OUTPUT_PREVIEW_FULL_TAG = "song_editor_output_full"
@@ -127,8 +129,8 @@ internal fun EditSongOutputPane(state: EditSongState, appSettings: AppSettings, 
     val scrollState = rememberScrollState()
     Box(modifier) {
         Column(
-            modifier = Modifier.fillMaxWidth().verticalScroll(scrollState).padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth().verticalScroll(scrollState).padding(spacing12),
+            verticalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             if (slide == null) {
                 Text(

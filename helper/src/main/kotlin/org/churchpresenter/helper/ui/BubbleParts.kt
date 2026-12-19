@@ -45,6 +45,11 @@ import org.churchpresenter.helper.resolve
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing24
 import org.churchpresenter.theme.SpeechFromStartShape
 import org.churchpresenter.theme.SpeechFromEndShape
 
@@ -55,10 +60,10 @@ internal typealias BubbleButton = Pair<StringResource, () -> Unit>
 internal class ChipOption(val label: HelperText, val icon: ImageVector? = null, val onClick: () -> Unit)
 
 /** Wick's bubbles have their sharp corner top left, under the lamp; the operator's bottom right. */
-private val BubblePadding = PaddingValues(horizontal = 13.dp, vertical = 10.dp)
+private val BubblePadding = PaddingValues(horizontal = spacing12, vertical = spacing10)
 
 /** The room a bubble leaves on its far side, so a long line never runs the panel's full width. */
-private val BubbleInset = 24.dp
+private val BubbleInset = spacing24
 
 /**
  * The panel's own color, lifted [fraction] of the way toward its ink — how a bubble, a chip or a card
@@ -121,9 +126,9 @@ internal fun BubbleHeading(text: String, icon: ImageVector) {
         Modifier
             .height(22.dp)
             .background(accent.copy(alpha = TAG_ALPHA), AppTheme.shapes.l)
-            .padding(horizontal = 9.dp),
+            .padding(horizontal = spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(12.dp))
         Text(
@@ -139,7 +144,9 @@ internal fun BubbleHeading(text: String, icon: ImageVector) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ChipRow(options: List<ChipOption>) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(spacing06), verticalArrangement = Arrangement.spacedBy(spacing06),
+    ) {
         options.forEach { WickChip(it) }
     }
 }
@@ -161,9 +168,9 @@ private fun WickChip(option: ChipOption) {
         modifier = Modifier.height(32.dp),
     ) {
         Row(
-            Modifier.padding(start = 10.dp, end = 12.dp),
+            Modifier.padding(start = spacing10, end = spacing12),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(7.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             option.icon?.let {
                 Icon(it, contentDescription = null, tint = colors.primary, modifier = Modifier.size(15.dp))
@@ -189,8 +196,8 @@ internal fun Actions(
     val forward = rememberVectorPainter(Icons.AutoMirrored.Filled.ArrowForward)
     FlowRow(
         Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08, Alignment.End),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         buttons.forEach { (label, onClick) ->
             val text = stringResource(label)

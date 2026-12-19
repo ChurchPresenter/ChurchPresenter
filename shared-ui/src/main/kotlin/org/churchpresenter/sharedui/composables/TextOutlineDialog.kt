@@ -34,9 +34,12 @@ import org.churchpresenter.core.models.text.TextOutline
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 private val DIALOG_WIDTH = 300.dp
-private val SECTION_PADDING = 12.dp
+private val SECTION_PADDING = spacing12
 private val WIDTH_FIELD_WIDTH = 104.dp
 
 /**
@@ -87,7 +90,7 @@ fun TextOutlineDialog(
                 HorizontalDivider(color = AppTheme.colors.outlineVariant)
                 Column(
                     modifier = Modifier.padding(SECTION_PADDING),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(spacing10),
                 ) {
                     LabeledCheckbox(
                         checked = draft.enabled,
@@ -96,7 +99,7 @@ fun TextOutlineDialog(
                     )
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(7.dp),
+                        horizontalArrangement = Arrangement.spacedBy(spacing06),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         HexColorField(

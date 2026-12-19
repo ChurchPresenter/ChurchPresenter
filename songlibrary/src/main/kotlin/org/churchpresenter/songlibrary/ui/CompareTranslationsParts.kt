@@ -53,6 +53,13 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.SwitchLayout
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 // The chrome around the comparison's cards: the header, the section rail, the footer, and the
 // small controls they are built from.
@@ -68,9 +75,9 @@ internal fun CompareHeader(
 ) {
     val scheme = AppTheme.colors
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 12.dp),
+        Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         Column(Modifier.weight(1f)) {
             Text(
@@ -115,9 +122,9 @@ internal fun CompareHeader(
 internal fun CompareFooter(changed: Boolean, onDismiss: () -> Unit, onSave: () -> Unit) {
     val scheme = AppTheme.colors
     Row(
-        Modifier.fillMaxWidth().height(58.dp).background(scheme.surfaceContainer).padding(horizontal = 18.dp),
+        Modifier.fillMaxWidth().height(58.dp).background(scheme.surfaceContainer).padding(horizontal = spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         Text(
             stringResource(Res.string.compare_footer_hint),
@@ -146,7 +153,7 @@ internal fun SectionRail(rows: List<CompareRow>, onJump: (Int) -> Unit) {
     val scheme = AppTheme.colors
     val problems = rows.count { it.status != SectionStatus.OK }
     Column(Modifier.width(188.dp).fillMaxHeight().background(scheme.surfaceContainerLow)) {
-        Column(Modifier.padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 8.dp)) {
+        Column(Modifier.padding(start = spacing12, end = spacing12, top = spacing12, bottom = spacing08)) {
             Text(
                 stringResource(Res.string.compare_sections).uppercase(),
                 style = LibraryType.columnHead,
@@ -157,12 +164,12 @@ internal fun SectionRail(rows: List<CompareRow>, onJump: (Int) -> Unit) {
                 else stringResource(Res.string.compare_summary_problems, problems, rows.size),
                 style = LibraryType.small,
                 color = if (problems == 0) AppTheme.colors.success else AppTheme.colors.warning,
-                modifier = Modifier.padding(top = 4.dp),
+                modifier = Modifier.padding(top = spacing04),
             )
         }
         Column(
-            Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
+            Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = spacing08),
+            verticalArrangement = Arrangement.spacedBy(spacing02),
         ) {
             rows.forEach { row ->
                 ListRow(
@@ -175,8 +182,8 @@ internal fun SectionRail(rows: List<CompareRow>, onJump: (Int) -> Unit) {
         }
         Hairline()
         Column(
-            Modifier.padding(start = 14.dp, end = 14.dp, top = 10.dp, bottom = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            Modifier.padding(start = spacing12, end = spacing12, top = spacing10, bottom = spacing12),
+            verticalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             LegendRow(SectionStatus.OK, stringResource(Res.string.compare_legend_ok))
             LegendRow(SectionStatus.MISMATCH, stringResource(Res.string.compare_legend_mismatch))
@@ -188,7 +195,9 @@ internal fun SectionRail(rows: List<CompareRow>, onJump: (Int) -> Unit) {
 @Composable
 internal fun ColumnHead(language: CompareLanguage, isReference: Boolean, modifier: Modifier) {
     val scheme = AppTheme.colors
-    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(
+        spacing08,
+    )) {
         LanguageTag(language)
         Text(
             language.name,
@@ -217,7 +226,7 @@ internal fun StatusDot(color: Color, size: Dp) {
 
 @Composable
 private fun LegendRow(status: SectionStatus, label: String) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         StatusDot(statusColor(status), 7.dp)
         Text(label, style = LibraryType.small, color = AppTheme.colors.onSurfaceVariant)
     }
@@ -229,7 +238,7 @@ private fun LanguageTag(language: CompareLanguage) {
         Modifier.height(20.dp)
             .clip(AppTheme.shapes.swatch)
             .background(language.accent.copy(alpha = TAG_ALPHA))
-            .padding(horizontal = 6.dp),
+            .padding(horizontal = spacing06),
         contentAlignment = Alignment.Center,
     ) {
         Text(

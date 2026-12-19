@@ -1,6 +1,7 @@
 package org.churchpresenter.dictionary
 
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
@@ -42,8 +43,8 @@ internal fun NoEntrySelected(getEntry: ((String) -> StrongsEntry?)?, onPick: (St
         if (examples.isNotEmpty()) {
             FlowRow(
                 modifier = Modifier.testTag(EXAMPLE_ENTRIES_TAG),
-                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing06, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(spacing06),
             ) {
                 examples.forEach { entry -> ExampleEntryChip(entry) { onPick(entry.number) } }
             }

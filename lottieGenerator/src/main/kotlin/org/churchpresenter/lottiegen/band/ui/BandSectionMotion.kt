@@ -25,6 +25,8 @@ import org.churchpresenter.lottiegen.band.TextAnimation
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
 
 private const val MIN_SECONDS = 0.1f
 private const val MAX_SECONDS = 4f
@@ -90,7 +92,7 @@ internal enum class BandPhase(val color: Color) {
 @Composable
 internal fun MotionSection(viewModel: BibleLottieGenViewModel) {
     val cfg = viewModel.config
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         EnumDropdown(
             Strings.bandEntrance, cfg.entrance, BandEntrance.entries, { Strings.bandEnumLabel("entrance", it.name) },
             modifier = Modifier.weight(1f),
@@ -112,7 +114,7 @@ internal fun MotionSection(viewModel: BibleLottieGenViewModel) {
         )
     }
     Hairline()
-    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
         Caption(Strings.bandTiming, Modifier.weight(1f))
         Text(
             "%.1f".format(viewModel.timeline.totalSeconds) + Strings.bandUnitSeconds,
@@ -120,7 +122,7 @@ internal fun MotionSection(viewModel: BibleLottieGenViewModel) {
         )
     }
     PhaseBar(cfg)
-    Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         BandPhase.entries.forEach { phase ->
             InlineSlider(
                 label = phase.label,

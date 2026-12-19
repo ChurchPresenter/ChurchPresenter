@@ -51,13 +51,19 @@ import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 private const val WEEK_LENGTH = 7
 private const val MAX_DOTS = 3
 private const val OUT_OF_MONTH_ALPHA = 0.38f
 private const val CELL_TINT_ALPHA = 0.55f
-private val CELL_GAP = 2.dp
-private val PANE_PADDING = 12.dp
+private val CELL_GAP = spacing02
+private val PANE_PADDING = spacing12
 
 /**
  * The month grid, and the service-type legend under it.
@@ -88,7 +94,7 @@ fun MonthPane(
         MonthHeader(month = month, onPrevious = onPreviousMonth, onNext = onNextMonth)
 
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = PANE_PADDING, vertical = 5.dp),
+            Modifier.fillMaxWidth().padding(horizontal = PANE_PADDING, vertical = spacing04),
             horizontalArrangement = Arrangement.spacedBy(CELL_GAP),
         ) {
             weekdayOrder().forEach { day ->
@@ -129,7 +135,7 @@ fun MonthPane(
             servicesOn = servicesOn,
             modifier = Modifier
                 .weight(1f)
-                .padding(start = PANE_PADDING, end = PANE_PADDING, top = 10.dp, bottom = 12.dp),
+                .padding(start = PANE_PADDING, end = PANE_PADDING, top = spacing10, bottom = spacing12),
         )
     }
 }
@@ -138,10 +144,10 @@ fun MonthPane(
 private fun MonthHeader(month: YearMonth, onPrevious: () -> Unit, onNext: () -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(7.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = PANE_PADDING, end = PANE_PADDING, top = 11.dp, bottom = 9.dp),
+            .padding(start = PANE_PADDING, end = PANE_PADDING, top = spacing10, bottom = spacing08),
     ) {
         NavButton(
             icon = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
@@ -287,8 +293,8 @@ private fun KindLegend(
         ServiceKind.entries.forEach { kind ->
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxWidth().padding(vertical = 2.5.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
+                modifier = Modifier.fillMaxWidth().padding(vertical = spacing02),
             ) {
                 Box(Modifier.size(CalendarMetrics.legendDot).clip(CircleShape).background(kindColor(kind)))
                 Text(

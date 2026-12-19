@@ -123,6 +123,13 @@ import androidx.compose.runtime.mutableIntStateOf
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /**
  * The lyrics panel down the right of the Songs tab.
@@ -179,7 +186,7 @@ internal fun RowScope.SongLyricsPanel(
         modifier = Modifier
             .width(with(density) { lyricsPanelPx.toDp() })
             .fillMaxHeight()
-            .padding(top = 4.dp, end = 4.dp, bottom = 4.dp)
+            .padding(top = spacing04, end = spacing04, bottom = spacing04)
             .bibleListCard()
     ) {
         val currentSong = filteredSongs.getOrNull(selectedSongIndex)
@@ -219,7 +226,7 @@ internal fun RowScope.SongLyricsPanel(
             StandardButton(
                 text = backToLiveStr,
                 onClick = onBackToLiveSong,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = spacing08, vertical = spacing04),
                 intent = ButtonIntent.Critical,
             )
         }
@@ -233,7 +240,7 @@ internal fun RowScope.SongLyricsPanel(
                 text = lineNavHintStr,
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
-                modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 4.dp)
+                modifier = Modifier.padding(start = spacing08, end = spacing08, bottom = spacing04)
             )
         }
 
@@ -319,9 +326,9 @@ private fun LyricsActionBar(
         // bars end level and the divider beneath them runs straight across both panes.
         modifier = Modifier.fillMaxWidth()
             .heightIn(min = SongsTopBarMinHeight)
-            .padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
-        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
+            .padding(start = spacing16, end = spacing16, top = spacing10, bottom = spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing06, Alignment.End),
+        verticalArrangement = Arrangement.spacedBy(spacing04, Alignment.CenterVertically)
     ) {
         // The install's song languages: their names and the order every output showing more than one
         // follows. Always here, so a language can be added and named before any song is written in
@@ -446,8 +453,8 @@ private fun NoSongLibrary(library: SongLibraryActions) {
         ) {
             // Side by side where they fit; one under the other in a narrow panel.
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing08, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 EmptyStateButton(stringResource(Res.string.songs_empty_choose_folder), IconRes.drawable.ic_folder) {
                     scope.launch {
@@ -516,8 +523,8 @@ private fun LyricsList(
         LazyColumn(
             state = lyricsListState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 8.dp, end = 12.dp, bottom = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(rowPad(4.dp)),
+            contentPadding = PaddingValues(start = spacing08, end = spacing12, bottom = spacing10),
+            verticalArrangement = Arrangement.spacedBy(rowPad(spacing04)),
         ) {
             // ── Title slide entry ────────────────────────────────────
             if (titleSlideEnabled && sections.isNotEmpty()) {
@@ -617,13 +624,15 @@ private fun TitleSlideEntry(
                     tabFocusRequester.requestFocus()
                 }
             )
-            .padding(start = rowPad(14.dp), top = rowPad(10.dp), end = rowPad(14.dp), bottom = rowPad(12.dp))
+            .padding(
+                start = rowPad(spacing12), top = rowPad(spacing10), end = rowPad(spacing12), bottom = rowPad(spacing12),
+            )
     ) {
         // Same chip the lyric sections use, so the title slide reads as
         // one more entry in the list rather than a differently-styled one.
         SectionLabelRow(
             label = stringResource(Res.string.song_title_slide),
-            modifier = Modifier.padding(vertical = 4.dp),
+            modifier = Modifier.padding(vertical = spacing04),
         )
         Text(
             text = titleLine,
@@ -636,7 +645,7 @@ private fun TitleSlideEntry(
                 text = creditLine,
                 style = AppTheme.typography.caption,
                 color = contentColor.copy(alpha = 0.7f),
-                modifier = Modifier.padding(top = 2.dp)
+                modifier = Modifier.padding(top = spacing02)
             )
         }
     }
@@ -685,7 +694,9 @@ private fun LyricSectionEntry(
                     tabFocusRequester.requestFocus()
                 }
             )
-            .padding(start = rowPad(14.dp), top = rowPad(10.dp), end = rowPad(14.dp), bottom = rowPad(12.dp))
+            .padding(
+                start = rowPad(spacing12), top = rowPad(spacing10), end = rowPad(spacing12), bottom = rowPad(spacing12),
+            )
     ) {
         // A section the song's order leaves out stays in the list, faded, so it can still be
         // clicked onto the screen when the pastor calls for it after all.
@@ -703,10 +714,10 @@ private fun LyricSectionEntry(
         // preview uses, so a verse is recognised the same way in both.
         section.header?.let { header ->
             Row(
-                modifier = Modifier.padding(vertical = 4.dp)
+                modifier = Modifier.padding(vertical = spacing04)
                     .alpha(if (section.skipped && !isSelected) SKIPPED_ALPHA else 1f),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 SectionLabelRow(
                     label = sectionLabelOf(header),
@@ -764,4 +775,4 @@ private fun LyricSectionEntry(
 private val LyricSectionShape = DefaultAppShapes.section
 
 /** The banners' side inset: the 8dp Back to Live and the lyrics sit in by. */
-private val LYRICS_BANNER_SIDE_PADDING = 8.dp
+private val LYRICS_BANNER_SIDE_PADDING = spacing08

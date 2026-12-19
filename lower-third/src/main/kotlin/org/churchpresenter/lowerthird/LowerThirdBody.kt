@@ -76,6 +76,13 @@ import org.churchpresenter.sharedui.composables.rememberRowHover
 import org.churchpresenter.sharedui.composables.rowPad
 import org.churchpresenter.sharedui.composables.rowSpan
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /** The file list, its drag handle, and the preview column. */
 @Composable
@@ -114,7 +121,7 @@ private fun LowerThirdTabScope.LowerThirdFileList() {
         modifier = Modifier
             .width(listWidthDp)
             .fillMaxHeight()
-            .padding(start = 4.dp, top = 4.dp, bottom = 4.dp)
+            .padding(start = spacing04, top = spacing04, bottom = spacing04)
             .bibleListCard()
     ) {
         val listState = rememberLazyListState()
@@ -126,13 +133,13 @@ private fun LowerThirdTabScope.LowerThirdFileList() {
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(start = 6.dp, top = 6.dp, end = 10.dp, bottom = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(rowPad(2.dp))
+                contentPadding = PaddingValues(start = spacing06, top = spacing06, end = spacing10, bottom = spacing08),
+                verticalArrangement = Arrangement.spacedBy(rowPad(spacing02))
             ) {
                 if (lottieFiles.isEmpty()) {
                     item {
                         Box(
-                            modifier = Modifier.fillMaxWidth().padding(16.dp),
+                            modifier = Modifier.fillMaxWidth().padding(spacing16),
                             contentAlignment = Alignment.Center
                         ) {
                             // Three states, not one. A folder that was never chosen, a folder
@@ -174,7 +181,7 @@ private fun LowerThirdTabScope.LowerThirdFileList() {
             },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp)
+                .padding(horizontal = spacing12, vertical = spacing08)
                 .guideTarget(GuideTargets.LOWER_THIRD_GENERATE),
         )
     }
@@ -195,12 +202,12 @@ private fun LowerThirdTabScope.LowerThirdFileRow(file: File) {
             .background(rowColors.background)
             .hoverable(rowHover)
             .finalPassClickable { selectedFile = file; isPlaying = false }
-            .padding(start = 10.dp, end = 6.dp),
+            .padding(start = spacing10, end = spacing06),
         contentAlignment = Alignment.CenterStart
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing08)
         ) {
             // The full name on hover: a long one is ellipsized in the row.
             Box(modifier = Modifier.weight(1f)) {
@@ -255,7 +262,7 @@ private fun LowerThirdTabScope.LowerThirdListDragHandle() {
 private fun LowerThirdTabScope.LowerThirdPreviewCard(previewOutput: PreviewOutput, modifier: Modifier) {
     Column(
         modifier = modifier.fillMaxWidth()
-            .padding(end = 4.dp, bottom = 4.dp)
+            .padding(end = spacing04, bottom = spacing04)
             .bibleListCard()
     ) {
         // ── ATEM upload status ────────────────────────────────────
@@ -265,8 +272,8 @@ private fun LowerThirdTabScope.LowerThirdPreviewCard(previewOutput: PreviewOutpu
                 else if (upload.clip) stringResource(Res.string.atem_uploading_video, upload.name, upload.slot)
                 else stringResource(Res.string.atem_uploading_image, upload.name, upload.slot)
             Column(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing06),
+                verticalArrangement = Arrangement.spacedBy(spacing04),
             ) {
                 Text(
                     uploadingMsg,
@@ -283,14 +290,14 @@ private fun LowerThirdTabScope.LowerThirdPreviewCard(previewOutput: PreviewOutpu
                 stringResource(Res.string.atem_upload_error, err),
                 style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.error,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing06),
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant)
         }
 
         // ── Lottie preview ────────────────────────────────────────
-        outputPicker(Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
-        Box(modifier = Modifier.fillMaxWidth().weight(1f).padding(16.dp), contentAlignment = Alignment.Center) {
+        outputPicker(Modifier.padding(horizontal = spacing16, vertical = spacing06))
+        Box(modifier = Modifier.fillMaxWidth().weight(1f).padding(spacing16), contentAlignment = Alignment.Center) {
             Box(
                 // The ratio alone, against the loose area around it: it takes the largest box of
                 // that shape that fits both ways. A fillMaxSize in front pins the minimum to the

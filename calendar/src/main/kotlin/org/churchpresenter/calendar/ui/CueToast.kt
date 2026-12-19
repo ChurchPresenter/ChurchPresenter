@@ -45,6 +45,12 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 private val TOAST_WIDTH = 310.dp
 private val TOAST_ICON = 24.dp
@@ -80,8 +86,10 @@ fun CueToast(event: FiredCue, onDismiss: () -> Unit, modifier: Modifier = Modifi
         Box(Modifier.width(TOAST_ACCENT).fillMaxHeight().background(tone))
         Row(
             verticalAlignment = Alignment.Top,
-            horizontalArrangement = Arrangement.spacedBy(9.dp),
-            modifier = Modifier.weight(1f).padding(start = 10.dp, end = 8.dp, top = 9.dp, bottom = 9.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
+            modifier = Modifier.weight(1f).padding(
+                start = spacing10, end = spacing08, top = spacing08, bottom = spacing08,
+            ),
         ) {
             Box(
                 Modifier
@@ -97,10 +105,10 @@ fun CueToast(event: FiredCue, onDismiss: () -> Unit, modifier: Modifier = Modifi
                     modifier = Modifier.size(13.dp),
                 )
             }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing02)) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing06),
                 ) {
                     Text(
                         text = stringResource(
@@ -165,7 +173,7 @@ private fun ToastTarget(payload: ScheduleItem, plays: Int) {
     val scheme = AppTheme.colors
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(5.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         Icon(
             Icons.AutoMirrored.Filled.ArrowForward,
@@ -191,7 +199,7 @@ private fun ToastTarget(payload: ScheduleItem, plays: Int) {
                 modifier = Modifier
                     .clip(AppTheme.shapes.tag)
                     .background(scheme.tertiary.copy(alpha = TOAST_TINT))
-                    .padding(horizontal = 5.dp, vertical = 1.dp),
+                    .padding(horizontal = spacing04, vertical = spacing01),
             )
         }
     }

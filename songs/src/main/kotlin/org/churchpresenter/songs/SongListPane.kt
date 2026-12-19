@@ -109,11 +109,15 @@ import androidx.compose.foundation.layout.ColumnScope
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.sharedui.composables.searchBarCard
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
 
 internal const val SONG_LIST_REBUILD_CLICK_WINDOW_MS = 800
 internal const val SONG_LIST_REBUILD_CLICK_COUNT = 3
 internal const val SONG_LIST_SCROLL_SETTLE_MS = 100L
-internal val SONG_LIST_CELL_GAP = 6.dp
+internal val SONG_LIST_CELL_GAP = spacing06
 internal val SONG_LIST_ACTION_CELL = 24.dp
 internal const val SONG_LIST_LANGUAGE_TAG_ALPHA = 0.6f
 
@@ -297,7 +301,9 @@ private fun SongListScope.SongListColumn(modifier: Modifier) {
         }
 
         // The header and the list share one card.
-        Column(modifier = Modifier.weight(1f).fillMaxWidth().padding(start = 4.dp, bottom = 4.dp).bibleListCard()) {
+        Column(modifier = Modifier.weight(1f).fillMaxWidth().padding(
+            start = spacing04, bottom = spacing04,
+        ).bibleListCard()) {
             SongTableHeader(hScrollState, contentMinWidthDp, allColLabels)
 
             // Song list + horizontal scrollbar
@@ -319,8 +325,8 @@ private fun SongListScope.SongSearchBar() {
         modifier = Modifier.fillMaxWidth()
             .searchBarCard(end = 0.dp)
             .heightIn(min = SongsTopBarMinHeight),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
+        verticalArrangement = Arrangement.spacedBy(spacing04, Alignment.CenterVertically),
         itemVerticalAlignment = Alignment.CenterVertically
     ) {
         // Styled search field matching the dropdown aesthetic
@@ -459,7 +465,7 @@ private fun ColumnScope.SongFavoritesPanel(pane: SongListScope) {
                         LazyVerticalGrid(
                             columns = GridCells.Adaptive(minSize = 180.dp),
                             state = favGridState,
-                            modifier = Modifier.fillMaxSize().padding(end = 8.dp)
+                            modifier = Modifier.fillMaxSize().padding(end = spacing08)
                         ) {
                             itemsIndexed(favoriteSongs) { _, song ->
                                 SongFavoriteItem(song)
@@ -481,7 +487,7 @@ private fun SongListScope.SongFavoritesHeader() {
     Row(
         modifier = Modifier.fillMaxWidth()
             .clickable { onFavoritesExpandedChange(!favoritesExpanded) }
-            .padding(horizontal = 8.dp, vertical = 2.dp),
+            .padding(horizontal = spacing08, vertical = spacing02),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -496,7 +502,7 @@ private fun SongListScope.SongFavoritesHeader() {
             text = stringResource(Res.string.song_favorites),
             style = AppTheme.typography.captionStrong,
             color = AppTheme.colors.onSurface,
-            modifier = Modifier.padding(start = 4.dp)
+            modifier = Modifier.padding(start = spacing04)
         )
         Spacer(modifier = Modifier.weight(1f))
         Tooltip(text = stringResource(Res.string.song_favorites_clear)) {
@@ -526,7 +532,7 @@ private fun SongListScope.SongFavoriteItem(song: SongItem) {
                 )
                 tabFocusRequester.requestFocus()
             }
-            .padding(horizontal = 6.dp, vertical = 4.dp),
+            .padding(horizontal = spacing06, vertical = spacing04),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(

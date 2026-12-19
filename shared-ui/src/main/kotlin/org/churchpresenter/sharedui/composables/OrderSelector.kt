@@ -61,6 +61,11 @@ import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 private val ORDER_MENU_MAX_HEIGHT = 560.dp
 
@@ -136,7 +141,7 @@ fun OrderSelector(
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 Text(
                     text = primaryName,
@@ -157,7 +162,7 @@ fun OrderSelector(
                         color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
                         modifier = Modifier
                             .background(AppTheme.colors.surface, AppTheme.shapes.swatch)
-                            .padding(horizontal = 6.dp),
+                            .padding(horizontal = spacing06),
                     )
                 }
             }
@@ -193,7 +198,7 @@ private fun OrderPanel(
     shown: OrderShown?,
 ) {
     Column(modifier = Modifier.width(320.dp)) {
-        Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
+        Column(modifier = Modifier.padding(horizontal = spacing12, vertical = spacing10)) {
             Text(
                 text = stringResource(Res.string.bible_translation_order_panel_title),
                 style = AppTheme.typography.subtitle,
@@ -221,7 +226,7 @@ private fun OrderPanel(
             drag.reset()
         }
 
-        Column(modifier = Modifier.padding(6.dp)) {
+        Column(modifier = Modifier.padding(spacing06)) {
             val onlyShown = entries.singleOrNull { it.shown }?.key
             entries.forEachIndexed { index, entry ->
                 val eye = shown?.let { OrderRowEye(it, canHide = entry.key != onlyShown) }
@@ -244,9 +249,9 @@ private fun OrderPanel(
 
         HorizontalDivider(color = AppTheme.colors.outlineVariant)
         Row(
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
+            modifier = Modifier.padding(horizontal = spacing12, vertical = spacing08),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(7.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             Icon(
                 imageVector = Icons.Filled.Info,
@@ -330,9 +335,9 @@ private fun OrderRow(
                 if (isPrimary) AppTheme.colors.primary.copy(alpha = 0.35f) else Color.Transparent,
                 AppTheme.shapes.row,
             )
-            .padding(horizontal = 8.dp, vertical = 6.dp),
+            .padding(horizontal = spacing08, vertical = spacing06),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(9.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Icon(
             painter = painterResource(IconRes.drawable.ic_drag_dots),
@@ -349,7 +354,7 @@ private fun OrderRow(
         Column(modifier = Modifier.weight(1f)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                horizontalArrangement = Arrangement.spacedBy(spacing06)
             ) {
                 val nameStyle = AppTheme.typography.body.copy(
                     fontSize = AppTheme.typography.label.fontSize,
@@ -380,7 +385,7 @@ private fun OrderRow(
 
         eye?.let { OrderShownToggle(entry, it) }
 
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(spacing02)) {
             ReorderArrowButton(
                 icon = painterResource(IconRes.drawable.ic_arrow_up),
                 contentDescription = moveUpLabel,

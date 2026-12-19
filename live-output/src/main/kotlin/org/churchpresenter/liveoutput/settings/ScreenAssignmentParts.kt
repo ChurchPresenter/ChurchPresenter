@@ -46,6 +46,8 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing16
 
 /**
  * Where a key can go: nowhere, any display but the primary, or a DeckLink port. A monitor marked
@@ -147,9 +149,9 @@ internal fun ScreenAssignmentInfoRow(
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing16)
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(spacing02)) {
             Text(
                 text = stringResource(Res.string.detected_screens, detectedScreens),
                 style = AppTheme.typography.body,

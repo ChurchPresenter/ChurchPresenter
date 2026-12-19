@@ -46,8 +46,9 @@ import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
 
-private val TRACK_INSET = 2.dp
+private val TRACK_INSET = spacing02
 private const val ICON_FRACTION = 0.7f
 private const val SEGMENT_HOVER_ALPHA = 0.08f
 private val SEGMENT_HOVER_SHIFT = 1.dp

@@ -94,6 +94,11 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 @Composable
 fun ServerSettingsTab(
@@ -139,7 +144,7 @@ fun ServerSettingsTab(
         modifier = Modifier
             .fillMaxSize()
             .background(AppTheme.colors.surfaceVariant)
-            .padding(14.dp)
+            .padding(spacing12)
     ) {
         Column(
             modifier = Modifier
@@ -268,7 +273,7 @@ private fun ServerCard(
                     },
                 )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing12)) {
                 ServerPortField(
                     port = settings.serverSettings.port,
                     isRunning = isRunning,
@@ -318,7 +323,7 @@ private fun ServerPortField(
     onPort: (Int) -> Unit,
     onRestart: () -> Unit,
 ) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
         val portLabel = stringResource(Res.string.server_port)
         NumberField(
             value = port.toDouble(),
@@ -350,7 +355,7 @@ private fun ServerHostField(
     onHostText: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(5.dp)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(spacing04)) {
         TextField(
             value = hostText,
             onValueChange = onHostText,
@@ -375,7 +380,7 @@ internal fun ServerUrlRow(
 ) {
     val shownHost = remember(serverUrl) { parseServerUrlHostPort(serverUrl).first }
     var showConnectionQrDialog by remember { mutableStateOf(false) }
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
         FieldHeading(stringResource(Res.string.server_url_label))
         AddressRow(
             url = serverUrl,
@@ -424,7 +429,7 @@ private fun ColumnScope.ApiKeySection(
             onApiKeyText(key)
             onSettingsChange { s -> s.copy(serverSettings = s.serverSettings.copy(apiKey = key)) }
         }
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             TextField(
                 value = apiKeyText,
                 onValueChange = setApiKey,
@@ -455,7 +460,7 @@ private fun ColumnScope.FileUploadSection(
     ) {
         val maxMb = settings.serverSettings.maxMediaUploadMb
         val maxMbLabel = stringResource(Res.string.max_media_upload_label)
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing10)) {
             NumberField(
                 value = maxMb.toDouble(),
                 onValueChange = { v ->
@@ -506,4 +511,4 @@ private val MAX_UPLOAD_MB_RANGE = NumberRange(1.0, 99999.0, step = 100.0)
 
 private const val MB_PER_HD_MINUTE = 140.0
 private val TWO_COLUMNS_FROM = 1100.dp
-private val CARD_GAP = 8.dp
+private val CARD_GAP = spacing08

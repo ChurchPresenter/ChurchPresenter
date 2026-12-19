@@ -12,6 +12,8 @@ import org.churchpresenter.hosanna.composables.model.IconTone
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 /**
  * [FlatIconButton] with its name as a tooltip on hover, hidden when the button is partly off-screen.
@@ -46,7 +48,7 @@ fun TooltipIconButton(
                     text = text,
                     color = AppTheme.colors.inverseOnSurface,
                     style = AppTheme.typography.caption,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04)
                 )
             }
         }

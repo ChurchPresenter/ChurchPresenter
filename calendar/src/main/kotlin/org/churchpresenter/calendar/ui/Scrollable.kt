@@ -1,6 +1,7 @@
 package org.churchpresenter.calendar.ui
 
 import androidx.compose.foundation.ScrollState
+import org.churchpresenter.theme.spacing00
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -43,7 +44,7 @@ fun ScrollableList(
     modifier: Modifier = Modifier,
     state: LazyListState = rememberLazyListState(),
     verticalArrangement: Arrangement.Vertical = Arrangement.Top,
-    contentPadding: PaddingValues = PaddingValues(0.dp),
+    contentPadding: PaddingValues = PaddingValues(spacing00),
     content: LazyListScope.() -> Unit,
 ) {
     Box(modifier) {
@@ -93,7 +94,7 @@ fun ScrollableColumn(
     modifier: Modifier = Modifier,
     state: ScrollState = rememberScrollState(),
     verticalArrangement: Arrangement.Vertical = Arrangement.Top,
-    contentPadding: PaddingValues = PaddingValues(0.dp),
+    contentPadding: PaddingValues = PaddingValues(spacing00),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Box(modifier) {

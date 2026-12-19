@@ -18,7 +18,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.lottiegen.band.BandFontPicker
 import org.churchpresenter.lottiegen.band.BibleLottieGenConfig
@@ -30,6 +29,7 @@ import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 
 private const val MIN_PREVIEW_SIZE = 12f
 private const val MAX_PREVIEW_SIZE = 200f
@@ -39,7 +39,7 @@ private const val MAX_PREVIEW_SIZE = 200f
 internal fun TextSection(viewModel: BibleLottieGenViewModel, fontPicker: BandFontPicker?) {
     val cfg = viewModel.config
     val kind = cfg.kind.name.lowercase()
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         val onFont: (String) -> Unit = { v -> viewModel.updateConfig { it.copy(previewFontFamily = v) } }
         if (fontPicker != null) {
             // The host's own picker, listing the machine's fonts each in its own face.
@@ -84,7 +84,7 @@ internal fun TextSection(viewModel: BibleLottieGenViewModel, fontPicker: BandFon
     }
     // The two colours side by side, each with its opacity; only the opacity reaches the file, the
     // colour is the preview's and the app's Bible settings supply the real one.
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         HexAlphaField(
             Strings.bandLabel("preview_text_1", kind).substringBefore(' '), cfg.previewTextColor, cfg.textAlpha,
             onChange = { c, a -> viewModel.updateConfig { it.copy(previewTextColor = c, textAlpha = a) } },
@@ -119,7 +119,7 @@ internal fun TextSection(viewModel: BibleLottieGenViewModel, fontPicker: BandFon
     // silently selected.
     val slotCount = cfg.layout.cellCount
     if (lang >= slotCount) lang = 0
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         Caption(Strings.bandSampleText, Modifier.weight(1f))
         SegmentedButton(
             options = List(slotCount) { i -> SegmentedOption(Strings.bandLabel("preview_text_${i + 1}", kind)) },

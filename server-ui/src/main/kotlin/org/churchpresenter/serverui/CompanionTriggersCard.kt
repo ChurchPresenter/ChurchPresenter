@@ -69,6 +69,10 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 @Composable
 internal fun CompanionTriggersCard(
@@ -141,7 +145,7 @@ internal fun CompanionTriggersCard(
 @Composable
 private fun TriggerList(names: List<String>, urls: TriggerUrls, atemConfigured: Boolean, copyText: (String) -> Unit) {
     var filter by remember { mutableStateOf("") }
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing10)) {
         FilterField(filter, { filter = it }, Modifier.weight(1f))
         Pill(stringResource(Res.string.companion_atem_upload_pill), AppTheme.colors.warning)
     }
@@ -151,7 +155,7 @@ private fun TriggerList(names: List<String>, urls: TriggerUrls, atemConfigured: 
     } else {
         Column(
             modifier = Modifier.heightIn(max = LIST_MAX_HEIGHT).verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(1.dp),
+            verticalArrangement = Arrangement.spacedBy(spacing01),
         ) {
             shown.forEach { name -> TriggerRow(name, urls, atemConfigured, copyText) }
         }
@@ -188,15 +192,15 @@ private fun TriggerRow(name: String, urls: TriggerUrls, atemConfigured: Boolean,
                 if (hovered) AppTheme.colors.onSurface.copy(alpha = HOVER_ALPHA) else Color.Transparent,
                 AppTheme.shapes.row,
             )
-            .padding(start = 8.dp, end = 6.dp),
+            .padding(start = spacing08, end = spacing06),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         // The name takes every bit of width the buttons leave, so they line up down the right edge.
         Row(
             modifier = Modifier.weight(1f),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing10),
         ) {
             Text(
                 title,
@@ -236,7 +240,7 @@ private fun TriggerRow(name: String, urls: TriggerUrls, atemConfigured: Boolean,
 /** Go Live in green joined to + Key in the accent: the row's main pair, as the design draws it. */
 @Composable
 private fun GoLiveSplit(onLive: () -> Unit, plusKey: String, keyName: String, onLiveKey: () -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(1.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing01)) {
         StandardButton(
             text = stringResource(Res.string.companion_lt_copy_nokey),
             onClick = onLive,
@@ -260,7 +264,7 @@ private fun VariantTag(variant: String) {
         color = AppTheme.colors.onSurfaceVariant,
         modifier = Modifier
             .background(AppTheme.colors.surfaceContainerHighest, AppTheme.shapes.swatch)
-            .padding(horizontal = 6.dp, vertical = 1.dp),
+            .padding(horizontal = spacing06, vertical = spacing01),
     )
 }
 
@@ -274,7 +278,7 @@ private val VARIANT = Regex("""^(.*?)\s*-\s*(\d{2})$""")
 
 @Composable
 private fun AtemKeyRow(serverUrl: String, keyTypeParam: String, apiKey: String, copyText: (String) -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 stringResource(Res.string.companion_atem_key_section),

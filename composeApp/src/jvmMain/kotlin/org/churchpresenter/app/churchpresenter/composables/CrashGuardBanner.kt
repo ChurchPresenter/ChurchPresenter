@@ -23,10 +23,12 @@ import org.churchpresenter.strings.generated.resources.crash_video_bg_reenable
 import org.churchpresenter.diagnostics.CrashReporter
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing16
 
-private val BANNER_HORIZONTAL_PADDING = 16.dp
-private val BANNER_VERTICAL_PADDING = 8.dp
-private val BANNER_SPACING = 8.dp
+private val BANNER_HORIZONTAL_PADDING = spacing16
+private val BANNER_VERTICAL_PADDING = spacing08
+private val BANNER_SPACING = spacing08
 private val BANNER_ELEVATION = 3.dp
 
 /**

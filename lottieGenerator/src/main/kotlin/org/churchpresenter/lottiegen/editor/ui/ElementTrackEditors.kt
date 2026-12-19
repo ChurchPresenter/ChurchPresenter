@@ -11,7 +11,6 @@ import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.lottiegen.spec.AnimProperty
 import org.churchpresenter.lottiegen.spec.AnimTrack
 import org.churchpresenter.lottiegen.spec.EasingKind
@@ -27,6 +26,9 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 
 /** A keyframe track runs 0..100% of the animation; the end is where every default lands. */
 private const val TRACK_END_PCT = 100.0
@@ -74,7 +76,7 @@ internal fun defaultKeyframes(property: AnimProperty): List<SpecKeyframe> = when
 @Composable
 internal fun TracksEditor(element: ElementSpec, onChange: (List<AnimTrack>) -> Unit) {
     val tracks = element.tracks
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing12)) {
         tracks.forEachIndexed { trackIndex, track ->
             TrackEditor(
                 track = track,
@@ -94,11 +96,11 @@ internal fun TracksEditor(element: ElementSpec, onChange: (List<AnimTrack>) -> U
 
 @Composable
 internal fun TrackEditor(track: AnimTrack, onChange: (AnimTrack) -> Unit, onRemove: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing08)
         ) {
             OptionDropdown(
                 label = Strings.editorProperty,
@@ -121,7 +123,7 @@ internal fun TrackEditor(track: AnimTrack, onChange: (AnimTrack) -> Unit, onRemo
                 intent = ButtonIntent.Critical,
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             OptionDropdown(
                 label = Strings.editorEasing,
                 options = EasingKind.entries,
@@ -199,7 +201,7 @@ internal fun KeyframeTable(
     arity: Int,
     onChange: (List<SpecKeyframe>) -> Unit
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
         if (label != null) {
             Text(
                 label,
@@ -208,7 +210,9 @@ internal fun KeyframeTable(
             )
         }
         keyframes.forEachIndexed { index, keyframe ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(spacing08), verticalAlignment = Alignment.CenterVertically,
+            ) {
                 NumberField(
                     Strings.editorPct, keyframe.pct,
                     onCommit = { newPct ->

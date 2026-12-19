@@ -1,6 +1,12 @@
 package org.churchpresenter.songs
 
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing24
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -121,7 +127,7 @@ private fun WordsBox(state: SimpleSongState, isNewSong: Boolean, onCaretSlide: (
     var field by remember(state) { mutableStateOf(TextFieldValue(state.lyrics, TextRange(0))) }
     // A switch from the full editor, or a title that rewrites nothing here, keeps the box in step.
     LaunchedEffect(state.lyrics) { if (field.text != state.lyrics) field = field.copy(text = state.lyrics) }
-    Column(modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier.padding(spacing12), verticalArrangement = Arrangement.spacedBy(spacing08)) {
         Text(
             stringResource(Res.string.simple_editor_help),
             style = AppTheme.typography.caption,
@@ -149,7 +155,7 @@ private fun WordsBox(state: SimpleSongState, isNewSong: Boolean, onCaretSlide: (
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(scroll)
-                    .padding(12.dp)
+                    .padding(spacing12)
                     .testTag(SIMPLE_LYRICS_TAG)
                     .semantics { contentDescription = label },
             )
@@ -169,17 +175,17 @@ private fun SlideCards(slides: List<LyricSection>, selected: Int, onSelect: (Int
             stringResource(Res.string.simple_editor_no_slides),
             style = AppTheme.typography.caption,
             color = AppTheme.colors.onSurfaceVariant,
-            modifier = modifier.padding(12.dp),
+            modifier = modifier.padding(spacing12),
         )
         return
     }
     val listState = rememberLazyListState()
     val untitled = stringResource(Res.string.simple_editor_untitled_section)
-    Box(modifier.padding(start = 10.dp, top = 10.dp, bottom = 10.dp)) {
+    Box(modifier.padding(start = spacing10, top = spacing10, bottom = spacing10)) {
         LazyColumn(
             state = listState,
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.padding(end = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(spacing08),
+            modifier = Modifier.padding(end = spacing12),
         ) {
             itemsIndexed(slides) { index, slide ->
                 SlideCard(index + 1, slideLabel(slide, untitled), slide.lines, index == selected) { onSelect(index) }
@@ -216,9 +222,9 @@ private fun SlideCard(position: Int, label: String, lines: List<String>, selecte
             modifier = Modifier
                 .fillMaxWidth()
                 .background(if (selected) accent else AppTheme.colors.surfaceContainer)
-                .padding(horizontal = 10.dp, vertical = 4.dp),
+                .padding(horizontal = spacing10, vertical = spacing04),
         )
-        Column(Modifier.padding(horizontal = 10.dp, vertical = 6.dp)) {
+        Column(Modifier.padding(horizontal = spacing10, vertical = spacing06)) {
             lines.forEach {
                 Text(
                     SecondVoice.plain(it),
@@ -244,7 +250,7 @@ private fun SongStage(
     modifier: Modifier,
 ) {
     Box(
-        modifier.background(AppTheme.colors.surfaceContainerHighest).padding(24.dp),
+        modifier.background(AppTheme.colors.surfaceContainerHighest).padding(spacing24),
         contentAlignment = Alignment.Center,
     ) {
         val profile = appSettings?.let { previewProfilesOf(it).first }
@@ -263,7 +269,7 @@ private fun SongStage(
         val shown = remember(slides, state.look) { slides.map { it.copy(textOverrides = state.look) } }
         Column(
             modifier = Modifier.widthIn(max = STAGE_MAX_WIDTH).fillMaxWidth().testTag(SONG_STAGE_TAG),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             OutputPreview(settings, output, shown, CaretSlide(shown, index, 0), lowerThird = false)
             val credit = listOf(state.title, state.author).filter { it.isNotBlank() }.joinToString(" - ")

@@ -1,6 +1,13 @@
 package org.churchpresenter.bibletab
 
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing16
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
@@ -100,7 +107,7 @@ internal fun BibleVersionsCard(
 
     Column(modifier = modifier.bibleListCard()) {
         Box(
-            Modifier.fillMaxWidth().height(BIBLE_HEADER_HEIGHT).padding(start = 16.dp, end = 10.dp),
+            Modifier.fillMaxWidth().height(BIBLE_HEADER_HEIGHT).padding(start = spacing16, end = spacing10),
             contentAlignment = Alignment.CenterStart,
         ) {
             BibleListHeaderLabel(stringResource(Res.string.bible_list_title))
@@ -131,8 +138,8 @@ private fun PlaceChips(placeCount: Int, target: Int, onTargetChange: (Int) -> Un
     ) {
         // Numbered, so every place fits on one line however many the stack has.
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = spacing10),
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
         ) {
             repeat(placeCount) { place ->
                 RaisedFilterChip(
@@ -161,8 +168,8 @@ private fun BibleVersionRows(
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 6.dp, end = 10.dp, bottom = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(rowPad(2.dp)),
+            contentPadding = PaddingValues(start = spacing06, end = spacing10, bottom = spacing08),
+            verticalArrangement = Arrangement.spacedBy(rowPad(spacing02)),
         ) {
             items(entries, key = { it.fileName }) { entry ->
                 val (hover, hovered) = rememberRowHover()
@@ -194,7 +201,7 @@ private fun BibleVersionRows(
                                     onShowBible(target, entry.fileName, true)
                                 },
                             )
-                            .padding(horizontal = rowPad(10.dp)),
+                            .padding(horizontal = rowPad(spacing10)),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
@@ -225,13 +232,13 @@ private fun PlaceBadge(place: Int) {
         shape = CircleShape,
         color = if (place == 0) AppTheme.colors.primary else AppTheme.colors.tertiary,
         contentColor = if (place == 0) AppTheme.colors.onPrimary else AppTheme.colors.onTertiary,
-        modifier = Modifier.padding(start = 6.dp),
+        modifier = Modifier.padding(start = spacing06),
     ) {
         Text(
             text = (place + 1).toString(),
             style = AppTheme.typography.captionSmall,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(horizontal = 7.dp, vertical = 1.dp),
+            modifier = Modifier.padding(horizontal = spacing06, vertical = spacing01),
         )
     }
 }
@@ -242,7 +249,7 @@ private fun ListNotice(text: String) {
         text = text,
         style = AppTheme.typography.caption,
         color = AppTheme.colors.onSurfaceVariant,
-        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        modifier = Modifier.padding(horizontal = spacing16, vertical = spacing08),
     )
 }
 
@@ -252,7 +259,7 @@ private fun ListTooltip(text: String) {
         Text(
             text,
             color = AppTheme.colors.inverseOnSurface,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+            modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04),
             style = AppTheme.typography.caption,
         )
     }

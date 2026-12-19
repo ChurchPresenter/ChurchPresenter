@@ -81,6 +81,10 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /**
  * A screen's own settings: its name and how it is mounted, which turns everything it shows. Under
@@ -117,7 +121,7 @@ internal fun ScreenSettingsDialog(
         },
         text = {
             Column(
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                verticalArrangement = Arrangement.spacedBy(spacing12),
                 modifier = Modifier.width(DIALOG_WIDTH).verticalScroll(rememberScrollState()),
             ) {
                 TextField(
@@ -133,7 +137,7 @@ internal fun ScreenSettingsDialog(
                     )
                     Row(
                         modifier = Modifier.selectableGroup().height(IntrinsicSize.Min),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(spacing08),
                     ) {
                         Orientation.entries.forEach { orientation ->
                             MountTile(
@@ -209,13 +213,13 @@ private fun TouchSection(initial: ScreenSettingsInput, touch: TouchChoices) {
         modifier = Modifier.fillMaxWidth()
             .background(AppTheme.colors.onSurface.copy(alpha = PANEL_WASH), AppTheme.shapes.l)
             .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.l)
-            .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(spacing12),
+        verticalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         if (pages.isEmpty()) Hint(stringResource(Res.string.signage_touch_none))
         // Where it switches to and the PIN it asks for, side by side: a PIN is
         // eight digits at most.
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             if (pages.isNotEmpty()) {
                 val current = pages.firstOrNull { it.id == touch.playlistId } ?: pages.first()
                 PickerField(
@@ -269,9 +273,9 @@ private fun MountTile(
             )
             .border(1.5.dp, if (selected) scheme.primary else scheme.outlineVariant, shape)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(start = 6.dp, end = 6.dp, top = 12.dp, bottom = 10.dp),
+            .padding(start = spacing06, end = spacing06, top = spacing12, bottom = spacing10),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Box(Modifier.height(40.dp), contentAlignment = Alignment.Center) {
             Box(
@@ -335,7 +339,7 @@ private fun DeviceSection(
 ) {
     val canPower = initial.canPower
     // The TV's own power, over HDMI, where it answers: at once, without changing what plays.
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         SectionTitle(stringResource(Res.string.signage_device), Modifier.weight(1f))
         if (initial.canTv) {
             StandardButton(
@@ -357,8 +361,8 @@ private fun DeviceSection(
     Column(
         modifier = Modifier.fillMaxWidth()
             .border(1.dp, AppTheme.colors.error.copy(alpha = DANGER_EDGE), shape)
-            .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(spacing12),
+        verticalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -369,7 +373,7 @@ private fun DeviceSection(
             Spacer(Modifier.width(6.dp))
             InfoHint(stringResource(Res.string.signage_power_hint))
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             StandardButton(
                 text = stringResource(Res.string.signage_restart),
                 onClick = { onAsk(CardQuestion.RESTART) },

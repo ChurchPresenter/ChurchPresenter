@@ -35,6 +35,8 @@ import org.churchpresenter.core.models.scene.Scene
 import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
 
 /**
  * The "Screen assignment" card of the Projection settings tab: which physical display or DeckLink
@@ -207,7 +209,7 @@ private fun ScreenNameCell(
         value = name,
         onValueChange = onRename,
         placeholder = default,
-        modifier = Modifier.width(width).padding(end = 8.dp),
+        modifier = Modifier.width(width).padding(end = spacing08),
         // Done rather than the default: a name is finished when Enter is pressed, and it keeps this
         // box out of the "numeric stepper" family. The steppers on this tab are addressed by
         // ordinal among the fields carrying ImeAction.Default, so a name box answering to that
@@ -263,4 +265,4 @@ private fun SimulatedResolutionCell(
     }
 }
 
-private val SCREEN_ROW_PADDING = 6.dp
+private val SCREEN_ROW_PADDING = spacing06

@@ -45,6 +45,9 @@ import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.lottiegen.ui.ProvideLottieGenPalette
 import org.churchpresenter.lottiegen.ui.paletteFrom
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /** How far the spec/timeline splitter may be dragged, in dp. */
 private const val MIN_LEFT_PANE_DP = 300f
@@ -104,7 +107,7 @@ private fun EditorContent(state: EditorState) {
                     state.statusText,
                     style = AppTheme.typography.caption,
                     color = AppTheme.colors.error,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing04)
                 )
             }
         }
@@ -114,7 +117,7 @@ private fun EditorContent(state: EditorState) {
 @Composable
 private fun EditorToolbar(state: EditorState) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing04),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
@@ -150,7 +153,7 @@ private fun LeftPane(state: EditorState, widthDp: Float) {
             .width(widthDp.dp)
             .fillMaxHeight()
             .verticalScroll(rememberScrollState())
-            .padding(12.dp)
+            .padding(spacing12)
     ) {
         ElementListPanel(state)
         ElementInspector(state)
@@ -187,7 +190,7 @@ private fun RightPane(state: EditorState) {
                 .fillMaxWidth()
                 .heightIn(max = 300.dp)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = spacing16)
         ) {
             TestConfigPanel(state)
         }

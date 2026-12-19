@@ -37,6 +37,9 @@ import org.churchpresenter.sharedui.composables.SegmentedButton
 import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing12
 
 /**
  * The controls a [SettingsRow] carries, each sized for a 46dp row: the app's own segmented control,
@@ -91,7 +94,7 @@ internal fun <T> RowSegmented(
     BoxWithConstraints(modifier = modifier) {
         val room = if (compact) maxWidth - COMPACT_TRACK_ENDS else maxWidth
         val lines = segmentLines(options.map { width(it.label) + allowance }, room)
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp), horizontalAlignment = Alignment.End) {
+        Column(verticalArrangement = Arrangement.spacedBy(spacing04), horizontalAlignment = Alignment.End) {
             var start = 0
             lines.forEach { count ->
                 val line = options.subList(start, start + count)
@@ -149,7 +152,7 @@ internal fun segmentWidth(label: String): Dp =
  * Four spare, not eight: the Songs strip's six elements fit one line on Linux's wider text only
  * with the difference, and a label measured Bold at its own size needs no more than rounding.
  */
-private val COMPACT_PADDING = 12.dp
+private val COMPACT_PADDING = spacing12
 private val COMPACT_MIN_WIDTH = 32.dp
 
 /**
@@ -212,7 +215,7 @@ internal fun RowStepper(
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(3.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing02),
     ) {
         RowNumberField(value, onValueChange, range, unit = unit, width = fieldWidth, testTag = testTag)
         IconButton(
@@ -262,7 +265,7 @@ internal fun RowNumberField(
     var text by remember(value) { mutableStateOf(value.toString()) }
     val error = text.toIntOrNull()?.let { it !in range } ?: true
     val faint = profilesPalette().faintText
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(spacing02)) {
         if (caption != null) {
             Text(caption, fontSize = AppTheme.typography.overline.fontSize, color = faint, maxLines = 1)
         }

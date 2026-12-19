@@ -22,7 +22,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.ok
@@ -43,6 +42,10 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing24
 
 /**
  * Everything to the right of the profile list: the section list, the page of settings, and the
@@ -221,7 +224,7 @@ private fun EditorHeader(
         detail = detail,
         onDetailChange = { d -> onSettingsChange { it.copy(profilesAdvanced = d == SettingsDetail.ADVANCED) } },
         onAssignOutput = { onPageChange(ProfilePage.Outputs) },
-        modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 18.dp, bottom = 4.dp),
+        modifier = Modifier.padding(start = spacing24, end = spacing24, top = spacing16, bottom = spacing04),
         linkState = { LinkHeaderState(link) },
         onFoldAll = folds::foldAll,
         onOpenAll = folds::openAll,
@@ -262,7 +265,7 @@ private fun ProfileSettingsColumn(
                     modifier = Modifier
                         .fillMaxWidth()
                         .verticalScroll(scroll)
-                        .padding(start = 24.dp, end = 24.dp, bottom = 24.dp),
+                        .padding(start = spacing24, end = spacing24, bottom = spacing24),
                     content = content,
                 )
                 SettingsScrollbar(scroll)
@@ -386,7 +389,7 @@ private fun NotShownNote(page: ProfilePage) {
         text = stringResource(Res.string.profile_page_not_shown, page.label()),
         fontSize = AppTheme.typography.caption.fontSize,
         color = AppTheme.colors.onSurfaceVariant,
-        modifier = Modifier.padding(top = 12.dp),
+        modifier = Modifier.padding(top = spacing12),
     )
 }
 

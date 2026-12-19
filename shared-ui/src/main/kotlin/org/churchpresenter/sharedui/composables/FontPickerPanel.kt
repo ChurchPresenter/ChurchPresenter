@@ -52,6 +52,10 @@ import org.churchpresenter.sharedui.utils.FontFace
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 /** The panel is a fixed slab: the names it lists are long and must not resize as they are filtered. */
 internal val FONT_PANEL_WIDTH = 378.dp
@@ -83,7 +87,9 @@ internal fun FontSearchRow(
 @Composable
 internal fun FontGroupHeader(header: FontRow.Header) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp, top = 5.dp, bottom = 4.dp),
+        modifier = Modifier.fillMaxWidth().padding(
+            start = spacing06, end = spacing06, top = spacing04, bottom = spacing04,
+        ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
@@ -135,7 +141,7 @@ internal fun FontFamilyRow(
                 wash = false,
                 onClick = onPick,
             )
-            .padding(horizontal = 7.dp),
+            .padding(horizontal = spacing06),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(12.dp), contentAlignment = Alignment.Center) {
@@ -211,7 +217,7 @@ internal fun FontPreviewPane(face: FontFace, measured: Boolean, lines: List<Stri
         modifier = Modifier
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceContainerLow)
-            .padding(horizontal = 11.dp, vertical = 9.dp),
+            .padding(horizontal = spacing10, vertical = spacing08),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -239,8 +245,8 @@ internal fun FontPreviewPane(face: FontFace, measured: Boolean, lines: List<Stri
                 .fillMaxWidth()
                 .background(AppTheme.colors.projector, AppTheme.shapes.chip)
                 .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.chip)
-                .padding(horizontal = 11.dp, vertical = 9.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+                .padding(horizontal = spacing10, vertical = spacing08),
+            verticalArrangement = Arrangement.spacedBy(spacing04),
         ) {
             lines.forEach { line ->
                 // A line the family cannot draw is shown in the fallback it would actually be drawn
@@ -274,7 +280,7 @@ private fun FontScriptWarning(name: String, script: PreviewScript) {
             .fillMaxWidth()
             .background(semantic.warningContainer, AppTheme.shapes.chip)
             .border(1.dp, semantic.warning.copy(alpha = 0.4f), AppTheme.shapes.chip)
-            .padding(horizontal = 9.dp, vertical = 7.dp),
+            .padding(horizontal = spacing08, vertical = spacing06),
         verticalAlignment = Alignment.Top,
     ) {
         Icon(
@@ -303,7 +309,7 @@ internal fun FontPickerFooter(note: String) {
         modifier = Modifier
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceContainerLow)
-            .padding(horizontal = 11.dp, vertical = 8.dp),
+            .padding(horizontal = spacing10, vertical = spacing08),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(

@@ -40,6 +40,12 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 // The Server page's cards: one shell -- a tinted chip, the title, a line under it and the header's
 // own controls -- and the rows the cards are built from.
@@ -67,15 +73,17 @@ internal fun ServerSettingsCard(
             .border(1.dp, AppTheme.colors.outlineVariant, shape),
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 14.dp, top = 14.dp, bottom = 12.dp),
+            modifier = Modifier.fillMaxWidth().padding(
+                start = spacing16, end = spacing12, top = spacing12, bottom = spacing12,
+            ),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing12),
         ) {
             IconChip(icon, tint, size = 36.dp, iconSize = 18.dp)
             Column(modifier = Modifier.weight(1f)) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(9.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing08),
                 ) {
                     Text(title, style = AppTheme.typography.title, fontWeight = FontWeight.Bold)
                     titleExtra()
@@ -93,8 +101,8 @@ internal fun ServerSettingsCard(
 @Composable
 internal fun CardBlock(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(
-        modifier = modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing12),
+        verticalArrangement = Arrangement.spacedBy(spacing10),
         content = content,
     )
 }
@@ -115,7 +123,7 @@ internal fun ColumnScope.SwitchBlock(
         Row(
             modifier = Modifier.fillMaxWidth().toggleRow(checked, onCheckedChange, interaction),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing12),
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(title, style = AppTheme.typography.body, fontWeight = FontWeight.SemiBold)
@@ -184,9 +192,9 @@ internal fun CardTab(
             .tabSelect(selected = selected, role = Role.Tab, onClick = onSelect),
     ) {
         Row(
-            modifier = Modifier.height(38.dp).padding(horizontal = 12.dp),
+            modifier = Modifier.height(38.dp).padding(horizontal = spacing12),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(7.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(14.dp))
             Text(label, style = AppTheme.typography.label, color = ink)
@@ -200,7 +208,7 @@ internal fun CardTab(
                         },
                         CircleShape,
                     )
-                    .padding(horizontal = 7.dp, vertical = 1.dp),
+                    .padding(horizontal = spacing06, vertical = spacing01),
             ) {
                 Text(
                     count.toString(),

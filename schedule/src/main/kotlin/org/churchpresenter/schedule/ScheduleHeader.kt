@@ -61,6 +61,12 @@ import org.churchpresenter.theme.raised
 import org.churchpresenter.sharedui.composables.bibleListCardFill
 import org.churchpresenter.sharedui.composables.topBarCard
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 private const val MENU_OFFSET_DP = 8
 private const val TOOLTIP_GAP_DP = 4
@@ -106,13 +112,13 @@ internal fun ScheduleHeader(
             .fillMaxWidth()
             // Flush against the splitter on the right, like every other panel's cards.
             .topBarCard(end = 0.dp)
-            .padding(10.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+            .padding(spacing10),
+        verticalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
+            verticalArrangement = Arrangement.spacedBy(spacing04),
             itemVerticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -132,7 +138,7 @@ internal fun ScheduleHeader(
                     maxLines = 1,
                     modifier = Modifier
                         .sunken(CircleShape, elevationPalette())
-                        .padding(horizontal = 5.dp, vertical = 2.dp)
+                        .padding(horizontal = spacing04, vertical = spacing02)
                 )
             }
             Spacer(modifier = Modifier.weight(1f))
@@ -158,8 +164,8 @@ internal fun ScheduleHeader(
         if (scheduleToolbarVisible(hiddenButtons)) {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
+            verticalArrangement = Arrangement.spacedBy(spacing04),
             itemVerticalAlignment = Alignment.CenterVertically
         ) {
             PillGroup {
@@ -189,17 +195,17 @@ internal fun PillGroup(content: @Composable () -> Unit) {
     FlowRow(
         modifier = Modifier
             .raised(AppTheme.shapes.control, palette.key, palette, lift = 2.dp)
-            .padding(2.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+            .padding(spacing02),
+        verticalArrangement = Arrangement.spacedBy(spacing02),
         itemVerticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(1.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing01)
     ) { content() }
 }
 
 @Composable
 internal fun PillDivider() {
     VerticalDivider(
-        modifier = Modifier.height(14.dp).padding(horizontal = 2.dp),
+        modifier = Modifier.height(14.dp).padding(horizontal = spacing02),
         color = AppTheme.colors.outlineVariant,
         thickness = 1.dp
     )
@@ -243,7 +249,7 @@ internal fun ScheduleRowActionButton(
                     text = text,
                     color = AppTheme.colors.inverseOnSurface,
                     style = AppTheme.typography.caption,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04)
                 )
             }
         }

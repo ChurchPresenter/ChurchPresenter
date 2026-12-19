@@ -1,10 +1,10 @@
 package org.churchpresenter.songs
 
 import org.churchpresenter.strings.generated.resources.songs_loaded_body
+import org.churchpresenter.theme.spacing08
 import org.churchpresenter.strings.generated.resources.songs_loaded_title
 import org.churchpresenter.strings.generated.resources.songs_no_match_search_lyrics
 import org.jetbrains.compose.resources.pluralStringResource
-import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -50,8 +50,8 @@ internal fun SongListScope.NoSongsMatch() {
             ),
         ) {
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing08, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 if (searchedLyrics) {
                     EmptyStateButton(stringResource(Res.string.songs_no_match_clear), IconRes.drawable.ic_close) {

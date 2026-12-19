@@ -57,6 +57,14 @@ import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.selection.Checkbox
 import org.churchpresenter.hosanna.composables.progress.LinearProgress
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing24
 
 internal val CardShape = DefaultAppShapes.card
 internal val FieldShape = DefaultAppShapes.control
@@ -91,9 +99,11 @@ fun SourceInitialsTile(initials: String, selected: Boolean, size: Dp) {
 @Composable
 fun RailGroupLabel(label: String) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 6.dp),
+        modifier = Modifier.fillMaxWidth().padding(
+            start = spacing04, end = spacing04, top = spacing04, bottom = spacing06,
+        ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(7.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing06)
     ) {
         Text(
             label.uppercase(),
@@ -119,9 +129,9 @@ fun SourceRailRow(source: SongSource, selected: Boolean, onClick: () -> Unit) {
                 FieldShape
             )
             .rowClick(onClick = onClick)
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(9.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         SourceInitialsTile(source.initials, selected, 25.dp)
         Text(
@@ -156,7 +166,7 @@ fun ConverterTabRow(tabs: List<String>, selectedIndex: Int, onSelect: (Int) -> U
             modifier = Modifier
                 .fillMaxWidth()
                 .background(AppTheme.colors.surfaceContainerLow)
-                .padding(horizontal = 6.dp)
+                .padding(horizontal = spacing06)
         ) {
             tabs.forEachIndexed { index, title ->
                 val selected = index == selectedIndex
@@ -185,7 +195,7 @@ fun ConverterTabRow(tabs: List<String>, selectedIndex: Int, onSelect: (Int) -> U
                         ),
                         color = if (selected) AppTheme.colors.onSurface
                         else AppTheme.colors.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = 16.dp)
+                        modifier = Modifier.padding(horizontal = spacing16)
                     )
                 }
             }
@@ -206,9 +216,9 @@ fun RequestFormatNote() {
             .clip(FieldShape)
             .background(AppTheme.colors.surfaceContainerHigh)
             .border(1.dp, AppTheme.colors.outlineVariant, FieldShape)
-            .padding(horizontal = 11.dp, vertical = 10.dp)
+            .padding(horizontal = spacing10, vertical = spacing10)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             Icon(
                 Icons.Default.Info, null, Modifier.size(13.dp),
                 tint = AppTheme.colors.primary
@@ -241,7 +251,7 @@ fun ExtensionBadge(text: String, emphasized: Boolean = false) {
             style = AppTheme.typography.captionSmall.copy(fontFamily = AppTheme.typography.code.fontFamily),
             color = if (emphasized) AppTheme.colors.onPrimaryContainer
             else AppTheme.colors.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
+            modifier = Modifier.padding(horizontal = spacing06, vertical = spacing01)
         )
     }
 }
@@ -251,8 +261,8 @@ fun ExtensionBadge(text: String, emphasized: Boolean = false) {
 fun StepHeader(index: Int, complete: Boolean, label: String, hint: String = "") {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.padding(bottom = 8.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
+        modifier = Modifier.padding(bottom = spacing08)
     ) {
         Box(
             modifier = Modifier
@@ -315,9 +325,9 @@ fun FileDropZone(
             .clip(CardShape)
             .background(AppTheme.colors.surfaceContainerLow)
             .dashedOutline(AppTheme.colors.outlineVariant, AppRadius.FileDropOutline)
-            .padding(vertical = 24.dp, horizontal = 18.dp),
+            .padding(vertical = spacing24, horizontal = spacing16),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(spacing12)
     ) {
         Icon(
             Icons.Default.Folder, null, Modifier.size(26.dp),
@@ -331,7 +341,7 @@ fun FileDropZone(
                 color = AppTheme.colors.onSurfaceVariant
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), content = actions)
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing08), content = actions)
     }
 }
 
@@ -351,9 +361,9 @@ fun SelectedFilesCard(
             .border(1.dp, AppTheme.colors.outlineVariant, CardShape)
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing08),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(9.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing08)
         ) {
             Box(
                 Modifier.size(7.dp).clip(CircleShape).background(AppTheme.colors.primary)
@@ -379,13 +389,13 @@ fun SelectedFilesCard(
             )
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(AppTheme.colors.outlineVariant))
-        LazyColumn(modifier = Modifier.heightIn(max = 118.dp).padding(6.dp)) {
+        LazyColumn(modifier = Modifier.heightIn(max = 118.dp).padding(spacing06)) {
             items(entries.size) { index ->
                 val entry = entries[index]
                 Row(
-                    modifier = Modifier.fillMaxWidth().height(26.dp).padding(horizontal = 7.dp),
+                    modifier = Modifier.fillMaxWidth().height(26.dp).padding(horizontal = spacing06),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(spacing08)
                 ) {
                     Icon(
                         Icons.AutoMirrored.Filled.InsertDriveFile, null, Modifier.size(11.dp),
@@ -421,7 +431,7 @@ fun DestinationRow(
     Column {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing08)
         ) {
             Row(
                 modifier = Modifier
@@ -435,9 +445,9 @@ fun DestinationRow(
                         else AppTheme.colors.outlineVariant,
                         FieldShape
                     )
-                    .padding(horizontal = 11.dp),
+                    .padding(horizontal = spacing10),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(9.dp)
+                horizontalArrangement = Arrangement.spacedBy(spacing08)
             ) {
                 Icon(
                     Icons.Default.Folder, null, Modifier.size(14.dp),
@@ -462,9 +472,9 @@ fun DestinationRow(
         }
         if (warning != null) {
             Row(
-                modifier = Modifier.padding(top = 6.dp),
+                modifier = Modifier.padding(top = spacing06),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                horizontalArrangement = Arrangement.spacedBy(spacing06)
             ) {
                 Icon(
                     Icons.Default.Warning, null, Modifier.size(12.dp),
@@ -500,9 +510,9 @@ fun SectionCard(
             // Flush against the card edge, as a left border rather than an inset stripe.
             Box(Modifier.width(3.dp).fillMaxHeight().background(AppTheme.colors.primary))
             Row(
-                modifier = Modifier.weight(1f).padding(horizontal = 13.dp),
+                modifier = Modifier.weight(1f).padding(horizontal = spacing12),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(9.dp)
+                horizontalArrangement = Arrangement.spacedBy(spacing08)
             ) {
                 Text(
                     title,
@@ -523,8 +533,8 @@ fun SectionCard(
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(AppTheme.colors.outlineVariant))
         Column(
-            modifier = Modifier.padding(13.dp),
-            verticalArrangement = Arrangement.spacedBy(11.dp),
+            modifier = Modifier.padding(spacing12),
+            verticalArrangement = Arrangement.spacedBy(spacing10),
             content = content
         )
     }
@@ -566,9 +576,9 @@ fun DoneChip(label: String) {
             .height(30.dp)
             .clip(CircleShape)
             .background(AppTheme.colors.primaryContainer)
-            .padding(horizontal = 12.dp),
+            .padding(horizontal = spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(7.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing06)
     ) {
         Icon(
             Icons.Default.CheckCircle, null, Modifier.size(13.dp),
@@ -588,7 +598,7 @@ fun EmptyStatePanel(icon: ImageVector, message: String, modifier: Modifier = Mod
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(11.dp)
+            verticalArrangement = Arrangement.spacedBy(spacing10)
         ) {
             Box(
                 modifier = Modifier
@@ -621,7 +631,7 @@ fun RenameExampleCard(before: String, after: String) {
             .clip(CardShape)
             .background(AppTheme.colors.surfaceContainerLow)
             .border(1.dp, AppTheme.colors.outlineVariant, CardShape)
-            .padding(horizontal = 14.dp, vertical = 12.dp)
+            .padding(horizontal = spacing12, vertical = spacing12)
     ) {
         Text(
             Strings.exampleLabel.uppercase(),
@@ -629,7 +639,7 @@ fun RenameExampleCard(before: String, after: String) {
             color = AppTheme.colors.onSurfaceVariant
         )
         Spacer(Modifier.height(9.dp))
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(11.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing10)) {
             Text(
                 before,
                 style = AppTheme.typography.caption.copy(

@@ -1,6 +1,9 @@
 package org.churchpresenter.stt
 
 import androidx.compose.foundation.layout.Arrangement
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,7 +19,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.utils.Utils
@@ -57,7 +59,7 @@ fun STTTab(
         // Connection controls on the top card.
         Column(
             modifier = Modifier.fillMaxWidth().searchBarCard(),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             ConnectionBar(
                 sttManager = sttManager,
@@ -73,10 +75,10 @@ fun STTTab(
         // The live transcript on its own card.
         Column(
             modifier = Modifier.weight(1f).fillMaxWidth()
-                .padding(start = 4.dp, end = 4.dp, bottom = 4.dp)
+                .padding(start = spacing04, end = spacing04, bottom = spacing04)
                 .bibleListCard()
-                .padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+                .padding(spacing12),
+            verticalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             LivePreview(sttManager, sttSettings.tab, urlInput, connect)
         }

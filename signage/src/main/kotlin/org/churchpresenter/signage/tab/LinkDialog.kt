@@ -85,6 +85,9 @@ import org.churchpresenter.strings.generated.resources.signage_link_web
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 
 /**
  * Adds a link playlist, or edits [initial]: its address, a name, and whether it is a web page or a
@@ -129,7 +132,7 @@ internal fun LinkDialog(
             val scroll = rememberScrollState()
             Box {
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(spacing12),
                     modifier = Modifier.width(DIALOG_WIDTH)
                         .verticalScroll(scroll)
                         .padding(end = SettingsScrollbarGutter),
@@ -146,7 +149,7 @@ internal fun LinkDialog(
                         FieldCaption(stringResource(Res.string.signage_link_kind))
                         Row(
                             modifier = Modifier.selectableGroup().height(IntrinsicSize.Min),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(spacing08),
                         ) {
                             ChoiceTile(
                                 selected = kind == LinkKind.WEB,
@@ -204,7 +207,7 @@ private enum class IdleChoice { PAGE, PLAYLIST, WEB }
 /** The link's address, and beside it how often a web page ([page], null for a stream) reloads. */
 @Composable
 private fun AddressRow(field: TextFieldValue, onField: (TextFieldValue) -> Unit, page: WebOptions?) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         TextField(
             value = field,
             onValueChange = { typed ->
@@ -338,7 +341,7 @@ private fun MotionChoice(page: WebOptions) {
         )
         Row(
             modifier = Modifier.selectableGroup().height(IntrinsicSize.Min),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             ChoiceTile(
                 selected = !page.smooth,
@@ -404,7 +407,7 @@ private fun IdleScreenFields(page: WebOptions, idlePlaylists: List<PlaylistSumma
         IdleChoice.PLAYLIST to stringResource(Res.string.signage_link_idle_playlist),
         IdleChoice.WEB to stringResource(Res.string.signage_link_idle_web),
     )
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
         FieldCaption(
             stringResource(Res.string.signage_link_idle_caption),
             info = listOfNotNull(
@@ -413,7 +416,7 @@ private fun IdleScreenFields(page: WebOptions, idlePlaylists: List<PlaylistSumma
                 stringResource(Res.string.signage_link_touch_reload_hint),
             ).joinToString(" "),
         )
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             // What to show first, then which playlist when it is one.
             DropdownSettingsField(
                 value = labels.getValue(page.idleChoice),
@@ -459,7 +462,7 @@ private fun IdleScreenFields(page: WebOptions, idlePlaylists: List<PlaylistSumma
             }
             IdleChoice.WEB -> Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 TextField(
                     value = page.idleField,

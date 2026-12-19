@@ -1,6 +1,8 @@
 package org.churchpresenter.app.churchpresenter
 
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.guideTarget
@@ -68,7 +70,7 @@ private fun InstanceLinkStatusRows(link: InstanceLinkBridge) {
     // without reopening the Connect dialog.
     if (link.followingHost.isNotBlank()) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = spacing08, vertical = spacing04),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
@@ -113,7 +115,7 @@ private fun InstanceLinkStatusRows(link: InstanceLinkBridge) {
         ConnectionStatusRow(
             status = InstanceLinkStatus.CONNECTED,
             connectedLabel = stringResource(Res.string.instance_link_primary_badge, link.followerCount),
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+            modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04)
         )
     }
 }
@@ -139,7 +141,7 @@ private fun ScheduleSidebarCompanionPanel(
         // No weight here — this panel sizes itself to exactly what its configured
         // grid needs (sizeToContent), so the ScheduleTab above (weight(1f)) gets all
         // the remaining space instead of being forced into a fixed 50/50 split.
-        Column(modifier = Modifier.fillMaxWidth().padding(8.dp)) {
+        Column(modifier = Modifier.fillMaxWidth().padding(spacing08)) {
             if (leftSidebarConnections.size > 1) {
                 CompanionConnectionChipRow(
                     connections = leftSidebarConnections,

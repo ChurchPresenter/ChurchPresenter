@@ -7,6 +7,11 @@ package org.churchpresenter.profiles
 
 import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -62,11 +67,11 @@ internal fun SongBackgroundLookColumn(
     Column(modifier = modifier.background(AppTheme.colors.surfaceContainerLow)) {
         Column(
             modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())
-                .padding(horizontal = 10.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(7.dp),
+                .padding(horizontal = spacing10, vertical = spacing08),
+            verticalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             SongBackgroundStage(background, sampleLine, stageAspect)
-            Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(spacing01)) {
                 Text(
                     text = songBackgroundName(background),
                     fontSize = AppTheme.typography.captionSmall.fontSize,
@@ -83,7 +88,7 @@ internal fun SongBackgroundLookColumn(
                     color = AppTheme.colors.onSurfaceVariant,
                 )
             }
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
                 // The design shows the hex field for the Custom color tile only — a named solid
                 // has nothing to type.
                 if (background.type == SongBackgroundType.COLOR &&
@@ -91,7 +96,7 @@ internal fun SongBackgroundLookColumn(
                 ) {
                     YourColor(background, onChange)
                 }
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
                     PanelCaption(stringResource(Res.string.song_background_look))
                     LookPresetGrid(background, onChange)
                 }
@@ -117,7 +122,7 @@ internal fun SongBackgroundLookColumn(
         }
         if (onApplyToSongbook != null) {
             HorizontalDivider(color = AppTheme.colors.outlineVariant)
-            Box(Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
+            Box(Modifier.padding(horizontal = spacing10, vertical = spacing08)) {
                 Box(
                     modifier = Modifier.fillMaxWidth().height(27.dp)
                         .clip(AppTheme.shapes.tile)
@@ -163,7 +168,7 @@ private fun SongBackgroundStage(background: SongBackground, sampleLine: String, 
             color = AppTheme.colors.shine,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.align(Alignment.Center).padding(9.dp),
+            modifier = Modifier.align(Alignment.Center).padding(spacing08),
         )
         Text(
             text = songBackgroundBadge(background).uppercase(),
@@ -172,7 +177,7 @@ private fun SongBackgroundStage(background: SongBackground, sampleLine: String, 
             letterSpacing = 0.6.sp,
             maxLines = 1,
             color = AppTheme.colors.shine.copy(alpha = BADGE_INK_ALPHA),
-            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 6.dp, bottom = 4.dp),
+            modifier = Modifier.align(Alignment.BottomEnd).padding(end = spacing06, bottom = spacing04),
         )
     }
 }
@@ -180,12 +185,12 @@ private fun SongBackgroundStage(background: SongBackground, sampleLine: String, 
 /** The hex field and the six one-click colours under it. */
 @Composable
 private fun YourColor(background: SongBackground, onChange: (SongBackground) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
         PanelCaption(stringResource(Res.string.song_background_your_color))
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             Box(
                 Modifier.size(14.dp).clip(AppTheme.shapes.tag)
@@ -203,7 +208,7 @@ private fun YourColor(background: SongBackground, onChange: (SongBackground) -> 
                 compact = true,
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
             backgroundSwatches(RecentColors.colors).forEach { hex ->
                 val selected = background.color.equals(hex, ignoreCase = true)
                 Box(
@@ -226,9 +231,9 @@ private fun YourColor(background: SongBackground, onChange: (SongBackground) -> 
 
 @Composable
 private fun LookPresetGrid(background: SongBackground, onChange: (SongBackground) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
         SONG_BACKGROUND_LOOKS.chunked(2).forEach { pair ->
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
                 pair.forEach { preset ->
                     PresetButton(
                         label = stringResource(preset.label),

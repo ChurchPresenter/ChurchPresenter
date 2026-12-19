@@ -47,11 +47,18 @@ import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing24
 
 private val BUTTON_SHAPE = DefaultAppShapes.chip
 private val NUMBER_WIDTH = 34.dp
 private val RESET_SIZE = 24.dp
-private val COLUMN_GAP = 10.dp
+private val COLUMN_GAP = spacing10
 private const val SOURCE_WEIGHT = 1f
 private const val FIELD_WEIGHT = 1.25f
 private const val OVERRIDDEN_ROW_ALPHA = 0.06f
@@ -80,7 +87,7 @@ internal fun ColumnHeaders() {
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceContainer)
             .border(1.dp, AppTheme.colors.outlineVariant)
-            .padding(start = 26.dp, end = 26.dp, top = 6.dp, bottom = 6.dp),
+            .padding(start = spacing24, end = spacing24, top = spacing06, bottom = spacing06),
         horizontalArrangement = Arrangement.spacedBy(COLUMN_GAP),
     ) {
         ColumnCaption("#", Modifier.width(NUMBER_WIDTH))
@@ -128,11 +135,11 @@ internal fun BookList(
     val newTitle = stringResource(Res.string.book_names_new_testament)
     val listState = rememberLazyListState()
     Box(modifier.fillMaxWidth()) {
-        LazyColumn(state = listState, modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp)) {
+        LazyColumn(state = listState, modifier = Modifier.fillMaxSize().padding(horizontal = spacing16)) {
             listOf(oldTitle to oldTestament, newTitle to newTestament).forEach { (title, books) ->
                 if (books.isNotEmpty()) {
                     item(key = title) {
-                        ColumnCaption(title, Modifier.padding(start = 8.dp, top = 10.dp, bottom = 4.dp))
+                        ColumnCaption(title, Modifier.padding(start = spacing08, top = spacing10, bottom = spacing04))
                     }
                     items(books, key = { it }) { id ->
                         BookRow(
@@ -148,7 +155,7 @@ internal fun BookList(
             }
         }
         VerticalScrollbar(
-            modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(end = 4.dp),
+            modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(end = spacing04),
             adapter = rememberScrollbarAdapter(listState),
         )
     }
@@ -169,7 +176,7 @@ private fun BookRow(
         modifier = Modifier
             .fillMaxWidth()
             .background(if (overridden) accent.copy(alpha = OVERRIDDEN_ROW_ALPHA) else Color.Transparent, BUTTON_SHAPE)
-            .padding(horizontal = 8.dp, vertical = 3.dp),
+            .padding(horizontal = spacing08, vertical = spacing02),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(COLUMN_GAP),
     ) {

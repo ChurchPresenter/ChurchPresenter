@@ -13,7 +13,6 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow
 import org.churchpresenter.sharedui.composables.bibleListCard
@@ -27,6 +26,8 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing16
 
 /** The removed screens this computer is not taking back for a few minutes, and the way to take one back. */
 class HeldScreens internal constructor(private val queue: PairingQueue) {
@@ -56,11 +57,11 @@ internal fun HeldScreenCards(holds: HeldScreens) {
 @Composable
 internal fun HeldScreenCard(held: HeldScreen, onPairHere: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().bibleListCard().padding(16.dp),
+        modifier = Modifier.fillMaxWidth().bibleListCard().padding(spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing16),
     ) {
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing02)) {
             Text(
                 stringResource(Res.string.signage_held_screen, held.name.ifBlank { held.playerId }),
                 style = AppTheme.typography.subtitle,

@@ -77,6 +77,10 @@ import org.churchpresenter.sharedui.composables.RecentChip
 import org.churchpresenter.sharedui.composables.topBarCard
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing16
 
 /* The Presentation tab's top bar: the file bar, the recent files, and the playback controls. */
 
@@ -97,9 +101,9 @@ private fun PresentationTabScope.PresentationFileBar(viewModel: PresentationView
         modifier = Modifier
             .fillMaxWidth()
             .height(48.dp)
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing06)
     ) {
         OpenPresentationButton(viewModel)
         Text(
@@ -263,9 +267,9 @@ private fun PresentationTabScope.PresentationRecentFiles(viewModel: Presentation
             modifier = Modifier
                 .fillMaxWidth()
                 .height(40.dp)
-                .padding(horizontal = 16.dp),
+                .padding(horizontal = spacing16),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing08)
         ) {
             Text(
                 text = stringResource(Res.string.recent),
@@ -283,7 +287,7 @@ private fun PresentationTabScope.PresentationRecentFiles(viewModel: Presentation
             }
             LazyRow(
                 modifier = Modifier.weight(1f),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing04),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 lazyItems(recentOrdered) { path ->

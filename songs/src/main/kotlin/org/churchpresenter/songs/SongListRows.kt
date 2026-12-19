@@ -112,6 +112,11 @@ import org.churchpresenter.sharedui.composables.bibleRowColors
 import org.churchpresenter.sharedui.composables.rememberRowHover
 import org.churchpresenter.sharedui.composables.rowPad
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
 
 /** The song rows, their scroll-to-selection, and both scrollbars. */
 @Composable
@@ -154,9 +159,9 @@ internal fun SongListScope.SongListBody(hScrollState: ScrollState, contentMinWid
             modifier = Modifier
                 .width(contentMinWidthDp)
                 .fillMaxHeight()
-                .padding(start = 6.dp, end = 8.dp),
-            contentPadding = PaddingValues(bottom = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(rowPad(1.dp)),
+                .padding(start = spacing06, end = spacing08),
+            contentPadding = PaddingValues(bottom = spacing08),
+            verticalArrangement = Arrangement.spacedBy(rowPad(spacing01)),
         ) {
             itemsIndexed(filteredSongs) { index, song ->
                     SongRow(index, song)
@@ -172,7 +177,7 @@ internal fun SongListScope.SongListBody(hScrollState: ScrollState, contentMinWid
     }
     Row(modifier = Modifier.fillMaxWidth()) {
         HorizontalScrollbar(
-            modifier = Modifier.weight(1f).padding(end = 8.dp),
+            modifier = Modifier.weight(1f).padding(end = spacing08),
             adapter = rememberScrollbarAdapter(hScrollState)
         )
     }
@@ -228,7 +233,7 @@ private fun SongListScope.SongRow(index: Int, song: SongItem) {
                     tabFocusRequester.requestFocus()
                 },
             )
-            .padding(vertical = rowPad(8.dp))
+            .padding(vertical = rowPad(spacing08))
             .pointerInput(Unit) {
                 awaitPointerEventScope {
                     while (true) {
@@ -286,7 +291,7 @@ private fun SongListScope.SongDataCell(
                 asWrittenLabel = stringResource(Res.string.song_order_as_written),
                 modifier = Modifier.width(with(density) { colWidth(colId).toDp() })
                     .songCellClicks(this, index)
-                    .padding(horizontal = 8.dp),
+                    .padding(horizontal = spacing08),
             )
         }
         Box(modifier = Modifier.width(6.dp))
@@ -320,7 +325,7 @@ private fun SongListScope.SongDataCell(
             modifier = Modifier
                 .width(with(density) { colWidth(colId).toDp() })
                 .songCellClicks(this, index)
-                .padding(horizontal = 8.dp),
+                .padding(horizontal = spacing08),
             maxLines = if (colId == SongColumnId.NUMBER) Int.MAX_VALUE else 1,
             overflow = TextOverflow.Ellipsis,
             color = textColor
@@ -343,7 +348,7 @@ private fun SongCellTooltip(text: String, content: @Composable () -> Unit) {
                     Text(
                         text,
                         color = AppTheme.colors.inverseOnSurface,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04),
                         style = AppTheme.typography.caption
                     )
                 }
@@ -549,16 +554,16 @@ private fun SongMatchLine(match: SongSearchMatch, query: String, indent: Dp) {
         else -> stringResource(Res.string.song_search_match_translation, match.languageIndex + 1)
     }
     Row(
-        modifier = Modifier.padding(start = indent + 8.dp, end = 8.dp, top = 3.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.padding(start = indent + spacing08, end = spacing08, top = spacing02),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(
             modifier = Modifier
                 .clip(AppTheme.shapes.chip)
                 .background(container)
-                .padding(horizontal = 6.dp, vertical = 2.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                .padding(horizontal = spacing06, vertical = spacing02),
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(name, style = AppTheme.typography.captionSmall, color = onContainer, maxLines = 1)
@@ -571,7 +576,7 @@ private fun SongMatchLine(match: SongSearchMatch, query: String, indent: Dp) {
                     modifier = Modifier
                         .clip(AppTheme.shapes.tag)
                         .background(AppTheme.colors.surface.copy(alpha = SONG_LIST_LANGUAGE_TAG_ALPHA))
-                        .padding(horizontal = 4.dp),
+                        .padding(horizontal = spacing04),
                 )
             }
         }

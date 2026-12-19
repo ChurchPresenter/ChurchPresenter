@@ -49,6 +49,8 @@ import org.churchpresenter.icons.generated.resources.ic_refresh
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing10
 
 // Naming, resuming and the absence of a session -- the tab's pieces that deal in sessions.
 
@@ -137,7 +139,7 @@ internal fun RunningSessionChip(name: String, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .background(AppTheme.colors.successContainer, AppTheme.shapes.control)
-            .padding(horizontal = 10.dp, vertical = 6.dp),
+            .padding(horizontal = spacing10, vertical = spacing06),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(Modifier.size(8.dp).background(AppTheme.colors.success, CircleShape))

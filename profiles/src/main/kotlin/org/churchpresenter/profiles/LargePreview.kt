@@ -41,6 +41,10 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing24
 
 private const val SCRIM_ALPHA = 0.94f
 private val SIDE_ROOM = 120.dp
@@ -82,18 +86,18 @@ internal fun LargePreview(
             modifier = Modifier
                 .fillMaxSize()
                 .background(AppTheme.colors.scrim.copy(alpha = SCRIM_ALPHA))
-                .padding(24.dp)
+                .padding(spacing24)
                 .testTag(LARGE_PREVIEW_TAG),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(spacing16),
         ) {
             Column(
                 modifier = Modifier
                     .widthIn(max = TOOLBAR_WIDTH)
                     .fillMaxWidth()
                     .background(profilesPalette().rail, AppTheme.shapes.card)
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                    .padding(horizontal = spacing16, vertical = spacing12),
+                verticalArrangement = Arrangement.spacedBy(spacing10),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(

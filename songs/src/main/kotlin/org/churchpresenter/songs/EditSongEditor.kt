@@ -67,6 +67,12 @@ import org.churchpresenter.strings.generated.resources.song_insert_third_voice_h
 import org.churchpresenter.strings.generated.resources.song_language_names_where
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /**
  * The editor's left-hand column: the pane tabs with the background and chord controls, the section
@@ -86,7 +92,7 @@ internal fun EditSongEditorColumn(
             text = stringResource(Res.string.song_language_names_where),
             style = AppTheme.typography.caption,
             color = AppTheme.colors.onSurfaceVariant,
-            modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 8.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = spacing12, end = spacing12, top = spacing08),
         )
 
         SectionMarkerChips(state)
@@ -99,7 +105,7 @@ internal fun EditSongEditorColumn(
                     insertSnippet(state.paneValue, ChordSheetImporter.convert(sheet), ownLine = false)
                 )
             },
-            modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 14.dp)
+            modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = spacing12)
                 .guideTarget(GuideTargets.SONG_LYRICS),
             placeholder = when (state.pane) {
                 0 -> stringResource(Res.string.enter_lyrics_here)
@@ -109,7 +115,7 @@ internal fun EditSongEditorColumn(
             visualTransformation = rememberLyricsHighlight(),
         )
 
-        SyntaxLegend(modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp))
+        SyntaxLegend(modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing10))
     }
 }
 
@@ -134,9 +140,9 @@ internal fun EditSongToolbar(
     // A flow, not a row: in a narrow column the tabs take their room first, and the background
     // button and the chords switch move to a line of their own instead of being squeezed.
     FlowRow(
-        modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 9.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.fillMaxWidth().padding(start = spacing12, end = spacing12, top = spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         PaneTabRow {
             val primaryName = names[0].trim()
@@ -162,7 +168,7 @@ internal fun EditSongToolbar(
         Row(
             modifier = Modifier.weight(1f).align(Alignment.CenterVertically),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+            horizontalArrangement = Arrangement.spacedBy(spacing08, Alignment.End),
         ) {
             Box(Modifier.guideTarget(GuideTargets.SONG_BACKGROUND)) {
                 backgroundButton(
@@ -179,9 +185,9 @@ internal fun EditSongToolbar(
 @Composable
 private fun SectionMarkerChips(state: EditSongState) {
     FlowRow(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(5.dp),
-        verticalArrangement = Arrangement.spacedBy(5.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         Text(
             text = stringResource(Res.string.song_insert_section).uppercase(),
@@ -189,7 +195,7 @@ private fun SectionMarkerChips(state: EditSongState) {
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.0.sp,
             color = AppTheme.colors.onSurfaceVariant,
-            modifier = Modifier.align(Alignment.CenterVertically).padding(end = 2.dp),
+            modifier = Modifier.align(Alignment.CenterVertically).padding(end = spacing02),
         )
         Constants.SONG_SECTION_MARKERS.forEach { marker ->
             InsertChip(marker.trim('[', ']', '{', '}')) {
@@ -259,7 +265,7 @@ private fun ChordsToggle(on: Boolean, onToggle: () -> Unit) {
             onCheckedChange = { onToggle() },
             // Written out: Wick's catalog reads a tagged control's label from its own call.
             label = stringResource(Res.string.song_chords),
-            modifier = Modifier.guideTarget(GuideTargets.SONG_CHORDS_SWITCH).padding(start = 6.dp),
+            modifier = Modifier.guideTarget(GuideTargets.SONG_CHORDS_SWITCH).padding(start = spacing06),
             layout = SwitchLayout.Inline,
             compact = true,
         )
@@ -281,7 +287,7 @@ private fun HoverLabel(text: String, content: @Composable () -> Unit) {
                     text = text,
                     style = AppTheme.typography.captionSmall,
                     color = AppTheme.colors.inverseOnSurface,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                    modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04),
                 )
             }
         },
@@ -301,8 +307,8 @@ private fun InsertChip(label: String, onClick: () -> Unit) {
 private fun SyntaxLegend(modifier: Modifier = Modifier) {
     FlowRow(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         Text(
             text = stringResource(Res.string.song_syntax),
@@ -334,6 +340,6 @@ private fun LegendChip(text: String, ink: Color) {
         color = ink,
         modifier = Modifier
             .background(ink.copy(alpha = 0.14f), AppTheme.shapes.swatch)
-            .padding(horizontal = 7.dp, vertical = 2.dp),
+            .padding(horizontal = spacing06, vertical = spacing02),
     )
 }

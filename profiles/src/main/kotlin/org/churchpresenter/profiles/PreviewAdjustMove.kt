@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.ContentRegion
 import kotlin.math.roundToInt
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
 
 private val MOVE_HANDLE = 26.dp
 
@@ -84,7 +85,7 @@ internal fun MoveHandle(model: AdjustModel, frame: AdjustFrame, scale: Float) {
             Icons.Filled.OpenWith,
             contentDescription = null,
             tint = AppTheme.colors.onAdjustHandle,
-            modifier = Modifier.padding(5.dp),
+            modifier = Modifier.padding(spacing04),
         )
     }
 }

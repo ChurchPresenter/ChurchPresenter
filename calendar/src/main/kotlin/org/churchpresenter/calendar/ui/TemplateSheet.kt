@@ -43,6 +43,9 @@ import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 private val SHEET_WIDTH = 410.dp
 
@@ -97,8 +100,8 @@ fun TemplateSheet(
             },
         ) {
             Column(
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 15.dp, vertical = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(spacing12),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing12),
             ) {
                 Column {
                     FieldLabel(stringResource(Res.string.calendar_template_name))
@@ -113,7 +116,7 @@ fun TemplateSheet(
                         )
                     }
                 }
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
                     FieldLabel(stringResource(Res.string.calendar_include))
                     Spacer(Modifier.height(2.dp))
                     IncludeRow(

@@ -50,6 +50,10 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 
 const val SONG_BACKGROUND_BUTTON_TAG = "song_background_button"
 
@@ -100,9 +104,9 @@ fun SongBackgroundButton(
                 )
                 .border(1.dp, tint, AppTheme.shapes.control)
                 .chipClick { onExpandedChange(!expanded) }
-                .padding(start = 5.dp, end = 8.dp),
+                .padding(start = spacing04, end = spacing08),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(7.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             BackgroundChipSwatch(shown)
             Text(
@@ -182,7 +186,7 @@ fun SongBackgroundButton(
 @Composable
 private fun SongBackgroundPanelFooter(onCancel: () -> Unit, onSave: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing08),
         horizontalArrangement = Arrangement.End,
         verticalAlignment = Alignment.CenterVertically,
     ) {

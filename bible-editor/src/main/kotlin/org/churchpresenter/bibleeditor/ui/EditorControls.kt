@@ -39,6 +39,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.TypeSizes
 
@@ -109,7 +112,7 @@ internal fun EditorButton(
     enabled: Boolean = true,
     height: Dp = 34.dp,
     fontSize: TextUnit = TypeSizes.label,
-    contentPadding: PaddingValues = PaddingValues(horizontal = 12.dp),
+    contentPadding: PaddingValues = PaddingValues(horizontal = spacing12),
     colors: EditorColors = editorColors(),
     leading: (@Composable RowScope.() -> Unit)? = null,
     trailing: (@Composable RowScope.() -> Unit)? = null,
@@ -137,7 +140,7 @@ internal fun EditorButton(
             }
             .padding(contentPadding),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(7.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         leading?.invoke(this)
         Text(
@@ -193,7 +196,7 @@ internal fun Pill(text: String, background: Color, ink: Color, modifier: Modifie
             .height(19.dp)
             .clip(AppTheme.shapes.xs)
             .background(background)
-            .padding(horizontal = 7.dp),
+            .padding(horizontal = spacing06),
         contentAlignment = Alignment.Center,
     ) {
         Text(text.uppercase(), color = ink, fontSize = AppTheme.typography.overline.fontSize,
@@ -215,8 +218,8 @@ internal fun SegmentTrack(
         modifier
             .clip(ButtonShape)
             .background(colors.well)
-            .padding(3.dp),
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
+            .padding(spacing02),
+        horizontalArrangement = Arrangement.spacedBy(spacing02),
     ) {
         labels.forEachIndexed { index, label ->
             val on = index == selected

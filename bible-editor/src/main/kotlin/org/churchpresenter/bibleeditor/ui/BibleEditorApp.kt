@@ -46,6 +46,10 @@ import org.churchpresenter.strings.generated.resources.bible_editor_unsaved_othe
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
+import org.churchpresenter.theme.spacing24
 
 private const val CLOCK_TICK_MS = 30_000L
 
@@ -132,7 +136,7 @@ private fun EditorFooter(state: BibleEditorState, now: Long, onClose: () -> Unit
     val unsaved = state.history.unsavedCount
     val lastSaved = state.history.entries.getOrNull(state.history.savedCount - 1)
     Row(
-        Modifier.fillMaxWidth().padding(start = 22.dp, end = 18.dp, top = 12.dp, bottom = 12.dp),
+        Modifier.fillMaxWidth().padding(start = spacing20, end = spacing16, top = spacing12, bottom = spacing12),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Dot(if (unsaved > 0) colors.warn else colors.good, size = 8.dp)
@@ -172,7 +176,7 @@ private fun Divider() {
 
 @Composable
 private fun Notice(text: String) {
-    Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxSize().padding(spacing24), contentAlignment = Alignment.Center) {
         Text(text, color = editorColors().dim, fontSize = AppTheme.typography.label.fontSize)
     }
 }

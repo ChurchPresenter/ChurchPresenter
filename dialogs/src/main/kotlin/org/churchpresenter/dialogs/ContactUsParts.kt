@@ -32,6 +32,7 @@ import org.churchpresenter.icons.generated.resources.ic_copy
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.strings.generated.resources.tooltip_copy_link
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing12
 
 /**
  * What the send attempt has to say, if anything.
@@ -104,7 +105,7 @@ internal fun ContactUsActions(
 private fun StatusLine(text: String, color: Color) {
     Text(
         text = text,
-        modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = spacing12),
         style = AppTheme.typography.caption,
         color = color
     )

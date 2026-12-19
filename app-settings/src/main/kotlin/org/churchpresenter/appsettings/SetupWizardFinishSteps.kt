@@ -61,6 +61,12 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 @Composable
 internal fun InfoCard(title: String, body: String) {
@@ -71,8 +77,8 @@ internal fun InfoCard(title: String, body: String) {
             .clip(shape)
             .border(1.dp, AppTheme.colors.outlineVariant, shape)
             .background(AppTheme.colors.surfaceContainer)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(spacing16),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         Text(
             text = title,
@@ -103,7 +109,7 @@ internal fun ReadyStep(
     summary: SetupSummary?,
     onGoToStep: (Int) -> Unit = {},
 ) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing12)) {
         Box(
             modifier = Modifier.size(52.dp).clip(CircleShape).background(AppTheme.colors.success),
             contentAlignment = Alignment.Center,
@@ -164,7 +170,7 @@ internal fun ReadyStep(
         fontWeight = FontWeight.SemiBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing10)) {
         FindAgainCard(
             icon = IconRes.drawable.ic_settings,
             title = stringResource(Res.string.setup_ready_settings),
@@ -198,9 +204,9 @@ private fun SummaryRow(label: String, value: String, satisfied: Boolean = true, 
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 52.dp)
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(horizontal = spacing16, vertical = spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         Box(
             modifier = Modifier
@@ -253,8 +259,8 @@ private fun FindAgainCard(icon: DrawableResource, title: String, where: String, 
             .clip(shape)
             .border(1.dp, AppTheme.colors.outlineVariant, shape)
             .background(AppTheme.colors.surfaceContainer)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(horizontal = spacing12, vertical = spacing12),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         Icon(
             painter = painterResource(icon),
@@ -290,7 +296,7 @@ private fun FindAgainCard(icon: DrawableResource, title: String, where: String, 
 internal fun InstructionStep(number: Int, text: String, content: (@Composable () -> Unit)? = null) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         Box(
             modifier = Modifier
@@ -306,7 +312,7 @@ internal fun InstructionStep(number: Int, text: String, content: (@Composable ()
                 color = AppTheme.colors.primary,
             )
         }
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing08)) {
             Text(
                 text = withoutLeadingNumber(text),
                 style = AppTheme.typography.body,
@@ -345,8 +351,8 @@ internal fun SettingsTabHint(highlightedTab: String) {
             .fillMaxWidth()
             .clip(AppTheme.shapes.control)
             .background(AppTheme.colors.surfaceContainer)
-            .padding(horizontal = 8.dp, vertical = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(horizontal = spacing08, vertical = spacing06),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
         verticalAlignment = Alignment.CenterVertically
     ) {
         tabs.forEach { tab ->
@@ -355,7 +361,7 @@ internal fun SettingsTabHint(highlightedTab: String) {
                 modifier = Modifier
                     .clip(AppTheme.shapes.chip)
                     .background(if (active) AppTheme.colors.primary else Color.Transparent)
-                    .padding(horizontal = 10.dp, vertical = 4.dp)
+                    .padding(horizontal = spacing10, vertical = spacing04)
             ) {
                 Text(
                     text = tab,
@@ -385,7 +391,7 @@ internal fun TipBox(text: String) {
             .fillMaxWidth()
             .clip(AppTheme.shapes.control)
             .background(AppTheme.colors.secondaryContainer)
-            .padding(horizontal = 14.dp, vertical = 10.dp)
+            .padding(horizontal = spacing12, vertical = spacing10)
     ) {
         Text(
             text = text,

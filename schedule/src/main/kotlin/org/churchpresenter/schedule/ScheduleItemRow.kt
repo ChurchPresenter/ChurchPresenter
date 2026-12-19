@@ -70,6 +70,13 @@ import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.RaisedFill
 import androidx.compose.ui.graphics.lerp
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing20
 private const val PALETTE_SIZE = 4
 private const val GRADIENT_MIDPOINT = 0.35f
 
@@ -110,7 +117,7 @@ internal val ACCENT_START = 3.dp
 internal val ACCENT_WIDTH = 3.dp
 
 /** Its inset from the card's top and bottom, keeping it clear of the border's rounded corners. */
-internal val ACCENT_INSET = 4.dp
+internal val ACCENT_INSET = spacing04
 
 internal const val SCHEDULE_ROW_ACTIONS_TAG = "schedule_row_actions"
 
@@ -214,7 +221,7 @@ private fun RowScope.ScheduleRowActionButtons(
             painter = painterResource(IconRes.drawable.ic_edit),
             text = stringResource(Res.string.edit_label),
             onClick = onEditLabel,
-            modifier = Modifier.padding(start = 2.dp),
+            modifier = Modifier.padding(start = spacing02),
             size = actionSize,
             tooltipBelow = removeFirst
         )
@@ -223,7 +230,7 @@ private fun RowScope.ScheduleRowActionButtons(
             painter = painterResource(IconRes.drawable.ic_play),
             text = stringResource(Res.string.tooltip_go_live),
             onClick = onPresent,
-            modifier = Modifier.padding(start = 2.dp),
+            modifier = Modifier.padding(start = spacing02),
             size = actionSize,
             tooltipBelow = removeFirst
         )
@@ -307,15 +314,15 @@ internal fun ScheduleItemRow(
                     .padding(
                         // Where the accent used to stand, plus the gap after it: the bar is drawn
                         // over the card now, and this keeps the drag handle where it always was.
-                        start = ACCENT_START + ACCENT_WIDTH + 5.dp,
-                        end = 6.dp,
+                        start = ACCENT_START + ACCENT_WIDTH + spacing04,
+                        end = spacing06,
 
                         top = if (isSection) SECTION_ROW_PADDING else density.rowPadding(),
                         bottom = if (isSection) SECTION_ROW_PADDING else density.rowPadding()
                     )
                     .heightIn(min = if (isSection) 0.dp else density.rowMinHeight())
                     .height(IntrinsicSize.Min),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 val thumbnail by rememberScheduleThumbnail(item, showThumbnail && !isSection)
@@ -413,12 +420,12 @@ Row(
                 1f to cardBg.copy(alpha = 0.82f)
             )
         )
-        .padding(start = 20.dp)
+        .padding(start = spacing20)
         .finalPassCombinedClickable(
             onClick = { onSelect() },
             onDoubleClick = if (!isSection) { { onPresent() } } else null
         ),
-    horizontalArrangement = Arrangement.spacedBy(1.dp),
+    horizontalArrangement = Arrangement.spacedBy(spacing01),
     verticalAlignment = Alignment.CenterVertically
 ) {
     ScheduleRowActionButtons(
@@ -453,12 +460,12 @@ private fun ScheduleRowLegacyActions(
         modifier = Modifier
             .fillMaxWidth()
             .testTag(SCHEDULE_ROW_LEGACY_ACTIONS_TAG)
-            .padding(start = 12.dp, end = 6.dp, bottom = 2.dp)
+            .padding(start = spacing12, end = spacing06, bottom = spacing02)
             .finalPassCombinedClickable(
                 onClick = { onSelect() },
                 onDoubleClick = if (!isSection) { { onPresent() } } else null
             ),
-        horizontalArrangement = Arrangement.spacedBy(1.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing01),
         verticalAlignment = Alignment.CenterVertically
     ) {
         ScheduleRowActionButtons(

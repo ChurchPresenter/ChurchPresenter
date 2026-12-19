@@ -1,6 +1,10 @@
 package org.churchpresenter.songs
 
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -139,10 +143,10 @@ private fun SimpleSongFields(
         modifier = Modifier
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceContainerLow)
-            .padding(horizontal = 18.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(horizontal = spacing16, vertical = spacing12),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             FieldCard(
                 stringResource(Res.string.song_title),
                 state.title,
@@ -163,7 +167,7 @@ private fun SimpleSongFields(
                 weight = 1f,
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             FieldCard(stringResource(Res.string.author), state.author, { state.author = it }, weight = 2f)
             FieldCard(stringResource(Res.string.ccli_number), state.ccli, { state.ccli = it }, weight = 1f)
         }
@@ -191,9 +195,9 @@ private fun SimpleSongFooter(
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceContainerLow)
             .height(58.dp)
-            .padding(horizontal = 18.dp),
+            .padding(horizontal = spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         GhostButton(shape = AppTheme.shapes.row, onClick = onUseFullEditor) {
             Text(stringResource(Res.string.simple_editor_full_editor))

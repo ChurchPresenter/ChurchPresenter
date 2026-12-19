@@ -53,6 +53,10 @@ import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /** The Background button's slot: the app draws `:profiles`' `SongBackgroundButton` in it. */
 typealias SongBackgroundButtonSlot = @Composable (SongBackgroundButtonState) -> Unit
@@ -297,7 +301,7 @@ private fun EditSongRightPane(
     }
     var pane by remember { mutableStateOf(RightPane.OUTPUT) }
     Column(paneModifier) {
-        PaneTabRow(Modifier.padding(start = 14.dp, top = 9.dp)) {
+        PaneTabRow(Modifier.padding(start = spacing12, top = spacing08)) {
             PaneTab(
                 stringResource(Res.string.song_pane_output),
                 pane == RightPane.OUTPUT,
@@ -371,9 +375,9 @@ private fun EditSongFooter(
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceContainerLow)
             .height(58.dp)
-            .padding(horizontal = 18.dp),
+            .padding(horizontal = spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         if (onUseSimpleEditor != null) {
             StandardButton(

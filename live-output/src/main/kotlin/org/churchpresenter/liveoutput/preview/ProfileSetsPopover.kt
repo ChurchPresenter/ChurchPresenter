@@ -57,6 +57,8 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
 
 /** Test handles for the profile sets menu. */
 internal fun profileSetTag(id: String) = "profile_set_$id"
@@ -99,7 +101,7 @@ private fun ProfileSetsSection(proj: ProjectionSettings, onChange: (ProjectionSe
             stringResource(Res.string.profile_sets_none),
             style = AppTheme.typography.caption,
             color = AppTheme.colors.onSurfaceVariant,
-            modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 6.dp),
+            modifier = Modifier.padding(start = spacing08, end = spacing08, bottom = spacing06),
         )
     }
     proj.profileSets.forEachIndexed { position, set ->
@@ -124,7 +126,7 @@ private fun ProfileSetsSection(proj: ProjectionSettings, onChange: (ProjectionSe
         },
         modifier = Modifier
             .fillMaxWidth()
-            .padding(6.dp)
+            .padding(spacing06)
             .testTag(TAG_SAVE_PROFILE_SET),
         hierarchy = ButtonHierarchy.Secondary,
         intent = ButtonIntent.Neutral,

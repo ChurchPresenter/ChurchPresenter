@@ -7,6 +7,9 @@ import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -93,9 +96,9 @@ internal val ANNOUNCEMENT_MIN_SETTINGS_HEIGHT = 200.dp
 internal val ANNOUNCEMENT_DIVIDER_HEIGHT = 8.dp
 
 /** The split panel's bottom padding and the text card's top padding. */
-internal val ANNOUNCEMENT_SPLIT_PANEL_INSETS = 8.dp
+internal val ANNOUNCEMENT_SPLIT_PANEL_INSETS = spacing08
 private val ANNOUNCEMENT_STEP_KEY_WIDTH = 40.dp
-internal val ANNOUNCEMENT_STEP_GAP = 3.dp
+internal val ANNOUNCEMENT_STEP_GAP = spacing02
 private val ANNOUNCEMENT_WELL_WIDTH = 46.dp
 internal val ANNOUNCEMENT_WELL_HEIGHT = 36.dp
 internal const val ANNOUNCEMENT_HOURS_PER_HALF_DAY = 12
@@ -173,7 +176,7 @@ fun AnnouncementsTab(
                 twoColHeightPx = it.height
                 twoColWidthPx = it.width
             }) {
-                Row(modifier = Modifier.fillMaxSize().padding(start = 4.dp, end = 4.dp, bottom = 4.dp)) {
+                Row(modifier = Modifier.fillMaxSize().padding(start = spacing04, end = spacing04, bottom = spacing04)) {
                     // ── LEFT: text + timer ──────────────
                     AnnouncementsLeftColumn(viewModel)
 
@@ -217,7 +220,7 @@ internal fun TimerModeTrack(
     onSelect: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing04)) {
         modes.chunked(2).forEach { row ->
             SegmentedButton(
                 options = row.map { (mode, label) ->

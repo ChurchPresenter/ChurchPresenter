@@ -46,6 +46,10 @@ import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 @Composable
 fun MediaSettingsTab(
@@ -56,7 +60,7 @@ fun MediaSettingsTab(
         modifier = Modifier
             .fillMaxSize()
             .background(AppTheme.colors.surfaceVariant)
-            .padding(8.dp)
+            .padding(spacing08)
     ) {
     Column(
         modifier = Modifier
@@ -64,8 +68,8 @@ fun MediaSettingsTab(
             .verticalScroll(rememberScrollState())
             .background(AppTheme.colors.surface, AppTheme.shapes.card)
             .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.3f), AppTheme.shapes.card)
-            .padding(horizontal = 16.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+            .padding(horizontal = spacing16, vertical = spacing16),
+        verticalArrangement = Arrangement.spacedBy(spacing12)
     ) {
         SlideshowSection(settings, onSettingsChange)
         TransitionSection(settings, onSettingsChange)
@@ -226,10 +230,10 @@ private fun ColumnScope.TransitionSection(
 
 @Composable
 private fun SectionHeader(text: String) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing08)
         ) {
             Box(
                 modifier = Modifier

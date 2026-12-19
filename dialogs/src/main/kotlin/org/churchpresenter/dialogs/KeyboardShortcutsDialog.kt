@@ -60,6 +60,10 @@ import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.model.ChipColor
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing20
 
 /** Test tag for the reset-everything button, which several tests need to locate. */
 internal const val SHORTCUT_RESET_ALL_TAG = "shortcut_reset_all"
@@ -235,8 +239,8 @@ internal fun KeyboardShortcutsDialogContent(
                                 .fillMaxSize()
                                 .verticalScroll(listScroll)
                                 // Room down the right for the scrollbar, which floats over the list.
-                                .padding(start = 14.dp, end = 20.dp, bottom = 14.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                                .padding(start = spacing12, end = spacing20, bottom = spacing12),
+                            verticalArrangement = Arrangement.spacedBy(spacing04)
                         ) {
                             ShortcutRows(
                                 filter, visible, shortcuts, conflicts, ::editOverrides,
@@ -270,8 +274,10 @@ internal fun KeyboardShortcutsDialogContent(
 @Composable
 private fun SectionHeading(title: String, subtitle: String) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(9.dp),
+        modifier = Modifier.fillMaxWidth().padding(
+            start = spacing12, end = spacing12, top = spacing12, bottom = spacing08,
+        ),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(

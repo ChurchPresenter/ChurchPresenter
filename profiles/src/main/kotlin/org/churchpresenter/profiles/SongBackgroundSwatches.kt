@@ -63,6 +63,10 @@ import java.io.File
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 /** The design's library column: the category row, then the only part of the panel that scrolls. */
 @Composable
@@ -88,9 +92,9 @@ internal fun SongBackgroundLibrary(
 
     Column(modifier = modifier) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = spacing10, vertical = spacing08),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
         ) {
             CategoryPill(stringResource(Res.string.song_background_category_colors),
                 category == SongBackgroundType.COLOR) { category = SongBackgroundType.COLOR }
@@ -117,13 +121,13 @@ internal fun SongBackgroundLibrary(
                 state = gridState,
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(
-                    start = 10.dp,
-                    end = 10.dp + SCROLLBAR_GUTTER,
-                    top = 9.dp,
-                    bottom = 11.dp,
+                    start = spacing10,
+                    end = spacing10 + SCROLLBAR_GUTTER,
+                    top = spacing08,
+                    bottom = spacing10,
                 ),
-                horizontalArrangement = Arrangement.spacedBy(7.dp),
-                verticalArrangement = Arrangement.spacedBy(7.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing06),
+                verticalArrangement = Arrangement.spacedBy(spacing06),
             ) {
                 if (category == SongBackgroundType.COLOR) {
                     items(SONG_BACKGROUND_COLORS) { entry ->
@@ -144,7 +148,7 @@ internal fun SongBackgroundLibrary(
                 }
             }
             VerticalScrollbar(
-                modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(vertical = 4.dp),
+                modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(vertical = spacing04),
                 adapter = rememberScrollbarAdapter(gridState),
             )
         }

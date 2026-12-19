@@ -36,6 +36,7 @@ import org.churchpresenter.theme.ElevationPalette
 import org.churchpresenter.theme.elevationPalette
 import kotlin.math.abs
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing10
 
 private const val DISABLED_ALPHA = 0.5f
 private const val HANDLE_REST_SCALE = 0.85f
@@ -98,7 +99,7 @@ fun SlimSlider(
     Row(
         modifier = modifier.alpha(if (enabled) 1f else DISABLED_ALPHA),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing10)
     ) {
         Box(
             modifier = Modifier

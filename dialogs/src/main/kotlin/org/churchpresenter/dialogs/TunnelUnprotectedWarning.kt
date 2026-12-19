@@ -18,6 +18,7 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.tunnel_unprotected_warning
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 
 /**
  * Whether the server answers a tunnel's visitors with no key: protection off, or on with no key set.
@@ -38,11 +39,11 @@ internal fun TunnelUnprotectedWarning(apiKeyEnabled: Boolean, apiKey: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(bottom = 8.dp)
+            .padding(bottom = spacing08)
             .background(colors.warningContainer, AppTheme.shapes.chip)
-            .padding(8.dp),
+            .padding(spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Icon(
             Icons.Filled.Warning,

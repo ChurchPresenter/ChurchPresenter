@@ -66,6 +66,9 @@ import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.readText
 import kotlin.io.path.writeText
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /**
  * The Macro Builder (`docs/SHOW_CONTROL.md`, Macros): every macro in a list, the one picked with its
@@ -156,9 +159,9 @@ private fun BuilderHeader(model: MacroBuilderModel, fileChooser: FileChooser) {
     val filter = FileNameExtensionFilter(stringResource(Res.string.macros_title), MACRO_EXTENSION, "json")
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
         modifier = Modifier.fillMaxWidth().height(HEADER_HEIGHT)
-            .background(AppTheme.colors.background).padding(horizontal = 16.dp),
+            .background(AppTheme.colors.background).padding(horizontal = spacing16),
     ) {
         Icon(
             Icons.Outlined.Bolt,
@@ -223,9 +226,9 @@ private fun BuilderFooter(
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
         modifier = Modifier.fillMaxWidth().height(FOOTER_HEIGHT)
-            .background(AppTheme.colors.background).padding(horizontal = 16.dp),
+            .background(AppTheme.colors.background).padding(horizontal = spacing16),
     ) {
         // Not built yet: Test run on Preview -- runs on the preview only, the screens untouched.
         Box(Modifier.weight(1f))

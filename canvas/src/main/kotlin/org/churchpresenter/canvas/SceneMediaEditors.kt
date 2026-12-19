@@ -88,6 +88,10 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing16
 
 /** Two full turns of curve either way; past that the line runs into itself. */
 private const val MAX_TEXT_CURVE = 200f
@@ -136,7 +140,7 @@ internal fun ImageProperties(
     )
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing04)
     ) {
         PropertyTextField(strFilePath, source.filePath, Modifier.weight(1f)) { v ->
             onUpdate(source.copy(filePath = v))
@@ -206,7 +210,7 @@ internal fun TextProperties(source: SceneSource.TextSource, onUpdate: (SceneSour
     }
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
         verticalAlignment = Alignment.CenterVertically
     ) {
         FontSettingsDropdown(
@@ -280,7 +284,7 @@ private fun TextContentEditor(source: SceneSource.TextSource, onUpdate: (SceneSo
         text = stringResource(Res.string.canvas_expand_text_field),
         style = AppTheme.typography.captionSmall,
         color = AppTheme.colors.primary,
-        modifier = Modifier.linkClick { showTextDialog = true }.padding(vertical = 2.dp)
+        modifier = Modifier.linkClick { showTextDialog = true }.padding(vertical = spacing02)
     )
     if (showTextDialog) {
         OwnedDialogWindow(
@@ -294,7 +298,7 @@ private fun TextContentEditor(source: SceneSource.TextSource, onUpdate: (SceneSo
                     modifier = Modifier.fillMaxSize(),
                     color = AppTheme.colors.background
                 ) {
-                    Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+                    Column(modifier = Modifier.fillMaxSize().padding(spacing16)) {
                         TextField(
                             value = textValue,
                             onValueChange = {
@@ -397,7 +401,7 @@ internal fun VideoProperties(
     )
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing04)
     ) {
         PropertyTextField(strFilePath, source.filePath, Modifier.weight(1f)) { v ->
             onUpdate(source.copy(filePath = v))
@@ -465,7 +469,7 @@ internal fun BrowserProperties(source: SceneSource.BrowserSource, onUpdate: (Sce
             )
         }
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         PropertyIntField(
             stringResource(Res.string.canvas_render_width),
             source.renderWidth,

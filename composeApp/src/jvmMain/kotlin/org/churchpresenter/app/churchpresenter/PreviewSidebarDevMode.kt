@@ -37,6 +37,9 @@ import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.settings.Macro
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /**
  * The features that are built but not ready for production, together in one outlined box headed
@@ -59,11 +62,11 @@ internal fun DevModeBox(content: @Composable FlowRowScope.() -> Unit) {
                     ),
                 )
             }
-            .padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp)
+            .padding(start = spacing12, end = spacing12, top = spacing10, bottom = spacing12)
             .testTag(DEV_MODE_BOX_TAG),
     ) {
         val wide = maxWidth >= LABELS_MIN_WIDTH
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(spacing10)) {
             Text(
                 stringResource(Res.string.dev_mode_only).uppercase(),
                 fontSize = AppTheme.typography.overline.fontSize,
@@ -73,8 +76,8 @@ internal fun DevModeBox(content: @Composable FlowRowScope.() -> Unit) {
             )
             CompositionLocalProvider(LocalLiveToolLabels provides wide) {
                 FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing10),
+                    verticalArrangement = Arrangement.spacedBy(spacing08),
                     itemVerticalAlignment = Alignment.CenterVertically,
                 ) { content() }
             }

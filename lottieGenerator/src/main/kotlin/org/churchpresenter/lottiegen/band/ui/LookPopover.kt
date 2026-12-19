@@ -50,6 +50,10 @@ import java.io.File
 import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
 import org.churchpresenter.lottiegen.ui.components.LottieGenPickers
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 private const val MAX_BLUR_PX = 60f
 private const val MAX_OFFSET_PERCENT = 100f
@@ -59,7 +63,7 @@ private const val MAX_ROTATION_DEGREES = 180f
 private const val DEFAULT_SCALE_PERCENT = 100
 private val POPOVER_WIDTH = 296.dp
 private val IMAGE_MARK_SIZE = 14.dp
-private val ROW_GAP = 8.dp
+private val ROW_GAP = spacing08
 private val POPOVER_SHAPE = DefaultAppShapes.section
 private const val POPOVER_OFFSET_PX = 34
 
@@ -92,19 +96,23 @@ internal fun LookPopover(
                 .clip(POPOVER_SHAPE)
                 .background(Tokens.CardBg)
                 .border(1.dp, Tokens.CardBorderOpen, POPOVER_SHAPE)
-                .padding(13.dp),
-            verticalArrangement = Arrangement.spacedBy(11.dp),
+                .padding(spacing12),
+            verticalArrangement = Arrangement.spacedBy(spacing10),
         ) {
             Text(roleLabel(role), fontSize = AppTheme.typography.subtitle.fontSize, fontWeight = FontWeight.Bold,
                 color = Tokens.TitleText)
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08),
+            ) {
                 HexAlphaField(
                     Strings.bandLookWash, look.washColor, look.washAlpha,
                     onChange = { c, a -> viewModel.updateLook(role) { it.copy(washColor = c, washAlpha = a) } },
                     modifier = Modifier.weight(1f),
                 )
             }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08),
+            ) {
                 PictureButton(onClick = { viewModel.chooseBandImage(role, pickImage ?: { chooseWith(pickers) }) })
                 Text(
                     image?.name ?: Strings.bandImageNone, fontSize = AppTheme.typography.overline.fontSize,
@@ -151,7 +159,7 @@ private fun PictureTransformSliders(viewModel: BibleLottieGenViewModel, role: Ba
     }
     val isDefault = image.offsetXPercent == 0 && image.offsetYPercent == 0 &&
         image.scalePercent == DEFAULT_SCALE_PERCENT && image.rotationDegrees == 0
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
         Caption(Strings.bandLookPosition, Modifier.weight(1f))
         IconButton(
             icon = Icons.Default.RestartAlt,

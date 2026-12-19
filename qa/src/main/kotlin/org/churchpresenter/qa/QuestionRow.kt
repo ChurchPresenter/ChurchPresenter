@@ -62,6 +62,12 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 
 private const val DISPLAYED_ROW_ALPHA = 0.35f
 private const val QUESTION_MAX_LINES = 3
@@ -119,7 +125,7 @@ internal fun QuestionRow(
             .hoverable(hover)
             // The end stops 6dp short of the list's own 6dp, so the last action button's edge lines up
             // with the History button above it, 12dp from the panel's edge.
-            .padding(start = rowPad(12.dp), end = 6.dp, top = rowPad(8.dp), bottom = rowPad(8.dp))
+            .padding(start = rowPad(spacing12), end = spacing06, top = rowPad(spacing08), bottom = rowPad(spacing08))
     ) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(modifier = Modifier.size(8.dp).clip(AppTheme.shapes.tag).background(statusColor))
@@ -149,7 +155,7 @@ internal fun QuestionRow(
                 SubmitterText(question, Modifier.weight(1f))
             } else {
                 Spacer(Modifier.width(12.dp))
-                EditField(state, Modifier.weight(1f).padding(end = 8.dp))
+                EditField(state, Modifier.weight(1f).padding(end = spacing08))
             }
 
             if (!isHistory) {
@@ -167,14 +173,14 @@ internal fun QuestionRow(
 @Composable
 private fun VoteBadges(question: Question) {
     if (question.upvotes <= 0 && question.downvotes <= 0) return
-    Row(modifier = Modifier.padding(end = 6.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+    Row(modifier = Modifier.padding(end = spacing06), horizontalArrangement = Arrangement.spacedBy(spacing02)) {
         if (question.upvotes > 0) {
             Panel(shape = AppTheme.shapes.tag, color = AppTheme.colors.secondaryContainer) {
                 Text(
                     text = "▲ ${question.upvotes}",
                     style = AppTheme.typography.captionSmall,
                     color = AppTheme.colors.onSecondaryContainer,
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
+                    modifier = Modifier.padding(horizontal = spacing04, vertical = spacing01)
                 )
             }
         }
@@ -184,7 +190,7 @@ private fun VoteBadges(question: Question) {
                     text = "▼ ${question.downvotes}",
                     style = AppTheme.typography.captionSmall,
                     color = AppTheme.colors.onErrorContainer,
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
+                    modifier = Modifier.padding(horizontal = spacing04, vertical = spacing01)
                 )
             }
         }
@@ -203,7 +209,7 @@ private fun StatusLabel(status: QuestionStatus, color: Color) {
         text = label,
         style = AppTheme.typography.captionSmall,
         color = color,
-        modifier = Modifier.padding(end = 8.dp)
+        modifier = Modifier.padding(end = spacing08)
     )
 }
 
@@ -219,7 +225,7 @@ private fun SubmitterText(question: Question, modifier: Modifier) {
         ),
         modifier = modifier
     ) {
-        ExpandableQuestionText(question, Modifier.fillMaxWidth().padding(horizontal = 4.dp))
+        ExpandableQuestionText(question, Modifier.fillMaxWidth().padding(horizontal = spacing04))
     }
 }
 
@@ -263,7 +269,7 @@ private fun SubmitterTooltip(question: Question) {
         shape = AppTheme.shapes.xs,
         tonalElevation = 4.dp
     ) {
-        Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
+        Column(modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04)) {
             if (question.submitterName.isNotBlank()) {
                 Text(
                     text = question.submitterName,

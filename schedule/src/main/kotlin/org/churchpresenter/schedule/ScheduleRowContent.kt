@@ -34,7 +34,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.pause_duration_ms
 import org.churchpresenter.strings.generated.resources.schedule_ahead_of_plan
@@ -43,6 +42,10 @@ import org.churchpresenter.strings.generated.resources.schedule_on_plan
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 /**
  * What a schedule row *says* — the four lines `ScheduleItemContent` stacks.
  *
@@ -64,7 +67,7 @@ internal fun ScheduleRowTitleLine(
     // Provided around the live row only -- see LocalLiveDrift.
     val drift = LocalLiveDrift.current
 
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
         if (item is ScheduleItem.SongItem && item.songNumber > 0) {
             Text(
                 text = item.songNumber.toString(),
@@ -154,7 +157,7 @@ private fun PlanDriftBadge(drift: PlanDrift) {
         modifier = Modifier
             .clip(AppTheme.shapes.tag)
             .background(tone.copy(alpha = DRIFT_TINT))
-            .padding(horizontal = 5.dp, vertical = 1.dp),
+            .padding(horizontal = spacing04, vertical = spacing01),
     )
 }
 
@@ -319,15 +322,15 @@ internal fun ScheduleRowKindChips(item: ScheduleItem, density: ScheduleDensity) 
             else -> null
         }
         Row(
-            modifier = Modifier.padding(top = 3.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.padding(top = spacing02),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
             verticalAlignment = Alignment.CenterVertically
         ) {
             val (chipBg, chipFg) = scheduleChipColors(scheduleItemPaletteIndex(item))
             Box(
                 modifier = Modifier
                     .background(chipBg, AppTheme.shapes.tag)
-                    .padding(horizontal = 6.dp, vertical = 1.dp)
+                    .padding(horizontal = spacing06, vertical = spacing01)
             ) {
                 Text(
                     text = stringResource(scheduleItemKindLabel(item)).uppercase(),

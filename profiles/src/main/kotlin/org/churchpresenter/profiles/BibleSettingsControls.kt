@@ -7,8 +7,8 @@ import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
 
 /**
  * A control under its own small caption, which is how every cell of the typography grid is built.
@@ -28,7 +28,7 @@ internal fun ControlColumn(
     labelInsideControl: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(spacing04)) {
         if (!labelInsideControl) {
             Text(
                 text = label.removeSuffix(":"),

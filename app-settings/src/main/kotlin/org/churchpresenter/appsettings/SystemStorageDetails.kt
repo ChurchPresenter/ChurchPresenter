@@ -60,6 +60,11 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing16
 
 /**
  * The Bibles in the chosen folder, or null while the scan is still running.
@@ -128,7 +133,7 @@ private fun StorageDetail(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = STORAGE_DETAIL_INDENT, end = 16.dp, bottom = 11.dp),
+            .padding(start = STORAGE_DETAIL_INDENT, end = spacing16, bottom = spacing10),
     ) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(STORAGE_ROW_GAP)) {
             Box(
@@ -136,7 +141,7 @@ private fun StorageDetail(
                 modifier = Modifier.weight(1f).heightIn(min = DETAIL_ACTION_HEIGHT),
                 contentAlignment = Alignment.CenterStart,
             ) { contents() }
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) { action() }
+            Column(verticalArrangement = Arrangement.spacedBy(spacing04)) { action() }
         }
         below()
     }
@@ -263,7 +268,7 @@ internal fun SongsStorageDetail(directory: String, scan: SongScan) {
     StorageDetail(
         action = {
             Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 DetailAction(
@@ -304,8 +309,8 @@ private fun UnsupportedSongFiles(directory: String, files: List<String>) {
     var expanded by remember(directory) { mutableStateOf(false) }
     val shown = if (expanded) files else files.take(UNSUPPORTED_SHOWN)
     Column(
-        modifier = Modifier.padding(top = 7.dp),
-        verticalArrangement = Arrangement.spacedBy(5.dp),
+        modifier = Modifier.padding(top = spacing06),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         shown.forEach { UnsupportedSongFileRow(directory, it) }
         if (files.size > UNSUPPORTED_SHOWN) {
@@ -332,8 +337,8 @@ private fun UnsupportedSongFileRow(directory: String, fileName: String) {
             .fillMaxWidth()
             .clip(AppTheme.shapes.tile)
             .background(AppTheme.colors.warningContainer)
-            .padding(horizontal = 9.dp, vertical = 5.dp),
-        horizontalArrangement = Arrangement.spacedBy(9.dp),
+            .padding(horizontal = spacing08, vertical = spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(

@@ -72,6 +72,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.draw.clip
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 // The frame around the table: the header and its filters, the selection bar, the footer.
 
@@ -80,9 +85,9 @@ internal fun LibraryHeader(state: SongLibraryState, io: CoroutineDispatcher, onN
     val scheme = AppTheme.colors
     Column {
         Row(
-            Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 12.dp),
+            Modifier.fillMaxWidth().padding(start = spacing16, end = spacing16, top = spacing12, bottom = spacing12),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing10),
         ) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(Res.string.window_title), style = LibraryType.title, color = scheme.onSurface)
@@ -128,9 +133,9 @@ internal fun BulkBar(state: SongLibraryState, onBatchEdit: () -> Unit, onDelete:
         Row(
             Modifier.fillMaxWidth()
                 .background(scheme.primary.copy(alpha = ACCENT_SURFACE_ALPHA))
-                .padding(horizontal = 18.dp, vertical = 8.dp),
+                .padding(horizontal = spacing16, vertical = spacing08),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing10),
         ) {
             Text(
                 stringResource(Res.string.selected_count, state.selected.size),
@@ -167,9 +172,9 @@ internal fun LibraryFooter(state: SongLibraryState, io: CoroutineDispatcher, onC
     Column {
         Hairline()
         Row(
-            Modifier.fillMaxWidth().height(52.dp).background(scheme.surfaceContainer).padding(horizontal = 18.dp),
+            Modifier.fillMaxWidth().height(52.dp).background(scheme.surfaceContainer).padding(horizontal = spacing16),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing12),
         ) {
             Text(
                 stringResource(Res.string.song_count, state.songs.size),
@@ -179,7 +184,7 @@ internal fun LibraryFooter(state: SongLibraryState, io: CoroutineDispatcher, onC
             if (state.isDirty) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(7.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing06),
                 ) {
                     Box(Modifier.size(6.dp).clip(CircleShape).background(AppTheme.colors.warning))
                     Text(

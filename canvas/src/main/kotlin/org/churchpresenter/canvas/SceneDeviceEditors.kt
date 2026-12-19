@@ -16,7 +16,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.background_camera_option
@@ -58,6 +57,7 @@ import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.sharedui.composables.mode
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
 
 private const val MIN_CAPTURE_INTERVAL_MS = 33f
 private const val MAX_CAPTURE_INTERVAL_MS = 1000f
@@ -105,7 +105,7 @@ internal fun NdiProperties(
             text = stringResource(Res.string.canvas_ndi_runtime_missing),
             color = AppTheme.colors.error,
             fontSize = AppTheme.typography.caption.fontSize,
-            modifier = Modifier.padding(vertical = 4.dp)
+            modifier = Modifier.padding(vertical = spacing04)
         )
         return
     }
@@ -146,7 +146,7 @@ internal fun NdiProperties(
                    else stringResource(Res.string.canvas_ndi_searching),
             color = AppTheme.colors.onSurfaceVariant,
             fontSize = AppTheme.typography.caption.fontSize,
-            modifier = Modifier.padding(vertical = 4.dp)
+            modifier = Modifier.padding(vertical = spacing04)
         )
     } else {
         Dropdown(
@@ -267,7 +267,7 @@ internal fun CameraProperties(
                 text = stringResource(Res.string.canvas_camera_is_screen_capture),
                 color = AppTheme.colors.error,
                 fontSize = AppTheme.typography.caption.fontSize,
-                modifier = Modifier.padding(vertical = 4.dp)
+                modifier = Modifier.padding(vertical = spacing04)
             )
         }
 
@@ -311,7 +311,7 @@ private fun DeckLinkInputSettings(
             text = stringResource(Res.string.canvas_decklink_io_warning),
             color = AppTheme.colors.error,
             fontSize = AppTheme.typography.caption.fontSize,
-            modifier = Modifier.padding(vertical = 4.dp)
+            modifier = Modifier.padding(vertical = spacing04)
         )
     }
 
@@ -466,7 +466,7 @@ internal fun ScreenCaptureProperties(
             )
         }
     } else {
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
             PropertyIntField(
                 stringResource(Res.string.canvas_capture_x),
                 source.captureX,
@@ -480,7 +480,7 @@ internal fun ScreenCaptureProperties(
                 Modifier.weight(1f),
             ) { onUpdate(source.copy(captureY = it)) }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
             PropertyIntField(
                 stringResource(Res.string.canvas_capture_width),
                 source.captureWidth,

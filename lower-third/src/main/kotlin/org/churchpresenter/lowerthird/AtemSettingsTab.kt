@@ -88,6 +88,8 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.LabeledSwitch
 import java.io.IOException
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 
 private val PORT_RANGE = NumberRange(1.0, 65535.0)
 private val RENDER_SIZE_RANGE = NumberRange(1.0, 7680.0)
@@ -109,21 +111,21 @@ fun AtemSettingsTab(
         modifier = Modifier
             .fillMaxSize()
             .background(AppTheme.colors.surfaceVariant)
-            .padding(12.dp)
+            .padding(spacing12)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
                 .padding(end = SettingsScrollbarGutter),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(spacing12)
         ) {
             AtemConnectionCard(atem, update)
 
             // ── Lower Third Uploads + Background Uploads, side by side ──────
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(spacing12)
             ) {
                 AtemLowerThirdUploadsCard(atem, update, Modifier.weight(1f))
                 AtemBackgroundUploadsCard(atem, update, Modifier.weight(1f))
@@ -150,7 +152,7 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
 
         SettingRow(label = Res.string.atem_host) {
             Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
                 modifier = Modifier.widthIn(max = 350.dp)
             ) {
                 TextField(
@@ -178,7 +180,7 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
         Spacer(Modifier.height(6.dp))
         Row(
             modifier = Modifier.widthIn(max = 350.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing08)
         ) {
             AtemNumberField(
                 atem.renderWidth, stringResource(Res.string.atem_render_width), RENDER_SIZE_RANGE,
@@ -244,7 +246,7 @@ private fun AtemTestConnectionRow(host: String, port: Int, onDetected: (AtemStat
     val scope = rememberCoroutineScope()
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing12)
     ) {
         StandardButton(
             text = if (isTesting) {
@@ -327,7 +329,7 @@ private fun AtemLowerThirdUploadsCard(
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing08)
         ) {
             AtemSlotField(
                 stringResource(Res.string.atem_default_still_slot),
@@ -411,7 +413,7 @@ private fun AtemKeyFields(atem: AtemSettings, update: (AtemSettings.() -> AtemSe
     val keyersOnMe = atem.detectedKeyersPerMe.getOrNull(atem.keyMixEffect) ?: 0
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         if (atem.useDownstreamKey) {
             AtemSlotField(
@@ -515,7 +517,7 @@ private fun AtemBackgroundUploadsCard(
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing08)
         ) {
             AtemSlotField(
                 stringResource(Res.string.atem_background_slot_1),

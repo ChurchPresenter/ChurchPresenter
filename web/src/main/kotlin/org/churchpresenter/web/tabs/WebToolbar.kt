@@ -57,6 +57,9 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.searchBarCard
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.chip.InputChip
 import org.churchpresenter.hosanna.composables.chip.Tag
@@ -78,7 +81,7 @@ import org.churchpresenter.sharedui.utils.label
 internal fun WebTabScope.WebToolbarCard() {
     Column(
         modifier = Modifier.fillMaxWidth().searchBarCard(),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         WebToolbar()
 
@@ -122,7 +125,7 @@ private fun WebTabScope.WebToolbar() {
             // Everything on one line
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing06),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 NavButtons()
@@ -131,10 +134,10 @@ private fun WebTabScope.WebToolbar() {
             }
         } else {
             // Two rows: nav + actions on top, URL bar below
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing06),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     NavButtons()
@@ -143,7 +146,7 @@ private fun WebTabScope.WebToolbar() {
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing04),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     urlBar()
@@ -233,8 +236,8 @@ private fun WebTabScope.WebBookmarksBar() {
                 AppTheme.colors.surfaceVariant.copy(alpha = 0.3f),
                 AppTheme.shapes.tag,
             )
-            .padding(horizontal = 4.dp, vertical = 2.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(horizontal = spacing04, vertical = spacing02),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
         verticalAlignment = Alignment.CenterVertically
     ) {
         bookmarks.forEach { bookmark ->
@@ -261,7 +264,7 @@ private const val BOOKMARK_LABEL_MAX = 28
 private fun WebTabScope.WebLiveBadgeRow() {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         Tag(text = stringResource(Res.string.web_live_badge), color = ChipColor.Live)
         Text(
@@ -287,7 +290,7 @@ private fun WebTabScope.WebLiveBadgeRow() {
 private fun WebTabScope.WebTypeToPage() {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing06)
     ) {
         TextField(
             value = typeBuffer,

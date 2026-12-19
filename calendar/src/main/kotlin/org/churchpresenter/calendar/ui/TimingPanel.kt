@@ -57,6 +57,8 @@ import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 /** The start chips, in minutes before the service; `0` is on time. */
 private val START_OFFSETS = listOf(60, 45, 30, 20, 15, 10, 5, 0)
@@ -98,7 +100,7 @@ fun TimingPanel(
     val start = parseStoredTime(serviceStartTime)
     val pickedStart = draft.startTime()
     Column(
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
         modifier = modifier
             .fillMaxWidth()
             .alpha(if (enabled) 1f else DISABLED_ALPHA)
@@ -119,7 +121,7 @@ private fun StartRows(
     use24Hour: Boolean,
     onChange: (TimingDraft) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         TimingRow(label = stringResource(Res.string.calendar_timing_starts)) {
             TimingChip(
                 label = stringResource(Res.string.calendar_timing_cued),
@@ -190,7 +192,7 @@ private fun StartRows(
 
 @Composable
 private fun RunRows(draft: TimingDraft, measuredSeconds: Int?, onChange: (TimingDraft) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         TimingRow(label = stringResource(Res.string.calendar_timing_runs)) {
             TimingChip(
                 label = stringResource(Res.string.calendar_timing_own),
@@ -227,7 +229,7 @@ private fun RunRows(draft: TimingDraft, measuredSeconds: Int?, onChange: (Timing
 
 @Composable
 private fun RepeatRows(draft: TimingDraft, onChange: (TimingDraft) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         TimingRow(label = stringResource(Res.string.calendar_timing_repeats)) {
             REPEAT_CHOICES.forEach { count ->
                 TimingChip(
@@ -268,7 +270,7 @@ private fun RepeatRows(draft: TimingDraft, onChange: (TimingDraft) -> Unit) {
 
 @Composable
 private fun EndRow(draft: TimingDraft, onChange: (TimingDraft) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         TimingRow(label = stringResource(Res.string.calendar_timing_at_end), fields = false) {
             listOf(RowEnd.HOLD, RowEnd.NEXT, RowEnd.BLANK).forEach { end ->
                 TimingChip(
@@ -330,8 +332,8 @@ private fun TimingRow(label: String, fields: Boolean = true, chips: @Composable 
         }
         // Chips and fields are different heights; each line centers them on one another.
         FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
-            verticalArrangement = Arrangement.spacedBy(5.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
+            verticalArrangement = Arrangement.spacedBy(spacing04),
             itemVerticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.weight(1f),
         ) {
@@ -343,7 +345,7 @@ private fun TimingRow(label: String, fields: Boolean = true, chips: @Composable 
 /** `or [ 9:45 AM ]` at the end of a chip row: the typed alternative to the chips. */
 @Composable
 private fun OrField(value: String, placeholder: String, onValueChange: (String) -> Unit, errorBorder: Boolean) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04)) {
         Text(
             text = stringResource(Res.string.calendar_timing_or),
             style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),

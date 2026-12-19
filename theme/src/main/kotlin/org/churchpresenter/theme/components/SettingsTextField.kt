@@ -1,6 +1,9 @@
 package org.churchpresenter.theme.components
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -145,7 +148,7 @@ private fun SettingsTextFieldBody(
                 LocalContentColor provides if (isError) MaterialTheme.colorScheme.error
                                           else MaterialTheme.colorScheme.onSurfaceVariant
             ) {
-                Box(modifier = Modifier.padding(start = 4.dp, top = 3.dp)) {
+                Box(modifier = Modifier.padding(start = spacing04, top = spacing02)) {
                     supportingText()
                 }
             }
@@ -202,7 +205,7 @@ private fun LabelledField(
             .then(if (o.singleLine) Modifier.height(42.dp) else Modifier.heightIn(min = 42.dp))
             .sunken(FieldShape, chrome.palette, chrome.containerColor, chrome.borderColor)
             .hoverTint(FieldShape)
-            .padding(horizontal = 9.dp, vertical = 4.dp)
+            .padding(horizontal = spacing08, vertical = spacing04)
     ) {
         Text(
             text = label.uppercase(),
@@ -227,7 +230,7 @@ private fun LabelledField(
                 }
             }
             if (o.trailingIcon != null) {
-                Box(modifier = Modifier.padding(start = 4.dp)) { o.trailingIcon.invoke() }
+                Box(modifier = Modifier.padding(start = spacing04)) { o.trailingIcon.invoke() }
             }
         }
     }
@@ -238,14 +241,14 @@ private fun LabelledField(
 private fun PlainField(value: FieldValue, chrome: FieldChrome, o: FieldOptions) {
     val modifier = Modifier
         .fillMaxWidth()
-        .then(if (o.singleLine) Modifier.height(28.dp) else Modifier.padding(vertical = 5.dp))
+        .then(if (o.singleLine) Modifier.height(28.dp) else Modifier.padding(vertical = spacing04))
         .sunken(FieldShape, chrome.palette, chrome.containerColor, chrome.borderColor)
         .hoverTint(FieldShape)
     FieldText(value, modifier, chrome, o, minLines = 1) { innerTextField ->
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 9.dp),
+                .padding(horizontal = spacing08),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
@@ -253,7 +256,7 @@ private fun PlainField(value: FieldValue, chrome: FieldChrome, o: FieldOptions) 
                 innerTextField()
             }
             if (o.trailingIcon != null) {
-                Box(modifier = Modifier.padding(start = 4.dp)) { o.trailingIcon.invoke() }
+                Box(modifier = Modifier.padding(start = spacing04)) { o.trailingIcon.invoke() }
             }
         }
     }

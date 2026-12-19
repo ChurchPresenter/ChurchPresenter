@@ -68,6 +68,13 @@ import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
 import org.churchpresenter.songchords.SecondVoice
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /**
  * A section of the song as the preview draws it: a label, and its lines already split into runs.
@@ -253,17 +260,17 @@ fun SongChordPreview(
                 modifier = Modifier
                     .fillMaxWidth()
                     .verticalScroll(songScroll)
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                    .padding(horizontal = spacing16, vertical = spacing12),
                 // Without chord rows there is nothing to leave room for, so the whole chart closes up
                 // and reads as a plain lyric sheet.
-                verticalArrangement = Arrangement.spacedBy(if (showChords) 18.dp else 10.dp),
+                verticalArrangement = Arrangement.spacedBy(if (showChords) spacing16 else spacing10),
             ) {
                 sections.forEach { section ->
-                    Column(verticalArrangement = Arrangement.spacedBy(if (showChords) 5.dp else 2.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(if (showChords) spacing04 else spacing02)) {
                         if (section.label.isNotBlank()) {
                             SectionLabelRow(
                                 section.label,
-                                modifier = Modifier.padding(bottom = 3.dp),
+                                modifier = Modifier.padding(bottom = spacing02),
                                 slideIndex = section.slideIndex,
                                 slideCount = section.slideCount,
                             )
@@ -282,12 +289,12 @@ fun SongChordPreview(
                 modifier = Modifier
                     .fillMaxWidth()
                     .guideTarget(GuideTargets.SONG_CHORD_PALETTE)
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(7.dp),
+                    .padding(horizontal = spacing16, vertical = spacing10),
+                verticalArrangement = Arrangement.spacedBy(spacing06),
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing08),
                 ) {
                     Stepper(
                         label = stringResource(Res.string.song_chords_in),
@@ -310,8 +317,8 @@ fun SongChordPreview(
                     )
                 }
                 FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
-                    verticalArrangement = Arrangement.spacedBy(5.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing04),
+                    verticalArrangement = Arrangement.spacedBy(spacing04),
                 ) {
                     val insertLabel = stringResource(Res.string.song_insert_chord)
                     palette.forEach { chord ->
@@ -336,9 +343,9 @@ private fun PreviewHeader(
     onTransposeReset: () -> Unit,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing10),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         ZoneLabel(stringResource(Res.string.preview), modifier = Modifier.weight(1f))
         if (!showChords) return@Row
@@ -353,7 +360,7 @@ private fun PreviewHeader(
                 modifier = Modifier
                     .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.tile)
                     .linkClick(onClick = onTransposeReset)
-                    .padding(horizontal = 10.dp, vertical = 5.dp),
+                    .padding(horizontal = spacing10, vertical = spacing04),
             )
         }
         Stepper(
@@ -378,11 +385,11 @@ private fun Stepper(label: String, value: String?, down: StepAction, up: StepAct
     val accent = AppTheme.colors.primary
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
         modifier = Modifier
             .background(accent.copy(alpha = 0.10f), AppTheme.shapes.control)
             .border(1.dp, accent.copy(alpha = 0.35f), AppTheme.shapes.control)
-            .padding(start = 10.dp, end = 4.dp, top = 3.dp, bottom = 3.dp),
+            .padding(start = spacing10, end = spacing04, top = spacing02, bottom = spacing02),
     ) {
         ZoneLabel(label, color = accent.copy(alpha = 0.85f))
         if (value != null) {
@@ -415,7 +422,7 @@ internal fun TooltipWrapper(tooltip: String, content: @Composable () -> Unit) {
                     text = tooltip,
                     style = AppTheme.typography.captionSmall,
                     color = AppTheme.colors.inverseOnSurface,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                    modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04),
                 )
             }
         },

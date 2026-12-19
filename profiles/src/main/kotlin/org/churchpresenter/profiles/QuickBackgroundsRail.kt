@@ -60,6 +60,13 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /**
  * The backgrounds the preview panel's quick tray keeps one click away, under the preview because
@@ -90,12 +97,12 @@ internal fun QuickBackgroundsRail(
         modifier = Modifier
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceContainer)
-            .padding(horizontal = 13.dp, vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+            .padding(horizontal = spacing12, vertical = spacing10),
+        verticalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing08)
         ) {
             PanelCaption(stringResource(Res.string.quick_backgrounds))
             Text(
@@ -106,7 +113,7 @@ internal fun QuickBackgroundsRail(
                 modifier = Modifier
                     .clip(AppTheme.shapes.swatch)
                     .background(AppTheme.colors.surfaceContainerHigh)
-                    .padding(horizontal = 6.dp, vertical = 1.dp)
+                    .padding(horizontal = spacing06, vertical = spacing01)
             )
         }
         Text(
@@ -236,7 +243,7 @@ private fun QuickBackgroundStripTile(
     Box(modifier = modifier) {
         Column(
             modifier = Modifier.width(QUICK_STRIP_TILE_WIDTH),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            verticalArrangement = Arrangement.spacedBy(spacing04)
         ) {
             Box(
                 modifier = Modifier
@@ -255,12 +262,12 @@ private fun QuickBackgroundStripTile(
                     )
             ) {
                 SongBackgroundFill(shown.background, Modifier.fillMaxSize(), stills = true)
-                SlotChip(slot, Modifier.align(Alignment.TopStart).padding(3.dp))
-                SongBackgroundVideoBadge(shown.background, Modifier.align(Alignment.BottomEnd).padding(3.dp))
+                SlotChip(slot, Modifier.align(Alignment.TopStart).padding(spacing02))
+                SongBackgroundVideoBadge(shown.background, Modifier.align(Alignment.BottomEnd).padding(spacing02))
                 Box(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .padding(3.dp)
+                        .padding(spacing02)
                         .size(15.dp)
                         .clip(CircleShape)
                         .background(AppTheme.colors.projector.copy(alpha = QUICK_SCRIM_ALPHA))
@@ -325,7 +332,7 @@ private fun QuickBackgroundStripTile(
 @Composable
 private fun QuickBackgroundPanelFooter(onCancel: () -> Unit, onConfirm: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing08),
         horizontalArrangement = Arrangement.End,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -345,7 +352,7 @@ private fun QuickBackgroundPanelFooter(onCancel: () -> Unit, onConfirm: () -> Un
 private fun QuickBackgroundAddTile(tileAspect: Float, onClick: () -> Unit) {
     Column(
         modifier = Modifier.width(QUICK_STRIP_TILE_WIDTH),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        verticalArrangement = Arrangement.spacedBy(spacing04)
     ) {
         Box(
             modifier = Modifier
@@ -382,7 +389,7 @@ private fun SlotChip(slot: Int, modifier: Modifier = Modifier) {
         modifier = modifier
             .clip(AppTheme.shapes.badge)
             .background(AppTheme.colors.projector.copy(alpha = QUICK_SCRIM_ALPHA))
-            .padding(horizontal = 4.dp, vertical = 1.dp)
+            .padding(horizontal = spacing04, vertical = spacing01)
     ) {
         Text(text = slot.toString(), fontSize = AppTheme.typography.micro.fontSize, fontWeight = FontWeight.Bold,
             color = AppTheme.colors.shine)
@@ -420,6 +427,6 @@ internal const val QUICK_BACKGROUND_ADD_TAG = "quick_background_add"
 
 private val QUICK_STRIP_TILE_WIDTH = 92.dp
 
-private val QUICK_STRIP_GAP = 8.dp
+private val QUICK_STRIP_GAP = spacing08
 
 private const val QUICK_SCRIM_ALPHA = 0.45f

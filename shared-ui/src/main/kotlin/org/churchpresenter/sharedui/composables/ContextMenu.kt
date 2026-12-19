@@ -38,6 +38,11 @@ import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.sharedui.utils.label
 import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 private val ContextMenuWidth = 264.dp
 private val ContextMenuMaxHeight = 640.dp
@@ -79,7 +84,7 @@ fun ContextMenu(
         if (header != null) {
             header()
             HorizontalDivider(
-                modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 5.dp),
+                modifier = Modifier.padding(start = spacing04, end = spacing04, bottom = spacing04),
                 color = AppTheme.colors.outlineVariant,
             )
         }
@@ -91,8 +96,10 @@ fun ContextMenu(
 fun ContextMenuHeader(badge: String, title: String, subtitle: String, accent: Color) {
     Row(
         // Starts where the items' icon boxes do (their 6dp), so the badge sits in line with them.
-        modifier = Modifier.fillMaxWidth().padding(start = 6.dp, end = 10.dp, top = 2.dp, bottom = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = Modifier.fillMaxWidth().padding(
+            start = spacing06, end = spacing10, top = spacing02, bottom = spacing10,
+        ),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // No badge, no box: a song without a number shows only its title.
@@ -157,8 +164,8 @@ fun ContextMenuItem(
             .background(if (hovered) hoverColor else Color.Transparent)
             .hoverable(interaction)
             .menuItemClick(interactionSource = interaction, wash = false, onClick = onClick)
-            .padding(start = 6.dp, end = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(11.dp),
+            .padding(start = spacing06, end = spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
@@ -191,7 +198,7 @@ fun ContextMenuItem(
 @Composable
 fun ContextMenuDivider() {
     HorizontalDivider(
-        modifier = Modifier.padding(horizontal = 4.dp, vertical = 5.dp),
+        modifier = Modifier.padding(horizontal = spacing04, vertical = spacing04),
         color = AppTheme.colors.outlineVariant,
     )
 }

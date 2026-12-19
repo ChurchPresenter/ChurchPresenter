@@ -1,6 +1,7 @@
 package org.churchpresenter.sharedui.composables
 
 import org.churchpresenter.hosanna.composables.interaction.tabClick
+import org.churchpresenter.theme.spacing04
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
@@ -106,7 +107,7 @@ fun TextStyleButtons(
 ) {
     Row(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
         verticalAlignment = Alignment.CenterVertically
     ) {
         TextStyleToggleButton(

@@ -40,6 +40,16 @@ import org.churchpresenter.hosanna.composables.selection.Checkbox
 import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing00
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing24
+import org.churchpresenter.theme.spacing28
 
 /** The groups the scan found, each expandable to its songs. */
 @Composable
@@ -54,9 +64,9 @@ internal fun DuplicateFinderState.DuplicateResultsPanel(modifier: Modifier) {
         } else {
             Column {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = spacing08, vertical = spacing04),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(spacing08)
                 ) {
                     Text(
                         Strings.showingGroups(filteredGroups.size, duplicateGroups.size),
@@ -89,8 +99,10 @@ internal fun DuplicateFinderState.DuplicateResultsPanel(modifier: Modifier) {
                 Box(modifier = Modifier.weight(1f)) {
                     LazyColumn(
                         state = listState,
-                        modifier = Modifier.fillMaxSize().padding(start = 8.dp, top = 0.dp, bottom = 8.dp, end = 16.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        modifier = Modifier.fillMaxSize().padding(
+                            start = spacing08, top = spacing00, bottom = spacing08, end = spacing16,
+                        ),
+                        verticalArrangement = Arrangement.spacedBy(spacing08)
                     ) {
                         if (deleteLog.isNotEmpty()) {
                             items(deleteLog.size, key = { "log_$it" }) { idx -> LogLine(deleteLog[idx]) }
@@ -130,7 +142,7 @@ private fun DuplicateFinderState.DuplicateGroupHeader(groupIdx: Int, group: Dupl
         }
     ) {
         Row(
-            modifier = Modifier.padding(12.dp).fillMaxWidth(),
+            modifier = Modifier.padding(spacing12).fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
@@ -169,7 +181,7 @@ private fun DuplicateFinderState.DuplicateSongCard(group: DuplicateGroup, songId
     val isKept = keepFolder != null && keepPath?.let { canonPath.startsWith(it) } == true
     Panel(
         shape = AppTheme.shapes.l,
-        modifier = Modifier.fillMaxWidth().padding(start = 28.dp).rowClick {
+        modifier = Modifier.fillMaxWidth().padding(start = spacing28).rowClick {
             markedForDelete = if (isMarked) markedForDelete - canonPath
                 else markedForDelete + canonPath
         },
@@ -179,7 +191,7 @@ private fun DuplicateFinderState.DuplicateSongCard(group: DuplicateGroup, songId
                 else -> AppTheme.colors.surface
             }
     ) {
-        Column(modifier = Modifier.padding(10.dp)) {
+        Column(modifier = Modifier.padding(spacing10)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(
                     checked = isMarked,
@@ -206,7 +218,7 @@ private fun DuplicateFinderState.DuplicateSongCard(group: DuplicateGroup, songId
                 Strings.titlePrefix(song.title) + if (simPercent.isNotEmpty()) " \u2022 $simPercent" else "",
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
-                modifier = Modifier.padding(start = 26.dp, top = 2.dp)
+                modifier = Modifier.padding(start = spacing24, top = spacing02)
             )
             // Show sections and missing verses
             if (song.sections.isNotEmpty()) {
@@ -216,14 +228,14 @@ private fun DuplicateFinderState.DuplicateSongCard(group: DuplicateGroup, songId
                     Strings.sectionsPrefix(song.sections.joinToString(", ")),
                     style = AppTheme.typography.caption,
                     color = AppTheme.colors.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 26.dp, top = 2.dp)
+                    modifier = Modifier.padding(start = spacing24, top = spacing02)
                 )
                 if (missing.isNotEmpty()) {
                     Text(
                         Strings.missingPrefix(missing.joinToString(", ")),
                         style = AppTheme.typography.caption,
                         color = AppTheme.colors.error,
-                        modifier = Modifier.padding(start = 26.dp, top = 1.dp)
+                        modifier = Modifier.padding(start = spacing24, top = spacing01)
                     )
                 }
             }
@@ -231,7 +243,7 @@ private fun DuplicateFinderState.DuplicateSongCard(group: DuplicateGroup, songId
                 song.file.absolutePath,
                 style = AppTheme.typography.caption.copy(fontFamily = AppTheme.typography.code.fontFamily),
                 color = AppTheme.colors.onSurfaceVariant,
-                modifier = Modifier.padding(start = 26.dp, top = 2.dp)
+                modifier = Modifier.padding(start = spacing24, top = spacing02)
             )
         }
     }

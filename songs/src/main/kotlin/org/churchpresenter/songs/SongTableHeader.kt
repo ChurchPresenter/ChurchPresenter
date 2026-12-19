@@ -60,6 +60,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.ScrollState
 import org.churchpresenter.sharedui.composables.DragHandle
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
 
 /**
  * The column header row: sortable, resizable and reorderable cells that scroll with the list, the
@@ -108,7 +111,7 @@ internal fun SongListScope.SongTableHeader(
         modifier = Modifier
             .width(contentMinWidthDp)
             .fillMaxHeight()
-            .padding(start = 6.dp, end = 8.dp),
+            .padding(start = spacing06, end = spacing08),
         verticalAlignment = Alignment.CenterVertically
     ) {
         visibleCols.forEach { colId ->
@@ -190,7 +193,7 @@ private fun SongListScope.SongActionHeaderCell(
         modifier = Modifier
             .width(with(density) { colWidth(colId).toDp() })
             .fillMaxHeight()
-            .padding(start = 4.dp, top = 4.dp, bottom = 4.dp)
+            .padding(start = spacing04, top = spacing04, bottom = spacing04)
             .background(cellBg, shape = AppTheme.shapes.xs)
             .then(
                 if (isSortable) {
@@ -248,7 +251,7 @@ private fun SongListScope.SongDataHeaderCell(
         modifier = Modifier
             .width(with(density) { colWidth(colId).toDp() })
             .fillMaxHeight()
-            .padding(vertical = 4.dp)
+            .padding(vertical = spacing04)
             .background(cellBg, shape = AppTheme.shapes.xs)
             .then(
                 if (isSortable) {
@@ -261,7 +264,7 @@ private fun SongListScope.SongDataHeaderCell(
         contentAlignment = Alignment.CenterStart
     ) {
         Row(
-            modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp),
+            modifier = Modifier.fillMaxSize().padding(horizontal = spacing08),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(

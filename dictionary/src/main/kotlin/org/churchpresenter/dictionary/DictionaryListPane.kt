@@ -63,6 +63,13 @@ import org.churchpresenter.sharedui.composables.rememberRowHover
 import org.churchpresenter.sharedui.composables.rowPad
 import org.churchpresenter.sharedui.composables.SearchFieldFocus
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -96,8 +103,8 @@ internal fun DictionaryListPane(
             modifier = Modifier
                 .widthIn(max = 360.dp)
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp)
-                .padding(bottom = 8.dp),
+                .padding(horizontal = spacing12)
+                .padding(bottom = spacing08),
             focus = searchFocus,
         )
 
@@ -122,9 +129,9 @@ private fun LanguageChips(viewModel: DictionaryViewModel) {
     FlowRow(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+            .padding(horizontal = spacing16, vertical = spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         DictionaryLanguageFilter.entries.forEach { filter ->
             FilterChip(
@@ -149,10 +156,10 @@ private fun BibleSelector(viewModel: DictionaryViewModel) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp)
-            .padding(bottom = 8.dp),
+            .padding(horizontal = spacing12)
+            .padding(bottom = spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         Dropdown(
             entries = bibleOptions.map { MenuEntry.Item(key = it.first, label = it.second) },
@@ -173,9 +180,9 @@ private fun PassageFilterRow(viewModel: DictionaryViewModel, getBookName: ((book
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp)
-            .padding(bottom = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(horizontal = spacing12)
+            .padding(bottom = spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         InScriptureBookDropdown(
@@ -213,12 +220,12 @@ private fun PassageFilterRow(viewModel: DictionaryViewModel, getBookName: ((book
 private fun ListStatus(viewModel: DictionaryViewModel, count: Int) {
     if (viewModel.isLoading) {
         Box(
-            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+            modifier = Modifier.fillMaxWidth().padding(vertical = spacing08),
             contentAlignment = Alignment.Center,
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 ProgressSpinner(size = ProgressSpinnerSize.Small)
                 Text(
@@ -233,7 +240,7 @@ private fun ListStatus(viewModel: DictionaryViewModel, count: Int) {
             text = stringResource(Res.string.dictionary_entry_count, count),
             style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 4.dp),
+            modifier = Modifier.padding(horizontal = spacing16).padding(bottom = spacing04),
         )
     }
 }
@@ -260,8 +267,8 @@ private fun EntryList(viewModel: DictionaryViewModel, results: List<StrongsEntry
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 6.dp, top = 6.dp, end = 10.dp, bottom = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(rowPad(2.dp)),
+            contentPadding = PaddingValues(start = spacing06, top = spacing06, end = spacing10, bottom = spacing08),
+            verticalArrangement = Arrangement.spacedBy(rowPad(spacing02)),
         ) {
             items(results, key = { it.number }) { entry ->
                 DictionaryEntryRow(
@@ -301,9 +308,9 @@ private fun DictionaryEntryRow(
             // a focused row would take that Enter as another click instead.
             .focusProperties { canFocus = false }
             .rowClick(interactionSource = hover, wash = false, onClick = onClick)
-            .padding(horizontal = rowPad(10.dp), vertical = rowPad(8.dp)),
+            .padding(horizontal = rowPad(spacing10), vertical = rowPad(spacing08)),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         // Number badge
         Panel(
@@ -316,7 +323,7 @@ private fun DictionaryEntryRow(
                 style = AppTheme.typography.captionSmall,
                 fontWeight = FontWeight.Bold,
                 color = numberColor,
-                modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp),
+                modifier = Modifier.padding(horizontal = spacing06, vertical = spacing02),
                 maxLines = 1,
             )
         }

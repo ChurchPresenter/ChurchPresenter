@@ -29,6 +29,9 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 // What the window says about the app around it: when it next syncs, and whether it loads services.
 
@@ -71,11 +74,11 @@ internal fun AutoLoadOffBanner(onTurnOn: () -> Unit, onDismiss: () -> Unit) {
     val scheme = AppTheme.colors
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
         modifier = Modifier
             .fillMaxWidth()
             .background(scheme.surfaceVariant)
-            .padding(horizontal = 14.dp, vertical = 6.dp),
+            .padding(horizontal = spacing12, vertical = spacing06),
     ) {
         Icon(Icons.Filled.Info, contentDescription = null, tint = scheme.primary, modifier = Modifier.size(16.dp))
         Text(

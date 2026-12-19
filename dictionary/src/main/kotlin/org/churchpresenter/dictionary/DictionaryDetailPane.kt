@@ -69,6 +69,12 @@ import org.churchpresenter.core.models.dictionary.StrongsEntry
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing24
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -131,8 +137,8 @@ internal fun DictionaryDetailPane(
                     modifier = Modifier
                         .fillMaxSize()
                         .verticalScroll(scrollState)
-                        .padding(24.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                        .padding(spacing24),
+                    verticalArrangement = Arrangement.spacedBy(spacing16),
                 ) {
                     StrongsEntrySummary(entry = entry, onStrongsClick = onWordClick)
                     InScriptureSection(
@@ -199,9 +205,9 @@ private fun DictionaryDetailActionRow(
     FlowRow(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+            .padding(horizontal = spacing16, vertical = spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing06, Alignment.End),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         Tooltip(text = backStr) {
@@ -277,7 +283,7 @@ private fun StrongsEntrySummary(
     // Header: number + language badge
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         Text(
             text = entry.number,
@@ -294,7 +300,7 @@ private fun StrongsEntrySummary(
                 style = AppTheme.typography.captionSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = numberColor,
-                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04),
             )
         }
     }
@@ -309,7 +315,7 @@ private fun StrongsEntrySummary(
     )
 
     // Transliteration + pronunciation
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
         DetailRow(
             label = stringResource(Res.string.dictionary_transliteration),
             value = entry.transliteration,
@@ -340,7 +346,7 @@ private fun StrongsEntrySummary(
 
 @Composable
 private fun DetailRow(label: String, value: String) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         Text(
             text = "$label:",
             style = AppTheme.typography.captionStrong,
@@ -398,7 +404,7 @@ private fun DetailSection(
     body: String,
     onStrongsClick: ((String) -> Unit)? = null,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
         Text(
             text = label,
             style = AppTheme.typography.label,

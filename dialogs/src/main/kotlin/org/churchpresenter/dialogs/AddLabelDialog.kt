@@ -42,6 +42,8 @@ import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing24
 
 @Composable
 fun AddLabelDialog(
@@ -124,7 +126,7 @@ fun AddLabelDialogContent(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(24.dp)
+                .padding(spacing24)
         ) {
             // Title
             Text(
@@ -140,7 +142,7 @@ fun AddLabelDialogContent(
             // Content
             Column(
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                verticalArrangement = Arrangement.spacedBy(spacing16)
             ) {
                 // Label text input
                 LabelTextField(labelText) { labelText = it }

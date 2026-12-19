@@ -61,6 +61,15 @@ import org.churchpresenter.songlibrary.generated.resources.compare_section_n
 import org.churchpresenter.songlibrary.generated.resources.compare_window_title
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing28
+import org.churchpresenter.theme.spacing40
 
 /** One language as the comparison shows it: where it sits in the song, what it is called, its color. */
 internal data class CompareLanguage(val index: Int, val code: String, val name: String, val accent: Color)
@@ -198,8 +207,8 @@ private fun CompareCards(
     val scheme = AppTheme.colors
     Column(Modifier.fillMaxHeight()) {
         Row(
-            Modifier.fillMaxWidth().padding(start = 30.dp, end = 42.dp, top = 14.dp, bottom = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            Modifier.fillMaxWidth().padding(start = spacing28, end = spacing40, top = spacing12, bottom = spacing08),
+            horizontalArrangement = Arrangement.spacedBy(spacing10),
         ) {
             visible.forEach { language ->
                 ColumnHead(language, isReference = language == reference, Modifier.weight(1f))
@@ -207,9 +216,9 @@ private fun CompareCards(
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             LazyColumn(
-                Modifier.fillMaxSize().padding(start = 18.dp, end = 30.dp),
+                Modifier.fillMaxSize().padding(start = spacing16, end = spacing28),
                 state = listState,
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(spacing12),
             ) {
                 items(cards, key = { it.index }) { row ->
                     SectionCard(row, reference) { language, text -> onEdit(language, row.index, text) }
@@ -220,7 +229,7 @@ private fun CompareCards(
                             Modifier.fillMaxWidth()
                                 .clip(AppTheme.shapes.panel)
                                 .background(scheme.surfaceContainer)
-                                .padding(vertical = 28.dp),
+                                .padding(vertical = spacing28),
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
@@ -289,16 +298,16 @@ private fun SectionCard(row: CompareRow, reference: CompareLanguage, onEdit: (la
     val border = if (status == SectionStatus.OK) scheme.outlineVariant else tint.copy(alpha = CARD_BORDER_ALPHA)
     Column(Modifier.fillMaxWidth().clip(shape).background(scheme.surfaceContainer).border(1.dp, border, shape)) {
         Row(
-            Modifier.fillMaxWidth().height(38.dp).padding(start = 14.dp, end = 12.dp),
+            Modifier.fillMaxWidth().height(38.dp).padding(start = spacing12, end = spacing12),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing10),
         ) {
             Text(row.label, style = LibraryType.bodyStrong, color = scheme.onSurface, maxLines = 1)
             Box(
                 Modifier.height(22.dp)
                     .clip(AppTheme.shapes.chip)
                     .background(tint.copy(alpha = TAG_ALPHA))
-                    .padding(horizontal = 8.dp),
+                    .padding(horizontal = spacing08),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -323,11 +332,11 @@ private fun SectionCard(row: CompareRow, reference: CompareLanguage, onEdit: (la
         val lines = maxOf(2, row.cells.maxOf { it.text.lines().size })
         Row(
             Modifier.fillMaxWidth()
-                .padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                .padding(start = spacing12, end = spacing12, top = spacing10, bottom = spacing12),
+            horizontalArrangement = Arrangement.spacedBy(spacing10),
         ) {
             row.cells.forEach { cell ->
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing04)) {
                     SectionEditor(cell, row.label, lines) { onEdit(cell.language.index, it) }
                     CellNote(cell, referenceCell)
                 }
@@ -366,9 +375,9 @@ private fun CellNote(cell: CompareCell, reference: CompareCell) {
     val tint = statusColor(cell.status)
     val code = reference.language.code
     Row(
-        Modifier.padding(horizontal = 2.dp),
+        Modifier.padding(horizontal = spacing02),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         StatusDot(tint, 6.dp)
         Text(
@@ -399,4 +408,4 @@ val COMPARE_WINDOW_HEIGHT = 800.dp
 internal const val TAG_ALPHA = 0.16f
 private const val CARD_BORDER_ALPHA = 0.55f
 private val EDITOR_LINE_HEIGHT = 20.sp
-private val EDITOR_PADDING_V = 9.dp
+private val EDITOR_PADDING_V = spacing08

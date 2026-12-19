@@ -10,7 +10,6 @@ import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.lottiegen.editor.EditorState
 import org.churchpresenter.lottiegen.editor.replaceElement
 import org.churchpresenter.lottiegen.editor.withCommon
@@ -42,6 +41,7 @@ import org.churchpresenter.hosanna.composables.field.NumberField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 
 /** A keyframe track runs 0..100% of the animation; the end is where every default lands. */
 
@@ -72,7 +72,7 @@ fun ElementInspector(state: EditorState) {
             Strings.editorNoSelection,
             style = AppTheme.typography.caption,
             color = AppTheme.colors.onSurfaceVariant,
-            modifier = Modifier.padding(vertical = 8.dp)
+            modifier = Modifier.padding(vertical = spacing08)
         )
         LayoutInspector(state)
         return
@@ -101,7 +101,7 @@ fun ElementInspector(state: EditorState) {
 @Composable
 private fun GeneralSection(element: ElementSpec, update: ((ElementSpec) -> ElementSpec) -> Unit) {
     CollapsibleSection(Strings.editorSectionGeneral, initiallyExpanded = true) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
             LottieTextField(
                 value = element.name,
                 onValueChange = { new -> update { it.withCommon(name = new) } },
@@ -138,7 +138,7 @@ private fun ElementKindSections(
     when (element) {
         is RectElement -> {
             CollapsibleSection(Strings.editorSectionSize) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
                     SizeEditor(element.size) { new -> update { (it as RectElement).copy(size = new) } }
                     CornerEditor(element.corner) { new -> update { (it as RectElement).copy(corner = new) } }
                     GrowFromEditor(element.growFrom) { new -> update { (it as RectElement).copy(growFrom = new) } }
@@ -151,7 +151,7 @@ private fun ElementKindSections(
         }
         is EllipseElement -> {
             CollapsibleSection(Strings.editorSectionSize) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
                     SizeEditor(element.size) { new -> update { (it as EllipseElement).copy(size = new) } }
                     RepeatEditor(element.repeat) { new -> update { (it as EllipseElement).copy(repeat = new) } }
                 }
@@ -162,7 +162,7 @@ private fun ElementKindSections(
         }
         is PolygonElement -> {
             CollapsibleSection(Strings.editorSectionSize) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
                     PolygonEditor(element) { new -> update { new } }
                     RepeatEditor(element.repeat) { new -> update { (it as PolygonElement).copy(repeat = new) } }
                 }
@@ -173,7 +173,7 @@ private fun ElementKindSections(
         }
         is PathElement -> {
             CollapsibleSection(Strings.editorSectionSize, initiallyExpanded = true) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
                     PathVerticesEditor(element) { new -> update { new } }
                     FitWidthDropdown(element.fitWidthTo) { new -> update { (it as PathElement)
                         .copy(fitWidthTo = new) } }
@@ -191,7 +191,7 @@ private fun ElementKindSections(
         }
         is BackgroundElement -> {
             CollapsibleSection(Strings.editorSectionSize) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
                     SizeEditor(element.size) { new -> update { (it as BackgroundElement).copy(size = new) } }
                     CornerEditor(element.corner) { new -> update { (it as BackgroundElement).copy(corner = new) } }
                     GrowFromEditor(element.growFrom) { new -> update { (it as BackgroundElement)
@@ -212,7 +212,7 @@ private fun ElementKindSections(
                 ImageOptionsEditor(element) { new -> update { new } }
             }
             CollapsibleSection(Strings.editorSectionSize) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
                     SizeEditor(element.size) { new -> update { (it as ImageElement).copy(size = new) } }
                     CornerEditor(element.corner) { new -> update { (it as ImageElement).copy(corner = new) } }
                 }
@@ -229,7 +229,7 @@ internal fun PlacementEditor(state: EditorState, element: ElementSpec, onChange:
     val placement = element.placement
     val slotOptions = state.spec.layout.slots.map { it.id } + SpecLayoutContext.BLOCK_SLOT
 
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         OptionDropdown(
             label = Strings.editorSlot,
             options = slotOptions,
@@ -251,7 +251,7 @@ internal fun PlacementEditor(state: EditorState, element: ElementSpec, onChange:
             display = { EditorLabels.line(it) },
             onSelect = { onChange(placement.copy(line = it)) }
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             NumberField(
                 Strings.editorOffsetX, placement.offsetXEm,
                 onCommit = { onChange(placement.copy(offsetXEm = it)) },
@@ -271,7 +271,7 @@ internal fun PlacementEditor(state: EditorState, element: ElementSpec, onChange:
             }
         )
         if (element.hasPivot) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 NumberField(
                     Strings.editorPivotX, placement.pivotXEm,
                     onCommit = { onChange(placement.copy(pivotXEm = it)) },
@@ -313,7 +313,7 @@ private fun AlignOverrides(placement: Placement, onChange: (Placement) -> Unit) 
                 hierarchy = ButtonHierarchy.Tertiary,
             )
         } else {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -342,7 +342,7 @@ private fun AlignOverrides(placement: Placement, onChange: (Placement) -> Unit) 
                         onChange(placement.withOverride(align) { it.copy(anchorIn = new) })
                     }
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                     NumberField(
                         Strings.editorOffsetX, override.offsetXEm ?: placement.offsetXEm,
                         onCommit = { new ->
@@ -372,7 +372,7 @@ internal fun Placement.withOverride(align: String, transform: (PlacementOverride
 
 @Composable
 internal fun SizeEditor(size: SizeSpec, onChange: (SizeSpec) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         OptionDropdown(
             label = Strings.editorSizeType,
             options = listOf(
@@ -398,7 +398,7 @@ internal fun SizeEditor(size: SizeSpec, onChange: (SizeSpec) -> Unit) {
             }
         )
         when (size) {
-            is SizeSpec.Em -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            is SizeSpec.Em -> Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 NumberField(
                     Strings.editorWidthEm, size.wEm,
                     onCommit = { onChange(size.copy(wEm = it)) }, modifier = Modifier.weight(1f)
@@ -408,7 +408,7 @@ internal fun SizeEditor(size: SizeSpec, onChange: (SizeSpec) -> Unit) {
                     onCommit = { onChange(size.copy(hEm = it)) }, modifier = Modifier.weight(1f)
                 )
             }
-            is SizeSpec.ContentDerived -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            is SizeSpec.ContentDerived -> Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 NumberField(
                     Strings.editorPadX, size.padXEm,
                     onCommit = { onChange(size.copy(padXEm = it)) }, modifier = Modifier.weight(1f)
@@ -418,7 +418,7 @@ internal fun SizeEditor(size: SizeSpec, onChange: (SizeSpec) -> Unit) {
                     onCommit = { onChange(size.copy(padYEm = it)) }, modifier = Modifier.weight(1f)
                 )
             }
-            is SizeSpec.TextWrap -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            is SizeSpec.TextWrap -> Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
                 OptionDropdown(
                     label = Strings.editorTextFieldRef,
                     options = TextFieldRef.entries,
@@ -426,7 +426,7 @@ internal fun SizeEditor(size: SizeSpec, onChange: (SizeSpec) -> Unit) {
                     display = { EditorLabels.textField(it) },
                     onSelect = { onChange(size.copy(field = it)) }
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                     NumberField(
                         Strings.editorPadX, size.padXEm,
                         onCommit = { onChange(size.copy(padXEm = it)) }, modifier = Modifier.weight(1f)
@@ -447,7 +447,7 @@ internal fun SizeEditor(size: SizeSpec, onChange: (SizeSpec) -> Unit) {
 
 @Composable
 internal fun CornerEditor(corner: CornerSpec, onChange: (CornerSpec) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         OptionDropdown(
             label = Strings.editorCorner,
             options = listOf(Strings.editorCornerNone, Strings.editorCornerFromConfig, Strings.editorCornerEm),

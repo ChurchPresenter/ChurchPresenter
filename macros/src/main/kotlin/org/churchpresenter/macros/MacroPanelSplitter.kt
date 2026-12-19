@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing16
 import java.awt.Cursor
 
 internal fun resizedColumnWidth(current: Dp, dragAmount: Dp, invert: Boolean, min: Dp, max: Dp): Dp {
@@ -74,4 +75,4 @@ private const val HOVER_ALPHA = 0.05f
 private val SPLITTER_WIDTH = 9.dp
 private val GRIP_WIDTH = 3.dp
 private val GRIP_LENGTH = 40.dp
-private val GRIP_INSET = 16.dp
+private val GRIP_INSET = spacing16

@@ -76,6 +76,11 @@ import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
 import kotlinx.coroutines.launch
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /** Transport, loop, scale, subtitles and volume. */
 @Composable
@@ -85,12 +90,12 @@ internal fun MediaTabScope.MediaControlsBar(viewModel: MediaViewModel) {
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 52.dp)
-            .padding(horizontal = 16.dp, vertical = 5.dp),
+            .padding(horizontal = spacing16, vertical = spacing04),
         itemVerticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
         // The centre alignment matters: a bare spacedBy anchors the lines to the top of the
         // heightIn box, so the controls sat high in the bar instead of centred in it.
-        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
+        verticalArrangement = Arrangement.spacedBy(spacing04, Alignment.CenterVertically)
     ) {
         MediaTransport(viewModel,)
 
@@ -173,7 +178,7 @@ private fun MediaTabScope.MediaLoopControls(
     ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing06)
     ) {
         val loopLabel = stringResource(if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off)
         Tooltip(text = loopLabel) {
@@ -295,7 +300,7 @@ private fun MediaTabScope.MediaSubtitlesButton(
 private fun MediaTabScope.MediaVolume(viewModel: MediaViewModel,) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing10)
     ) {
         val muteLabel = stringResource(
             if (viewModel.isMuted) Res.string.media_unmute else Res.string.media_mute

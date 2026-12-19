@@ -47,20 +47,26 @@ import androidx.compose.runtime.State
 import org.cef.browser.CefBrowser
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing16
 
 /** The output picker and the preview: the live mirror, the embedded browser, or a hint. */
 @Composable
 internal fun WebTabScope.WebPreviewCard(modifier: Modifier) {
     Column(
         modifier = modifier.fillMaxWidth()
-            .padding(start = 4.dp, end = 4.dp, bottom = 4.dp)
+            .padding(start = spacing04, end = spacing04, bottom = spacing04)
             .bibleListCard()
     ) {
         // ── Preview WebView ────────────────────────────────────────────────
-        outputPicker(Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+        outputPicker(Modifier.padding(horizontal = spacing16, vertical = spacing06))
         // Fit preview to remaining space while keeping the output's aspect ratio
         BoxWithConstraints(
-            modifier = Modifier.weight(1f).fillMaxWidth().padding(start = 10.dp, end = 10.dp, bottom = 10.dp),
+            modifier = Modifier.weight(1f).fillMaxWidth().padding(
+                start = spacing10, end = spacing10, bottom = spacing10,
+            ),
             contentAlignment = Alignment.TopCenter
         ) {
             // Pick the largest size that fits both width and height constraints

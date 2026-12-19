@@ -66,6 +66,10 @@ import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /**
  * "Reset to defaults" at the end of a group's caption, drawn only while the group differs from them.
@@ -217,7 +221,7 @@ private val MARGIN_FIELD = 56.dp
 /** Top, bottom, left and right, four small fields captioned above. */
 @Composable
 internal fun MarginFields(margins: Margins, onMargins: (Margins) -> Unit, room: MarginRoom = MarginRoom.FULL_SCREEN) {
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing06)) {
         RowNumberField(
             margins.top,
             { onMargins(margins.copy(top = it)) },
@@ -476,9 +480,9 @@ internal fun <A, E> AppliesToStrip(
         modifier = modifier
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceContainerHigh)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+            .padding(horizontal = spacing12, vertical = spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         if (targets.size > 1) {

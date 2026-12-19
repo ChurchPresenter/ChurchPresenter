@@ -73,6 +73,10 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 
 /** How long a message stays: until cleared, a number of minutes, or (editing one) until it was due to end. */
 private sealed interface MessageLength {
@@ -122,7 +126,7 @@ internal fun ScreenMessageDialog(
         },
         text = {
             Column(
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(spacing12),
                 modifier = Modifier.width(DIALOG_WIDTH).verticalScroll(rememberScrollState()),
             ) {
                 TextField(
@@ -150,7 +154,7 @@ internal fun ScreenMessageDialog(
                     Column(
                         modifier = Modifier.fillMaxWidth()
                             .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.l)
-                            .padding(horizontal = 8.dp, vertical = 4.dp),
+                            .padding(horizontal = spacing08, vertical = spacing04),
                     ) {
                         screens.forEach { screen ->
                             LabeledCheckbox(
@@ -199,10 +203,10 @@ private fun MessageStyle(
     blockTouch: Boolean,
     onBlockTouch: (Boolean) -> Unit,
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.height(IntrinsicSize.Min)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing12), modifier = Modifier.height(IntrinsicSize.Min)) {
         Column(
             modifier = Modifier.weight(1f).selectableGroup(),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             ChoiceTile(
                 selected = !fullScreen,
@@ -238,7 +242,7 @@ private fun MessageStyle(
 @Composable
 private fun MessagePreview(text: String, fullScreen: Boolean) {
     val shape = AppTheme.shapes.m
-    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(spacing06)) {
         Box(
             modifier = Modifier.size(width = PREVIEW_WIDTH, height = PREVIEW_HEIGHT)
                 .border(3.dp, AppTheme.colors.screen, shape)
@@ -255,7 +259,7 @@ private fun MessagePreview(text: String, fullScreen: Boolean) {
                         textAlign = TextAlign.Center,
                         maxLines = 4,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(12.dp),
+                        modifier = Modifier.padding(spacing12),
                     )
                 }
             } else {
@@ -267,8 +271,8 @@ private fun MessagePreview(text: String, fullScreen: Boolean) {
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.fillMaxWidth().background(TvArt.TV_BAND).padding(horizontal = 8.dp,
-                        vertical = 5.dp),
+                    modifier = Modifier.fillMaxWidth().background(TvArt.TV_BAND).padding(horizontal = spacing08,
+                        vertical = spacing04),
                 )
             }
         }

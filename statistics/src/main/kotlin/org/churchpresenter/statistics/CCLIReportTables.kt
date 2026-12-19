@@ -70,6 +70,13 @@ import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
 
 @Composable
 internal fun SongsReportContent(songs: List<SongSummary>, onClear: (SongSummary) -> Unit) {
@@ -87,7 +94,7 @@ internal fun SongsReportContent(songs: List<SongSummary>, onClear: (SongSummary)
             modifier = Modifier
                 .width(300.dp)
                 .fillMaxHeight()
-                .padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 8.dp)
+                .padding(start = spacing16, end = spacing08, top = spacing12, bottom = spacing08)
         ) {
             ChartPanelHeader(
                 title = stringResource(Res.string.ccli_songs_chart),
@@ -130,7 +137,7 @@ internal fun BibleReportContent(verses: List<VerseSummary>, onClear: (VerseSumma
             modifier = Modifier
                 .width(300.dp)
                 .fillMaxHeight()
-                .padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 8.dp)
+                .padding(start = spacing16, end = spacing08, top = spacing12, bottom = spacing08)
         ) {
             ChartPanelHeader(
                 title = stringResource(Res.string.ccli_bible_books_chart),
@@ -161,8 +168,8 @@ private fun SongTable(songs: List<SongSummary>, onClear: (SongSummary) -> Unit, 
         Row(
             modifier = Modifier.fillMaxWidth()
                 .background(AppTheme.colors.surfaceVariant)
-                .padding(horizontal = 12.dp, vertical = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                .padding(horizontal = spacing12, vertical = spacing06),
+            horizontalArrangement = Arrangement.spacedBy(spacing04)
         ) {
             TableHeader(stringResource(Res.string.ccli_col_rank), 28.dp.value)
             TableHeader(stringResource(Res.string.ccli_col_title), null, weight = 2f)
@@ -193,9 +200,9 @@ private fun SongTable(songs: List<SongSummary>, onClear: (SongSummary) -> Unit, 
                                     AppTheme.colors.surfaceVariant.copy(alpha = 0.3f)
                                 }
                             )
-                            .padding(start = 12.dp, end = 20.dp, top = 5.dp, bottom = 5.dp),
+                            .padding(start = spacing12, end = spacing20, top = spacing04, bottom = spacing04),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        horizontalArrangement = Arrangement.spacedBy(spacing04)
                     ) {
                         TableCell("${index + 1}", fixedWidth = 28.dp.value, align = TextAlign.End)
                         TableCell(song.title, weight = 2f)
@@ -231,8 +238,8 @@ private fun VerseTable(verses: List<VerseSummary>, onClear: (VerseSummary) -> Un
         Row(
             modifier = Modifier.fillMaxWidth()
                 .background(AppTheme.colors.surfaceVariant)
-                .padding(horizontal = 12.dp, vertical = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                .padding(horizontal = spacing12, vertical = spacing06),
+            horizontalArrangement = Arrangement.spacedBy(spacing04)
         ) {
             TableHeader(stringResource(Res.string.ccli_col_rank), 28.dp.value)
             TableHeader(stringResource(Res.string.ccli_col_verse), null, weight = 2f)
@@ -261,9 +268,9 @@ private fun VerseTable(verses: List<VerseSummary>, onClear: (VerseSummary) -> Un
                                     AppTheme.colors.surfaceVariant.copy(alpha = 0.3f)
                                 }
                             )
-                            .padding(start = 12.dp, end = 20.dp, top = 5.dp, bottom = 5.dp),
+                            .padding(start = spacing12, end = spacing20, top = spacing04, bottom = spacing04),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        horizontalArrangement = Arrangement.spacedBy(spacing04)
                     ) {
                         TableCell("${index + 1}", fixedWidth = 28.dp.value, align = TextAlign.End)
                         TableCell("${verse.bookName} ${verse.chapter}:${verse.verseNumber}", weight = 2f)
@@ -350,7 +357,7 @@ private fun RowScope.UsageBadgeCell(
                 .widthIn(min = 24.dp)
                 .clip(AppTheme.shapes.swatch)
                 .background(bg)
-                .padding(horizontal = 6.dp, vertical = 2.dp),
+                .padding(horizontal = spacing06, vertical = spacing02),
             contentAlignment = Alignment.Center
         ) {
             Text(

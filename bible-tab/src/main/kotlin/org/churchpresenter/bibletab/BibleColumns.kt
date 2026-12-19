@@ -85,6 +85,12 @@ import org.churchpresenter.sharedui.composables.rememberRowHover
 import org.churchpresenter.sharedui.composables.rowPad
 import org.churchpresenter.sharedui.composables.rowSpan
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 @Composable
 internal fun BibleLoadErrorBanner(errors: List<BibleLoadError>, modifier: Modifier = Modifier) {
@@ -95,15 +101,15 @@ internal fun BibleLoadErrorBanner(errors: List<BibleLoadError>, modifier: Modifi
         shape = AppTheme.shapes.control,
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(horizontal = spacing12, vertical = spacing08),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             Icon(
                 painter = painterResource(IconRes.drawable.ic_warning),
                 contentDescription = null,
-                modifier = Modifier.size(18.dp).padding(top = 1.dp),
+                modifier = Modifier.size(18.dp).padding(top = spacing01),
             )
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(spacing02)) {
                 val anyPartial = errors.any { it.partial }
                 Text(
                     text = stringResource(
@@ -185,8 +191,8 @@ internal fun LiveChapterPanel(
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(start = 8.dp, top = 8.dp, end = 12.dp, bottom = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(rowPad(2.dp)),
+            contentPadding = PaddingValues(start = spacing08, top = spacing08, end = spacing12, bottom = spacing10),
+            verticalArrangement = Arrangement.spacedBy(rowPad(spacing02)),
         ) {
             itemsIndexed(verses) { _, verseStr ->
                 val verseNum = verseNumberOf(verseStr)
@@ -217,7 +223,9 @@ internal fun LiveChapterPanel(
                                 }
                             else Modifier
                         )
-                        .padding(start = rowPad(12.dp), top = rowPad(8.dp), end = rowPad(10.dp), bottom = rowPad(8.dp))
+                        .padding(start = rowPad(
+                            spacing12,
+                        ), top = rowPad(spacing08), end = rowPad(spacing10), bottom = rowPad(spacing08))
                 )
             }
         }
@@ -309,8 +317,8 @@ internal fun BibleBrowserColumn(
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 6.dp, end = 10.dp, bottom = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(rowPad(2.dp)),
+            contentPadding = PaddingValues(start = spacing06, end = spacing10, bottom = spacing08),
+            verticalArrangement = Arrangement.spacedBy(rowPad(spacing02)),
         ) {
             itemsIndexed(items) { index, item ->
                 val isSelected = index == selectedIndex
@@ -327,7 +335,7 @@ internal fun BibleBrowserColumn(
                             clickedIndex = index
                             onItemSelected(index)
                         }
-                        .padding(horizontal = rowPad(10.dp)),
+                        .padding(horizontal = rowPad(spacing10)),
                     contentAlignment = if (centerText) Alignment.Center else Alignment.CenterStart
                 ) {
                     Text(
@@ -405,8 +413,8 @@ internal fun BibleVerseColumn(
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 8.dp, end = 12.dp, bottom = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(rowPad(2.dp)),
+            contentPadding = PaddingValues(start = spacing08, end = spacing12, bottom = spacing10),
+            verticalArrangement = Arrangement.spacedBy(rowPad(spacing02)),
         ) {
             itemsIndexed(verses) { index, verseStr ->
                 VerseRow(
@@ -488,11 +496,13 @@ private fun VerseRow(
                 modifier = Modifier
                     .fillMaxWidth()
                     .verseRowGestures(dragRow, AppTheme.colors.primary) { currentOnPointerAction(it) }
-                    .padding(start = rowPad(12.dp), top = rowPad(8.dp), end = rowPad(10.dp), bottom = rowPad(8.dp))
+                    .padding(start = rowPad(
+                        spacing12,
+                    ), top = rowPad(spacing08), end = rowPad(spacing10), bottom = rowPad(spacing08))
             )
         }
         if (refCount > 0) {
-            Box(modifier = Modifier.padding(top = 10.dp, end = 8.dp)) {
+            Box(modifier = Modifier.padding(top = spacing10, end = spacing08)) {
                 CrossRefChip(
                     count = refCount,
                     active = refsOpen,

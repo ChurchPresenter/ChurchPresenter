@@ -48,6 +48,12 @@ import org.churchpresenter.settings.sectionsFollowing
 import org.churchpresenter.settings.overrideCount
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /** The start of the header's second line: linked to whom, master of how many, or standalone. */
 @Composable
@@ -72,7 +78,7 @@ internal fun ChangesChip(count: Int, modifier: Modifier = Modifier, short: Boole
             .height(18.dp)
             .clip(AppTheme.shapes.full)
             .background(AppTheme.colors.overrideContainer)
-            .padding(horizontal = 7.dp)
+            .padding(horizontal = spacing06)
             .testTag(CHANGES_CHIP_TAG),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -170,14 +176,14 @@ private fun BannerBox(modifier: Modifier, content: @Composable RowScope.() -> Un
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(top = 14.dp)
+            .padding(top = spacing12)
             .clip(shape)
             .background(palette.banner)
             .border(1.dp, palette.bannerBorder, shape)
-            .padding(horizontal = 14.dp, vertical = 10.dp)
+            .padding(horizontal = spacing12, vertical = spacing10)
             .testTag(LINK_BANNER_TAG),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
         content = content,
     )
 }
@@ -203,10 +209,10 @@ private fun OnlyChangesSwitch(checked: Boolean, onChange: (Boolean) -> Unit) {
         modifier = Modifier
             .clip(AppTheme.shapes.control)
             .toggleRow(value = checked, role = Role.Switch, onValueChange = onChange)
-            .padding(horizontal = 4.dp, vertical = 2.dp)
+            .padding(horizontal = spacing04, vertical = spacing02)
             .testTag(ONLY_CHANGES_TAG),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Text(
             stringResource(Res.string.profile_only_changes),
