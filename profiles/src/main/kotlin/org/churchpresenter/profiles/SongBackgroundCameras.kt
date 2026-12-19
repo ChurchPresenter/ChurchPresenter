@@ -75,8 +75,11 @@ internal fun rememberCameras(
 
 /** Whether this device is the one [camera] names — by card index, or by the path it was listed at. */
 private fun CameraDevice.selects(camera: CameraDeviceRef): Boolean =
-    if (isDeckLink) camera.isDeckLink && camera.deckLinkIndex == deckLinkIndex
-    else !camera.isDeckLink && camera.devicePath == path
+    if (isDeckLink) {
+        camera.isDeckLink && camera.deckLinkIndex == deckLinkIndex
+    } else {
+        !camera.isDeckLink && camera.devicePath == path
+    }
 
 /**
  * [background] pointed at [device].

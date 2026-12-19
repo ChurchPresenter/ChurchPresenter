@@ -41,8 +41,11 @@ internal class DeckLinkCapture(
 
         val index = source.deckLinkIndex
         val device = withContext(Dispatchers.IO) { inputs.findDevice(index) }
-        val inputModes = if (device != null) withContext(Dispatchers.IO) { inputs.inputModes(index) }
-        else emptyList()
+        val inputModes = if (device != null) {
+            withContext(Dispatchers.IO) { inputs.inputModes(index) }
+        } else {
+            emptyList()
+        }
         deckLinkInputBlocker(present = device != null, hasInput = inputModes.isNotEmpty())?.let { blocker ->
             Log.warn("DeckLink Input", "Not opening device $index: $blocker")
             entry.error.value = blocker

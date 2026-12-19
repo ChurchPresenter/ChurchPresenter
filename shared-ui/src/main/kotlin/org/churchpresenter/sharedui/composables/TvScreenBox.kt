@@ -67,8 +67,11 @@ fun tvScreenBoxWidthFor(totalHeight: Dp, screenAspectRatio: Float): Dp =
  */
 @Composable
 private fun defaultBezelColor(): Color = Color(
-    if (AppTheme.colors.surface.luminance() < DARK_SURFACE_LUMINANCE) DARK_THEME_BEZEL_COLOR
-    else LIGHT_THEME_BEZEL_COLOR
+    if (AppTheme.colors.surface.luminance() < DARK_SURFACE_LUMINANCE) {
+        DARK_THEME_BEZEL_COLOR
+    } else {
+        LIGHT_THEME_BEZEL_COLOR
+    }
 )
 
 /**
@@ -115,8 +118,11 @@ fun TvScreenBox(
                 modifier = Modifier
                     .fillMaxWidth()
                     .then(
-                        if (screenAspectRatio == null) Modifier.fillMaxHeight()
-                        else Modifier.aspectRatio(screenAspectRatio)
+                        if (screenAspectRatio == null) {
+                            Modifier.fillMaxHeight()
+                        } else {
+                            Modifier.aspectRatio(screenAspectRatio)
+                        }
                     )
                     .background(screenColor, AppTheme.shapes.tag)
                     .border(1.dp, AppTheme.colors.projector.copy(alpha = 0.4f), AppTheme.shapes.tag),

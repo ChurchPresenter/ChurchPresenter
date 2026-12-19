@@ -115,8 +115,11 @@ SettingsSection(title = stringResource(Res.string.browser_source_outputs)) {
             } else {
                 null
             }
-            val apiKeyParam = if (output.browserSourceApiKeyRequired && settings.serverSettings.apiKey.isNotBlank())
-                "apiKey=${settings.serverSettings.apiKey}" else null
+            val apiKeyParam = if (output.browserSourceApiKeyRequired && settings.serverSettings.apiKey.isNotBlank()) {
+                "apiKey=${settings.serverSettings.apiKey}"
+            } else {
+                null
+            }
 
             BrowserSourceHeaderRow(
                 index = i,

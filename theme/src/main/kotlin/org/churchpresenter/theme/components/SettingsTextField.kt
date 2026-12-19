@@ -130,8 +130,11 @@ private fun SettingsTextFieldBody(
         focused -> MaterialTheme.colorScheme.primary
         else -> Color.Unspecified
     }
-    val textColor = if (enabled) MaterialTheme.colorScheme.onSurface
-                    else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+    val textColor = if (enabled) {
+        MaterialTheme.colorScheme.onSurface
+    } else {
+        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+    }
 
     val chrome = FieldChrome(interactionSource, borderColor, textColor, containerColor, elevationPalette())
     Column(modifier = modifier) {
@@ -142,8 +145,11 @@ private fun SettingsTextFieldBody(
         }
         if (supportingText != null) {
             CompositionLocalProvider(
-                LocalContentColor provides if (isError) MaterialTheme.colorScheme.error
-                                          else MaterialTheme.colorScheme.onSurfaceVariant
+                LocalContentColor provides if (isError) {
+                    MaterialTheme.colorScheme.error
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                }
             ) {
                 Box(modifier = Modifier.padding(start = 4.dp, top = 3.dp)) {
                     supportingText()

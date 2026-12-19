@@ -59,8 +59,11 @@ class VerseSequenceLog(
     private var state: VerseSequenceFile = load()
 
     private fun load(): VerseSequenceFile = try {
-        if (file.exists()) json.decodeFromString(VerseSequenceFile.serializer(), file.readText())
-        else VerseSequenceFile()
+        if (file.exists()) {
+            json.decodeFromString(VerseSequenceFile.serializer(), file.readText())
+        } else {
+            VerseSequenceFile()
+        }
     } catch (_: Exception) {
         // A truncated or hand-edited file costs the learned suggestions, nothing else. Starting
         // empty is strictly better than refusing to record from here on.
@@ -171,8 +174,10 @@ class VerseSequenceLog(
      * from another.
      */
     private fun capSuccessors(successors: Map<String, Int>, seen: Map<String, Long>): Map<String, Int> =
-        if (successors.size <= MAX_SUCCESSORS) successors
-        else successors.entries
+        if (successors.size <= MAX_SUCCESSORS) {
+            successors
+        } else {
+            successors.entries
             .sortedWith(
                 compareByDescending<Map.Entry<String, Int>> { seen[it.key] ?: 0L }
                     .thenByDescending { it.value }
@@ -180,6 +185,7 @@ class VerseSequenceLog(
             )
             .take(MAX_SUCCESSORS)
             .associate { it.key to it.value }
+        }
 
     /**
      * Drops recency stamps for verses nothing can ask about any more.
@@ -206,12 +212,15 @@ class VerseSequenceLog(
 
     /** Bounds the file over years of use by dropping the least-used sources first. */
     private fun capKeys(pairs: Map<String, Map<String, Int>>): Map<String, Map<String, Int>> =
-        if (pairs.size <= MAX_KEYS) pairs
-        else pairs.entries.sortedWith(
+        if (pairs.size <= MAX_KEYS) {
+            pairs
+        } else {
+            pairs.entries.sortedWith(
             compareByDescending<Map.Entry<String, Map<String, Int>>> { it.value.values.sum() }
                 .thenBy { it.key })
             .take(MAX_KEYS)
             .associate { it.key to it.value }
+        }
 
     companion object {
         /** Longer than any gap within a service, shorter than the gap between two of them. */

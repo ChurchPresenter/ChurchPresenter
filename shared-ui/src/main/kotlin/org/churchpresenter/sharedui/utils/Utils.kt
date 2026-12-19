@@ -48,8 +48,11 @@ object Utils {
     private fun relativeLuminance(color: Color): Double {
         fun channel(c: Float): Double {
             val cs = c.toDouble()
-            return if (cs <= SRGB_LINEAR_THRESHOLD) cs / SRGB_LINEAR_DIVISOR
-            else Math.pow((cs + SRGB_GAMMA_OFFSET) / SRGB_GAMMA_DIVISOR, SRGB_GAMMA_EXPONENT)
+            return if (cs <= SRGB_LINEAR_THRESHOLD) {
+                cs / SRGB_LINEAR_DIVISOR
+            } else {
+                Math.pow((cs + SRGB_GAMMA_OFFSET) / SRGB_GAMMA_DIVISOR, SRGB_GAMMA_EXPONENT)
+            }
         }
         return LUMINANCE_RED * channel(color.red) +
             LUMINANCE_GREEN * channel(color.green) +

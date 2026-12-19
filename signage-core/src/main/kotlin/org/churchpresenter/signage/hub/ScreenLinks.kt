@@ -96,8 +96,11 @@ class ScreenLinks(private val clock: () -> Long = System::currentTimeMillis) {
 
     /** Sends a manual switch now, or keeps it for when [id] next connects. */
     fun setOverride(id: String, override: ScreenOverride?) {
-        if (!send(id, ServerMessage.SetOverride(override))) heldOverrides[id] = HeldOverride(override)
-        else heldOverrides.remove(id)
+        if (!send(id, ServerMessage.SetOverride(override))) {
+            heldOverrides[id] = HeldOverride(override)
+        } else {
+            heldOverrides.remove(id)
+        }
     }
 
     /** The manual switch made while [id] was away, taken once; null when there is none. */

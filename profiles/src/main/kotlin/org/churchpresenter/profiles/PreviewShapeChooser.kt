@@ -71,8 +71,11 @@ internal fun rememberPreviewShapeState(profile: OutputProfile): PreviewShapeStat
     val preset = PreviewShapePreset.matching(profile.previewWidth, profile.previewHeight)
     return remember(profile.id) {
         PreviewShapeState(
-            if (preset == null && profile.previewHeight != RATIO_STORED_HEIGHT) CustomShapeMode.RESOLUTION
-            else CustomShapeMode.RATIO,
+            if (preset == null && profile.previewHeight != RATIO_STORED_HEIGHT) {
+                CustomShapeMode.RESOLUTION
+            } else {
+                CustomShapeMode.RATIO
+            },
         )
     }
 }

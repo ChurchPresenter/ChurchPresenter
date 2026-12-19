@@ -69,7 +69,9 @@ internal class SongLook(
     /** The title slide, on an output whose profile draws it over no background (#1016). */
     val titleSlideBare: Boolean =
         lyricSection.type == Constants.SECTION_TYPE_TITLE_SLIDE && ss.titleSlideHidesBackground(isLowerThird)
-    val effectiveLangDisplay = if (languageOverride.isNotBlank()) languageOverride else {
+    val effectiveLangDisplay = if (languageOverride.isNotBlank()) {
+        languageOverride
+    } else {
         if (lookAheadEnabled) {
             if (isLowerThird) ss.lowerThirdLookAheadLanguageDisplay else ss.lookAheadLanguageDisplay
         } else {
@@ -228,8 +230,11 @@ internal class SongLook(
     val songNumberHorizontalAlignment = getTextAlign(
         if (isLowerThird) ss.songNumberLowerThirdHorizontalAlignment else ss.songNumberHorizontalAlignment
     )
-    val bgConfig = if (isLowerThird) appSettings.backgroundSettings.songLowerThirdBackground
-    else appSettings.backgroundSettings.songBackground
+    val bgConfig = if (isLowerThird) {
+        appSettings.backgroundSettings.songLowerThirdBackground
+    } else {
+        appSettings.backgroundSettings.songBackground
+    }
 }
 
 /** The fonts and colours a song resolves, remembered so a font is not looked up again on every frame. */
@@ -261,21 +266,33 @@ internal fun rememberSongLookResources(
 
     // Resolve colors — key mode forces white for a proper key signal
     val titleColor = remember(ss.titleColor, ss.titleLowerThirdColor, isLowerThird, isKey) {
-        if (isKey) Color.White
-        else parseHexColor(if (isLowerThird) ss.titleLowerThirdColor else ss.titleColor)
+        if (isKey) {
+            Color.White
+        } else {
+            parseHexColor(if (isLowerThird) ss.titleLowerThirdColor else ss.titleColor)
+        }
     }
     val lyricsColor = remember(ss.lyricsColor, ss.lyricsLowerThirdColor, isLowerThird, isKey) {
-        if (isKey) Color.White
-        else parseHexColor(if (isLowerThird) ss.lyricsLowerThirdColor else ss.lyricsColor)
+        if (isKey) {
+            Color.White
+        } else {
+            parseHexColor(if (isLowerThird) ss.lyricsLowerThirdColor else ss.lyricsColor)
+        }
     }
     val chordColor = remember(ss.lyricsChordColor, ss.lyricsLowerThirdChordColor, isLowerThird, isKey) {
-        if (isKey) Color.White
-        else parseHexColor(if (isLowerThird) ss.lyricsLowerThirdChordColor else ss.lyricsChordColor)
+        if (isKey) {
+            Color.White
+        } else {
+            parseHexColor(if (isLowerThird) ss.lyricsLowerThirdChordColor else ss.lyricsChordColor)
+        }
     }
     // Look-ahead next section preview font settings (resolved per fullscreen / lower third)
     val laColor = remember(ss.lookAheadNextColor, ss.lowerThirdLookAheadNextColor, isLowerThird, isKey) {
-        if (isKey) Color.White
-        else parseHexColor(if (isLowerThird) ss.lowerThirdLookAheadNextColor else ss.lookAheadNextColor)
+        if (isKey) {
+            Color.White
+        } else {
+            parseHexColor(if (isLowerThird) ss.lowerThirdLookAheadNextColor else ss.lookAheadNextColor)
+        }
     }
     val laFontFamily = remember(ss.lookAheadNextFontType, ss.lowerThirdLookAheadNextFontType, isLowerThird) {
         systemFontFamilyOrDefault(if (isLowerThird) ss.lowerThirdLookAheadNextFontType else ss.lookAheadNextFontType)

@@ -80,8 +80,11 @@ class CompanionSatelliteViewModel {
             CompanionSurfacePlacement.RIGHT_SIDEBAR -> settings.rightSidebarDeviceId.takeIf { it.isNotBlank() }
         }
         if (override != null) return override
-        return if (placement == CompanionSurfacePlacement.TAB) settings.deviceId
-        else "${settings.deviceId}-${placement.name.lowercase()}"
+        return if (placement == CompanionSurfacePlacement.TAB) {
+            settings.deviceId
+        } else {
+            "${settings.deviceId}-${placement.name.lowercase()}"
+        }
     }
 
     /** Connects every enabled placement for [settings] and disconnects any that are no longer

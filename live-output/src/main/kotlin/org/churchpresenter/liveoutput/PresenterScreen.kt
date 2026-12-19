@@ -92,10 +92,13 @@ fun PresenterScreen(
                 // Overscanned so the blur's own faded edge falls outside the screen rather than
                 // showing as a light border down each side — the same 8% PresenterBackgroundLayers
                 // uses, so a background looks the same here as it does under a verse.
-                if (isBlurred) Modifier
+                if (isBlurred) {
+                    Modifier
                     .graphicsLayer { scaleX = BACKGROUND_BLUR_OVERSCAN; scaleY = BACKGROUND_BLUR_OVERSCAN }
                     .blur(backgroundBlurRadius(bgBlur, outputWidth))
-                else Modifier
+                } else {
+                    Modifier
+                }
             )
         ) {
         // Background layer — black when backgrounds disabled (transparent in Browser Source scenes)

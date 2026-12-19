@@ -75,7 +75,8 @@ internal fun ScheduleRowDragHandle(
                 val (chipBg, chipFg) = scheduleChipColors(scheduleItemPaletteIndex(item))
                 if (thumbnail != null) {
                     ScheduleRowThumbnail(item, thumbnail, density, chipBg, chipFg)
-                } else Box(
+                } else {
+                    Box(
                     modifier = if (thumbnailSlot) Modifier.width(density.thumbnailWidth()) else Modifier,
                     contentAlignment = Alignment.Center,
                 ) {
@@ -93,6 +94,7 @@ internal fun ScheduleRowDragHandle(
                             modifier = Modifier.size(SCHEDULE_TYPE_ICON_SIZE)
                         )
                     }
+                }
                 }
             }
         }

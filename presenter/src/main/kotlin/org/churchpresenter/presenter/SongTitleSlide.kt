@@ -170,9 +170,13 @@ internal fun SongTitleSlideContent(
     // app read as plain text and the number belongs in what they read.
     // A boxed line is drawn in its box by the presenter's box layer, and leaves the slide here.
     val unboxed = allLines.filterNot { settings.titleSlideBox(it.element, target.isLowerThird, it.language).enabled }
-    val lines = if (!cornered) unboxed else unboxed
+    val lines = if (!cornered) {
+        unboxed
+    } else {
+        unboxed
         .filterNot { it.element == SongStyleElement.TITLE_SLIDE_NUMBER }
         .map { it.copy(number = null) }
+    }
     val fallbackTitleFont =
         if (target.isLowerThird) settings.titleLowerThirdFontType else settings.titleFontType
     // Fills the box it is given -- the whole slide, or the band -- so the vertical alignment the

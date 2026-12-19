@@ -412,8 +412,11 @@ private fun ZoneLabelCell(
             .fillMaxSize()
             .padding(2.dp)
             .background(
-                if (selected) accent.copy(alpha = SELECTED_ZONE_ALPHA)
-                else AppTheme.colors.shine.copy(alpha = ZONE_ALPHA),
+                if (selected) {
+                    accent.copy(alpha = SELECTED_ZONE_ALPHA)
+                } else {
+                    AppTheme.colors.shine.copy(alpha = ZONE_ALPHA)
+                },
                 shape
             )
             // Two pixels when selected: these cells sit on black whatever the theme, so a light

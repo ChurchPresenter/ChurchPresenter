@@ -59,12 +59,15 @@ class DetectionEngineVersionTest {
     // Score inline: version scoring is asynchronous in production, so asserting on it right after
     // feeding a transcript would otherwise race the scoring thread.
     private fun engine(withCorpus: Boolean) =
-        if (withCorpus) DetectionEngine(
+        if (withCorpus) {
+            DetectionEngine(
             listOf(detecting),
             versionCorpus = { corpus },
             versionScoringExecutor = { it.run() },
         )
-        else DetectionEngine(listOf(detecting), versionScoringExecutor = { it.run() })
+        } else {
+            DetectionEngine(listOf(detecting), versionScoringExecutor = { it.run() })
+        }
 
     /** Announce the chapter, then read two verses in NASB wording — the chapter-scan path. */
     private fun readNasbPassage(e: DetectionEngine): List<ScriptureEvent> {

@@ -27,8 +27,11 @@ internal fun indexOfFirstLiveVerse(verses: List<String>, liveVerseNumbers: Set<I
 internal fun nextLiveVerseNumber(verses: List<String>, refVerse: Int, moveUp: Boolean): Int? {
     if (verses.isEmpty()) return null
     val currentIdx = verses.indexOfFirst { verseNumberOf(it) == refVerse }.takeIf { it >= 0 } ?: 0
-    val nextIdx = if (moveUp) (currentIdx - 1).coerceAtLeast(0)
-                  else (currentIdx + 1).coerceAtMost(verses.size - 1)
+    val nextIdx = if (moveUp) {
+        (currentIdx - 1).coerceAtLeast(0)
+    } else {
+        (currentIdx + 1).coerceAtMost(verses.size - 1)
+    }
     return verses.getOrNull(nextIdx)?.let { verseNumberOf(it) }
 }
 

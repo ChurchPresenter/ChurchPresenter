@@ -524,7 +524,9 @@ data class BibleSettings(
         if (fileName.isBlank() ||
             current.size >= Constants.MAX_BIBLE_TRANSLATIONS ||
             current.any { it.fileName == fileName }
-        ) return this
+        ) {
+            return this
+        }
         return withTranslations(current + BibleTranslationSettings(fileName = fileName))
     }
 

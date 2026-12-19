@@ -119,8 +119,11 @@ private fun ElementRow(state: EditorState, element: ElementSpec) {
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                if (selected) AppTheme.colors.primary.copy(alpha = 0.12f)
-                else AppTheme.colors.surface,
+                if (selected) {
+                    AppTheme.colors.primary.copy(alpha = 0.12f)
+                } else {
+                    AppTheme.colors.surface
+                },
                 AppTheme.shapes.tag
             )
             .rowClick { state.selectElement(if (selected) null else element.id) }
@@ -130,15 +133,21 @@ private fun ElementRow(state: EditorState, element: ElementSpec) {
         Icon(
             imageVector = elementIcon(element),
             contentDescription = null,
-            tint = if (selected) AppTheme.colors.primary
-            else AppTheme.colors.onSurfaceVariant,
+            tint = if (selected) {
+                AppTheme.colors.primary
+            } else {
+                AppTheme.colors.onSurfaceVariant
+            },
             modifier = Modifier.size(16.dp)
         )
         Text(
             element.name,
             style = AppTheme.typography.body,
-            color = if (selected) AppTheme.colors.primary
-            else AppTheme.colors.onSurface,
+            color = if (selected) {
+                AppTheme.colors.primary
+            } else {
+                AppTheme.colors.onSurface
+            },
             modifier = Modifier.weight(1f).padding(start = 8.dp)
         )
         EditorTooltip(Strings.editorTipMoveUp) {

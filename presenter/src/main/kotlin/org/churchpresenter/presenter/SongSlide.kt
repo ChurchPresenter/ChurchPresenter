@@ -167,7 +167,9 @@ internal class SongSlide(
     // Get next section for look-ahead
     val nextSection: LyricSection? = if (lookAheadEnabled && displaySectionIndex >= 0) {
         allLyricSections.getOrNull(displaySectionIndex + 1)?.takeIf { it.lines.isNotEmpty() }
-    } else null
+    } else {
+        null
+    }
 
     // Every language this output draws, sliced the same way: the words now and the
     // words next. One call rather than the four parallel `val`s this replaced --
@@ -287,7 +289,9 @@ internal class SongSlide(
         if (isLowerThird) ss.lowerThirdLookAheadNextFontSizeAutoFit else ss.lookAheadNextFontSizeAutoFit
     val effectiveLaFontSize = if (laAutoFitEnabled) {
         (autoFitFontSize ?: laFontSize).coerceAtMost(laFontSize)
-    } else laFontSize
+    } else {
+        laFontSize
+    }
     private val scaledLaFontSize = (effectiveLaFontSize * scaleFactor).sp
 
     // How each language draws its lyric lines and its look-ahead lines.
@@ -327,14 +331,17 @@ internal class SongSlide(
                 isKey = isKey,
                 shadowOf = this::scaleElementShadow,
             )
-        } else if (!ss.languageOverridesStyle(language)) primaryLyricStyling
-        else songLineStyling(
+        } else if (!ss.languageOverridesStyle(language)) {
+            primaryLyricStyling
+        } else {
+            songLineStyling(
             profile = ss.elementStyle(lyricsElement, songTarget, language),
             autoFitFontSize = if (autoFitEnabled) autoFitFontSize else null,
             scaleFactor = scaleFactor,
             isKey = isKey,
             shadowOf = this::scaleElementShadow,
         )
+        }
     }
     val languageLaStyling = List(MAX_SONG_TRANSLATIONS) { slot ->
         val language = lookOf(slot)
@@ -346,14 +353,17 @@ internal class SongSlide(
                 isKey = isKey,
                 shadowOf = this::scaleElementShadow,
             )
-        } else if (!ss.languageOverridesStyle(language)) primaryLaStyling
-        else songLineStyling(
+        } else if (!ss.languageOverridesStyle(language)) {
+            primaryLaStyling
+        } else {
+            songLineStyling(
             profile = ss.elementStyle(SongStyleElement.NEXT_SECTION, songTarget, language),
             autoFitFontSize = if (laAutoFitEnabled) autoFitFontSize else null,
             scaleFactor = scaleFactor,
             isKey = isKey,
             shadowOf = this::scaleElementShadow,
         )
+        }
     }
 
     // Something held directly under the lyrics takes the marker's place there, and the

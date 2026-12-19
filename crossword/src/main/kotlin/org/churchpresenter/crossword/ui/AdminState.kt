@@ -180,8 +180,11 @@ internal class AdminState(private val scope: CoroutineScope) {
         scheduleAutoSave()
         val unplaced = unique.count { it.number !in puzzle.placedNumbers }
         say(
-            if (unplaced > 0) "Reordered — $unplaced clue(s) not in puzzle"
-            else "Reordered — all ${renumbered.size} clues placed"
+            if (unplaced > 0) {
+                "Reordered — $unplaced clue(s) not in puzzle"
+            } else {
+                "Reordered — all ${renumbered.size} clues placed"
+            }
         )
     }
 

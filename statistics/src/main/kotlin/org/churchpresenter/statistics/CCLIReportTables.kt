@@ -377,8 +377,11 @@ private fun RowScope.TableCell(
         muted -> AppTheme.colors.onSurface.copy(alpha = 0.45f)
         else -> AppTheme.colors.onSurface
     }
-    val style = if (bold) AppTheme.typography.caption.copy(fontWeight = FontWeight.Bold)
-    else AppTheme.typography.caption
+    val style = if (bold) {
+        AppTheme.typography.caption.copy(fontWeight = FontWeight.Bold)
+    } else {
+        AppTheme.typography.caption
+    }
     val mod = if (fixedWidth != null) Modifier.width(fixedWidth.dp) else Modifier.weight(weight)
     Text(
         text,

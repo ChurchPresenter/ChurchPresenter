@@ -145,7 +145,9 @@ class StrongsDictionaryRepository(private val files: DictionaryFiles = Dictionar
         val byRef = if (book != null) {
             val valid = interlinear.getStrongsForBookChapter(book, chapter, verse)
             byLang.filter { it.number in valid }
-        } else byLang
+        } else {
+            byLang
+        }
         val q = query.trim().lowercase()
         val matched = if (q.isEmpty()) {
             byRef

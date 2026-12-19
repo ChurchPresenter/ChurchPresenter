@@ -76,10 +76,11 @@ fun FileVideoPicker(
                 videoPath.substringAfterLast('/').substringAfterLast('\\')
             },
             style = AppTheme.typography.caption,
-            color = if (videoPath.isEmpty())
+            color = if (videoPath.isEmpty()) {
                 AppTheme.colors.onSurface.copy(alpha = 0.6f)
-            else
-                AppTheme.colors.onSurface,
+            } else {
+                AppTheme.colors.onSurface
+            },
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f)

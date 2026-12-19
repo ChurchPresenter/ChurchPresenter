@@ -188,8 +188,11 @@ internal fun SongBackgroundPanel(
     val current = if (target == SongBackgroundTarget.FULL_SCREEN) background else lowerThirdBackground
     val inheritable = if (target == SongBackgroundTarget.FULL_SCREEN) allowInherit else allowInheritLowerThird
     fun update(next: SongBackground) {
-        if (target == SongBackgroundTarget.FULL_SCREEN) onBackgroundChange(next)
-        else onLowerThirdBackgroundChange(next)
+        if (target == SongBackgroundTarget.FULL_SCREEN) {
+            onBackgroundChange(next)
+        } else {
+            onLowerThirdBackgroundChange(next)
+        }
     }
 
     Panel(
@@ -212,8 +215,11 @@ internal fun SongBackgroundPanel(
                 custom = current.isCustom,
                 onMode = { custom ->
                     update(
-                        if (custom) current.copy(type = current.type.ifBlank { SongBackgroundType.COLOR })
-                        else current.copy(type = SongBackgroundType.INHERIT)
+                        if (custom) {
+                            current.copy(type = current.type.ifBlank { SongBackgroundType.COLOR })
+                        } else {
+                            current.copy(type = SongBackgroundType.INHERIT)
+                        }
                     )
                 },
                 onDismiss = onDismiss,

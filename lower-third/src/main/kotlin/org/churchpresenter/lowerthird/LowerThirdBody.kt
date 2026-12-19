@@ -238,8 +238,11 @@ private fun LowerThirdTabScope.LowerThirdListDragHandle() {
         onDragEnd = {
             val newWidthDp = with(density) { listWidthPx.toDp().value.toInt() }
             onSettingsChangeState.value { s ->
-                if (isMaximized) s.copy(maximizedLayout = s.maximizedLayout.copy(lowerThirdListWidthDp = newWidthDp))
-                else s.copy(windowedLayout = s.windowedLayout.copy(lowerThirdListWidthDp = newWidthDp))
+                if (isMaximized) {
+                    s.copy(maximizedLayout = s.maximizedLayout.copy(lowerThirdListWidthDp = newWidthDp))
+                } else {
+                    s.copy(windowedLayout = s.windowedLayout.copy(lowerThirdListWidthDp = newWidthDp))
+                }
             }
         },
     ) { delta ->
@@ -261,9 +264,13 @@ private fun LowerThirdTabScope.LowerThirdPreviewCard(previewOutput: PreviewOutpu
         // ── ATEM upload status ────────────────────────────────────
         val upload = remoteUpload
         if (upload != null && upload.error == null) {
-            val uploadingMsg = if (upload.processing) stringResource(Res.string.atem_processing, upload.name)
-                else if (upload.clip) stringResource(Res.string.atem_uploading_video, upload.name, upload.slot)
-                else stringResource(Res.string.atem_uploading_image, upload.name, upload.slot)
+            val uploadingMsg = if (upload.processing) {
+                stringResource(Res.string.atem_processing, upload.name)
+            } else if (upload.clip) {
+                stringResource(Res.string.atem_uploading_video, upload.name, upload.slot)
+            } else {
+                stringResource(Res.string.atem_uploading_image, upload.name, upload.slot)
+            }
             Column(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),

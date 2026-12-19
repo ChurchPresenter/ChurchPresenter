@@ -263,8 +263,11 @@ private fun TranslationRow(
             value = bibleFileDisplayNames[translation.fileName] ?: translation.fileName,
             options = slotOptions,
             onValueChange = { displayName ->
-                val fileName = if (displayName == noneStr) "" else
+                val fileName = if (displayName == noneStr) {
+                    ""
+                } else {
                     bibleFileDisplayNames.entries.find { it.value == displayName }?.key ?: displayName
+                }
                 onSettingsChange { app ->
                     // Setting a slot to None takes a translation out of the stack, so it has to
                     // carry the output selections with it exactly as the delete button does.

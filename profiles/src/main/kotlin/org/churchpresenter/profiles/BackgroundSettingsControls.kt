@@ -323,8 +323,11 @@ internal fun BackgroundColorPicker(
                         .background(parseHexColor(hex))
                         .border(
                             2.dp,
-                            if (selected) AppTheme.colors.primary
-                            else AppTheme.colors.outlineVariant,
+                            if (selected) {
+                                AppTheme.colors.primary
+                            } else {
+                                AppTheme.colors.outlineVariant
+                            },
                             AppTheme.shapes.chip
                         )
                         .clickable { onColorChange(hex) }

@@ -26,8 +26,11 @@ internal fun qaActionType(action: String): RemoteEventType = when (action) {
 internal fun remoteEventLabel(item: ScheduleItem): Pair<String, String> = when (item) {
     is ScheduleItem.SongItem -> "${item.songNumber} - ${item.title}" to item.songbook
     is ScheduleItem.BibleVerseItem -> {
-        val ref = if (item.verseRange.isNotEmpty()) "${item.bookName} ${item.chapter}:${item.verseRange}"
-        else "${item.bookName} ${item.chapter}:${item.verseNumber}"
+        val ref = if (item.verseRange.isNotEmpty()) {
+            "${item.bookName} ${item.chapter}:${item.verseRange}"
+        } else {
+            "${item.bookName} ${item.chapter}:${item.verseNumber}"
+        }
         ref to item.verseText.take(SUMMARY_PREVIEW_CHARS)
     }
 

@@ -127,9 +127,11 @@ private fun avfoundationCamerasFrom(ffmpegOutput: String): List<CameraDevice> {
             continue
         }
 
-        if (line.contains("AVFoundation video devices")) isVideo = true
-        else if (line.contains("AVFoundation audio devices")) isVideo = false
-        else if (isVideo) addIndexedAvfDevice(line, devices, seenNames)
+        if (line.contains("AVFoundation video devices")) {
+            isVideo = true
+        } else if (line.contains("AVFoundation audio devices")) {
+            isVideo = false
+        } else if (isVideo) addIndexedAvfDevice(line, devices, seenNames)
     }
 
     return devices

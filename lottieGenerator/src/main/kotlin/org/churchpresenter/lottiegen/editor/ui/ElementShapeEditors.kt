@@ -416,8 +416,11 @@ private fun StrokeEditor(paint: PaintSpec, onChange: (PaintSpec) -> Unit) {
                     onChange(
                         paint.copy(
                             stroke = stroke.copy(
-                                width = if (label == Strings.editorStrokeEm) StrokeWidthSpec.Em(NEW_STROKE_EM)
-                                else StrokeWidthSpec.FromConfig
+                                width = if (label == Strings.editorStrokeEm) {
+                                    StrokeWidthSpec.Em(NEW_STROKE_EM)
+                                } else {
+                                    StrokeWidthSpec.FromConfig
+                                }
                             )
                         )
                     )
@@ -485,10 +488,13 @@ internal fun TextOptionsEditor(element: TextElement, onChange: (TextElement) -> 
             onCheckedChange = {
                 onChange(
                     element.copy(
-                        animator = if (it) TextAnimatorSpec(
+                        animator = if (it) {
+                            TextAnimatorSpec(
                             TextAnimatorKind.SEQUENTIAL_REVEAL, 0.0, NEW_REVEAL_SPAN_PCT, NEW_REVEAL_EASE,
                         )
-                        else null
+                        } else {
+                            null
+                        }
                     )
                 )
             }

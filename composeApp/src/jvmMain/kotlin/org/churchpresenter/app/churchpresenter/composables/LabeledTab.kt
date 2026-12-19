@@ -42,13 +42,16 @@ private val LABELED_TAB_MIN_WIDTH_LARGE = 128.dp
  * which is what pushed the last tabs of the strip behind the scroll arrow.
  */
 fun labeledTabMinWidth(style: TabLabelStyle, margin: TabLabelMargin = TabLabelMargin.NORMAL): Dp =
-    if (style != TabLabelStyle.ICONS) 0.dp
-    else when (margin) {
+    if (style != TabLabelStyle.ICONS) {
+        0.dp
+    } else {
+        when (margin) {
         TabLabelMargin.SMALL -> LABELED_TAB_MIN_WIDTH_SMALL
         TabLabelMargin.SMALL_NORMAL -> LABELED_TAB_MIN_WIDTH_SMALL_NORMAL
         TabLabelMargin.NORMAL -> LABELED_TAB_MIN_WIDTH
         TabLabelMargin.NORMAL_LARGE -> LABELED_TAB_MIN_WIDTH_NORMAL_LARGE
         TabLabelMargin.LARGE -> LABELED_TAB_MIN_WIDTH_LARGE
+    }
     }
 
 /** Space either side of a named tab's content: Material pads 16dp, too much for a strip of a dozen. */

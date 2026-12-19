@@ -85,11 +85,15 @@ internal fun buildTextStyle(
         fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
         fontStyle = if (italic) FontStyle.Italic else FontStyle.Normal,
         textDecoration = if (underline) TextDecoration.Underline else TextDecoration.None,
-        shadow = if (shadow) Shadow(
+        shadow = if (shadow) {
+            Shadow(
             color = shadowColor.copy(alpha = shadowOpacity / 100f),
             offset = Offset(shadowSize / SHADOW_OFFSET_DIVISOR, shadowSize / SHADOW_OFFSET_DIVISOR),
             blurRadius = shadowSize / 5f
-        ) else null
+        )
+        } else {
+            null
+        }
     )
 }
 

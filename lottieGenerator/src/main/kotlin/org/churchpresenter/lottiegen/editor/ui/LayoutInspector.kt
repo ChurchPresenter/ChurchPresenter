@@ -65,8 +65,9 @@ fun LayoutInspector(state: EditorState) {
                     onMove = { delta ->
                         update {
                             val target = index + delta
-                            if (target < 0 || target >= it.slots.size) it
-                            else {
+                            if (target < 0 || target >= it.slots.size) {
+                                it
+                            } else {
                                 val slots = it.slots.toMutableList()
                                 val moved = slots.removeAt(index)
                                 slots.add(target, moved)

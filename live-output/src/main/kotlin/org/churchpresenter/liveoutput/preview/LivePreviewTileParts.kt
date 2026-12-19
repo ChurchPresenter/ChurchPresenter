@@ -167,8 +167,11 @@ internal fun PreviewWebsiteMirror(presenterManager: PresenterManager, profile: O
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = if (presenterManager.websiteUrl.value.isBlank()) stringResource(Res.string.live_preview_nothing)
-                       else presenterManager.websiteUrl.value,
+                text = if (presenterManager.websiteUrl.value.isBlank()) {
+                    stringResource(Res.string.live_preview_nothing)
+                } else {
+                    presenterManager.websiteUrl.value
+                },
                 color = AppTheme.colors.shine.copy(alpha = 0.5f),
                 fontSize = AppTheme.typography.captionSmall.fontSize,
                 maxLines = 2

@@ -90,8 +90,11 @@ class BebliaCatalogIndexTest {
             respond(
                 content = body,
                 status = status,
-                headers = if (etag.isBlank()) headersOf(HttpHeaders.ContentType, "application/json")
-                else headersOf(HttpHeaders.ETag, etag),
+                headers = if (etag.isBlank()) {
+                    headersOf(HttpHeaders.ContentType, "application/json")
+                } else {
+                    headersOf(HttpHeaders.ETag, etag)
+                },
             )
         },
     )

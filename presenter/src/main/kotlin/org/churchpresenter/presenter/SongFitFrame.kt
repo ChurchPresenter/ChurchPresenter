@@ -142,8 +142,11 @@ private fun SongLook.sectionsForFit(): Pair<Boolean, List<LyricSection>> {
             LyricSection(
                 lines = pages[i],
                 translations = languagePages.drop(1).map { pagesOfLanguage ->
-                    if (pagesOfLanguage.isEmpty()) SectionTranslation()
-                    else SectionTranslation(lines = pagesOfLanguage.getOrElse(i) { pagesOfLanguage.last() })
+                    if (pagesOfLanguage.isEmpty()) {
+                        SectionTranslation()
+                    } else {
+                        SectionTranslation(lines = pagesOfLanguage.getOrElse(i) { pagesOfLanguage.last() })
+                    }
                 },
             )
         }
@@ -161,9 +164,13 @@ private fun SongLook.sectionsForFit(): Pair<Boolean, List<LyricSection>> {
                         SectionTranslation(title = own?.title.orEmpty(), lines = joined)
                     },
                 )
-            } else section
+            } else {
+                section
+            }
         }
-    } else allLyricSections
+    } else {
+        allLyricSections
+    }
     return fitIsLineMode to sectionsForFit
 }
 

@@ -230,8 +230,11 @@ object SslCertificateManager {
             GeneralName(GeneralName.dNSName, "localhost"),
             ipSan("127.0.0.1")
         )
-        if (isIpAddress(serverHost)) sanList += ipSan(serverHost)
-        else sanList += GeneralName(GeneralName.dNSName, serverHost)
+        if (isIpAddress(serverHost)) {
+            sanList += ipSan(serverHost)
+        } else {
+            sanList += GeneralName(GeneralName.dNSName, serverHost)
+        }
 
         val serverCert = sign(
             JcaX509v3CertificateBuilder(

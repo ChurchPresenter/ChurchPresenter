@@ -93,8 +93,11 @@ internal fun Segment(label: String, selected: Boolean, enabled: Boolean = true, 
             fontSize = AppTheme.typography.captionSmall.fontSize,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             maxLines = 1,
-            color = if (selected) AppTheme.colors.onPrimary
-                    else AppTheme.colors.onSurfaceVariant,
+            color = if (selected) {
+                AppTheme.colors.onPrimary
+            } else {
+                AppTheme.colors.onSurfaceVariant
+            },
         )
     }
 }
@@ -110,8 +113,11 @@ internal fun CategoryPill(label: String, selected: Boolean, onClick: () -> Unit)
             .height(24.dp)
             .clip(AppTheme.shapes.tile)
             .background(
-                if (selected) AppTheme.colors.secondaryContainer
-                else AppTheme.colors.surfaceContainerLowest
+                if (selected) {
+                    AppTheme.colors.secondaryContainer
+                } else {
+                    AppTheme.colors.surfaceContainerLowest
+                }
             )
             .border(
                 1.dp,
@@ -127,8 +133,11 @@ internal fun CategoryPill(label: String, selected: Boolean, onClick: () -> Unit)
             fontSize = AppTheme.typography.captionSmall.fontSize,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             maxLines = 1,
-            color = if (selected) AppTheme.colors.onSecondaryContainer
-                    else AppTheme.colors.onSurfaceVariant,
+            color = if (selected) {
+                AppTheme.colors.onSecondaryContainer
+            } else {
+                AppTheme.colors.onSurfaceVariant
+            },
         )
     }
 }
@@ -141,8 +150,11 @@ internal fun PresetButton(label: String, selected: Boolean, modifier: Modifier =
             .height(23.dp)
             .clip(AppTheme.shapes.chip)
             .background(
-                if (selected) AppTheme.colors.secondaryContainer
-                else AppTheme.colors.surfaceContainerLowest
+                if (selected) {
+                    AppTheme.colors.secondaryContainer
+                } else {
+                    AppTheme.colors.surfaceContainerLowest
+                }
             )
             .border(
                 1.dp,
@@ -157,8 +169,11 @@ internal fun PresetButton(label: String, selected: Boolean, modifier: Modifier =
             fontSize = AppTheme.typography.overline.fontSize,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             maxLines = 1,
-            color = if (selected) AppTheme.colors.onSecondaryContainer
-                    else AppTheme.colors.onSurfaceVariant,
+            color = if (selected) {
+                AppTheme.colors.onSecondaryContainer
+            } else {
+                AppTheme.colors.onSurfaceVariant
+            },
         )
     }
 }
@@ -220,8 +235,11 @@ internal fun SwatchTile(
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            color = if (selected) AppTheme.colors.onSurface
-                    else AppTheme.colors.onSurfaceVariant,
+            color = if (selected) {
+                AppTheme.colors.onSurface
+            } else {
+                AppTheme.colors.onSurfaceVariant
+            },
         )
     }
 }

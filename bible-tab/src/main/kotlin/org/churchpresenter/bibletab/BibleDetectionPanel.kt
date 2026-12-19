@@ -220,16 +220,22 @@ private fun DetectionStatusRow(
                 Icon(
                     imageVector = Icons.Filled.Mic,
                     contentDescription = null,
-                    tint = if (statusIsError) AppTheme.colors.error
-                           else AppTheme.colors.onSurfaceVariant.copy(alpha = 0.45f),
+                    tint = if (statusIsError) {
+                        AppTheme.colors.error
+                    } else {
+                        AppTheme.colors.onSurfaceVariant.copy(alpha = 0.45f)
+                    },
                     modifier = Modifier.size(12.dp)
                 )
                 Spacer(Modifier.width(5.dp))
                 Text(
                     text = statusText,
                     style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize),
-                    color = if (statusIsError) AppTheme.colors.error
-                            else AppTheme.colors.onSurfaceVariant.copy(alpha = 0.45f)
+                    color = if (statusIsError) {
+                        AppTheme.colors.error
+                    } else {
+                        AppTheme.colors.onSurfaceVariant.copy(alpha = 0.45f)
+                    }
                 )
             }
 
@@ -387,8 +393,11 @@ private fun DetectionRow(
         modifier = Modifier.fillMaxWidth()
             .testTag(DETECTION_ROW_TAG)
             .background(
-                if (isSelected) AppTheme.colors.surfaceVariant
-                else AppTheme.colors.surface
+                if (isSelected) {
+                    AppTheme.colors.surfaceVariant
+                } else {
+                    AppTheme.colors.surface
+                }
             )
             .drawBehind {
                 if (isSelected) drawRect(color = markerColor, size = Size(SELECTION_BAR_WIDTH, size.height))

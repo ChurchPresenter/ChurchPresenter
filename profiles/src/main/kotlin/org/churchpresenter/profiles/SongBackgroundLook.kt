@@ -211,8 +211,11 @@ private fun YourColor(background: SongBackground, onChange: (SongBackground) -> 
                         .background(parseHexColor(hex))
                         .border(
                             1.dp,
-                            if (selected) AppTheme.colors.primary
-                            else AppTheme.colors.outlineVariant,
+                            if (selected) {
+                                AppTheme.colors.primary
+                            } else {
+                                AppTheme.colors.outlineVariant
+                            },
                             AppTheme.shapes.tag,
                         )
                         .clickable {

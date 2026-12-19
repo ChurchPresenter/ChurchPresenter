@@ -48,6 +48,9 @@ object KioskPin {
     private fun ByteArray.hex(): String = joinToString("") { "%02x".format(it) }
 
     private fun String.unhex(): ByteArray? =
-        if (length % 2 != 0 || any { it !in '0'..'9' && it !in 'a'..'f' }) null
-        else chunked(2).map { it.toInt(HEX).toByte() }.toByteArray()
+        if (length % 2 != 0 || any { it !in '0'..'9' && it !in 'a'..'f' }) {
+            null
+        } else {
+            chunked(2).map { it.toInt(HEX).toByte() }.toByteArray()
+        }
 }

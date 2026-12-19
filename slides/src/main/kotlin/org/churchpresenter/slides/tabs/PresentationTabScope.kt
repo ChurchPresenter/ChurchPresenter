@@ -93,7 +93,9 @@ internal class PresentationTabScope(
                     goesForward(shortcuts, keyEvent) -> { viewModel.nextSlide(onInstanceLinkSendNextSlide); true }
                     else -> false
                 }
-            } else false
+            } else {
+                false
+            }
         }
         return when {
             goesBack(shortcuts, keyEvent) -> { goPrevious(viewModel); true }
@@ -107,7 +109,9 @@ internal class PresentationTabScope(
                 if (presenterManager?.isLive(Presenting.PRESENTATION) == true) {
                     onFreezeToggle()
                     true
-                } else false
+                } else {
+                    false
+                }
             }
             else -> false
         }

@@ -157,8 +157,11 @@ internal fun classifyCameraFfmpegStderr(
         // produces, and telling someone whose camera is idle that another application has it sends
         // them looking for a program that does not exist. See [PERMISSION_OR_UNAVAILABLE].
         text.containsAny("input/output error", "i/o error") ->
-            if (scheme == AVFOUNDATION_SCHEME) CameraFailure.PERMISSION_OR_UNAVAILABLE
-            else CameraFailure.DEVICE_BUSY
+            if (scheme == AVFOUNDATION_SCHEME) {
+                CameraFailure.PERMISSION_OR_UNAVAILABLE
+            } else {
+                CameraFailure.DEVICE_BUSY
+            }
 
         else -> CameraFailure.UNKNOWN
     }

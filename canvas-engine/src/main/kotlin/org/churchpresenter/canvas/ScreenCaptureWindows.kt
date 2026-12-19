@@ -58,7 +58,9 @@ internal fun parseWmctrlWindows(output: String): List<WindowInfo> =
                 val id = parts[0].removePrefix("0x").toLongOrNull(HEX_RADIX) ?: 0L
                 val title = parts[3]
                 if (title.isNotBlank()) WindowInfo(title, id) else null
-            } else null
+            } else {
+                null
+            }
         }
 
 private fun listWindowsWindows(): List<WindowInfo> {

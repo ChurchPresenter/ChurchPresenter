@@ -546,8 +546,10 @@ private fun ScreenOutputs(
     presenterOutputContent: @Composable (ScreenAssignment, Presenting, Int?) -> Unit,
     window: OutputWindowHost,
 ) {
-    val targetScreenIndex = if (hasNoPrimaryTarget(slot.assignment)) null
-        else primaryOutputScreenIndex(
+    val targetScreenIndex = if (hasNoPrimaryTarget(slot.assignment)) {
+        null
+    } else {
+        primaryOutputScreenIndex(
         matchedByBounds = findScreenIndexByBounds(
             screens,
             slot.assignment.targetBoundsX,
@@ -559,6 +561,7 @@ private fun ScreenOutputs(
         screenCount = screens.size,
         positionalFallback = positionalFallback,
         )
+    }
 
     // A merge of real displays opens one window, on its first display, across them all.
     val attached = screens.map { it.defaultConfiguration.bounds.asDisplayRect() }
@@ -694,7 +697,9 @@ private fun KeyOutputWindow(
                                 env.mediaViewModel.pause()
                                 env.presenterManager.requestClearDisplay()
                                 true
-                            } else false
+                            } else {
+                                false
+                            }
                         }
                 ) {
                     CrossfadedOutput(

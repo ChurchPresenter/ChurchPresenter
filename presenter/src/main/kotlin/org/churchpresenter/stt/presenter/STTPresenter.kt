@@ -396,10 +396,17 @@ private fun captionLook(s: STTSettings, outputRole: String): CaptionColors {
     val textColor = if (isKey) Color.White else parseHexColor(s.textColor)
     val translationColor = if (isKey) Color.White else parseHexColor(s.translationTextColor)
     val bgOpacity = (s.backgroundOpacity / 100f).coerceIn(0f, 1f)
-    val cardBg = if (isKey) Color.White
-                 else parseHexColor(if (
+    val cardBg = if (isKey) {
+        Color.White
+    } else {
+        parseHexColor(if (
                      s.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT
-                 ) "#1E1E2E" else s.backgroundColor).copy(alpha = bgOpacity)
+                 ) {
+                     "#1E1E2E"
+                 } else {
+                     s.backgroundColor
+                 }).copy(alpha = bgOpacity)
+    }
     val fontFamily = systemFontFamilyOrDefault(s.fontType)
 
     val shadowColorBase = parseHexColor(s.shadowColor)

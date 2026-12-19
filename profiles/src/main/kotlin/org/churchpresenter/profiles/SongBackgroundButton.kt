@@ -84,8 +84,11 @@ fun SongBackgroundButton(
         custom -> AppTheme.colors.primary.copy(alpha = QUIET_TINT_ALPHA)
         else -> AppTheme.colors.outlineVariant
     }
-    val ink = if (custom || expanded) AppTheme.colors.primary
-              else AppTheme.colors.onSurfaceVariant
+    val ink = if (custom || expanded) {
+        AppTheme.colors.primary
+    } else {
+        AppTheme.colors.onSurfaceVariant
+    }
     val caret by animateFloatAsState(if (expanded) CARET_OPEN_DEGREES else 0f, label = "bgCaret")
 
     Box {
@@ -95,8 +98,11 @@ fun SongBackgroundButton(
                 .height(28.dp)
                 .clip(AppTheme.shapes.control)
                 .background(
-                    if (expanded || custom) AppTheme.colors.primary.copy(alpha = CHIP_FILL_ALPHA)
-                    else AppTheme.colors.surfaceContainerHigh
+                    if (expanded || custom) {
+                        AppTheme.colors.primary.copy(alpha = CHIP_FILL_ALPHA)
+                    } else {
+                        AppTheme.colors.surfaceContainerHigh
+                    }
                 )
                 .border(1.dp, tint, AppTheme.shapes.control)
                 .chipClick { onExpandedChange(!expanded) }

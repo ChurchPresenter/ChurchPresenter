@@ -10,8 +10,11 @@ fun shouldShowPresenterWindowFor(mode: Presenting): Boolean = mode != Presenting
 
 /** Whether this output draws the configured background, which is a separate switch per layout. */
 fun showsOutputBackground(profile: OutputProfile): Boolean =
-    if (profile.isLowerThird) profile.look.background.lowerThird
-    else profile.look.background.fullscreen
+    if (profile.isLowerThird) {
+        profile.look.background.lowerThird
+    } else {
+        profile.look.background.fullscreen
+    }
 
 /** What an output is showing: its own lock when it has one, otherwise whatever is live. */
 fun effectiveOutputMode(

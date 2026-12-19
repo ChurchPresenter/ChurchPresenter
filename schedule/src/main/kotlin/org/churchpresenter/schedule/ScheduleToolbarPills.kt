@@ -196,8 +196,11 @@ internal fun ScheduleHistoryButtons(
         if (ScheduleToolbarButton.UNDO.shownIn(hiddenButtons)) {
             ToolbarButton(
                 painter = painterResource(IconRes.drawable.ic_undo),
-                text = if (undoKeys.isEmpty()) stringResource(Res.string.tooltip_undo_unbound)
-                       else stringResource(Res.string.tooltip_undo, undoKeys),
+                text = if (undoKeys.isEmpty()) {
+                    stringResource(Res.string.tooltip_undo_unbound)
+                } else {
+                    stringResource(Res.string.tooltip_undo, undoKeys)
+                },
                 onClick = onUndo,
                 modifier = Modifier.testTag(ScheduleToolbarTags.UNDO),
                 enabled = canUndo,
@@ -207,8 +210,11 @@ internal fun ScheduleHistoryButtons(
         if (ScheduleToolbarButton.REDO.shownIn(hiddenButtons)) {
             ToolbarButton(
                 painter = painterResource(IconRes.drawable.ic_redo),
-                text = if (redoKeys.isEmpty()) stringResource(Res.string.tooltip_redo_unbound)
-                       else stringResource(Res.string.tooltip_redo, redoKeys),
+                text = if (redoKeys.isEmpty()) {
+                    stringResource(Res.string.tooltip_redo_unbound)
+                } else {
+                    stringResource(Res.string.tooltip_redo, redoKeys)
+                },
                 onClick = onRedo,
                 modifier = Modifier.testTag(ScheduleToolbarTags.REDO),
                 enabled = canRedo,

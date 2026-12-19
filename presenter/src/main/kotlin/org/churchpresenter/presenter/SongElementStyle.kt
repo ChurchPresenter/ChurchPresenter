@@ -158,8 +158,11 @@ fun SongSettings.withElementStyle(
         val credit = style.toCreditStyle()
         copy(
             layoutExtras = layoutExtras.copy(
-                titleSlideNumber = if (target.isLowerThird) number.copy(lowerThird = credit)
-                                   else number.copy(fullScreen = credit),
+                titleSlideNumber = if (target.isLowerThird) {
+                    number.copy(lowerThird = credit)
+                } else {
+                    number.copy(fullScreen = credit)
+                },
             ),
         )
     }
@@ -168,8 +171,11 @@ fun SongSettings.withElementStyle(
         val credit = style.toCreditStyle()
         copy(
             layoutExtras = layoutExtras.copy(
-                sectionLabel = if (target.isLowerThird) label.copy(lowerThird = credit)
-                               else label.copy(fullScreen = credit),
+                sectionLabel = if (target.isLowerThird) {
+                    label.copy(lowerThird = credit)
+                } else {
+                    label.copy(fullScreen = credit)
+                },
             ),
         )
     }

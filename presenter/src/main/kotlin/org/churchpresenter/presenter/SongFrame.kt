@@ -124,12 +124,15 @@ internal class SongFrame(
             blurRadius = 12f * scaleFactor * mul
         )
     }
-    val titleTextStyleScaled = if (effectiveTitleShadow)
+    val titleTextStyleScaled = if (effectiveTitleShadow) {
         titleTextStyle.copy(shadow = scaleElementShadow(
             if (isLowerThird) ss.titleLowerThirdShadowColor else ss.titleShadowColor,
             if (isLowerThird) ss.titleLowerThirdShadowSize else ss.titleShadowSize,
             if (isLowerThird) ss.titleLowerThirdShadowOpacity else ss.titleShadowOpacity
-        )) else titleTextStyle
+        ))
+    } else {
+        titleTextStyle
+    }
     val songNumberTextStyleScaled = if (numberStyleProfile.shadow) {
         songNumberTextStyle.copy(
             shadow = scaleElementShadow(
@@ -141,12 +144,15 @@ internal class SongFrame(
     } else {
         songNumberTextStyle
     }
-    val lyricsTextStyleScaled = if (effectiveLyricsShadow)
+    val lyricsTextStyleScaled = if (effectiveLyricsShadow) {
         lyricsTextStyle.copy(shadow = scaleElementShadow(
             if (isLowerThird) ss.lyricsLowerThirdShadowColor else ss.lyricsShadowColor,
             if (isLowerThird) ss.lyricsLowerThirdShadowSize else ss.lyricsShadowSize,
             if (isLowerThird) ss.lyricsLowerThirdShadowOpacity else ss.lyricsShadowOpacity
-        )) else lyricsTextStyle
+        ))
+    } else {
+        lyricsTextStyle
+    }
     private val effectiveTitleFontSize = if (isLowerThird) ss.titleLowerThirdFontSize else ss.titleFontSize
     val scaledTitleFontSize = (effectiveTitleFontSize * scaleFactor).sp
     val settingsLyricsFontSize = if (isLowerThird) {
@@ -168,7 +174,9 @@ internal class SongFrame(
     val autoFitEnabled = if (isLowerThird) ss.lyricsLowerThirdFontSizeAutoFit else ss.lyricsFontSizeAutoFit
     val effectiveLyricsFontSize = if (autoFitEnabled) {
         (autoFitFontSize ?: settingsLyricsFontSize).coerceAtMost(settingsLyricsFontSize)
-    } else settingsLyricsFontSize
+    } else {
+        settingsLyricsFontSize
+    }
 
     val scaledLyricsFontSize = (effectiveLyricsFontSize * scaleFactor).sp
     val scaledSongNumberFontSize = (effectiveSongNumberFontSize * scaleFactor).sp
@@ -361,8 +369,11 @@ private fun SongFrame.SongTextArea() {
             // For a lower third, the padding moves inside the band's own box below instead of
             // applying here -- see the comment there for why.
             .then(
-                if (isLowerThird) Modifier
-                else Modifier.padding(start = leftOffSet, end = rightOffSet, top = topOffSet, bottom = bottomOffSet)
+                if (isLowerThird) {
+                    Modifier
+                } else {
+                    Modifier.padding(start = leftOffSet, end = rightOffSet, top = topOffSet, bottom = bottomOffSet)
+                }
             ),
         contentAlignment = if (isLowerThird) Alignment.BottomCenter else contentAlignment
     ) {

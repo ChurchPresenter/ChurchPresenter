@@ -190,8 +190,11 @@ private object SpbParse {
         val verses = mutableListOf<EngineVerse>()
         var pastSeparator = false
         for (line in file.readLines(Charsets.UTF_8)) {
-            if (!pastSeparator) pastSeparator = header.read(line)
-            else verseRow(line)?.let(verses::add)
+            if (!pastSeparator) {
+                pastSeparator = header.read(line)
+            } else {
+                verseRow(line)?.let(verses::add)
+            }
         }
         return if (header.abbreviation.isBlank()) null else translationOf(file, header, verses, seenIds)
     }

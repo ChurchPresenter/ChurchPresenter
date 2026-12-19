@@ -71,7 +71,7 @@ internal fun LowerThirdTabScope.LowerThirdTitleBar(previewOutput: PreviewOutput)
         val outputWidth = previewOutput.size.width
         val outputHeight = previewOutput.size.height
         val screenAR = previewOutput.size.aspectRatio
-        if (kotlin.math.abs(comp.width / comp.height - screenAR) > 0.05f)
+        if (kotlin.math.abs(comp.width / comp.height - screenAR) > 0.05f) {
             stringResource(
                 Res.string.aspect_ratio_mismatch,
                 comp.width.toInt(),
@@ -81,8 +81,12 @@ internal fun LowerThirdTabScope.LowerThirdTitleBar(previewOutput: PreviewOutput)
                 outputHeight,
                 formatAspectRatio(outputWidth, outputHeight),
             )
-        else null
-    } else null
+        } else {
+            null
+        }
+    } else {
+        null
+    }
     // One bar: the preset name, then ATEM, then the Play · Add to Schedule · Go Live tail.
     // There is no second controls row — everything it held now sits here, which is the
     // shape the Pictures and Presentation headers use. FlowRow so the ATEM buttons wrap

@@ -124,8 +124,10 @@ internal fun liveHistoryEntryOf(
     return when (mode) {
         Presenting.LYRICS -> {
             val section = pm.lyricSection.value
-            if (section.title.isBlank() && section.lines.isEmpty()) none
-            else LiveHistoryEntry(
+            if (section.title.isBlank() && section.lines.isEmpty()) {
+                none
+            } else {
+                LiveHistoryEntry(
                 contentType = mode.name,
                 songNumber = section.songNumber,
                 songTitle = section.title,
@@ -133,16 +135,20 @@ internal fun liveHistoryEntryOf(
                 sectionType = section.type.ifEmpty { null },
                 lineIndex = pm.songDisplayLineIndex.value,
             )
+            }
         }
         Presenting.BIBLE -> {
             val verse = pm.selectedVerse.value
             val verses = verse.verseRange.ifBlank { verse.verseNumber.toString() }
-            if (verse.bookName.isBlank()) none
-            else LiveHistoryEntry(
+            if (verse.bookName.isBlank()) {
+                none
+            } else {
+                LiveHistoryEntry(
                 contentType = mode.name,
                 verseCode = verseCode?.let { (b, c, v) -> "B%03dC%03dV%03d".format(Locale.ROOT, b, c, v) },
                 reference = "${verse.bookName} ${verse.chapter}:$verses",
             )
+            }
         }
         Presenting.PRESENTATION -> {
             val slide = pm.liveSlide.value

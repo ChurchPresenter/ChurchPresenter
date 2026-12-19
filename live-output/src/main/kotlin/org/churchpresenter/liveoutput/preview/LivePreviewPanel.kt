@@ -316,8 +316,8 @@ internal fun SingleDisplayPreview(
         // ── Stage Monitor: dedicated presenter-confidence layout, not the normal presenter ──
         if (profile.displayMode == Constants.DISPLAY_MODE_STAGE_MONITOR) {
             PreviewStageMonitor(presenterManager, profile, outputSettings, outputSize, effectiveMode, transposeSteps)
-        } else
-        // ── Scaled presenter content (all modes except WEBSITE) ───────────────
+        } else {
+            // ── Scaled presenter content (all modes except WEBSITE) ───────────────
         // JavaFX/Swing heavyweight components cannot be scaled by Compose layout,
         // so WEBSITE is handled separately below at native size.
         if (effectiveMode != Presenting.WEBSITE) {
@@ -335,6 +335,7 @@ internal fun SingleDisplayPreview(
                     )
                 }
             }
+        }
         }
 
         // ── WEBSITE: display live screenshot captured from WebTab's WebView ─

@@ -66,8 +66,11 @@ internal fun OutputProfilePicker(
     var expanded by remember { mutableStateOf(false) }
     Box(modifier = modifier) {
         StandardButton(
-            text = if (activeProfileId == BLANK_OUTPUT_PROFILE_ID) stringResource(Res.string.output_profile_blank)
-                        else active?.let { it.name.ifBlank { it.id } }.orEmpty(),
+            text = if (activeProfileId == BLANK_OUTPUT_PROFILE_ID) {
+                stringResource(Res.string.output_profile_blank)
+            } else {
+                active?.let { it.name.ifBlank { it.id } }.orEmpty()
+            },
             onClick = { expanded = true },
             modifier = Modifier.fillMaxWidth(),
             hierarchy = ButtonHierarchy.Secondary,

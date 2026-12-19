@@ -187,10 +187,13 @@ class SpecPort12Test {
         // band-anchors it 37 em inward of that extent center (flow-signed).
         val flowSign = if (cfg.align == "right") -1.0 else 1.0
         if (layerName == "Info Mask") {
-            val justifyHalf = if (cfg.align == "center") 0.0
-            else flowSign * measuredWidth(
+            val justifyHalf = if (cfg.align == "center") {
+                0.0
+            } else {
+                flowSign * measuredWidth(
                 cfg.infoText, cfg, cfg.infoSize, cfg.infoWeight, cfg.infoTransform, scaledBase,
             ) / 2.0
+            }
             return justifyHalf - flowSign * 37.0 * scaledBase
         }
         if (cfg.align == "center") return 0.0

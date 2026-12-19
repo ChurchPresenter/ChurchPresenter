@@ -243,7 +243,9 @@ class SmugMugSync(
 }
 
 /** The photos already in [dir], by their SmugMug key (the name between the place and the extension). */
-private fun photosIn(dir: Path): Map<String, Path> = if (!dir.isDirectory()) emptyMap() else {
+private fun photosIn(dir: Path): Map<String, Path> = if (!dir.isDirectory()) {
+    emptyMap()
+} else {
     dir.listDirectoryEntries()
         .filter { Files.isRegularFile(it) && !it.name.startsWith(".") }
         .associateBy { it.name.substringAfter('-').substringBeforeLast('.') }

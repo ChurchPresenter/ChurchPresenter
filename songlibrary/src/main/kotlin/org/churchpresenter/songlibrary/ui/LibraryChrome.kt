@@ -116,10 +116,15 @@ internal fun LibraryHeader(state: SongLibraryState, io: CoroutineDispatcher, onN
 
 @Composable
 private fun subhead(state: SongLibraryState): String =
-    if (state.isLoading) stringResource(Res.string.loading)
-    else if (!state.canWrite) stringResource(Res.string.no_song_folder)
-    else if (state.view.isFiltered) stringResource(Res.string.subhead_filtered, state.rows.size, state.songs.size)
-    else stringResource(Res.string.subhead_counts, state.songs.size, state.songbooks.size)
+    if (state.isLoading) {
+        stringResource(Res.string.loading)
+    } else if (!state.canWrite) {
+        stringResource(Res.string.no_song_folder)
+    } else if (state.view.isFiltered) {
+        stringResource(Res.string.subhead_filtered, state.rows.size, state.songs.size)
+    } else {
+        stringResource(Res.string.subhead_counts, state.songs.size, state.songbooks.size)
+    }
 
 @Composable
 internal fun BulkBar(state: SongLibraryState, onBatchEdit: () -> Unit, onDelete: () -> Unit) {

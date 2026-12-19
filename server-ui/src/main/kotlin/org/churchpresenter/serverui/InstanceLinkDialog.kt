@@ -239,8 +239,11 @@ fun InstanceLinkDialogContent(
 
 /** Formats an elapsed-seconds count for the "Last update N ago" readout. */
 internal fun formatInstanceLinkAge(ageSeconds: Long): String =
-    if (ageSeconds < SECONDS_PER_MINUTE) "${ageSeconds}s"
-    else "${ageSeconds / SECONDS_PER_MINUTE}m ${ageSeconds % SECONDS_PER_MINUTE}s"
+    if (ageSeconds < SECONDS_PER_MINUTE) {
+        "${ageSeconds}s"
+    } else {
+        "${ageSeconds / SECONDS_PER_MINUTE}m ${ageSeconds % SECONDS_PER_MINUTE}s"
+    }
 
 /** Short human-readable summary of a [LiveStateDto] for the "Last received" readout. */
 @Composable

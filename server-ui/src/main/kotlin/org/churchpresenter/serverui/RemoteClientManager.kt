@@ -100,8 +100,11 @@ class RemoteClientManager {
         if (clientId.isBlank()) return
         val trimmed = label.trim()
         _lists = _lists.copy(
-            clientLabels = if (trimmed.isEmpty()) _lists.clientLabels - clientId
-                           else _lists.clientLabels + (clientId to trimmed)
+            clientLabels = if (trimmed.isEmpty()) {
+                _lists.clientLabels - clientId
+            } else {
+                _lists.clientLabels + (clientId to trimmed)
+            }
         )
         file.save(_lists)
     }
@@ -127,8 +130,11 @@ private class RemoteClientsFile {
         // What was queued for the file is what it holds, as far as a reader is concerned.
         LatestWriteQueue.shared.flush(clientsFile)
         return try {
-            if (clientsFile.exists()) jsonFormat.decodeFromString(clientsFile.readText())
-            else RemoteClientLists()
+            if (clientsFile.exists()) {
+                jsonFormat.decodeFromString(clientsFile.readText())
+            } else {
+                RemoteClientLists()
+            }
         } catch (_: Exception) { RemoteClientLists() }
     }
 

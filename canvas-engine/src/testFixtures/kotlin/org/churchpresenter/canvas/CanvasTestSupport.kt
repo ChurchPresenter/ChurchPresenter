@@ -54,5 +54,8 @@ const val FONT_SEARCH_LABEL = "Search fonts…"
 
 /** [script] as a command line for the host's own shell: `cmd /c` on Windows, `sh -c` elsewhere. */
 fun shellCommand(script: String): List<String> =
-    if (System.getProperty("os.name").lowercase().contains("win")) listOf("cmd", "/c", script)
-    else listOf("sh", "-c", script)
+    if (System.getProperty("os.name").lowercase().contains("win")) {
+        listOf("cmd", "/c", script)
+    } else {
+        listOf("sh", "-c", script)
+    }

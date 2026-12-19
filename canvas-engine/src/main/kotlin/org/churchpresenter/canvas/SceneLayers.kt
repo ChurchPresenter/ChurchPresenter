@@ -52,7 +52,9 @@ internal fun SceneSourceLayer(
                     Modifier.pointerInput(source.id) {
                         detectTapGestures { onSourceSelected(source.id) }
                     }
-                } else Modifier
+                } else {
+                    Modifier
+                }
             )
             .graphicsLayer {
                 rotationZ = t.rotation
@@ -157,7 +159,9 @@ private fun SourceGrip(
                             }
                         )
                     }
-                } else Modifier
+                } else {
+                    Modifier
+                }
             )
             .graphicsLayer { rotationZ = t.rotation }
             .border(2.dp, Color.Cyan)

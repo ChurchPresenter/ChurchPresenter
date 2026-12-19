@@ -55,8 +55,11 @@ internal object NumberingMap {
         val from = place(fields[0].replace(' ', '.'), book = 0) ?: return null
         val tests = fields[1].split(" & ").map(::parseTest)
         val targets = fields[2].split(' ').map { place(it, from.book) }
-        return if (tests.any { it == null } || targets.any { it == null }) null
-        else from to NumberingRule(tests.filterNotNull(), targets.filterNotNull())
+        return if (tests.any { it == null } || targets.any { it == null }) {
+            null
+        } else {
+            from to NumberingRule(tests.filterNotNull(), targets.filterNotNull())
+        }
     }
 
     private const val RULE_FIELDS = 3

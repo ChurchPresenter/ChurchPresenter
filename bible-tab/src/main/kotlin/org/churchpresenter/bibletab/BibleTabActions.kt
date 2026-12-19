@@ -124,8 +124,11 @@ internal fun BibleTabScope.toggleHoldLive() {
 }
 
 internal fun BibleTabScope.toggleStt() {
-    if (sttConnected) sttManager?.disconnect()
-    else sttManager?.connect(appSettings.sttSettings.serverUrl)
+    if (sttConnected) {
+        sttManager?.disconnect()
+    } else {
+        sttManager?.connect(appSettings.sttSettings.serverUrl)
+    }
     focusRequester.requestFocus()
 }
 

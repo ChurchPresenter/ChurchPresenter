@@ -78,8 +78,11 @@ internal fun WebTabScope.WebPreviewCard(modifier: Modifier) {
                 .size(w, h)
                 .border(
                     width = if (isLive) 2.dp else 1.dp,
-                    color = if (isLive) AppTheme.colors.primary
-                            else AppTheme.colors.outline,
+                    color = if (isLive) {
+                        AppTheme.colors.primary
+                    } else {
+                        AppTheme.colors.outline
+                    },
                     shape = AppTheme.shapes.tag
                 )
         ) {

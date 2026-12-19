@@ -152,8 +152,11 @@ internal fun NdiSourceContent(source: SceneSource.NdiSource, modifier: Modifier)
         // Connected but with nothing on the wire yet is "waiting"; not connected is a runtime that
         // is not installed or a source that has gone away, and the two read differently on purpose.
         NetworkSourcePlaceholder(
-            text = if (connected) stringResource(Res.string.canvas_placeholder_ndi_waiting, label)
-                   else stringResource(Res.string.canvas_placeholder_ndi, label),
+            text = if (connected) {
+                stringResource(Res.string.canvas_placeholder_ndi_waiting, label)
+            } else {
+                stringResource(Res.string.canvas_placeholder_ndi, label)
+            },
             modifier = modifier,
         )
     }
@@ -195,8 +198,11 @@ internal fun OmtSourceContent(source: SceneSource.OmtSource, modifier: Modifier)
         )
     } else {
         NetworkSourcePlaceholder(
-            text = if (connected) stringResource(Res.string.canvas_placeholder_ndi_waiting, source.sourceAddress)
-                   else stringResource(Res.string.canvas_placeholder_omt, source.sourceAddress),
+            text = if (connected) {
+                stringResource(Res.string.canvas_placeholder_ndi_waiting, source.sourceAddress)
+            } else {
+                stringResource(Res.string.canvas_placeholder_omt, source.sourceAddress)
+            },
             modifier = modifier,
         )
     }

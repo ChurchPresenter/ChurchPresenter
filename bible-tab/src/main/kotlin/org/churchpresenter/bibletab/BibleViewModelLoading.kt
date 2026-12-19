@@ -308,8 +308,10 @@ internal fun BibleViewModel.loadBibles() {
             _loadedTranslations.value = loaded
             _loadedBibles.value = loaded.map { it.bible }
             onBibleFilePathsChanged?.invoke(translationSources.map { it.second.absolutePath })
-            if (secondary != null) secondaryPath?.let {
+            if (secondary != null) {
+                secondaryPath?.let {
                 onSecondaryBibleFilePathChanged?.invoke(it.absolutePath)
+            }
             }
 
             if (primary != null) {
@@ -362,7 +364,9 @@ private fun BibleViewModel.resolveTranslationSources(
     }
 
     val present = files.map { it.first }.toSet()
-    val missing = if (useReplica) emptyList() else {
+    val missing = if (useReplica) {
+        emptyList()
+    } else {
         configuredTranslations
             .filter { it.fileName.isNotEmpty() && it.fileName !in present }
             .map {
@@ -434,10 +438,16 @@ private suspend fun BibleViewModel.loadModules(
         loadedByFile[fileName]?.let { BibleViewModel.LoadedTranslation(fileName, it) }
     }
     val useRemoteIdentities = useReplica && remoteTranslationCacheFiles.isNotEmpty()
-    val primaryIdentity = if (useRemoteIdentities) orderedIdentities.firstOrNull()
-        else configuredTranslations.firstOrNull()?.fileName ?: orderedIdentities.firstOrNull()
-    val secondaryIdentity = if (useRemoteIdentities) orderedIdentities.getOrNull(1)
-        else configuredTranslations.getOrNull(1)?.fileName ?: orderedIdentities.getOrNull(1)
+    val primaryIdentity = if (useRemoteIdentities) {
+        orderedIdentities.firstOrNull()
+    } else {
+        configuredTranslations.firstOrNull()?.fileName ?: orderedIdentities.firstOrNull()
+    }
+    val secondaryIdentity = if (useRemoteIdentities) {
+        orderedIdentities.getOrNull(1)
+    } else {
+        configuredTranslations.getOrNull(1)?.fileName ?: orderedIdentities.getOrNull(1)
+    }
 
     // A module that threw is reported as such; one that read is reported by its own loadError,
     // which is null — and so dropped — when it read cleanly.

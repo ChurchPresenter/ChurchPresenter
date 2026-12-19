@@ -216,7 +216,9 @@ private fun Route.qaModerationRoutes(
                     val filtered = if (statusFilter != null) {
                         val s = try { QuestionStatus.valueOf(statusFilter.uppercase()) } catch (_: Exception) { null }
                         if (s != null) qa.questions.filter { it.status == s } else qa.questions
-                    } else qa.questions
+                    } else {
+                        qa.questions
+                    }
                     val dtos = filtered.map { it.toDto() }
                     call.respondText(
                         json.encodeToString(ListSerializer(QuestionDto.serializer()), dtos),
@@ -244,8 +246,11 @@ private fun Route.qaModerationRoutes(
                         return@post
                     }
                     val ok = server.qaManager?.approveQuestion(id) ?: false
-                    if (ok) call.respondText("""{"ok":true}""", ContentType.Application.Json)
-                    else call.respond(HttpStatusCode.NotFound, """{"error":"question not found"}""")
+                    if (ok) {
+                        call.respondText("""{"ok":true}""", ContentType.Application.Json)
+                    } else {
+                        call.respond(HttpStatusCode.NotFound, """{"error":"question not found"}""")
+                    }
                 }
 
                 // Admin: edit question text
@@ -287,7 +292,9 @@ private fun Route.qaQuestionEditRoutes(
                     if (ok) {
                         server.announceDisplayedEdit(id, scope)
                         call.respondText("""{"ok":true}""", ContentType.Application.Json)
-                    } else call.respond(HttpStatusCode.NotFound, """{"error":"question not found"}""")
+                    } else {
+                        call.respond(HttpStatusCode.NotFound, """{"error":"question not found"}""")
+                    }
                 }
 
                 // Admin: deny question
@@ -314,7 +321,9 @@ private fun Route.qaQuestionEditRoutes(
                     if (ok) {
                         if (wasDisplayed) scope.launch { server.onQADisplay.emit(null) }
                         call.respondText("""{"ok":true}""", ContentType.Application.Json)
-                    } else call.respond(HttpStatusCode.NotFound, """{"error":"question not found"}""")
+                    } else {
+                        call.respond(HttpStatusCode.NotFound, """{"error":"question not found"}""")
+                    }
                 }
 
                 // Admin: mark question as done
@@ -347,7 +356,9 @@ private fun Route.qaQuestionStateRoutes(
                     if (ok) {
                         if (wasDisplayed) scope.launch { server.onQADisplay.emit(null) }
                         call.respondText("""{"ok":true}""", ContentType.Application.Json)
-                    } else call.respond(HttpStatusCode.NotFound, """{"error":"question not found"}""")
+                    } else {
+                        call.respond(HttpStatusCode.NotFound, """{"error":"question not found"}""")
+                    }
                 }
 
                 // Admin: display question on projection
@@ -374,7 +385,9 @@ private fun Route.qaQuestionStateRoutes(
                     if (ok) {
                         scope.launch { server.onQADisplay.emit(qa.displayedQuestion) }
                         call.respondText("""{"ok":true}""", ContentType.Application.Json)
-                    } else call.respond(HttpStatusCode.NotFound, """{"error":"question not found or not approved"}""")
+                    } else {
+                        call.respond(HttpStatusCode.NotFound, """{"error":"question not found or not approved"}""")
+                    }
                 }
 
                 // Admin: delete question
@@ -409,7 +422,9 @@ private fun Route.qaQuestionDeleteRoutes(
                     if (ok) {
                         if (wasDisplayed) scope.launch { server.onQADisplay.emit(null) }
                         call.respondText("""{"ok":true}""", ContentType.Application.Json)
-                    } else call.respond(HttpStatusCode.NotFound, """{"error":"question not found"}""")
+                    } else {
+                        call.respond(HttpStatusCode.NotFound, """{"error":"question not found"}""")
+                    }
                 }
 
                 // Admin: add question (admin-created)

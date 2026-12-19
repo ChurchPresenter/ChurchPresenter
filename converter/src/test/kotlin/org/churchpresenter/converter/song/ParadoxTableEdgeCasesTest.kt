@@ -97,8 +97,11 @@ class ParadoxTableEdgeCasesTest {
                     is Int -> {
                         // Paradox flips the high bit so a byte-wise sort orders numbers correctly.
                         val flipped = ByteBuffer.allocate(widthOf(column)).order(ByteOrder.BIG_ENDIAN)
-                        if (widthOf(column) == 2) flipped.putShort((value xor 0x8000).toShort())
-                        else flipped.putInt((value.toLong() xor 0x80000000L).toInt())
+                        if (widthOf(column) == 2) {
+                            flipped.putShort((value xor 0x8000).toShort())
+                        } else {
+                            flipped.putInt((value.toLong() xor 0x80000000L).toInt())
+                        }
                         rows.bytes(flipped.array())
                     }
                     is Memo -> rows.bytes(writeMemo(memo, value, charset))

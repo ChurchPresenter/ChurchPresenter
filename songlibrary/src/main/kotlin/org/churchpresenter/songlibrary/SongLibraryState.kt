@@ -267,8 +267,11 @@ class SongLibraryState(
 
     /** Clicking a header sorts by it, and clicking the one already sorted turns it around. */
     fun sortBy(column: SortColumn) {
-        view = if (view.sortBy == column) view.copy(ascending = !view.ascending)
-        else view.copy(sortBy = column, ascending = true)
+        view = if (view.sortBy == column) {
+            view.copy(ascending = !view.ascending)
+        } else {
+            view.copy(sortBy = column, ascending = true)
+        }
     }
 
     // ── What writes ───────────────────────────────────────────────────────────

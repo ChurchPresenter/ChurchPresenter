@@ -157,8 +157,11 @@ private class CircleGeometry(builder: LottieBuilder, val cfg: LottieGenConfig) {
     /** The square leans one way on the left and the other on the right before righting itself. */
     val spinFrom = if (isRight) -SPIN_DEGREES else SPIN_DEGREES
     val logoScale =
-        if (hasLogo) (emToPx(LOGO_MAX_EM, baseSize) / max(cfg.logoW, cfg.logoH).toDouble()) * PERCENT_SCALE
-        else 0.0
+        if (hasLogo) {
+            (emToPx(LOGO_MAX_EM, baseSize) / max(cfg.logoW, cfg.logoH).toDouble()) * PERCENT_SCALE
+        } else {
+            0.0
+        }
 
     fun keyframes(vararg points: KeyframeInput) =
         buildKeyframes(points.toList(), inF, holdF, outF, Easing.DEFAULT)

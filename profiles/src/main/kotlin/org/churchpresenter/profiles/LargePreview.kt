@@ -123,7 +123,8 @@ internal fun LargePreview(
                     onSlotChange = onSlotChange,
                     trailing = { adjustModel?.positions?.let { ResetPositionsKey(it, note = false) } },
                 )
-                if (adjustModel != null) AdjustSwitch(
+                if (adjustModel != null) {
+                    AdjustSwitch(
                     adjust,
                     onAdjustChange,
                     adjustModel.band != null,
@@ -131,6 +132,7 @@ internal fun LargePreview(
                     boxesOnly = adjustModel.boxesOnly,
                     noBoxes = adjustModel.boxesOnly && adjustModel.boxes == null,
                 )
+                }
             }
             BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 val output = OutputSize(profile.previewWidth, profile.previewHeight)

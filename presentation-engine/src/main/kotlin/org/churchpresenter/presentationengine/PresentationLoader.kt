@@ -177,11 +177,13 @@ object PresentationLoader {
                         layers = layers.map { spec ->
                             if (spec.id !in remapped.second) {
                                 spec
-                            } else when (spec) {
+                            } else {
+                                when (spec) {
                                 is LayerSpec.Shape -> spec.copy(initiallyVisible = false)
                                 is LayerSpec.Media -> spec.copy(initiallyVisible = false)
                                 is LayerSpec.ParagraphText -> spec.copy(initiallyVisible = false)
                                 else -> spec
+                            }
                             }
                         }
                     }

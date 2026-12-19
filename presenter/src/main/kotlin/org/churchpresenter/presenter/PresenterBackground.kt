@@ -253,7 +253,8 @@ internal fun resolveBackground(
 private fun defaultBackground(settings: BackgroundSettings, isLowerThird: Boolean): ResolvedBackground =
     if (isLowerThird &&
         settings.defaultLowerThirdBackgroundType != Constants.BACKGROUND_FOLLOW_DEFAULT
-    ) ResolvedBackground(
+    ) {
+        ResolvedBackground(
         type = settings.defaultLowerThirdBackgroundType,
         imagePath = settings.defaultLowerThirdBackgroundImage,
         videoPath = settings.defaultLowerThirdBackgroundVideo,
@@ -262,7 +263,9 @@ private fun defaultBackground(settings: BackgroundSettings, isLowerThird: Boolea
         dimPercent = settings.defaultLowerThirdBackgroundDim,
         blurReferencePx = settings.defaultLowerThirdBackgroundBlur,
         camera = settings.defaultLowerThirdBackgroundCamera,
-    ) else ResolvedBackground(
+    )
+    } else {
+        ResolvedBackground(
         type = settings.defaultBackgroundType,
         imagePath = settings.defaultBackgroundImage,
         videoPath = settings.defaultBackgroundVideo,
@@ -272,6 +275,7 @@ private fun defaultBackground(settings: BackgroundSettings, isLowerThird: Boolea
         blurReferencePx = settings.defaultBackgroundBlur,
         camera = settings.defaultBackgroundCamera,
     )
+    }
 
 /**
  * The wash's colour (or null for nothing) and whether it is painted behind the band too — see

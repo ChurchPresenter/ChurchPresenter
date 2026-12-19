@@ -196,7 +196,8 @@ private fun TransformSection(
     }
     // With two layouts each canvas is set up on its own, so the box can be fitted to the one being
     // edited -- or, in the second, put back where it starts.
-    if (layouts != null) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    if (layouts != null) {
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         StandardButton(
             text = stringResource(Res.string.canvas_fill_canvas),
             onClick = { set(t.copy(x = 0f, y = 0f, width = 1f, height = 1f)) },
@@ -211,6 +212,7 @@ private fun TransformSection(
                 hierarchy = ButtonHierarchy.Tertiary,
             )
         }
+    }
     }
 
     PropertySliderWithInput(

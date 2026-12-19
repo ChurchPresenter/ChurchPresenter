@@ -116,8 +116,11 @@ private fun LevelHeader(state: AdminState) {
         }
 
         Text(
-            text = if (state.levels.isEmpty()) "No levels"
-            else "Level ${state.currentLevel}  (${index + 1} / ${state.levels.size})",
+            text = if (state.levels.isEmpty()) {
+                "No levels"
+            } else {
+                "Level ${state.currentLevel}  (${index + 1} / ${state.levels.size})"
+            },
             style = AppTheme.typography.title,
             modifier = Modifier.padding(horizontal = 8.dp)
         )
@@ -313,8 +316,11 @@ private fun ActionBar(state: AdminState) {
         state.status?.let { message ->
             Text(
                 text = message,
-                color = if (state.statusIsError) AppTheme.colors.error
-                else AppTheme.colors.primary,
+                color = if (state.statusIsError) {
+                    AppTheme.colors.error
+                } else {
+                    AppTheme.colors.primary
+                },
                 style = AppTheme.typography.caption
             )
         }

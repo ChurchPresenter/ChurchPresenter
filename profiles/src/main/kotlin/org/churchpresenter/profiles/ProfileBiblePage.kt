@@ -726,10 +726,14 @@ private fun bibleBlocks(
             val now = if (lowerThird) entry.lowerThirdShiftX to entry.lowerThirdShiftY else entry.shiftX to entry.shiftY
             Adjustable(now) { (x, y) ->
                 edit.updateEntry {
-                    if (lowerThird) it.copy(
+                    if (lowerThird) {
+                        it.copy(
                         lowerThirdShiftX = x,
                         lowerThirdShiftY = y,
-                    ) else it.copy(shiftX = x, shiftY = y)
+                    )
+                    } else {
+                        it.copy(shiftX = x, shiftY = y)
+                    }
                 }
             }
         } else {

@@ -107,8 +107,11 @@ internal class FrameRing(
         val copy = { y0: Int, y1: Int ->
             for (y in y0 until y1) span(source, target, y * rowBytes + c.x * BYTES_PER_PIXEL, rowLength)
         }
-        if (c.width.toLong() * c.height >= POOLED_RECT_PIXELS) inBands(c.y, c.y + c.height, pool, copy)
-        else copy(c.y, c.y + c.height)
+        if (c.width.toLong() * c.height >= POOLED_RECT_PIXELS) {
+            inBands(c.y, c.y + c.height, pool, copy)
+        } else {
+            copy(c.y, c.y + c.height)
+        }
     }
 }
 

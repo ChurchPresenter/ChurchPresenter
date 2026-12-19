@@ -45,8 +45,11 @@ fun SongsViewModel.getLyricSections(song: SongItem): List<LyricSection> {
     // language to an output, so a gap has to stay a gap.
     val extras = song.extraTranslations()
     val extraGroups = extras.map { translation ->
-        if (translation.lyrics.isEmpty()) emptyList()
-        else slideGroupsOf(arrangeSections(lyricSlidesOf(translation.lyrics, translation.title, song.number), plan))
+        if (translation.lyrics.isEmpty()) {
+            emptyList()
+        } else {
+            slideGroupsOf(arrangeSections(lyricSlidesOf(translation.lyrics, translation.title, song.number), plan))
+        }
     }
 
     // Merge the languages by section first and by slide within it, rather than by a single

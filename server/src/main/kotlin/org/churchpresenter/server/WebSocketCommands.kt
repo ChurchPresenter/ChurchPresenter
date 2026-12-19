@@ -106,8 +106,11 @@ private suspend fun DefaultWebSocketServerSession.presentCommand(
                     Constants.WS_CMD_SELECT_BIBLE_VERSE -> {
                         val req = json.decodeFromString(SelectBibleVerseRequest.serializer(), msg.payload)
                         scope.launch { server.onSelectBibleVerse.emit(req) }
-                        val ref = if (req.verseRange.isNotEmpty()) "${req.bookName} ${req.chapter}:${req.verseRange}"
-                                  else "${req.bookName} ${req.chapter}:${req.verseNumber}"
+                        val ref = if (req.verseRange.isNotEmpty()) {
+                            "${req.bookName} ${req.chapter}:${req.verseRange}"
+                        } else {
+                            "${req.bookName} ${req.chapter}:${req.verseNumber}"
+                        }
                         scope.launch {
                             server.onInstantAction.emit(CompanionServer.RemoteInstantAction(
                                 "present",
@@ -151,14 +154,18 @@ private suspend fun DefaultWebSocketServerSession.mediaValueCommand(
                         if (ms != null) {
                             scope.launch { server.onMediaSeekTo.emit(ms) }
                             sendCommandAck(msg.commandId, ok = true, json = json)
-                        } else sendCommandAck(msg.commandId, ok = false, reason = "invalid_payload", json = json)
+                        } else {
+                            sendCommandAck(msg.commandId, ok = false, reason = "invalid_payload", json = json)
+                        }
                     }
                     Constants.WS_CMD_MEDIA_SET_VOLUME -> {
                         val v = msg.payload.trim().toFloatOrNull()
                         if (v != null) {
                             scope.launch { server.onMediaSetVolume.emit(v) }
                             sendCommandAck(msg.commandId, ok = true, json = json)
-                        } else sendCommandAck(msg.commandId, ok = false, reason = "invalid_payload", json = json)
+                        } else {
+                            sendCommandAck(msg.commandId, ok = false, reason = "invalid_payload", json = json)
+                        }
                     }
                     else -> return false
                 }

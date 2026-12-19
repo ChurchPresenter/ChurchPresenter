@@ -264,10 +264,16 @@ internal fun ScheduleAddFilesButton(onClick: () -> Unit, modifier: Modifier = Mo
     val interactionSource = remember { MutableInteractionSource() }
     val hovered by interactionSource.collectIsHoveredAsState()
     val shape = AppTheme.shapes.control
-    val borderColor = if (hovered) AppTheme.colors.primary.copy(alpha = 0.7f)
-                       else AppTheme.colors.outlineVariant
-    val contentColor = if (hovered) AppTheme.colors.primary
-                        else AppTheme.colors.onSurfaceVariant
+    val borderColor = if (hovered) {
+        AppTheme.colors.primary.copy(alpha = 0.7f)
+    } else {
+        AppTheme.colors.outlineVariant
+    }
+    val contentColor = if (hovered) {
+        AppTheme.colors.primary
+    } else {
+        AppTheme.colors.onSurfaceVariant
+    }
     // The same fill as the cards around it; the accent wash on hover sits over it.
     val hoverWash = if (hovered) AppTheme.colors.primary.copy(alpha = 0.08f) else Color.Transparent
     val strokeWidthPx = with(LocalDensity.current) { 1.dp.toPx() }

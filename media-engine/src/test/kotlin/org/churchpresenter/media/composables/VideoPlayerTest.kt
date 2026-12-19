@@ -203,8 +203,11 @@ class VideoPlayerTest {
     @AfterTest
     fun restoreVlcState() {
         vlcCustomPath = savedCustomPath
-        if (savedJnaPath != null) System.setProperty("jna.library.path", savedJnaPath!!)
-        else System.clearProperty("jna.library.path")
+        if (savedJnaPath != null) {
+            System.setProperty("jna.library.path", savedJnaPath!!)
+        } else {
+            System.clearProperty("jna.library.path")
+        }
     }
 
     @Test

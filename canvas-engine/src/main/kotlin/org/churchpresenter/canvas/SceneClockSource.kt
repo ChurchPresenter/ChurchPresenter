@@ -111,8 +111,11 @@ private fun countdownText(source: SceneSource.ClockSource): String {
 
     val remaining = TimerStateManager.getState(source.id, totalSeconds).remainingSeconds
     val expired = remaining == 0 && totalSeconds > 0
-    return if (expired && source.expiredText.isNotBlank()) source.expiredText
-    else formatElapsed(remaining, source.showHours, source.showSeconds)
+    return if (expired && source.expiredText.isNotBlank()) {
+        source.expiredText
+    } else {
+        formatElapsed(remaining, source.showHours, source.showSeconds)
+    }
 }
 
 /** A stopwatch: seeded at zero and counted up by the same shared state the countdown uses. */

@@ -74,11 +74,14 @@ internal fun BibleProperties(
     val customNames = appSettings?.bibleSettings?.customNames().orEmpty()
     val bibleOptions by produceState(emptyList<Pair<String, String>>(), storageDir, customNames) {
         value = withContext(Dispatchers.IO) {
-            if (storageDir.isEmpty()) emptyList()
-            else bibleFilesInDirectory(storageDir)
+            if (storageDir.isEmpty()) {
+                emptyList()
+            } else {
+                bibleFilesInDirectory(storageDir)
                 .map { fileName ->
                     fileName to readTranslationTitle(File(storageDir, fileName), customNames[fileName])
                 }
+            }
         }
     }
 

@@ -395,8 +395,11 @@ private fun CanvasTabScope.CanvasEditorArea(
                         val size = "${layout.scene.canvasWidth}×${layout.scene.canvasHeight}"
                         Text(
                             stringResource(
-                                if (layout.scene.isLandscape) Res.string.canvas_layout_landscape
-                                else Res.string.canvas_layout_portrait,
+                                if (layout.scene.isLandscape) {
+                                    Res.string.canvas_layout_landscape
+                                } else {
+                                    Res.string.canvas_layout_portrait
+                                },
                                 size,
                             ),
                             style = AppTheme.typography.captionSmall,

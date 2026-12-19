@@ -406,8 +406,11 @@ private fun OrderPreviewSections(state: EditSongState, sections: EditSongSection
                         key = key,
                         cue = state.sectionNotes[key].orEmpty(),
                         onCueChange = { cue ->
-                            state.sectionNotes = if (cue.isEmpty()) state.sectionNotes - key
-                            else state.sectionNotes + (key to cue)
+                            state.sectionNotes = if (cue.isEmpty()) {
+                                state.sectionNotes - key
+                            } else {
+                                state.sectionNotes + (key to cue)
+                            }
                         },
                         modifier = Modifier.padding(start = 26.dp),
                     )

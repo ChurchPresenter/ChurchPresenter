@@ -79,7 +79,9 @@ internal class MediaTabScope(
                 }
                 else -> false
             }
-        } else false
+        } else {
+            false
+        }
     }
 }
 

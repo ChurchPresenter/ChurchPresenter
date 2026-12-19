@@ -172,8 +172,11 @@ object AutoStartManager : AutoStartSwitch {
             if (registered == AutostartEntries.registrationContent(exe, platform)) return
             AutostartEntries.register(exe, platform, runKey)
         } catch (@Suppress("TooGenericExceptionCaught") e: Throwable) {
-            if (isRefusal(e)) Log.warn("AutoStart", "Windows refused to repair the Run key: ${e.message}")
-            else CrashReporter.reportException(e, context = "AutoStartManager.syncRegistration")
+            if (isRefusal(e)) {
+                Log.warn("AutoStart", "Windows refused to repair the Run key: ${e.message}")
+            } else {
+                CrashReporter.reportException(e, context = "AutoStartManager.syncRegistration")
+            }
         }
     }
 
@@ -196,14 +199,18 @@ internal object AutostartEntries {
 
     internal fun register(exe: String, platform: Platform, runKey: AutoStartManager.WindowsRunKey) {
         val file = AutoStartManager.autostartFile(platform)
-        if (file != null) file.apply { parentFile?.mkdirs() }.writeText(registrationContent(exe, platform))
-        else runKey.write(AutostartEntries.windowsRunValue(exe))
+        if (file != null) {
+            file.apply { parentFile?.mkdirs() }.writeText(registrationContent(exe, platform))
+        } else {
+            runKey.write(AutostartEntries.windowsRunValue(exe))
+        }
     }
 
     internal fun unregister(platform: Platform, runKey: AutoStartManager.WindowsRunKey) {
         val file = AutoStartManager.autostartFile(platform)
-        if (file != null) file.delete()
-        else if (runKey.exists()) runKey.delete()
+        if (file != null) {
+            file.delete()
+        } else if (runKey.exists()) runKey.delete()
     }
 
     /** The exact registration payload per platform — registry value or file content. */

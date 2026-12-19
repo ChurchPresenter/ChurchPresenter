@@ -39,12 +39,15 @@ internal fun backgroundScopeName(scope: BackgroundScope): StringResource = when 
 /** "Bible · Lower Third" for a content surface; a Default surface stands on its own name. */
 @Composable
 internal fun backgroundScopeTitle(scope: BackgroundScope): String =
-    if (scope.group == BackgroundScopeGroup.DEFAULTS) stringResource(backgroundScopeName(scope))
-    else stringResource(
+    if (scope.group == BackgroundScopeGroup.DEFAULTS) {
+        stringResource(backgroundScopeName(scope))
+    } else {
+        stringResource(
         Res.string.background_scope_title,
         stringResource(backgroundGroupLabel(scope.group)),
         stringResource(backgroundScopeName(scope))
     )
+    }
 
 internal fun backgroundTypeLabel(type: String): StringResource = when (type) {
     Constants.BACKGROUND_COLOR -> Res.string.canvas_source_color

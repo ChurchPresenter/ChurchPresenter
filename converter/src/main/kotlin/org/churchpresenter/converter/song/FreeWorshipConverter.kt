@@ -73,7 +73,9 @@ object FreeWorshipConverter {
             grouped.getOrPut(base) { mutableListOf() }.addAll(cleaned)
         }
 
-        val ordered = if (verseOrder.isEmpty()) grouped.keys.toList() else {
+        val ordered = if (verseOrder.isEmpty()) {
+            grouped.keys.toList()
+        } else {
             val seen = LinkedHashSet<String>()
             verseOrder.forEach { name -> if (grouped.containsKey(name)) seen.add(name) }
             seen.addAll(grouped.keys)

@@ -48,8 +48,11 @@ class MainDesktopAnnouncementAndCueTest {
     private fun settings(only: Tabs? = null): AppSettings {
         val base = AppSettings(songSettings = SongSettings(storageDirectory = dir.absolutePath))
         val withText = base.copy(announcementsSettings = base.announcementsSettings.copy(text = "Welcome"))
-        return if (only == null) withText
-        else withText.copy(hiddenTabs = Tabs.entries.filter { it != only }.map { it.name }.toSet())
+        return if (only == null) {
+            withText
+        } else {
+            withText.copy(hiddenTabs = Tabs.entries.filter { it != only }.map { it.name }.toSet())
+        }
     }
 
     private class Seen {

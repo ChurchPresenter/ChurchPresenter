@@ -194,8 +194,11 @@ private fun AnnouncementsTabScope.AnnouncementsTextActions(viewModel: Announceme
                 StageMonitorToggle(
                     sent = isSentToStageMonitor,
                     label = stringResource(
-                        if (isSentToStageMonitor) Res.string.tooltip_hide_from_stage_monitor
-                        else Res.string.tooltip_send_to_stage_monitor,
+                        if (isSentToStageMonitor) {
+                            Res.string.tooltip_hide_from_stage_monitor
+                        } else {
+                            Res.string.tooltip_send_to_stage_monitor
+                        },
                     ),
                     onToggle = { toggleStageMonitor(viewModel, viewModel.text, stopTicker = true) },
                     modifier = Modifier.guideTarget(GuideTargets.ANNOUNCEMENT_TO_STAGE),
@@ -271,8 +274,11 @@ private fun AnnouncementsTabScope.AnnouncementsTextInput(viewModel: Announcement
             .testTag(ANNOUNCEMENTS_TEXT_BOX_TAG)
             .guideTarget(GuideTargets.ANNOUNCEMENT_TEXT)
             .then(
-                if (shownTextHeightPx > 0f) Modifier.height(with(density) { shownTextHeightPx.toDp() })
-                else Modifier
+                if (shownTextHeightPx > 0f) {
+                    Modifier.height(with(density) { shownTextHeightPx.toDp() })
+                } else {
+                    Modifier
+                }
             )
             .tabMovesFocus(),
         placeholder = stringResource(Res.string.announcement_text_hint),

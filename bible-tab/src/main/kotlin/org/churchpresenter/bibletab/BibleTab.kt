@@ -47,22 +47,31 @@ internal fun withBibleColumnWidths(
     bookWidthDp: Int,
     chapterWidthDp: Int,
 ): AppSettings =
-    if (isMaximized) settings.copy(maximizedLayout = settings.maximizedLayout.copy(
+    if (isMaximized) {
+        settings.copy(maximizedLayout = settings.maximizedLayout.copy(
         bibleColWidthBook = bookWidthDp,
         bibleColWidthChapter = chapterWidthDp,
     ))
-    else settings.copy(windowedLayout = settings.windowedLayout.copy(
+    } else {
+        settings.copy(windowedLayout = settings.windowedLayout.copy(
         bibleColWidthBook = bookWidthDp,
         bibleColWidthChapter = chapterWidthDp,
     ))
+    }
 
 internal fun withBibleSplitPanelWidth(settings: AppSettings, isMaximized: Boolean, widthDp: Int): AppSettings =
-    if (isMaximized) settings.copy(maximizedLayout = settings.maximizedLayout.copy(splitLivePanelWidth = widthDp))
-    else settings.copy(windowedLayout = settings.windowedLayout.copy(splitLivePanelWidth = widthDp))
+    if (isMaximized) {
+        settings.copy(maximizedLayout = settings.maximizedLayout.copy(splitLivePanelWidth = widthDp))
+    } else {
+        settings.copy(windowedLayout = settings.windowedLayout.copy(splitLivePanelWidth = widthDp))
+    }
 
 internal fun withBibleCrossRefPanelWidth(settings: AppSettings, isMaximized: Boolean, widthDp: Int): AppSettings =
-    if (isMaximized) settings.copy(maximizedLayout = settings.maximizedLayout.copy(bibleColWidthCrossRef = widthDp))
-    else settings.copy(windowedLayout = settings.windowedLayout.copy(bibleColWidthCrossRef = widthDp))
+    if (isMaximized) {
+        settings.copy(maximizedLayout = settings.maximizedLayout.copy(bibleColWidthCrossRef = widthDp))
+    } else {
+        settings.copy(windowedLayout = settings.windowedLayout.copy(bibleColWidthCrossRef = widthDp))
+    }
 
 internal fun withBibleCrossReferencePanel(settings: AppSettings, docked: Boolean): AppSettings =
     settings.copy(bibleSettings = settings.bibleSettings.copy(crossReferencesPanel = docked))

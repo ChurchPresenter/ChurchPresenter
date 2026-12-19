@@ -71,7 +71,9 @@ internal class PicturesTabScope(
                     }
                     else -> false
                 }
-            } else false
+            } else {
+                false
+            }
         }
         // Before plain Space: Shift+Space is the audio's own play/pause.
         if (handleAudioKey(viewModel, keyEvent)) return true

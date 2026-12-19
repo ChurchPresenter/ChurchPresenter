@@ -430,8 +430,11 @@ class AtemClient(
 
     /** Cut the key [target] names on or off air, downstream or upstream as it says. */
     suspend fun setKeyOnAir(target: AtemKey, onAir: Boolean) {
-        if (target.useDsk) setDownstreamKeyerOnAir(target.keyer, onAir)
-        else setUpstreamKeyerOnAir(target.mixEffect, target.keyer, onAir)
+        if (target.useDsk) {
+            setDownstreamKeyerOnAir(target.keyer, onAir)
+        } else {
+            setUpstreamKeyerOnAir(target.mixEffect, target.keyer, onAir)
+        }
     }
 
     /** Disconnect and release the socket and the keepalive loop. The client is not reused after this. */
@@ -629,8 +632,11 @@ class AtemClient(
         while (true) {
             val (cmd, payload) = waitForAnyCommand(setOf("FTCD", "FTDC", "FTDE"), commandTimeoutMs)
             // Ignore messages that belong to other transfers
-            val cmdTransferId = if (payload.size < 2) null
-                else ((payload[0].toInt() and 0xFF) shl 8) or (payload[1].toInt() and 0xFF)
+            val cmdTransferId = if (payload.size < 2) {
+                null
+            } else {
+                ((payload[0].toInt() and 0xFF) shl 8) or (payload[1].toInt() and 0xFF)
+            }
             if (cmdTransferId != transferId) continue
 
             when (cmd) {
@@ -679,8 +685,11 @@ class AtemClient(
      * ATEM grants chunkCount chunks of chunkSize bytes (rounded down to 8).
      */
     private fun sendGrantedChunks(payload: ByteArray, transfer: Transfer, alreadySent: Int): Int {
-        val chunkSize = if (payload.size < FTCD_MIN_SIZE) 0
-            else (u16(payload, OFFSET_FTCD_CHUNK_SIZE) / CHUNK_SIZE_ALIGNMENT) * CHUNK_SIZE_ALIGNMENT
+        val chunkSize = if (payload.size < FTCD_MIN_SIZE) {
+            0
+        } else {
+            (u16(payload, OFFSET_FTCD_CHUNK_SIZE) / CHUNK_SIZE_ALIGNMENT) * CHUNK_SIZE_ALIGNMENT
+        }
         val chunkCount = if (payload.size < FTCD_MIN_SIZE) 0 else u16(payload, OFFSET_FTCD_CHUNK_COUNT)
         val data = transfer.data
         var bytesSent = alreadySent
@@ -886,8 +895,9 @@ class AtemClient(
             val commands = receiveAndProcess() ?: break
             var result: Pair<String, ByteArray>? = null
             for (c in commands) {
-                if (result == null && c.first in names) result = c
-                else if (c.first in INTERESTING_COMMANDS) pendingCommands.add(c)
+                if (result == null && c.first in names) {
+                    result = c
+                } else if (c.first in INTERESTING_COMMANDS) pendingCommands.add(c)
             }
             if (result != null) return result
         }

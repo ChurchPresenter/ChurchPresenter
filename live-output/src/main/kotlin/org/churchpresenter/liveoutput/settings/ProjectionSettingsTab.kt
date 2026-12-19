@@ -515,8 +515,10 @@ private fun AudioDeviceRow(
         }
         val defaultLabel = stringResource(Res.string.audio_output_default)
 
-        if (audioDevices == null) ScanningRow(stringResource(Res.string.loading))
-        else Row(
+        if (audioDevices == null) {
+            ScanningRow(stringResource(Res.string.loading))
+        } else {
+            Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
@@ -571,6 +573,7 @@ private fun AudioDeviceRow(
                     }
                 }
             }
+        }
         }
     } else {
         Row(

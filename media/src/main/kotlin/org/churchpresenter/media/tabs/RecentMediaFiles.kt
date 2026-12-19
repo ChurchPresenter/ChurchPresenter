@@ -31,8 +31,9 @@ object RecentMediaFiles {
     }
 
     fun togglePin(path: String) {
-        if (path in pinned) pinned.remove(path)
-        else { pinned.remove(path); pinned.add(0, path) }
+        if (path in pinned) {
+            pinned.remove(path)
+        } else { pinned.remove(path); pinned.add(0, path) }
         savePinned()
     }
 

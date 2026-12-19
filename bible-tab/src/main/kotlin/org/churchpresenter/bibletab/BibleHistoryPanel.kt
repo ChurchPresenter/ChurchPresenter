@@ -117,9 +117,13 @@ internal fun BibleHistoryPanel(
                                 maxLines = 1,
                                 modifier = Modifier.fillMaxWidth()
                                     .background(
-                                        if (idx == selectedIndex) AppTheme.colors.surfaceVariant
-                                        else if (idx % 2 == 0) AppTheme.colors.surface
-                                        else AppTheme.colors.surfaceVariant.copy(alpha = 0.5f)
+                                        if (idx == selectedIndex) {
+                                            AppTheme.colors.surfaceVariant
+                                        } else if (idx % 2 == 0) {
+                                            AppTheme.colors.surface
+                                        } else {
+                                            AppTheme.colors.surfaceVariant.copy(alpha = 0.5f)
+                                        }
                                     )
                                     .drawBehind {
                                         if (idx == selectedIndex) {

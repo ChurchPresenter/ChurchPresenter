@@ -72,7 +72,9 @@ object DeviceInfoReport {
             } catch (_: Exception) {
                 emptyList()
             }
-        } else emptyList()
+        } else {
+            emptyList()
+        }
 
         val vlcAvailable = try { isVlcAvailable } catch (_: Exception) { false }
 
@@ -149,8 +151,11 @@ object DeviceInfoReport {
         appendLine("-- DeckLink --")
         appendLine("Driver available: ${facts.deckLinkAvailable}")
         if (facts.deckLinkAvailable) {
-            if (facts.deckLinkDevices.isEmpty()) appendLine("  (no devices detected)")
-            else facts.deckLinkDevices.forEach { appendLine(it) }
+            if (facts.deckLinkDevices.isEmpty()) {
+                appendLine("  (no devices detected)")
+            } else {
+                facts.deckLinkDevices.forEach { appendLine(it) }
+            }
         }
         appendLine()
 

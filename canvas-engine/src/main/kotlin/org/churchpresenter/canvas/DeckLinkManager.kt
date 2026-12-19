@@ -260,7 +260,9 @@ open class DeckLinkBridge internal constructor(
                 source is SceneSource.CameraSource &&
                     source.isDeckLink && source.deckLinkIndex == deviceIndex
             }
-        }) return true
+        }) {
+            return true
+        }
 
         // Also check saved scenes file as fallback
         return try {
@@ -272,7 +274,9 @@ open class DeckLinkBridge internal constructor(
                 val json = scenesFile.readText()
                 // Simple check: look for deckLinkIndex matching in the JSON
                 json.contains("\"deckLinkIndex\":$deviceIndex") || json.contains("\"deckLinkIndex\": $deviceIndex")
-            } else false
+            } else {
+                false
+            }
         } catch (_: Exception) { false }
     }
 
@@ -441,7 +445,9 @@ open class DeckLinkBridge internal constructor(
     internal fun parseOutputInfo(rawArray: IntArray): OutputInfo? =
         if (rawArray.size >= OUTPUT_INFO_FIELDS && rawArray[0] > 0 && rawArray[1] > 0) {
             OutputInfo(rawArray[0], rawArray[1], rawArray[OUTPUT_INFO_FPS_NUM], rawArray[OUTPUT_INFO_FPS_DEN])
-        } else null
+        } else {
+            null
+        }
 
     internal fun parseDeviceStatus(rawArray: IntArray): DeviceStatus? =
         if (rawArray.size >= DEVICE_STATUS_FIELDS) {
@@ -450,7 +456,9 @@ open class DeckLinkBridge internal constructor(
                 busy = rawArray[1],
                 detectedModeCode = rawArray[2]
             )
-        } else null
+        } else {
+            null
+        }
 
     internal fun parseInputAudio(data: ShortArray): AudioFrame? {
         if (data.size < 2) return null

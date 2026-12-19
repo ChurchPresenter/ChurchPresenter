@@ -72,8 +72,11 @@ internal class DictionarySelection(
             interlinearJob = scope.launch {
                 isInterlinearLoading = true
                 try {
-                    if (entry.isGreek) interlinear.ensureGreekLoaded()
-                    else interlinear.ensureHebrewLoaded()
+                    if (entry.isGreek) {
+                        interlinear.ensureGreekLoaded()
+                    } else {
+                        interlinear.ensureHebrewLoaded()
+                    }
                     interlinearVerses = interlinear.getVersesForEntry(entry.number)
                 } finally {
                     isInterlinearLoading = false

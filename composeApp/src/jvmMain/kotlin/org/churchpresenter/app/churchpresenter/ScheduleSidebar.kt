@@ -84,10 +84,11 @@ private fun InstanceLinkStatusRows(link: InstanceLinkBridge) {
             val retrySecondsLeft = retrySecondsLeft(link.nextRetryAtMs, reconnectNowMs)
             ConnectionStatusRow(
                 status = link.connectionStatus,
-                connectedLabel = if (link.role == InstanceLinkRole.CONTROLLER)
+                connectedLabel = if (link.role == InstanceLinkRole.CONTROLLER) {
                     stringResource(Res.string.instance_link_controlling_host, link.followingHost)
-                else
-                    stringResource(Res.string.instance_link_following_host, link.followingHost),
+                } else {
+                    stringResource(Res.string.instance_link_following_host, link.followingHost)
+                },
                 errorLabel = retrySecondsLeft?.let {
                     stringResource(Res.string.instance_link_status_reconnecting_in, it.toInt())
                 }

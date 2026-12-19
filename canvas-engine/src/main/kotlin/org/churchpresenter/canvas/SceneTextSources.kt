@@ -68,10 +68,11 @@ internal fun textDecorationOf(underline: Boolean, strikethrough: Boolean): TextD
 
 @Composable
 internal fun TextSourceContent(source: SceneSource.TextSource, modifier: Modifier, fontScale: Float = 1f) {
-    val bgColor = if (source.backgroundColor.equals("#00000000", ignoreCase = true))
+    val bgColor = if (source.backgroundColor.equals("#00000000", ignoreCase = true)) {
         Color.Transparent
-    else
+    } else {
         parseHexColor(source.backgroundColor)
+    }
     val textColor = parseHexColor(source.fontColor)
     val fontFamily = remember(source.fontFamily) { systemFontFamilyOrDefault(source.fontFamily) }
     val align = when (source.horizontalAlignment) {
@@ -253,10 +254,11 @@ private fun CurvedBibleText(
 
 @Composable
 internal fun BibleSourceContent(source: SceneSource.BibleSource, modifier: Modifier, fontScale: Float = 1f) {
-    val bgColor = if (source.backgroundColor.equals("#00000000", ignoreCase = true))
+    val bgColor = if (source.backgroundColor.equals("#00000000", ignoreCase = true)) {
         Color.Transparent
-    else
+    } else {
         parseHexColor(source.backgroundColor)
+    }
     val textColor = parseHexColor(source.fontColor)
     val refColor = parseHexColor(source.referenceFontColor)
     val fontFamily = remember(source.fontFamily) { systemFontFamilyOrDefault(source.fontFamily) }

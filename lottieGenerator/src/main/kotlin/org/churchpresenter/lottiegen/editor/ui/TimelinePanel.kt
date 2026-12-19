@@ -99,9 +99,11 @@ fun TimelinePanel(
                         Text(
                             element.name,
                             style = AppTheme.typography.captionSmall,
-                            color = if (element.id == state.selectedElementId)
+                            color = if (element.id == state.selectedElementId) {
                                 AppTheme.colors.primary
-                            else AppTheme.colors.onSurfaceVariant,
+                            } else {
+                                AppTheme.colors.onSurfaceVariant
+                            },
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )

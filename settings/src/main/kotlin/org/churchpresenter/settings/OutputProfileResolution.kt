@@ -120,8 +120,11 @@ private val operatorBible = LastResult(
  * built-in [BLANK_OUTPUT_PROFILE].
  */
 fun ProjectionSettings.profileFor(assignment: ScreenAssignment): OutputProfile? =
-    if (assignment.activeProfileId == BLANK_OUTPUT_PROFILE_ID) BLANK_OUTPUT_PROFILE
-    else assignment.activeProfileId?.let { id -> outputProfiles.find { it.id == id } }
+    if (assignment.activeProfileId == BLANK_OUTPUT_PROFILE_ID) {
+        BLANK_OUTPUT_PROFILE
+    } else {
+        assignment.activeProfileId?.let { id -> outputProfiles.find { it.id == id } }
+    }
 
 /** The screens whose output profile is a stage monitor, by their index among the assignments. */
 fun stageMonitorScreenIndices(proj: ProjectionSettings): List<Int> =

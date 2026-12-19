@@ -46,8 +46,9 @@ data class EngineTranslation(
             ?: return null
         val sorted = chapterVerses.filter { !it.isHeader }.sortedBy { it.verse }
         val idx = sorted.indexOfFirst { it.verse == verse.verse }
-        return if (idx >= 0 && idx + 1 < sorted.size) sorted[idx + 1]
-        else {
+        return if (idx >= 0 && idx + 1 < sorted.size) {
+            sorted[idx + 1]
+        } else {
             // Try first verse of next chapter
             val nextChapter = verse.chapter + 1
             firstContentVerse(verse.bookNum, nextChapter)

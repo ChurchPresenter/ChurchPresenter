@@ -17,8 +17,11 @@ fun formatAspectRatio(width: Int, height: Int): String {
     val w = width / gcd
     val h = height / gcd
     // Accept simplified ratios where both sides are reasonable (≤64)
-    return if (w <= MAX_SIMPLE_RATIO_SIDE && h <= MAX_SIMPLE_RATIO_SIDE) "$w:$h"
-    else String.format(Locale.US, "%.2f:1", width.toFloat() / height.toFloat())
+    return if (w <= MAX_SIMPLE_RATIO_SIDE && h <= MAX_SIMPLE_RATIO_SIDE) {
+        "$w:$h"
+    } else {
+        String.format(Locale.US, "%.2f:1", width.toFloat() / height.toFloat())
+    }
 }
 
 private fun gcd(a: Int, b: Int): Int = if (b == 0) a else gcd(b, a % b)

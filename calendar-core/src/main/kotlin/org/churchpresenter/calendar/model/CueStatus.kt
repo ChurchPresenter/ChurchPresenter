@@ -108,12 +108,16 @@ const val PREVIEW_LEAD_MINUTES: Long = 20L
  */
 fun CalendarDocument.withCuesAsRows(): CalendarDocument = copy(
     services = services.map { service ->
-        if (service.cues.isEmpty()) service
-        else service.cues.fold(service) { acc, cue -> acc.withCue(cue.asRow()) }.copy(cues = emptyList())
+        if (service.cues.isEmpty()) {
+            service
+        } else {
+            service.cues.fold(service) { acc, cue -> acc.withCue(cue.asRow()) }.copy(cues = emptyList())
+        }
     },
     templates = templates.map { template ->
-        if (template.cues.isEmpty()) template
-        else {
+        if (template.cues.isEmpty()) {
+            template
+        } else {
             // A template has no date, but it has a start time, which is all placing by the clock needs.
             val placed = template.cues.fold(
                 PlannedService(

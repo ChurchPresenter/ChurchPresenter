@@ -157,7 +157,8 @@ internal fun EditorPreview(
         toolbarActions = { if (pane != null && pane != CustomizePane.STAGE_MONITOR) LargerKey { large = true } },
         overlay = { width -> if (adjust && adjustModel != null) PreviewAdjustOverlay(adjustModel, width, output) },
         underPreview = {
-            if (adjustModel != null) AdjustSwitch(
+            if (adjustModel != null) {
+                AdjustSwitch(
                 adjust,
                 { adjust = it },
                 adjustModel.band != null,
@@ -165,6 +166,7 @@ internal fun EditorPreview(
                 boxesOnly = adjustModel.boxesOnly,
                 noBoxes = adjustModel.boxesOnly && adjustModel.boxes == null,
             )
+            }
             adjustModel?.positions?.let { ResetPositionsKey(it) }
         },
         contextCard = contextCard,

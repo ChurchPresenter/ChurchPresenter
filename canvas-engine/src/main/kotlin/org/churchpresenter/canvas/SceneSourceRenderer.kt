@@ -162,10 +162,15 @@ private fun VideoSourceContent(
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = if (isVlcLoadFailed) stringResource(Res.string.canvas_video_vlc_load_failed)
-                       else if (!isVlcAvailable) stringResource(Res.string.canvas_video_vlc_not_found)
-                       else if (file == null) stringResource(Res.string.canvas_video_no_selection)
-                       else stringResource(Res.string.canvas_video_file_not_found, source.filePath),
+                text = if (isVlcLoadFailed) {
+                    stringResource(Res.string.canvas_video_vlc_load_failed)
+                } else if (!isVlcAvailable) {
+                    stringResource(Res.string.canvas_video_vlc_not_found)
+                } else if (file == null) {
+                    stringResource(Res.string.canvas_video_no_selection)
+                } else {
+                    stringResource(Res.string.canvas_video_file_not_found, source.filePath)
+                },
                 color = Color.White,
                 fontSize = 14.sp
             )
@@ -336,7 +341,9 @@ private fun ShapeSourceContent(source: SceneSource.ShapeSource, modifier: Modifi
             )
         } else if (fillColor.alpha > 0f) {
             Brush.linearGradient(listOf(fillColor, fillColor))
-        } else null
+        } else {
+            null
+        }
 
         when (source.shapeType) {
             "rectangle" -> {
@@ -478,11 +485,14 @@ private fun QRCodeSourceContent(source: SceneSource.QRCodeSource, modifier: Modi
                     ((fgColor.red * 255).toInt() shl 16) or
                     ((fgColor.green * 255).toInt() shl 8) or
                     (fgColor.blue * 255).toInt())
-            val bgArgb = if (source.transparentBackground) 0x00000000
-            else (((bgColor.alpha * 255).toInt() shl 24) or
+            val bgArgb = if (source.transparentBackground) {
+                0x00000000
+            } else {
+                (((bgColor.alpha * 255).toInt() shl 24) or
                     ((bgColor.red * 255).toInt() shl 16) or
                     ((bgColor.green * 255).toInt() shl 8) or
                     (bgColor.blue * 255).toInt())
+            }
             val img = BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB)
             for (y in 0 until h) {
                 for (x in 0 until w) {

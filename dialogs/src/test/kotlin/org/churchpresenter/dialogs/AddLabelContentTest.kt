@@ -103,8 +103,11 @@ class AddLabelContentTest {
                         isEdit = isEdit,
                     )
                 }
-                if (themeMode == null) MaterialTheme { body() }
-                else ChurchPresenterTheme(themeMode = themeMode) { body() }
+                if (themeMode == null) {
+                    MaterialTheme { body() }
+                } else {
+                    ChurchPresenterTheme(themeMode = themeMode) { body() }
+                }
             }
             block(result)
         }

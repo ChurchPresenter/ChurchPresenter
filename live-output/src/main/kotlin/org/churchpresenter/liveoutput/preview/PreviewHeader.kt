@@ -87,13 +87,18 @@ internal fun PreviewHeader(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        if (collapsible) Icon(
+        if (collapsible) {
+            Icon(
             imageVector = Icons.Default.KeyboardArrowDown,
-            contentDescription = if (expanded) stringResource(Res.string.collapse_preview)
-                                 else stringResource(Res.string.expand_preview),
+            contentDescription = if (expanded) {
+                stringResource(Res.string.collapse_preview)
+            } else {
+                stringResource(Res.string.expand_preview)
+            },
             modifier = Modifier.size(14.dp).rotate(if (expanded) 0f else CARET_CLOSED_DEGREES),
             tint = AppTheme.colors.onSurfaceVariant,
         )
+        }
         Text(
             text = modeLabel,
             color = AppTheme.colors.onSurfaceVariant,
@@ -261,12 +266,14 @@ private fun ProfileMenuItem(
         )
         Spacer(Modifier.width(6.dp))
         Box(Modifier.size(14.dp)) {
-            if (selected) Icon(
+            if (selected) {
+                Icon(
                 imageVector = Icons.Default.Check,
                 contentDescription = null,
                 modifier = Modifier.size(14.dp),
                 tint = AppTheme.colors.primary,
             )
+            }
         }
     }
 }

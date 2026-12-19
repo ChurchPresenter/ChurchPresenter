@@ -371,8 +371,11 @@ private fun EmptyState(state: SongLibraryState) {
             )
         }
         Text(
-            if (state.view.isFiltered) stringResource(Res.string.empty_title)
-            else stringResource(Res.string.library_empty),
+            if (state.view.isFiltered) {
+                stringResource(Res.string.empty_title)
+            } else {
+                stringResource(Res.string.library_empty)
+            },
             style = LibraryType.bodyStrong,
             color = scheme.onSurfaceVariant,
         )

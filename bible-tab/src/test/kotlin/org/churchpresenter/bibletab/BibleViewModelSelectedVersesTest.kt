@@ -70,8 +70,11 @@ class BibleViewModelSelectedVersesTest {
                 content = SpbFixture.buildContent(
                     title = "Secondary",
                     books = listOf(SpbFixture.Book(43, "Иоанна", 3)),
-                    verses = if (secondaryHeaderOnly) emptyList()
-                    else secondaryVerses!!.map { SpbFixture.Verse(43, 3, it, "Русский $it") },
+                    verses = if (secondaryHeaderOnly) {
+                        emptyList()
+                    } else {
+                        secondaryVerses!!.map { SpbFixture.Verse(43, 3, it, "Русский $it") }
+                    },
                 ),
             )
         }

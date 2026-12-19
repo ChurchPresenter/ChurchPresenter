@@ -247,7 +247,8 @@ private fun DictionaryPresenterContent(
             val definitionInCard = showsDefinition && !boxOf(DICTIONARY_DEFINITION_BOX).enabled
             val kjvInCard = showsKjv && !boxOf(DICTIONARY_KJV_BOX).enabled
 
-            if (listOf(referenceInCard, wordInCard, definitionInCard, kjvInCard).any { it }) Column(
+            if (listOf(referenceInCard, wordInCard, definitionInCard, kjvInCard).any { it }) {
+                Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = outerPaddingH, vertical = outerPaddingV)
@@ -271,6 +272,7 @@ private fun DictionaryPresenterContent(
                 }
                 // KJV usage
                 if (kjvInCard) KjvPart(1f)
+            }
             }
 
             // Each boxed part in its own box, shrunk to fit it where the box says so.

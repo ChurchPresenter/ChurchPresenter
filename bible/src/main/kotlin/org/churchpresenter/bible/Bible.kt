@@ -478,7 +478,9 @@ class Bible {
             sw.split("|").map { word ->
                 Regex("\\b${Regex.escape(word)}\\b", RegexOption.IGNORE_CASE)
             }
-        } else emptyList()
+        } else {
+            emptyList()
+        }
 
         operatorBible
             .filter { bv ->

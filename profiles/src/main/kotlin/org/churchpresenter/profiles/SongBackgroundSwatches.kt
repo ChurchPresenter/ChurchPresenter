@@ -275,8 +275,11 @@ internal const val SONG_BACKGROUND_THUMBNAIL_LOADING_TAG = "song_background_thum
 @Composable
 private fun rememberMediaEntries(category: String): List<LibraryEntry> {
     if (category == SongBackgroundType.COLOR) return emptyList()
-    val mediaType = if (category == SongBackgroundType.VIDEO) StockMediaClient.StockMediaType.VIDEO
-                    else StockMediaClient.StockMediaType.PHOTO
+    val mediaType = if (category == SongBackgroundType.VIDEO) {
+        StockMediaClient.StockMediaType.VIDEO
+    } else {
+        StockMediaClient.StockMediaType.PHOTO
+    }
     val loadOn = LocalThumbnailContext.current
     var library by remember(category) { mutableStateOf(StockLibrary()) }
     LaunchedEffect(category) {
@@ -295,8 +298,11 @@ private fun categoryOf(type: String): String = when (type) {
 
 /** [background] pointing at [path], as a picture or a clip. */
 private fun mediaBackground(background: SongBackground, isVideo: Boolean, path: String): SongBackground =
-    if (isVideo) background.copy(type = SongBackgroundType.VIDEO, video = path)
-    else background.copy(type = SongBackgroundType.IMAGE, image = path)
+    if (isVideo) {
+        background.copy(type = SongBackgroundType.VIDEO, video = path)
+    } else {
+        background.copy(type = SongBackgroundType.IMAGE, image = path)
+    }
 
 private suspend fun browseForMedia(isVideo: Boolean, filterLabel: String): String? {
     val filter = if (isVideo) {

@@ -116,11 +116,15 @@ internal class BibleSlide(val frame: BibleFrame, val verses: List<SelectedVerse>
     }
     fun textStyle(item: BibleTranslationSettings): TextStyle {
         val shadowEnabled = item.textShadow
-        val shadow = if (shadowEnabled) scaleElementShadow(
+        val shadow = if (shadowEnabled) {
+            scaleElementShadow(
             item.textShadowColor,
             item.textShadowSize,
             item.textShadowOpacity,
-        ) else null
+        )
+        } else {
+            null
+        }
         return TextStyle(
             fontWeight = if (item.textBold) FontWeight.Bold else FontWeight.Normal,
             fontStyle = if (item.textItalic) FontStyle.Italic else FontStyle.Normal,
@@ -131,11 +135,15 @@ internal class BibleSlide(val frame: BibleFrame, val verses: List<SelectedVerse>
     }
     fun referenceStyle(item: BibleTranslationSettings): TextStyle {
         val shadowEnabled = item.referenceShadow
-        val shadow = if (shadowEnabled) scaleElementShadow(
+        val shadow = if (shadowEnabled) {
+            scaleElementShadow(
             item.referenceShadowColor,
             item.referenceShadowSize,
             item.referenceShadowOpacity,
-        ) else null
+        )
+        } else {
+            null
+        }
         return TextStyle(
             fontWeight = if (item.referenceBold) FontWeight.Bold else FontWeight.Normal,
             fontStyle = if (item.referenceItalic) FontStyle.Italic else FontStyle.Normal,

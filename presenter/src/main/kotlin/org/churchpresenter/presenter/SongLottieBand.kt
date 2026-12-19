@@ -170,10 +170,14 @@ private fun bandLanguageTexts(
     fun titleOf(language: Int) = allTitles.getOrElse(language) { "" }.ifBlank { section.title }
     // The leading language's title carries the number: a plain one reads "25. Title", an alias as
     // written.
-    val leadingTitle = if (!showTitle) "" else listOfNotNull(
+    val leadingTitle = if (!showTitle) {
+        ""
+    } else {
+        listOfNotNull(
         section.shownNumber()?.takeIf { showNumber }?.let { if (section.alias.isBlank()) "$it." else it },
         titleOf(shown.first()).takeIf { it.isNotBlank() },
     ).joinToString(" ")
+    }
     val linesOf = { language: Int -> pick(allLines.getOrElse(language) { emptyList() }) }
     return when {
         // A language with nothing on this page shows the first language's words rather than none.

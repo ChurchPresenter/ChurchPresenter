@@ -52,7 +52,9 @@ internal fun AppRootState.SettingsDrivenEffects() {
                     )
                     settingsManager.saveSettings(appSettings)
                     connection.copy(deviceId = generated)
-                } else connection
+                } else {
+                    connection
+                }
                 companionSatelliteViewModel.connectAll(effective)
             }
         }

@@ -132,7 +132,9 @@ internal suspend fun CompanionServer.handlePresentationFileUpload(call: Applicat
             val ts = System.currentTimeMillis()
             val base = safeName.substringBeforeLast('.', safeName)
             "${base}_$ts.$ext"
-        } else safeName
+        } else {
+            safeName
+        }
         val file = File(uploadDir, uniqueName)
         file.writeBytes(fileBytes)
         pruneDeviceUploads()

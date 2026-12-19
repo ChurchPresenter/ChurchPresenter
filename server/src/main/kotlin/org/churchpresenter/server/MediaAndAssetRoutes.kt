@@ -540,7 +540,9 @@ private fun uniqueUploadName(uploadDir: File, safeName: String): String =
         val ext = safeName.substringAfterLast('.', "jpg")
         val base = safeName.substringBeforeLast('.', safeName)
         "${base}_$ts.$ext"
-    } else safeName
+    } else {
+        safeName
+    }
 
 /** The catalog of one day's "Device Photos" folder, holding [files] in the order given. */
 private fun deviceUploadsCatalog(

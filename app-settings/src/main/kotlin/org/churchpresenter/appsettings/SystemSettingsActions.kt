@@ -144,8 +144,11 @@ internal object SwingSettingsActionUi : SettingsActionUi {
 
 /** Runs [relaunch] once [companionServer] has stopped, off the caller's thread, or at once with no server. */
 internal fun stopThenRelaunch(companionServer: CompanionServer?, relaunch: () -> Unit) {
-    if (companionServer == null) relaunch()
-    else companionServer.requestStop().invokeOnCompletion { relaunch() }
+    if (companionServer == null) {
+        relaunch()
+    } else {
+        companionServer.requestStop().invokeOnCompletion { relaunch() }
+    }
 }
 
 /**

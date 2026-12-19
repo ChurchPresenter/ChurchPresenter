@@ -300,8 +300,11 @@ internal class BibleTabScope(
 
         val movingThroughVerses = movingUp || movingDown
                 if (splitBrowseMode && liveChapterVerses.isNotEmpty() && movingThroughVerses) {
-            val refVerse = if (liveNavTargetVerse > 0) liveNavTargetVerse
-                           else liveVerseNumbers.minOrNull() ?: 1
+            val refVerse = if (liveNavTargetVerse > 0) {
+                liveNavTargetVerse
+            } else {
+                liveVerseNumbers.minOrNull() ?: 1
+            }
             fun liveVerseText(verseNumber: Int) = liveChapterVerses
                 .firstOrNull { verseNumberOf(it) == verseNumber }
                 ?.let { verseTextOf(it) }

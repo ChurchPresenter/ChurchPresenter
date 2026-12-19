@@ -359,10 +359,14 @@ class CalendarDemoTour {
         }
     }
 
-    private fun DemoTour.tabsTop(): Float = if (!inPicker) Float.NEGATIVE_INFINITY else runCatching {
+    private fun DemoTour.tabsTop(): Float = if (!inPicker) {
+        Float.NEGATIVE_INFINITY
+    } else {
+        runCatching {
         val title = hasText("Add song, verse or section")
         ui.onAllNodes(title).fetchSemanticsNodes().minOf { it.boundsInWindow.bottom }
     }.getOrElse { Float.NEGATIVE_INFINITY }
+    }
 
     private fun DemoTour.sheetClick(m: SemanticsMatcher) {
         // A pointer press, not a semantics click: the picker's tabs answer only to the pointer.

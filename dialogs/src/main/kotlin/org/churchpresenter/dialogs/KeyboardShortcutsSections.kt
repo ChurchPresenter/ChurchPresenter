@@ -281,7 +281,9 @@ internal fun ShortcutRows(
 ) {
     visible.actions.forEach { action ->
         val clashes = conflicts[action]
-        val clashLabel = if (clashes == null) null else {
+        val clashLabel = if (clashes == null) {
+            null
+        } else {
             // Resolved with a loop rather than joinToString: its transform is
             // not a composable context and these are string resources.
             val names = mutableListOf<String>()

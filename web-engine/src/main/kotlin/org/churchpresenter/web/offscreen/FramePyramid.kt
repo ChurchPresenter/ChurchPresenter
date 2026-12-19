@@ -45,8 +45,11 @@ internal class FramePyramid(val viewWidth: Int, val viewHeight: Int, colorType: 
                 val src = Plane(source, sourceWidth)
                 val dst = Plane(level.pixels, level.width)
                 val work = { r0: Int, r1: Int -> halve(src, dst, Rectangle(x0, r0, x1 - x0, r1 - r0)) }
-                if (area.width.toLong() * area.height >= POOLED_LEVEL_PIXELS) inBands(y0, y1, pool, work)
-                else work(y0, y1)
+                if (area.width.toLong() * area.height >= POOLED_LEVEL_PIXELS) {
+                    inBands(y0, y1, pool, work)
+                } else {
+                    work(y0, y1)
+                }
             }
             source = level.pixels
             sourceWidth = level.width

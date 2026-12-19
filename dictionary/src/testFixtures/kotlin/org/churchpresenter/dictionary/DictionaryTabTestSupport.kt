@@ -149,7 +149,9 @@ fun dictionaryTab(
                             },
                             onAddToSchedule = if (withOnAddToSchedule) { { number, word, transliteration, definition ->
                                 reports.scheduled += listOf(number, word, transliteration, definition)
-                            } } else null,
+                            } } else {
+                                null
+                            },
                             onGoLive = if (withOnGoLive) { { reports.live += it } } else null,
                             liveEntryNumber = liveEntryNumber,
                             getVerseText = getVerseText,
@@ -176,8 +178,11 @@ fun dictionaryTab(
 
 @Composable
 private fun ThemedForTest(themeMode: ThemeMode?, content: @Composable () -> Unit) {
-    if (themeMode == null) MaterialTheme(content = content)
-    else ChurchPresenterTheme(themeMode = themeMode, content = content)
+    if (themeMode == null) {
+        MaterialTheme(content = content)
+    } else {
+        ChurchPresenterTheme(themeMode = themeMode, content = content)
+    }
 }
 
 // ── Labels, as the tab renders them ─────────────────────────────────────────────────────────────

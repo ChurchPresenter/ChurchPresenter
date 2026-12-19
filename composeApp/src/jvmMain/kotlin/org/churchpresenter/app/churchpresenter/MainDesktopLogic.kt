@@ -45,8 +45,11 @@ internal fun advanceKeySequence(pressedKey: Key, sequence: List<Key>, currentPro
     val expected = sequence.getOrNull(currentProgress)
     if (pressedKey == expected) {
         val next = currentProgress + 1
-        return if (next == sequence.size) SequenceStep(progress = 0, completed = true)
-        else SequenceStep(progress = next, completed = false)
+        return if (next == sequence.size) {
+            SequenceStep(progress = 0, completed = true)
+        } else {
+            SequenceStep(progress = next, completed = false)
+        }
     }
     return SequenceStep(progress = if (pressedKey == sequence[0]) 1 else 0, completed = false)
 }

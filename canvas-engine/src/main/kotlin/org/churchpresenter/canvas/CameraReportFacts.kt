@@ -80,8 +80,11 @@ internal fun cameraEnumerationExtra(
     nowMs: Long = System.currentTimeMillis(),
 ): String {
     val enumerator = facts?.enumerator ?: CameraEnumerator.NOT_RUN
-    val ageSeconds = if (facts == null || facts.enumeratedAtMs <= 0L) "never"
-    else ((nowMs - facts.enumeratedAtMs) / MILLIS_PER_SECOND).toString()
+    val ageSeconds = if (facts == null || facts.enumeratedAtMs <= 0L) {
+        "never"
+    } else {
+        ((nowMs - facts.enumeratedAtMs) / MILLIS_PER_SECOND).toString()
+    }
     return listOf(
         "enumerator=${enumerator.name.lowercase()}",
         "ffmpeg=${if (ffmpegAvailable) "present" else "absent"}",

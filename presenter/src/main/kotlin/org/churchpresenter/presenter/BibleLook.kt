@@ -111,8 +111,11 @@ internal class BibleLook(
     val t1 = slotStyle(1)
     val t2 = slotStyle(2)
     val t3 = slotStyle(3)
-    val bgConfig = if (isLowerThird) appSettings.backgroundSettings.bibleLowerThirdBackground
-    else appSettings.backgroundSettings.bibleBackground
+    val bgConfig = if (isLowerThird) {
+        appSettings.backgroundSettings.bibleLowerThirdBackground
+    } else {
+        appSettings.backgroundSettings.bibleBackground
+    }
 }
 
 /**
@@ -295,8 +298,11 @@ internal class BibleStyle(
     )
 
     val primaryBibleHorizontalAlignment = when (
-        if (isLowerThird) t0.lowerThirdTextHorizontalAlignment
-        else t0.textHorizontalAlignment
+        if (isLowerThird) {
+            t0.lowerThirdTextHorizontalAlignment
+        } else {
+            t0.textHorizontalAlignment
+        }
     ) {
         Constants.LEFT -> TextAlign.Start
         Constants.RIGHT -> TextAlign.End
@@ -304,8 +310,11 @@ internal class BibleStyle(
     }
 
     val primaryBibleReferenceHorizontalAlignment = when (
-        if (isLowerThird) t0.lowerThirdReferenceHorizontalAlignment
-        else t0.referenceHorizontalAlignment
+        if (isLowerThird) {
+            t0.lowerThirdReferenceHorizontalAlignment
+        } else {
+            t0.referenceHorizontalAlignment
+        }
     ) {
         Constants.LEFT -> TextAlign.Start
         Constants.RIGHT -> TextAlign.End
@@ -313,8 +322,11 @@ internal class BibleStyle(
     }
 
     val secondaryBibleHorizontalAlignment = when (
-        if (isLowerThird) t1.lowerThirdTextHorizontalAlignment
-        else t1.textHorizontalAlignment
+        if (isLowerThird) {
+            t1.lowerThirdTextHorizontalAlignment
+        } else {
+            t1.textHorizontalAlignment
+        }
     ) {
         Constants.LEFT -> TextAlign.Start
         Constants.RIGHT -> TextAlign.End
@@ -322,8 +334,11 @@ internal class BibleStyle(
     }
 
     val secondaryBibleReferenceHorizontalAlignment = when (
-        if (isLowerThird) t1.lowerThirdReferenceHorizontalAlignment
-        else t1.referenceHorizontalAlignment
+        if (isLowerThird) {
+            t1.lowerThirdReferenceHorizontalAlignment
+        } else {
+            t1.referenceHorizontalAlignment
+        }
     ) {
         Constants.LEFT -> TextAlign.Start
         Constants.RIGHT -> TextAlign.End
@@ -401,26 +416,38 @@ internal fun BibleLook.rememberBibleColors(isKey: Boolean): BibleColors {
     val primaryBibleTextColor = remember(
         if (isLowerThird) t0.lowerThirdTextColor else t0.textColor, isKey
     ) {
-        if (isKey) Color.White
-        else parseHexColor(if (isLowerThird) t0.lowerThirdTextColor else t0.textColor)
+        if (isKey) {
+            Color.White
+        } else {
+            parseHexColor(if (isLowerThird) t0.lowerThirdTextColor else t0.textColor)
+        }
     }
     val primaryBibleReferenceTextColor = remember(
         if (isLowerThird) t0.lowerThirdReferenceColor else t0.referenceColor, isKey
     ) {
-        if (isKey) Color.White
-        else parseHexColor(if (isLowerThird) t0.lowerThirdReferenceColor else t0.referenceColor)
+        if (isKey) {
+            Color.White
+        } else {
+            parseHexColor(if (isLowerThird) t0.lowerThirdReferenceColor else t0.referenceColor)
+        }
     }
     val secondaryBibleTextColor = remember(
         if (isLowerThird) t1.lowerThirdTextColor else t1.textColor, isKey
     ) {
-        if (isKey) Color.White
-        else parseHexColor(if (isLowerThird) t1.lowerThirdTextColor else t1.textColor)
+        if (isKey) {
+            Color.White
+        } else {
+            parseHexColor(if (isLowerThird) t1.lowerThirdTextColor else t1.textColor)
+        }
     }
     val secondaryBibleReferenceTextColor = remember(
         if (isLowerThird) t1.lowerThirdReferenceColor else t1.referenceColor, isKey
     ) {
-        if (isKey) Color.White
-        else parseHexColor(if (isLowerThird) t1.lowerThirdReferenceColor else t1.referenceColor)
+        if (isKey) {
+            Color.White
+        } else {
+            parseHexColor(if (isLowerThird) t1.lowerThirdReferenceColor else t1.referenceColor)
+        }
     }
     return BibleColors(
         primaryBibleTextColor,

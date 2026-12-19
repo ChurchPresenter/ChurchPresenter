@@ -88,8 +88,11 @@ internal fun PanelResizeHandle(
             .fillMaxHeight()
             .padding(vertical = 8.dp)
             .background(
-                if (hovered && !collapsed) AppTheme.colors.onSurface.copy(alpha = HOVER_ALPHA)
-                else Color.Transparent,
+                if (hovered && !collapsed) {
+                    AppTheme.colors.onSurface.copy(alpha = HOVER_ALPHA)
+                } else {
+                    Color.Transparent
+                },
                 AppTheme.shapes.chip,
             )
             .hoverable(interaction)
@@ -114,8 +117,11 @@ internal fun PanelResizeHandle(
         contentAlignment = Alignment.Center
     ) {
         if (!collapsed) {
-            val gripColor = if (dragging) AppTheme.colors.primary
-            else AppTheme.colors.onSurface.copy(alpha = GRIP_ALPHA)
+            val gripColor = if (dragging) {
+                AppTheme.colors.primary
+            } else {
+                AppTheme.colors.onSurface.copy(alpha = GRIP_ALPHA)
+            }
             Grip(gripColor, Modifier.align(Alignment.TopCenter).padding(top = 8.dp))
             Grip(gripColor, Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp))
         }

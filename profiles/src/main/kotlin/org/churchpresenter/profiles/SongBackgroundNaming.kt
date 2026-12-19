@@ -119,8 +119,11 @@ fun SongBackgroundFill(background: SongBackground, modifier: Modifier, stills: B
         // The presenter fades the background itself and then washes black over it; a preview that
         // skipped either would show a look the screen never produces.
         val shaped =
-            if (background.opacity < SONG_BACKGROUND_FULL_OPACITY) blurred.alpha(background.opacity / PERCENT)
-            else blurred
+            if (background.opacity < SONG_BACKGROUND_FULL_OPACITY) {
+                blurred.alpha(background.opacity / PERCENT)
+            } else {
+                blurred
+            }
         when {
             !background.isCustom -> Box(shaped.background(AppTheme.colors.projector))
             background.type == SongBackgroundType.GRADIENT -> Box(

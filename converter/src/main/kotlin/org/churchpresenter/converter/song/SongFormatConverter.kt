@@ -226,8 +226,11 @@ object OpenLpFormat : SongFormatConverter {
     }
 
     override fun outputNameFor(input: File): String =
-        if (OpenLpDatabaseConverter.isDatabase(input)) input.nameWithoutExtension
-        else FreeWorshipConverter.outputNameFor(input)
+        if (OpenLpDatabaseConverter.isDatabase(input)) {
+            input.nameWithoutExtension
+        } else {
+            FreeWorshipConverter.outputNameFor(input)
+        }
 }
 
 /** OpenSong song files — XML metadata around a plain-text lyrics body, one song per file. */

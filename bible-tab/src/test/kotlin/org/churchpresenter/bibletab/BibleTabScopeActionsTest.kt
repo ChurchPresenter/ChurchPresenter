@@ -112,11 +112,15 @@ class BibleTabScopeActionsTest {
                     onOpenBibleSettings = {},
                     onAddToSchedule = if (withCallbacks) {
                         { book, chapter, verse, _, _, _ -> calls.scheduled += "$book $chapter:$verse" }
-                    } else null,
+                    } else {
+                        null
+                    },
                     onVerseSelected = { calls.selected += it },
                     onInstanceLinkSendVerse = if (withCallbacks) {
                         { book, chapter, verse, _, _ -> calls.linked += "$book $chapter:$verse" }
-                    } else null,
+                    } else {
+                        null
+                    },
                     onInstanceLinkSendBibleHold = if (withCallbacks) { { calls.holds += it } } else null,
                     onPresenting = { calls.presenting += it },
                     bibleOutput = output,

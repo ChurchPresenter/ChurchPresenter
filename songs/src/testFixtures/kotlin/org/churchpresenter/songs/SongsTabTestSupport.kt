@@ -241,8 +241,10 @@ fun songsTab(
             .let { if (songBpm != null) it.copy(songBpm = songBpm) else it }
             .copy(songPanelHiddenLanguages = panelHiddenLanguages)
             .let {
-                if (!stageMonitor) it
-                else it.copy(
+                if (!stageMonitor) {
+                    it
+                } else {
+                    it.copy(
                     projectionSettings = it.projectionSettings.copy(
                         outputProfiles = listOf(
                             OutputProfile(id = "stage", displayMode = Constants.DISPLAY_MODE_STAGE_MONITOR),
@@ -250,6 +252,7 @@ fun songsTab(
                         screenAssignments = listOf(ScreenAssignment(activeProfileId = "stage")),
                     ),
                 )
+                }
             }
         val vm = SongsViewModel(
             settings,
@@ -376,6 +379,9 @@ fun ComposeUiTest.listedTitles(from: List<SongFixture> = defaultSongs): List<Str
 
 @Composable
 private fun ThemedForTest(themeMode: ThemeMode?, content: @Composable () -> Unit) {
-    if (themeMode == null) MaterialTheme(content = content)
-    else ChurchPresenterTheme(themeMode = themeMode, content = content)
+    if (themeMode == null) {
+        MaterialTheme(content = content)
+    } else {
+        ChurchPresenterTheme(themeMode = themeMode, content = content)
+    }
 }

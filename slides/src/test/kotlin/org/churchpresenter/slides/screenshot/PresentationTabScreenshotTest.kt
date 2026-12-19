@@ -89,7 +89,8 @@ class PresentationTabScreenshotTest {
                 index = index,
                 notes = "",
                 transition = null,
-                layers = if (video && index == 0) listOf(
+                layers = if (video && index == 0) {
+                    listOf(
                     LayerSpec.Media(
                         id = "media-0",
                         zIndex = 0,
@@ -98,7 +99,10 @@ class PresentationTabScreenshotTest {
                         contentRectPt = RectPt(0.0, 0.0, 100.0, 100.0),
                         mediaFile = null,
                     )
-                ) else emptyList(),
+                )
+                } else {
+                    emptyList()
+                },
                 timeline = if (builds > 0) Timeline(List(builds + index) { Step(emptyList()) }) else null,
                 fidelity = Fidelity.NATIVE,
             )

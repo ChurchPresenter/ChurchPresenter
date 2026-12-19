@@ -284,7 +284,9 @@ internal fun Modifier.reorderGesture(
             val pressEvent = awaitPointerEvent(PointerEventPass.Initial)
             if (pressEvent.type != PointerEventType.Press ||
                 (requireShift && !pressEvent.keyboardModifiers.isShiftPressed)
-            ) continue
+            ) {
+                continue
+            }
             if (requireShift) pressEvent.changes.forEach { it.consume() }
             val travelled = if (requireShift) geometry.thresholdPx else 0f
             trackRowDrag(index, pressEvent.changes.first().position, travelled, drag, geometry)
@@ -392,7 +394,8 @@ private fun BoxScope.ScheduleFileDropOverlay(showCallout: Boolean) {
     ) {
         // A solid callout rather than text straight onto the scrim: translucent text on a
         // translucent wash is unreadable.
-        if (showCallout) Panel(
+        if (showCallout) {
+            Panel(
             color = AppTheme.colors.primaryContainer,
             contentColor = AppTheme.colors.onPrimaryContainer,
             shape = CARD_SHAPE,
@@ -407,6 +410,7 @@ private fun BoxScope.ScheduleFileDropOverlay(showCallout: Boolean) {
                     vertical = FILE_DROP_CALLOUT_PADDING_V,
                 ),
             )
+        }
         }
     }
 }

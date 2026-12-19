@@ -166,16 +166,22 @@ internal fun VerseEditorCard(state: BibleEditorState, row: ChapterRow) {
             }
             Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    if (isNew) stringResource(Res.string.bible_editor_new_hint, row.verse)
-                    else stringResource(Res.string.bible_editor_edit_hint),
+                    if (isNew) {
+                        stringResource(Res.string.bible_editor_new_hint, row.verse)
+                    } else {
+                        stringResource(Res.string.bible_editor_edit_hint)
+                    },
                     Modifier.weight(1f), fontSize = AppTheme.typography.captionSmall.fontSize, color = colors.faint,
                 )
                 EditorButton(stringResource(Res.string.bible_editor_cancel), state::clearEditing,
                     tone = ButtonTone.QUIET, height = 30.dp)
                 Spacer(Modifier.size(8.dp))
                 EditorButton(
-                    if (isNew) stringResource(Res.string.bible_editor_add_verse, row.verse)
-                    else stringResource(Res.string.bible_editor_save_edit),
+                    if (isNew) {
+                        stringResource(Res.string.bible_editor_add_verse, row.verse)
+                    } else {
+                        stringResource(Res.string.bible_editor_save_edit)
+                    },
                     onClick = { state.saveDraft(row) }, tone = ButtonTone.PRIMARY, enabled = canSave, height = 30.dp,
                 )
             }

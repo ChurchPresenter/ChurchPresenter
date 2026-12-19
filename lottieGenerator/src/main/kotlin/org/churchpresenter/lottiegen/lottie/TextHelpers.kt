@@ -123,8 +123,11 @@ fun makeTextRevealAnimator(
         val frame = totalOut + pctToFrame(pctFromEnd, outFrames)
         val isLast = i == reversedIn.size - 1
         kfs.add(
-            if (isLast) kf(frame, reversedIn[i].value)
-            else kf(frame, reversedIn[i].value, e)
+            if (isLast) {
+                kf(frame, reversedIn[i].value)
+            } else {
+                kf(frame, reversedIn[i].value, e)
+            }
         )
     }
 
@@ -182,8 +185,11 @@ fun makeRandomFadeAnimator(
         val frame = totalOut + pctToFrame(pctFromEnd, outFrames)
         val isLast = i == reversedIn.size - 1
         kfs.add(
-            if (isLast) kf(frame, reversedIn[i].value)
-            else kf(frame, reversedIn[i].value, e)
+            if (isLast) {
+                kf(frame, reversedIn[i].value)
+            } else {
+                kf(frame, reversedIn[i].value, e)
+            }
         )
     }
 

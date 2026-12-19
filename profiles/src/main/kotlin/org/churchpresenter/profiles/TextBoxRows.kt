@@ -181,7 +181,8 @@ private fun TextBoxOptionRows(
             )
         }
     }
-    if (offers.area) SettingsRow(Res.string.profile_box_area, advanced = true, paths = paths) {
+    if (offers.area) {
+        SettingsRow(Res.string.profile_box_area, advanced = true, paths = paths) {
         RowSegmented(
             options = listOf(
                 RowOption(false, stringResource(Res.string.profile_box_area_screen)),
@@ -190,6 +191,7 @@ private fun TextBoxOptionRows(
             selected = options.insideMargins,
             onSelect = { onOptions(options.copy(insideMargins = it)) },
         )
+    }
     }
     if (offers.perLanguage) {
         SettingsRow(Res.string.profile_box_languages, advanced = true, paths = paths) {

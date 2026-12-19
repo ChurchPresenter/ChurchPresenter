@@ -241,7 +241,9 @@ private fun InterlinearVerseRow(
                     isHighlighted = word.strongsNumber == highlightedNumber,
                     onClick = if (word.strongsNumber != highlightedNumber && onWordClick != null) {
                         { onWordClick(word.strongsNumber) }
-                    } else null,
+                    } else {
+                        null
+                    },
                     entry = getEntry?.invoke(word.strongsNumber),
                 )
             }

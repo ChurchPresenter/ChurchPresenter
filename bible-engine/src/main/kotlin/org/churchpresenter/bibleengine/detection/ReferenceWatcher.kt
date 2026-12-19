@@ -834,8 +834,9 @@ object ReferenceWatcher {
 
         private fun assignVersesFromRecent() {
             for ((v, ranged) in recent) {
-                if (verseStart == null) verseStart = v
-                else if (ranged && verseEnd == null) verseEnd = v
+                if (verseStart == null) {
+                    verseStart = v
+                } else if (ranged && verseEnd == null) verseEnd = v
             }
             recent.clear()
         }

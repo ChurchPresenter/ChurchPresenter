@@ -136,8 +136,11 @@ private fun LicenceModuleCard(module: BibleModule) {
         AppTheme.colors.onErrorContainer
     }
     val badgeLabel = stringResource(
-        if (isRedistributable) Res.string.bible_catalog_license_badge_redistributable
-        else Res.string.bible_catalog_license_badge_unverified
+        if (isRedistributable) {
+            Res.string.bible_catalog_license_badge_redistributable
+        } else {
+            Res.string.bible_catalog_license_badge_unverified
+        }
     )
     Column(
         modifier = Modifier

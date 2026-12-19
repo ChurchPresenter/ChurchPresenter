@@ -75,8 +75,11 @@ internal fun versionLabel(message: JSONObject, nameKey: String, sharesKey: Strin
 /** [versionLabel]'s label taken apart again, in the order given. */
 internal fun versionGuesses(label: String): List<VersionGuess> = label.split(VERSION_LABEL_SEPARATOR).map { part ->
     val share = SHARE_SUFFIX.find(part)
-    if (share == null) VersionGuess(part, null)
-    else VersionGuess(part.removeRange(share.range), share.groupValues[1].toInt())
+    if (share == null) {
+        VersionGuess(part, null)
+    } else {
+        VersionGuess(part.removeRange(share.range), share.groupValues[1].toInt())
+    }
 }
 
 private val SHARE_SUFFIX = Regex(" (\\d{1,3})%$")
