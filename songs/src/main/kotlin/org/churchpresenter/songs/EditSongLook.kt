@@ -196,7 +196,7 @@ private fun LookRow(
 
 /** A look color stored as `#RRGGBB`, edited with the kit's color field; its name sits in the row beside it. */
 @Composable
-private fun SongColorField(color: String, onColorChange: (String) -> Unit, modifier: Modifier) {
+internal fun SongColorField(color: String, onColorChange: (String) -> Unit, modifier: Modifier = Modifier) {
     ColorField(
         color = parseSongColor(color),
         onColorChange = { picked -> picked?.let { onColorChange(songColorHex(it)) } },

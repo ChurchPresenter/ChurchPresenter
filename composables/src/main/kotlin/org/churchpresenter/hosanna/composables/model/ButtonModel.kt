@@ -31,9 +31,10 @@ enum class FabSize { Regular, Small }
 enum class SegmentedButtonSize { Default, Small }
 
 /**
- * A font style that can be switched on and off: [Bold], [Italic], [Underline], [Strikethrough] and [Shadow].
+ * A font style that can be switched on and off: [Bold], [Italic], [Underline], [Strikethrough], [Shadow] and
+ * [Outline].
  */
-enum class TextStyleToggle { Bold, Italic, Underline, Strikethrough, Shadow }
+enum class TextStyleToggle { Bold, Italic, Underline, Strikethrough, Shadow, Outline }
 
 /**
  * One segment of a [org.churchpresenter.hosanna.composables.button.SegmentedButton].

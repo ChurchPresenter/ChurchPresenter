@@ -93,6 +93,14 @@ class FontStylingButtonsScreenshotTest {
     }
 
     @Test
+    fun withOutline() = hosannaComponent(section, "with_outline") {
+        TextStyleToggles(
+            mixedStates + (TextStyleToggle.Outline to ToggleableState.On), {}, { it.name },
+            shown = TextStyleToggle.entries.toSet(),
+        )
+    }
+
+    @Test
     fun optionDisabled() = hosannaComponent(section, "option_disabled") {
         TextStyleToggles(mixedStates, {}, { it.name }, disabled = setOf(TextStyleToggle.Italic))
     }
