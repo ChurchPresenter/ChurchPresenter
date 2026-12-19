@@ -1,5 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
+import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Canvas
@@ -7,14 +8,21 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.platform.registerSkikoComposeImplementation
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import org.churchpresenter.core.models.text.TextBackdrop
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
+@OptIn(InternalComposeUiApi::class)
 class BlockBackingDrawTest {
+
+    /** A bitmap drawn outside a compose test needs the graphics backend registered by hand. */
+    @BeforeTest
+    fun registerGraphics() = registerSkikoComposeImplementation()
 
     private fun draw(bounds: Rect, backdrop: TextBackdrop): ImageBitmap {
         val bitmap = ImageBitmap(100, 100)
