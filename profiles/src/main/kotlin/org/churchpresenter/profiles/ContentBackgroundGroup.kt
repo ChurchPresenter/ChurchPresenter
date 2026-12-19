@@ -264,12 +264,14 @@ private fun LevelChip(text: String, inEffect: Boolean) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        if (inEffect) Icon(
+        if (inEffect) {
+            Icon(
             Icons.Filled.Check,
             contentDescription = null,
             tint = scheme.primary,
             modifier = Modifier.size(12.dp),
         )
+        }
         Text(
             text,
             fontSize = AppTheme.typography.captionSmall.fontSize,

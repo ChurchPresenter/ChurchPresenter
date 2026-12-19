@@ -315,8 +315,11 @@ private fun SongListScope.SongDataCell(
             },
             // The title is what an operator scans for: bold and a size up from the other columns.
             style = if (colId == SongColumnId.TITLE) AppTheme.typography.bodyStrong else AppTheme.typography.caption,
-            textAlign = if (colId == SongColumnId.PLAY_COUNT) TextAlign.End
-                        else TextAlign.Start,
+            textAlign = if (colId == SongColumnId.PLAY_COUNT) {
+                TextAlign.End
+            } else {
+                TextAlign.Start
+            },
             modifier = Modifier
                 .width(with(density) { colWidth(colId).toDp() })
                 .songCellClicks(this, index)
@@ -403,10 +406,11 @@ private fun SongListScope.SongActionCell(colId: String, song: SongItem) {
                 icon = painterResource(
                         if (isFav) IconRes.drawable.ic_star_filled else IconRes.drawable.ic_star
                     ),
-                contentDescription = if (isFav)
-                        stringResource(Res.string.remove_from_favorites)
-                    else
-                        stringResource(Res.string.add_to_favorites),
+                contentDescription = if (isFav) {
+                    stringResource(Res.string.remove_from_favorites)
+                } else {
+                    stringResource(Res.string.add_to_favorites)
+                },
                 onClick = {
                     onToggleFavorite(song.songId)
                 },

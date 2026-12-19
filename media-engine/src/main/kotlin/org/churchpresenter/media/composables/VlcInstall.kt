@@ -69,9 +69,13 @@ internal fun detectVlcInstallPathFor(
         }
         "mac" in osName || "darwin" in osName -> {
             val libPath = Paths.get("/Applications/VLC.app/Contents/MacOS/lib")
-            if (hasVlcLib(libPath)) libPath.toString()
-            else if (pathExists(Paths.get("/Applications/VLC.app"))) "/Applications/VLC.app"
-            else ""
+            if (hasVlcLib(libPath)) {
+                libPath.toString()
+            } else if (pathExists(Paths.get("/Applications/VLC.app"))) {
+                "/Applications/VLC.app"
+            } else {
+                ""
+            }
         }
         else -> {
             val libDirs = listOf(

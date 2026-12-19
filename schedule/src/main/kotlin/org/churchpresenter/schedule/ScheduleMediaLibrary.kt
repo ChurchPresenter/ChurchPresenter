@@ -96,10 +96,14 @@ internal object ScheduleMediaLibrary {
         return when {
             !folder.isDirectory || folder.isInside(picturesDir) -> item
             // One picture: it alone goes into a folder of the same name in the library.
-            item.imagePath.isNotBlank() -> if (!image.isFile) item else item.copy(
+            item.imagePath.isNotBlank() -> if (!image.isFile) {
+                item
+            } else {
+                item.copy(
                 folderPath = targetFolder.absolutePath,
                 imagePath = placeFor(image, targetFolder, copies, taken).absolutePath,
             )
+            }
             else -> {
                 if (taken.add(targetFolder.absolutePath)) copies += Copy(folder, targetFolder)
                 item.copy(folderPath = targetFolder.absolutePath)

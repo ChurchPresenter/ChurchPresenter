@@ -140,14 +140,17 @@ private fun fittedFontSize(
         italic = style.italic,
     )
     return remember(text, style, maxWidth, maxHeight) {
-        if (text.isBlank()) style.fontSize
-        else calculateAutoFitFontSize(
+        if (text.isBlank()) {
+            style.fontSize
+        } else {
+            calculateAutoFitFontSize(
             textMeasurer = measurer,
             text = text,
             baseStyle = baseStyle,
             availableWidth = maxWidth.value.toInt(),
             availableHeight = maxHeight.value.toInt(),
         ).coerceAtMost(style.fontSize)
+        }
     }
 }
 
@@ -191,8 +194,11 @@ internal fun ZoneContent(
         // before. The Next zone follows the same rule for the section coming up.
         StageMonitorContentType.SONGS ->
             ZoneTextTransition(sm, data.currentText) {
-                if (data.chordLines.isEmpty()) FittedTextContent(style, it)
-                else ZoneChordChart(style, data.chordLines, data.songInfo)
+                if (data.chordLines.isEmpty()) {
+                    FittedTextContent(style, it)
+                } else {
+                    ZoneChordChart(style, data.chordLines, data.songInfo)
+                }
             }
         StageMonitorContentType.PRESENTATION -> SlideContent(data.displayedSlide)
         StageMonitorContentType.PRESENTATION_NOTES ->
@@ -220,8 +226,11 @@ internal fun ZoneContent(
         )
         StageMonitorContentType.NEXT ->
             ZoneTextTransition(sm, data.nextText) {
-                if (data.nextChordLines.isEmpty()) FittedTextContent(style, it)
-                else ZoneChordChart(style, data.nextChordLines)
+                if (data.nextChordLines.isEmpty()) {
+                    FittedTextContent(style, it)
+                } else {
+                    ZoneChordChart(style, data.nextChordLines)
+                }
             }
         // No live data is plumbed through to the stage monitor for these yet.
         StageMonitorContentType.LOWER_THIRD,

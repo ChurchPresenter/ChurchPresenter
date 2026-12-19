@@ -203,10 +203,11 @@ internal fun CheckBar(
     ) {
         Text(
             text = feedback ?: "",
-            color = if (feedbackIsCorrect)
+            color = if (feedbackIsCorrect) {
                 AppTheme.colors.primary
-            else
-                AppTheme.colors.error,
+            } else {
+                AppTheme.colors.error
+            },
             style = AppTheme.typography.body,
             modifier = Modifier.weight(1f)
         )

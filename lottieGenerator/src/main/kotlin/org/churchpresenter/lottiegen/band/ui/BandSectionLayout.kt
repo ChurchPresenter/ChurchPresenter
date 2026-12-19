@@ -27,8 +27,11 @@ internal fun LayoutSection(viewModel: BibleLottieGenViewModel) {
     val cfg = viewModel.config
     val kind = cfg.kind.name.lowercase()
     val alignLabel: (BandTextAlign) -> String = {
-        if (it == BandTextAlign.FOLLOW_SETTINGS) Strings.bandLabel("align_follow_settings", kind)
-        else Strings.bandEnumLabel("align", it.name)
+        if (it == BandTextAlign.FOLLOW_SETTINGS) {
+            Strings.bandLabel("align_follow_settings", kind)
+        } else {
+            Strings.bandEnumLabel("align", it.name)
+        }
     }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -153,8 +153,11 @@ internal fun SectionRail(rows: List<CompareRow>, onJump: (Int) -> Unit) {
                 color = scheme.onSurfaceVariant.copy(alpha = FAINT_TEXT_ALPHA),
             )
             Text(
-                if (problems == 0) stringResource(Res.string.compare_summary_ok)
-                else stringResource(Res.string.compare_summary_problems, problems, rows.size),
+                if (problems == 0) {
+                    stringResource(Res.string.compare_summary_ok)
+                } else {
+                    stringResource(Res.string.compare_summary_problems, problems, rows.size)
+                },
                 style = LibraryType.small,
                 color = if (problems == 0) AppTheme.colors.success else AppTheme.colors.warning,
                 modifier = Modifier.padding(top = 4.dp),

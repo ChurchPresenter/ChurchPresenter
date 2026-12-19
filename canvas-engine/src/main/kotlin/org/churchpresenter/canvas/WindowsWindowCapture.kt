@@ -81,7 +81,9 @@ object WindowsWindowCapture {
             val rect = WinDef.RECT()
             if (user32.GetWindowRect(hwndPtr, rect)) {
                 rectToBounds(rect.left, rect.top, rect.right, rect.bottom)
-            } else null
+            } else {
+                null
+            }
         }.getOrNull()
     }
 
@@ -94,12 +96,15 @@ object WindowsWindowCapture {
         return runCatching {
             val hwndPtr = WinDef.HWND(Pointer(hwnd))
             val rect = WinDef.RECT()
-            if (!user32.GetWindowRect(hwndPtr, rect)) null
-            else printWindowToImage(
+            if (!user32.GetWindowRect(hwndPtr, rect)) {
+                null
+            } else {
+                printWindowToImage(
                 user32, gdi32, hwndPtr,
                 width = rect.right - rect.left,
                 height = rect.bottom - rect.top
             )
+            }
         }.getOrNull()
     }
 

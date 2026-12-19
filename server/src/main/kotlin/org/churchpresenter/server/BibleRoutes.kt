@@ -87,7 +87,9 @@ private fun Route.bibleReadRoutes(
                         }.map { book ->
                             if (chapterFilter != null) {
                                 book.copy(chapters = book.chapters.filter { it.chapter == chapterFilter })
-                            } else book
+                            } else {
+                                book
+                            }
                         }
                         call.respond(catalog.copy(
                             books = filteredBooks,
@@ -245,8 +247,11 @@ private fun Route.bibleSelectRoutes(
                     }
                     val clientId = call.request.headers[Constants.HEADER_DEVICE_ID] ?: ""
                     scope.launch { server.onSelectBibleVerse.emit(req) }
-                    val verseRef = if (req.verseRange.isNotEmpty()) "${req.bookName} ${req.chapter}:${req.verseRange}"
-                                   else "${req.bookName} ${req.chapter}:${req.verseNumber}"
+                    val verseRef = if (req.verseRange.isNotEmpty()) {
+                        "${req.bookName} ${req.chapter}:${req.verseRange}"
+                    } else {
+                        "${req.bookName} ${req.chapter}:${req.verseNumber}"
+                    }
                     scope.launch { server.onInstantAction.emit(CompanionServer.RemoteInstantAction(
                         actionType = "present",
                         title = RemoteLabel.Text(verseRef),

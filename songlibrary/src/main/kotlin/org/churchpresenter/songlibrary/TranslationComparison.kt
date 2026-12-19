@@ -91,8 +91,11 @@ object TranslationComparison {
 
     /** Language [language] of [song] — an index into [SongItem.translationList] — with [lyrics] in place of its own. */
     fun withLyrics(song: SongItem, language: Int, lyrics: List<String>): SongItem =
-        if (language == 0) song.copy(lyrics = lyrics)
-        else song.withTranslation(language - 1) { it.copy(lyrics = lyrics) }
+        if (language == 0) {
+            song.copy(lyrics = lyrics)
+        } else {
+            song.withTranslation(language - 1) { it.copy(lyrics = lyrics) }
+        }
 
     /**
      * [original]'s sections with [edited] bodies put in place, as lyrics again.

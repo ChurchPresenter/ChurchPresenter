@@ -301,8 +301,11 @@ private fun SidePanelHandle(
         onToggleCollapsed = onToggleCollapsed,
         icon = painterResource(if (collapsed) collapsedIcon else expandedIcon),
         contentDescription = stringResource(
-            if (collapsed) Res.string.tooltip_expand_schedule
-            else Res.string.tooltip_collapse_schedule
+            if (collapsed) {
+                Res.string.tooltip_expand_schedule
+            } else {
+                Res.string.tooltip_collapse_schedule
+            }
         ),
     )
 }

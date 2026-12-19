@@ -11,6 +11,9 @@ fun formatTimer(seconds: Int): String {
     val h = seconds / SECONDS_PER_HOUR
     val m = (seconds % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE
     val s = seconds % SECONDS_PER_MINUTE
-    return if (h > 0) "%d:%02d:%02d".format(h, m, s)
-    else "%02d:%02d".format(m, s)
+    return if (h > 0) {
+        "%d:%02d:%02d".format(h, m, s)
+    } else {
+        "%02d:%02d".format(m, s)
+    }
 }

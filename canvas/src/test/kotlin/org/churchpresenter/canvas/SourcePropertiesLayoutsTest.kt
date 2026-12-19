@@ -48,7 +48,10 @@ class SourcePropertiesLayoutsTest {
             MaterialTheme {
                 SourcePropertiesPanel(
                     source = source,
-                    layouts = if (!withLayouts) null else SourceLayouts(
+                    layouts = if (!withLayouts) {
+                        null
+                    } else {
+                        SourceLayouts(
                         mainIsLandscape = true,
                         editingAlternate = edits.editingAlternate,
                         alternateTransform = edits.alternate,
@@ -58,7 +61,8 @@ class SourcePropertiesLayoutsTest {
                             onAlternateTransform = { edits.alternate = it; edits.moved = true },
                             onResetAlternate = { edits.resets++ },
                         ),
-                    ),
+                    )
+                    },
                     onSourceUpdate = { source = it; edits.source = it },
                 )
             }

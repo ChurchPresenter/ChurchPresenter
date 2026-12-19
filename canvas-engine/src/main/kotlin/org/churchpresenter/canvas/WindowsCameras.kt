@@ -88,8 +88,11 @@ internal fun parseWindowsCameras(dshowOutput: String, pnpOutput: String): List<C
 /** [parseWindowsCameras], keeping which tool answered. */
 internal fun windowsListingOf(dshowOutput: String, pnpOutput: String): CameraListing {
     val fromDshow = dshowCameras(dshowOutput)
-    return if (fromDshow.isNotEmpty()) fromDshow.asListing(CameraEnumerator.DSHOW)
-    else pnpFallbackCameras(pnpOutput).asListing(CameraEnumerator.PNP_FALLBACK)
+    return if (fromDshow.isNotEmpty()) {
+        fromDshow.asListing(CameraEnumerator.DSHOW)
+    } else {
+        pnpFallbackCameras(pnpOutput).asListing(CameraEnumerator.PNP_FALLBACK)
+    }
 }
 
 /**
@@ -117,9 +120,11 @@ private fun dshowCameras(dshowOutput: String): List<CameraDevice> {
             continue
         }
 
-        if (line.contains("DirectShow video devices")) isVideo = true
-        else if (line.contains("DirectShow audio devices")) isVideo = false
-        else if (isVideo) {
+        if (line.contains("DirectShow video devices")) {
+            isVideo = true
+        } else if (line.contains("DirectShow audio devices")) {
+            isVideo = false
+        } else if (isVideo) {
             Regex("\"(.+?)\"").find(line)?.let { add(it.groupValues[1]) }
         }
     }

@@ -189,10 +189,14 @@ class EBibleSourceTest {
             if (value == null) System.clearProperty(stagingProperty) else System.setProperty(stagingProperty, value)
             block()
         } finally {
-            if (original == null) System.clearProperty(stagingProperty) else System.setProperty(
+            if (original == null) {
+                System.clearProperty(stagingProperty)
+            } else {
+                System.setProperty(
                 stagingProperty,
                 original,
             )
+            }
         }
     }
 

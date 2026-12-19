@@ -675,7 +675,9 @@ internal fun EmbeddedBrowser(
             Timer(SNAPSHOT_INTERVAL_MS) {
                 captureSnapshot(browser.getUIComponent(), capture)?.let(onSnapshot)
             }.also { it.start() }
-        } else null
+        } else {
+            null
+        }
 
         onDispose {
             timer?.stop()

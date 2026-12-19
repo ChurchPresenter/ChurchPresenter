@@ -111,8 +111,11 @@ internal fun AnnouncementsTabScope.AnnouncementsTimerSection(viewModel: Announce
                 else -> formatTimer(viewModel.timerDisplayValue)
             },
             style = AppTheme.typography.readout,
-            color = if (viewModel.isTimerExpired) AppTheme.colors.error
-                    else AppTheme.colors.onSurfaceVariant,
+            color = if (viewModel.isTimerExpired) {
+                AppTheme.colors.error
+            } else {
+                AppTheme.colors.onSurfaceVariant
+            },
             modifier = Modifier.fillMaxWidth(),
             textAlign = TextAlign.Center
         )
@@ -373,8 +376,11 @@ private fun AnnouncementsTabScope.TimerStageMonitorButton(viewModel: Announcemen
         StageMonitorToggle(
             sent = isSentToStageMonitor,
             label = stringResource(
-                if (isSentToStageMonitor) Res.string.tooltip_hide_from_stage_monitor
-                else Res.string.tooltip_send_to_stage_monitor,
+                if (isSentToStageMonitor) {
+                    Res.string.tooltip_hide_from_stage_monitor
+                } else {
+                    Res.string.tooltip_send_to_stage_monitor
+                },
             ),
             modifier = Modifier.guideTarget(GuideTargets.TIMER_TO_STAGE),
             onToggle = {

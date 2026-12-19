@@ -580,8 +580,11 @@ fun SongSettings.translationStyle(
 ): SongTextStyle {
     if (translation <= 0) return primaryStyle(element, lowerThird)
     val settings = translationSettings(translation - 1)
-    return if (settings.overrideStyle) settings.style(element, lowerThird)
-    else primaryStyle(element, lowerThird)
+    return if (settings.overrideStyle) {
+        settings.style(element, lowerThird)
+    } else {
+        primaryStyle(element, lowerThird)
+    }
 }
 
 /**

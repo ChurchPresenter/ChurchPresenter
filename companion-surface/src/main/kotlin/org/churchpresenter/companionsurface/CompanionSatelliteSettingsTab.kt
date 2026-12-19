@@ -368,7 +368,9 @@ private fun CompanionConnectRow(
                         val generated = java.util.UUID.randomUUID().toString()
                             onUpdate { copy(deviceId = generated) }
                         connection.copy(deviceId = generated)
-                    } else connection
+                    } else {
+                        connection
+                    }
                     viewModel.connectAll(effective)
                 },
                 enabled = connection.host.isNotBlank() && primary != null,

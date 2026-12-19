@@ -50,7 +50,9 @@ internal fun FolderPlaylist.summary() = PlaylistSummary(
  */
 internal fun FilePlaylist.currentFile(signage: Path): FolderFile? = try {
     val file = SignageMedia.resolve(signage, path)
-    if (file == null || !file.isRegularFile()) null else {
+    if (file == null || !file.isRegularFile()) {
+        null
+    } else {
         FolderFile(file, kind, Files.size(file), Files.getLastModifiedTime(file).toMillis())
     }
 } catch (_: IOException) {

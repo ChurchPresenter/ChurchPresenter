@@ -96,8 +96,11 @@ internal fun loadEmbedded(mp: MediaPlayer, viewModel: MediaViewModel, audioEnabl
     val mrl = mediaResourceLocator(url)
     if (audioEnabled) mp.applyVolume(viewModel.effectiveVolume)
     mp.audio().setMute(!audioEnabled || !viewModel.isPlaying)
-    if (!audioEnabled) mp.media().play(mrl, VLC_OPT_NO_AUDIO)
-    else mp.media().play(mrl) // VideoPlayer is audio-only; no codec override needed
+    if (!audioEnabled) {
+        mp.media().play(mrl, VLC_OPT_NO_AUDIO)
+    } else {
+        mp.media().play(mrl) // VideoPlayer is audio-only; no codec override needed
+    }
     // Auto-pause is handled by the playing() event listener above.
 }
 

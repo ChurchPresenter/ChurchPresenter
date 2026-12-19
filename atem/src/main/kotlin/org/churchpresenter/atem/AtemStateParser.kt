@@ -84,7 +84,9 @@ internal fun AtemClient.parseAtemState(m: Map<String, List<ByteArray>>): AtemSta
             }
         }
         (0 until mixEffectCount).map { byMe[it] ?: 0 }
-    } else emptyList()
+    } else {
+        emptyList()
+    }
     return AtemState(
         fps,
         mode,
@@ -133,7 +135,9 @@ internal fun AtemClient.parseClipSlots(m: Map<String, List<ByteArray>>): List<At
             val raw = p.copyOfRange(OFFSET_MPCS_NAME, MPCS_NAME_END)
             val end = raw.indexOfFirst { it.toInt() == 0 }.let { if (it < 0) raw.size else it }
             String(raw, 0, end, Charsets.UTF_8)
-        } else ""
+        } else {
+            ""
+        }
         AtemMediaSlot(idx, name, used)
     }?.sortedBy { it.index } ?: emptyList()
 

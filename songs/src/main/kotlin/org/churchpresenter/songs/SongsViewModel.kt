@@ -250,8 +250,12 @@ class SongsViewModel(
             try {
                 // Read once and used by both phases: a large library's cache decoded twice is two
                 // copies of every song held at once.
-                val songCache = if (storageDir.isEmpty()) null else withContext(ioDispatcher) {
+                val songCache = if (storageDir.isEmpty()) {
+                    null
+                } else {
+                    withContext(ioDispatcher) {
                     SongFileParser.readSongCache(storageDir)
+                }
                 }
                 // Phase 1: the cache, for instant display at startup -- only while nothing is shown.
                 // On a reload the cache is older than what is on screen, and showing it put an

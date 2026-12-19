@@ -63,12 +63,18 @@ internal const val CANVAS_ASPECT_EPSILON = 0.01f
  * driving an actual drag gesture through the divider.
  */
 internal fun withCanvasLeftPanelWidth(settings: AppSettings, isMaximized: Boolean, widthDp: Int): AppSettings =
-    if (isMaximized) settings.copy(maximizedLayout = settings.maximizedLayout.copy(canvasLeftPanelWidthDp = widthDp))
-    else settings.copy(windowedLayout = settings.windowedLayout.copy(canvasLeftPanelWidthDp = widthDp))
+    if (isMaximized) {
+        settings.copy(maximizedLayout = settings.maximizedLayout.copy(canvasLeftPanelWidthDp = widthDp))
+    } else {
+        settings.copy(windowedLayout = settings.windowedLayout.copy(canvasLeftPanelWidthDp = widthDp))
+    }
 
 internal fun withCanvasRightPanelWidth(settings: AppSettings, isMaximized: Boolean, widthDp: Int): AppSettings =
-    if (isMaximized) settings.copy(maximizedLayout = settings.maximizedLayout.copy(canvasRightPanelWidthDp = widthDp))
-    else settings.copy(windowedLayout = settings.windowedLayout.copy(canvasRightPanelWidthDp = widthDp))
+    if (isMaximized) {
+        settings.copy(maximizedLayout = settings.maximizedLayout.copy(canvasRightPanelWidthDp = widthDp))
+    } else {
+        settings.copy(windowedLayout = settings.windowedLayout.copy(canvasRightPanelWidthDp = widthDp))
+    }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

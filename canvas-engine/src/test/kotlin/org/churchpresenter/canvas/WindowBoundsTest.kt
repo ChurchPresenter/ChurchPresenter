@@ -118,8 +118,11 @@ class WindowBoundsTest {
                 command.contains("-root") -> CommandResult(0, stackingList)
                 command.first() == "xwininfo" -> {
                     measured++
-                    if (measured == 1) CommandResult(0, xwininfo(0, 0, 0, 0))
-                    else CommandResult(0, xwininfo(5, 6, 320, 240))
+                    if (measured == 1) {
+                        CommandResult(0, xwininfo(0, 0, 0, 0))
+                    } else {
+                        CommandResult(0, xwininfo(5, 6, 320, 240))
+                    }
                 }
                 else -> CommandResult(0, named("Sermon Notes"))
             }

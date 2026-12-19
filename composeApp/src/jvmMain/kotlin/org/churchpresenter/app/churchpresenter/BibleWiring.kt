@@ -105,7 +105,9 @@ private fun MainDesktopScope.AutoFollowWiring() {
                 bibleTabIndex = visibleTabs.indexOf(Tabs.BIBLE),
                 slideContent = slideContent,
             )
-        ) return@LaunchedEffect
+        ) {
+            return@LaunchedEffect
+        }
         val verses = bibleViewModel.getSelectedVerses()
         if (verses.isNotEmpty()) {
             live.onVerseSelected(verses)
@@ -140,7 +142,9 @@ private fun MainDesktopScope.ScheduleVerseWiring() {
                 activeTabIndex = effectiveTabIndex,
                 bibleTabIndex = visibleTabs.indexOf(Tabs.BIBLE),
             )
-        ) return@LaunchedEffect
+        ) {
+            return@LaunchedEffect
+        }
         val verses = bibleViewModel.resolveVerseSelection(
             bookName = item.bookName,
             chapter = item.chapter,

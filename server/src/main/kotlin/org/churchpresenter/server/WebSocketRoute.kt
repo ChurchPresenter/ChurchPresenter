@@ -115,7 +115,8 @@ internal fun Route.webSocketRoute(
 
                     try {
                     for (frame in incoming) {
-                        if (frame is Frame.Text) guardFrame(wsClientId) {
+                        if (frame is Frame.Text) {
+                            guardFrame(wsClientId) {
                                 val msg = json.decodeFromString(WebSocketMessage.serializer(), frame.readText())
                                 InstanceLinkLogger.log(
                                     InstanceLinkLogSide.PRIMARY, "ws_command_received",
@@ -132,6 +133,7 @@ internal fun Route.webSocketRoute(
                                     return@guardFrame
                                 }
                                 handleWsCommand(msg, server, wsClientId, json, scope)
+                        }
                         }
                     }
                     } finally {

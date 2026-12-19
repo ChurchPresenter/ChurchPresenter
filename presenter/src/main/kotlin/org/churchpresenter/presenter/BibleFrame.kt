@@ -122,30 +122,42 @@ internal class BibleFrame(
             blurRadius = 12f * scaleFactor * mul
         )
     }
-    val primaryBibleTextStyleScaled = if (pShadow)
+    val primaryBibleTextStyleScaled = if (pShadow) {
         primaryBibleTextStyle.copy(shadow = scaleElementShadow(
             if (isLowerThird) t0.lowerThirdTextShadowColor else t0.textShadowColor,
             if (isLowerThird) t0.lowerThirdTextShadowSize else t0.textShadowSize,
             if (isLowerThird) t0.lowerThirdTextShadowOpacity else t0.textShadowOpacity
-        )) else primaryBibleTextStyle
-    val primaryReferenceTextStyleScaled = if (prShadow)
+        ))
+    } else {
+        primaryBibleTextStyle
+    }
+    val primaryReferenceTextStyleScaled = if (prShadow) {
         primaryReferenceTextStyle.copy(shadow = scaleElementShadow(
             if (isLowerThird) t0.lowerThirdReferenceShadowColor else t0.referenceShadowColor,
             if (isLowerThird) t0.lowerThirdReferenceShadowSize else t0.referenceShadowSize,
             if (isLowerThird) t0.lowerThirdReferenceShadowOpacity else t0.referenceShadowOpacity
-        )) else primaryReferenceTextStyle
-    val secondaryBibleTextStyleScaled = if (sShadow)
+        ))
+    } else {
+        primaryReferenceTextStyle
+    }
+    val secondaryBibleTextStyleScaled = if (sShadow) {
         secondaryBibleTextStyle.copy(shadow = scaleElementShadow(
             if (isLowerThird) t1.lowerThirdTextShadowColor else t1.textShadowColor,
             if (isLowerThird) t1.lowerThirdTextShadowSize else t1.textShadowSize,
             if (isLowerThird) t1.lowerThirdTextShadowOpacity else t1.textShadowOpacity
-        )) else secondaryBibleTextStyle
-    val secondaryReferenceTextStyleScaled = if (srShadow)
+        ))
+    } else {
+        secondaryBibleTextStyle
+    }
+    val secondaryReferenceTextStyleScaled = if (srShadow) {
         secondaryReferenceTextStyle.copy(shadow = scaleElementShadow(
             if (isLowerThird) t1.lowerThirdReferenceShadowColor else t1.referenceShadowColor,
             if (isLowerThird) t1.lowerThirdReferenceShadowSize else t1.referenceShadowSize,
             if (isLowerThird) t1.lowerThirdReferenceShadowOpacity else t1.referenceShadowOpacity
-        )) else secondaryReferenceTextStyle
+        ))
+    } else {
+        secondaryReferenceTextStyle
+    }
 
     val effectivePrimaryBibleSize =
         if (isLowerThird) t0.lowerThirdTextFontSize else t0.textFontSize
@@ -299,8 +311,11 @@ private fun BibleFrame.BibleTextArea() {
             // For a lower third, the padding moves inside the band's own box below instead of
             // applying here -- see the comment there for why (SongPresenter carries the same fix).
             .then(
-                if (isLowerThird) Modifier
-                else Modifier.padding(start = leftOffSet, end = rightOffSet, top = topOffSet, bottom = bottomOffSet)
+                if (isLowerThird) {
+                    Modifier
+                } else {
+                    Modifier.padding(start = leftOffSet, end = rightOffSet, top = topOffSet, bottom = bottomOffSet)
+                }
             ),
         contentAlignment = if (isLowerThird) Alignment.BottomCenter else contentAlignment
     ) {

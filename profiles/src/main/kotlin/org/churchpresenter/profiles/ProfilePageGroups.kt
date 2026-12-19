@@ -73,7 +73,9 @@ import org.churchpresenter.theme.AppTheme
  */
 @Composable
 internal fun ResetAction(changed: Boolean, onReset: () -> Unit): (@Composable RowScope.() -> Unit)? =
-    if (!changed) null else {
+    if (!changed) {
+        null
+    } else {
         { GroupCaptionAction(stringResource(Res.string.customize_theme_reset), onReset) }
     }
 

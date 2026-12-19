@@ -159,10 +159,14 @@ private fun CrossReferenceCard(
             modifier = Modifier
                 .weight(1f)
                 .then(
-                    if (row.available) Modifier.initialPassCombinedClickable(
+                    if (row.available) {
+                        Modifier.initialPassCombinedClickable(
                         onClick = onClick,
                         onDoubleClick = onDoubleClick,
-                    ) else Modifier
+                    )
+                    } else {
+                        Modifier
+                    }
                 )
                 .padding(start = rowPad(9.dp), top = rowPad(7.dp), bottom = rowPad(7.dp), end = 4.dp),
             verticalArrangement = Arrangement.spacedBy(rowPad(3.dp)),
@@ -181,8 +185,11 @@ private fun CrossReferenceCard(
                     text = row.label,
                     style = AppTheme.typography.captionStrong,
                     fontWeight = FontWeight.Bold,
-                    color = if (row.available) AppTheme.colors.primary
-                    else AppTheme.colors.onSurfaceVariant,
+                    color = if (row.available) {
+                        AppTheme.colors.primary
+                    } else {
+                        AppTheme.colors.onSurfaceVariant
+                    },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -458,9 +465,12 @@ internal object CrossRefPopoverPosition : PopupPositionProvider {
         val x = (anchorBounds.right - popupContentSize.width)
             .coerceIn(0, (windowSize.width - popupContentSize.width).coerceAtLeast(0))
         val below = anchorBounds.bottom + gap
-        val y = if (below + popupContentSize.height <= windowSize.height) below
-        else (anchorBounds.top - gap - popupContentSize.height)
+        val y = if (below + popupContentSize.height <= windowSize.height) {
+            below
+        } else {
+            (anchorBounds.top - gap - popupContentSize.height)
             .coerceIn(0, (windowSize.height - popupContentSize.height).coerceAtLeast(0))
+        }
         return IntOffset(x, y)
     }
 }
@@ -473,8 +483,11 @@ internal fun CrossRefChip(
     tooltipText: String,
     onClick: () -> Unit,
 ) {
-    val accent = if (active) AppTheme.colors.primary
-    else AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f)
+    val accent = if (active) {
+        AppTheme.colors.primary
+    } else {
+        AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f)
+    }
     Tooltip(text = tooltipText) {
         Row(
             modifier = Modifier

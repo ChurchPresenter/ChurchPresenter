@@ -383,7 +383,9 @@ private fun AtemClipCapacity(atem: AtemSettings) {
         }
         val suffix = if (atem.detectedUnassignedFrames > 0) {
             stringResource(Res.string.atem_capacity_unassigned, atem.detectedUnassignedFrames)
-        } else ""
+        } else {
+            ""
+        }
         Text(
             base + suffix,
             style = AppTheme.typography.caption,

@@ -69,8 +69,11 @@ fun InstanceLinkToastHost(
                         Icon(
                             Icons.Filled.Warning,
                             contentDescription = null,
-                            tint = if (current.soft) AppTheme.colors.tertiary
-                            else AppTheme.colors.error
+                            tint = if (current.soft) {
+                                AppTheme.colors.tertiary
+                            } else {
+                                AppTheme.colors.error
+                            }
                         )
                         Spacer(Modifier.width(10.dp))
                         Text(

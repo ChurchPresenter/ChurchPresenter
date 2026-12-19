@@ -88,7 +88,8 @@ class PresentationTabVlcBannerTest {
                 index = 0,
                 notes = "",
                 transition = null,
-                layers = if (withVideo) listOf(
+                layers = if (withVideo) {
+                    listOf(
                     LayerSpec.Media(
                         id = "media-0",
                         zIndex = 0,
@@ -97,7 +98,10 @@ class PresentationTabVlcBannerTest {
                         contentRectPt = RectPt(0.0, 0.0, 100.0, 100.0),
                         mediaFile = null,
                     )
-                ) else emptyList(),
+                )
+                } else {
+                    emptyList()
+                },
                 timeline = null,
                 fidelity = Fidelity.NATIVE,
             )

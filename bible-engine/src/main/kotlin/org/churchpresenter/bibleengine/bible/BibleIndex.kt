@@ -141,8 +141,11 @@ class BibleIndex(private val translations: List<EngineTranslation>) {
      */
     private fun termGroups(queryTerms: Set<String>): List<List<Pair<String, Double>>> =
         queryTerms.map { token ->
-            if (invertedIndex.containsKey(token)) listOf(token to 1.0)
-            else fuzzy.expansions(token).map { it to FUZZY_WEIGHT }.ifEmpty { listOf(token to 1.0) }
+            if (invertedIndex.containsKey(token)) {
+                listOf(token to 1.0)
+            } else {
+                fuzzy.expansions(token).map { it to FUZZY_WEIGHT }.ifEmpty { listOf(token to 1.0) }
+            }
         }
 
     fun tokenize(text: String): List<String> =

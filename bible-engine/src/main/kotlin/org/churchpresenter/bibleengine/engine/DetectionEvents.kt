@@ -25,8 +25,11 @@ internal class DetectionEvents(private val translations: List<EngineTranslation>
         val verseEnd = ref.verseEnd?.takeIf { it > verse.verse }
         val endCode = verseEnd?.let { t.lookupVerse(ref.bookNum, ref.chapter, it)?.code }
         val bookName = t.bookName(ref.bookNum)
-        val displayRef = if (verseEnd != null) "$bookName ${ref.chapter}:${verse.verse}-$verseEnd"
-        else "$bookName ${ref.chapter}:${verse.verse}"
+        val displayRef = if (verseEnd != null) {
+            "$bookName ${ref.chapter}:${verse.verse}-$verseEnd"
+        } else {
+            "$bookName ${ref.chapter}:${verse.verse}"
+        }
 
         // Tier 2 (sticky, no book spoken) is corroborated by the spoken verse content; tier 1
         // (explicit book+chapter+verse) is trusted outright.

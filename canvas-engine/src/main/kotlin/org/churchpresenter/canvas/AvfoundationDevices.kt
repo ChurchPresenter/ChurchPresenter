@@ -103,7 +103,9 @@ internal suspend fun avfSourceToOpen(
 
     val listing = if (catalogDevices == null) {
         withContext(Dispatchers.IO) { macListing(run) }
-    } else null
+    } else {
+        null
+    }
     val known = catalogDevices ?: listing?.devices
 
     return when (val resolution = resolveAvfoundationDevice(source, known)) {

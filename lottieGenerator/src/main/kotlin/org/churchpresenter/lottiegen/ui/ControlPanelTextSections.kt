@@ -60,7 +60,9 @@ internal fun TextSection(viewModel: LottieGenState, controlTag: ControlTag = NoC
             label = Strings.name,
             trailingIcon = if (cfg.hideName && cfg.nameText.isNotEmpty()) {
                 { HiddenFieldWarning(fieldHiddenTooltip(Strings.hideName)) }
-            } else null,
+            } else {
+                null
+            },
             modifier = Modifier.fillMaxWidth().then(controlTag(GuidedControl.NAME)), singleLine = true,
         )
         LottieTextField(
@@ -69,7 +71,9 @@ internal fun TextSection(viewModel: LottieGenState, controlTag: ControlTag = NoC
             label = Strings.info,
             trailingIcon = if (cfg.hideInfo && cfg.infoText.isNotEmpty()) {
                 { HiddenFieldWarning(fieldHiddenTooltip(Strings.hideInfo)) }
-            } else null,
+            } else {
+                null
+            },
             modifier = Modifier.fillMaxWidth().then(controlTag(GuidedControl.INFO)), singleLine = true,
         )
         LottieTextField(
@@ -78,7 +82,9 @@ internal fun TextSection(viewModel: LottieGenState, controlTag: ControlTag = NoC
             label = Strings.detail,
             trailingIcon = if (cfg.hideDetail && cfg.detailText.isNotEmpty()) {
                 { HiddenFieldWarning(fieldHiddenTooltip(Strings.hideDetail)) }
-            } else null,
+            } else {
+                null
+            },
             modifier = Modifier.fillMaxWidth(), singleLine = true,
         )
     }

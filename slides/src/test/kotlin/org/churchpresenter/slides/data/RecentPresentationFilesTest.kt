@@ -57,13 +57,19 @@ class RecentPresentationFilesTest {
     }
 
     private fun savedRecents(): List<String> = flushWrites().let {
-        if (!recentsFile.exists()) emptyList()
-        else Json.decodeFromString(ListSerializer(String.serializer()), recentsFile.readText())
+        if (!recentsFile.exists()) {
+            emptyList()
+        } else {
+            Json.decodeFromString(ListSerializer(String.serializer()), recentsFile.readText())
+        }
     }
 
     private fun savedPinned(): List<String> = flushWrites().let {
-        if (!pinnedFile.exists()) emptyList()
-        else Json.decodeFromString(ListSerializer(String.serializer()), pinnedFile.readText())
+        if (!pinnedFile.exists()) {
+            emptyList()
+        } else {
+            Json.decodeFromString(ListSerializer(String.serializer()), pinnedFile.readText())
+        }
     }
 
     private val recents get() = RecentPresentationFiles.files.toList()

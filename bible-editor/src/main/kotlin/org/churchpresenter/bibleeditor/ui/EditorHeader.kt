@@ -133,9 +133,12 @@ private fun HistoryToggle(state: BibleEditorState) {
         stringResource(Res.string.bible_editor_history),
         onClick = { state.historyOpen = !on },
         tone = if (on) ButtonTone.QUIET else ButtonTone.KEY,
-        modifier = if (on) Modifier.border(1.dp, colors.accentLine, ButtonShape).background(colors.accentBg,
+        modifier = if (on) {
+            Modifier.border(1.dp, colors.accentLine, ButtonShape).background(colors.accentBg,
             ButtonShape)
-        else Modifier,
+        } else {
+            Modifier
+        },
         leading = {
             Icon(Icons.Filled.History, null, tint = if (on) colors.accent else colors.ink,
                 modifier = Modifier.size(15.dp))

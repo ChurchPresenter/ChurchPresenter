@@ -92,7 +92,9 @@ internal fun assignedBoundsOf(
             val bounds = device.defaultConfiguration.bounds
             bounds.x == assignment.targetBoundsX && bounds.y == assignment.targetBoundsY
         }
-    } else null
+    } else {
+        null
+    }
     val device = matched
         ?: screens.getOrNull(assignment.targetDisplay)
         ?: screens.firstOrNull { it != primary }

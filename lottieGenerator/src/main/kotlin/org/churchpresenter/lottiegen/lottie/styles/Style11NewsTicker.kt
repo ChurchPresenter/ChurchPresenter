@@ -375,8 +375,11 @@ private fun LottieBuilder.addLogo(g: TickerGeometry) {
     if (!g.hasLogo || g.isCenter || cfg.logoData == null) return
     val scale = (g.logoSizePx / max(cfg.logoW, cfg.logoH).toDouble()) * PERCENT_SCALE
     val cx =
-        if (g.isRight) g.marginHPx + g.bandW * g.badgeFrac / 2
-        else g.canvasW - g.marginHPx - g.bandW * g.badgeFrac / 2
+        if (g.isRight) {
+            g.marginHPx + g.bandW * g.badgeFrac / 2
+        } else {
+            g.canvasW - g.marginHPx - g.bandW * g.badgeFrac / 2
+        }
     addImageAsset("logo", cfg.logoData, cfg.logoW, cfg.logoH)
     addImageLayer(
         "Logo", "logo",
@@ -395,8 +398,11 @@ private fun LottieBuilder.addStripes(g: TickerGeometry) {
     val lean = (if (g.isRight) -1.0 else 1.0) * h * STRIPE_LEAN_FACTOR
     val alpha = (g.cfg.accentColorAlpha * STRIPE_ALPHA_FACTOR).roundToInt().toDouble()
     val centreX =
-        if (g.isRight) -g.halfBW + g.bandW * g.badgeFrac * HALF_LEAN
-        else g.halfBW - g.bandW * g.badgeFrac * HALF_LEAN
+        if (g.isRight) {
+            -g.halfBW + g.bandW * g.badgeFrac * HALF_LEAN
+        } else {
+            g.halfBW - g.bandW * g.badgeFrac * HALF_LEAN
+        }
     val spacing = emToPx(STRIPE_SPACING_EM, g.baseSize)
 
     val shapes = buildJsonArray {

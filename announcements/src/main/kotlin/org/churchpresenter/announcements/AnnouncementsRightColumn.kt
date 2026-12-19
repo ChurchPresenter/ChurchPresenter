@@ -132,9 +132,11 @@ private fun AnnouncementsTabScope.AnnouncementsPreview(
     // They used to read two different things -- the box took the first non-primary
     // monitor's ratio while the scale divided by that monitor's width -- so on any
     // rig where announcements go somewhere else the preview was wrong twice over.
-    val scaleFactor = if (previewWidthPx > 0)
+    val scaleFactor = if (previewWidthPx > 0) {
         (previewWidthPx / density.density) / previewOutput.size.width.toFloat()
-    else 0.1f
+    } else {
+        0.1f
+    }
     val scaledFontSize = (viewModel.fontSize * scaleFactor).coerceAtLeast(4f).sp
     val scaledPadH = (32 * scaleFactor).coerceAtLeast(1f).dp
     val scaledPadV = (16 * scaleFactor).coerceAtLeast(1f).dp
@@ -286,11 +288,12 @@ private fun AnnouncementsTabScope.StaticPreview(
     AnimatedContent(
         targetState = previewKey,
         transitionSpec = {
-            if (!isShowingLiveTimerValue && viewModel.animationType == Constants.ANIMATION_FADE)
+            if (!isShowingLiveTimerValue && viewModel.animationType == Constants.ANIMATION_FADE) {
                 fadeIn(tween(previewDuration)) togetherWith
                     fadeOut(tween(previewDuration))
-            else
+            } else {
                 EnterTransition.None togetherWith ExitTransition.None
+            }
         },
         modifier = Modifier.fillMaxSize(),
         label = "AnnouncementPreview"

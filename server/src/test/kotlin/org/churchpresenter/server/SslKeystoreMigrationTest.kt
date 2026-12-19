@@ -61,8 +61,11 @@ class SslKeystoreMigrationTest {
 
     private fun writeKeyStore(file: File, alias: String, keys: KeyPair?, cert: X509Certificate) {
         val ks = KeyStore.getInstance("JKS").apply { load(null, password) }
-        if (keys != null) ks.setKeyEntry(alias, keys.private, password, arrayOf(cert))
-        else ks.setCertificateEntry(alias, cert)
+        if (keys != null) {
+            ks.setKeyEntry(alias, keys.private, password, arrayOf(cert))
+        } else {
+            ks.setCertificateEntry(alias, cert)
+        }
         file.outputStream().use { ks.store(it, password) }
     }
 

@@ -165,7 +165,7 @@ fun SceneCanvas(
                                 }
                             )
                         }
-                    } else Modifier
+                    } else { Modifier }
                 )
         ) {
             val density = LocalDensity.current
@@ -283,7 +283,7 @@ internal fun drawnShape(
             freehand.map { p ->
                 PathPoint((p.x - minX) / rangeX, (p.y - minY) / rangeY)
             }
-        } else emptyList()
+        } else { emptyList() }
     )
 }
 

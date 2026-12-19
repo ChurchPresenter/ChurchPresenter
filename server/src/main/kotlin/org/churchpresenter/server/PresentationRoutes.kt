@@ -251,7 +251,9 @@ private fun Route.mediaUploadRoutes(
                             val ts = System.currentTimeMillis()
                             val base = safeName.substringBeforeLast('.', safeName)
                             "${base}_$ts.$ext"
-                        } else safeName
+                        } else {
+                            safeName
+                        }
                         val file = File(uploadDir, uniqueName)
                         // Stream the request body to disk with a fixed buffer (constant memory).
                         val written = withContext(Dispatchers.IO) {
@@ -261,7 +263,11 @@ private fun Route.mediaUploadRoutes(
                         }
                         val mediaType = if (
                             ext in Constants.AUDIO_EXTENSIONS
-                        ) Constants.MEDIA_TYPE_AUDIO else Constants.MEDIA_TYPE_LOCAL
+                        ) {
+                            Constants.MEDIA_TYPE_AUDIO
+                        } else {
+                            Constants.MEDIA_TYPE_LOCAL
+                        }
                         val uploadClientId = call.request.headers[Constants.HEADER_DEVICE_ID] ?: ""
                         scope.launch { server.onInstantAction.emit(CompanionServer.RemoteInstantAction(
                             actionType = "upload",

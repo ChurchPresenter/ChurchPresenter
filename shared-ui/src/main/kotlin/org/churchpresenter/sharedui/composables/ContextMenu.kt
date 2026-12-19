@@ -147,8 +147,11 @@ fun ContextMenuItem(
     val hovered by interaction.collectIsHoveredAsState()
     val scheme = AppTheme.colors
     val iconColor = if (danger) scheme.error else accent
-    val hoverColor = if (danger) scheme.error.copy(alpha = DANGER_HOVER_ALPHA)
-    else scheme.onSurface.copy(alpha = ITEM_HOVER_ALPHA)
+    val hoverColor = if (danger) {
+        scheme.error.copy(alpha = DANGER_HOVER_ALPHA)
+    } else {
+        scheme.onSurface.copy(alpha = ITEM_HOVER_ALPHA)
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth()

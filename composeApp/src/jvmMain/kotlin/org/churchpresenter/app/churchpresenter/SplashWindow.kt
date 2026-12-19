@@ -227,7 +227,8 @@ internal fun SplashCard(message: String, dotsAtMs: (() -> Long)? = null) {
             )
         }
         // Placed from the splash's corner, as the launcher's are, so they do not move at the handover.
-        if (dotsAtMs != null) Canvas(Modifier.size(SPLASH_WIDTH.dp, SPLASH_HEIGHT.dp)) {
+        if (dotsAtMs != null) {
+            Canvas(Modifier.size(SPLASH_WIDTH.dp, SPLASH_HEIGHT.dp)) {
             val at = dotsAtMs()
             repeat(DOT_COUNT) { index ->
                 drawCircle(
@@ -236,6 +237,7 @@ internal fun SplashCard(message: String, dotsAtMs: (() -> Long)? = null) {
                     center = Offset((FIRST_DOT_X + DOT_SPACING * index).dp.toPx(), DOT_Y.dp.toPx()),
                 )
             }
+        }
         }
     }
 }

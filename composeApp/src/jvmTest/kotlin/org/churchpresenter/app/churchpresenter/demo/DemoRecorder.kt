@@ -1397,10 +1397,14 @@ internal class DemoTour(
         val projector = img.getSubimage(
             ((APP_W + GAP) * d).toInt(), ((APP_H - PROJ_H) / 2 * d).toInt(), (PROJ_W * d).toInt(), (PROJ_H * d).toInt(),
         )
-        val panel = if (!hasPanel) null else img.getSubimage(
+        val panel = if (!hasPanel) {
+            null
+        } else {
+            img.getSubimage(
             (CANVAS_W * d).toInt(), ((APP_H - PANEL_H) / 2 * d).toInt(), (panelSize.width * d).toInt(),
             (panelSize.height * d).toInt(),
         )
+        }
         if (presenter.slideContent.value != Presenting.LOWER_THIRD) projectorStill = null
         return Triple(app, projectorStill ?: projector, panel)
     }

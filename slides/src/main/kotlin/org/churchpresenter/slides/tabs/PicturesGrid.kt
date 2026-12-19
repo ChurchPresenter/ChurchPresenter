@@ -283,7 +283,9 @@ private fun PicturesTabScope.reorderDrag(
                     val pressEvent = awaitPointerEvent(PointerEventPass.Initial)
                     if (pressEvent.type != PointerEventType.Press ||
                         !pressEvent.keyboardModifiers.isShiftPressed
-                    ) continue
+                    ) {
+                        continue
+                    }
 
                     pressEvent.changes.forEach { it.consume() }
                     val startPos = pressEvent.changes.first().position
@@ -300,7 +302,9 @@ private fun PicturesTabScope.reorderDrag(
                             itemInfo.offset.x + startPos.x,
                             itemInfo.offset.y + startPos.y
                         )
-                    } else startPos
+                    } else {
+                        startPos
+                    }
 
                     followReorderDrag(this@reorderDrag, viewModel, drag, startPos)
                 }
@@ -406,11 +410,17 @@ private fun PicturesTabScope.PictureNameplate(
             text = imageFile.nameWithoutExtension,
             style = AppTheme.typography.captionSmall.copy(
                 fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontWeight = if (isSelected) FontWeight.SemiBold
-                             else FontWeight.Medium
+                fontWeight = if (isSelected) {
+                    FontWeight.SemiBold
+                } else {
+                    FontWeight.Medium
+                }
             ),
-            color = if (isSelected) AppTheme.colors.onSurface
-                    else AppTheme.colors.onSurface.copy(alpha = 0.62f),
+            color = if (isSelected) {
+                AppTheme.colors.onSurface
+            } else {
+                AppTheme.colors.onSurface.copy(alpha = 0.62f)
+            },
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )

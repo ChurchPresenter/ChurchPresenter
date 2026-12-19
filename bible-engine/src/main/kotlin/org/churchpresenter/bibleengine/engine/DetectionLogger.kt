@@ -138,8 +138,11 @@ object DetectionLogger {
                 append('{')
                 append("\"type\":\"session\",")
                 append("\"ts\":\"").append(Instant.now()).append("\",")
-                if (sessionId != null) append("\"sessionId\":\"").append(esc(sessionId!!)).append("\",")
-                else append("\"sessionId\":null,")
+                if (sessionId != null) {
+                    append("\"sessionId\":\"").append(esc(sessionId!!)).append("\",")
+                } else {
+                    append("\"sessionId\":null,")
+                }
                 append("\"bibles\":[")
                     .append(Config.loadedBibles.joinToString(",") { "\"" + esc(it) + "\"" })
                     .append("],")
@@ -197,8 +200,11 @@ object DetectionLogger {
                 append("\"prevChapter\":").append(change.prevChapter ?: "null").append(',')
                 append("\"newBook\":").append(change.newBook ?: "null").append(',')
                 append("\"newChapter\":").append(change.newChapter ?: "null").append(',')
-                if (sessionId != null) append("\"sessionId\":\"").append(esc(sessionId!!)).append("\",")
-                else append("\"sessionId\":null,")
+                if (sessionId != null) {
+                    append("\"sessionId\":\"").append(esc(sessionId!!)).append("\",")
+                } else {
+                    append("\"sessionId\":null,")
+                }
                 append("\"transcript\":\"").append(esc(transcript)).append("\",")
                 append("\"translation\":\"").append(esc(translation)).append('"')
                 append('}')
@@ -257,14 +263,23 @@ object DetectionLogger {
                 .append(AgreementScorer.coverage(event.verseText, translation)).append(',')
             // Stable per-service session id — the exact join key tying this row to the STT db and the
             // CP live-references log. Null when STT didn't provide it (pre-session_id data).
-            if (event.sessionId != null) append("\"sessionId\":\"").append(esc(event.sessionId)).append("\",")
-            else append("\"sessionId\":null,")
+            if (event.sessionId != null) {
+                append("\"sessionId\":\"").append(esc(event.sessionId)).append("\",")
+            } else {
+                append("\"sessionId\":null,")
+            }
             // Clock-free correlation key: ties this row to the STT transcript and the operator's
             // go-live log without any wall-clock/NTP. Null when STT didn't provide it.
-            if (event.segmentId != null) append("\"segmentId\":\"").append(esc(event.segmentId)).append("\",")
-            else append("\"segmentId\":null,")
-            if (event.sttStartTime != null) append("\"sttStartTime\":").append(event.sttStartTime).append(',')
-            else append("\"sttStartTime\":null,")
+            if (event.segmentId != null) {
+                append("\"segmentId\":\"").append(esc(event.segmentId)).append("\",")
+            } else {
+                append("\"segmentId\":null,")
+            }
+            if (event.sttStartTime != null) {
+                append("\"sttStartTime\":").append(event.sttStartTime).append(',')
+            } else {
+                append("\"sttStartTime\":null,")
+            }
             // Which STT track(s) corroborated this detection: transcription / translation / both.
             append("\"tracks\":[")
             append(event.tracks.joinToString(",") { "\"" + esc(it) + "\"" })

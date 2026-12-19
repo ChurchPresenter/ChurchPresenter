@@ -205,8 +205,11 @@ private fun BackgroundScopeRow(
             .fillMaxWidth()
             .clip(AppTheme.shapes.row)
             .background(
-                if (selected) AppTheme.colors.primary.copy(alpha = SELECTED_TINT_ALPHA)
-                else Color.Transparent
+                if (selected) {
+                    AppTheme.colors.primary.copy(alpha = SELECTED_TINT_ALPHA)
+                } else {
+                    Color.Transparent
+                }
             )
             .border(
                 1.dp,
@@ -305,8 +308,11 @@ private fun BackgroundEditorHeader(
                 color = AppTheme.colors.onSurface
             )
             Text(
-                text = if (inheriting) stringResource(Res.string.background_follows_default)
-                       else stringResource(Res.string.background_set_explicitly),
+                text = if (inheriting) {
+                    stringResource(Res.string.background_follows_default)
+                } else {
+                    stringResource(Res.string.background_set_explicitly)
+                },
                 fontSize = AppTheme.typography.overline.fontSize,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -338,13 +344,19 @@ private fun InheritToggleButton(inheriting: Boolean, onClick: () -> Unit) {
             .height(27.dp)
             .clip(AppTheme.shapes.control)
             .background(
-                if (inheriting) AppTheme.colors.primary.copy(alpha = SELECTED_TINT_ALPHA)
-                else Color.Transparent
+                if (inheriting) {
+                    AppTheme.colors.primary.copy(alpha = SELECTED_TINT_ALPHA)
+                } else {
+                    Color.Transparent
+                }
             )
             .border(
                 1.dp,
-                if (inheriting) AppTheme.colors.primary
-                else AppTheme.colors.outlineVariant,
+                if (inheriting) {
+                    AppTheme.colors.primary
+                } else {
+                    AppTheme.colors.outlineVariant
+                },
                 AppTheme.shapes.control
             )
             .chipClick(onClick = onClick)
@@ -352,13 +364,19 @@ private fun InheritToggleButton(inheriting: Boolean, onClick: () -> Unit) {
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = if (inheriting) stringResource(Res.string.background_following_default)
-                   else stringResource(Res.string.background_use_default),
+            text = if (inheriting) {
+                stringResource(Res.string.background_following_default)
+            } else {
+                stringResource(Res.string.background_use_default)
+            },
             fontSize = AppTheme.typography.captionSmall.fontSize,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
-            color = if (inheriting) AppTheme.colors.primary
-                    else AppTheme.colors.onSurfaceVariant
+            color = if (inheriting) {
+                AppTheme.colors.primary
+            } else {
+                AppTheme.colors.onSurfaceVariant
+            }
         )
     }
 }
@@ -410,14 +428,18 @@ private fun BackgroundStagePreview(
                 modifier = Modifier.fillMaxSize().clip(AppTheme.shapes.tag),
                 blurRadius = backgroundBlurRadius(config.blur, width)
             )
-            if (config.backgroundType != Constants.BACKGROUND_LOTTIE) Text(
+            if (config.backgroundType != Constants.BACKGROUND_LOTTIE) {
+                Text(
                 text = stringResource(Res.string.song_background_sample_line),
                 // Sized off the output's own default rather than a theme style: a line set in
                 // bodyMedium is the dialog's idea of body text, which on a band a tenth of the
                 // screen tall comes out several times the size the output draws it at.
                 fontSize = (
-                    if (coverage == BackgroundCoverage.FULL_SCREEN) SAMPLE_FULL_SCREEN_SIZE
-                    else SAMPLE_LOWER_THIRD_SIZE
+                    if (coverage == BackgroundCoverage.FULL_SCREEN) {
+                        SAMPLE_FULL_SCREEN_SIZE
+                    } else {
+                        SAMPLE_LOWER_THIRD_SIZE
+                    }
                     ) * stageScale,
                 fontWeight = FontWeight.SemiBold,
                 color = AppTheme.colors.shine,
@@ -428,15 +450,22 @@ private fun BackgroundStagePreview(
                     // Every lower-third surface puts its text in the band it paints, the default
                     // lower third included.
                     .align(
-                        if (coverage == BackgroundCoverage.FULL_SCREEN) Alignment.Center
-                        else Alignment.BottomCenter
+                        if (coverage == BackgroundCoverage.FULL_SCREEN) {
+                            Alignment.Center
+                        } else {
+                            Alignment.BottomCenter
+                        }
                     )
                     .padding(horizontal = 24.dp, vertical = 14.dp)
             )
+            }
             Text(
                 text = stringResource(
-                    if (coverage == BackgroundCoverage.FULL_SCREEN) Res.string.full_screen
-                    else Res.string.display_lower_third
+                    if (coverage == BackgroundCoverage.FULL_SCREEN) {
+                        Res.string.full_screen
+                    } else {
+                        Res.string.display_lower_third
+                    }
                 ).uppercase(),
                 fontSize = AppTheme.typography.micro.fontSize,
                 fontWeight = FontWeight.Bold,

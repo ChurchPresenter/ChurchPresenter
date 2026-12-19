@@ -179,7 +179,9 @@ internal fun BibleTabScope.BibleSelectionEffects(viewModel: BibleViewModel) {
         // would put a verse nobody picked on the output. Held, it is only staged, as it always was.
         if (verseSelectionToken == viewModel.stackChangeToken && currentIsPresenting &&
             bibleOutput?.bibleHold?.value != true
-        ) return@LaunchedEffect
+        ) {
+            return@LaunchedEffect
+        }
 
         if (splitBrowseMode) return@LaunchedEffect
         if (verses.isNotEmpty() && selectedVerseIndex >= 0 && selectedVerseIndex < verses.size) {

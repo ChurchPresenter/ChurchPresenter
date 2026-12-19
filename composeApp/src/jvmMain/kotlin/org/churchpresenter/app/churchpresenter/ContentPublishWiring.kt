@@ -36,7 +36,9 @@ internal fun MainDesktopScope.ContentPublishWiring() {
                 f != null,
                 presentationViewModel.slideFiles.size,
             ) || f == null
-        ) return@LaunchedEffect
+        ) {
+            return@LaunchedEffect
+        }
         val id = stableFileId(f)
         publish.onSlideChanged?.invoke(
             id,

@@ -496,11 +496,15 @@ internal fun deviceScheme(devicePath: String): String =
  */
 fun applyCaptureOverride(requested: List<String>, override: CaptureOverride): List<String> {
     if (override.useDeviceDefaults) return emptyList()
-    val withoutFramerate = if (override.framerate == null) requested else buildList {
+    val withoutFramerate = if (override.framerate == null) {
+        requested
+    } else {
+        buildList {
         var i = 0
         while (i < requested.size) {
             if (requested[i] == "-framerate") i += 2 else add(requested[i++])
         }
+    }
     }
     return withoutFramerate +
         (override.framerate?.let { listOf("-framerate", it) } ?: emptyList()) +
@@ -529,8 +533,12 @@ internal fun buildFfmpegCommand(
         if (match != null) {
             val (w, h, fps) = match.destructured
             listOf("-video_size", "${w}x$h", "-framerate", fps)
-        } else emptyList()
-    } else emptyList()
+        } else {
+            emptyList()
+        }
+    } else {
+        emptyList()
+    }
 
     val formatArgs = applyCaptureOverride(requested, override)
 

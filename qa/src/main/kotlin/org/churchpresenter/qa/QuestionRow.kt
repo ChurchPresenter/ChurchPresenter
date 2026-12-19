@@ -99,8 +99,11 @@ internal fun QuestionRow(
     onDelete: () -> Unit,
 ) {
     val (hover, hovered) = rememberRowHover()
-    val bgColor = if (isDisplayed) AppTheme.colors.successContainer.copy(alpha = DISPLAYED_ROW_ALPHA)
-    else bibleRowColors(selected = false, hovered = hovered).background
+    val bgColor = if (isDisplayed) {
+        AppTheme.colors.successContainer.copy(alpha = DISPLAYED_ROW_ALPHA)
+    } else {
+        bibleRowColors(selected = false, hovered = hovered).background
+    }
     val statusColor = when (question.status) {
         QuestionStatus.PENDING -> AppTheme.colors.tertiary
         QuestionStatus.APPROVED -> AppTheme.colors.inverseSurface

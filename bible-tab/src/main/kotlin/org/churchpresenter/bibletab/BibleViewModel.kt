@@ -342,8 +342,11 @@ class BibleViewModel(
         if (numbers.size == 1) return numbers.first().toString()
         val sorted = numbers.sorted()
         val isContiguous = sorted.zipWithNext().all { (a, b) -> b == a + 1 }
-        return if (isContiguous) "${sorted.first()}-${sorted.last()}"
-        else sorted.joinToString(",")
+        return if (isContiguous) {
+            "${sorted.first()}-${sorted.last()}"
+        } else {
+            sorted.joinToString(",")
+        }
     }
 
     companion object {

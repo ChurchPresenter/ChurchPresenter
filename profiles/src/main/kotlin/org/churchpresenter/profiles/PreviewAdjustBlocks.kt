@@ -50,7 +50,8 @@ internal fun BlockOutlines(targets: BlockTargets, frames: List<AdjustFrame?>, sc
     // it can be moved, when it is the handle that moves it.
     val referencePicked = targets.reference?.picked == true
     val shift by rememberUpdatedState(targets.shift)
-    if (frames.size > 1 || referencePicked || targets.shift != null) frames.forEachIndexed { index, frame ->
+    if (frames.size > 1 || referencePicked || targets.shift != null) {
+        frames.forEachIndexed { index, frame ->
         if (frame == null) return@forEachIndexed
         // With the reference picked, its verse's block is a click away from being picked again.
         val picked = index == targets.selected && !referencePicked
@@ -88,6 +89,7 @@ internal fun BlockOutlines(targets: BlockTargets, frames: List<AdjustFrame?>, sc
                 .testTag(adjustBlockTag(index)),
         )
     }
+    }
 }
 
 /**
@@ -120,8 +122,11 @@ private fun ReferenceHandle(reference: ReferenceTarget, frame: AdjustFrame, boun
             .offset(frame.left, frame.top)
             .size(frame.width, frame.height)
             .then(
-                if (reference.picked) Modifier.border(2.dp, accent, AppTheme.shapes.tag)
-                else Modifier.dashedBorder(accent, DefaultAppShapes.badge),
+                if (reference.picked) {
+                    Modifier.border(2.dp, accent, AppTheme.shapes.tag)
+                } else {
+                    Modifier.dashedBorder(accent, DefaultAppShapes.badge)
+                },
             )
             .pointerHoverIcon(PointerIcon(Cursor(Cursor.MOVE_CURSOR)))
             .clickable { reference.onPick() }

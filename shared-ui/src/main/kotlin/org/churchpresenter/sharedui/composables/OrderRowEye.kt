@@ -36,8 +36,11 @@ internal fun OrderShownToggle(entry: OrderEntry, eye: OrderRowEye) {
             .keyboardFocusRing(shape)
             .size(26.dp)
             .background(
-                if (entry.shown) AppTheme.colors.primaryContainer.copy(alpha = 0.45f)
-                else AppTheme.colors.surfaceVariant,
+                if (entry.shown) {
+                    AppTheme.colors.primaryContainer.copy(alpha = 0.45f)
+                } else {
+                    AppTheme.colors.surfaceVariant
+                },
                 shape,
             )
             .border(1.dp, AppTheme.colors.outlineVariant.copy(alpha = if (enabled) 1f else 0.5f), shape)

@@ -64,11 +64,15 @@ internal enum class DictionaryPart(val showField: String, val names: DictionaryF
     /** Every field this part's rows write, for its group's Revert. */
     val fields: List<String>
         get() = with(names) { listOfNotNull(color, size, font, bold, italic, shadow, backdrop, outline) } +
-            if (names.shadow != null) listOf(
+            if (names.shadow != null) {
+                listOf(
                 "${names.shadow}Color",
                 "${names.shadow}Size",
                 "${names.shadow}Opacity",
-            ) else emptyList()
+            )
+            } else {
+                emptyList()
+            }
 
     fun shown(ds: DictionarySettings): Boolean = when (this) {
         WORD -> ds.showWord

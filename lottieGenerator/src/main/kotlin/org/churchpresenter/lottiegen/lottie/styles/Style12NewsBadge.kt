@@ -187,21 +187,33 @@ private class BadgeGeometry(builder: LottieBuilder, val cfg: LottieGenConfig) {
      * re-associate and the doubles would round differently, which shows up in the generated JSON.
      */
     val slash1X =
-        if (isRight) badgeBoundaryX + slashGap * HALF_LEAN + slashW
-        else badgeBoundaryX - slashGap * HALF_LEAN - slashW
+        if (isRight) {
+            badgeBoundaryX + slashGap * HALF_LEAN + slashW
+        } else {
+            badgeBoundaryX - slashGap * HALF_LEAN - slashW
+        }
     val slash2X =
-        if (isRight) badgeBoundaryX + slashGap * HALF_LEAN + slashW * SLASH_2_OFFSET
-        else badgeBoundaryX - slashGap * HALF_LEAN - slashW * SLASH_2_OFFSET
+        if (isRight) {
+            badgeBoundaryX + slashGap * HALF_LEAN + slashW * SLASH_2_OFFSET
+        } else {
+            badgeBoundaryX - slashGap * HALF_LEAN - slashW * SLASH_2_OFFSET
+        }
 
     private val namePadX = emToPx(TEXT_PAD_EM, baseSize)
 
     /** Left to right, term by term: factoring the badge clearance out re-associates the doubles. */
     private val mainLeft =
-        if (isRight) marginHPx
-        else marginHPx + bandW * badgeFrac + slashLean + slashW * BADGE_CLEARANCE_SLASHES
+        if (isRight) {
+            marginHPx
+        } else {
+            marginHPx + bandW * badgeFrac + slashLean + slashW * BADGE_CLEARANCE_SLASHES
+        }
     private val mainRight =
-        if (isRight) canvasW - marginHPx - bandW * badgeFrac - slashLean - slashW * BADGE_CLEARANCE_SLASHES
-        else canvasW - marginHPx
+        if (isRight) {
+            canvasW - marginHPx - bandW * badgeFrac - slashLean - slashW * BADGE_CLEARANCE_SLASHES
+        } else {
+            canvasW - marginHPx
+        }
     val mainW = mainRight - mainLeft
     val mainCX = (mainLeft + mainRight) / 2
 
@@ -417,8 +429,11 @@ private fun LottieBuilder.addLogo(g: BadgeGeometry) {
     if (!g.hasLogo || g.isCenter || cfg.logoData == null) return
     val scale = (g.logoSizePx / max(cfg.logoW, cfg.logoH).toDouble()) * PERCENT_SCALE
     val cx =
-        if (g.isRight) g.canvasW - g.marginHPx - g.bandW * g.badgeFrac / 2
-        else g.marginHPx + g.bandW * g.badgeFrac / 2
+        if (g.isRight) {
+            g.canvasW - g.marginHPx - g.bandW * g.badgeFrac / 2
+        } else {
+            g.marginHPx + g.bandW * g.badgeFrac / 2
+        }
     addImageAsset("logo", cfg.logoData, cfg.logoW, cfg.logoH)
     addImageLayer(
         "Logo", "logo",

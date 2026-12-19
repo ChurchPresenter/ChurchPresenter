@@ -131,12 +131,16 @@ internal object PresetCatalog {
             else -> Direction.UP
         }
         // Exits fly toward the stated edge instead of arriving from it.
-        return if (entering) dir else when (dir) {
+        return if (entering) {
+            dir
+        } else {
+            when (dir) {
             Direction.UP -> Direction.DOWN
             Direction.DOWN -> Direction.UP
             Direction.LEFT -> Direction.RIGHT
             Direction.RIGHT -> Direction.LEFT
             else -> dir
+        }
         }
     }
 

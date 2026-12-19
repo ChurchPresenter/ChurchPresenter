@@ -37,9 +37,11 @@ internal suspend fun handleAtemStillUpload(
                 val slot = if (slotParam != null) slotParam - 1 else atem.defaultStillSlot
                 // Optional key-on after upload: present key>0 ⇒ key it; absent/0 ⇒ upload only
                 val key = atemKeyTarget(call, server, atem)
-                if (key.on) server.atem.validateKeyTarget(atem, key.useDsk, key.mixEffect, key.keyer)?.let {
+                if (key.on) {
+                    server.atem.validateKeyTarget(atem, key.useDsk, key.mixEffect, key.keyer)?.let {
                     call.respond(HttpStatusCode.BadRequest, """{"error":${server.atem.jsonStr(it)}}""")
                     return
+                }
                 }
                 // Tracked, not dropped: the transfer outlives this response, so something has to
                 // be able to stop it -- see AtemBridge.cancelUpload.
@@ -111,8 +113,9 @@ internal fun atemKeyTarget(call: ApplicationCall, server: CompanionServer, atem:
         on = keyParam != null && keyParam > 0,
         useDsk = useDsk,
         mixEffect = if (useDsk) 0 else (if (meParam != null) meParam - 1 else atem.keyMixEffect),
-        keyer = if (keyParam != null && keyParam > 0) keyParam - 1
-            else if (useDsk) atem.dskIndex else atem.keyIndex,
+        keyer = if (keyParam != null && keyParam > 0) {
+            keyParam - 1
+        } else if (useDsk) atem.dskIndex else atem.keyIndex,
     )
 }
 

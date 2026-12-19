@@ -105,8 +105,11 @@ SettingsSection(title = stringResource(Res.string.screen_assignment)) {
             }
             val monitorKey = assignment.targetScreenKey
             ScreenNameCell(
-                name = if (monitorKey.isEmpty()) assignment.screenName
-                else proj.screenNames[monitorKey].orEmpty(),
+                name = if (monitorKey.isEmpty()) {
+                    assignment.screenName
+                } else {
+                    proj.screenNames[monitorKey].orEmpty()
+                },
                 default = defaultScreenLabel,
                 width = screenLabelWidth,
                 onRename = { typed ->

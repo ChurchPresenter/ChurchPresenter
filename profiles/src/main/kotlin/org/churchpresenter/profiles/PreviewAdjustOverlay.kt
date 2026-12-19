@@ -135,8 +135,11 @@ internal fun PreviewAdjustOverlay(model: AdjustModel, stageWidth: Dp, output: Ou
         if (targets != null) BlockGrips(targets, referenceFrame, referenceBounds, scale)
         // The size corner sits on what it sizes -- the reference, or the picked block -- drawn last,
         // since that corner is often where the reference sits too.
-        val sized = if (targets?.reference?.picked == true) referenceFrame
-            else targets?.selected?.let { blockFrames.getOrNull(it) }
+        val sized = if (targets?.reference?.picked == true) {
+            referenceFrame
+        } else {
+            targets?.selected?.let { blockFrames.getOrNull(it) }
+        }
         SizeCorner(model, sized ?: inner, scale)
     }
 }

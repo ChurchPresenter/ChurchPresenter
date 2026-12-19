@@ -89,8 +89,11 @@ fun STTTab(
 
 /** What Connect connects to: what was typed, with `http://` put in front when no scheme was given. */
 internal fun connectUrl(typed: String): String =
-    if (typed.isNotBlank() && !typed.startsWith("http://") && !typed.startsWith("https://")) "http://$typed"
-    else typed
+    if (typed.isNotBlank() && !typed.startsWith("http://") && !typed.startsWith("https://")) {
+        "http://$typed"
+    } else {
+        typed
+    }
 
 internal fun applyHighlighting(
     text: String,

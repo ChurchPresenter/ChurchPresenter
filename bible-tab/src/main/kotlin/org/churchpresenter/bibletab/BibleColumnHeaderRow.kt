@@ -132,7 +132,9 @@ internal fun BibleVerseHeader(
             }
         } else if (showLabel) {
             BibleListHeaderLabel(verseLabel, Modifier.weight(1f).padding(vertical = 7.dp))
-        } else Spacer(Modifier.weight(1f))
+        } else {
+            Spacer(Modifier.weight(1f))
+        }
 
         if (crossRefsVisible) {
             Box(Modifier.guideTarget(GuideTargets.BIBLE_CROSS_REFS)) {

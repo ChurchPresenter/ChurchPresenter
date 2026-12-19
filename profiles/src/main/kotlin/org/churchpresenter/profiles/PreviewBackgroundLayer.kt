@@ -97,8 +97,11 @@ internal fun BoxScope.PreviewBackgroundLayer(
         PreviewBackgroundSurface.SONGS -> if (lowerThird) BackgroundScope.SONG_LOWER_THIRD else BackgroundScope.SONG
     }
     val shown = (if (lowerThird) profile.look.background.lowerThird else profile.look.background.fullscreen) &&
-        (if (surface == PreviewBackgroundSurface.BIBLE) profile.look.background.bible
-        else profile.look.background.songs)
+        (if (surface == PreviewBackgroundSurface.BIBLE) {
+            profile.look.background.bible
+        } else {
+            profile.look.background.songs
+        })
     BoxWithConstraints(modifier = Modifier.matchParentSize()) {
         val previewWidth = maxWidth
         val checker = mode == PreviewBackgroundMode.CHECKER
@@ -114,8 +117,11 @@ internal fun BoxScope.PreviewBackgroundLayer(
         val fraction = settings.lowerThirdBandFraction(
             if (surface == PreviewBackgroundSurface.BIBLE) Presenting.BIBLE else Presenting.LYRICS,
         )
-        val above = if (checker) AboveBand(fill = null, fillsBehindBand = false) else
+        val above = if (checker) {
+            AboveBand(fill = null, fillsBehindBand = false)
+        } else {
             resolveAboveBand(backgrounds, backgrounds.configFor(scope))
+        }
         val aboveArea = if (above.fillsBehindBand) {
             Modifier.fillMaxSize()
         } else {

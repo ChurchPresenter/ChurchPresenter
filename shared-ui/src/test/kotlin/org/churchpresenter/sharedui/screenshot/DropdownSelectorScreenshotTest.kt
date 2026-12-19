@@ -91,8 +91,11 @@ class DropdownSelectorScreenshotTest {
                     Box(
                         modifier
                             .background(
-                                if (index == 0) MaterialTheme.colorScheme.primary
-                                else MaterialTheme.colorScheme.outlineVariant,
+                                if (index == 0) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.outlineVariant
+                                },
                                 CircleShape,
                             )
                     )

@@ -231,8 +231,11 @@ internal fun RowScope.ReportLibraryFilter(
         stringResource(Res.string.stats_filter_all_bibles)
     }
     val groups = remember(data.songs, data.verses, songbooks) {
-        if (songbooks) data.songs.map { it.songbook }.distinct().sorted()
-        else data.verses.map { it.bibleName }.distinct().sorted()
+        if (songbooks) {
+            data.songs.map { it.songbook }.distinct().sorted()
+        } else {
+            data.verses.map { it.bibleName }.distinct().sorted()
+        }
     }
     val dash = stringResource(Res.string.em_dash)
     LibraryPicker(

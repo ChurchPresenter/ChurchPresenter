@@ -58,8 +58,11 @@ fun ProjectionSettings.dropOutputProfile(id: String, gap: Int): ProjectionSettin
 
 /** The profiles [profile] moves among: the heads of the blocks, or its master's linked profiles. */
 fun ProjectionSettings.peersOf(profile: OutputProfile): List<OutputProfile> =
-    if (profile.parentId == null) outputProfiles.filter { it.parentId == null }
-    else outputProfiles.filter { it.parentId == profile.parentId }
+    if (profile.parentId == null) {
+        outputProfiles.filter { it.parentId == null }
+    } else {
+        outputProfiles.filter { it.parentId == profile.parentId }
+    }
 
 /** The list as blocks: each profile that follows nothing, then the profiles linked to it. */
 private fun ProjectionSettings.blocks(): List<List<OutputProfile>> {

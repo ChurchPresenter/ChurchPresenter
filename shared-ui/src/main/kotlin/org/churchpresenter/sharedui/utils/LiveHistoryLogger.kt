@@ -184,8 +184,11 @@ object LiveHistoryLogger {
 }
 
 private fun StringBuilder.appendSessionId(id: String?) {
-    if (id != null) append(",\"sessionId\":\"").append(esc(id)).append("\"")
-    else append(",\"sessionId\":null")
+    if (id != null) {
+        append(",\"sessionId\":\"").append(esc(id)).append("\"")
+    } else {
+        append(",\"sessionId\":null")
+    }
 }
 
 /** `,"key":value` — a string quoted and escaped, a number bare; nothing at all when null. */

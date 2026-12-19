@@ -81,7 +81,9 @@ private fun findWindowsWindowBounds(title: String): Rectangle? {
         val win = windows.find { it.title == title }
         if (win != null) {
             WindowsWindowCapture.getWindowBounds(win.hwnd)
-        } else null
+        } else {
+            null
+        }
     } catch (_: Exception) { null }
 }
 
@@ -113,7 +115,9 @@ fun macWindowBoundsFrom(title: String, run: CommandRunner): Rectangle? {
         parts[BOUNDS_WIDTH_INDEX] > 0 && parts[BOUNDS_HEIGHT_INDEX] > 0
     ) {
         Rectangle(parts[0], parts[1], parts[BOUNDS_WIDTH_INDEX], parts[BOUNDS_HEIGHT_INDEX])
-    } else null
+    } else {
+        null
+    }
 }
 
 private const val WINDOW_BOUNDS_FIELDS = 4

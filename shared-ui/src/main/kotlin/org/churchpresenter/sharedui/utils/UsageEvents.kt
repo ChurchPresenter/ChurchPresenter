@@ -318,8 +318,11 @@ open class UsageEventStore(private val fileProvider: () -> File) {
 private val usageJson = Json { ignoreUnknownKeys = true; prettyPrint = false }
 
 private fun loadUsageLog(file: File): UsageEventLog = try {
-    if (file.exists()) usageJson.decodeFromString(UsageEventLog.serializer(), file.readText())
-    else UsageEventLog()
+    if (file.exists()) {
+        usageJson.decodeFromString(UsageEventLog.serializer(), file.readText())
+    } else {
+        UsageEventLog()
+    }
 } catch (_: Exception) {
     UsageEventLog()
 }

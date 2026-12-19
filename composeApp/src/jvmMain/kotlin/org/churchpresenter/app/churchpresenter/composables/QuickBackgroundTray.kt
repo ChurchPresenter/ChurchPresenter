@@ -258,8 +258,11 @@ private fun QuickBackgroundTile(
                     .clickable(onClick = onPick)
                     .border(
                         width = 2.dp,
-                        color = if (active) AppTheme.colors.primary
-                        else AppTheme.colors.outlineVariant,
+                        color = if (active) {
+                            AppTheme.colors.primary
+                        } else {
+                            AppTheme.colors.outlineVariant
+                        },
                         shape = AppTheme.shapes.tile,
                     ),
             ) {
@@ -273,8 +276,11 @@ private fun QuickBackgroundTile(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
-                color = if (active) AppTheme.colors.onSurface
-                else AppTheme.colors.onSurfaceVariant,
+                color = if (active) {
+                    AppTheme.colors.onSurface
+                } else {
+                    AppTheme.colors.onSurfaceVariant
+                },
             )
         }
     }
@@ -329,8 +335,11 @@ private fun SlotBadge(slot: Int, modifier: Modifier = Modifier) {
 private fun slotTooltip(entry: QuickBackground, slot: Int): String {
     val name = quickBackgroundLabel(entry)
     val chord = quickBackgroundActionFor(slot)?.let { LocalShortcuts.current.chordsFor(it).firstOrNull() }
-    return if (chord == null) name
-    else stringResource(Res.string.background_scope_title, name, chord.label())
+    return if (chord == null) {
+        name
+    } else {
+        stringResource(Res.string.background_scope_title, name, chord.label())
+    }
 }
 
 @Composable

@@ -153,8 +153,11 @@ data class OutputProfile(
 ) {
     /** Where [content] sits on this profile — always [LowerThirdPlacement.FULL_SCREEN] off a lower third. */
     fun placementFor(content: PlaceableContent): LowerThirdPlacement =
-        if (isLowerThird) lowerThirdPlacements[content] ?: LowerThirdPlacement.FULL_SCREEN
-        else LowerThirdPlacement.FULL_SCREEN
+        if (isLowerThird) {
+            lowerThirdPlacements[content] ?: LowerThirdPlacement.FULL_SCREEN
+        } else {
+            LowerThirdPlacement.FULL_SCREEN
+        }
 
     val showBible: Boolean get() = bibleMode != Constants.SONG_LANG_OFF
     val showSongs: Boolean get() = songMode != Constants.SONG_LANG_OFF
@@ -205,5 +208,8 @@ data class OutputProfile(
  * to one translation watched all four keep appearing while the output itself was already correct.
  */
 fun OutputProfile.bibleTranslationPositions(count: Int): List<Int> =
-    if (bibleTranslations.isEmpty()) (0 until count).toList()
-    else bibleTranslations.filter { it in 0 until count }
+    if (bibleTranslations.isEmpty()) {
+        (0 until count).toList()
+    } else {
+        bibleTranslations.filter { it in 0 until count }
+    }

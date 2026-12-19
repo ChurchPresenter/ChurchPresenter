@@ -190,12 +190,17 @@ private fun MediaTabScope.MediaLocalSource(viewModel: MediaViewModel, modifier: 
         },
     )
     Text(
-        text = if (viewModel.isLoaded && viewModel.mediaType != Constants.MEDIA_TYPE_URL) viewModel.mediaTitle
-               else stringResource(Res.string.media_no_source),
+        text = if (viewModel.isLoaded && viewModel.mediaType != Constants.MEDIA_TYPE_URL) {
+            viewModel.mediaTitle
+        } else {
+            stringResource(Res.string.media_no_source)
+        },
         style = AppTheme.typography.caption,
-        color = if (viewModel.isLoaded && viewModel.mediaType != Constants.MEDIA_TYPE_URL)
-                    AppTheme.colors.onSurface.copy(alpha = 0.75f)
-                else AppTheme.colors.onSurface.copy(alpha = 0.4f),
+        color = if (viewModel.isLoaded && viewModel.mediaType != Constants.MEDIA_TYPE_URL) {
+            AppTheme.colors.onSurface.copy(alpha = 0.75f)
+        } else {
+            AppTheme.colors.onSurface.copy(alpha = 0.4f)
+        },
         modifier = modifier,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis
@@ -365,7 +370,11 @@ private fun MediaTabScope.MediaRecentBar(viewModel: MediaViewModel) {
                     val isActive = viewModel.isLoaded && viewModel.mediaUrl == path
                     val displayName = if (path.startsWith("http://") ||
                         path.startsWith("https://") ||
-                        path.startsWith("rtsp://")) path else java.io.File(path).name
+                        path.startsWith("rtsp://")) {
+                            path
+                        } else {
+                            java.io.File(path).name
+                        }
                     RecentChip(
                         name = displayName,
                         isActive = isActive,

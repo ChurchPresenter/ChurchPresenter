@@ -107,8 +107,11 @@ internal fun BibleLoadErrorBanner(errors: List<BibleLoadError>, modifier: Modifi
                 val anyPartial = errors.any { it.partial }
                 Text(
                     text = stringResource(
-                        if (anyPartial) Res.string.bible_load_failed_partial_title
-                        else Res.string.bible_load_failed_title
+                        if (anyPartial) {
+                            Res.string.bible_load_failed_partial_title
+                        } else {
+                            Res.string.bible_load_failed_title
+                        }
                     ),
                     style = AppTheme.typography.body,
                     fontWeight = FontWeight.Bold,
@@ -211,11 +214,13 @@ internal fun LiveChapterPanel(
                         )
                         .hoverable(hover)
                         .then(
-                            if (onVerseClicked != null && verseNum != null)
+                            if (onVerseClicked != null && verseNum != null) {
                                 Modifier.rowClick(interactionSource = hover, wash = false) {
                                     onVerseClicked(verseNum)
                                 }
-                            else Modifier
+                            } else {
+                                Modifier
+                            }
                         )
                         .padding(start = rowPad(12.dp), top = rowPad(8.dp), end = rowPad(10.dp), bottom = rowPad(8.dp))
                 )
@@ -257,7 +262,9 @@ internal fun BibleSearchField(
             .onPreviewKeyEvent { e ->
                 if (e.type == KeyEventType.KeyDown && e.key == Key.Enter) {
                     onSubmit(); true
-                } else false
+                } else {
+                    false
+                }
             },
         leadingIcon = painterResource(IconRes.drawable.ic_search),
         placeholder = placeholder,

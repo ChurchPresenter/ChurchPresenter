@@ -403,8 +403,11 @@ class SystemSettingsTabTest {
     /** Asserts the browsed path landed in picker [index]'s own setting and nowhere else. */
     private fun assertOnlyPickerChanged(index: Int, picked: String, settings: AppSettings) {
         storagePaths(settings).forEachIndexed { i, path ->
-            if (i == index) assertEquals(picked, path, "picker $index must store the browsed path")
-            else assertEquals("", path, "picker $i must be left alone")
+            if (i == index) {
+                assertEquals(picked, path, "picker $index must store the browsed path")
+            } else {
+                assertEquals("", path, "picker $i must be left alone")
+            }
         }
     }
 

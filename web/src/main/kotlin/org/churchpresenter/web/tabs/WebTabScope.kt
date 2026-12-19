@@ -105,8 +105,11 @@ internal class WebTabScope(
 
     fun applyZoom(level: Double) {
         zoomLevel = level
-        val browser = if (isLive && !useInteractivePreview)
-            output?.liveBrowser?.value else navController.browser
+        val browser = if (isLive && !useInteractivePreview) {
+            output?.liveBrowser?.value
+        } else {
+            navController.browser
+        }
         browser?.setZoomLevel(level)
     }
 

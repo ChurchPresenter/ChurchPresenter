@@ -110,6 +110,9 @@ private fun sizeOrFallback(width: Int, height: Int): OutputSize =
 fun previewOutputSize(settings: AppSettings): OutputSize {
     val assigned = settings.projectionSettings.screenAssignments
         .firstOrNull { it.targetBoundsW > 0 && it.targetBoundsH > 0 }
-    return if (assigned != null) OutputSize(assigned.targetBoundsW, assigned.targetBoundsH)
-    else FallbackOutputSize
+    return if (assigned != null) {
+        OutputSize(assigned.targetBoundsW, assigned.targetBoundsH)
+    } else {
+        FallbackOutputSize
+    }
 }

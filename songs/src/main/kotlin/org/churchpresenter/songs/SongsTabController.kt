@@ -256,8 +256,11 @@ internal class SongsTabController(
     fun saveLyricsPanelWidth() {
         val widthDp = with(density) { lyricsPanelPx.toDp().value.toInt() }
         onSettingsChange { s ->
-            if (isMaximized) s.copy(maximizedLayout = s.maximizedLayout.copy(lyricsPanelWidthDp = widthDp))
-            else s.copy(windowedLayout = s.windowedLayout.copy(lyricsPanelWidthDp = widthDp))
+            if (isMaximized) {
+                s.copy(maximizedLayout = s.maximizedLayout.copy(lyricsPanelWidthDp = widthDp))
+            } else {
+                s.copy(windowedLayout = s.windowedLayout.copy(lyricsPanelWidthDp = widthDp))
+            }
         }
     }
 

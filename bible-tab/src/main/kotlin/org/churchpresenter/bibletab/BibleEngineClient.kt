@@ -241,14 +241,23 @@ class BibleEngineClient(
         if (bookId < 0) return
         // isNull() first everywhere: org.json's optString turns a JSON null into the STRING "null",
         // which would sail past an isNotEmpty check and become a bogus verse code.
-        val codeStart = if (ref.isNull("canonicalCodeStart")) null
-                        else ref.optString("canonicalCodeStart", "").takeIf { it.isNotEmpty() }
-        val codeEnd = if (ref.isNull("canonicalCodeEnd")) null
-                      else ref.optString("canonicalCodeEnd").takeIf { it.isNotEmpty() }
+        val codeStart = if (ref.isNull("canonicalCodeStart")) {
+            null
+        } else {
+            ref.optString("canonicalCodeStart", "").takeIf { it.isNotEmpty() }
+        }
+        val codeEnd = if (ref.isNull("canonicalCodeEnd")) {
+            null
+        } else {
+            ref.optString("canonicalCodeEnd").takeIf { it.isNotEmpty() }
+        }
         val tracksArr = obj.optJSONArray("tracks")
-        val tracks = if (tracksArr == null) emptyList()
-                     else (0 until tracksArr.length())
+        val tracks = if (tracksArr == null) {
+            emptyList()
+        } else {
+            (0 until tracksArr.length())
                          .mapNotNull { tracksArr.optString(it).takeIf { s -> s.isNotEmpty() } }
+        }
         onScripture(
             EngineScripture(
                 bookId = bookId,
@@ -259,10 +268,16 @@ class BibleEngineClient(
                 matchType = obj.optString("matchType", "reverse"),
                 canonicalCodeStart = codeStart,
                 canonicalCodeEnd = codeEnd,
-                segmentId = if (obj.isNull("segmentId")) null
-                            else obj.optString("segmentId").takeIf { it.isNotEmpty() },
-                sessionId = if (obj.isNull("sessionId")) null
-                            else obj.optString("sessionId").takeIf { it.isNotEmpty() },
+                segmentId = if (obj.isNull("segmentId")) {
+                    null
+                } else {
+                    obj.optString("segmentId").takeIf { it.isNotEmpty() }
+                },
+                sessionId = if (obj.isNull("sessionId")) {
+                    null
+                } else {
+                    obj.optString("sessionId").takeIf { it.isNotEmpty() }
+                },
                 tracks = tracks,
                 // The id and confidence the engine also sends are deliberately not parsed: they exist
                 // for the engine's own training log, and nothing on this side consumes them.

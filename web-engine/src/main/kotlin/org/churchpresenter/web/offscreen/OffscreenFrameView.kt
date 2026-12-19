@@ -150,8 +150,11 @@ private fun DrawScope.drawFrame(current: Shown, small: Boolean, paint: Paint) {
 internal class Shown(val frame: OffscreenFrame, val pictures: List<Image>, val pictureSeq: Long) {
     companion object {
         fun of(frame: OffscreenFrame, small: Boolean): Shown =
-            if (small && frame.levels.isNotEmpty()) Shown(frame, listOf(frame.view) + frame.levels, frame.levelSeq)
-            else Shown(frame, listOf(frame.view), frame.viewSeq)
+            if (small && frame.levels.isNotEmpty()) {
+                Shown(frame, listOf(frame.view) + frame.levels, frame.levelSeq)
+            } else {
+                Shown(frame, listOf(frame.view), frame.viewSeq)
+            }
 
         val Policy = object : SnapshotMutationPolicy<Shown?> {
             override fun equivalent(a: Shown?, b: Shown?): Boolean =
@@ -162,8 +165,11 @@ internal class Shown(val frame: OffscreenFrame, val pictures: List<Image>, val p
         fun drawsTheSame(a: Shown, b: Shown): Boolean {
             val popupA = a.frame.popup
             val popupB = b.frame.popup
-            val samePopup = if (popupA == null || popupB == null) popupA === popupB
-            else popupA.image === popupB.image && popupA.rect == popupB.rect
+            val samePopup = if (popupA == null || popupB == null) {
+                popupA === popupB
+            } else {
+                popupA.image === popupB.image && popupA.rect == popupB.rect
+            }
             return a.pictures.last() === b.pictures.last() && samePopup
         }
     }

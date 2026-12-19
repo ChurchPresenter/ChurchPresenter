@@ -99,8 +99,11 @@ class VersionDetectorTest {
 
         repeat(6) { i ->
             // Alternate the two verses so each observation passes the same-code dedup.
-            if (i % 2 == 0) d.read(MATT_18_13, KJV_MATT_18_13, spokenKjv13)
-            else d.read("B040C018V014", KJV_MATT_18_14, spokenKjv14)
+            if (i % 2 == 0) {
+                d.read(MATT_18_13, KJV_MATT_18_13, spokenKjv13)
+            } else {
+                d.read("B040C018V014", KJV_MATT_18_14, spokenKjv14)
+            }
         }
         assertEquals("KJV", assertNotNull(d.verdict()).label, "the newer reading should have taken over")
     }
@@ -143,8 +146,11 @@ class VersionDetectorTest {
         // An unreachably high switch bar: KJV reading after KJV reading must not dislodge NASB.
         Config.versionSwitchMinMargin = 1_000.0
         repeat(6) { i ->
-            if (i % 2 == 0) d.read(MATT_18_13, KJV_MATT_18_13, spokenKjv13)
-            else d.read("B040C018V014", KJV_MATT_18_14, spokenKjv14)
+            if (i % 2 == 0) {
+                d.read(MATT_18_13, KJV_MATT_18_13, spokenKjv13)
+            } else {
+                d.read("B040C018V014", KJV_MATT_18_14, spokenKjv14)
+            }
         }
         assertEquals("NASB", assertNotNull(d.verdict()).label, "below the switch bar the incumbent stands")
 
@@ -187,8 +193,11 @@ class VersionDetectorTest {
             "of your father in heaven that one of these little ones"
         val d = detector()
         repeat(8) { i ->
-            if (i % 2 == 0) d.read(MATT_18_13, KJV_MATT_18_13, "$neutral ${KJV_MATT_18_13}")
-            else d.read("B040C018V014", KJV_MATT_18_14, neutral)
+            if (i % 2 == 0) {
+                d.read(MATT_18_13, KJV_MATT_18_13, "$neutral ${KJV_MATT_18_13}")
+            } else {
+                d.read("B040C018V014", KJV_MATT_18_14, neutral)
+            }
         }
         val v = d.verdict()
         // Either nothing, or at minimum never a confident answer from a tie.

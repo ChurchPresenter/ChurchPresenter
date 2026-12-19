@@ -76,8 +76,11 @@ internal fun BibleRowWarningBanner(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     StandardButton(
                         text = stringResource(
-                            if (showVerses) Res.string.bible_row_warning_hide_verses
-                            else Res.string.bible_row_warning_show,
+                            if (showVerses) {
+                                Res.string.bible_row_warning_hide_verses
+                            } else {
+                                Res.string.bible_row_warning_show
+                            },
                         ),
                         onClick = { showVerses = !showVerses },
                         hierarchy = ButtonHierarchy.Tertiary,

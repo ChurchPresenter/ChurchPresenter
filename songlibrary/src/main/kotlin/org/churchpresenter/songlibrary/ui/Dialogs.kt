@@ -293,8 +293,11 @@ fun DeleteConfirmDialog(songs: List<SongItem>, onDismiss: () -> Unit, onConfirm:
     val scheme = AppTheme.colors
     LibraryDialog(
         icon = Icons.Default.Delete,
-        title = if (songs.size == 1) stringResource(Res.string.delete_confirm_one, songs.single().title)
-        else stringResource(Res.string.delete_confirm_title, stringResource(Res.string.song_count, songs.size)),
+        title = if (songs.size == 1) {
+            stringResource(Res.string.delete_confirm_one, songs.single().title)
+        } else {
+            stringResource(Res.string.delete_confirm_title, stringResource(Res.string.song_count, songs.size))
+        },
         subtitle = stringResource(Res.string.delete_confirm_body),
         onDismiss = onDismiss,
         footer = {

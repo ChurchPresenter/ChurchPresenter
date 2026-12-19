@@ -154,12 +154,16 @@ internal class LottieOutputFrames(
     /** Starts a stream for every size now held and closes those no longer held, largest first. */
     private fun reconcile() {
         val content = json
-        val needed = if (content == null || !enabled) emptyMap() else holds.keys
+        val needed = if (content == null || !enabled) {
+            emptyMap()
+        } else {
+            holds.keys
             .mapNotNull(::variantFor)
             .associateBy { IntSize(it.width, it.height) }
             .entries.sortedByDescending { it.key.width.toLong() * it.key.height }
             .take(MAX_OUTPUT_VARIANTS)
             .associate { it.key to it.value }
+        }
         (entries.keys - needed.keys).forEach(::closeEntry)
         if (content == null) return
         (needed - entries.keys).forEach { (size, variant) -> open(size, Entry(variant), content) }

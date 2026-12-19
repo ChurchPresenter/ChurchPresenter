@@ -113,8 +113,12 @@ internal fun BibleBoxLayer(
     if (items.isEmpty()) return
     val measurer = rememberTextMeasurer()
     val raw = items.map { it.box.rectIn(area) }
-    val rects = if (!settings.textBoxOptions.keepClear) raw else raw.mapIndexed { i, rect ->
+    val rects = if (!settings.textBoxOptions.keepClear) {
+        raw
+    } else {
+        raw.mapIndexed { i, rect ->
         rect.clearOf(raw.filterIndexed { j, _ -> j != i })
+    }
     }
     val target = if (lowerThird) BibleStyleTarget.LOWER_THIRD else BibleStyleTarget.FULL_SCREEN
     Box(Modifier.fillMaxSize().graphicsLayer { this.alpha = alpha }) {

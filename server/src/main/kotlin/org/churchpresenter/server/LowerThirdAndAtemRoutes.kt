@@ -151,9 +151,11 @@ private fun Route.atemClipRoutes(
                     val slotParam = call.request.queryParameters["slot"]?.toIntOrNull()
                     val slot = if (slotParam != null) slotParam - 1 else atem.defaultClipSlot
                     val key = atemKeyTarget(call, server, atem)
-                    if (key.on) server.atem.validateKeyTarget(atem, key.useDsk, key.mixEffect, key.keyer)?.let {
+                    if (key.on) {
+                        server.atem.validateKeyTarget(atem, key.useDsk, key.mixEffect, key.keyer)?.let {
                         call.respond(HttpStatusCode.BadRequest, """{"error":${server.atem.jsonStr(it)}}""")
                         return@post
+                    }
                     }
                     val lottieJson = file.readText()
                     val fps = atem.clipFps

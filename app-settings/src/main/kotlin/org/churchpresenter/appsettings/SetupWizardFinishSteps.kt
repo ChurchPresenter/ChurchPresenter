@@ -207,8 +207,11 @@ private fun SummaryRow(label: String, value: String, satisfied: Boolean = true, 
                 .size(22.dp)
                 .clip(CircleShape)
                 .then(
-                    if (satisfied) Modifier.background(AppTheme.colors.success)
-                    else Modifier.border(1.5.dp, AppTheme.colors.outlineVariant, CircleShape)
+                    if (satisfied) {
+                        Modifier.background(AppTheme.colors.success)
+                    } else {
+                        Modifier.border(1.5.dp, AppTheme.colors.outlineVariant, CircleShape)
+                    }
                 ),
             contentAlignment = Alignment.Center,
         ) {
@@ -365,8 +368,11 @@ internal fun SettingsTabHint(highlightedTab: String) {
                     // the strip read as two tabs.
                     maxLines = 1,
                     softWrap = false,
-                    color = if (active) AppTheme.colors.onPrimary
-                            else AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f)
+                    color = if (active) {
+                        AppTheme.colors.onPrimary
+                    } else {
+                        AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f)
+                    }
                 )
             }
         }

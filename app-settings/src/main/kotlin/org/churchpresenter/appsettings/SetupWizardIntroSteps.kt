@@ -140,8 +140,11 @@ private fun SelectPill(label: String, selected: Boolean, onClick: () -> Unit) {
         modifier = Modifier
             .clip(shape)
             .background(
-                if (selected) AppTheme.colors.primary
-                else AppTheme.colors.surfaceContainerHigh
+                if (selected) {
+                    AppTheme.colors.primary
+                } else {
+                    AppTheme.colors.surfaceContainerHigh
+                }
             )
             .border(
                 width = 1.dp,
@@ -155,8 +158,11 @@ private fun SelectPill(label: String, selected: Boolean, onClick: () -> Unit) {
             text = label,
             style = AppTheme.typography.body,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-            color = if (selected) AppTheme.colors.onPrimary
-                    else AppTheme.colors.onSurface
+            color = if (selected) {
+                AppTheme.colors.onPrimary
+            } else {
+                AppTheme.colors.onSurface
+            }
         )
     }
 }

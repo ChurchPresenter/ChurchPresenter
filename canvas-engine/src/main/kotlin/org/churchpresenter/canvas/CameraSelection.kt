@@ -35,16 +35,22 @@ fun selectedModeName(
     videoFormat: String,
     autoLabel: String,
 ): String =
-    if (videoFormat.isEmpty()) autoLabel
-    else modes.find { it.encodedValue == videoFormat }?.name ?: autoLabel
+    if (videoFormat.isEmpty()) {
+        autoLabel
+    } else {
+        modes.find { it.encodedValue == videoFormat }?.name ?: autoLabel
+    }
 
 fun selectedFormatName(
     formats: List<CameraFormat>,
     videoFormat: String,
     autoLabel: String,
 ): String =
-    if (videoFormat.isEmpty()) autoLabel
-    else formats.find { it.encodedValue == videoFormat }?.displayName ?: autoLabel
+    if (videoFormat.isEmpty()) {
+        autoLabel
+    } else {
+        formats.find { it.encodedValue == videoFormat }?.displayName ?: autoLabel
+    }
 
 /** How AVFoundation names the displays it offers alongside the real cameras. */
 private const val SCREEN_CAPTURE_PREFIX = "capture screen"

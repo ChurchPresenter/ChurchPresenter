@@ -152,7 +152,9 @@ internal fun ImageProperties(
                     )
                     val startPath = if (source.filePath.isNotEmpty()) {
                         try { Path(source.filePath).parent } catch (_: Exception) { null }
-                    } else null
+                    } else {
+                        null
+                    }
                     val file = fileChooser.chooseSingle(
                         path = startPath,
                         filters = listOf(imageFilter),
@@ -413,7 +415,9 @@ internal fun VideoProperties(
                     )
                     val startPath = if (source.filePath.isNotEmpty()) {
                         try { Path(source.filePath).parent } catch (_: Exception) { null }
-                    } else null
+                    } else {
+                        null
+                    }
                     val file = fileChooser.chooseSingle(
                         path = startPath,
                         filters = listOf(videoFilter),

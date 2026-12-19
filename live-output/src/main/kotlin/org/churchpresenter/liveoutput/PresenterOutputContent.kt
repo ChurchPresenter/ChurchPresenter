@@ -141,7 +141,7 @@ fun PresenterOutputContent(
                                     mediaViewModel.pause()
                                     presenterManager.requestClearDisplay()
                                     true
-                                } else false
+                                } else { false }
                             }
                     ) {
                         var prevEffectiveMode by remember { mutableStateOf(effectiveMode) }

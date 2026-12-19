@@ -47,8 +47,11 @@ sealed class ScheduleItem {
          */
         val bookId: Int = 0,
         override val displayText: String =
-            if (verseRange.isNotEmpty()) "$bookName $chapter:$verseRange"
-            else "$bookName $chapter:$verseNumber",
+            if (verseRange.isNotEmpty()) {
+                "$bookName $chapter:$verseRange"
+            } else {
+                "$bookName $chapter:$verseNumber"
+            },
     ) : ScheduleItem()
 
     @Serializable

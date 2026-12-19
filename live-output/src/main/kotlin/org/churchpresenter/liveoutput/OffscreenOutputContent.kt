@@ -125,7 +125,8 @@ fun OffscreenOutputContent(
 
             if (isIdentifying) {
                 IdentifyCard(identifyLabel(context.kind, rawScreenAssignment, outputIndex))
-            } else MergedTile(merge, mergeOutput) { if (isStageMonitor) {
+            } else {
+                MergedTile(merge, mergeOutput) { if (isStageMonitor) {
                 OffscreenStageMonitor(appSettings, profile, effectiveMode, transposeSteps, presenterManager)
             } else {
                 PresenterScreen(
@@ -177,6 +178,7 @@ fun OffscreenOutputContent(
                     ) { mode -> modeContent(mode) }
                     OverlayModes(presenterManager, profile, effectiveMode, modeContent)
                 }
+            }
             }
             }
         }

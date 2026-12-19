@@ -238,19 +238,28 @@ internal object ParadoxTable {
 
     /** Paradox stores its numbers big-endian, unlike its header fields. */
     private fun readShort(table: ByteArray, offset: Int): Int =
-        if (offset + Short.SIZE_BYTES > table.size) 0
-        else ByteBuffer.wrap(table, offset, Short.SIZE_BYTES)
+        if (offset + Short.SIZE_BYTES > table.size) {
+            0
+        } else {
+            ByteBuffer.wrap(table, offset, Short.SIZE_BYTES)
             .order(ByteOrder.BIG_ENDIAN).short.toInt() and UNSIGNED_SHORT_MASK
+        }
 
     private fun readInt(table: ByteArray, offset: Int): Long =
-        if (offset + Int.SIZE_BYTES > table.size) 0
-        else ByteBuffer.wrap(table, offset, Int.SIZE_BYTES)
+        if (offset + Int.SIZE_BYTES > table.size) {
+            0
+        } else {
+            ByteBuffer.wrap(table, offset, Int.SIZE_BYTES)
             .order(ByteOrder.BIG_ENDIAN).int.toLong() and UNSIGNED_INT_MASK
+        }
 
     private fun readIntLittleEndian(table: ByteArray, offset: Int): Long =
-        if (offset + Int.SIZE_BYTES > table.size) 0
-        else ByteBuffer.wrap(table, offset, Int.SIZE_BYTES)
+        if (offset + Int.SIZE_BYTES > table.size) {
+            0
+        } else {
+            ByteBuffer.wrap(table, offset, Int.SIZE_BYTES)
             .order(ByteOrder.LITTLE_ENDIAN).int.toLong() and UNSIGNED_INT_MASK
+        }
 
     private fun charsetFor(codePage: Int): Charset {
         val name = CODE_PAGES[codePage] ?: "windows-1252"

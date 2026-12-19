@@ -300,8 +300,10 @@ private fun BibleTabScope.BibleTabDetection(viewModel: BibleViewModel, sttManage
         },
         onFlag = { kind ->
             val live = displayedVerses
-            if (kind == "missed_passage") viewModel.logOperatorFlag(kind = kind)
-            else if (live.isNotEmpty()) viewModel.logOperatorFlag(
+            if (kind == "missed_passage") {
+                viewModel.logOperatorFlag(kind = kind)
+            } else if (live.isNotEmpty()) {
+                viewModel.logOperatorFlag(
                 kind = kind,
                 bookName = live.first().bookName,
                 chapter = live.first().chapter,
@@ -309,6 +311,7 @@ private fun BibleTabScope.BibleTabDetection(viewModel: BibleViewModel, sttManage
                 verseEnd = live.maxOf { it.verseNumber }.takeIf { live.size > 1 },
                 matchType = viewModel.autoFollowLiveMatchType.value,
             )
+            }
         },
         onClearDetections = { viewModel.clearDetectedReferences() },
         onDetectionClick = { idx ->
@@ -391,8 +394,11 @@ private fun ColumnScope.BibleBrowser(
                 selectedVerseIndices = filteredSelectionIndices(
                     viewModel.selectedVerseIndices, verses, filteredVerses,
                 ),
-                selectedVerseInFiltered = if (filteredVerses.isEmpty()) -1 else
-                    filteredVerses.indexOf(verses.getOrNull(selectedVerseIndex)).coerceAtLeast(0),
+                selectedVerseInFiltered = if (filteredVerses.isEmpty()) {
+                    -1
+                } else {
+                    filteredVerses.indexOf(verses.getOrNull(selectedVerseIndex)).coerceAtLeast(0)
+                },
                 verseScrollAhead = appSettings.bibleSettings.verseAutoScroll,
                 verseDragRow = verseDragRow(viewModel),
                 bookWidthPx = colWBook,

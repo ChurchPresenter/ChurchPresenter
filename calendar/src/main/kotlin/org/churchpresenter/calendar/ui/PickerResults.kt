@@ -373,7 +373,9 @@ internal fun ResultRow(
                 )
             }
         },
-        actions = if (onEdit == null && onToggle == null) null else {
+        actions = if (onEdit == null && onToggle == null) {
+            null
+        } else {
             {
                 if (onEdit != null) {
                     Tooltip(stringResource(Res.string.calendar_edit_song)) {

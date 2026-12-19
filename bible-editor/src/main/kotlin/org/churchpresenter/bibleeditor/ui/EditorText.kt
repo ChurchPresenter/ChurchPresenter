@@ -79,8 +79,11 @@ internal fun stamp(time: Long, now: Long): String {
     val zone = ZoneId.systemDefault()
     val day = Instant.ofEpochMilli(time).atZone(zone).toLocalDate()
     val today = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
-    return if (day == today) relativeTime(time, now)
-    else stringResource(Res.string.bible_editor_day_time, dayLabel(time, now), clockTime(time))
+    return if (day == today) {
+        relativeTime(time, now)
+    } else {
+        stringResource(Res.string.bible_editor_day_time, dayLabel(time, now), clockTime(time))
+    }
 }
 
 private fun clockTime(time: Long): String =

@@ -385,7 +385,9 @@ class PlanSelection : PlanSelectionState {
                 if (it.pco.id == pcoItemId) {
                     newSelected = !it.selected
                     it.copy(selected = newSelected)
-                } else it
+                } else {
+                    it
+                }
             }
             // The row's own checkbox is the master for its attached files too — checking/unchecking
             // it should select/deselect all of them, not leave their checkboxes independently stale.

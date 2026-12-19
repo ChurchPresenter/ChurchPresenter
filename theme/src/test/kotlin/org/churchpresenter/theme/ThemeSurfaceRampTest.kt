@@ -68,8 +68,11 @@ class ThemeSurfaceRampTest {
     fun `a settings card is distinguishable from the page it sits on`() {
         everyTheme { s ->
             val ratio = contrast(s.surfaceContainer, s.surfaceVariant)
-            if (ratio >= minStep) null
-            else "card ${hex(s.surfaceContainer)} on page ${hex(s.surfaceVariant)} is only %.3f:1".format(ratio)
+            if (ratio >= minStep) {
+                null
+            } else {
+                "card ${hex(s.surfaceContainer)} on page ${hex(s.surfaceVariant)} is only %.3f:1".format(ratio)
+            }
         }
     }
 
@@ -77,8 +80,11 @@ class ThemeSurfaceRampTest {
     fun `an input field is distinguishable from the card it sits on`() {
         everyTheme { s ->
             val ratio = contrast(s.surfaceContainerHigh, s.surfaceContainer)
-            if (ratio >= minStep) null
-            else "field ${hex(s.surfaceContainerHigh)} on card ${hex(s.surfaceContainer)} is only %.3f:1".format(ratio)
+            if (ratio >= minStep) {
+                null
+            } else {
+                "field ${hex(s.surfaceContainerHigh)} on card ${hex(s.surfaceContainer)} is only %.3f:1".format(ratio)
+            }
         }
     }
 
@@ -88,8 +94,11 @@ class ThemeSurfaceRampTest {
         // this: the field would have been painted the page's own colour.
         everyTheme { s ->
             val ratio = contrast(s.surfaceContainerHigh, s.surfaceVariant)
-            if (ratio >= minStep) null
-            else "field ${hex(s.surfaceContainerHigh)} matches the page ${hex(s.surfaceVariant)} (%.3f:1)".format(ratio)
+            if (ratio >= minStep) {
+                null
+            } else {
+                "field ${hex(s.surfaceContainerHigh)} matches the page ${hex(s.surfaceVariant)} (%.3f:1)".format(ratio)
+            }
         }
     }
 
@@ -99,8 +108,11 @@ class ThemeSurfaceRampTest {
         // the page colour loses its border as well as its fill. This is what keeps the two apart.
         everyTheme { s ->
             val ratio = contrast(s.outlineVariant, s.surfaceContainerHigh)
-            if (ratio >= minStep) null
-            else "border ${hex(s.outlineVariant)} on field ${hex(s.surfaceContainerHigh)} is only %.3f:1".format(ratio)
+            if (ratio >= minStep) {
+                null
+            } else {
+                "border ${hex(s.outlineVariant)} on field ${hex(s.surfaceContainerHigh)} is only %.3f:1".format(ratio)
+            }
         }
     }
 
@@ -109,8 +121,11 @@ class ThemeSurfaceRampTest {
         // Text, unlike the ramp above, is held to WCAG AA for normal text.
         everyTheme { s ->
             val ratio = contrast(s.onSurface, s.surfaceContainerHigh)
-            if (ratio >= 4.5) null
-            else "text ${hex(s.onSurface)} on field ${hex(s.surfaceContainerHigh)} is only %.2f:1".format(ratio)
+            if (ratio >= 4.5) {
+                null
+            } else {
+                "text ${hex(s.onSurface)} on field ${hex(s.surfaceContainerHigh)} is only %.2f:1".format(ratio)
+            }
         }
     }
 

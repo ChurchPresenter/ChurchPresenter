@@ -140,8 +140,9 @@ internal class AtemBridge(private val json: Json) {
             mixEffect = null; keyer = null
         } else {
             mixEffect = if (useDsk) 0 else (if (meParam != null) meParam - 1 else atem.keyMixEffect)
-            keyer = if (keyParam != null) keyParam - 1
-                else if (useDsk) atem.dskIndex else atem.keyIndex
+            keyer = if (keyParam != null) {
+                keyParam - 1
+            } else if (useDsk) atem.dskIndex else atem.keyIndex
             validateKeyTarget(atem, useDsk, mixEffect, keyer)?.let {
                 call.respond(HttpStatusCode.BadRequest, """{"error":${jsonStr(it)}}""")
                 return
@@ -186,8 +187,9 @@ internal class AtemBridge(private val json: Json) {
         val meParam = call.request.queryParameters["me"]?.toIntOrNull()
         val keyParam = call.request.queryParameters["key"]?.toIntOrNull()
         val mixEffect = if (useDsk) 0 else (if (meParam != null) meParam - 1 else atem.keyMixEffect)
-        val keyer = if (keyParam != null) keyParam - 1
-            else if (useDsk) atem.dskIndex else atem.keyIndex
+        val keyer = if (keyParam != null) {
+            keyParam - 1
+        } else if (useDsk) atem.dskIndex else atem.keyIndex
         validateKeyTarget(atem, useDsk, mixEffect, keyer)?.let {
             call.respond(HttpStatusCode.BadRequest, """{"error":${jsonStr(it)}}""")
             return

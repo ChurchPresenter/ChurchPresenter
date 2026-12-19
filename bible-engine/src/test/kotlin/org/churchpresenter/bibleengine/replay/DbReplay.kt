@@ -106,7 +106,9 @@ object DbReplay {
                             denied = denied,
                             translationTsMs = if (hasTranslationTs) {
                                 rs.getLong("translation_ts_ms").takeIf { !rs.wasNull() && it > 0L }
-                            } else null,
+                            } else {
+                                null
+                            },
                         )
                     )
                 }

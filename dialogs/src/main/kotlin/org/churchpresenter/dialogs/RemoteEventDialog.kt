@@ -161,10 +161,11 @@ fun resolveRemoteEventPresentation(
     // "Allow Permanently" is only shown when the client is not yet in any permanent list
     val showAllowPermanently = !isClientKnownAllowed && !isClientKnownBlocked
 
-    val dialogTitle = if (remaining > 0)
+    val dialogTitle = if (remaining > 0) {
         stringResource(Res.string.remote_api_request_title_queued, queueSize)
-    else
+    } else {
         stringResource(Res.string.remote_api_request_title)
+    }
 
     val dialogHeight = if (remaining > 0) REMOTE_EVENT_DIALOG_HEIGHT_QUEUED else REMOTE_EVENT_DIALOG_HEIGHT
 
@@ -304,8 +305,11 @@ fun RemoteEventDialogContent(
                 if (remaining > 0) {
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        text = if (remaining == 1) stringResource(Res.string.remote_queue_waiting_one)
-                               else stringResource(Res.string.remote_queue_waiting_many, remaining),
+                        text = if (remaining == 1) {
+                            stringResource(Res.string.remote_queue_waiting_one)
+                        } else {
+                            stringResource(Res.string.remote_queue_waiting_many, remaining)
+                        },
                         style = AppTheme.typography.captionSmall,
                         color = AppTheme.colors.onSurface.copy(alpha = 0.5f)
                     )

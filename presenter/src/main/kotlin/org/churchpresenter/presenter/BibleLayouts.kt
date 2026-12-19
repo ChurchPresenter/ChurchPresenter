@@ -483,7 +483,9 @@ private fun BibleSlide.bandSplitFit(constraints: Constraints, sec: SelectedVerse
             halfFits(pRefH, pH, pRefBoxed, pTextBoxed) &&
                 halfFits(sRefH, sH, sRefBoxed, sTextBoxed)
         }
-    } else 1f
+    } else {
+        1f
+    }
     return BandFit(pTextBoxed, pRefBoxed, sTextBoxed, sRefBoxed, matchedScale)
 }
 
@@ -621,7 +623,9 @@ private fun BibleSlide.bandStackFit(constraints: Constraints): BandFit {
                 ),
                 constraints = widthConstraint,
             ).size.height
-        } else 0
+        } else {
+            0
+        }
         val sH = if (showSecondary) {
             textMeasurer.measure(
                 sText(secondary?.verseText.orEmpty(), secondary?.italicSpans.orEmpty()),
@@ -631,7 +635,9 @@ private fun BibleSlide.bandStackFit(constraints: Constraints): BandFit {
                 ),
                 constraints = widthConstraint,
             ).size.height
-        } else 0
+        } else {
+            0
+        }
         columnFits(pRefH, pH, sRefH, sH)
     }
     return BandFit(colPTextBoxed, colPRefBoxed, colSTextBoxed, colSRefBoxed, fitScale)

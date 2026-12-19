@@ -40,10 +40,14 @@ internal fun BibleViewModel.logOperatorFlag(
         ?.takeIf { it >= 0 }
     val canonical = if (displayIndex != null && chapter != null) {
         canonicalRefForDisplay(displayIndex, chapter, verseStart)
-    } else null
+    } else {
+        null
+    }
     val canonicalEnd = if (displayIndex != null && chapter != null && verseEnd != null) {
         canonicalRefForDisplay(displayIndex, chapter, verseEnd)?.third
-    } else null
+    } else {
+        null
+    }
     TrainingDataLogger.logOperatorFlag(
         kind = kind,
         book = canonical?.first ?: displayIndex?.let { canonicalBookIdForDisplayIndex(it) },

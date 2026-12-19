@@ -92,8 +92,11 @@ data class SongItem(
         if (translations.isNotEmpty()) this else copy(translations = legacyTranslations())
 
     private fun legacyTranslations(): List<SongTranslation> =
-        if (secondaryTitle.isBlank() && secondaryLyrics.isEmpty()) emptyList()
-        else listOf(SongTranslation(title = secondaryTitle, lyrics = secondaryLyrics))
+        if (secondaryTitle.isBlank() && secondaryLyrics.isEmpty()) {
+            emptyList()
+        } else {
+            listOf(SongTranslation(title = secondaryTitle, lyrics = secondaryLyrics))
+        }
 
     /**
      * This song with [value] as its extra languages, the retained pair kept in step.

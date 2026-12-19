@@ -87,8 +87,11 @@ internal object LottieRenderSizes : LottieRenderPolicy {
         val fr = obj["fr"]?.jsonPrimitive?.double ?: return null
         val ip = obj["ip"]?.jsonPrimitive?.double ?: 0.0
         val op = obj["op"]?.jsonPrimitive?.double ?: return null
-        if (fr <= 0.0 || op <= ip) null
-        else (((op - ip) / fr) * MILLIS_PER_SECOND).toLong().coerceAtLeast(1L)
+        if (fr <= 0.0 || op <= ip) {
+            null
+        } else {
+            (((op - ip) / fr) * MILLIS_PER_SECOND).toLong().coerceAtLeast(1L)
+        }
     } catch (_: Exception) {
         null
     }
@@ -134,9 +137,11 @@ internal object LottieRenderSizes : LottieRenderPolicy {
     override fun atemRenderSize(lottieJson: String, atem: AtemSettings): Pair<Int, Int> {
         val raster = atem.renderWidth to atem.renderHeight
         val canvas = clampedCanvas(lottieJson)
-        return if (aspectsMatch(canvas, raster))
+        return if (aspectsMatch(canvas, raster)) {
             maxOf(canvas.first, raster.first) to maxOf(canvas.second, raster.second)
-        else raster
+        } else {
+            raster
+        }
     }
 
     /**
@@ -148,9 +153,11 @@ internal object LottieRenderSizes : LottieRenderPolicy {
         val canvas = clampedCanvas(lottieJson)
         if (atem == null || atem.host.isBlank()) return canvas
         val raster = atem.renderWidth to atem.renderHeight
-        return if (aspectsMatch(canvas, raster))
+        return if (aspectsMatch(canvas, raster)) {
             maxOf(canvas.first, raster.first) to maxOf(canvas.second, raster.second)
-        else canvas
+        } else {
+            canvas
+        }
     }
 
     /** The cache variant an ATEM still or clip upload should prepare and read. */

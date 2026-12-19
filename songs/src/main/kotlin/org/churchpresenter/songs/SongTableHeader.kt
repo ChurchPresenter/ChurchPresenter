@@ -138,10 +138,11 @@ private fun SongListScope.SongHeaderCell(colId: String, colHeaderLabels: Map<Str
         isSorted -> AppTheme.colors.primary
         else -> AppTheme.colors.onSurfaceVariant
     }
-    val cellBg = if (isSorted)
+    val cellBg = if (isSorted) {
         AppTheme.colors.primaryContainer.copy(alpha = 0.4f)
-    else
+    } else {
         Color.Transparent
+    }
 
     if (colId in actionCols) {
         SongActionHeaderCell(colId, colHeaderLabels[colId], sk, isSortable, isSorted, cellBg, cellColor, reorderDragMod)
@@ -211,8 +212,11 @@ private fun SongListScope.SongActionHeaderCell(
             // The cell carries the column's name; the icon only draws it.
             Icon(
                 painter = painterResource(
-                    if (colId == SongColumnId.FAVORITES) IconRes.drawable.ic_star
-                    else IconRes.drawable.ic_playlist_add
+                    if (colId == SongColumnId.FAVORITES) {
+                        IconRes.drawable.ic_star
+                    } else {
+                        IconRes.drawable.ic_playlist_add
+                    }
                 ),
                 contentDescription = null,
                 modifier = Modifier.size(13.dp),

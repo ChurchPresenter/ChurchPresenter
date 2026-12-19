@@ -225,8 +225,11 @@ internal class AnnouncementsTabScope(inputs: AnnouncementsTabInputs, environment
     fun saveLeftPanel() {
         val dp = with(density) { leftPanelPx.toDp().value.toInt() }
         onSettingsChangeState.value { s ->
-            if (isMaximized) s.copy(maximizedLayout = s.maximizedLayout.copy(announcementsLeftPanelWidthDp = dp))
-            else s.copy(windowedLayout = s.windowedLayout.copy(announcementsLeftPanelWidthDp = dp))
+            if (isMaximized) {
+                s.copy(maximizedLayout = s.maximizedLayout.copy(announcementsLeftPanelWidthDp = dp))
+            } else {
+                s.copy(windowedLayout = s.windowedLayout.copy(announcementsLeftPanelWidthDp = dp))
+            }
         }
     }
 
@@ -235,8 +238,11 @@ internal class AnnouncementsTabScope(inputs: AnnouncementsTabInputs, environment
     fun saveTextHeight() {
         val dp = with(density) { textHeightPx.toDp().value.toInt() }
         onSettingsChangeState.value { s ->
-            if (isMaximized) s.copy(maximizedLayout = s.maximizedLayout.copy(announcementsTextHeightDp = dp))
-            else s.copy(windowedLayout = s.windowedLayout.copy(announcementsTextHeightDp = dp))
+            if (isMaximized) {
+                s.copy(maximizedLayout = s.maximizedLayout.copy(announcementsTextHeightDp = dp))
+            } else {
+                s.copy(windowedLayout = s.windowedLayout.copy(announcementsTextHeightDp = dp))
+            }
         }
     }
 

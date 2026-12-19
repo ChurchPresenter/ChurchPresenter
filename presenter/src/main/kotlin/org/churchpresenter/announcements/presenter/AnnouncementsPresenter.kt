@@ -72,9 +72,13 @@ private fun AnnouncementsPresenterContent(
     val isKey = outputRole == Constants.OUTPUT_ROLE_KEY
     val settings = appSettings.announcementsSettings
     val textColor = if (isKey) Color.White else parseHexColor(settings.textColor)
-    val bgColor = if (!showBackground) Color.Transparent
-                     else if (settings.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT) Color.Transparent
-                     else parseHexColor(settings.backgroundColor)
+    val bgColor = if (!showBackground) {
+        Color.Transparent
+    } else if (settings.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT) {
+        Color.Transparent
+    } else {
+        parseHexColor(settings.backgroundColor)
+    }
     val textStyle = announcementTextStyle(settings, textColor)
 
     val isDirectional = settings.animationType in listOf(

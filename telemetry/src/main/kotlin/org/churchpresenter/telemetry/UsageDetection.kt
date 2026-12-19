@@ -126,7 +126,11 @@ fun hasAudienceOutput(
     deckLinkDeviceCount: Int,
     unusedScreens: Collection<String> = emptyList(),
 ): Boolean = outputs.any {
-    if (!it.isLiveOutput(unusedScreens)) false
-    else if (it.targetType == Constants.TARGET_TYPE_DECKLINK) deckLinkDeviceCount > 0
-    else screenCount >= 2
+    if (!it.isLiveOutput(unusedScreens)) {
+        false
+    } else if (it.targetType == Constants.TARGET_TYPE_DECKLINK) {
+        deckLinkDeviceCount > 0
+    } else {
+        screenCount >= 2
+    }
 }

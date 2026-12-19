@@ -118,11 +118,15 @@ fun announcementsTab(
                             onAddToSchedule =
                                 if (withOnAddToSchedule) {
                                     { s: AnnouncementsSettings -> reports.scheduled += s }
-                                } else null,
+                                } else {
+                                    null
+                                },
                             onSavePreset =
                                 if (withOnSavePreset) {
                                     { s: AnnouncementsSettings -> reports.presets += s }
-                                } else null,
+                                } else {
+                                    null
+                                },
                         )
                     }
                 }
@@ -138,8 +142,11 @@ private const val WINDOW_HEIGHT = 1200
 
 @Composable
 private fun ThemedForTest(themeMode: ThemeMode?, content: @Composable () -> Unit) {
-    if (themeMode == null) MaterialTheme(content = content)
-    else ChurchPresenterTheme(themeMode = themeMode, content = content)
+    if (themeMode == null) {
+        MaterialTheme(content = content)
+    } else {
+        ChurchPresenterTheme(themeMode = themeMode, content = content)
+    }
 }
 
 // ── Labels, as the tab renders them ─────────────────────────────────────────────────────────────

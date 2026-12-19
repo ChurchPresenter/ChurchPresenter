@@ -105,8 +105,11 @@ private suspend fun uploadBackgroundToAtem(atemSettings: AtemSettings, imagePath
         val h = atemSettings.renderHeight
         val src = IntArray(img.width * img.height)
         img.getRGB(0, 0, img.width, img.height, src, 0, img.width)
-        if (img.width == w && img.height == h) src
-        else coverCropArgb(src, img.width, img.height, w, h)
+        if (img.width == w && img.height == h) {
+            src
+        } else {
+            coverCropArgb(src, img.width, img.height, w, h)
+        }
     }
     val frame = withContext(Dispatchers.IO) {
         AtemFrameEncoder.encodeFrame(atemSettings.renderWidth, atemSettings.renderHeight, argb)

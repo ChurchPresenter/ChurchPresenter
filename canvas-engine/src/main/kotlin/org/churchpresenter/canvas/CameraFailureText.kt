@@ -40,8 +40,11 @@ fun cameraFailureStringRes(
     val windows = osName.lowercase().contains("win")
     return when (failure) {
         CameraFailure.PERMISSION_DENIED ->
-            if (windows) Res.string.canvas_camera_error_permission_denied_windows
-            else Res.string.canvas_camera_error_permission_denied
+            if (windows) {
+                Res.string.canvas_camera_error_permission_denied_windows
+            } else {
+                Res.string.canvas_camera_error_permission_denied
+            }
         CameraFailure.UNSUPPORTED_PIXEL_FORMAT -> Res.string.canvas_camera_error_unsupported_format
         CameraFailure.UNSUPPORTED_FRAMERATE -> Res.string.canvas_camera_error_unsupported_framerate
         CameraFailure.DEVICE_BUSY -> Res.string.canvas_camera_error_device_busy
@@ -53,8 +56,11 @@ fun cameraFailureStringRes(
         CameraFailure.DEVICE_NOT_FOUND ->
             // Windows gets its own sentence because there the likeliest cause is not an unplugged
             // camera but a name that DirectShow does not answer to — see `windowsCamerasFrom`.
-            if (windows) Res.string.canvas_camera_error_device_not_found_windows
-            else Res.string.canvas_camera_error_device_not_found
+            if (windows) {
+                Res.string.canvas_camera_error_device_not_found_windows
+            } else {
+                Res.string.canvas_camera_error_device_not_found
+            }
         CameraFailure.NO_FRAMES -> Res.string.canvas_camera_error_no_frames
         CameraFailure.DECKLINK_INPUT_IN_USE -> Res.string.canvas_camera_error_decklink_in_use
         CameraFailure.DECKLINK_NOT_FOUND -> Res.string.canvas_camera_error_decklink_not_found

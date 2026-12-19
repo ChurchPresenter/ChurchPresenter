@@ -54,8 +54,11 @@ fun HexColorField(
 
 /** The color [hex] stands for; `transparent` is black at no opacity. */
 internal fun hexFieldColor(hex: String): Color? =
-    if (hex.equals(Constants.COLOR_VALUE_TRANSPARENT, ignoreCase = true)) cpTryParseHex(NO_OPACITY_BLACK)
-    else cpTryParseHex(hex)
+    if (hex.equals(Constants.COLOR_VALUE_TRANSPARENT, ignoreCase = true)) {
+        cpTryParseHex(NO_OPACITY_BLACK)
+    } else {
+        cpTryParseHex(hex)
+    }
 
 /** [color] as `#RRGGBB`, or as `#AARRGGBB` when [keepAlpha] and it is not fully opaque. */
 internal fun hexFieldHex(color: Color, keepAlpha: Boolean): String {

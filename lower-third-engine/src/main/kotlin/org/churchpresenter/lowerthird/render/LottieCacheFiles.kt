@@ -33,8 +33,11 @@ internal object LottieCacheFiles {
     fun keyFor(lottieJson: String, v: LottieRenderCache.Variant): String {
         val md5 = MessageDigest.getInstance("MD5").digest(lottieJson.toByteArray(Charsets.UTF_8))
             .joinToString("") { "%02x".format(it) }
-        return if (!v.clip) "${md5}_${v.width}x${v.height}_still"
-        else "${md5}_${v.width}x${v.height}_${"%.2f".format(Locale.US, v.fps)}x${v.frameCount}_clip"
+        return if (!v.clip) {
+            "${md5}_${v.width}x${v.height}_still"
+        } else {
+            "${md5}_${v.width}x${v.height}_${"%.2f".format(Locale.US, v.fps)}x${v.frameCount}_clip"
+        }
     }
 
     // Version in the filename so a format/behavior change invalidates old entries

@@ -172,11 +172,15 @@ fun ProjectionSettings.resolveMerge(
 ): Pair<ResolvedMerge?, MergeProblem?> {
     val saved = profile.merge ?: return null to null
     // Behind dev mode: a saved correction, free layout or test card does nothing while it is off.
-    val merge = if (WallFeature.enabled) saved else saved.copy(
+    val merge = if (WallFeature.enabled) {
+        saved
+    } else {
+        saved.copy(
         tiles = saved.tiles.map { it.copy(correction = TileCorrection()) },
         relaxed = false,
         testPattern = TestPattern.OFF,
     )
+    }
     val tiles = merge.tiles.distinctBy { it.output }
     val members = tiles.map { tile ->
         mergeMember(tile.output, deckLinkSize)?.takeIf { assignmentFor(tile.output)?.activeProfileId == profile.id }

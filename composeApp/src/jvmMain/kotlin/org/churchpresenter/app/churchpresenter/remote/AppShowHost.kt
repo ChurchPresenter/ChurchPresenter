@@ -162,9 +162,13 @@ internal class AppShowHost(
             else -> throw IllegalArgumentException("No hold mode called ${action.mode}")
         }
         val all = action.screen.trim().equals("all", ignoreCase = true)
-        val index = if (all) 0 else requireNotNull(action.screen.trim().toIntOrNull()) {
+        val index = if (all) {
+            0
+        } else {
+            requireNotNull(action.screen.trim().toIntOrNull()) {
             "No screen called ${action.screen}"
         } - 1
+        }
         val holds = presenterManager.screenHolds.value
         // Absent toggles: release what is held, otherwise hold. "all" releases only when every screen is held.
         val on = action.on ?: if (all) holds.size < presenterManager.screenCount else index !in holds

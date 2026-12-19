@@ -79,8 +79,11 @@ fun OutputProfile.withValueAt(path: String, value: JsonElement): OutputProfile =
 
 /** How many of [profile]'s values are its own, under [prefixes] -- or at all, when [prefixes] is empty. */
 fun overrideCount(profile: OutputProfile, prefixes: Collection<String> = emptyList()): Int =
-    if (prefixes.isEmpty()) profile.overrides.size
-    else profile.overrides.count { o -> prefixes.any { pathWithin(o, it) } }
+    if (prefixes.isEmpty()) {
+        profile.overrides.size
+    } else {
+        profile.overrides.count { o -> prefixes.any { pathWithin(o, it) } }
+    }
 
 /** [master]'s value at [path], for a row to say what it would take back -- or null if it has none. */
 fun OutputProfile.valueAt(path: String): JsonElement? = settingPaths()[path]

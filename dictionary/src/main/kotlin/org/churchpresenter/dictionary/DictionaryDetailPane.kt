@@ -269,10 +269,11 @@ private fun StrongsEntrySummary(
     onStrongsClick: ((String) -> Unit)?,
 ) {
     val numberColor = if (entry.isHebrew) AppTheme.colors.hebrew else AppTheme.colors.greek
-    val languageLabel = if (entry.isHebrew)
+    val languageLabel = if (entry.isHebrew) {
         stringResource(Res.string.dictionary_filter_hebrew).uppercase()
-    else
+    } else {
         stringResource(Res.string.dictionary_filter_greek).uppercase()
+    }
 
     // Header: number + language badge
     Row(

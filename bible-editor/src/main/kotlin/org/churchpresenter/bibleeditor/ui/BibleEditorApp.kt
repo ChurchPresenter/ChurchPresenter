@@ -157,9 +157,12 @@ private fun EditorFooter(state: BibleEditorState, now: Long, onClose: () -> Unit
         EditorButton(stringResource(Res.string.bible_editor_close), onClose)
         Spacer(Modifier.size(10.dp))
         EditorButton(
-            if (unsaved > 0) countString(unsaved, Res.string.bible_editor_save_changes_one,
+            if (unsaved > 0) {
+                countString(unsaved, Res.string.bible_editor_save_changes_one,
                 Res.string.bible_editor_save_changes_other)
-            else stringResource(Res.string.bible_editor_saved),
+            } else {
+                stringResource(Res.string.bible_editor_saved)
+            },
             onClick = state::save, tone = ButtonTone.PRIMARY, enabled = unsaved > 0,
         )
     }

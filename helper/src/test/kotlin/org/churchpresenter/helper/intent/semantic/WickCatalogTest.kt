@@ -75,9 +75,13 @@ class WickCatalogTest {
     private class Line(val target: String, val text: String, val vector: String)
 
     private fun committedLines(): List<Line> =
-        if (!catalogFile.isFile) emptyList() else catalogFile.readLines().filter { it.isNotBlank() }.map {
+        if (!catalogFile.isFile) {
+            emptyList()
+        } else {
+            catalogFile.readLines().filter { it.isNotBlank() }.map {
             val (target, text, vector) = it.split('\t')
             Line(target, text, vector)
+        }
         }
 
     private fun write(items: List<WickCatalogSource.Item>) {

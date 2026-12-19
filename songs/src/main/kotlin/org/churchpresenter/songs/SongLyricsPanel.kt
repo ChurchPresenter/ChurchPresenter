@@ -696,8 +696,11 @@ private fun LyricSectionEntry(
             else -> baseColor.copy(alpha = SKIPPED_ALPHA)
         }
 
-        val activeLineIndex = if (isPerLineMode && sectionIndex == selectedSectionIndex)
-            selectedLineIndex else -1
+        val activeLineIndex = if (isPerLineMode && sectionIndex == selectedSectionIndex) {
+            selectedLineIndex
+        } else {
+            -1
+        }
 
         // Render section header if present — the same chip the editor's
         // preview uses, so a verse is recognised the same way in both.
@@ -722,24 +725,32 @@ private fun LyricSectionEntry(
         // its Languages menu. What an output shows is that output's business, not this list's.
         val panelLanguages = panelColumnLines(section, columns)
 
-        val lineClickHandler: ((Int) -> Unit)? = if (isPerLineMode) { lineIdx ->
+        val lineClickHandler: ((Int) -> Unit)? = if (isPerLineMode) {
+            { lineIdx ->
             onSectionSelected(sectionIndex)
             onLineSelected(lineIdx)
             live.titleSlideSelected = false
             sendToPresenter(isPresenting)
             tabFocusRequester.requestFocus()
-        } else null
+        }
+        } else {
+            null
+        }
         // Double-click on the words goes live too — at the clicked LINE,
         // so per-line display mode stays line-accurate (the section's own
         // double-click below the text still covers the background).
-        val lineDoubleClickHandler: ((Int) -> Unit)? = if (isPerLineMode) { lineIdx ->
+        val lineDoubleClickHandler: ((Int) -> Unit)? = if (isPerLineMode) {
+            { lineIdx ->
             onSectionSelected(sectionIndex)
             onLineSelected(lineIdx)
             live.titleSlideSelected = false
             sendToPresenter(true)
             onPresenting(Presenting.LYRICS)
             tabFocusRequester.requestFocus()
-        } else null
+        }
+        } else {
+            null
+        }
 
         if (panelLanguages.size > 1) {
             Row(modifier = Modifier.fillMaxWidth()) {

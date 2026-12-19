@@ -86,13 +86,19 @@ class DetectionEngine(
     // Index every loaded translation by default; an explicit Config.defaultTranslations allow-list
     // can restrict it (e.g. to cap memory when many large translations are present).
     private val indexTranslations =
-        if (Config.defaultTranslations.isEmpty()) translations
-        else translations.filter { it.id in Config.defaultTranslations }.ifEmpty { translations }
+        if (Config.defaultTranslations.isEmpty()) {
+            translations
+        } else {
+            translations.filter { it.id in Config.defaultTranslations }.ifEmpty { translations }
+        }
     private val index = BibleIndex(indexTranslations)
     private val stabilizer = Stabilizer(clock)
     private val versionDetector =
-        if (versionScoringExecutor == null) VersionDetector(versionCorpus, clock, onVersionChanged)
-        else VersionDetector(versionCorpus, clock, onVersionChanged, versionScoringExecutor)
+        if (versionScoringExecutor == null) {
+            VersionDetector(versionCorpus, clock, onVersionChanged)
+        } else {
+            VersionDetector(versionCorpus, clock, onVersionChanged, versionScoringExecutor)
+        }
     private val events = DetectionEvents(translations)
     private val recorder = DetectionRecorder(clock, versionDetector)
 

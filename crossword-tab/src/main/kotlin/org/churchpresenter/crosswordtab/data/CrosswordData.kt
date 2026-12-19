@@ -107,8 +107,11 @@ object CrosswordDecoder {
                 else -> addClue(line, direction, clues)
             }
         }
-        return if (clues.isEmpty()) null
-        else Triple(title, clues, if (layout.isEmpty()) null else layout)
+        return if (clues.isEmpty()) {
+            null
+        } else {
+            Triple(title, clues, if (layout.isEmpty()) null else layout)
+        }
     }
 
     /** `"1 ACROSS 3 5"` → the clue key and its (row, col) origin, or null if the line is malformed. */
@@ -250,12 +253,18 @@ object CrosswordLayoutEngine {
                 if (ch != pwCh) continue
 
                 // The intersection cell in absolute coordinates
-                val (intRow, intCol) = if (pw.direction == CrosswordDirection.ACROSS)
-                    pw.row to pw.col + j else pw.row + j to pw.col
+                val (intRow, intCol) = if (pw.direction == CrosswordDirection.ACROSS) {
+                    pw.row to pw.col + j
+                } else {
+                    pw.row + j to pw.col
+                }
 
                 // Start of the new word given the intersection is at index i
-                val (startRow, startCol) = if (dir == CrosswordDirection.ACROSS)
-                    intRow to intCol - i else intRow - i to intCol
+                val (startRow, startCol) = if (dir == CrosswordDirection.ACROSS) {
+                    intRow to intCol - i
+                } else {
+                    intRow - i to intCol
+                }
 
                 if (isValid(grid, clue.answer, startRow, startCol, dir)) {
                     return Triple(startRow, startCol, dir)

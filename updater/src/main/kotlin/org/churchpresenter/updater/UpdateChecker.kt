@@ -108,9 +108,13 @@ object UpdateChecker {
         storeInstall: Boolean = StorePackage.isInstalled,
     ): UpdateCheckResult =
         // The Store updates its own installs; installing a release MSI over one would leave two copies.
-        if (storeInstall) UpdateCheckResult.UpToDate else withContext(Dispatchers.IO) {
+        if (storeInstall) {
+            UpdateCheckResult.UpToDate
+        } else {
+            withContext(Dispatchers.IO) {
             val body = fetchReleasesFrom(apiUrl) ?: return@withContext UpdateCheckResult.UpToDate
             selectUpdate(body, includePrereleases, identity.appVersion)
+        }
         }
 
     internal fun fetchReleasesFrom(apiUrl: String): String? {

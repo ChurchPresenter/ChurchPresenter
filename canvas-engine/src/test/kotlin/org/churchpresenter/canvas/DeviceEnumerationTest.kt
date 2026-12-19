@@ -53,8 +53,11 @@ class DeviceEnumerationTest {
         // Exit code 1 on purpose: `-i dummy` always exits non-zero, and the listing is read off
         // stderr regardless — the code must go on ignoring the exit code.
         val runner = FakeCommandRunner { command ->
-            if (command.isFfmpeg()) CommandResult(1, "[dshow @ 0x1] \"Integrated Webcam\" (video)")
-            else null
+            if (command.isFfmpeg()) {
+                CommandResult(1, "[dshow @ 0x1] \"Integrated Webcam\" (video)")
+            } else {
+                null
+            }
         }
 
         val devices = cameraDevicesFor("windows 11", runner::run)
@@ -158,8 +161,11 @@ class DeviceEnumerationTest {
     @Test
     fun `a mac listing only system_profiler produced is attributed to the fallback`() {
         val runner = FakeCommandRunner { command ->
-            if (command.first() == "system_profiler") CommandResult(0, "    FaceTime HD Camera:\n")
-            else CommandResult(-1, "")
+            if (command.first() == "system_profiler") {
+                CommandResult(0, "    FaceTime HD Camera:\n")
+            } else {
+                CommandResult(-1, "")
+            }
         }
 
         assertEquals(
@@ -269,8 +275,11 @@ class DeviceEnumerationTest {
     @Test
     fun `v4l2 falls back to v4l2-ctl when ffmpeg reports no sizes`() {
         val runner = FakeCommandRunner { command ->
-            if (command.isFfmpeg()) CommandResult(0, "no formats here")
-            else CommandResult(0, "Size: Discrete 640x480\n  Interval: 0.033s (30.000 fps)")
+            if (command.isFfmpeg()) {
+                CommandResult(0, "no formats here")
+            } else {
+                CommandResult(0, "Size: Discrete 640x480\n  Interval: 0.033s (30.000 fps)")
+            }
         }
 
         val formats = v4l2FormatsFrom("/dev/video0", runner::run)
@@ -380,8 +389,11 @@ class DeviceEnumerationTest {
     @Test
     fun `wmctrl is consulted only when xprop lists no windows at all`() {
         val runner = FakeCommandRunner { command ->
-            if (command.contains("-root")) CommandResult(0, "no windows here")
-            else CommandResult(0, "0x02400003  0 host Mozilla Firefox")
+            if (command.contains("-root")) {
+                CommandResult(0, "no windows here")
+            } else {
+                CommandResult(0, "0x02400003  0 host Mozilla Firefox")
+            }
         }
 
         val windows = linuxWindowsFrom(runner::run)
@@ -408,8 +420,11 @@ class DeviceEnumerationTest {
         // An absent tool comes back non-zero, and the shell's own "command not found" on stdout
         // would otherwise be split into columns and offered as a window.
         val runner = FakeCommandRunner { command ->
-            if (command.first() == "wmctrl") CommandResult(127, "wmctrl: command not found")
-            else CommandResult(0, "")
+            if (command.first() == "wmctrl") {
+                CommandResult(127, "wmctrl: command not found")
+            } else {
+                CommandResult(0, "")
+            }
         }
 
         assertEquals(emptyList(), linuxWindowsFrom(runner::run))

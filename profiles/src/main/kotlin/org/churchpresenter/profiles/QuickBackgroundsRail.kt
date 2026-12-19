@@ -280,8 +280,11 @@ private fun QuickBackgroundStripTile(
                 style = AppTheme.typography.captionSmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                color = if (open) AppTheme.colors.onSurface
-                        else AppTheme.colors.onSurfaceVariant
+                color = if (open) {
+                    AppTheme.colors.onSurface
+                } else {
+                    AppTheme.colors.onSurfaceVariant
+                }
             )
         }
         if (open) {

@@ -123,7 +123,9 @@ object SngToSongConverter {
                 if (section != null) {
                     val key = "${section.type}|${section.name}".lowercase()
                     if (seen.add(key)) section else null
-                } else null
+                } else {
+                    null
+                }
             }
         } else {
             song.sections

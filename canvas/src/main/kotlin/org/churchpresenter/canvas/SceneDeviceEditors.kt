@@ -142,8 +142,11 @@ internal fun NdiProperties(
     val names = ndiSourceChoices(discovered, source.sourceName)
     if (names.isEmpty()) {
         Text(
-            text = if (looked) stringResource(Res.string.canvas_ndi_none_found)
-                   else stringResource(Res.string.canvas_ndi_searching),
+            text = if (looked) {
+                stringResource(Res.string.canvas_ndi_none_found)
+            } else {
+                stringResource(Res.string.canvas_ndi_searching)
+            },
             color = AppTheme.colors.onSurfaceVariant,
             fontSize = AppTheme.typography.caption.fontSize,
             modifier = Modifier.padding(vertical = 4.dp)

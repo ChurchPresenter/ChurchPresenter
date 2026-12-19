@@ -68,10 +68,11 @@ fun TabSection(
                     textStyle = AppTheme.typography.subtitle.copy(
                         fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
                     ),
-                    color = if (selected)
+                    color = if (selected) {
                         AppTheme.colors.onSurface
-                    else
-                        AppTheme.colors.onSurface.copy(alpha = 0.52f),
+                    } else {
+                        AppTheme.colors.onSurface.copy(alpha = 0.52f)
+                    },
                 )
             }
         }

@@ -110,8 +110,11 @@ internal fun OmtProperties(
     val names = omtSourceChoices(discovered, source.sourceAddress)
     if (names.isEmpty()) {
         Text(
-            text = if (looked && !looking) stringResource(Res.string.canvas_omt_none_found)
-                   else stringResource(Res.string.canvas_omt_searching),
+            text = if (looked && !looking) {
+                stringResource(Res.string.canvas_omt_none_found)
+            } else {
+                stringResource(Res.string.canvas_omt_searching)
+            },
             color = AppTheme.colors.onSurfaceVariant,
             fontSize = AppTheme.typography.caption.fontSize,
             modifier = Modifier.padding(vertical = 4.dp)

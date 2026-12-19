@@ -258,10 +258,14 @@ fun bibleTab(
                     storageDirectory = dir.absolutePath,
                     primaryBible = "test.spb",
                     secondaryBible = if (secondContent != null) SECOND_MODULE else "",
-                    translations = if (secondContent == null) emptyList() else listOf(
+                    translations = if (secondContent == null) {
+                        emptyList()
+                    } else {
+                        listOf(
                         BibleTranslationSettings(fileName = "test.spb"),
                         BibleTranslationSettings(fileName = SECOND_MODULE),
-                    ),
+                    )
+                    },
                 )
             )
         )
@@ -286,7 +290,8 @@ fun bibleTab(
                     ThemedForTest(themeMode) {
                         Box(modifier = width?.let { Modifier.width(it) } ?: Modifier) {
                         key(tabVisit.value) {
-                        if (tabShown.value) BibleTab(
+                        if (tabShown.value) {
+                            BibleTab(
                             viewModel = vm,
                             appSettings = appSettings,
                             onOpenBibleSettings = onOpenBibleSettings,
@@ -330,6 +335,7 @@ fun bibleTab(
                             isPresenting = isPresenting,
                             showBibleList = showBibleList,
                         )
+                        }
                         }
                         }
                     }
@@ -412,8 +418,11 @@ fun ComposeUiTest.hasActionButton(label: String): Boolean =
 
 @Composable
 private fun ThemedForTest(themeMode: ThemeMode?, content: @Composable () -> Unit) {
-    if (themeMode == null) MaterialTheme(content = content)
-    else ChurchPresenterTheme(themeMode = themeMode, content = content)
+    if (themeMode == null) {
+        MaterialTheme(content = content)
+    } else {
+        ChurchPresenterTheme(themeMode = themeMode, content = content)
+    }
 }
 
 /** What the app composes beside the tab: a settings change from outside it, and the follower of the stack. */

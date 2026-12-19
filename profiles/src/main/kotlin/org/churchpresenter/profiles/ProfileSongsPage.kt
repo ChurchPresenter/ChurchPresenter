@@ -165,9 +165,7 @@ private fun SongTextGroup(
                 targets = if (perLanguage) {
                     listOf(RowOption<SongStyleLanguage?>(null, allLabel, SONG_ALL_LANGUAGES_TAG)) +
                         offered.map { RowOption<SongStyleLanguage?>(it, it.nameLabel(song), songLanguageTag(it)) }
-                } else {
-                    emptyList()
-                },
+                } else { emptyList() },
                 target = editingLanguage,
                 onTarget = targets.language.onChange,
                 elements = elements.map {
@@ -195,12 +193,14 @@ private fun SongTextGroup(
                 look = style.toLook(styleElement).let { if (ownFit || boxed) it.copy(autoFit = null) else it },
                 onChange = { look -> edit.write(style.withLook(look)) },
                 extraAdvanced = {
-                    if (!boxed) SongMoveRow(
+                    if (!boxed) {
+                        SongMoveRow(
                         song = song,
                         key = songShiftKey(styleElement, lowerThird, editingLanguage?.translation, titleSlideView),
                         language = editingLanguage != null,
                         updateSong = updateSong,
                     )
+                    }
                 },
                 fonts = rememberSystemFonts(),
                 paths = lookPaths,
@@ -211,9 +211,7 @@ private fun SongTextGroup(
                             onEachSlideChange = { v -> updateSong { it.withAutoFitEachSlide(lowerThird, v) } },
                         )
                     }
-                } else {
-                    null
-                },
+                } else { null },
                 leading = {
                     if (styleElement == SongStyleElement.SECTION_LABEL) {
                         SectionLabelSwitch(song.layoutExtras.sectionLabel.enabled, updateSong)

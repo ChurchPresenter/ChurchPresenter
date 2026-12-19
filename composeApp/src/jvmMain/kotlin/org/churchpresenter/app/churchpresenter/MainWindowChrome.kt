@@ -419,53 +419,53 @@ private fun MainWindowScope.instanceLinkBridge(
         },
         sendAddToSchedule = if (canPushToSchedule(appSettings.instanceLink)) {
             { item, index -> instanceLinkViewModel.sendAddToSchedule(item, index) }
-        } else null,
+        } else { null },
         sendRemoveFromSchedule = if (canPushToSchedule(appSettings.instanceLink)) {
             { id -> instanceLinkViewModel.sendRemoveFromSchedule(id) }
-        } else null,
+        } else { null },
         role = appSettings.instanceLink.role,
         sendProject = if (instanceLinkIsControllerConnected) {
             // A row cued on Preview is projected on the primary when it is taken, not before.
             { item ->
                 presenterManager.previewBus.onAir(cuedModeOf(item)) { instanceLinkViewModel.sendProject(item) }
             }
-        } else null,
+        } else { null },
         sendVerse = if (instanceLinkIsControllerConnected) {
             { bookName, chapter, verseNumber, verseText, verseRange ->
                 instanceLinkViewModel.sendSelectBibleVerse(bookName, chapter, verseNumber, verseText, verseRange)
             }
-        } else null,
+        } else { null },
         sendSongSection = if (instanceLinkIsControllerConnected) {
             { number, section, lineIndex ->
                 instanceLinkViewModel.sendSelectSongSection(number, section, lineIndex)
             }
-        } else null,
+        } else { null },
         sendClear = if (instanceLinkIsControllerConnected) {
             { instanceLinkViewModel.sendClear() }
-        } else null,
+        } else { null },
         sendBibleHold = if (instanceLinkIsControllerConnected) {
             { hold -> instanceLinkViewModel.sendBibleHold(hold) }
-        } else null,
+        } else { null },
         sendNextPicture = if (instanceLinkIsControllerConnected) {
             { instanceLinkViewModel.sendNextPicture() }
-        } else null,
+        } else { null },
         sendPreviousPicture = if (instanceLinkIsControllerConnected) {
             { instanceLinkViewModel.sendPreviousPicture() }
-        } else null,
+        } else { null },
         sendNextSlide = if (instanceLinkIsControllerConnected) {
             { instanceLinkViewModel.sendNextSlide() }
-        } else null,
+        } else { null },
         sendPreviousSlide = if (instanceLinkIsControllerConnected) {
             { instanceLinkViewModel.sendPreviousSlide() }
-        } else null,
+        } else { null },
         fetchPictureImageBytes = if (instanceLinkUsesRemoteContent) {
             { folderId, index ->
                 instanceLinkViewModel.fetchPictureImageBytes(folderId, index)
             }
-        } else null,
+        } else { null },
         fetchPresentationSlideBytes = if (instanceLinkUsesRemoteContent) {
             { id, index -> instanceLinkViewModel.fetchPresentationSlideBytes(id, index) }
-        } else null,
+        } else { null },
         mediaStreamUrl = remoteMediaStreamUrl(appSettings.instanceLink, instanceLinkUsesRemoteContent),
     )
 }
@@ -478,7 +478,7 @@ private fun remoteMediaStreamUrl(link: InstanceLinkSettings, usesRemoteContent: 
                 link.primaryHost, link.primaryPort, link.apiKey, itemId,
             )
         }
-    } else null
+    } else { null }
 
 @Composable
 private fun MainWindowScope.webAccessState(): WebAccessState = with(root) {

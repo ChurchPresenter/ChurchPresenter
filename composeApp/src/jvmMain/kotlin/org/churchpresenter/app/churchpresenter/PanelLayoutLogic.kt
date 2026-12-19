@@ -10,24 +10,39 @@ import org.churchpresenter.settings.AppSettings
  */
 
 internal fun computePanelCapPx(availablePx: Float, otherPanelPx: Float, reservePx: Float, absMaxPx: Float): Float =
-    if (availablePx <= 0f) Float.MAX_VALUE
-    else (availablePx - otherPanelPx - reservePx).coerceIn(0f, absMaxPx)
+    if (availablePx <= 0f) {
+        Float.MAX_VALUE
+    } else {
+        (availablePx - otherPanelPx - reservePx).coerceIn(0f, absMaxPx)
+    }
 
 internal fun withScheduleWidth(settings: AppSettings, isMaximized: Boolean, widthDp: Int): AppSettings =
-    if (isMaximized) settings.copy(maximizedLayout = settings.maximizedLayout.copy(schedulePanelWidthDp = widthDp))
-    else settings.copy(windowedLayout = settings.windowedLayout.copy(schedulePanelWidthDp = widthDp))
+    if (isMaximized) {
+        settings.copy(maximizedLayout = settings.maximizedLayout.copy(schedulePanelWidthDp = widthDp))
+    } else {
+        settings.copy(windowedLayout = settings.windowedLayout.copy(schedulePanelWidthDp = widthDp))
+    }
 
 internal fun withPreviewWidth(settings: AppSettings, isMaximized: Boolean, widthDp: Int): AppSettings =
-    if (isMaximized) settings.copy(maximizedLayout = settings.maximizedLayout.copy(previewPanelWidthDp = widthDp))
-    else settings.copy(windowedLayout = settings.windowedLayout.copy(previewPanelWidthDp = widthDp))
+    if (isMaximized) {
+        settings.copy(maximizedLayout = settings.maximizedLayout.copy(previewPanelWidthDp = widthDp))
+    } else {
+        settings.copy(windowedLayout = settings.windowedLayout.copy(previewPanelWidthDp = widthDp))
+    }
 
 internal fun withSchedulePanelCollapsed(settings: AppSettings, isMaximized: Boolean, collapsed: Boolean): AppSettings =
-    if (isMaximized) settings.copy(maximizedLayout = settings.maximizedLayout.copy(schedulePanelCollapsed = collapsed))
-    else settings.copy(windowedLayout = settings.windowedLayout.copy(schedulePanelCollapsed = collapsed))
+    if (isMaximized) {
+        settings.copy(maximizedLayout = settings.maximizedLayout.copy(schedulePanelCollapsed = collapsed))
+    } else {
+        settings.copy(windowedLayout = settings.windowedLayout.copy(schedulePanelCollapsed = collapsed))
+    }
 
 internal fun withPreviewPanelCollapsed(settings: AppSettings, isMaximized: Boolean, collapsed: Boolean): AppSettings =
-    if (isMaximized) settings.copy(maximizedLayout = settings.maximizedLayout.copy(previewPanelCollapsed = collapsed))
-    else settings.copy(windowedLayout = settings.windowedLayout.copy(previewPanelCollapsed = collapsed))
+    if (isMaximized) {
+        settings.copy(maximizedLayout = settings.maximizedLayout.copy(previewPanelCollapsed = collapsed))
+    } else {
+        settings.copy(windowedLayout = settings.windowedLayout.copy(previewPanelCollapsed = collapsed))
+    }
 
 /**
  * The width a collapsible side panel actually renders at, in pixels.

@@ -187,8 +187,11 @@ class BibleSettingsTabTest {
         val before = harness.current.bibleSettings
 
         val after = toggle(Box.SPLIT_BROWSE, harness)
-        if (after.splitBrowseMode) onAllNodes(isToggleable())[Box.SPLIT_BROWSE].assertIsOn()
-        else onAllNodes(isToggleable())[Box.SPLIT_BROWSE].assertIsOff()
+        if (after.splitBrowseMode) {
+            onAllNodes(isToggleable())[Box.SPLIT_BROWSE].assertIsOn()
+        } else {
+            onAllNodes(isToggleable())[Box.SPLIT_BROWSE].assertIsOff()
+        }
 
         assertEquals(true, after.splitBrowseMode, "split browse starts off and turns on")
         assertEquals(before.copy(splitBrowseMode = true), after)
@@ -200,8 +203,11 @@ class BibleSettingsTabTest {
         val before = harness.current.bibleSettings
 
         val after = toggle(Box.CROSS_REFERENCES, harness)
-        if (after.crossReferencesEnabled) onAllNodes(isToggleable())[Box.CROSS_REFERENCES].assertIsOn()
-        else onAllNodes(isToggleable())[Box.CROSS_REFERENCES].assertIsOff()
+        if (after.crossReferencesEnabled) {
+            onAllNodes(isToggleable())[Box.CROSS_REFERENCES].assertIsOn()
+        } else {
+            onAllNodes(isToggleable())[Box.CROSS_REFERENCES].assertIsOff()
+        }
 
         assertEquals(false, after.crossReferencesEnabled, "cross references start on and turn off")
         assertEquals(before.copy(crossReferencesEnabled = false), after)

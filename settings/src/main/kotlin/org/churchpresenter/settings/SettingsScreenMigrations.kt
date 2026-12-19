@@ -165,10 +165,14 @@ internal fun migrateStageMonitorChords(raw: String): String {
         return buildJsonArray {
             for (element in outputs) {
                 val obj = element.jsonObject
-                if ("showChords" in obj) add(element) else add(buildJsonObject {
+                if ("showChords" in obj) {
+                    add(element)
+                } else {
+                    add(buildJsonObject {
                     obj.forEach { (k, v) -> put(k, v) }
                     put("showChords", JsonPrimitive(false))
                 })
+                }
             }
         }
     }

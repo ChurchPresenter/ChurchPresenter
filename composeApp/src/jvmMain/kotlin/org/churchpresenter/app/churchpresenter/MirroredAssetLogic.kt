@@ -46,13 +46,17 @@ internal fun withMirroredBackgrounds(
  * the full-screen picture and the lower-third band are chosen in the same panel and can differ.
  */
 internal fun withQuickBackground(settings: AppSettings, picked: QuickBackground?): AppSettings =
-    if (picked == null) settings else settings.copy(
+    if (picked == null) {
+        settings
+    } else {
+        settings.copy(
         backgroundSettings = settings.backgroundSettings.copy(
             quickBackground = picked.background,
             // An inheriting half is no override at all: the band stays whatever the output says.
             quickLowerThirdBackground = picked.lowerThirdBackground.takeIf { it.isCustom },
         ),
     )
+    }
 
 /**
  * Whether the mirrored picture cache has to be emptied.
