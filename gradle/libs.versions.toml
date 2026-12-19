@@ -1,16 +1,16 @@
 [versions]
 cyclonedx = "3.6.1"
 # Not a dependency of the app: the floor for the Jackson the CycloneDX plugin loads (see composeApp).
-jackson-core = "2.23.0"
+jackson-core = "2.23.1"
 jna = "5.19.1"
 javafx = "21.0.12"
 vlcj = "4.8.3"
 androidx-lifecycle = "2.11.0"
-sentry = "8.68.0"
+sentry = "8.69.0"
 sentryPlugin = "6.29.0"
 logback = "1.6.8"
 composeHotReload = "1.3.0"
-roborazzi = "1.81.0"
+roborazzi = "1.82.0"
 detekt = "1.23.8"
 composeMultiplatform = "1.13.0"
 junit = "4.13.2"
@@ -33,7 +33,7 @@ ktor = "3.6.2"
 # release fixes it (.github/dependabot.yml skips 3.6.4).
 jmdns = "3.6.5"
 bouncycastle = "1.87"
-apache-poi = "5.5.1"
+apache-poi = "6.0.1"
 pdfbox = "2.0.37"
 aircompressor = "2.0.3"
 junitJupiter = "6.1.3"
@@ -58,7 +58,7 @@ detekt-api = { module = "io.gitlab.arturbosch.detekt:detekt-api", version.ref = 
 detekt-test = { module = "io.gitlab.arturbosch.detekt:detekt-test", version.ref = "detekt" }
 # The JSON reader BibleEngineClient parses the engine's messages with -- and, through the root build's
 # security floor, the one socket.io-client parses with too.
-org-json = { module = "org.json:json", version = "20260814" }
+org-json = { module = "org.json:json", version = "20261213" }
 # Security floors, not dependencies: what cp.base lifts each to when something older asks for it.
 log4j-api = { module = "org.apache.logging.log4j:log4j-api", version = "2.26.1" }
 commons-lang3 = { module = "org.apache.commons:commons-lang3", version = "3.22.0" }

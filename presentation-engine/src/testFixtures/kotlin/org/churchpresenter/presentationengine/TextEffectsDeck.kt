@@ -46,7 +46,7 @@ fun effectLinesPptx(file: File, lines: List<EffectLine>, fontFamily: String = "C
         lines.forEachIndexed { index, line ->
             val box = slide.createTextBox()
             box.anchor = Rectangle(40, 20 + index * 92, 640, 80)
-            box.clearText()
+            box.removeAllParagraphs()
             val run = box.addNewTextParagraph().addNewTextRun()
             run.setText(line.text)
             run.fontSize = 48.0
