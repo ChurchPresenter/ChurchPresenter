@@ -10,10 +10,10 @@ import org.churchpresenter.calendar.generated.resources.calendar_cue_action_scen
 import org.churchpresenter.calendar.generated.resources.calendar_cue_badge_go_live
 import org.churchpresenter.calendar.generated.resources.calendar_cue_badge_timer
 import org.churchpresenter.calendar.generated.resources.calendar_cue_item_missing
-import org.churchpresenter.core.models.schedule.CueAction
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.calendar.model.clockText
 import org.churchpresenter.calendar.model.cueFireTime
+import org.churchpresenter.core.models.schedule.CueAction
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.jetbrains.compose.resources.stringResource
 
 /** The words for a cue, shared by the pane, the settings tab and the sheet so they cannot drift. */

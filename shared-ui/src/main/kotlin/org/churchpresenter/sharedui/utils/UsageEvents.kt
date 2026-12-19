@@ -2,10 +2,10 @@ package org.churchpresenter.sharedui.utils
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import org.churchpresenter.core.models.io.writeTextAtomically
 import java.io.File
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
-import org.churchpresenter.core.models.io.writeTextAtomically
 
 /**
  * Something an operator actually did during a service, as opposed to something they configured.

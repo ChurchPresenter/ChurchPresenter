@@ -1,11 +1,11 @@
 package org.churchpresenter.app.churchpresenter.screenshot
 
+import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlin.test.fail
-import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
 
 /**
  * The two rules that decide whether a screenshot is compared in CI at all.

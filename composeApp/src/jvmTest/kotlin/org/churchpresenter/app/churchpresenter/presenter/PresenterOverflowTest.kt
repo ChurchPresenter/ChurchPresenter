@@ -2,8 +2,6 @@
 
 package org.churchpresenter.app.churchpresenter.presenter
 
-import org.churchpresenter.presenter.BiblePresenter
-import org.churchpresenter.presenter.SongPresenter
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
@@ -15,13 +13,15 @@ import org.churchpresenter.app.churchpresenter.horizontalOverflow
 import org.churchpresenter.app.churchpresenter.verticalOverflow
 import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.presenter.BiblePresenter
+import org.churchpresenter.presenter.SongPresenter
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.utils.Constants
-import kotlin.test.Test
-import kotlin.test.assertTrue
 import org.churchpresenter.sharedui.presenter.MIN_PRESENTER_SCALE
 import org.churchpresenter.sharedui.presenter.presenterScale
+import kotlin.test.Test
+import kotlin.test.assertTrue
 
 /**
  * "Nothing on the audience screen may be drawn outside the box it was given" -- checked directly

@@ -1,6 +1,5 @@
 package org.churchpresenter.dialogs
 
-import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -20,16 +19,12 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -42,11 +37,22 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.core.models.shortcuts.KeyChord
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.icons.generated.resources.ic_undo
 import org.churchpresenter.icons.generated.resources.ic_warning
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.keyCaps
+import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.shortcut_capture_conflict
 import org.churchpresenter.strings.generated.resources.shortcut_capture_title
 import org.churchpresenter.strings.generated.resources.shortcut_rebind_hint
@@ -54,17 +60,11 @@ import org.churchpresenter.strings.generated.resources.shortcut_recording_stop
 import org.churchpresenter.strings.generated.resources.shortcut_settings_clear
 import org.churchpresenter.strings.generated.resources.shortcut_settings_reset
 import org.churchpresenter.strings.generated.resources.shortcut_unbound
-import org.churchpresenter.core.models.shortcuts.KeyChord
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.sharedui.utils.keyCaps
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** Chords of a multi-key binding are drawn as two cap groups separated by this. */
 private const val CAP_GROUP_SEPARATOR = "/"

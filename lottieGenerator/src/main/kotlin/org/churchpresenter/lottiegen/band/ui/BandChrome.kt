@@ -1,11 +1,5 @@
 package org.churchpresenter.lottiegen.band.ui
 
-import kotlin.math.roundToInt
-import org.churchpresenter.lottiegen.ui.components.colorHex
-import org.churchpresenter.lottiegen.ui.components.hexColor
-import org.churchpresenter.lottiegen.ui.components.colorFieldLabels
-import org.churchpresenter.hosanna.composables.field.ColorField
-import org.churchpresenter.hosanna.composables.selection.Checkbox
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,8 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -30,9 +22,17 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.field.ColorField
+import org.churchpresenter.hosanna.composables.selection.Checkbox
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.lottiegen.ui.components.LottieSlider
+import org.churchpresenter.lottiegen.ui.components.colorFieldLabels
+import org.churchpresenter.lottiegen.ui.components.colorHex
+import org.churchpresenter.lottiegen.ui.components.hexColor
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
+import kotlin.math.roundToInt
 
 /*
  * The band generator's own chrome: the small pieces every section is built from, drawn to the

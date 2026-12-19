@@ -1,17 +1,27 @@
 package org.churchpresenter.announcements
 
-import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.sharedui.utils.FallbackOutputSize
-import org.churchpresenter.sharedui.utils.PreviewOutput
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.core.models.schedule.formatTimer
+import org.churchpresenter.settings.AnnouncementsSettings
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.WindowLayoutSettings
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.FallbackOutputSize
+import org.churchpresenter.sharedui.utils.PreviewOutput
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.anim_slide_from_bottom
 import org.churchpresenter.strings.generated.resources.anim_slide_from_left
@@ -26,26 +36,16 @@ import org.churchpresenter.strings.generated.resources.center
 import org.churchpresenter.strings.generated.resources.center_left
 import org.churchpresenter.strings.generated.resources.center_right
 import org.churchpresenter.strings.generated.resources.timer_expired
+import org.churchpresenter.strings.generated.resources.timer_hours
 import org.churchpresenter.strings.generated.resources.timer_minutes
 import org.churchpresenter.strings.generated.resources.timer_pause
 import org.churchpresenter.strings.generated.resources.timer_reset
-import org.churchpresenter.strings.generated.resources.timer_hours
 import org.churchpresenter.strings.generated.resources.timer_seconds
 import org.churchpresenter.strings.generated.resources.timer_start
 import org.churchpresenter.strings.generated.resources.top_center
 import org.churchpresenter.strings.generated.resources.top_left
 import org.churchpresenter.strings.generated.resources.top_right
-import org.churchpresenter.settings.AnnouncementsSettings
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
-import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.Stable
-import androidx.compose.runtime.State
-import androidx.compose.ui.unit.Density
-import org.churchpresenter.settings.WindowLayoutSettings
-import org.churchpresenter.core.models.schedule.formatTimer
 
 /**
  * Everything the Announcements tab's pieces read, for one composition: its parameters, its

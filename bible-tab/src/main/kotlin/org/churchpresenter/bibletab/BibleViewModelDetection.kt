@@ -1,9 +1,9 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.sharedui.utils.UsageEvent
 import kotlinx.coroutines.flow.first
 import org.churchpresenter.bible.Bible
 import org.churchpresenter.sharedui.utils.TrainingDataLogger
+import org.churchpresenter.sharedui.utils.UsageEvent
 
 /**
  * Speech-driven detection: engine events in, detected references out, and the training-log

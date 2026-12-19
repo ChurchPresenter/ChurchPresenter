@@ -1,5 +1,6 @@
 package org.churchpresenter.core.models
 
+import org.churchpresenter.core.models.scene.SceneSource
 import java.io.File
 import java.util.zip.ZipFile
 import kotlin.reflect.KClass
@@ -15,7 +16,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 import kotlin.test.fail
-import org.churchpresenter.core.models.scene.SceneSource
 
 /**
  * Every model in this module, checked for the properties a data class is relied on to have.

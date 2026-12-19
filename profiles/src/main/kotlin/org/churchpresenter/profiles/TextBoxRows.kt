@@ -4,9 +4,15 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.settings.TextBox
+import org.churchpresenter.settings.TextBoxOptions
+import org.churchpresenter.settings.TextBoxOverflow
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bottom
 import org.churchpresenter.strings.generated.resources.middle
+import org.churchpresenter.strings.generated.resources.output_profile_shape_height
+import org.churchpresenter.strings.generated.resources.output_profile_shape_width
 import org.churchpresenter.strings.generated.resources.percent_suffix
 import org.churchpresenter.strings.generated.resources.profile_box
 import org.churchpresenter.strings.generated.resources.profile_box_area
@@ -14,7 +20,6 @@ import org.churchpresenter.strings.generated.resources.profile_box_area_margins
 import org.churchpresenter.strings.generated.resources.profile_box_area_screen
 import org.churchpresenter.strings.generated.resources.profile_box_band
 import org.churchpresenter.strings.generated.resources.profile_box_band_band
-import org.churchpresenter.strings.generated.resources.output_profile_shape_height
 import org.churchpresenter.strings.generated.resources.profile_box_keep_clear
 import org.churchpresenter.strings.generated.resources.profile_box_keep_clear_sub
 import org.churchpresenter.strings.generated.resources.profile_box_languages
@@ -31,14 +36,9 @@ import org.churchpresenter.strings.generated.resources.profile_box_size_up_to
 import org.churchpresenter.strings.generated.resources.profile_box_snap
 import org.churchpresenter.strings.generated.resources.profile_box_sub
 import org.churchpresenter.strings.generated.resources.profile_box_vertical
-import org.churchpresenter.strings.generated.resources.output_profile_shape_width
 import org.churchpresenter.strings.generated.resources.profile_box_x
 import org.churchpresenter.strings.generated.resources.profile_box_y
 import org.churchpresenter.strings.generated.resources.top
-import org.churchpresenter.settings.TextBox
-import org.churchpresenter.settings.TextBoxOptions
-import org.churchpresenter.settings.TextBoxOverflow
-import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 

@@ -3,11 +3,11 @@ package org.churchpresenter.canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import java.io.File
 import org.churchpresenter.diagnostics.Log
-import org.churchpresenter.sharedui.utils.FfmpegBinary
 import org.churchpresenter.sharedui.utils.CommandRunner
+import org.churchpresenter.sharedui.utils.FfmpegBinary
 import org.churchpresenter.sharedui.utils.readCommandOutput
+import java.io.File
 
 /**
  * One camera or capture device this machine can open.

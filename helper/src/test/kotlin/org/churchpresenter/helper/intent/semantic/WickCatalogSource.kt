@@ -1,7 +1,7 @@
 package org.churchpresenter.helper.intent.semantic
 
-import org.churchpresenter.helper.intent.ResolveContext
 import org.churchpresenter.helper.intent.Resolution
+import org.churchpresenter.helper.intent.ResolveContext
 import org.churchpresenter.helper.intent.RuleIntentResolver
 import org.churchpresenter.helper.suggest.SuggestedRequest
 import org.churchpresenter.sharedui.guide.SettingsPage

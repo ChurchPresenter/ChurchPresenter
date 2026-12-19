@@ -1,6 +1,5 @@
 package org.churchpresenter.signage.tab
 
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,13 +8,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.CloudOff
-import org.churchpresenter.hosanna.composables.surface.LocalContentColor
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -26,26 +24,24 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.layout.widthIn
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import org.churchpresenter.strings.generated.resources.signage_no_screens
-import org.churchpresenter.strings.generated.resources.signage_server_off_title
-import org.churchpresenter.strings.generated.resources.signage_summary
-import org.churchpresenter.strings.generated.resources.tab_signage
-import java.io.IOException
-import java.nio.file.Path
-import java.time.Clock
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.LocalContentColor
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.sharedui.utils.UrlOpener
 import org.churchpresenter.signage.core.Features
@@ -59,15 +55,19 @@ import org.churchpresenter.signage.smugmug.SmugMugSite
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.signage_default_name
 import org.churchpresenter.strings.generated.resources.signage_message_button
+import org.churchpresenter.strings.generated.resources.signage_no_screens
 import org.churchpresenter.strings.generated.resources.signage_no_screens_hint
 import org.churchpresenter.strings.generated.resources.signage_screens
 import org.churchpresenter.strings.generated.resources.signage_server_off
+import org.churchpresenter.strings.generated.resources.signage_server_off_title
+import org.churchpresenter.strings.generated.resources.signage_summary
 import org.churchpresenter.strings.generated.resources.signage_turn_on_server
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.strings.generated.resources.tab_signage
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
+import java.io.IOException
+import java.nio.file.Path
+import java.time.Clock
 
 /**
  * The Signage tab: the lobby screens this ChurchPresenter owns, the ones asking to

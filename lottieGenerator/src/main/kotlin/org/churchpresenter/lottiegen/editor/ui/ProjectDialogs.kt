@@ -1,15 +1,12 @@
 package org.churchpresenter.lottiegen.editor.ui
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
-import org.churchpresenter.lottiegen.ui.EditorStrings
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,7 +14,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.editor.BuildRegistrar
 import org.churchpresenter.lottiegen.editor.EditorState
 import org.churchpresenter.lottiegen.editor.EditorViewModel
@@ -25,16 +31,10 @@ import org.churchpresenter.lottiegen.editor.ExportIssue
 import org.churchpresenter.lottiegen.editor.RegisterResult
 import org.churchpresenter.lottiegen.model.StyleCatalog
 import org.churchpresenter.lottiegen.persistence.StyleSpecStorage
+import org.churchpresenter.lottiegen.ui.EditorStrings
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
 import org.churchpresenter.lottiegen.ui.components.LottieTextField
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import androidx.compose.foundation.layout.Arrangement
 import org.churchpresenter.theme.AppTheme
 
 /**

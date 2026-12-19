@@ -6,8 +6,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import org.churchpresenter.diagnostics.Log
-import org.churchpresenter.sharedui.utils.FfmpegBinary
 import org.churchpresenter.sharedui.utils.CommandRunner
+import org.churchpresenter.sharedui.utils.FfmpegBinary
 import org.churchpresenter.sharedui.utils.readCommandOutput
 
 data class CameraFormat(

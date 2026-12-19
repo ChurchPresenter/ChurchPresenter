@@ -120,7 +120,7 @@ formatting:
   Wrapping:
     active: false
   ImportOrdering:
-    active: false
+    active: true
   MultiLineIfElse:
     active: true
   NoMultipleSpaces:

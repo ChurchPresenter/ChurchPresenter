@@ -14,6 +14,7 @@ import org.apache.pdfbox.pdmodel.PDPage
 import org.apache.pdfbox.pdmodel.PDPageContentStream
 import org.apache.pdfbox.pdmodel.font.PDType1Font
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.settings.utils.Constants
 import org.junit.AfterClass
 import org.junit.BeforeClass
 import java.io.File
@@ -22,7 +23,6 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.settings.utils.Constants
 
 /**
  * What the server does when a presentation lands in the schedule: load the deck, rasterise every

@@ -2,9 +2,7 @@
 
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import androidx.compose.runtime.mutableStateOf
-import org.churchpresenter.settings.AppSettings
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.assertIsFocused
@@ -16,6 +14,8 @@ import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.withKeyDown
 import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.Test
 import kotlin.test.assertEquals

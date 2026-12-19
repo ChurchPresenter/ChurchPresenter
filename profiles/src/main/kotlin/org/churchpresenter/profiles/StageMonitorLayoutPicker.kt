@@ -10,10 +10,17 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.settings.MetronomePosition
+import org.churchpresenter.settings.StageMonitorContentType
+import org.churchpresenter.settings.StageMonitorLayout
+import org.churchpresenter.settings.StageMonitorStyleZone
+import org.churchpresenter.settings.StageMonitorZone
+import org.churchpresenter.settings.toStyleZone
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible
 import org.churchpresenter.strings.generated.resources.content_announcements
@@ -22,6 +29,14 @@ import org.churchpresenter.strings.generated.resources.obs_mode_lower_third
 import org.churchpresenter.strings.generated.resources.pictures
 import org.churchpresenter.strings.generated.resources.presentation
 import org.churchpresenter.strings.generated.resources.songs
+import org.churchpresenter.strings.generated.resources.stage_monitor_layout_classic
+import org.churchpresenter.strings.generated.resources.stage_monitor_layout_left_right
+import org.churchpresenter.strings.generated.resources.stage_monitor_layout_quad
+import org.churchpresenter.strings.generated.resources.stage_monitor_layout_three_rows
+import org.churchpresenter.strings.generated.resources.stage_monitor_layout_top_bottom
+import org.churchpresenter.strings.generated.resources.stage_monitor_layout_top_four_below
+import org.churchpresenter.strings.generated.resources.stage_monitor_layout_top_three_below
+import org.churchpresenter.strings.generated.resources.stage_monitor_layout_top_two_below
 import org.churchpresenter.strings.generated.resources.stage_monitor_position_center
 import org.churchpresenter.strings.generated.resources.stage_monitor_position_middle_left
 import org.churchpresenter.strings.generated.resources.stage_monitor_position_middle_right
@@ -33,6 +48,7 @@ import org.churchpresenter.strings.generated.resources.stage_monitor_zone_bottom
 import org.churchpresenter.strings.generated.resources.stage_monitor_zone_bottom_left
 import org.churchpresenter.strings.generated.resources.stage_monitor_zone_bottom_right
 import org.churchpresenter.strings.generated.resources.stage_monitor_zone_full_screen
+import org.churchpresenter.strings.generated.resources.stage_monitor_zone_n
 import org.churchpresenter.strings.generated.resources.stage_monitor_zone_none
 import org.churchpresenter.strings.generated.resources.stage_monitor_zone_top_left
 import org.churchpresenter.strings.generated.resources.stage_monitor_zone_top_right
@@ -41,24 +57,8 @@ import org.churchpresenter.strings.generated.resources.tab_dictionary
 import org.churchpresenter.strings.generated.resources.tab_qa
 import org.churchpresenter.strings.generated.resources.tab_stt
 import org.churchpresenter.strings.generated.resources.tab_web
-import org.churchpresenter.strings.generated.resources.stage_monitor_layout_classic
-import org.churchpresenter.strings.generated.resources.stage_monitor_layout_left_right
-import org.churchpresenter.strings.generated.resources.stage_monitor_layout_quad
-import org.churchpresenter.strings.generated.resources.stage_monitor_layout_three_rows
-import org.churchpresenter.strings.generated.resources.stage_monitor_layout_top_bottom
-import org.churchpresenter.strings.generated.resources.stage_monitor_layout_top_four_below
-import org.churchpresenter.strings.generated.resources.stage_monitor_layout_top_three_below
-import org.churchpresenter.strings.generated.resources.stage_monitor_layout_top_two_below
-import org.churchpresenter.strings.generated.resources.stage_monitor_zone_n
-import org.churchpresenter.settings.MetronomePosition
-import org.churchpresenter.settings.StageMonitorContentType
-import org.churchpresenter.settings.StageMonitorLayout
-import org.churchpresenter.settings.StageMonitorStyleZone
-import org.churchpresenter.settings.StageMonitorZone
-import org.churchpresenter.settings.toStyleZone
-import org.jetbrains.compose.resources.stringResource
-import androidx.compose.runtime.getValue
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 private const val BEZEL_ALPHA = 0.38f
 private const val CELL_ALPHA = 0.40f

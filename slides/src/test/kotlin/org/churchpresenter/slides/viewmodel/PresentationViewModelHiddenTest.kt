@@ -1,9 +1,9 @@
 package org.churchpresenter.slides.viewmodel
 
-import org.churchpresenter.slides.data.HiddenItemsStore
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.PresentationSettings
+import org.churchpresenter.slides.data.HiddenItemsStore
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest

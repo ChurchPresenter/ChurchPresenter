@@ -23,8 +23,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import org.churchpresenter.settings.Macro
-import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.showcontrol.Action
 import org.junit.AfterClass
 import org.junit.BeforeClass
 import kotlin.test.AfterTest

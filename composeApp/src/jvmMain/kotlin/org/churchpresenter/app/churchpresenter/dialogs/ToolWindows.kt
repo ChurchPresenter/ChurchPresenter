@@ -1,75 +1,75 @@
 package org.churchpresenter.app.churchpresenter.dialogs
 
-import org.churchpresenter.dialogs.ToolWindowFrame
-import org.churchpresenter.dialogs.ToolWindowSpec
-import org.churchpresenter.dialogs.appToolWindowFrame
-import org.churchpresenter.dialogs.songEditorBackgroundButton
-import androidx.compose.foundation.layout.height
-import org.churchpresenter.lottiegen.GuidedControl
-import org.churchpresenter.helper.ui.GuideSpotlightHost
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.ui.Modifier
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.songs.EditSongDialog
-import androidx.compose.ui.awt.SwingDialog
+import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import org.churchpresenter.sharedui.utils.usableScreenArea
-import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.awt.ComposeDialog
+import androidx.compose.ui.awt.SwingDialog
 import androidx.compose.ui.graphics.toAwtImage
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import org.churchpresenter.bibleeditor.ui.BibleEditorApp
+import org.churchpresenter.calendar.CalendarHost
+import org.churchpresenter.calendar.ui.CalendarApp
+import org.churchpresenter.converter.ui.ConverterTab
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.dialogs.ToolWindowFrame
+import org.churchpresenter.dialogs.ToolWindowSpec
+import org.churchpresenter.dialogs.appToolWindowFrame
+import org.churchpresenter.dialogs.songEditorBackgroundButton
+import org.churchpresenter.helper.ui.GuideSpotlightHost
+import org.churchpresenter.icons.generated.resources.ic_app_icon
+import org.churchpresenter.lottiegen.GuidedControl
+import org.churchpresenter.lottiegen.band.BandFontPicker
+import org.churchpresenter.lottiegen.editor.StyleEditorApp
+import org.churchpresenter.profiles.isMacOs
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.utils.AppDataDir
+import org.churchpresenter.sharedui.filechooser.OwnedFileDialog
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.language.LocalLanguage
+import org.churchpresenter.sharedui.utils.AppWindowRoot
+import org.churchpresenter.sharedui.utils.UsageEvent
+import org.churchpresenter.sharedui.utils.UsageEvents
+import org.churchpresenter.sharedui.utils.usableScreenArea
+import org.churchpresenter.songlibrary.ui.SongLibraryApp
+import org.churchpresenter.songs.EditSongDialog
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.bible_editor_window_title
+import org.churchpresenter.strings.generated.resources.calendar_choose_logo_title
+import org.churchpresenter.strings.generated.resources.calendar_export_title
+import org.churchpresenter.strings.generated.resources.converter_window_title
+import org.churchpresenter.strings.generated.resources.lottie_gen_window_title
+import org.churchpresenter.strings.generated.resources.open_calendar_manager
+import org.churchpresenter.strings.generated.resources.open_song_library
+import org.churchpresenter.strings.generated.resources.style_editor_window_title
+import org.churchpresenter.telemetry.converterEvent
+import org.churchpresenter.telemetry.songLibraryUsageEvent
+import org.churchpresenter.theme.ThemeMode
+import org.jetbrains.compose.resources.getString
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import java.awt.Dialog
 import java.awt.event.WindowAdapter
 import java.awt.event.WindowEvent
-import javax.swing.WindowConstants
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.calendar_choose_logo_title
-import org.churchpresenter.strings.generated.resources.calendar_export_title
-import org.churchpresenter.sharedui.filechooser.OwnedFileDialog
-import org.churchpresenter.profiles.isMacOs
-import org.jetbrains.compose.resources.getString
-import org.churchpresenter.strings.generated.resources.converter_window_title
-import org.churchpresenter.strings.generated.resources.bible_editor_window_title
-import org.churchpresenter.bibleeditor.ui.BibleEditorApp
-import org.churchpresenter.settings.utils.AppDataDir
-import org.churchpresenter.strings.generated.resources.open_calendar_manager
-import org.churchpresenter.strings.generated.resources.open_song_library
-import org.churchpresenter.strings.generated.resources.lottie_gen_window_title
-import org.churchpresenter.strings.generated.resources.style_editor_window_title
-import org.churchpresenter.sharedui.utils.AppWindowRoot
-import org.churchpresenter.sharedui.language.LocalLanguage
-import org.churchpresenter.theme.ThemeMode
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.icons.generated.resources.ic_app_icon
-import org.churchpresenter.calendar.CalendarHost
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.calendar.ui.CalendarApp
-import org.churchpresenter.songlibrary.ui.SongLibraryApp
-import org.churchpresenter.converter.ui.ConverterTab
-import org.churchpresenter.converter.ui.App as ConverterApp
-import org.churchpresenter.converter.ui.Strings as ConverterStrings
-import org.churchpresenter.lottiegen.App as LottieGenApp
-import org.churchpresenter.lottiegen.band.BandFontPicker
-import org.churchpresenter.lottiegen.editor.StyleEditorApp
-import java.awt.Window as AwtWindow
 import java.io.File
 import java.util.Locale
-import org.churchpresenter.sharedui.utils.UsageEvent
-import org.churchpresenter.sharedui.utils.UsageEvents
-import org.churchpresenter.telemetry.converterEvent
-import org.churchpresenter.telemetry.songLibraryUsageEvent
+import javax.swing.WindowConstants
+import java.awt.Window as AwtWindow
+import org.churchpresenter.converter.ui.App as ConverterApp
+import org.churchpresenter.converter.ui.Strings as ConverterStrings
+import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.lottiegen.App as LottieGenApp
 
 @Composable
 fun ConverterWindow(

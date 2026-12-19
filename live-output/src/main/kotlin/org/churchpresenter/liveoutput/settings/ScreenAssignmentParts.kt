@@ -1,10 +1,5 @@
 package org.churchpresenter.liveoutput.settings
 
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.field.MenuItem
-import org.churchpresenter.hosanna.composables.field.Menu
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,7 +8,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -24,28 +18,34 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.ndi_resolution
+import org.churchpresenter.canvas.DeckLinkManager
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.isScreenUnused
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.NumberSettingsTextField
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.detected_screens
 import org.churchpresenter.strings.generated.resources.identify_screen
 import org.churchpresenter.strings.generated.resources.key_output
 import org.churchpresenter.strings.generated.resources.key_output_none
+import org.churchpresenter.strings.generated.resources.ndi_resolution
 import org.churchpresenter.strings.generated.resources.output_profile_picker_tooltip
 import org.churchpresenter.strings.generated.resources.presenter_windows_count
 import org.churchpresenter.strings.generated.resources.projection_decklink_io_conflict_tooltip
 import org.churchpresenter.strings.generated.resources.projection_simulate_outputs
 import org.churchpresenter.strings.generated.resources.projection_target_display
 import org.churchpresenter.strings.generated.resources.screen
-import org.churchpresenter.canvas.DeckLinkManager
-import org.churchpresenter.sharedui.composables.NumberSettingsTextField
-import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.settings.ProjectionSettings
-import org.churchpresenter.settings.isScreenUnused
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Where a key can go: nowhere, any display but the primary, or a DeckLink port. A monitor marked

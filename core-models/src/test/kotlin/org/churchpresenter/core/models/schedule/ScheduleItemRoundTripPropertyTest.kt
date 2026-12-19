@@ -2,17 +2,17 @@ package org.churchpresenter.core.models.schedule
 
 import io.kotest.property.Arb
 import io.kotest.property.PropTestConfig
+import io.kotest.property.arbitrary.Codepoint
+import io.kotest.property.arbitrary.az
 import io.kotest.property.arbitrary.bind
 import io.kotest.property.arbitrary.boolean
 import io.kotest.property.arbitrary.choice
+import io.kotest.property.arbitrary.cyrillic
 import io.kotest.property.arbitrary.int
 import io.kotest.property.arbitrary.long
-import io.kotest.property.arbitrary.string
-import io.kotest.property.arbitrary.Codepoint
-import io.kotest.property.arbitrary.az
-import io.kotest.property.arbitrary.cyrillic
 import io.kotest.property.arbitrary.merge
 import io.kotest.property.arbitrary.printableAscii
+import io.kotest.property.arbitrary.string
 import io.kotest.property.checkAll
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json

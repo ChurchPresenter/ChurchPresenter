@@ -1,7 +1,7 @@
 package org.churchpresenter.signage.tab
 
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.signage.core.CecState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.signage_device_address
@@ -11,12 +11,12 @@ import org.churchpresenter.strings.generated.resources.signage_player_version
 import org.churchpresenter.strings.generated.resources.signage_synced_at
 import org.churchpresenter.strings.generated.resources.signage_tv_control_unavailable
 import org.churchpresenter.strings.generated.resources.signage_tv_control_working
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
-import org.churchpresenter.theme.AppTheme
 
 /*
  * What a screen's settings dialog is opened on and saves to, and the device details it shows: moved

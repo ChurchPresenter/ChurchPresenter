@@ -1,7 +1,7 @@
 package org.churchpresenter.bibleengine.engine
 
-import org.churchpresenter.diagnostics.LogRetention
 import org.churchpresenter.bibleengine.Config
+import org.churchpresenter.diagnostics.LogRetention
 import java.io.File
 import java.time.Instant
 import java.time.LocalDateTime

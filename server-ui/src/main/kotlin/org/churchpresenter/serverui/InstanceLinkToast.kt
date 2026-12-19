@@ -1,6 +1,5 @@
 package org.churchpresenter.serverui
 
-import org.churchpresenter.server.InstanceLinkCommandFailure
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -15,24 +14,25 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.server.InstanceLinkCommandFailure
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.instance_link_command_failed
 import org.churchpresenter.strings.generated.resources.instance_link_command_no_ack
 import org.churchpresenter.strings.generated.resources.remote_activity_dismiss
-import kotlinx.coroutines.delay
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 private const val INSTANCE_LINK_TOAST_AUTO_DISMISS_MS = 6_000L
 

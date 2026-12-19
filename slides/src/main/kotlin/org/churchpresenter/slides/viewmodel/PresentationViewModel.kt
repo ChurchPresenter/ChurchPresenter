@@ -1,9 +1,10 @@
 package org.churchpresenter.slides.viewmodel
 
+import androidx.compose.runtime.State
 import androidx.compose.runtime.snapshots.SnapshotStateList
-import kotlinx.coroutines.CoroutineScope
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -18,7 +19,6 @@ import org.churchpresenter.presentationengine.PresentationLoader
 import org.churchpresenter.presentationengine.cache.SlideDiskCache
 import org.churchpresenter.presentationengine.model.Deck
 import org.churchpresenter.presentationengine.model.DeckLoadError
-import androidx.compose.runtime.State
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.slides.data.HiddenItemsStore
 import org.churchpresenter.slides.data.nextVisibleIndex

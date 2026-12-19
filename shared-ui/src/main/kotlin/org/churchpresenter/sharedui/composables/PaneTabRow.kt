@@ -1,6 +1,5 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.hosanna.composables.interaction.tabClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -12,10 +11,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.interaction.tabClick
 import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.AppTheme
 
 /**
  * The recessed track a set of [PaneTab]s sits on.

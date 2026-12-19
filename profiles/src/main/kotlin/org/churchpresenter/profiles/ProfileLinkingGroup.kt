@@ -1,13 +1,10 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddLink
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.LinkOff
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -16,6 +13,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.OWN_SECTION
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.ProfileSection
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_create_linked_sub
 import org.churchpresenter.strings.generated.resources.profile_group_linking
@@ -25,21 +28,18 @@ import org.churchpresenter.strings.generated.resources.profile_link_linked
 import org.churchpresenter.strings.generated.resources.profile_link_match
 import org.churchpresenter.strings.generated.resources.profile_link_match_sub
 import org.churchpresenter.strings.generated.resources.profile_link_no_master
+import org.churchpresenter.strings.generated.resources.profile_link_sections
+import org.churchpresenter.strings.generated.resources.profile_link_sections_sub
 import org.churchpresenter.strings.generated.resources.profile_linking_differ
 import org.churchpresenter.strings.generated.resources.profile_linking_link_to
 import org.churchpresenter.strings.generated.resources.profile_linking_master
-import org.churchpresenter.strings.generated.resources.profile_link_sections
-import org.churchpresenter.strings.generated.resources.profile_link_sections_sub
-import org.churchpresenter.strings.generated.resources.profile_section_main
-import org.churchpresenter.strings.generated.resources.profile_section_own
 import org.churchpresenter.strings.generated.resources.profile_linking_unlink_note
 import org.churchpresenter.strings.generated.resources.profile_menu_create_linked
+import org.churchpresenter.strings.generated.resources.profile_section_main
+import org.churchpresenter.strings.generated.resources.profile_section_own
 import org.churchpresenter.strings.generated.resources.profile_unlink
-import org.churchpresenter.settings.OWN_SECTION
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.ProfileSection
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 private val MASTER_PICKER_WIDTH = 220.dp
 

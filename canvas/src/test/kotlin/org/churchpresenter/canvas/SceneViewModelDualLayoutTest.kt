@@ -3,10 +3,10 @@ package org.churchpresenter.canvas
 import io.mockk.every
 import io.mockk.mockkStatic
 import io.mockk.unmockkStatic
-import org.churchpresenter.sharedui.utils.presenterScreenBounds
 import org.churchpresenter.core.models.scene.SceneAlternateLayout
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.core.models.scene.SourceTransform
+import org.churchpresenter.sharedui.utils.presenterScreenBounds
 import java.awt.Rectangle
 import java.io.File
 import kotlin.test.AfterTest

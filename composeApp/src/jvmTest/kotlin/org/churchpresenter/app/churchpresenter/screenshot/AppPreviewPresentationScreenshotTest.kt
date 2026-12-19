@@ -8,8 +8,8 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import org.churchpresenter.sharedui.models.Tabs
-import kotlin.test.Test
 import org.churchpresenter.sharedui.screenshot.RENDER_TIMEOUT_MS
+import kotlin.test.Test
 
 class AppPreviewPresentationScreenshotTest {
 

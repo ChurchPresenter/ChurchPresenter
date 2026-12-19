@@ -1,6 +1,5 @@
 package org.churchpresenter.atem
 
-import org.churchpresenter.diagnostics.CrashReporter
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -12,6 +11,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import org.churchpresenter.diagnostics.CrashReporter
 import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.InetAddress

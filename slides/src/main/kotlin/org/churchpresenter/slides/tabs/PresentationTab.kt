@@ -1,30 +1,22 @@
 package org.churchpresenter.slides.tabs
 
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.sharedui.composables.handleGoLiveKey
-import org.churchpresenter.slides.PresentationSlidesLoaded
 import androidx.compose.foundation.ExperimentalFoundationApi
-import org.churchpresenter.hosanna.composables.surface.Panel
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
-import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.theme.keyboardFocusRing
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,47 +25,54 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.input.key.KeyEvent
-import androidx.compose.foundation.focusable
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.layout.ContentScale
-
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.clear
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_close
-import org.churchpresenter.strings.generated.resources.select_presentation_file
-import org.churchpresenter.strings.generated.resources.media_vlc_required
-import org.churchpresenter.strings.generated.resources.slide_number
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Warning
-import org.churchpresenter.sharedui.composables.LocalWentLive
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.composables.HIDDEN_TILE_ALPHA
 import org.churchpresenter.sharedui.composables.HiddenBadge
+import org.churchpresenter.sharedui.composables.LocalWentLive
 import org.churchpresenter.sharedui.composables.SlideshowHideToggle
 import org.churchpresenter.sharedui.composables.focusRescuePressHook
+import org.churchpresenter.sharedui.composables.handleGoLiveKey
+import org.churchpresenter.sharedui.composables.hoverLift
 import org.churchpresenter.sharedui.composables.rememberFocusLostRescue
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.sharedui.utils.ShortcutMap
-import org.churchpresenter.slides.viewmodel.PresentationViewModel
+import org.churchpresenter.slides.PresentationSlidesLoaded
 import org.churchpresenter.slides.SlidesOutput
+import org.churchpresenter.slides.viewmodel.PresentationViewModel
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.clear
+import org.churchpresenter.strings.generated.resources.media_vlc_required
+import org.churchpresenter.strings.generated.resources.select_presentation_file
+import org.churchpresenter.strings.generated.resources.slide_number
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import java.awt.Window as AwtWindow
 import java.io.File
-import org.churchpresenter.sharedui.composables.hoverLift
-import org.churchpresenter.theme.AppTheme
+import java.awt.Window as AwtWindow
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 internal const val PRESENTATION_MILLIS_PER_SECOND = 1000
 internal const val PRESENTATION_MAX_AUTO_SCROLL_SECONDS = 30

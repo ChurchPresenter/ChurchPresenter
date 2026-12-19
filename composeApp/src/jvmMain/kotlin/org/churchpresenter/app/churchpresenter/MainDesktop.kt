@@ -1,6 +1,5 @@
 package org.churchpresenter.app.churchpresenter
 
-import java.io.File
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
@@ -11,21 +10,22 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.onPreviewKeyEvent
-import org.churchpresenter.statistics.StatisticsManager
-import org.churchpresenter.theme.noteTabNavigation
-import org.churchpresenter.theme.LocalFocusVisibility
 import org.churchpresenter.bibletab.VerseSequenceLog
-import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.companionsurface.CompanionSatelliteViewModel
-import org.churchpresenter.media.viewmodel.LocalMediaViewModel
 import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.media.viewmodel.LocalMediaViewModel
 import org.churchpresenter.qa.QAManager
-import org.churchpresenter.stt.STTManager
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.QuickBackground
-import org.churchpresenter.theme.ThemeMode
-import java.awt.Window as AwtWindow
+import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.statistics.StatisticsManager
+import org.churchpresenter.stt.STTManager
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.LocalFocusVisibility
+import org.churchpresenter.theme.ThemeMode
+import org.churchpresenter.theme.noteTabNavigation
+import java.io.File
+import java.awt.Window as AwtWindow
 
 /**
  * The main window's content: the Schedule, the tabs and the live preview, and everything that wires

@@ -3,13 +3,13 @@ package org.churchpresenter.canvas
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import org.churchpresenter.core.models.scene.SceneSource
+import org.churchpresenter.sharedui.composables.mode
 import java.awt.image.BufferedImage
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertSame
-import org.churchpresenter.sharedui.composables.mode
 
 private const val WAIT_MS = 2_000L
 private const val POLL_MS = 5L

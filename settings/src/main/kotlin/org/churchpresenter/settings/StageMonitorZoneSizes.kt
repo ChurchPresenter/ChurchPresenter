@@ -1,8 +1,8 @@
 package org.churchpresenter.settings
 
+import kotlinx.serialization.Serializable
 import kotlin.math.floor
 import kotlin.math.roundToInt
-import kotlinx.serialization.Serializable
 
 /** The whole of a row's height, or of a row's width — every share below is a percentage of it. */
 const val STAGE_ZONE_FULL_PERCENT = 100f

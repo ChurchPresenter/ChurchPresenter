@@ -18,8 +18,6 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.StateAlpha
 import org.churchpresenter.hosanna.composables.defaults.ProgressDefaults
 import org.churchpresenter.hosanna.composables.foundation.FULL_TURN
 import org.churchpresenter.hosanna.composables.foundation.Spinner
@@ -27,6 +25,8 @@ import org.churchpresenter.hosanna.composables.foundation.progressColors
 import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
 import org.churchpresenter.hosanna.composables.model.ProgressStatus
 import org.churchpresenter.hosanna.composables.model.percentText
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.StateAlpha
 import org.churchpresenter.theme.tabular
 import org.jetbrains.compose.resources.painterResource
 

@@ -2,15 +2,15 @@
 
 package org.churchpresenter.helper.ui
 
-import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.test.hasAnyAncestor
-import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
@@ -29,8 +29,8 @@ import org.churchpresenter.helper.HelperText
 import org.churchpresenter.helper.action.ActionOutcome
 import org.churchpresenter.helper.action.HelperAction
 import org.churchpresenter.helper.action.UndoEntry
-import org.churchpresenter.helper.intent.ResolveContext
 import org.churchpresenter.helper.intent.Resolution
+import org.churchpresenter.helper.intent.ResolveContext
 import org.churchpresenter.helper.intent.RuleIntentResolver
 import org.churchpresenter.helper.suggest.HelperSignals
 import org.churchpresenter.helper.suggest.SuggestedRequest
@@ -38,11 +38,11 @@ import org.churchpresenter.helper.suggest.Suggestion
 import org.churchpresenter.helper.suggest.SuggestionIds
 import org.churchpresenter.helper.suggest.suggestionsFor
 import org.churchpresenter.settings.HelperSettings
-import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.settings.helperDayOf
-import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.sharedui.guide.SettingsPage
 import org.churchpresenter.sharedui.guide.WickPlace
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.theme.ChurchPresenterTheme
 import org.churchpresenter.theme.ThemeMode
 import kotlin.test.Test

@@ -3,12 +3,12 @@ package org.churchpresenter.telemetry
 import org.churchpresenter.calendar.CalendarUsage
 import org.churchpresenter.converter.ui.BIBLE_CONVERSION
 import org.churchpresenter.converter.ui.SongSources
+import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.songlibrary.SongLibraryUsage
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
-import org.churchpresenter.sharedui.utils.UsageEvent
 
 /** The modules report usage in their own vocabulary; these are the app's names for it. */
 class UsageEventMappingsTest {

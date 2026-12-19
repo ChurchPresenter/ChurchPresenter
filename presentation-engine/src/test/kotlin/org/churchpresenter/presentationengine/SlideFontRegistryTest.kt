@@ -1,8 +1,8 @@
 package org.churchpresenter.presentationengine
 
-import org.junit.jupiter.api.Test
 import org.churchpresenter.presentationengine.fonts.PostScriptName
 import org.churchpresenter.presentationengine.fonts.SlideFontRegistry
+import org.junit.jupiter.api.Test
 import java.awt.Font
 import java.awt.GraphicsEnvironment
 import java.awt.image.BufferedImage

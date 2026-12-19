@@ -1,10 +1,8 @@
 package org.churchpresenter.bibleeditor.ui
 
-import org.churchpresenter.hosanna.composables.interaction.buttonClick
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -17,8 +15,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.History
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -33,6 +31,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isCtrlPressed
@@ -41,7 +40,6 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -54,16 +52,20 @@ import org.churchpresenter.bibleeditor.HistoryScope
 import org.churchpresenter.bibleeditor.saveDraft
 import org.churchpresenter.bibleeditor.toggleRemoved
 import org.churchpresenter.bibleeditor.wordDiff
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.buttonClick
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_delete
 import org.churchpresenter.icons.generated.resources.ic_edit
 import org.churchpresenter.sharedui.composables.tabMovesFocus
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.bible_editor_gap_end_caution
 import org.churchpresenter.strings.generated.resources.bible_editor_add_verse
 import org.churchpresenter.strings.generated.resources.bible_editor_cancel
 import org.churchpresenter.strings.generated.resources.bible_editor_edit_hint
 import org.churchpresenter.strings.generated.resources.bible_editor_edit_title
 import org.churchpresenter.strings.generated.resources.bible_editor_gap
+import org.churchpresenter.strings.generated.resources.bible_editor_gap_end_caution
 import org.churchpresenter.strings.generated.resources.bible_editor_history_of
 import org.churchpresenter.strings.generated.resources.bible_editor_keys_hint
 import org.churchpresenter.strings.generated.resources.bible_editor_kind_added
@@ -79,13 +81,11 @@ import org.churchpresenter.strings.generated.resources.bible_editor_take_out_add
 import org.churchpresenter.strings.generated.resources.bible_editor_type_missing_title
 import org.churchpresenter.strings.generated.resources.bible_editor_type_verse
 import org.churchpresenter.strings.generated.resources.bible_editor_your_change
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.History
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.theme.DefaultAppShapes
 
 private val GapShape = DefaultAppShapes.l
 private val CardShape = DefaultAppShapes.l

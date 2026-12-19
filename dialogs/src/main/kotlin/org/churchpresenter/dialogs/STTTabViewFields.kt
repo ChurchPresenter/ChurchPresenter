@@ -3,12 +3,12 @@ package org.churchpresenter.dialogs
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.STTTabView
 import org.churchpresenter.sharedui.composables.DropdownSettingsField
@@ -29,8 +29,8 @@ import org.churchpresenter.strings.generated.resources.stt_tab_shows_both
 import org.churchpresenter.strings.generated.resources.stt_tab_shows_hint
 import org.churchpresenter.strings.generated.resources.stt_tab_translation_in_progress
 import org.churchpresenter.strings.generated.resources.stt_translation_label
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * The STT tab's own preview, as its settings dialog edits it ([STTTabView]): what it shows, how many

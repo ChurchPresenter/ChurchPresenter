@@ -1,12 +1,12 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.presenter.SongStyleElement
-import org.churchpresenter.presenter.songShiftKey
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import org.churchpresenter.presenter.SongStyleElement
+import org.churchpresenter.presenter.songShiftKey
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.utils.Constants

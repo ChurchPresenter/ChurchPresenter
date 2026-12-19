@@ -23,12 +23,6 @@ import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.v2.runComposeUiTest
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
-import org.churchpresenter.theme.themeColorsFor
-import org.churchpresenter.theme.ThemeMode
-import org.churchpresenter.theme.StateAlpha
 import org.churchpresenter.hosanna.composables.defaults.IconSegmentDefaults
 import org.churchpresenter.hosanna.composables.defaults.SplitButtonDefaults
 import org.churchpresenter.hosanna.composables.foundation.ButtonColors
@@ -39,6 +33,12 @@ import org.churchpresenter.hosanna.composables.foundation.startSegment
 import org.churchpresenter.hosanna.composables.model.TextStyleToggle
 import org.churchpresenter.hosanna.composables.testing.HosannaSurface
 import org.churchpresenter.hosanna.composables.testing.testIcon
+import org.churchpresenter.theme.StateAlpha
+import org.churchpresenter.theme.ThemeMode
+import org.churchpresenter.theme.themeColorsFor
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 class FontStylingButtonsTest {
 

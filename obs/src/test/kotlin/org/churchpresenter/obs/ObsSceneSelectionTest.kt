@@ -1,7 +1,7 @@
 package org.churchpresenter.obs
 
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.settings.OBSSettings
+import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

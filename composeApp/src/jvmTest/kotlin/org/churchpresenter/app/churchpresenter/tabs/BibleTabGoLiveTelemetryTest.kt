@@ -2,22 +2,22 @@
 
 package org.churchpresenter.app.churchpresenter.tabs
 
-import org.churchpresenter.bibletab.ctrlClickVerse
+import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import org.churchpresenter.app.churchpresenter.TestSingletons
 import org.churchpresenter.bibletab.BibleLabel
 import org.churchpresenter.bibletab.BibleVerseStatistics
 import org.churchpresenter.bibletab.SECOND_MODULE
 import org.churchpresenter.bibletab.actionButton
 import org.churchpresenter.bibletab.bibleFixture
 import org.churchpresenter.bibletab.bibleTab
-import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
-import org.churchpresenter.app.churchpresenter.TestSingletons
-import org.churchpresenter.statistics.StatisticsManager
+import org.churchpresenter.bibletab.ctrlClickVerse
 import org.churchpresenter.settings.BibleTranslationSettings
-import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.statistics.StatisticsManager
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest

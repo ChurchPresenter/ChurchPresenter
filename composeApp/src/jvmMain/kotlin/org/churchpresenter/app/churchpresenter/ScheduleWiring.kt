@@ -9,8 +9,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.app.churchpresenter.utils.ScheduleRowThumbnails
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.schedule.LocalScheduleThumbnails
 import org.churchpresenter.schedule.ScheduleTab
 import org.churchpresenter.schedule.ScheduleToolbarIconSize

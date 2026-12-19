@@ -1,7 +1,6 @@
 package org.churchpresenter.server
 
 import io.ktor.serialization.kotlinx.json.json
-import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
@@ -9,8 +8,9 @@ import org.churchpresenter.core.models.qa.toDto
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.utils.sectionLabelOf
 import org.churchpresenter.sharedui.utils.plainLyricLine
+import org.churchpresenter.sharedui.utils.sectionLabelOf
+import java.io.File
 
 /*
  * The schedule, the pictures and backgrounds behind it, what is live, and the server's own access

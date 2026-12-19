@@ -3,6 +3,7 @@ package org.churchpresenter.canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -14,19 +15,17 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
-import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.unit.dp
-
 import org.churchpresenter.core.models.scene.ClockModes
-import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.core.models.scene.PathPoint
+import org.churchpresenter.core.models.scene.SceneSource
+import org.churchpresenter.sharedui.composables.matches
+import org.churchpresenter.sharedui.composables.mode
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.composables.matches
-import org.churchpresenter.sharedui.composables.mode
 
 /**
  * The canvas scene compositor's per-source-type renderer — 11 independent `when` branches, one

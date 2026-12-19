@@ -1,7 +1,5 @@
 package org.churchpresenter.crosswordtab
 
-import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
-import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,32 +11,34 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.icons.generated.resources.ic_arrow_left
-import org.churchpresenter.icons.generated.resources.ic_arrow_right
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.crosswordtab.data.RenderedCrossword
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_arrow_left
+import org.churchpresenter.icons.generated.resources.ic_arrow_right
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.crossword_across
 import org.churchpresenter.strings.generated.resources.crossword_check
 import org.churchpresenter.strings.generated.resources.crossword_down
-import org.churchpresenter.strings.generated.resources.crossword_next_level
-import org.churchpresenter.strings.generated.resources.crossword_prev_level
 import org.churchpresenter.strings.generated.resources.crossword_level_label
 import org.churchpresenter.strings.generated.resources.crossword_loading
+import org.churchpresenter.strings.generated.resources.crossword_next_level
 import org.churchpresenter.strings.generated.resources.crossword_no_puzzles
-import org.churchpresenter.crosswordtab.data.RenderedCrossword
+import org.churchpresenter.strings.generated.resources.crossword_prev_level
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import androidx.compose.ui.platform.testTag
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 @Composable
 internal fun LoadingNotice() {

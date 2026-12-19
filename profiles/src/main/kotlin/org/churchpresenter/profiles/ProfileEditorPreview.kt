@@ -1,13 +1,10 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.toggleRow
-import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.OpenInFull
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -18,11 +15,25 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.interaction.toggleRow
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.TextBox
+import org.churchpresenter.settings.TextBoxOptions
+import org.churchpresenter.sharedui.presenter.LocalPresentedBlocks
+import org.churchpresenter.sharedui.presenter.PresentedBlock
+import org.churchpresenter.sharedui.utils.OutputSize
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_adjust
 import org.churchpresenter.strings.generated.resources.profile_adjust_guide
@@ -34,19 +45,8 @@ import org.churchpresenter.strings.generated.resources.profile_page_title
 import org.churchpresenter.strings.generated.resources.profile_preview_larger
 import org.churchpresenter.strings.generated.resources.profile_reset_positions
 import org.churchpresenter.strings.generated.resources.profile_reset_positions_sub
-import org.churchpresenter.sharedui.presenter.LocalPresentedBlocks
-import org.churchpresenter.sharedui.presenter.PresentedBlock
-import org.churchpresenter.sharedui.utils.OutputSize
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.TextBox
-import org.churchpresenter.settings.TextBoxOptions
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * What the Adjust handles can reach on the page being edited, pointed where its Text rows are --

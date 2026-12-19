@@ -2,20 +2,20 @@
 
 package org.churchpresenter.lowerthird
 
-import kotlin.test.assertTrue
-import kotlin.test.assertFalse
-import androidx.compose.ui.test.onAllNodesWithContentDescription
-import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.onNodeWithText
-import kotlin.test.assertNotNull
-import kotlin.test.assertEquals
-import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 
 /**
  * What the Lower Third tab makes of the folder it is pointed at.

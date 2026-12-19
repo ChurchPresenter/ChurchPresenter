@@ -4,11 +4,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.ndi.FakeNdiLibrary
-import org.churchpresenter.ndi.NdiVideoFrame
-import org.churchpresenter.ndi.NdiLibrary
 import org.churchpresenter.ndi.NdiBandwidth
+import org.churchpresenter.ndi.NdiLibrary
 import org.churchpresenter.ndi.NdiReceiver
 import org.churchpresenter.ndi.NdiSourceInfo
+import org.churchpresenter.ndi.NdiVideoFrame
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

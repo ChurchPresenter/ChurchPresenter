@@ -6,13 +6,13 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
+import org.churchpresenter.hosanna.composables.field.labelOf
+import org.churchpresenter.theme.StateAlpha
+import org.churchpresenter.theme.ThemeMode
+import org.churchpresenter.theme.themeColorsFor
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
-import org.churchpresenter.theme.themeColorsFor
-import org.churchpresenter.theme.ThemeMode
-import org.churchpresenter.theme.StateAlpha
-import org.churchpresenter.hosanna.composables.field.labelOf
 
 class MenuModelTest {
 

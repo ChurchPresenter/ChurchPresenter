@@ -1,6 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -12,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,19 +28,21 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.profile_adjust_band
-import org.churchpresenter.strings.generated.resources.profile_adjust_size
-import org.churchpresenter.strings.generated.resources.profile_adjust_width
-import kotlin.math.roundToInt
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.ContentRegion
 import org.churchpresenter.sharedui.presenter.BoxMargins
 import org.churchpresenter.sharedui.presenter.LocalPresentedBlocks
 import org.churchpresenter.sharedui.presenter.PresentedBlock
 import org.churchpresenter.sharedui.presenter.textBoxArea
 import org.churchpresenter.sharedui.utils.OutputSize
-import org.churchpresenter.settings.ContentRegion
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.profile_adjust_band
+import org.churchpresenter.strings.generated.resources.profile_adjust_size
+import org.churchpresenter.strings.generated.resources.profile_adjust_width
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
+import org.jetbrains.compose.resources.stringResource
+import kotlin.math.roundToInt
 
 private val MARGIN_BAR_LONG = 32.dp
 private val MARGIN_BAR_SHORT = 10.dp

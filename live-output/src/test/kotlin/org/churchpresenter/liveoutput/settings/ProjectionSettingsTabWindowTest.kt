@@ -3,7 +3,6 @@
 package org.churchpresenter.liveoutput.settings
 
 import androidx.compose.ui.test.ComposeUiTest
-import org.churchpresenter.sharedui.testing.retypeNumberField
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -13,6 +12,7 @@ import androidx.compose.ui.test.performScrollTo
 import org.churchpresenter.media.composables.VlcAudioDevice
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.sharedui.testing.retypeNumberField
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

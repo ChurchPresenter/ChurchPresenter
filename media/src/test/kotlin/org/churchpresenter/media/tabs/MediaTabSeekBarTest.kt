@@ -8,8 +8,8 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performMouseInput
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.media.viewmodel.MediaViewModel
+import org.churchpresenter.settings.utils.Constants
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals

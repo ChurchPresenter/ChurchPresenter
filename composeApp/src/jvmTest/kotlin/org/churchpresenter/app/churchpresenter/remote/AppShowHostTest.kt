@@ -1,20 +1,20 @@
 package org.churchpresenter.app.churchpresenter.remote
 
 import kotlinx.coroutines.runBlocking
+import org.churchpresenter.atem.AtemClient
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.schedule.TimerModes
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.liveoutput.messageOnAir
 import org.churchpresenter.liveoutput.propsOnAir
 import org.churchpresenter.liveoutput.setPropOn
 import org.churchpresenter.liveoutput.showMessage
-import org.churchpresenter.atem.AtemClient
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.core.models.schedule.TimerModes
 import org.churchpresenter.liveshow.Cue
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.ClearGroup
 import org.churchpresenter.settings.MessageTemplate
-import org.churchpresenter.settings.PropDefinition
 import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.PropDefinition
 import org.churchpresenter.settings.StreamingSettings
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.showcontrol.Action

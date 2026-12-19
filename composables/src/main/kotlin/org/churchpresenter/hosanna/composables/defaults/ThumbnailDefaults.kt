@@ -2,8 +2,8 @@ package org.churchpresenter.hosanna.composables.defaults
 
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.hosanna.composables.model.ThumbnailSize
+import org.churchpresenter.theme.AppRadius
 
 internal data class ThumbnailMetrics(val width: Dp, val height: Dp, val radius: Dp)
 

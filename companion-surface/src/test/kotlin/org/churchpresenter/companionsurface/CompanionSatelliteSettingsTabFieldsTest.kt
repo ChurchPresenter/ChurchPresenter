@@ -3,11 +3,11 @@
 package org.churchpresenter.companionsurface
 
 import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.test.assertIsOff
-import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -17,9 +17,9 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
+import org.churchpresenter.settings.CompanionSatelliteSettings
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import org.churchpresenter.settings.CompanionSatelliteSettings
 
 /**
  * Drives the eight connection-level boxes on a card, plus the auto-connect switch.

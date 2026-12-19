@@ -6,15 +6,15 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.liveoutput.preview.LivePreviewPanel
 import org.churchpresenter.liveoutput.preview.PreviewGroupsPopover
 import org.churchpresenter.liveoutput.preview.ProfileSetsPopover
-import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.PreviewArea
@@ -26,8 +26,8 @@ import org.churchpresenter.settings.SPLIT_DOWN
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.splitArea
 import org.churchpresenter.settings.utils.Constants
-import kotlin.test.Test
 import org.churchpresenter.sharedui.screenshot.captureComponent
+import kotlin.test.Test
 
 /**
  * The preview panel as its layout draws and edits it, the gear's layout list, the profile sets

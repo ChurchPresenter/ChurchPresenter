@@ -9,6 +9,7 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import org.churchpresenter.sharedui.testing.renderedText
 import org.churchpresenter.slides.viewmodel.PresentationViewModel
 import java.awt.image.BufferedImage
 import java.io.File
@@ -17,7 +18,6 @@ import javax.imageio.ImageIO
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.renderedText
 
 /**
  * The slide grid — the half of the Presentation tab that only exists once a deck is loaded.

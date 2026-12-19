@@ -10,12 +10,12 @@ import androidx.compose.runtime.setValue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.churchpresenter.calendar.PresetStore
+import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.dialogs.AddLabelDialog
 import org.churchpresenter.dialogs.CrashFeedbackDialog
 import org.churchpresenter.dialogs.KonamiEasterEggDialog
 import org.churchpresenter.dialogs.SavePresetDialog
-import org.churchpresenter.calendar.PresetStore
-import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.settings.calendarFolder
 
 /** The dialogs the main screen opens itself: presets, labels, and the two it offers unasked. */

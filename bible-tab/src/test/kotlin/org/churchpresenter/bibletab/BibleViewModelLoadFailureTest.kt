@@ -1,8 +1,8 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.diagnostics.CrashReportSweep
 import kotlinx.coroutines.Dispatchers
 import org.churchpresenter.bible.SpbFixture
+import org.churchpresenter.diagnostics.CrashReportSweep
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleTranslationSettings

@@ -1,9 +1,9 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.sharedui.language.Language
 import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.diagnostics.Logger
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.language.Language
 
 /**
  * The decisions `Main.kt` makes at startup, held apart from the entry point that makes them.

@@ -1,9 +1,9 @@
 package org.churchpresenter.converter.library
 
 import org.churchpresenter.core.models.songs.decodeUtf8OrCyrillic
+import org.churchpresenter.songchords.SecondVoice
 import java.io.File
 import java.nio.charset.Charset
-import org.churchpresenter.songchords.SecondVoice
 
 data class SongInfo(
     val file: File,

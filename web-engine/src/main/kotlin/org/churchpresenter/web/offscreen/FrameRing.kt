@@ -1,6 +1,5 @@
 package org.churchpresenter.web.offscreen
 
-import java.util.concurrent.RejectedExecutionException
 import org.jetbrains.skia.ColorAlphaType
 import org.jetbrains.skia.ColorType
 import org.jetbrains.skia.Data
@@ -11,6 +10,7 @@ import java.awt.Rectangle
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.concurrent.ExecutorService
+import java.util.concurrent.RejectedExecutionException
 
 /**
  * [RING_SIZE] direct buffers of [width]×[height] pixels, written in turn, each wrapped by Skia without

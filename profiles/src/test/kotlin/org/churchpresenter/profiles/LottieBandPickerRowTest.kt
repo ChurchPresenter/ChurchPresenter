@@ -10,10 +10,10 @@ import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
-import java.io.File
-import kotlin.test.Test
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BackgroundConfig
+import java.io.File
+import kotlin.test.Test
 import kotlin.test.assertEquals
 
 /** The template row: a dropdown over the lower-thirds folder, and the Generate button beside it. */

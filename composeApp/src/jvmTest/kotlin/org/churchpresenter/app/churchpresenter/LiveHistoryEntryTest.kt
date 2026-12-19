@@ -1,10 +1,10 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.sharedui.utils.LiveHistoryEntry
-import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.LiveHistoryEntry
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

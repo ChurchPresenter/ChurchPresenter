@@ -1,8 +1,5 @@
 package org.churchpresenter.media.dialogs.tabs
 
-import org.churchpresenter.hosanna.composables.selection.CheckboxControl
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -19,12 +16,19 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.core.models.presentation.AnimationType
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.selection.CheckboxControl
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.SlimSlider
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.animation_crossfade
 import org.churchpresenter.strings.generated.resources.animation_fade
@@ -35,17 +39,13 @@ import org.churchpresenter.strings.generated.resources.animation_type
 import org.churchpresenter.strings.generated.resources.auto_scroll_interval
 import org.churchpresenter.strings.generated.resources.loop
 import org.churchpresenter.strings.generated.resources.presentation_animate_keynote
-import org.churchpresenter.strings.generated.resources.unit_ms
 import org.churchpresenter.strings.generated.resources.seconds_suffix
 import org.churchpresenter.strings.generated.resources.slideshow_settings
 import org.churchpresenter.strings.generated.resources.transition_duration
 import org.churchpresenter.strings.generated.resources.transition_settings
-import org.churchpresenter.sharedui.composables.SlimSlider
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.presentation.AnimationType
-import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.unit_ms
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun MediaSettingsTab(

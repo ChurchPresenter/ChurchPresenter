@@ -13,17 +13,17 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.Dp
-import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.slides.SlidesOutput
+import org.churchpresenter.slides.viewmodel.PresentationViewModel
 import org.churchpresenter.theme.ChurchPresenterTheme
 import org.churchpresenter.theme.ThemeMode
-import org.churchpresenter.slides.viewmodel.PresentationViewModel
-import org.churchpresenter.slides.SlidesOutput
 import java.awt.image.BufferedImage
 import java.io.File
 import java.nio.file.Files
 import javax.imageio.ImageIO
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * Harness and fixtures for the `PresentationTab` test classes.

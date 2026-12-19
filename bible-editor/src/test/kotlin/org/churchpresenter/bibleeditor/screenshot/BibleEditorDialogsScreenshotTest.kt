@@ -2,14 +2,14 @@
 
 package org.churchpresenter.bibleeditor.screenshot
 
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.performTextReplacement
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.KJV_17
 import org.churchpresenter.bibleeditor.ui.GateDispatcher
 import org.churchpresenter.bibleeditor.ui.click
-import org.churchpresenter.bibleeditor.ui.isShowing
 import org.churchpresenter.bibleeditor.ui.draftField
+import org.churchpresenter.bibleeditor.ui.isShowing
 import org.churchpresenter.bibleeditor.ui.openChapterPicker
 import kotlin.test.Test
 

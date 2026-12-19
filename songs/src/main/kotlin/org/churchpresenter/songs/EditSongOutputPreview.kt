@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -26,6 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.presenter.LocalTransparentBlanking
 import org.churchpresenter.presenter.ScaledOutputBox
 import org.churchpresenter.presenter.SongPresenter
@@ -47,9 +47,9 @@ import org.churchpresenter.strings.generated.resources.song_chunk_verse
 import org.churchpresenter.strings.generated.resources.song_output_full_screen
 import org.churchpresenter.strings.generated.resources.song_output_lower_third
 import org.churchpresenter.strings.generated.resources.song_output_nothing
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.AppTheme
 
 /** Test handles for the editor's two output previews. */
 internal const val OUTPUT_PREVIEW_FULL_TAG = "song_editor_output_full"

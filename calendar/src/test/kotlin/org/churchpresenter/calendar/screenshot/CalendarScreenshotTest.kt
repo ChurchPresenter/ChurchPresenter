@@ -18,8 +18,8 @@ import kotlinx.serialization.json.Json
 import org.churchpresenter.calendar.CalendarBibleBook
 import org.churchpresenter.calendar.CalendarCloudSync
 import org.churchpresenter.calendar.CalendarHost
-import org.churchpresenter.calendar.FiredCue
 import org.churchpresenter.calendar.CueFeed
+import org.churchpresenter.calendar.FiredCue
 import org.churchpresenter.calendar.PresetStore
 import org.churchpresenter.calendar.model.CalendarDocument
 import org.churchpresenter.calendar.model.CalendarPreferences
@@ -37,6 +37,9 @@ import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.SongLibrary
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.theme.ChurchPresenterTheme
 import java.awt.image.BufferedImage
 import java.io.File
@@ -49,9 +52,6 @@ import java.util.Locale
 import javax.imageio.ImageIO
 import kotlin.test.Test
 import java.awt.Color as AwtColor
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /** Writes settings the way the app does, defaults included. */
 private val defaultsJson = Json { encodeDefaults = true }

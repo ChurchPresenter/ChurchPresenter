@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.calendar.model.PlannedService
 import org.churchpresenter.core.models.schedule.RowEnd
 import org.churchpresenter.core.models.schedule.RowTiming
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.theme.AppThemeWrapper
 import org.churchpresenter.theme.ThemeMode
 import java.awt.image.BufferedImage
@@ -41,7 +42,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.hosanna.composables.field.TextField
 
 /** The small composables and helpers every sheet is built from, each on its own. */
 class UiHelpersTest {

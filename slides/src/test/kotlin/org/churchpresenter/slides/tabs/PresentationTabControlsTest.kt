@@ -2,14 +2,14 @@
 
 package org.churchpresenter.slides.tabs
 
-import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.material3.Text
 import androidx.compose.material3.Button
+import androidx.compose.material3.Text
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
@@ -17,10 +17,10 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.testing.showsContainingText
-import org.churchpresenter.slides.presenter.PresentationFrame
-import org.churchpresenter.slides.viewmodel.PresentationViewModel
 import org.churchpresenter.slides.FakeSlidesOutput
 import org.churchpresenter.slides.SlidesOutput
+import org.churchpresenter.slides.presenter.PresentationFrame
+import org.churchpresenter.slides.viewmodel.PresentationViewModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

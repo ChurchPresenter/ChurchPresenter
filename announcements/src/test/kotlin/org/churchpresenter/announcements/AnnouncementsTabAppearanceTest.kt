@@ -2,32 +2,32 @@
 
 package org.churchpresenter.announcements
 
-import androidx.compose.ui.test.getBoundsInRoot
-import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.test.hasAnyAncestor
-import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.hasSetTextAction
-import androidx.compose.ui.test.performTextReplacement
-import kotlin.test.assertSame
-import kotlin.test.assertNotNull
-import androidx.compose.ui.test.click
-import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
-import org.churchpresenter.settings.AnnouncementsSettings
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
 import org.churchpresenter.core.models.text.TextBackdrop
+import org.churchpresenter.settings.AnnouncementsSettings
 import org.churchpresenter.settings.utils.Constants
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 import org.churchpresenter.sharedui.testing.renderedText
 import org.churchpresenter.sharedui.testing.showsContainingText
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
+import kotlin.test.assertSame
+import kotlin.test.assertTrue
 
 /**
  * The preview's background and entrance animation — how the announcement itself looks, as opposed

@@ -1,10 +1,8 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.sharedui.utils.UsageEventStore
-import org.churchpresenter.sharedui.utils.UsageEvents
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import kotlinx.coroutines.CoroutineDispatcher
@@ -17,14 +15,16 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
-import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.bible.Bible
 import org.churchpresenter.bible.BibleLoadError
 import org.churchpresenter.bible.BibleSearch
 import org.churchpresenter.core.models.bible.SelectedVerse
-import androidx.compose.runtime.derivedStateOf
-import java.io.File
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSyncMode
+import org.churchpresenter.sharedui.utils.UsageEventStore
+import org.churchpresenter.sharedui.utils.UsageEvents
+import java.io.File
 
 private const val MAX_HISTORY_ENTRIES = 50
 internal const val ASCII_LIMIT = 128

@@ -20,8 +20,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.TextUnit
-import org.churchpresenter.sharedui.composables.OutlinedText
 import org.churchpresenter.core.models.text.TextOutline
+import org.churchpresenter.sharedui.composables.OutlinedText
 import kotlin.math.roundToInt
 
 private const val NANOS_PER_SECOND = 1_000_000_000f

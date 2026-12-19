@@ -2,9 +2,9 @@
 
 package org.churchpresenter.sharedui.screenshot
 
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.composables.HorizontalAlignmentButtons
 import org.churchpresenter.sharedui.composables.TextStyleButtons
-import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test
 
 /**

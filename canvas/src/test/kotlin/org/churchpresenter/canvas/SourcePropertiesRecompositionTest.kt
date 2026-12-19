@@ -3,22 +3,21 @@
 package org.churchpresenter.canvas
 
 import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.test.pressKey
-import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.assertIsOff
-import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.onNodeWithText
-import org.churchpresenter.settings.AppSettings
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.pressKey
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.core.models.scene.SourceTransform
-
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.composables.mode
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.composables.mode
 
 /**
  * What survives a recomposition the operator did not ask for.

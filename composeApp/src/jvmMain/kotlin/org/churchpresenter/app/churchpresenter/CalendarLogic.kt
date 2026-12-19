@@ -1,9 +1,9 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.media.utils.slideshowSeconds
 import org.churchpresenter.server.CalendarEnrollDecision
 import org.churchpresenter.server.RemoteAccess
-import org.churchpresenter.media.utils.slideshowSeconds
-import org.churchpresenter.core.models.schedule.ScheduleItem
 
 /*
  * The calendar automation's decisions, held apart from AppRootState and the composables that act on

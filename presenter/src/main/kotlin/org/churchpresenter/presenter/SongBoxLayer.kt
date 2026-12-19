@@ -15,20 +15,20 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.sharedui.composables.OutlinedText
-import org.churchpresenter.sharedui.utils.spacingEm
-import org.churchpresenter.sharedui.utils.voicedDisplayText
 import org.churchpresenter.core.models.text.TextOutline
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.TextBox
 import org.churchpresenter.settings.boxAt
 import org.churchpresenter.settings.textBoxKey
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.OutlinedText
 import org.churchpresenter.sharedui.presenter.BoxFitText
 import org.churchpresenter.sharedui.presenter.BoxedItem
 import org.churchpresenter.sharedui.presenter.clearOf
 import org.churchpresenter.sharedui.presenter.fitInBox
 import org.churchpresenter.sharedui.presenter.rectIn
+import org.churchpresenter.sharedui.utils.spacingEm
+import org.churchpresenter.sharedui.utils.voicedDisplayText
 
 /** The song elements drawn once per language, and so boxed once per language unless they share a box. */
 val SongStyleElement.boxedPerLanguage: Boolean

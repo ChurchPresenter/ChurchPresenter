@@ -4,8 +4,8 @@ package org.churchpresenter.bibletab.catalog
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.material3.Text
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.bibleformats.catalog.BibleModule
 import org.churchpresenter.bibleformats.catalog.BibleSourceId

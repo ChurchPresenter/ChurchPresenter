@@ -1,14 +1,14 @@
 package org.churchpresenter.app.churchpresenter.benchmark
 
 import androidx.compose.runtime.mutableIntStateOf
+import org.churchpresenter.diagnostics.EventThreadIoMonitor
 import org.churchpresenter.diagnostics.HungTestReporter
 import org.churchpresenter.diagnostics.ThreadDump
-import org.churchpresenter.diagnostics.EventThreadIoMonitor
 import org.churchpresenter.diagnostics.UiWatchdog
-import java.util.concurrent.CopyOnWriteArrayList
 import java.io.File
 import java.lang.management.ManagementFactory
 import java.util.Locale
+import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.locks.LockSupport
 import kotlin.test.Test
 import kotlin.test.assertTrue

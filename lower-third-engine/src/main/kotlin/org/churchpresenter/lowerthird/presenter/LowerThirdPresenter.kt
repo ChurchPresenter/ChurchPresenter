@@ -10,9 +10,9 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import io.github.alexzhirkevich.compottie.LottieComposition
 import io.github.alexzhirkevich.compottie.rememberLottiePainter
-import org.churchpresenter.sharedui.composables.keyColorFilter
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.lowerthird.render.LottieFonts
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.keyColorFilter
 
 /**
  * Displays a Lottie animation in the presenter window.

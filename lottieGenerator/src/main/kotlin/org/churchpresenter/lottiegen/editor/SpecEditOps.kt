@@ -1,20 +1,20 @@
 package org.churchpresenter.lottiegen.editor
 
 import org.churchpresenter.lottiegen.spec.AnchorIn
+import org.churchpresenter.lottiegen.spec.AnimProperty
 import org.churchpresenter.lottiegen.spec.AnimTrack
 import org.churchpresenter.lottiegen.spec.BackgroundElement
+import org.churchpresenter.lottiegen.spec.CurveVertex
 import org.churchpresenter.lottiegen.spec.ElementSpec
 import org.churchpresenter.lottiegen.spec.EllipseElement
-import org.churchpresenter.lottiegen.spec.AnimProperty
-import org.churchpresenter.lottiegen.spec.CurveVertex
 import org.churchpresenter.lottiegen.spec.ImageElement
 import org.churchpresenter.lottiegen.spec.LineAnchor
 import org.churchpresenter.lottiegen.spec.LogoElement
 import org.churchpresenter.lottiegen.spec.PathElement
 import org.churchpresenter.lottiegen.spec.Placement
-import org.churchpresenter.lottiegen.spec.SpecKeyframe
 import org.churchpresenter.lottiegen.spec.PolygonElement
 import org.churchpresenter.lottiegen.spec.RectElement
+import org.churchpresenter.lottiegen.spec.SpecKeyframe
 import org.churchpresenter.lottiegen.spec.SpecLayoutContext
 import org.churchpresenter.lottiegen.spec.StyleSpec
 import org.churchpresenter.lottiegen.spec.TextElement

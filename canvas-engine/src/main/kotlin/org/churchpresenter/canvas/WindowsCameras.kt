@@ -2,8 +2,8 @@ package org.churchpresenter.canvas
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import org.churchpresenter.sharedui.utils.FfmpegBinary
 import org.churchpresenter.sharedui.utils.CommandRunner
+import org.churchpresenter.sharedui.utils.FfmpegBinary
 
 /**
  * Camera-class PnP devices, by their friendly name.

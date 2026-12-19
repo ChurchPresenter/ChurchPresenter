@@ -4,15 +4,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.sharedui.composables.SegmentedButton
+import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.auto_fit_scope
 import org.churchpresenter.strings.generated.resources.auto_fit_scope_slide
 import org.churchpresenter.strings.generated.resources.auto_fit_scope_song
-import org.churchpresenter.sharedui.composables.SegmentedButton
-import org.churchpresenter.sharedui.composables.SegmentedButtonItem
-import org.churchpresenter.settings.SongSettings
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /** Whether Auto fits each slide on its own on [lowerThird]'s output, rather than the whole song. */
 internal fun SongSettings.autoFitEachSlide(lowerThird: Boolean): Boolean =

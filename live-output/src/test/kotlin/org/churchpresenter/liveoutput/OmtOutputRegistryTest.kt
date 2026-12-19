@@ -14,6 +14,7 @@ import org.churchpresenter.omt.OmtRuntimeStatus
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -22,7 +23,6 @@ import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.models.Presenting
 
 private const val LIB_PATH = "/opt/omt/libomt.dylib"
 private const val WAIT_MS = 4_000L

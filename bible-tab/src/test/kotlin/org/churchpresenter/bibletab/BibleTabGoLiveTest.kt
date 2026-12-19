@@ -5,11 +5,11 @@ package org.churchpresenter.bibletab
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.testing.showsExactly
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.showsExactly
 
 /**
  * The `BibleTab` action row — Go Live and Add to Schedule — and the history panel that Go Live

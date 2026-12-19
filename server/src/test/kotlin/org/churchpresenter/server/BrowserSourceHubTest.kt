@@ -5,6 +5,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import org.churchpresenter.core.models.output.BrowserSourceFrame
+import org.churchpresenter.core.models.output.FrameRect
 import org.churchpresenter.settings.ScreenAssignment
 import java.nio.ByteBuffer
 import kotlin.test.Test
@@ -12,8 +14,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
-import org.churchpresenter.core.models.output.BrowserSourceFrame
-import org.churchpresenter.core.models.output.FrameRect
 
 class BrowserSourceHubTest {
 

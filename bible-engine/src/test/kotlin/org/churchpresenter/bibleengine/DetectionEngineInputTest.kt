@@ -5,12 +5,12 @@ import org.churchpresenter.bibleengine.bible.EngineTranslation
 import org.churchpresenter.bibleengine.bible.EngineVerse
 import org.churchpresenter.bibleengine.bible.Script
 import org.churchpresenter.bibleengine.engine.DetectionEngine
+import org.churchpresenter.bibleengine.engine.DetectionLogger
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.bibleengine.engine.DetectionLogger
 
 class DetectionEngineInputTest {
 

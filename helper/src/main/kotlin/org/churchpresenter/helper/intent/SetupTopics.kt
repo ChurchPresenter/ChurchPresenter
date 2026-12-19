@@ -15,6 +15,9 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_browser_source_output
 import org.churchpresenter.strings.generated.resources.add_ndi_output
 import org.churchpresenter.strings.generated.resources.atem_test_connection
+import org.churchpresenter.strings.generated.resources.author
+import org.churchpresenter.strings.generated.resources.ccli_number
+import org.churchpresenter.strings.generated.resources.composer
 import org.churchpresenter.strings.generated.resources.helper_hint_atem_dsk
 import org.churchpresenter.strings.generated.resources.helper_hint_atem_host
 import org.churchpresenter.strings.generated.resources.helper_hint_atem_test
@@ -33,20 +36,17 @@ import org.churchpresenter.strings.generated.resources.helper_hint_pco_connect
 import org.churchpresenter.strings.generated.resources.helper_hint_pco_import
 import org.churchpresenter.strings.generated.resources.helper_hint_pco_plan
 import org.churchpresenter.strings.generated.resources.helper_hint_pco_service_type
+import org.churchpresenter.strings.generated.resources.helper_hint_planning_center
 import org.churchpresenter.strings.generated.resources.helper_hint_shortcut_row
 import org.churchpresenter.strings.generated.resources.helper_hint_song_field
 import org.churchpresenter.strings.generated.resources.helper_hint_title_slide
-import org.churchpresenter.strings.generated.resources.helper_hint_planning_center
 import org.churchpresenter.strings.generated.resources.obs_connect
 import org.churchpresenter.strings.generated.resources.planning_center_connect
 import org.churchpresenter.strings.generated.resources.planning_center_import_button
 import org.churchpresenter.strings.generated.resources.planning_center_import_title
-import org.churchpresenter.strings.generated.resources.author
-import org.churchpresenter.strings.generated.resources.song_capo
-import org.churchpresenter.strings.generated.resources.ccli_number
-import org.churchpresenter.strings.generated.resources.composer
-import org.churchpresenter.strings.generated.resources.song_number
 import org.churchpresenter.strings.generated.resources.song_book
+import org.churchpresenter.strings.generated.resources.song_capo
+import org.churchpresenter.strings.generated.resources.song_number
 import org.churchpresenter.strings.generated.resources.tune
 import org.jetbrains.compose.resources.StringResource
 

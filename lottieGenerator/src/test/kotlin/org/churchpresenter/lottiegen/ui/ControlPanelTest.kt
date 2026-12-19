@@ -2,15 +2,14 @@
 
 package org.churchpresenter.lottiegen.ui
 
-import java.util.Locale
-import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.clickable
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.dp
@@ -24,6 +23,7 @@ import org.churchpresenter.lottiegen.model.TIMING_PRESETS
 import org.churchpresenter.lottiegen.ui.components.FakePickers
 import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
 import java.io.File
+import java.util.Locale
 import javax.swing.SwingUtilities
 import kotlin.test.Test
 import kotlin.test.assertEquals

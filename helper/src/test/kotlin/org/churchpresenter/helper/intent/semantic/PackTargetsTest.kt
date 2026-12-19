@@ -4,8 +4,8 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import org.churchpresenter.helper.HelperText
 import org.churchpresenter.helper.action.HelperAction
-import org.churchpresenter.helper.intent.ResolveContext
 import org.churchpresenter.helper.intent.Resolution
+import org.churchpresenter.helper.intent.ResolveContext
 import org.churchpresenter.helper.intent.RuleIntentResolver
 import org.churchpresenter.helper.pack.PackFile
 import org.churchpresenter.helper.pack.PackStepFile

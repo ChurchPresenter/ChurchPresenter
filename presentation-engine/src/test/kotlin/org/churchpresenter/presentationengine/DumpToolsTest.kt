@@ -2,7 +2,6 @@ package org.churchpresenter.presentationengine
 
 import org.apache.poi.xslf.usermodel.XMLSlideShow
 import org.churchpresenter.presentationengine.Fixtures.ProtoWriter
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import org.churchpresenter.presentationengine.tools.DumpKeynote
 import org.churchpresenter.presentationengine.tools.DumpTiming
 import org.churchpresenter.presentationengine.tools.MakeSampleDeck
@@ -14,6 +13,7 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 class DumpToolsTest {
 

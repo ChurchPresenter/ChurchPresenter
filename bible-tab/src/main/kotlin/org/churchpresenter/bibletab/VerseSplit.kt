@@ -1,8 +1,8 @@
 package org.churchpresenter.bibletab
 
 import org.churchpresenter.core.models.bible.SelectedVerse
-import kotlin.math.roundToInt
 import org.churchpresenter.settings.operatorBibleSettings
+import kotlin.math.roundToInt
 
 /**
  * Showing a long verse as several pages instead of one shrunken block.

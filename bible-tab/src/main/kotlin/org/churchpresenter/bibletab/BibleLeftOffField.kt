@@ -1,6 +1,5 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
@@ -23,6 +22,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import kotlinx.coroutines.delay
+import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_left_off_name
 import org.churchpresenter.strings.generated.resources.bible_left_off_placeholder

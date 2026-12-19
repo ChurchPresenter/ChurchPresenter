@@ -2,8 +2,8 @@ package org.churchpresenter.sharedui.utils
 
 import org.churchpresenter.songchords.ChordTransposer
 import org.churchpresenter.songchords.SecondVoice
-import org.churchpresenter.songchords.blockKeyOf
 import org.churchpresenter.songchords.VoiceKey
+import org.churchpresenter.songchords.blockKeyOf
 import java.util.Locale
 
 /**

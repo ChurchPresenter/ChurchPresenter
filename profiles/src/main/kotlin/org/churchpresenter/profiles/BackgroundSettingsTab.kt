@@ -1,7 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
-import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -20,9 +18,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,9 +34,24 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.interaction.chipClick
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.presenter.BibleLottieStillFrame
+import org.churchpresenter.presenter.backgroundBlurRadius
+import org.churchpresenter.presenter.resolveAboveBand
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BackgroundConfig
+import org.churchpresenter.settings.BackgroundSettings
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.TvScreenBox
+import org.churchpresenter.sharedui.composables.tvScreenBoxWidthFor
+import org.churchpresenter.sharedui.presenter.BACKGROUND_REFERENCE_WIDTH
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.background_follows_default
 import org.churchpresenter.strings.generated.resources.background_following_default
+import org.churchpresenter.strings.generated.resources.background_follows_default
 import org.churchpresenter.strings.generated.resources.background_scope_default_lower_third_meta
 import org.churchpresenter.strings.generated.resources.background_scope_default_meta
 import org.churchpresenter.strings.generated.resources.background_set_explicitly
@@ -50,19 +60,9 @@ import org.churchpresenter.strings.generated.resources.background_use_default
 import org.churchpresenter.strings.generated.resources.display_lower_third
 import org.churchpresenter.strings.generated.resources.full_screen
 import org.churchpresenter.strings.generated.resources.song_background_sample_line
-import org.churchpresenter.sharedui.presenter.BACKGROUND_REFERENCE_WIDTH
-import org.churchpresenter.presenter.BibleLottieStillFrame
-import org.churchpresenter.presenter.resolveAboveBand
-import org.churchpresenter.presenter.backgroundBlurRadius
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.BackgroundConfig
-import org.churchpresenter.settings.BackgroundSettings
-import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
-import org.churchpresenter.sharedui.composables.TvScreenBox
-import org.churchpresenter.sharedui.composables.tvScreenBoxWidthFor
-import org.churchpresenter.theme.AppTheme
 
 @Composable
 fun BackgroundSettingsTab(

@@ -2,8 +2,8 @@ package org.churchpresenter.calendar.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -17,10 +17,10 @@ import org.churchpresenter.calendar.generated.resources.calendar_scope_series
 import org.churchpresenter.calendar.generated.resources.calendar_scope_this
 import org.churchpresenter.calendar.generated.resources.calendar_series_note
 import org.churchpresenter.calendar.model.ServiceRepeat
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.selection.Checkbox
-import androidx.compose.foundation.layout.fillMaxWidth
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * For a service that is one of a series: whether Save and Delete touch this one or all of them.

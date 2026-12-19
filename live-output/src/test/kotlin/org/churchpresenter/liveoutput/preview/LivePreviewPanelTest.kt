@@ -1,11 +1,8 @@
 package org.churchpresenter.liveoutput.preview
 
-import org.churchpresenter.settings.MediaLook
-import org.churchpresenter.settings.OutputLook
-import org.churchpresenter.settings.SlideLook
-import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -16,32 +13,35 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.performMouseInput
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.v2.runComposeUiTest
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.media.viewmodel.LocalMediaViewModel
+import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.settings.AnnouncementsSettings
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BLANK_OUTPUT_PROFILE_ID
+import org.churchpresenter.settings.MediaLook
+import org.churchpresenter.settings.OutputLook
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.SlideLook
 import org.churchpresenter.settings.screenKey
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.media.viewmodel.LocalMediaViewModel
-import org.churchpresenter.media.viewmodel.MediaViewModel
-import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.sharedui.composables.mode
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.stt.STTManager
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.composables.mode
 
 /**
  * The sidebar's scaled-down live preview, one box per configured display. This test class covers

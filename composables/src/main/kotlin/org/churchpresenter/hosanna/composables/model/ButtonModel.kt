@@ -1,7 +1,7 @@
 package org.churchpresenter.hosanna.composables.model
 
-import androidx.compose.ui.Modifier
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 
 /**

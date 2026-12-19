@@ -2,6 +2,9 @@
 
 package org.churchpresenter.app.churchpresenter.dialogs
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
@@ -20,24 +23,21 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.width
-import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.waitUntilAtLeastOneExists
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.test.waitUntilAtLeastOneExists
 import org.churchpresenter.app.churchpresenter.TestSingletons
 import org.churchpresenter.app.churchpresenter.composables.TAB_STRIP_ARROW_BACK_TAG
 import org.churchpresenter.app.churchpresenter.composables.TAB_STRIP_ARROW_FORWARD_TAG
+import org.churchpresenter.obs.OBSWebSocketManager
+import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.serverui.RemoteClientManager
-import org.churchpresenter.settings.SettingsManager
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.SettingsManager
 import org.churchpresenter.settings.TabLabelMargin
 import org.churchpresenter.settings.TabLabelStyle
-import org.churchpresenter.server.CompanionServer
-import org.churchpresenter.theme.ThemeMode
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.obs.OBSWebSocketManager
+import org.churchpresenter.theme.ThemeMode
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest

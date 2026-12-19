@@ -2,40 +2,40 @@
 
 package org.churchpresenter.songs.screenshot
 
-import androidx.compose.ui.test.performSemanticsAction
-import androidx.compose.ui.semantics.SemanticsActions
-import org.churchpresenter.songs.RIGHT_PANE_IN_ORDER_TAG
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.test.onNodeWithTag
-import org.churchpresenter.profiles.SONG_BACKGROUND_BUTTON_TAG
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongBackgroundType
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.SongTextOverrides
+import org.churchpresenter.core.models.songs.SongTuning
+import org.churchpresenter.profiles.SONG_BACKGROUND_BUTTON_TAG
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.songs.EditSongContent
+import org.churchpresenter.songs.RIGHT_PANE_IN_ORDER_TAG
 import org.churchpresenter.songs.SONG_LOOK_RESET_TAG
 import org.churchpresenter.songs.testBackgroundButton
-import org.churchpresenter.core.models.songs.SongTuning
 import org.churchpresenter.theme.ChurchPresenterTheme
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * The song editor, in both themes.

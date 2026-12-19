@@ -2,15 +2,15 @@ package org.churchpresenter.profiles
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.settings.SongElementShift
+import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.settings.elementShift
+import org.churchpresenter.settings.withElementShift
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.pixels_short
 import org.churchpresenter.strings.generated.resources.profile_shift
 import org.churchpresenter.strings.generated.resources.profile_shift_element_sub
 import org.churchpresenter.strings.generated.resources.profile_shift_language_sub
-import org.churchpresenter.settings.SongElementShift
-import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.settings.elementShift
-import org.churchpresenter.settings.withElementShift
 import org.jetbrains.compose.resources.stringResource
 
 /** [key]'s move as the handles and rows read it, x to y. */

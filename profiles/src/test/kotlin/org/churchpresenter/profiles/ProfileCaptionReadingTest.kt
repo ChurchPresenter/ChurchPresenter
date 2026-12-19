@@ -4,8 +4,8 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasTextExactly
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performScrollTo
 import org.churchpresenter.settings.CAPTION_BOX_BAND
 import org.churchpresenter.settings.CAPTION_BREAK_SEGMENT
@@ -15,9 +15,9 @@ import org.churchpresenter.settings.CAPTION_STYLE_TICKER
 import org.churchpresenter.settings.CaptionReading
 import org.churchpresenter.settings.DRIP_UNIT_MS
 import org.churchpresenter.settings.DRIP_UNIT_WPM
+import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.READING_UNIT_CPS
 import org.churchpresenter.settings.READING_UNIT_WPM
-import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.STTSettings
 import kotlin.test.Test
 import kotlin.test.assertEquals

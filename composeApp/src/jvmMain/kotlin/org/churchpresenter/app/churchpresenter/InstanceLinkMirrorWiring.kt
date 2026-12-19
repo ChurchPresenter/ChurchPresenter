@@ -2,11 +2,11 @@ package org.churchpresenter.app.churchpresenter
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import org.churchpresenter.bibletab.invalidateInstanceLinkBibleCache
-import org.churchpresenter.bibletab.setInstanceLinkSource
 import org.churchpresenter.app.churchpresenter.remote.applyRemoteSchedule
 import org.churchpresenter.app.churchpresenter.viewmodel.toRawLyrics
 import org.churchpresenter.app.churchpresenter.viewmodel.toSongItems
+import org.churchpresenter.bibletab.invalidateInstanceLinkBibleCache
+import org.churchpresenter.bibletab.setInstanceLinkSource
 
 /**
  * Mirrors the primary's songs, Bible and schedule into this instance's ViewModels while it follows

@@ -2,9 +2,8 @@
 
 package org.churchpresenter.web.tabs
 
-import org.churchpresenter.web.offscreen.paintStub
-import org.churchpresenter.web.offscreen.stubOffscreenPage
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.SemanticsMatcher
@@ -14,8 +13,9 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.pressKey
-import androidx.compose.ui.input.key.Key
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.web.offscreen.paintStub
+import org.churchpresenter.web.offscreen.stubOffscreenPage
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

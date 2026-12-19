@@ -2,23 +2,23 @@
 
 package org.churchpresenter.app.churchpresenter.screenshot
 
-import org.churchpresenter.sharedui.utils.FALLBACK_STAGE_ASPECT
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.app.churchpresenter.composables.QuickBackgroundTray
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongBackgroundType
-import org.churchpresenter.settings.QuickBackground
-import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.onAllNodesWithTag
 import org.churchpresenter.profiles.SONG_BACKGROUND_VIDEO_STILL_TAG
 import org.churchpresenter.profiles.seedVideoFrame
+import org.churchpresenter.settings.QuickBackground
+import org.churchpresenter.sharedui.screenshot.captureComponent
+import org.churchpresenter.sharedui.utils.FALLBACK_STAGE_ASPECT
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureComponent
 
 /**
  * The quick backgrounds tray, as it sits under the live preview.

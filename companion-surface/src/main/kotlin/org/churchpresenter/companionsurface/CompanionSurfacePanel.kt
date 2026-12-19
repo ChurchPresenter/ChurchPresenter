@@ -16,31 +16,31 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.LazyGridScope
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.companion_satellite_no_host
-import org.churchpresenter.strings.generated.resources.companion_satellite_status_connecting
-import org.churchpresenter.strings.generated.resources.companion_satellite_status_disconnected
-import org.churchpresenter.strings.generated.resources.atem_status_error
-import org.churchpresenter.sharedui.utils.Utils
 import org.churchpresenter.companionsatellite.CompanionConnectionStatus
 import org.churchpresenter.core.models.companion.CompanionSurfacePlacement
 import org.churchpresenter.core.models.companion.CompanionSurfaceSlot
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.CompanionSatelliteSettings
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.sharedui.utils.Utils
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.atem_status_error
+import org.churchpresenter.strings.generated.resources.companion_satellite_no_host
+import org.churchpresenter.strings.generated.resources.companion_satellite_status_connecting
+import org.churchpresenter.strings.generated.resources.companion_satellite_status_disconnected
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Renders one Companion Satellite connection's live button grid at a given [placement] — status

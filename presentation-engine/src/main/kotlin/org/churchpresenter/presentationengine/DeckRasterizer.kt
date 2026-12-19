@@ -12,9 +12,9 @@ import org.apache.poi.xslf.usermodel.XMLSlideShow
 import org.churchpresenter.presentationengine.fonts.SlideFontRegistry
 import org.churchpresenter.presentationengine.keynote.KeynoteSceneRasterizer
 import org.churchpresenter.presentationengine.keynote.KeynoteStaticSupport
-import org.churchpresenter.presentationengine.model.Fidelity
 import org.churchpresenter.presentationengine.model.Deck
 import org.churchpresenter.presentationengine.model.DeckSource
+import org.churchpresenter.presentationengine.model.Fidelity
 import org.churchpresenter.presentationengine.model.KeynoteStaticStrategy
 import org.churchpresenter.presentationengine.model.LayerSpec
 import org.churchpresenter.presentationengine.model.RasterLayer

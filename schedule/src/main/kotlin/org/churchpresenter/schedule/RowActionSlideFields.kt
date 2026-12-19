@@ -10,20 +10,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
-import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import java.io.File
-import javax.swing.filechooser.FileNameExtensionFilter
-import kotlin.io.path.absolutePathString
+import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.action_field_folder
 import org.churchpresenter.strings.generated.resources.action_choose_presentation
-import org.churchpresenter.strings.generated.resources.browse_directory
-import org.churchpresenter.strings.generated.resources.select_folder
 import org.churchpresenter.strings.generated.resources.action_field_blank
+import org.churchpresenter.strings.generated.resources.action_field_folder
 import org.churchpresenter.strings.generated.resources.action_field_interval
 import org.churchpresenter.strings.generated.resources.action_field_interval_slide
 import org.churchpresenter.strings.generated.resources.action_field_loop
@@ -33,8 +28,13 @@ import org.churchpresenter.strings.generated.resources.action_field_slide
 import org.churchpresenter.strings.generated.resources.action_switch_off
 import org.churchpresenter.strings.generated.resources.action_switch_on
 import org.churchpresenter.strings.generated.resources.action_switch_toggle
+import org.churchpresenter.strings.generated.resources.browse_directory
+import org.churchpresenter.strings.generated.resources.select_folder
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import java.io.File
+import javax.swing.filechooser.FileNameExtensionFilter
+import kotlin.io.path.absolutePathString
 
 /** The fields of a Pictures or Presentation step: what it opens or shows, which one, or how it plays. */
 @Composable

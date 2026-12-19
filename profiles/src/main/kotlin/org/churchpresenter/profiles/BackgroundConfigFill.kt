@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.Videocam
-import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -35,12 +34,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
+import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
+import org.churchpresenter.theme.AppTheme
 import java.io.File
 import kotlin.math.ceil
-import org.churchpresenter.theme.AppTheme
 
 /**
  * Draws a [BackgroundConfig] as far as a still tile can — the color, the gradient or the picture,

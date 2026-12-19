@@ -1,7 +1,6 @@
 package org.churchpresenter.calendar.model
 
 import org.churchpresenter.core.models.schedule.ScheduleItem
-
 import java.time.LocalDateTime
 import java.time.LocalTime
 

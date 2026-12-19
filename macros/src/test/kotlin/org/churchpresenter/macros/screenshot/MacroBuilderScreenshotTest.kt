@@ -2,35 +2,35 @@
 
 package org.churchpresenter.macros.screenshot
 
-import org.churchpresenter.schedule.LocalTwentyFourHourClock
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.layout.Box
-import androidx.compose.ui.test.rightClick
-import androidx.compose.ui.test.performMouseInput
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.rightClick
+import androidx.compose.ui.test.runDesktopComposeUiTest
 import androidx.compose.ui.test.waitUntilAtLeastOneExists
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.macros.MacroBuilderContent
 import org.churchpresenter.macros.MacroBuilderContext
 import org.churchpresenter.macros.MacroBuilderModel
 import org.churchpresenter.macros.MacroRunStatus
+import org.churchpresenter.schedule.LocalTwentyFourHourClock
 import org.churchpresenter.settings.Macro
 import org.churchpresenter.sharedui.screenshot.PinnedFonts
 import org.churchpresenter.sharedui.screenshot.bothThemes
 import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.theme.ChurchPresenterTheme
-import androidx.compose.ui.test.runDesktopComposeUiTest
-import androidx.compose.foundation.layout.fillMaxSize
 import org.churchpresenter.sharedui.utils.ShortcutMap
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.showcontrol.MediaCommand
+import org.churchpresenter.theme.ChurchPresenterTheme
 import kotlin.test.Test
 
 /** The Macro Builder window's body, at the size its window opens at, in production (dev mode off). */

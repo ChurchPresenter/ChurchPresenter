@@ -3,8 +3,8 @@ package org.churchpresenter.bibletab
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import java.io.File
 import org.churchpresenter.core.models.io.writeTextAtomically
+import java.io.File
 
 private const val PACKED_REF_LENGTH = 9
 private const val BOOK_DIGITS = 3

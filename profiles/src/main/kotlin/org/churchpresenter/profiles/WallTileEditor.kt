@@ -38,11 +38,11 @@ import org.churchpresenter.strings.generated.resources.wall_overlap_sub
 import org.churchpresenter.strings.generated.resources.wall_overlap_x
 import org.churchpresenter.strings.generated.resources.wall_overlap_y
 import org.churchpresenter.strings.generated.resources.wall_percent
+import org.churchpresenter.strings.generated.resources.wall_px
 import org.churchpresenter.strings.generated.resources.wall_reset_tile
 import org.churchpresenter.strings.generated.resources.wall_rotation
 import org.churchpresenter.strings.generated.resources.wall_tile_caption
 import org.churchpresenter.strings.generated.resources.wall_tile_pick
-import org.churchpresenter.strings.generated.resources.wall_px
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt

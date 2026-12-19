@@ -1,29 +1,29 @@
 package org.churchpresenter.liveoutput.preview
 
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.animateColorAsState
-import org.churchpresenter.strings.generated.resources.full_screen
-import org.churchpresenter.strings.generated.resources.display_lower_third
-import org.churchpresenter.strings.generated.resources.display_stage_monitor
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.BLANK_OUTPUT_PROFILE_ID
+import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.getBrowserSourceOutput
 import org.churchpresenter.settings.getNdiOutput
 import org.churchpresenter.settings.getOmtOutput
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.withBrowserSourceOutput
 import org.churchpresenter.settings.withNdiOutput
 import org.churchpresenter.settings.withOmtOutput
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.OutputKind
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.display_lower_third
+import org.churchpresenter.strings.generated.resources.display_stage_monitor
+import org.churchpresenter.strings.generated.resources.full_screen
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /** The settings change that points output [screenIndex] of [outputKind] at profile [pickedId]. */
 internal fun withPreviewProfile(

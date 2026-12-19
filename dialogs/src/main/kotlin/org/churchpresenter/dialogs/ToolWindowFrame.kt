@@ -5,12 +5,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.rememberDialogState
-import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_app_icon
-import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.sharedui.utils.OwnedDialogWindow
 import org.churchpresenter.sharedui.utils.uiScaledWindowSize
 import org.churchpresenter.sharedui.utils.usableScreenArea
+import org.jetbrains.compose.resources.painterResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /**
  * The window a tool asks for: its title, its opening size, and what closing it does. A [maximized]

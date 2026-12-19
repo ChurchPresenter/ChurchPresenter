@@ -2,7 +2,6 @@
 
 package org.churchpresenter.signage.tab
 
-import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -10,19 +9,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.v2.runComposeUiTest
-import org.churchpresenter.theme.ChurchPresenterTheme
-import org.churchpresenter.theme.ThemeMode
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.v2.runComposeUiTest
 import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
 import org.churchpresenter.signage.core.CecState
@@ -32,6 +30,8 @@ import org.churchpresenter.signage.core.ServerMessage
 import org.churchpresenter.signage.core.UpdateState
 import org.churchpresenter.signage.hub.PairingDecision
 import org.churchpresenter.signage.hub.PendingScreen
+import org.churchpresenter.theme.ChurchPresenterTheme
+import org.churchpresenter.theme.ThemeMode
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals

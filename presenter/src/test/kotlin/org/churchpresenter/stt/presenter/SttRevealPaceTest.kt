@@ -2,9 +2,9 @@ package org.churchpresenter.stt.presenter
 
 import org.churchpresenter.core.models.stt.STTSegment
 import org.churchpresenter.settings.CAPTION_STYLE_POP_ON
+import org.churchpresenter.settings.CAPTION_STYLE_ROLL_UP
 import org.churchpresenter.settings.CAPTION_STYLE_RSVP
 import org.churchpresenter.settings.CAPTION_STYLE_TICKER
-import org.churchpresenter.settings.CAPTION_STYLE_ROLL_UP
 import org.churchpresenter.settings.CaptionReading
 import org.churchpresenter.settings.DRIP_UNIT_WPM
 import org.churchpresenter.settings.READING_UNIT_WPM

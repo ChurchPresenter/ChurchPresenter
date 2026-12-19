@@ -3,11 +3,11 @@ package org.churchpresenter.liveoutput.settings
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import org.churchpresenter.canvas.DeckLinkManager
-import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.core.models.scene.Scene
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.screenKey
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.withScreenUsed
 
 /** The option [assignment]'s picture goes to: DeckLink by index, a screen by bounds. */

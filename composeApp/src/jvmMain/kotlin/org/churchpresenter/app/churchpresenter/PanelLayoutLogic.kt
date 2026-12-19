@@ -1,8 +1,8 @@
 package org.churchpresenter.app.churchpresenter
 
-import kotlin.math.roundToInt
 import androidx.compose.ui.window.WindowPlacement
 import org.churchpresenter.settings.AppSettings
+import kotlin.math.roundToInt
 
 /*
  * The main screen's side panels: how wide each may be, how wide it is drawn, and how its width and

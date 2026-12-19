@@ -47,13 +47,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.defaults.SliderDefaults
 import org.churchpresenter.hosanna.composables.foundation.ButtonState
 import org.churchpresenter.hosanna.composables.foundation.SliderBubble
 import org.churchpresenter.hosanna.composables.foundation.SliderColors
 import org.churchpresenter.hosanna.composables.foundation.SliderThumb
 import org.churchpresenter.hosanna.composables.foundation.buttonState
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 import org.churchpresenter.hosanna.composables.foundation.sliderColors
 import org.churchpresenter.hosanna.composables.model.NumberRange
 import org.churchpresenter.hosanna.composables.model.applySliderKey
@@ -65,8 +65,8 @@ import org.churchpresenter.hosanna.composables.model.sliderOrigin
 import org.churchpresenter.hosanna.composables.model.sliderStepDots
 import org.churchpresenter.hosanna.composables.model.sliderValueAt
 import org.churchpresenter.hosanna.composables.model.snapToOrigin
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.tabular
-import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 
 private val EaseOut = CubicBezierEasing(0f, 0f, 0.58f, 1f)
 

@@ -1,6 +1,10 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.runtime.Composable
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.OutputScaleMode
+import org.churchpresenter.settings.WebPageView
+import org.churchpresenter.sharedui.utils.label
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.desktop_view
 import org.churchpresenter.strings.generated.resources.media
@@ -9,10 +13,6 @@ import org.churchpresenter.strings.generated.resources.pictures
 import org.churchpresenter.strings.generated.resources.profile_web_page_view
 import org.churchpresenter.strings.generated.resources.profile_web_page_view_follow
 import org.churchpresenter.strings.generated.resources.profile_web_page_view_note
-import org.churchpresenter.sharedui.utils.label
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.OutputScaleMode
-import org.churchpresenter.settings.WebPageView
 import org.jetbrains.compose.resources.stringResource
 
 /**

@@ -2,38 +2,38 @@
 
 package org.churchpresenter.appsettings.screenshot
 
-import org.churchpresenter.settings.HelperSettings
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.onAllNodesWithText
-import org.churchpresenter.appsettings.CHIPS_TOGGLE_TAG
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
-import androidx.compose.runtime.CompositionLocalProvider
 import org.churchpresenter.appsettings.AutoStartChange
 import org.churchpresenter.appsettings.AutoStartManager
 import org.churchpresenter.appsettings.AutoStartSwitch
+import org.churchpresenter.appsettings.CHIPS_TOGGLE_TAG
 import org.churchpresenter.appsettings.LocalAutoStart
 import org.churchpresenter.appsettings.LocalDefaultCalendarFolder
+import org.churchpresenter.appsettings.SystemSettingsTab
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.HelperSettings
 import org.churchpresenter.settings.TabLabelMargin
 import org.churchpresenter.settings.TabLabelStyle
-import org.churchpresenter.appsettings.SystemSettingsTab
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.theme.ChurchPresenterTheme
 import org.churchpresenter.theme.ThemeMode
 import java.io.File
 import kotlin.test.AfterTest
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * The System tab of the settings dialog, in both themes.

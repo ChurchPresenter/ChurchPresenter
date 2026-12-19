@@ -37,8 +37,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.utf16CodePoint
@@ -51,10 +51,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
-import org.churchpresenter.theme.ElevationLevel
-import org.churchpresenter.theme.StateAlpha
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.asOverline
 import org.churchpresenter.hosanna.composables.defaults.FieldDefaults
 import org.churchpresenter.hosanna.composables.defaults.MenuDefaults
 import org.churchpresenter.hosanna.composables.model.MenuEntry
@@ -67,9 +63,13 @@ import org.churchpresenter.hosanna.composables.model.itemCount
 import org.churchpresenter.hosanna.composables.model.menuKey
 import org.churchpresenter.hosanna.composables.model.menuRowContainer
 import org.churchpresenter.hosanna.composables.model.nextPickable
-import org.churchpresenter.theme.elevationShadow
 import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_check
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ElevationLevel
+import org.churchpresenter.theme.StateAlpha
+import org.churchpresenter.theme.asOverline
+import org.churchpresenter.theme.elevationShadow
 import org.jetbrains.compose.resources.painterResource
 
 @Composable

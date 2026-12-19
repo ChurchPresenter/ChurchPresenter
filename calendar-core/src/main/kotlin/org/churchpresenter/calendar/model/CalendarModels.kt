@@ -1,11 +1,11 @@
 package org.churchpresenter.calendar.model
 
 import kotlinx.serialization.Serializable
-import java.time.Duration
-import java.time.Instant
 import org.churchpresenter.core.models.schedule.CueAction
 import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import java.time.Duration
+import java.time.Instant
 
 /**
  * What the planner holds, and the one thing `calendar.json` contains.

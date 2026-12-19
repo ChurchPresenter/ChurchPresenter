@@ -1,11 +1,5 @@
 package org.churchpresenter.liveoutput
 
-import org.churchpresenter.presenter.BibleBandPhase
-import org.churchpresenter.presenter.BiblePresenter
-import org.churchpresenter.presenter.LocalBandOutgoing
-import org.churchpresenter.presenter.LocalBandSongLineIndex
-import org.churchpresenter.presenter.LocalLottieBandClock
-import org.churchpresenter.presenter.LottieBandTestSupport
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -25,6 +19,12 @@ import org.churchpresenter.lottiegen.band.BandTextAlign
 import org.churchpresenter.lottiegen.band.BibleLottieGenConfig
 import org.churchpresenter.lottiegen.band.SlotLayout
 import org.churchpresenter.lottiegen.band.TextAnimation
+import org.churchpresenter.presenter.BibleBandPhase
+import org.churchpresenter.presenter.BiblePresenter
+import org.churchpresenter.presenter.LocalBandOutgoing
+import org.churchpresenter.presenter.LocalBandSongLineIndex
+import org.churchpresenter.presenter.LocalLottieBandClock
+import org.churchpresenter.presenter.LottieBandTestSupport
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.BibleSettings

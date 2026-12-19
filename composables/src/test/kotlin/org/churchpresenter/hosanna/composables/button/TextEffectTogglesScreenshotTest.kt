@@ -4,9 +4,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
-import kotlin.test.Test
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.testing.hosannaComponent
+import org.churchpresenter.theme.AppTheme
+import kotlin.test.Test
 
 class TextEffectTogglesScreenshotTest {
 

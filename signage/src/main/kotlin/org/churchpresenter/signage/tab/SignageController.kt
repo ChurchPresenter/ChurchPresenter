@@ -1,6 +1,5 @@
 package org.churchpresenter.signage.tab
 
-import org.churchpresenter.signage.smugmug.SmugMugProgress
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -20,6 +19,7 @@ import org.churchpresenter.signage.hub.ScreenLink
 import org.churchpresenter.signage.hub.SignageHub
 import org.churchpresenter.signage.smugmug.JdkSmugMugHttp
 import org.churchpresenter.signage.smugmug.SmugMugHttp
+import org.churchpresenter.signage.smugmug.SmugMugProgress
 import org.churchpresenter.signage.smugmug.SmugMugState
 import java.nio.file.Path
 import java.time.ZoneId

@@ -4,8 +4,8 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
-import kotlin.math.abs
 import org.churchpresenter.hosanna.composables.defaults.ColorFieldDefaults
+import kotlin.math.abs
 
 private const val DEGREES = 360f
 

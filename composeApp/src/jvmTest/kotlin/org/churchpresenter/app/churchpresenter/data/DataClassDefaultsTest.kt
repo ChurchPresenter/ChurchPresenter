@@ -5,9 +5,9 @@ import org.churchpresenter.bible.BibleSearch
 import org.churchpresenter.core.models.songs.CachedSong
 import org.churchpresenter.core.models.songs.SongCache
 import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.crosswordtab.data.CrosswordCell
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import org.churchpresenter.crosswordtab.data.CrosswordCell
 
 /**
  * Default values for the small `data class`es in this package that every call site so far has

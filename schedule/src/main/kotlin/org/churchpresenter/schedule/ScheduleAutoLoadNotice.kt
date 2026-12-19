@@ -1,16 +1,13 @@
 package org.churchpresenter.schedule
 
-import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
-import org.churchpresenter.hosanna.composables.surface.AlertDialog
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -18,35 +15,38 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import kotlinx.coroutines.delay
+import org.churchpresenter.calendar.ScheduleServiceLink
+import org.churchpresenter.calendar.model.UpcomingLoad
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.AlertDialog
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_save
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
-import org.churchpresenter.strings.generated.resources.schedule_load_confirm_append
-import org.churchpresenter.strings.generated.resources.schedule_load_confirm_body
-import org.churchpresenter.strings.generated.resources.schedule_load_confirm_replace
-import org.churchpresenter.strings.generated.resources.schedule_load_confirm_title
-import org.churchpresenter.icons.generated.resources.ic_save
-import org.churchpresenter.strings.generated.resources.schedule_calendar_add
-import org.churchpresenter.strings.generated.resources.schedule_calendar_not_in
-import org.churchpresenter.strings.generated.resources.schedule_calendar_save
-import org.churchpresenter.strings.generated.resources.schedule_calendar_unsaved
 import org.churchpresenter.strings.generated.resources.schedule_autoload_days_hours
 import org.churchpresenter.strings.generated.resources.schedule_autoload_hours_minutes
 import org.churchpresenter.strings.generated.resources.schedule_autoload_load_now
 import org.churchpresenter.strings.generated.resources.schedule_autoload_minutes
 import org.churchpresenter.strings.generated.resources.schedule_autoload_notice
 import org.churchpresenter.strings.generated.resources.schedule_autoload_notice_now
-import kotlinx.coroutines.delay
-import org.churchpresenter.calendar.ScheduleServiceLink
-import org.churchpresenter.calendar.model.UpcomingLoad
+import org.churchpresenter.strings.generated.resources.schedule_calendar_add
+import org.churchpresenter.strings.generated.resources.schedule_calendar_not_in
+import org.churchpresenter.strings.generated.resources.schedule_calendar_save
+import org.churchpresenter.strings.generated.resources.schedule_calendar_unsaved
+import org.churchpresenter.strings.generated.resources.schedule_load_confirm_append
+import org.churchpresenter.strings.generated.resources.schedule_load_confirm_body
+import org.churchpresenter.strings.generated.resources.schedule_load_confirm_replace
+import org.churchpresenter.strings.generated.resources.schedule_load_confirm_title
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import java.time.Duration
 import java.time.LocalDateTime
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /**
  * `Loading Sunday Morning in 1 h 20 min` and a **Load now** button: the calendar's next planned

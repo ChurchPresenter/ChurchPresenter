@@ -2,34 +2,34 @@
 
 package org.churchpresenter.songs.screenshot
 
-import androidx.compose.ui.test.onNodeWithTag
-import org.churchpresenter.songs.SONG_NOTES_TAG
-import org.churchpresenter.songs.verseMode
-import org.churchpresenter.songs.defaultSongs
-import org.churchpresenter.songs.updateSelectedSongbook
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.rightClick
-import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.songs.SongFixture
-import org.churchpresenter.songs.SongsViewModel
-import org.churchpresenter.songs.search
-import org.churchpresenter.songs.songsTab
-import org.churchpresenter.settings.utils.Constants
-import kotlin.test.Test
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.Modifier
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.Box
-import org.churchpresenter.songs.SongsLoaded
+import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.screenshot.bothThemes
 import org.churchpresenter.sharedui.screenshot.captureComponent
 import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.songs.SONG_NOTES_TAG
+import org.churchpresenter.songs.SongFixture
+import org.churchpresenter.songs.SongsLoaded
+import org.churchpresenter.songs.SongsViewModel
+import org.churchpresenter.songs.defaultSongs
+import org.churchpresenter.songs.search
+import org.churchpresenter.songs.songsTab
+import org.churchpresenter.songs.updateSelectedSongbook
+import org.churchpresenter.songs.verseMode
+import kotlin.test.Test
 
 class SongsTabScreenshotTest {
 

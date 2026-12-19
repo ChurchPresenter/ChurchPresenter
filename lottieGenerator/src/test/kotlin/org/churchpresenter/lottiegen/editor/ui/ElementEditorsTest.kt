@@ -34,11 +34,11 @@ import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.choose
 import org.churchpresenter.lottiegen.ui.click
 import org.churchpresenter.lottiegen.ui.clickDescription
+import org.churchpresenter.lottiegen.ui.components.FakePickers
+import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
 import org.churchpresenter.lottiegen.ui.fillEveryField
 import org.churchpresenter.lottiegen.ui.hasNode
 import org.churchpresenter.lottiegen.ui.showDark
-import org.churchpresenter.lottiegen.ui.components.FakePickers
-import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
 import java.awt.image.BufferedImage
 import java.io.File
 import java.nio.file.Files

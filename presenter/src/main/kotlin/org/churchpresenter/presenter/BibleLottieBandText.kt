@@ -1,7 +1,7 @@
 package org.churchpresenter.presenter
 
-import kotlin.math.ceil
 import org.churchpresenter.lottiegen.lottie.LottieTextShaping
+import kotlin.math.ceil
 
 /**
  * What each layer of a ticker band shows: every text layer carries its own reference at its head and

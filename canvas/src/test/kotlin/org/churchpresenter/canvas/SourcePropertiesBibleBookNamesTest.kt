@@ -2,7 +2,6 @@
 
 package org.churchpresenter.canvas
 
-import kotlin.test.assertNull
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -17,6 +16,7 @@ import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 
 class SourcePropertiesBibleBookNamesTest {
 

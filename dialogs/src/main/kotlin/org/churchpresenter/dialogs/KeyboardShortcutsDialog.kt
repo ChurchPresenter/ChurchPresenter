@@ -15,9 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,9 +27,22 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.core.models.shortcuts.KeyChord
+import org.churchpresenter.helper.ui.GuideSpotlightHost
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.model.ChipColor
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_warning
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.models.ShortcutScope
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.sharedui.utils.ShortcutMap
+import org.churchpresenter.sharedui.utils.label
+import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
+import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.menu_keyboard_shortcuts
 import org.churchpresenter.strings.generated.resources.shortcut_category_mouse
 import org.churchpresenter.strings.generated.resources.shortcut_conflicts_many
@@ -45,21 +55,11 @@ import org.churchpresenter.strings.generated.resources.shortcut_scope_mouse_hint
 import org.churchpresenter.strings.generated.resources.shortcut_search_match_many
 import org.churchpresenter.strings.generated.resources.shortcut_search_match_one
 import org.churchpresenter.strings.generated.resources.shortcut_search_results
-import org.churchpresenter.helper.ui.GuideSpotlightHost
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.shortcuts.KeyChord
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.sharedui.models.ShortcutScope
-import org.churchpresenter.sharedui.utils.ShortcutMap
-import org.churchpresenter.sharedui.utils.label
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.hosanna.composables.chip.FilterChip
-import org.churchpresenter.hosanna.composables.model.ChipColor
-import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** Test tag for the reset-everything button, which several tests need to locate. */
 internal const val SHORTCUT_RESET_ALL_TAG = "shortcut_reset_all"

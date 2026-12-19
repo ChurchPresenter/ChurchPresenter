@@ -1,10 +1,10 @@
 package org.churchpresenter.planningcenter
 
-import org.churchpresenter.bible.Bible
-import org.churchpresenter.bible.BibleVerse
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.runBlocking
+import org.churchpresenter.bible.Bible
+import org.churchpresenter.bible.BibleVerse
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull

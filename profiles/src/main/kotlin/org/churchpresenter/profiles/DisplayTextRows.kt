@@ -1,8 +1,13 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.ScreenPositionPicker
+import org.churchpresenter.sharedui.composables.ShadowDetailRow
+import org.churchpresenter.sharedui.composables.TextStyleButtons
+import org.churchpresenter.sharedui.utils.rememberSystemFonts
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.center
 import org.churchpresenter.strings.generated.resources.left
@@ -28,13 +33,8 @@ import org.churchpresenter.strings.generated.resources.profile_text_size
 import org.churchpresenter.strings.generated.resources.profile_text_size_unit
 import org.churchpresenter.strings.generated.resources.profile_text_style
 import org.churchpresenter.strings.generated.resources.right
-import org.churchpresenter.sharedui.composables.ScreenPositionPicker
-import org.churchpresenter.sharedui.composables.ShadowDetailRow
-import org.churchpresenter.sharedui.composables.TextStyleButtons
-import org.churchpresenter.sharedui.utils.rememberSystemFonts
-import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 private val DISPLAY_FONT_SIZES = 8..200
 private const val DISPLAY_SIZE_STEP = 2

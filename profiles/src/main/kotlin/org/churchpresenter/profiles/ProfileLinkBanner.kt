@@ -1,7 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.toggleRow
-import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -13,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountTree
 import androidx.compose.material.icons.filled.Link
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,6 +23,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.interaction.toggleRow
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.followsInSection
+import org.churchpresenter.settings.overrideCount
+import org.churchpresenter.settings.sectionsFollowing
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_banner_linked_lead
 import org.churchpresenter.strings.generated.resources.profile_banner_linked_rest
@@ -42,12 +46,8 @@ import org.churchpresenter.strings.generated.resources.profile_link_master
 import org.churchpresenter.strings.generated.resources.profile_names_and
 import org.churchpresenter.strings.generated.resources.profile_only_changes
 import org.churchpresenter.strings.generated.resources.profile_undo
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.followsInSection
-import org.churchpresenter.settings.sectionsFollowing
-import org.churchpresenter.settings.overrideCount
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /** The start of the header's second line: linked to whom, master of how many, or standalone. */
 @Composable

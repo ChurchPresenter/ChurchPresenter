@@ -18,12 +18,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.sharedui.composables.OutlinedText
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
-import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
-import org.churchpresenter.sharedui.utils.combinedTextDecoration
-import org.churchpresenter.sharedui.utils.spacingEm
-import org.churchpresenter.sharedui.utils.styledDisplayText
 import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.settings.BIBLE_REFERENCE_BOX
 import org.churchpresenter.settings.BIBLE_TEXT_BOX
@@ -33,11 +27,17 @@ import org.churchpresenter.settings.TextBox
 import org.churchpresenter.settings.boxAt
 import org.churchpresenter.settings.textBoxKey
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.OutlinedText
 import org.churchpresenter.sharedui.presenter.BoxFitText
 import org.churchpresenter.sharedui.presenter.BoxedItem
 import org.churchpresenter.sharedui.presenter.clearOf
 import org.churchpresenter.sharedui.presenter.fitInBox
 import org.churchpresenter.sharedui.presenter.rectIn
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
+import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
+import org.churchpresenter.sharedui.utils.combinedTextDecoration
+import org.churchpresenter.sharedui.utils.spacingEm
+import org.churchpresenter.sharedui.utils.styledDisplayText
 
 /** The item name [this] element's boxes are stored under. */
 private val BibleStyleElement.boxItem: String

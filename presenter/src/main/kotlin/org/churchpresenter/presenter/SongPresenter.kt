@@ -1,6 +1,5 @@
 package org.churchpresenter.presenter
 
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -18,17 +17,18 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.canvas.CameraDevice
 import org.churchpresenter.canvas.CameraDeviceCatalog
 import org.churchpresenter.canvas.cameraResolves
-import org.churchpresenter.sharedui.utils.calculateChordChartFontSize
 import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongBackgroundType
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.ContentRegion
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.utils.calculateChordChartFontSize
 import org.churchpresenter.songchords.ChordTransposer
 
 internal const val SONG_SHADOW_OFFSET_PX = 6f

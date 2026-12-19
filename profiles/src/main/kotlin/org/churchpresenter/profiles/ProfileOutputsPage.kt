@@ -13,12 +13,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Lan
+import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.SettingsInputAntenna
 import androidx.compose.material.icons.filled.Tv
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,30 +26,32 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.BLANK_OUTPUT_PROFILE_ID
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.isScreenUnused
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.browser_source_output_label
 import org.churchpresenter.strings.generated.resources.identify_screen
 import org.churchpresenter.strings.generated.resources.ndi_output_numbered
 import org.churchpresenter.strings.generated.resources.omt_output_numbered
 import org.churchpresenter.strings.generated.resources.output_profile_blank
+import org.churchpresenter.strings.generated.resources.profile_not_in_use
 import org.churchpresenter.strings.generated.resources.profile_outputs_empty
 import org.churchpresenter.strings.generated.resources.profile_outputs_group
 import org.churchpresenter.strings.generated.resources.profile_outputs_hint
 import org.churchpresenter.strings.generated.resources.profile_outputs_not_used
 import org.churchpresenter.strings.generated.resources.profile_outputs_uses_other
 import org.churchpresenter.strings.generated.resources.profile_outputs_uses_this
-import org.churchpresenter.strings.generated.resources.profile_not_in_use
 import org.churchpresenter.strings.generated.resources.screen_number
-import org.churchpresenter.settings.BLANK_OUTPUT_PROFILE_ID
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.ProjectionSettings
-import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.settings.isScreenUnused
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /** Which of the three output lists a tile stands for. */
 internal enum class OutputKind { SCREEN, NDI, OMT, BROWSER_SOURCE }

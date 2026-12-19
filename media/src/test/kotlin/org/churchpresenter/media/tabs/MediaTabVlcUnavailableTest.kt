@@ -4,10 +4,10 @@ package org.churchpresenter.media.tabs
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithText
-import kotlin.test.Test
-import kotlin.test.assertTrue
 import org.churchpresenter.sharedui.testing.renderedText
 import org.churchpresenter.sharedui.testing.showsContainingText
+import kotlin.test.Test
+import kotlin.test.assertTrue
 
 /**
  * What the Media tab says when VLC cannot be used — which is the entire tab in that state, and the

@@ -31,23 +31,23 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.ElevationLevel
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.defaults.SwitchDefaults
 import org.churchpresenter.hosanna.composables.defaults.SwitchMetrics
 import org.churchpresenter.hosanna.composables.foundation.ButtonState
 import org.churchpresenter.hosanna.composables.foundation.Spinner
 import org.churchpresenter.hosanna.composables.foundation.SwitchColors
 import org.churchpresenter.hosanna.composables.foundation.buttonState
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 import org.churchpresenter.hosanna.composables.foundation.focusRing
 import org.churchpresenter.hosanna.composables.foundation.switchColors
 import org.churchpresenter.hosanna.composables.model.SwitchLayout
-import org.churchpresenter.theme.elevationShadow
-import org.churchpresenter.theme.tabular
 import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_check
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ElevationLevel
+import org.churchpresenter.theme.elevationShadow
+import org.churchpresenter.theme.tabular
 import org.jetbrains.compose.resources.painterResource
-import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 
 private val EaseOut = CubicBezierEasing(0f, 0f, 0.58f, 1f)
 

@@ -10,10 +10,10 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.diagnostics.Log
 import java.io.ByteArrayInputStream
 import java.util.Base64
 import javax.imageio.ImageIO
-import org.churchpresenter.diagnostics.Log
 
 /** One browser source's page over DevTools: connecting to it, setting it up, and screenshotting it. */
 internal object CdpPages {

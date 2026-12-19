@@ -1,6 +1,5 @@
 package org.churchpresenter.bibleengine.socket
 
-import org.churchpresenter.bibleengine.engine.ScriptureEvent
 import io.ktor.websocket.Frame
 import io.ktor.websocket.WebSocketSession
 import kotlinx.coroutines.CoroutineScope
@@ -12,6 +11,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import org.churchpresenter.bibleengine.engine.ScriptureEvent
 import java.util.concurrent.ConcurrentHashMap
 
 /**

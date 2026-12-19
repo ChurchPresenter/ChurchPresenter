@@ -2,13 +2,13 @@
 
 package org.churchpresenter.bibleeditor.ui
 
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performTextReplacement
-import androidx.compose.ui.geometry.Offset
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.KJV_17
 import kotlin.test.Test
 import kotlin.test.assertFalse

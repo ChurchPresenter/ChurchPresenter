@@ -3,7 +3,6 @@ package org.churchpresenter.canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-
 import org.churchpresenter.core.models.scene.Scene
 
 @Composable

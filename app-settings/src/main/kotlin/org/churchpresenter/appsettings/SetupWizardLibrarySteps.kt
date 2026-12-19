@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Tv
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -19,13 +18,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.background
 import org.churchpresenter.strings.generated.resources.content_outputs
 import org.churchpresenter.strings.generated.resources.content_outputs_enabled_short
 import org.churchpresenter.strings.generated.resources.detected_screens
-import org.churchpresenter.strings.generated.resources.full_screen
 import org.churchpresenter.strings.generated.resources.display_mode
+import org.churchpresenter.strings.generated.resources.full_screen
 import org.churchpresenter.strings.generated.resources.identify_screen
 import org.churchpresenter.strings.generated.resources.key_output
 import org.churchpresenter.strings.generated.resources.key_output_none
@@ -44,8 +44,8 @@ import org.churchpresenter.strings.generated.resources.setup_proj_subtitle
 import org.churchpresenter.strings.generated.resources.setup_proj_tip
 import org.churchpresenter.strings.generated.resources.setup_proj_tip2
 import org.churchpresenter.strings.generated.resources.setup_proj_title
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 // ── Step 6: projection ───────────────────────────────────────────────────────────────────────
 

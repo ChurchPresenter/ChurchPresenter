@@ -1,12 +1,12 @@
 package org.churchpresenter.bibleengine.tools
 
-import org.churchpresenter.bibleengine.detection.BookResolver
-import org.churchpresenter.bibleengine.detection.ReferenceWatcher
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import org.churchpresenter.bibleengine.detection.BookResolver
+import org.churchpresenter.bibleengine.detection.ReferenceWatcher
 import java.io.File
 import java.io.PrintStream
 

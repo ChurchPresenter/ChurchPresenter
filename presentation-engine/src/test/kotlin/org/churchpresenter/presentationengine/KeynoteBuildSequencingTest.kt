@@ -1,16 +1,15 @@
 package org.churchpresenter.presentationengine
 
-import org.junit.jupiter.api.io.TempDir
 import org.churchpresenter.presentationengine.Fixtures.ProtoWriter
 import org.churchpresenter.presentationengine.keynote.IwaMessage
 import org.churchpresenter.presentationengine.keynote.KeynoteBuildMapper
 import org.churchpresenter.presentationengine.keynote.KnDrawable
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import org.churchpresenter.presentationengine.keynote.KnGeometry
 import org.churchpresenter.presentationengine.keynote.KnParagraph
 import org.churchpresenter.presentationengine.keynote.KnPlacedDrawable
 import org.churchpresenter.presentationengine.keynote.ObjectIndex
 import org.churchpresenter.presentationengine.model.EffectSpec
+import org.junit.jupiter.api.io.TempDir
 import java.awt.Color
 import java.io.File
 import kotlin.test.Test
@@ -18,6 +17,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 /**
  * How a Keynote slide's builds become **click steps**.

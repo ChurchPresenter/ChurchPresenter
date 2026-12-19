@@ -19,8 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,16 +32,18 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.bibleeditor.BibleEditorState
 import org.churchpresenter.bibleeditor.MissingTab
 import org.churchpresenter.bibleeditor.MissingVerse
+import org.churchpresenter.bibleeditor.Numbering
 import org.churchpresenter.bibleeditor.bookNameOf
 import org.churchpresenter.bibleeditor.isRestored
 import org.churchpresenter.bibleeditor.openMissing
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_check
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_editor_checking
 import org.churchpresenter.strings.generated.resources.bible_editor_close
-import org.churchpresenter.strings.generated.resources.bible_editor_matched
 import org.churchpresenter.strings.generated.resources.bible_editor_copied
 import org.churchpresenter.strings.generated.resources.bible_editor_copy_list
 import org.churchpresenter.strings.generated.resources.bible_editor_empty_all_done
@@ -52,6 +52,7 @@ import org.churchpresenter.strings.generated.resources.bible_editor_empty_none
 import org.churchpresenter.strings.generated.resources.bible_editor_empty_none_body
 import org.churchpresenter.strings.generated.resources.bible_editor_empty_restored
 import org.churchpresenter.strings.generated.resources.bible_editor_empty_restored_body
+import org.churchpresenter.strings.generated.resources.bible_editor_matched
 import org.churchpresenter.strings.generated.resources.bible_editor_missing_title
 import org.churchpresenter.strings.generated.resources.bible_editor_report_header
 import org.churchpresenter.strings.generated.resources.bible_editor_stat_chapters
@@ -65,12 +66,11 @@ import org.churchpresenter.strings.generated.resources.bible_editor_tab_restored
 import org.churchpresenter.strings.generated.resources.bible_editor_type_it
 import org.churchpresenter.strings.generated.resources.bible_editor_type_next
 import org.churchpresenter.strings.generated.resources.bible_editor_view
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.bibleeditor.Numbering
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.DefaultAppShapes
 
 private val DialogShape = DefaultAppShapes.xl
 private const val SCRIM_ALPHA = 0.55f

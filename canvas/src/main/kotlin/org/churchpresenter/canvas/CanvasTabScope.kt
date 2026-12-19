@@ -1,34 +1,34 @@
 package org.churchpresenter.canvas
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.core.models.scene.Scene
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.WindowLayoutSettings
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.background_camera_option
+import org.churchpresenter.strings.generated.resources.canvas_source_bible
 import org.churchpresenter.strings.generated.resources.canvas_source_browser
 import org.churchpresenter.strings.generated.resources.canvas_source_color
 import org.churchpresenter.strings.generated.resources.canvas_source_image
-import org.churchpresenter.strings.generated.resources.canvas_source_text
-import org.churchpresenter.strings.generated.resources.canvas_source_video
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.core.models.scene.Scene
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.strings.generated.resources.canvas_source_timer
-import org.churchpresenter.strings.generated.resources.canvas_source_qrcode
-import org.churchpresenter.strings.generated.resources.background_camera_option
-import org.churchpresenter.strings.generated.resources.canvas_source_screen_capture
 import org.churchpresenter.strings.generated.resources.canvas_source_ndi
 import org.churchpresenter.strings.generated.resources.canvas_source_omt
-import org.churchpresenter.strings.generated.resources.canvas_source_bible
-import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.State
-import androidx.compose.ui.unit.Density
-import org.churchpresenter.settings.WindowLayoutSettings
+import org.churchpresenter.strings.generated.resources.canvas_source_qrcode
+import org.churchpresenter.strings.generated.resources.canvas_source_screen_capture
+import org.churchpresenter.strings.generated.resources.canvas_source_text
+import org.churchpresenter.strings.generated.resources.canvas_source_timer
+import org.churchpresenter.strings.generated.resources.canvas_source_video
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Everything the Canvas tab's pieces read, for one composition: its parameters, the panel sizes and

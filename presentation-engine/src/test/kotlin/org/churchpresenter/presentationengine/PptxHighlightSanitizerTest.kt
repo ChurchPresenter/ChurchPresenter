@@ -2,11 +2,11 @@ package org.churchpresenter.presentationengine
 
 import org.apache.poi.xslf.usermodel.XMLSlideShow
 import org.apache.poi.xslf.usermodel.XSLFTextRun
-import org.openxmlformats.schemas.drawingml.x2006.main.CTRegularTextRun
-import org.openxmlformats.schemas.drawingml.x2006.main.STSchemeColorVal
 import org.apache.xmlbeans.XmlObject
 import org.churchpresenter.presentationengine.pptx.PowerPointDeckSupport
 import org.churchpresenter.presentationengine.pptx.stripUnsupportedHighlights
+import org.openxmlformats.schemas.drawingml.x2006.main.CTRegularTextRun
+import org.openxmlformats.schemas.drawingml.x2006.main.STSchemeColorVal
 import java.awt.Rectangle
 import java.io.File
 import java.nio.file.Files

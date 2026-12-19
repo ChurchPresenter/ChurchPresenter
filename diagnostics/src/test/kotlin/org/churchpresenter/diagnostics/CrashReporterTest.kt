@@ -1,11 +1,11 @@
 package org.churchpresenter.diagnostics
 
-import io.sentry.SentryLevel
-import java.io.File
-import java.nio.file.Files
 import io.sentry.Breadcrumb
 import io.sentry.SentryEvent
+import io.sentry.SentryLevel
 import io.sentry.protocol.Message
+import java.io.File
+import java.nio.file.Files
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test

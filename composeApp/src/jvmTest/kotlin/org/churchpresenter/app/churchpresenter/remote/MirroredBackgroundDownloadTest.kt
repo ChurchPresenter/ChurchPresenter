@@ -1,23 +1,23 @@
 package org.churchpresenter.app.churchpresenter.remote
 
-import org.churchpresenter.server.CompanionServer
-import org.churchpresenter.server.InstanceLinkStatus
-import org.churchpresenter.server.updateBackgroundSettings
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
 import org.churchpresenter.app.churchpresenter.TestSingletons
+import org.churchpresenter.app.churchpresenter.testPort
+import org.churchpresenter.server.CompanionServer
+import org.churchpresenter.server.InstanceLinkStatus
+import org.churchpresenter.server.InstanceLinkViewModel
+import org.churchpresenter.server.updateBackgroundSettings
 import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.server.InstanceLinkViewModel
-import java.io.File
-import java.nio.file.Files
 import org.junit.AfterClass
 import org.junit.BeforeClass
+import java.io.File
+import java.nio.file.Files
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.app.churchpresenter.testPort
 
 /**
  * [downloadMirroredBackgroundSettings] — what a follower does when the operator has asked it to

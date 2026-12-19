@@ -1,13 +1,13 @@
 package org.churchpresenter.planningcenter.ui
 
 import io.mockk.coEvery
-import io.mockk.slot
 import io.mockk.mockkObject
+import io.mockk.slot
 import io.mockk.unmockkObject
 import kotlinx.coroutines.runBlocking
-import org.churchpresenter.planningcenter.PlanningCenterClient
 import org.churchpresenter.planningcenter.OAuthAttempt
 import org.churchpresenter.planningcenter.PlanningCenterAuthServer
+import org.churchpresenter.planningcenter.PlanningCenterClient
 import java.net.URI
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest

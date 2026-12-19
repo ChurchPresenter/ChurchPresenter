@@ -22,18 +22,18 @@ import io.ktor.server.websocket.webSocket
 import io.ktor.websocket.Frame
 import io.ktor.websocket.readText
 import kotlinx.coroutines.runBlocking
+import org.churchpresenter.obs.OBSSettingsTab
+import org.churchpresenter.obs.OBSWebSocketManager
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OBSSettings
-import org.churchpresenter.obs.OBSSettingsTab
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.theme.ChurchPresenterTheme
-import org.churchpresenter.obs.OBSWebSocketManager
 import org.churchpresenter.theme.ThemeMode
 import kotlin.test.AfterTest
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * The OBS tab of the settings dialog, in both themes.

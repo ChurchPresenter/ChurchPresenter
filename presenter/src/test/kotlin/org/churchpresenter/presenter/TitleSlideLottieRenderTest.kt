@@ -14,8 +14,8 @@ import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.lottiegen.band.BibleLottieGenConfig
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.settings.withTitleSlideLottie
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.withTitleSlideLottie
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest

@@ -12,7 +12,6 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.settings.ColourAdjust
 import org.churchpresenter.settings.OutputMerge
 import org.churchpresenter.settings.TileCorrection
@@ -34,6 +33,7 @@ import org.churchpresenter.strings.generated.resources.wall_lut_filter
 import org.churchpresenter.strings.generated.resources.wall_lut_sub
 import org.churchpresenter.strings.generated.resources.wall_percent
 import org.churchpresenter.strings.generated.resources.wall_saturation
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import java.io.File

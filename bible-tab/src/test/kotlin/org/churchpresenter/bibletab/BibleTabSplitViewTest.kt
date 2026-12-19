@@ -11,11 +11,11 @@ import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.testing.showsExactly
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.showsExactly
 
 /**
  * Split-browse mode: the right-hand live-chapter panel that lets the operator read ahead in the

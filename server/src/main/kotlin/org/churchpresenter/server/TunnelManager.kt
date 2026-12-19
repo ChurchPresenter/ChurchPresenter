@@ -7,11 +7,13 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+import org.churchpresenter.sharedui.utils.GuardedShutdownHook
+import org.churchpresenter.sharedui.utils.addGuardedShutdownHook
 import java.io.File
 import java.io.IOException
 import java.net.URI
@@ -21,8 +23,6 @@ import java.net.http.HttpResponse
 import java.security.MessageDigest
 import java.time.Duration
 import java.util.Properties
-import org.churchpresenter.sharedui.utils.GuardedShutdownHook
-import org.churchpresenter.sharedui.utils.addGuardedShutdownHook
 
 private const val HTTP_OK = 200
 private const val TUNNEL_READY_TIMEOUT_MS = 30_000L

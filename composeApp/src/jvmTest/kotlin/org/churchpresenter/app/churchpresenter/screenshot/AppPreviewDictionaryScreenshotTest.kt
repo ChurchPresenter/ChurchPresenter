@@ -11,8 +11,8 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import org.churchpresenter.sharedui.models.Tabs
-import kotlin.test.Test
 import org.churchpresenter.sharedui.screenshot.RENDER_TIMEOUT_MS
+import kotlin.test.Test
 
 class AppPreviewDictionaryScreenshotTest {
 

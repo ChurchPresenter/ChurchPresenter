@@ -2,7 +2,6 @@ package org.churchpresenter.signage.tab
 
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
-import org.churchpresenter.signage.core.Orientation
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -10,6 +9,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import org.churchpresenter.diagnostics.Log
+import org.churchpresenter.signage.core.Orientation
 import org.churchpresenter.signage.core.ScheduleBlock
 import org.churchpresenter.signage.core.ScreenMessage
 import org.churchpresenter.signage.core.SignageJson

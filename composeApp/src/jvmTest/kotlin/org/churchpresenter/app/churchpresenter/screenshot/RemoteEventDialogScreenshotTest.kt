@@ -2,25 +2,25 @@
 
 package org.churchpresenter.app.churchpresenter.screenshot
 
-import org.churchpresenter.app.churchpresenter.remote.drawingEventLabel
-import org.churchpresenter.core.models.songs.SongItem
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.server.RemoteEvent
-import org.churchpresenter.dialogs.RemoteEventDialogContent
-import org.churchpresenter.server.RemoteEventType
-import org.churchpresenter.dialogs.resolveRemoteEventPresentation
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.app.churchpresenter.remote.batchEventSummary
+import org.churchpresenter.app.churchpresenter.remote.drawingEventLabel
 import org.churchpresenter.app.churchpresenter.remote.remoteEventLabel
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.dialogs.RemoteEventDialogContent
+import org.churchpresenter.dialogs.resolveRemoteEventPresentation
+import org.churchpresenter.server.RemoteEvent
+import org.churchpresenter.server.RemoteEventType
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.theme.ChurchPresenterTheme
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * The remote-permission dialog — what an operator is asked when a phone tries to do something — in

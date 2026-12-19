@@ -1,26 +1,26 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.diagnostics.UiActivity
-import org.churchpresenter.sharedui.models.Tabs
-import androidx.compose.runtime.withFrameNanos
-import org.churchpresenter.bibletab.goLiveWithReference
-import org.churchpresenter.bibletab.searchFor
-import org.churchpresenter.songs.ScheduleSongAction
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.churchpresenter.bibletab.goLiveWithReference
+import org.churchpresenter.bibletab.searchFor
+import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.diagnostics.UiActivity
 import org.churchpresenter.media.composables.SoftwareVideoPlayer
 import org.churchpresenter.media.composables.VideoPlayer
 import org.churchpresenter.media.composables.isVlcAvailable
 import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.sharedui.models.Tabs
+import org.churchpresenter.songs.ScheduleSongAction
 import java.awt.GraphicsEnvironment
 
 /**

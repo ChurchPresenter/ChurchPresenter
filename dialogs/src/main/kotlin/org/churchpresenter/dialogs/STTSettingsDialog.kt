@@ -1,6 +1,5 @@
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -17,8 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -26,27 +23,30 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BibleEngineSettings
+import org.churchpresenter.settings.STTSettings
+import org.churchpresenter.sharedui.composables.LabeledCheckbox
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_engine_detect
 import org.churchpresenter.strings.generated.resources.bible_engine_host
-import org.churchpresenter.strings.generated.resources.server_port
 import org.churchpresenter.strings.generated.resources.bible_engine_run_local
 import org.churchpresenter.strings.generated.resources.close
-import org.churchpresenter.strings.generated.resources.stt_help_dev_mode
-import org.churchpresenter.strings.generated.resources.stt_settings_dialog_title
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import org.churchpresenter.theme.ProvideUiScale
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.BibleEngineSettings
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.LabeledCheckbox
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.settings.STTSettings
+import org.churchpresenter.strings.generated.resources.server_port
 import org.churchpresenter.strings.generated.resources.stt_connect_on_startup
 import org.churchpresenter.strings.generated.resources.stt_go_live_on_startup
 import org.churchpresenter.strings.generated.resources.stt_go_live_on_startup_hint
-import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.strings.generated.resources.stt_help_dev_mode
+import org.churchpresenter.strings.generated.resources.stt_settings_dialog_title
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ProvideUiScale
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

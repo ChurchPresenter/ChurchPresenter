@@ -8,13 +8,13 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.requestFocus
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.core.models.presentation.AnimationType
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.testing.showsContainingText
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.showsContainingText
 
 /**
  * The slideshow settings on the Pictures tab: how long each image is held, how long the transition

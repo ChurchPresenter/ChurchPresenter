@@ -1,8 +1,8 @@
 package org.churchpresenter.diagnostics
 
-import io.sentry.ITransaction
 import io.sentry.Attachment
 import io.sentry.Breadcrumb
+import io.sentry.ITransaction
 import io.sentry.Sentry
 import io.sentry.SentryEvent
 import io.sentry.SentryLevel

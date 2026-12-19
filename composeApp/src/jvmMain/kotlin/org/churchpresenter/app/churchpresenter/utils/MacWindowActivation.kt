@@ -4,8 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.window.FrameWindowScope
 import kotlinx.coroutines.delay
-import java.awt.Desktop
 import org.churchpresenter.profiles.isMacOs
+import java.awt.Desktop
 
 private const val APPKIT_SETTLE_MS = 300L
 

@@ -1,23 +1,23 @@
 package org.churchpresenter.bibletab
 
+import androidx.compose.runtime.MutableState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import androidx.compose.runtime.MutableState
+import org.churchpresenter.bible.Bible
+import org.churchpresenter.bible.BibleLoadError
+import org.churchpresenter.bibleedits.BibleEditsStore
+import org.churchpresenter.bibleedits.applySavedEdits
+import org.churchpresenter.bibleformats.catalog.BibleInstallSupport
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleSyncMode
 import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.operatorBibleSettings
-import org.churchpresenter.bible.Bible
-import org.churchpresenter.bibleformats.catalog.BibleInstallSupport
-import org.churchpresenter.bible.BibleLoadError
-import org.churchpresenter.bibleedits.BibleEditsStore
-import org.churchpresenter.bibleedits.applySavedEdits
 import java.io.File
 
 /**

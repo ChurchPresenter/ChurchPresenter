@@ -3,8 +3,8 @@ package org.churchpresenter.server
 import org.bouncycastle.asn1.DEROctetString
 import org.bouncycastle.asn1.x500.X500Name
 import org.bouncycastle.asn1.x509.BasicConstraints
-import org.bouncycastle.asn1.x509.Extension
 import org.bouncycastle.asn1.x509.ExtendedKeyUsage
+import org.bouncycastle.asn1.x509.Extension
 import org.bouncycastle.asn1.x509.GeneralName
 import org.bouncycastle.asn1.x509.GeneralNames
 import org.bouncycastle.asn1.x509.KeyPurposeId
@@ -20,10 +20,11 @@ import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.settings.utils.Constants
 import java.io.File
-import java.io.StringWriter
 import java.io.IOException
+import java.io.StringWriter
 import java.math.BigInteger
 import java.net.InetAddress
+import java.security.GeneralSecurityException
 import java.security.KeyPair
 import java.security.KeyPairGenerator
 import java.security.KeyStore
@@ -33,7 +34,6 @@ import java.security.SecureRandom
 import java.security.Security
 import java.security.cert.X509Certificate
 import java.security.spec.ECGenParameterSpec
-import java.security.GeneralSecurityException
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.Date

@@ -1,8 +1,8 @@
 package org.churchpresenter.app.churchpresenter
 
 import org.churchpresenter.liveoutput.isScreenIndexValid
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.utils.Constants
 
 private const val DEV_WINDOW_BASE_OFFSET_DP = 40
 

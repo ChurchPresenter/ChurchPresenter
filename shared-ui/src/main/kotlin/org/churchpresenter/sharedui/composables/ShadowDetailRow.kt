@@ -11,8 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.color
-import org.churchpresenter.strings.generated.resources.shadow_size
 import org.churchpresenter.strings.generated.resources.shadow_opacity
+import org.churchpresenter.strings.generated.resources.shadow_size
 import org.jetbrains.compose.resources.stringResource
 
 /**

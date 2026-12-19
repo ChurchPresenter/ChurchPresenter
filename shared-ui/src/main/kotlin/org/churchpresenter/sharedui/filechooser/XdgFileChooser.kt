@@ -17,9 +17,9 @@ import java.io.IOException
 import java.net.URI
 import java.nio.file.Path
 import javax.swing.filechooser.FileNameExtensionFilter
+import kotlin.io.use
 import kotlin.random.Random
 import kotlin.random.nextULong
-import kotlin.io.use
 
 private const val HEX_RADIX = 16
 

@@ -1,11 +1,12 @@
 package org.churchpresenter.slides.viewmodel
 
-import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.slides.FakeSlidesOutput
 import java.awt.image.BufferedImage
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -18,7 +19,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.slides.FakeSlidesOutput
 
 /**
  * A picture folder mirrored from an Instance Link primary, plus the thumbnail downscale that every

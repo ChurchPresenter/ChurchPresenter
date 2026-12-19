@@ -5,12 +5,12 @@ import org.churchpresenter.appsettings.replacingCommand
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.diagnostics.StartupTimeline
+import org.churchpresenter.settings.SettingsManager
 import org.churchpresenter.telemetry.GpuInfo
 import java.io.File
 import java.io.IOException
 import java.util.Properties
 import java.util.concurrent.TimeUnit
-import org.churchpresenter.settings.SettingsManager
 import kotlin.system.exitProcess
 
 /*

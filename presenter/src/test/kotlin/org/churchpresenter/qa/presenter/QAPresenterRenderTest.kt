@@ -8,8 +8,8 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.settings.QASettings
 import org.churchpresenter.core.models.qa.Question
+import org.churchpresenter.settings.QASettings
 import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test
 

@@ -5,8 +5,8 @@ import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.songs.bundledSongCount
-import org.churchpresenter.telemetry.LiveMapReporter
 import org.churchpresenter.telemetry.LibraryTally
+import org.churchpresenter.telemetry.LiveMapReporter
 import org.churchpresenter.telemetry.mostSongs
 import java.io.File
 

@@ -1,11 +1,5 @@
 package org.churchpresenter.lottiegen.ui.components
 
-import kotlin.math.roundToInt
-import java.text.MessageFormat
-import org.churchpresenter.lottiegen.ui.Strings
-import org.churchpresenter.hosanna.composables.model.NumberRange
-import org.churchpresenter.hosanna.composables.model.NumberFieldActions
-import org.churchpresenter.hosanna.composables.field.NumberField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
@@ -18,6 +12,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.text.input.ImeAction
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.model.NumberFieldActions
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.lottiegen.ui.Strings
+import java.text.MessageFormat
+import kotlin.math.roundToInt
 
 /**
  * A number field that keeps what is typed in it -- empty, a lone "1", "2," -- and commits to

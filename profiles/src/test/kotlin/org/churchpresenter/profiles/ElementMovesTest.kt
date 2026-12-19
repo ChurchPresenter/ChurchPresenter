@@ -1,13 +1,13 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.presenter.SongStyleElement
-import org.churchpresenter.presenter.songShiftKey
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.presenter.SongStyleElement
 import org.churchpresenter.presenter.movedOn
+import org.churchpresenter.presenter.songShiftKey
 import org.churchpresenter.presenter.withReferenceShift
 import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.BibleSettings
+import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.utils.Constants

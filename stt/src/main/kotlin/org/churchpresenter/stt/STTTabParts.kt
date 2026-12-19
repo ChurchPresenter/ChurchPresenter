@@ -1,12 +1,6 @@
 package org.churchpresenter.stt
 
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -28,9 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Tune
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
-import org.churchpresenter.settings.STTTabView
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -38,28 +30,36 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.text.TextStyle
+import org.churchpresenter.core.models.stt.HighlightedWord
+import org.churchpresenter.core.models.stt.STTSegment
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.STTTabView
+import org.churchpresenter.sharedui.composables.GoLiveButton
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.clear
+import org.churchpresenter.strings.generated.resources.obs_mode_stt
 import org.churchpresenter.strings.generated.resources.stt_connect
 import org.churchpresenter.strings.generated.resources.stt_disconnect
 import org.churchpresenter.strings.generated.resources.stt_go_live
 import org.churchpresenter.strings.generated.resources.stt_live_preview
 import org.churchpresenter.strings.generated.resources.stt_server_url
 import org.churchpresenter.strings.generated.resources.stt_status_connecting
-import org.churchpresenter.strings.generated.resources.stt_status_unreachable
 import org.churchpresenter.strings.generated.resources.stt_status_reconnecting
-import org.churchpresenter.strings.generated.resources.obs_mode_stt
+import org.churchpresenter.strings.generated.resources.stt_status_unreachable
 import org.churchpresenter.strings.generated.resources.stt_translation_label
 import org.churchpresenter.strings.generated.resources.tooltip_stt_settings
-import org.churchpresenter.sharedui.composables.GoLiveButton
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.core.models.stt.STTSegment
-import org.churchpresenter.core.models.stt.HighlightedWord
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 private const val IN_PROGRESS_ALPHA = 0.6f
 

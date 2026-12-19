@@ -1,8 +1,5 @@
 package org.churchpresenter.calendar.ui
 
-import org.churchpresenter.hosanna.composables.model.NumberRange
-import org.churchpresenter.hosanna.composables.model.NumberFieldActions
-import org.churchpresenter.hosanna.composables.field.NumberField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -19,7 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -65,20 +61,24 @@ import org.churchpresenter.calendar.model.CopyTarget
 import org.churchpresenter.calendar.model.DEFAULT_REPEAT_COUNT
 import org.churchpresenter.calendar.model.MAX_REPEAT_COUNT
 import org.churchpresenter.calendar.model.PlannedService
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.calendar.model.ServiceRepeat
 import org.churchpresenter.calendar.model.recurrenceDates
-import org.jetbrains.compose.resources.stringResource
-import java.time.LocalDate
-import java.util.Locale
-import java.time.format.FormatStyle
-import java.time.format.DateTimeFormatter
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.NumberField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.NumberFieldActions
+import org.churchpresenter.hosanna.composables.model.NumberRange
 import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Locale
 
 private val SHEET_WIDTH = 450.dp
 private val PREVIEW_MAX = 130.dp

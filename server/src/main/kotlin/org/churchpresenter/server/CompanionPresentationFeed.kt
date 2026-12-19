@@ -1,8 +1,8 @@
 package org.churchpresenter.server
 
-import java.io.File
 import org.churchpresenter.settings.PresentationRemoteSettings
 import org.churchpresenter.settings.utils.Constants
+import java.io.File
 
 /*
  * The presentation remote's view of the desktop: its settings, and every slide, freeze, loop and

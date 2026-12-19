@@ -5,6 +5,10 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.songchords.ChordTransposer
+import org.churchpresenter.songchords.SecondVoice
+import org.churchpresenter.songchords.VOICE_LINE_MARK
+import org.churchpresenter.songchords.VoiceKey
+import org.churchpresenter.songchords.wholeLineKeyOf
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.secondary_title
 import org.churchpresenter.strings.generated.resources.song_named_title
@@ -13,10 +17,6 @@ import org.churchpresenter.strings.generated.resources.song_pane_translation
 import org.churchpresenter.strings.generated.resources.song_title
 import org.churchpresenter.strings.generated.resources.song_translation_title
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.songchords.SecondVoice
-import org.churchpresenter.songchords.VOICE_LINE_MARK
-import org.churchpresenter.songchords.VoiceKey
-import org.churchpresenter.songchords.wholeLineKeyOf
 
 private val SECTION_MARKER_LINE = Regex("""^[\[{][^\]}]*[\]}]$""")
 private val CHORD_MARKER = Regex("""\[[^\]]*]""")

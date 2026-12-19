@@ -2,9 +2,9 @@ package org.churchpresenter.appsettings
 
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
+import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.server.InstanceLinkLogSide
 import org.churchpresenter.server.InstanceLinkLogger
-import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.CalendarSyncSettings
 import org.churchpresenter.settings.OBSSettings

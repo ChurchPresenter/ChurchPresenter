@@ -1,8 +1,5 @@
 package org.churchpresenter.bibleeditor
 
-import org.churchpresenter.bibleedits.BibleEditsStore
-import org.churchpresenter.bibleedits.sameBibleName
-import org.churchpresenter.bibleedits.VerseAddress
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -16,6 +13,9 @@ import kotlinx.coroutines.withContext
 import org.churchpresenter.bible.Bible
 import org.churchpresenter.bible.DamagedRow
 import org.churchpresenter.bible.readDamagedRows
+import org.churchpresenter.bibleedits.BibleEditsStore
+import org.churchpresenter.bibleedits.VerseAddress
+import org.churchpresenter.bibleedits.sameBibleName
 import java.io.File
 
 /** One `.spb` file the editor can open. [key] is its path inside the Bible folder. */

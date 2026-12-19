@@ -3,8 +3,8 @@ package org.churchpresenter.hosanna.composables.defaults
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.hosanna.composables.model.ChipSize
+import org.churchpresenter.theme.AppRadius
 
 @Immutable
 internal data class ChipMetrics(val height: Dp, val padding: Dp, val iconSidePadding: Dp)

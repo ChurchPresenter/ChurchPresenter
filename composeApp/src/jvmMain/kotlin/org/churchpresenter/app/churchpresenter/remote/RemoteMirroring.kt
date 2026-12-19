@@ -1,14 +1,14 @@
 package org.churchpresenter.app.churchpresenter.remote
 
-import org.churchpresenter.server.InstanceLinkStatus
-import java.io.File
 import org.churchpresenter.core.models.camera.CameraDeviceRef
+import org.churchpresenter.server.InstanceLinkLogSide
+import org.churchpresenter.server.InstanceLinkLogger
+import org.churchpresenter.server.InstanceLinkStatus
+import org.churchpresenter.server.InstanceLinkViewModel
 import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.InstanceLinkRole
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.server.InstanceLinkLogSide
-import org.churchpresenter.server.InstanceLinkLogger
-import org.churchpresenter.server.InstanceLinkViewModel
+import java.io.File
 
 /** Where fetched background image/video bytes are cached, keyed by slot — BackgroundConfig's
  *  image/video fields need a local path, not bytes, same reasoning as [instanceLinkPictureCacheDir]. */

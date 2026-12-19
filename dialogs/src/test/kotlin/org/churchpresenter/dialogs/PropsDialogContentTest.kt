@@ -7,6 +7,7 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -18,7 +19,6 @@ import org.churchpresenter.settings.PropDefinition
 import org.churchpresenter.settings.PropKind
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import androidx.compose.ui.test.onNodeWithContentDescription
 
 /** The Props dialog: switching props on and off, and adding, editing and deleting them. */
 class PropsDialogContentTest {

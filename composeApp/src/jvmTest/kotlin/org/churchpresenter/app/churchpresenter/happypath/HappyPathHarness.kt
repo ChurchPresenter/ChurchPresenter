@@ -52,7 +52,6 @@ import org.churchpresenter.liveoutput.OffscreenOutputKind
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.liveoutput.PresenterTransitionEffects
 import org.churchpresenter.qa.QAManager
-import org.churchpresenter.stt.STTManager
 import org.churchpresenter.schedule.SCHEDULE_ROW_CARD_TAG
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
@@ -60,6 +59,7 @@ import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.sharedui.models.Tabs
+import org.churchpresenter.stt.STTManager
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest

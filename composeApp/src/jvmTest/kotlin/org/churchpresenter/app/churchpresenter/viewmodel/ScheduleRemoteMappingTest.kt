@@ -1,10 +1,10 @@
 package org.churchpresenter.app.churchpresenter.viewmodel
 
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.server.ScheduleItemDto
 import org.churchpresenter.app.churchpresenter.remote.applyRemoteSchedule
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.schedule.ScheduleViewModel
+import org.churchpresenter.server.ScheduleItemDto
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest

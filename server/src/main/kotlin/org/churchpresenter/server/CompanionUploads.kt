@@ -9,9 +9,6 @@ import io.ktor.server.request.receiveText
 import io.ktor.server.response.respond
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.get
-import java.io.File
-import java.io.IOException
-import java.util.Base64
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
@@ -20,6 +17,9 @@ import kotlinx.serialization.json.JsonPrimitive
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.presentationengine.PresentationLoader
 import org.churchpresenter.settings.utils.Constants
+import java.io.File
+import java.io.IOException
+import java.util.Base64
 
 private const val MAX_UPLOAD_MB = 200
 private const val BYTES_PER_MB = 1024 * 1024

@@ -1,7 +1,7 @@
 package org.churchpresenter.server
 
-import kotlinx.serialization.SerializationException
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import org.churchpresenter.calendar.sync.Envelope
 import org.churchpresenter.calendar.sync.Sanitize

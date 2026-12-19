@@ -1,15 +1,15 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.settings.effectiveAdminPassword
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.snapshotFlow
-import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.obs.OBSWebSocketManager
 import org.churchpresenter.obs.obsSceneFor
 import org.churchpresenter.server.CompanionServer
-import org.churchpresenter.obs.OBSWebSocketManager
-import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.effectiveAdminPassword
 /**
  * Keeps OBS in step with what is live: connects when the settings say so, and switches scenes as
  * the presented content changes.

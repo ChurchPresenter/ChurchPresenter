@@ -7,27 +7,27 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import kotlinx.coroutines.launch
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_folder
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.filechooser.FileChooser
+import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.image_files_filter
 import org.churchpresenter.strings.generated.resources.no_image_selected
-import kotlinx.coroutines.launch
-import org.churchpresenter.sharedui.filechooser.FileChooser
-import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
-import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 @Composable
 fun FileImagePicker(

@@ -8,7 +8,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.STTSettings
 import org.churchpresenter.settings.STTTabView
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.stt.STTLabel
+import org.churchpresenter.stt.STTManager
 import org.churchpresenter.stt.highlight
 import org.churchpresenter.stt.live
 import org.churchpresenter.stt.sttButton
@@ -17,10 +20,7 @@ import org.churchpresenter.stt.transcribe
 import org.churchpresenter.stt.transcribeInProgress
 import org.churchpresenter.stt.translate
 import org.churchpresenter.stt.translateInProgress
-import org.churchpresenter.stt.STTManager
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
 
 /**
  * Every state of the live-captions tab, in both themes.

@@ -5,8 +5,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
 import org.churchpresenter.ndi.FakeNdiLibrary
 import org.churchpresenter.ndi.NdiOutputMode
 import org.churchpresenter.ndi.NdiPixelFormat
@@ -14,12 +14,12 @@ import org.churchpresenter.ndi.NdiSender
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.models.Presenting
 
 private const val OUTPUT_NAME = "Lower Third"
 private const val W = 8

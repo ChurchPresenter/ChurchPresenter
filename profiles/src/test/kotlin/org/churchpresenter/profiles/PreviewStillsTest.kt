@@ -2,6 +2,7 @@ package org.churchpresenter.profiles
 
 import kotlinx.coroutines.runBlocking
 import org.churchpresenter.core.models.camera.CameraDeviceRef
+import org.churchpresenter.media.utils.VideoFirstFrame
 import java.awt.image.BufferedImage
 import java.io.File
 import java.nio.file.Files
@@ -14,7 +15,6 @@ import kotlin.test.assertNotSame
 import kotlin.test.assertNull
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
-import org.churchpresenter.media.utils.VideoFirstFrame
 
 class PreviewStillsTest {
 

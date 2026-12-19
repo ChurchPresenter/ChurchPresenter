@@ -1,15 +1,15 @@
 package org.churchpresenter.hosanna.composables.model
 
-import androidx.compose.ui.window.PopupPositionProvider
-import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.IntSize
-import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntRect
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.window.PopupPositionProvider
+import org.churchpresenter.hosanna.composables.defaults.SliderDefaults
 import java.math.BigDecimal
 import java.math.RoundingMode
 import kotlin.math.abs
 import kotlin.math.roundToLong
-import org.churchpresenter.hosanna.composables.defaults.SliderDefaults
 
 internal fun sliderOrigin(range: NumberRange): Double =
     if (range.min < 0 && range.max > 0) 0.0 else (range.min + range.max) / 2

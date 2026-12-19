@@ -1,10 +1,7 @@
 package org.churchpresenter.canvas
 
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -14,6 +11,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+import org.churchpresenter.core.models.scene.SceneSource
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.omt.OmtRuntimeStatus
+import org.churchpresenter.sharedui.composables.LabeledCheckbox
+import org.churchpresenter.sharedui.composables.PropertyCommitTextField
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.canvas_ndi_refresh
 import org.churchpresenter.strings.generated.resources.canvas_ndi_source
@@ -25,16 +33,8 @@ import org.churchpresenter.strings.generated.resources.canvas_omt_preview_help
 import org.churchpresenter.strings.generated.resources.canvas_omt_searching
 import org.churchpresenter.strings.generated.resources.canvas_omt_unavailable
 import org.churchpresenter.strings.generated.resources.canvas_source_omt
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
-import org.churchpresenter.core.models.scene.SceneSource
-import org.churchpresenter.omt.OmtRuntimeStatus
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.LabeledCheckbox
-import org.churchpresenter.sharedui.composables.PropertyCommitTextField
-import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * How many times the panel looks, a second apart, each time it opens or Refresh is pressed.

@@ -1,13 +1,13 @@
 package org.churchpresenter.liveoutput
 
 import org.churchpresenter.settings.BackgroundLook
-import org.churchpresenter.settings.OutputLook
 import org.churchpresenter.settings.BibleSettings
-import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.settings.OutputLook
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

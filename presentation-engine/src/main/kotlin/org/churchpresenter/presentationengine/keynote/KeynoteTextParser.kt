@@ -1,7 +1,7 @@
 package org.churchpresenter.presentationengine.keynote
 
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import java.awt.Color
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 /** A text storage's paragraphs, each with the character and paragraph style in force at its start. */
 internal object KeynoteTextParser {

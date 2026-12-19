@@ -2,7 +2,6 @@
 
 package org.churchpresenter.presenter.screenshot
 
-import org.churchpresenter.core.models.songs.SectionTranslation
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,32 +11,33 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color as ComposeColor
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import io.github.takahirom.roborazzi.captureRoboImage
+import org.churchpresenter.core.models.songs.SectionTranslation
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.core.models.songs.SongTuning
 import org.churchpresenter.presenter.LocalTransparentBlanking
 import org.churchpresenter.presenter.SongPresenter
 import org.churchpresenter.presenter.titleSlideSection
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.core.models.songs.SongTuning
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.SongCreditStyle
 import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.settings.withTitleSlideBackground
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.withTitleSlideBackground
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
 import java.awt.Color
 import java.awt.GradientPaint
 import java.awt.image.BufferedImage
 import java.io.File
 import javax.imageio.ImageIO
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import androidx.compose.ui.graphics.Color as ComposeColor
 
 /**
  * The title slide a song opens on, on a full-screen output -- every state the settings can put it

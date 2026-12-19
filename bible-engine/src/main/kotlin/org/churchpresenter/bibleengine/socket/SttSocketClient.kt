@@ -1,11 +1,11 @@
 package org.churchpresenter.bibleengine.socket
 
-import org.churchpresenter.bibleengine.Config
-import org.churchpresenter.bibleengine.engine.DetectionEngine
 import io.socket.client.IO
 import io.socket.client.Socket
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import org.churchpresenter.bibleengine.Config
+import org.churchpresenter.bibleengine.engine.DetectionEngine
 import org.json.JSONObject
 
 class SttSocketClient(

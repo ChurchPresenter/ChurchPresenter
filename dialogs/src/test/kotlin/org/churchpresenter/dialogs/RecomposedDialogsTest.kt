@@ -2,7 +2,6 @@
 
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.liveoutput.CLEARABLE_LAYERS
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -17,6 +16,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.WindowState
 import org.churchpresenter.controlin.ControlSettings
+import org.churchpresenter.liveoutput.CLEARABLE_LAYERS
 import org.churchpresenter.server.RemoteEvent
 import org.churchpresenter.server.RemoteEventType
 import org.churchpresenter.server.TunnelStatus

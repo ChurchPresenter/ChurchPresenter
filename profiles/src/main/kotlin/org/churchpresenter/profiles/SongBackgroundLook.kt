@@ -5,9 +5,6 @@
  */
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.buttonClick
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -24,8 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,6 +29,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.core.models.songs.SONG_BACKGROUND_MAX_BLUR
+import org.churchpresenter.core.models.songs.SongBackground
+import org.churchpresenter.core.models.songs.SongBackgroundType
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.interaction.buttonClick
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.composables.RecentColors
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.background_opacity
 import org.churchpresenter.strings.generated.resources.song_background_apply_to_songbook
@@ -43,11 +47,7 @@ import org.churchpresenter.strings.generated.resources.song_background_look
 import org.churchpresenter.strings.generated.resources.song_background_sample_line
 import org.churchpresenter.strings.generated.resources.song_background_your_color
 import org.churchpresenter.strings.generated.resources.unit_px
-import org.churchpresenter.sharedui.composables.RecentColors
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
-import org.churchpresenter.core.models.songs.SONG_BACKGROUND_MAX_BLUR
-import org.churchpresenter.core.models.songs.SongBackground
-import org.churchpresenter.core.models.songs.SongBackgroundType
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 @Composable

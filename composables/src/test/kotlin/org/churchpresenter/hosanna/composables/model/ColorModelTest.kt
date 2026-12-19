@@ -3,15 +3,15 @@ package org.churchpresenter.hosanna.composables.model
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
+import org.churchpresenter.hosanna.composables.field.fieldText
+import org.churchpresenter.hosanna.composables.field.isNoneText
+import org.churchpresenter.hosanna.composables.field.typedColor
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.hosanna.composables.field.fieldText
-import org.churchpresenter.hosanna.composables.field.isNoneText
-import org.churchpresenter.hosanna.composables.field.typedColor
 
 class ColorModelTest {
 

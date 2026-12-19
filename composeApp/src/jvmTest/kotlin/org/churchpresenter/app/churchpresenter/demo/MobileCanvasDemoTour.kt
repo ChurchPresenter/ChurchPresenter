@@ -28,12 +28,12 @@ import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.dialogs.RemoteEventDialogContent
 import org.churchpresenter.dialogs.resolveRemoteEventPresentation
-import org.churchpresenter.serverui.ConnectionQrDialogContent
-import org.churchpresenter.serverui.RemoteClientManager
-import org.churchpresenter.serverui.ServerSettingsTab
 import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.server.RemoteEvent
 import org.churchpresenter.server.RemoteEventType
+import org.churchpresenter.serverui.ConnectionQrDialogContent
+import org.churchpresenter.serverui.RemoteClientManager
+import org.churchpresenter.serverui.ServerSettingsTab
 import org.junit.Assume.assumeTrue
 import java.awt.BasicStroke
 import java.awt.RenderingHints

@@ -1,7 +1,7 @@
 package org.churchpresenter.helper.suggest
 
-import org.churchpresenter.helper.intent.ResolveContext
 import org.churchpresenter.helper.intent.Resolution
+import org.churchpresenter.helper.intent.ResolveContext
 import org.churchpresenter.helper.intent.RuleIntentResolver
 import kotlin.test.Test
 import kotlin.test.assertEquals

@@ -3,10 +3,10 @@
 package org.churchpresenter.lowerthird
 
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import kotlin.test.Test
-import kotlin.test.assertTrue
 import org.churchpresenter.sharedui.testing.renderedText
 import org.churchpresenter.sharedui.testing.showsContainingText
+import kotlin.test.Test
+import kotlin.test.assertTrue
 
 /**
  * Clicking a lower third in the schedule and landing on it in this tab.

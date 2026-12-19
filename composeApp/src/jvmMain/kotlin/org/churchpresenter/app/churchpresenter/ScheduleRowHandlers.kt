@@ -1,12 +1,12 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.songs.ScheduleSongAction
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.liveoutput.cueOrSetAnnouncementText
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.models.Tabs
+import org.churchpresenter.songs.ScheduleSongAction
 
 /**
  * What the main screen does when a Schedule row is put on screen: open it in its tab and hand it to

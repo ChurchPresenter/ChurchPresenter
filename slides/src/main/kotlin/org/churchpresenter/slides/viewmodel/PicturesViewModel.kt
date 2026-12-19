@@ -17,8 +17,8 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.slides.SlidesOutput
 import org.churchpresenter.slides.SoundtrackOutput
-import org.churchpresenter.slides.data.SoundtrackStore
 import org.churchpresenter.slides.data.HiddenItemsStore
+import org.churchpresenter.slides.data.SoundtrackStore
 import org.churchpresenter.slides.data.firstVisibleIndex
 import java.io.File
 import java.io.IOException

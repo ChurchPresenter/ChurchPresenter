@@ -13,8 +13,8 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.settings.withTitleSlideLottie
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.withTitleSlideLottie
 import org.churchpresenter.sharedui.models.Presenting
 import java.nio.file.Files
 import kotlin.test.AfterTest

@@ -1,20 +1,20 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.bibletab.BibleOnAirFollowsStack
-import org.churchpresenter.bibletab.EngineStart
-import org.churchpresenter.bibletab.resolveVerseSelection
-import org.churchpresenter.bibletab.LiveReference
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import org.churchpresenter.sharedui.composables.rememberTokenGate
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.sharedui.models.Tabs
+import org.churchpresenter.bibletab.BibleOnAirFollowsStack
+import org.churchpresenter.bibletab.EngineStart
+import org.churchpresenter.bibletab.LiveReference
 import org.churchpresenter.bibletab.clearDetectedReferences
 import org.churchpresenter.bibletab.getSelectedVerses
 import org.churchpresenter.bibletab.logLiveReference
+import org.churchpresenter.bibletab.resolveVerseSelection
 import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.sharedui.composables.rememberTokenGate
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.models.Tabs
 
 /**
  * The Bible work that has to go on while the Bible tab is not composed: the Lookup Engine's

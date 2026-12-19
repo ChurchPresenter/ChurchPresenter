@@ -2,7 +2,6 @@
 
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,22 +25,12 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runComposeUiTest
-import java.io.File
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
+import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
 import org.churchpresenter.calendar.PresetStore
 import org.churchpresenter.companionsurface.CompanionSatelliteViewModel
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.settings.CompanionSatelliteSettings
-import org.churchpresenter.settings.WindowLayoutSettings
-import org.churchpresenter.settings.InstanceLinkRole
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.statistics.StatisticsManager
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.qa.QAManager
 import org.churchpresenter.schedule.SCHEDULE_ROW_CARD_TAG
@@ -50,11 +39,22 @@ import org.churchpresenter.schedule.ScheduleToolbarIconSize
 import org.churchpresenter.server.InstanceLinkStatus
 import org.churchpresenter.server.ScheduleItemDto
 import org.churchpresenter.server.SelectBibleVerseRequest
+import org.churchpresenter.settings.CompanionSatelliteSettings
+import org.churchpresenter.settings.InstanceLinkRole
+import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.QuickBackground
+import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.WindowLayoutSettings
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.Tabs
+import org.churchpresenter.statistics.StatisticsManager
 import org.churchpresenter.stt.STTManager
 import org.churchpresenter.theme.ThemeMode
+import java.io.File
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 /**
  * The root composable, actually composed.

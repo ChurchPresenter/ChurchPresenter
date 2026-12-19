@@ -5,6 +5,8 @@ package org.churchpresenter.signage.tab
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -15,8 +17,6 @@ import org.churchpresenter.signage.core.CecState
 import org.churchpresenter.signage.core.ClockTime
 import org.churchpresenter.signage.core.Day
 import org.churchpresenter.signage.core.Features
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import org.churchpresenter.signage.core.Orientation
 import org.churchpresenter.signage.core.Platform
 import org.churchpresenter.signage.core.PlayerMessage

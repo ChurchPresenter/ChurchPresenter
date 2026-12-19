@@ -4,19 +4,19 @@ package org.churchpresenter.bibleeditor.screenshot
 
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextReplacement
+import org.churchpresenter.bibleeditor.EditorFixture
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.KJV_17
 import org.churchpresenter.bibleeditor.ui.GateDispatcher
 import org.churchpresenter.bibleeditor.ui.awaitText
 import org.churchpresenter.bibleeditor.ui.click
 import org.churchpresenter.bibleeditor.ui.draftField
-import org.churchpresenter.bibleeditor.ui.press
-import kotlin.test.Test
-import androidx.compose.ui.test.hasScrollToIndexAction
-import androidx.compose.ui.test.performScrollToIndex
-import org.churchpresenter.bibleeditor.EditorFixture
 import org.churchpresenter.bibleeditor.ui.goToChapter
 import org.churchpresenter.bibleeditor.ui.isShowing
+import org.churchpresenter.bibleeditor.ui.press
+import kotlin.test.Test
 
 /**
  * The editor window: loading, the chapter in each of its states, the verse card, the footer.

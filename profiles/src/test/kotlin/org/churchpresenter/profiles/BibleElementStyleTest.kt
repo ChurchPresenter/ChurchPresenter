@@ -4,17 +4,17 @@ import org.churchpresenter.presenter.BibleElementStyle
 import org.churchpresenter.presenter.BibleStyleElement
 import org.churchpresenter.presenter.BibleStyleTarget
 import org.churchpresenter.presenter.defaultElementStyle
-import org.churchpresenter.presenter.withElementStyle
 import org.churchpresenter.presenter.elementStyle
+import org.churchpresenter.presenter.withElementStyle
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.utils.previewOutputSize
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
-import org.churchpresenter.sharedui.utils.previewOutputSize
 
 /**
  * The lens the settings tab edits through: one control set standing for four stored profiles.
