@@ -78,6 +78,7 @@ jobs:
     outputs:
       shards: ${{ steps.plan.outputs.shards }}
       has_modules: ${{ steps.plan.outputs.has_modules }}
+      test_shards: ${{ steps.plan.outputs.test_shards }}
     steps:
       # A draft runs nothing -- and must not leave behind a `test` that counts as passing. A skipped
       # job does count: #634 was opened as a draft and marked ready five seconds later, the `opened`
@@ -158,6 +159,8 @@ jobs:
           fi
           python3 .github/ci/affected_modules.py --graph module-graph.txt --base "$BASE_SHA" > affected.txt
           python3 .github/ci/plan_ci.py shards --affected affected.txt >> "$GITHUB_OUTPUT"
+          # How many runners the `changed-tests` job spreads the repeated test classes over.
+          python3 .github/ci/changed_tests.py --base "$BASE_SHA" --plan >> "$GITHUB_OUTPUT"
 
   # Static analysis. No module has a detekt baseline: every module listed here has to be clean.
   #
@@ -460,8 +463,15 @@ jobs:
   changed-tests:
     needs: prepare
     if: github.event_name != 'push'
+    name: changed-tests (${{ matrix.shard }})
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    # The changed classes split into slices of CLASSES_PER_SHARD (changed_tests.py), one runner each,
+    # so a change that edits many test files is not one runner repeating all of them three times.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJson(needs.prepare.outputs.test_shards) }}
     env:
       ORG_GRADLE_PROJECT_hangThresholdMs: '150000'
     steps:
@@ -498,7 +508,8 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
         run: |
           git fetch --no-tags --depth=1 origin "$BASE_SHA"
-          python3 .github/ci/changed_tests.py --base "$BASE_SHA" > changed-tests.txt
+          python3 .github/ci/changed_tests.py --base "$BASE_SHA" \
+            --shards "${{ strategy.job-total }}" --shard "${{ matrix.shard }}" > changed-tests.txt
           while read -r task classes; do
             [ -n "$task" ] || continue
             filters=()
