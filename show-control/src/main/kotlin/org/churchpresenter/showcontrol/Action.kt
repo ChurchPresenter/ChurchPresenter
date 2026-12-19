@@ -671,14 +671,18 @@ sealed interface Action {
 /** What a [Action.Media] does to the loaded media. */
 @Serializable
 enum class MediaCommand {
-    @SerialName("play") PLAY,
+    @SerialName("play")
+    PLAY,
 
-    @SerialName("pause") PAUSE,
+    @SerialName("pause")
+    PAUSE,
 
-    @SerialName("stop") STOP,
+    @SerialName("stop")
+    STOP,
 
     /** Plays when paused, pauses when playing. */
-    @SerialName("toggle") TOGGLE,
+    @SerialName("toggle")
+    TOGGLE,
 }
 
 /** The highest MIDI data value: a full-velocity note. */

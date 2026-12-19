@@ -293,7 +293,8 @@ class CompanionServerScheduleMappingTest {
                         if (response.status == HttpStatusCode.OK) return@withTimeoutOrNull true
                         kotlinx.coroutines.delay(20)
                     }
-                    @Suppress("UNREACHABLE_CODE") false
+                    @Suppress("UNREACHABLE_CODE")
+                        false
                 }
             }
             assertTrue(served == true, "the folder's first image should become fetchable")

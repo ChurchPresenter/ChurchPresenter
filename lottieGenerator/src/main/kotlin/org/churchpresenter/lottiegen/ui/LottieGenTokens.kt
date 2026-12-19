@@ -352,114 +352,216 @@ val LocalLottieGenPalette = staticCompositionLocalOf { DarkPalette }
 object Tokens {
 
     // ── Surfaces ────────────────────────────────────────────────────────────
-    val AppBg: Color @Composable @ReadOnlyComposable get() = LocalLottieGenPalette.current.panel.surfaces.appBg
-    val PanelBg: Color @Composable @ReadOnlyComposable get() = LocalLottieGenPalette.current.panel.surfaces.panelBg
-    val CardBg: Color @Composable @ReadOnlyComposable get() = LocalLottieGenPalette.current.panel.surfaces.cardBg
-    val CardBorder: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.panel.surfaces.cardBorder
-    val CardBorderOpen: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.panel.surfaces.cardBorderOpen
-    val Divider: Color @Composable @ReadOnlyComposable get() = LocalLottieGenPalette.current.panel.surfaces.divider
-    val HeadBgOpen: Color @Composable @ReadOnlyComposable get() = LocalLottieGenPalette.current.panel.chrome.headBgOpen
-    val HeadBgHover: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.panel.chrome.headBgHover
+    val AppBg: Color
+        @Composable @ReadOnlyComposable
+        get() = LocalLottieGenPalette.current.panel.surfaces.appBg
+    val PanelBg: Color
+        @Composable @ReadOnlyComposable
+        get() = LocalLottieGenPalette.current.panel.surfaces.panelBg
+    val CardBg: Color
+        @Composable @ReadOnlyComposable
+        get() = LocalLottieGenPalette.current.panel.surfaces.cardBg
+    val CardBorder: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.panel.surfaces.cardBorder
+    val CardBorderOpen: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.panel.surfaces.cardBorderOpen
+    val Divider: Color
+        @Composable @ReadOnlyComposable
+        get() = LocalLottieGenPalette.current.panel.surfaces.divider
+    val HeadBgOpen: Color
+        @Composable @ReadOnlyComposable
+        get() = LocalLottieGenPalette.current.panel.chrome.headBgOpen
+    val HeadBgHover: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.panel.chrome.headBgHover
 
     // ── Section chrome ──────────────────────────────────────────────────────
-    val Tick: Color @Composable @ReadOnlyComposable get() = LocalLottieGenPalette.current.panel.chrome.tick
-    val TitleText: Color @Composable @ReadOnlyComposable get() = LocalLottieGenPalette.current.panel.chrome.titleText
-    val HintText: Color @Composable @ReadOnlyComposable get() = LocalLottieGenPalette.current.panel.chrome.hintText
-    val Caret: Color @Composable @ReadOnlyComposable get() = LocalLottieGenPalette.current.panel.chrome.caret
+    val Tick: Color
+        @Composable @ReadOnlyComposable
+        get() = LocalLottieGenPalette.current.panel.chrome.tick
+    val TitleText: Color
+        @Composable @ReadOnlyComposable
+        get() = LocalLottieGenPalette.current.panel.chrome.titleText
+    val HintText: Color
+        @Composable @ReadOnlyComposable
+        get() = LocalLottieGenPalette.current.panel.chrome.hintText
+    val Caret: Color
+        @Composable @ReadOnlyComposable
+        get() = LocalLottieGenPalette.current.panel.chrome.caret
 
     // ── Fields ──────────────────────────────────────────────────────────────
-    val FieldBg: Color @Composable @ReadOnlyComposable get() = LocalLottieGenPalette.current.panel.fields.fieldBg
-    val FieldBorder: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.panel.fields.fieldBorder
-    val FieldBorderHover: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.panel.fields.fieldBorderHover
-    val FieldLabel: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.panel.fields.fieldLabel
+    val FieldBg: Color
+        @Composable @ReadOnlyComposable
+        get() = LocalLottieGenPalette.current.panel.fields.fieldBg
+    val FieldBorder: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.panel.fields.fieldBorder
+    val FieldBorderHover: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.panel.fields.fieldBorderHover
+    val FieldLabel: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.panel.fields.fieldLabel
 
     // ── Text ────────────────────────────────────────────────────────────────
-    val PrimaryText: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.content.textPrimary.primaryText
-    val InputText: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.content.textPrimary.inputText
-    val LabelText: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.content.textPrimary.labelText
-    val ValueText: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.content.textPrimary.valueText
-    val HexText: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.content.textPrimary.hexText
-    val OutlineText: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.content.textPrimary.outlineText
-    val SmallBtnText: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.content.textSecondary.smallBtnText
-    val SegInactive: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.content.textSecondary.segInactive
-    val UnitText: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.content.textSecondary.unitText
-    val DimText: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.content.textSecondary.dimText
-    val Placeholder: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.content.textSecondary.placeholder
+    val PrimaryText: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.content.textPrimary.primaryText
+    val InputText: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.content.textPrimary.inputText
+    val LabelText: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.content.textPrimary.labelText
+    val ValueText: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.content.textPrimary.valueText
+    val HexText: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.content.textPrimary.hexText
+    val OutlineText: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.content.textPrimary.outlineText
+    val SmallBtnText: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.content.textSecondary.smallBtnText
+    val SegInactive: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.content.textSecondary.segInactive
+    val UnitText: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.content.textSecondary.unitText
+    val DimText: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.content.textSecondary.dimText
+    val Placeholder: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.content.textSecondary.placeholder
 
     // ── Sliders ─────────────────────────────────────────────────────────────
-    val TrackBg: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.interaction.sliders.trackBg
-    val TransportTrack: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.interaction.sliders.transportTrack
-    val FillStart: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.interaction.sliders.fillStart
-    val FillEnd: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.interaction.sliders.fillEnd
+    val TrackBg: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.interaction.sliders.trackBg
+    val TransportTrack: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.interaction.sliders.transportTrack
+    val FillStart: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.interaction.sliders.fillStart
+    val FillEnd: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.interaction.sliders.fillEnd
 
     // ── Accent / actions ────────────────────────────────────────────────────
-    val Accent: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.interaction.accent.accent
-    val AccentHover: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.interaction.accent.accentHover
-    val OnAccent: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.interaction.accent.onAccent
-    val SubtleBg: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.interaction.accent.subtleBg
-    val SubtleBorder: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.interaction.accent.subtleBorder
-    val BorderHover: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.interaction.accent.borderHover
-    val OutlineBg: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.interaction.actionBorders.outlineBg
-    val CheckOffBorder: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.interaction.actionBorders.checkOffBorder
-    val SegBorder: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.interaction.actionBorders.segBorder
+    val Accent: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.interaction.accent.accent
+    val AccentHover: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.interaction.accent.accentHover
+    val OnAccent: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.interaction.accent.onAccent
+    val SubtleBg: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.interaction.accent.subtleBg
+    val SubtleBorder: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.interaction.accent.subtleBorder
+    val BorderHover: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.interaction.accent.borderHover
+    val OutlineBg: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.interaction.actionBorders.outlineBg
+    val CheckOffBorder: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.interaction.actionBorders.checkOffBorder
+    val SegBorder: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.interaction.actionBorders.segBorder
 
     // ── Preview ─────────────────────────────────────────────────────────────
-    val PreviewBg: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.content.previewCore.previewBg
-    val PreviewDivider: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.content.previewCore.previewDivider
-    val CanvasBg: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.content.previewCore.canvasBg
-    val CanvasChecker: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.content.previewCore.canvasChecker
-    val BadgeBg: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.content.previewBadge.badgeBg
-    val BadgeBorder: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.content.previewBadge.badgeBorder
-    val LiveDot: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.content.previewBadge.liveDot
+    val PreviewBg: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.content.previewCore.previewBg
+    val PreviewDivider: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.content.previewCore.previewDivider
+    val CanvasBg: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.content.previewCore.canvasBg
+    val CanvasChecker: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.content.previewCore.canvasChecker
+    val BadgeBg: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.content.previewBadge.badgeBg
+    val BadgeBorder: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.content.previewBadge.badgeBorder
+    val LiveDot: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.content.previewBadge.liveDot
 
     // ── Branding ────────────────────────────────────────────────────────────
-    val LogoChipBg: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.interaction.branding.logoChipBg
-    val LogoIcon: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.interaction.branding.logoIcon
+    val LogoChipBg: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.interaction.branding.logoChipBg
+    val LogoIcon: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.interaction.branding.logoIcon
 
     // ── Scrollbar ───────────────────────────────────────────────────────────
-    val ScrollThumb: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.interaction.scrollbar.scrollThumb
-    val ScrollThumbHover: Color @Composable @ReadOnlyComposable get() =
-        LocalLottieGenPalette.current.interaction.scrollbar.scrollThumbHover
+    val ScrollThumb: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.interaction.scrollbar.scrollThumb
+    val ScrollThumbHover: Color
+        @Composable @ReadOnlyComposable
+        get() =
+            LocalLottieGenPalette.current.interaction.scrollbar.scrollThumbHover
 
     // ── Shape / metrics ─────────────────────────────────────────────────────
     val CardShape = DefaultAppShapes.card

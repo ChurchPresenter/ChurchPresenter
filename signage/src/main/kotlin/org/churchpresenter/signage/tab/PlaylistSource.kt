@@ -215,9 +215,11 @@ data class NewLink(
 /** What a link is: a page the screen draws, or a video stream it plays. */
 @Serializable
 enum class LinkKind {
-    @SerialName("web") WEB,
+    @SerialName("web")
+    WEB,
 
-    @SerialName("stream") STREAM,
+    @SerialName("stream")
+    STREAM,
     ;
 
     companion object {
