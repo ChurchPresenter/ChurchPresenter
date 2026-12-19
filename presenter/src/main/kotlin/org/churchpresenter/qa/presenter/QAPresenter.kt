@@ -60,6 +60,7 @@ import org.churchpresenter.sharedui.utils.generateQRCodeBitmap
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.qa_qr_message_default
 import org.churchpresenter.strings.generated.resources.qr_code
+import org.churchpresenter.theme.OutputRadius
 import org.jetbrains.compose.resources.stringResource
 
 /** The card the question is drawn in, and so the space auto-fit measures against. */
@@ -161,7 +162,7 @@ private fun QAPresenterContent(
             Box(
                 modifier = Modifier
                     .padding(CARD_PADDING)
-                    .clip(RoundedCornerShape(24.dp))
+                    .clip(RoundedCornerShape(OutputRadius.Panel))
                     .background(cardBg)
                     .padding(CARD_INNER_PADDING),
                 contentAlignment = Alignment.Center,
@@ -242,7 +243,7 @@ fun QAQRCodePresenter(
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
-                .clip(RoundedCornerShape((QR_CARD_CORNER * unit).dp))
+                .clip(RoundedCornerShape(OutputRadius.Panel * unit))
                 .background(bgColor)
                 .padding((QR_CARD_PADDING * unit).dp),
         ) {
@@ -282,7 +283,6 @@ private const val QR_CARD_HEIGHT_FRACTION = QR_CARD_REFERENCE_SIDE / 1080f
 private const val QR_CARD_WIDTH_FRACTION = 0.7f
 private const val QR_CARD_PADDING = 48f
 private const val QR_CARD_GAP = 24f
-private const val QR_CARD_CORNER = 24f
 
 /** The QR code's message size, in the points the card draws it at. */
 private const val QR_MESSAGE_SIZE = 32
@@ -342,7 +342,7 @@ private fun BoxedQuestion(
     BoxedItem(rect, box, qaSettings.horizontalAlignment, textBoxKey(QA_QUESTION_BOX, false)) {
         Box(
             modifier = Modifier
-                .clip(RoundedCornerShape(24.dp))
+                .clip(RoundedCornerShape(OutputRadius.Panel))
                 .background(cardBg)
                 .padding(CARD_INNER_PADDING),
             contentAlignment = Alignment.Center,

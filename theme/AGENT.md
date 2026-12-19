@@ -51,7 +51,7 @@ Corollaries:
 | `AppTheme.kt` | `AppTheme` — the active theme as `:composables` draws with it: `colors` (`ThemeColors`), `typography` (`TypeScale`, in the theme's font), `elevation` (`Shadows`, light or dark by the scheme), `shapes` (`AppShapes`) and `focusRingWidth`. It provides nothing; it reads what `ChurchPresenterTheme` set |
 | `ThemeColors.kt` | `ThemeColors` — the scheme's Material roles and the semantic roles under the names components ask by (`live`, `star`, `onSurfaceFaint`, `song`, `verse`…), the output's fixed black and white (`screen`/`onScreen`), and `themeColorsFor(mode)` for tests |
 | `TypeScale.kt` | `TypeScale` and `typeScale(family)` — the components' sizes and weights (display … overline), in whatever font the theme uses; `tabular()`, `asOverline()` |
-| `AppShapes.kt` | `ROUNDNESS`, every radius (`AppRadius`) and every shape role (`AppShapes`/`DefaultAppShapes`) |
+| `AppShapes.kt` | `ROUNDNESS`, every radius (`AppRadius`) and every shape role (`AppShapes`/`DefaultAppShapes`), and `OutputRadius`, the outputs' fixed corners that `ROUNDNESS` leaves alone |
 | `Shadows.kt` | `ElevationLevel`, `Shadows` (`LightShadows`/`DarkShadows`) and `Modifier.elevationShadow` — the components' layered drop shadows |
 | `StateAlpha.kt` | `StateAlpha` — how strongly hover, focus, press, drag and disabled show |
 | `AppThemeWrapper.kt` | The one-call wrapper (`ProvideThemeManager` + `ChurchPresenterTheme`) used by app entry points, previews and screenshot tests |

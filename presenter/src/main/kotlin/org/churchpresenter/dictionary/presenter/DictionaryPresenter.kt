@@ -52,6 +52,7 @@ import org.churchpresenter.sharedui.presenter.fitInBox
 import org.churchpresenter.sharedui.presenter.rectIn
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
+import org.churchpresenter.theme.OutputRadius
 
 @Composable
 fun DictionaryPresenter(
@@ -252,7 +253,7 @@ private fun DictionaryPresenterContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = outerPaddingH, vertical = outerPaddingV)
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(OutputRadius.Card))
                         .background(cardBgColor.copy(alpha = ds.cardBackgroundOpacity))
                         .padding(horizontal = innerPaddingH, vertical = innerPaddingV)
                         .verticalScroll(rememberScrollState()),

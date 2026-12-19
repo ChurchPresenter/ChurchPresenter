@@ -57,7 +57,7 @@ private val TOOLBAR_KEY_SIZE = 40.dp
 private val TAB_MENU_WIDTH = 220.dp
 
 /** The tab bar's bottom corners, matching the cards below it; the divider under it stops where they start. */
-private val TAB_BAR_CORNER_RADIUS = 14.dp
+private val TAB_DIVIDER_INSET = 14.dp
 private val TAB_BAR_SHAPE = DefaultAppShapes.feature.bottom()
 
 /** What the tab bar shows: the tabs, which one is showing, how they are labelled and which are hidden. */
@@ -95,7 +95,7 @@ internal fun MainTabArea(
     Column(modifier = modifier) {
         TabBar(tabBar, actions)
         HorizontalDivider(
-            modifier = Modifier.padding(horizontal = TAB_BAR_CORNER_RADIUS),
+            modifier = Modifier.padding(horizontal = TAB_DIVIDER_INSET),
             color = AppTheme.colors.outlineVariant,
             thickness = 1.dp,
         )

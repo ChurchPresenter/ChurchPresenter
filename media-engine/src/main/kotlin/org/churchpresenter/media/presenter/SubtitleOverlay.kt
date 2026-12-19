@@ -37,6 +37,7 @@ import org.churchpresenter.sharedui.presenter.rectIn
 import org.churchpresenter.sharedui.presenter.sttPositionToAlignment
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
+import org.churchpresenter.theme.OutputRadius
 
 /**
  * Draws the app-parsed subtitle cue for a video, styled per [mediaSettings].
@@ -153,7 +154,7 @@ fun SubtitleOverlay(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape((CARD_CORNER_RADIUS_DP * scaleFactor).dp))
+                            .clip(RoundedCornerShape(OutputRadius.Card * scaleFactor))
                             .background(cardBg)
                             .padding((CARD_PADDING_DP * scaleFactor).dp),
                     ) {
@@ -176,7 +177,6 @@ fun SubtitleOverlay(
 private const val SHADOW_OFFSET_PX = 4f
 private const val SHADOW_BLUR_PX = 8f
 private const val OUTER_MARGIN_DP = 32f
-private const val CARD_CORNER_RADIUS_DP = 16f
 private const val CARD_PADDING_DP = 24f
 
 /** Between two tracks stacked on one output, so a bilingual pair reads as two lines, not one block. */

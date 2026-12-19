@@ -32,6 +32,7 @@ import org.churchpresenter.settings.STTSettings
 import org.churchpresenter.sharedui.composables.BottomAlignedText
 import org.churchpresenter.sharedui.presenter.sttPositionToAlignment
 import org.churchpresenter.sharedui.utils.spacingEm
+import org.churchpresenter.theme.OutputRadius
 
 /**
  * Fades the captions out once [shown] has stayed the same for [CaptionReading.clearAfterSeconds],
@@ -84,7 +85,7 @@ internal fun Modifier.captionMargins(s: STTSettings): Modifier {
     )
 }
 
-private val CAPTION_CARD_SHAPE = RoundedCornerShape(16.dp)
+private val CAPTION_CARD_SHAPE = RoundedCornerShape(OutputRadius.Card)
 private val CAPTION_CARD_PADDING = 24.dp
 private val CAPTION_BAND_PADDING = 16.dp
 
