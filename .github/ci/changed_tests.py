@@ -16,6 +16,12 @@ renamed and edited: a file git sees as renamed unchanged was proven where it was
 Screenshot suites are left out (they render and encode, and CI's Linux pictures are advisory), as
 are the helpers beside the tests (`*TestSupport`, fixtures), which are not classes to run.
 
+A change that edits many test files (an import sort across the tree) has more classes than one runner
+can repeat three times in the job's time limit, so the work is split: `--plan` prints the shard
+matrix (`test_shards=[1, 2, ...]`, one shard per CLASSES_PER_SHARD classes, at most MAX_SHARDS), and
+`--shards N --shard I` prints only the I-th of N contiguous slices of the sorted classes (so a
+module's classes stay together). Without them everything is printed, as before.
+
 Prints nothing when there is no base to compare against: three runs of the whole suite is not what
 the rule asks for.
 """
@@ -26,6 +32,9 @@ import subprocess
 import sys
 
 NO_BASE = ("", "0" * 40)
+# What one shard repeats three times within the job's time limit, and the most shards one run uses.
+CLASSES_PER_SHARD = 40
+MAX_SHARDS = 16
 
 # <module dir>/src/<source set>/kotlin/<path>/<Name>Test.kt
 TEST_FILE = re.compile(r"^(?P<module>[^/]+)/src/(?P<source_set>test|jvmTest)/kotlin/.+/(?P<name>[A-Za-z0-9_]+Test)\.kt$")
@@ -89,16 +98,41 @@ def test_classes(paths, read=lambda p: open(p, encoding="utf-8").read()):
     return {task: sorted(set(classes)) for task, classes in tasks.items()}
 
 
+def shard_count(total):
+    """How many shards [total] classes need: one per CLASSES_PER_SHARD, between 1 and MAX_SHARDS."""
+    return max(1, min(MAX_SHARDS, -(-total // CLASSES_PER_SHARD)))
+
+
+def shard_groups(groups, shards, shard):
+    """The [shard]-th (1-based) of [shards] contiguous slices of the classes in [groups], regrouped by task."""
+    pairs = [(task, name) for task in sorted(groups) for name in groups[task]]
+    size = -(-len(pairs) // shards) if pairs else 0
+    chosen = {}
+    for task, name in pairs[(shard - 1) * size:shard * size]:
+        chosen.setdefault(task, []).append(name)
+    return chosen
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--base", default="")
+    parser.add_argument("--plan", action="store_true", help="print test_shards=[...] for the matrix")
+    parser.add_argument("--shards", type=int, default=1)
+    parser.add_argument("--shard", type=int, default=1)
     args = parser.parse_args()
 
     files = changed_files(args.base)
     if files is None:
         print("No base to compare against: no changed tests to repeat.", file=sys.stderr)
+        if args.plan:
+            print("test_shards=[1]")
         return
     groups = test_classes([f for f in files if os.path.isfile(f)])
+    if args.plan:
+        total = sum(len(c) for c in groups.values())
+        print(f"test_shards={list(range(1, shard_count(total) + 1))}")
+        return
+    groups = shard_groups(groups, args.shards, args.shard)
     for task in sorted(groups):
         print(task, *groups[task])
     count = sum(len(c) for c in groups.values())
