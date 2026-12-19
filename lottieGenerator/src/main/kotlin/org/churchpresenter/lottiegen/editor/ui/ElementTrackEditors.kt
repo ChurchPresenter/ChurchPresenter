@@ -49,25 +49,32 @@ internal fun valueArity(property: AnimProperty): Int = when (property) {
 
 internal fun defaultKeyframes(property: AnimProperty): List<SpecKeyframe> = when (property) {
     AnimProperty.POSITION_OFFSET -> listOf(
-        SpecKeyframe(0.0, listOf(NEW_SLIDE_FROM_EM, 0.0)), SpecKeyframe(TRACK_END_PCT, listOf(0.0, 0.0)),
+        SpecKeyframe(0.0, listOf(NEW_SLIDE_FROM_EM, 0.0)),
+        SpecKeyframe(TRACK_END_PCT, listOf(0.0, 0.0)),
     )
     AnimProperty.OPACITY -> listOf(
-        SpecKeyframe(0.0, listOf(0.0)), SpecKeyframe(TRACK_END_PCT, listOf(TRACK_END_PCT)),
+        SpecKeyframe(0.0, listOf(0.0)),
+        SpecKeyframe(TRACK_END_PCT, listOf(TRACK_END_PCT)),
     )
     AnimProperty.SCALE -> listOf(
-        SpecKeyframe(0.0, listOf(0.0, 0.0)), SpecKeyframe(TRACK_END_PCT, listOf(TRACK_END_PCT, TRACK_END_PCT)),
+        SpecKeyframe(0.0, listOf(0.0, 0.0)),
+        SpecKeyframe(TRACK_END_PCT, listOf(TRACK_END_PCT, TRACK_END_PCT)),
     )
     AnimProperty.ROTATION -> listOf(
-        SpecKeyframe(0.0, listOf(NEW_ROTATE_FROM_DEG)), SpecKeyframe(TRACK_END_PCT, listOf(0.0)),
+        SpecKeyframe(0.0, listOf(NEW_ROTATE_FROM_DEG)),
+        SpecKeyframe(TRACK_END_PCT, listOf(0.0)),
     )
     AnimProperty.RECT_SIZE -> listOf(
-        SpecKeyframe(0.0, listOf(0.0, 1.0)), SpecKeyframe(TRACK_END_PCT, listOf(1.0, 1.0)),
+        SpecKeyframe(0.0, listOf(0.0, 1.0)),
+        SpecKeyframe(TRACK_END_PCT, listOf(1.0, 1.0)),
     )
     AnimProperty.STROKE_WIDTH -> listOf(
-        SpecKeyframe(0.0, listOf(0.0)), SpecKeyframe(TRACK_END_PCT, listOf(1.0)),
+        SpecKeyframe(0.0, listOf(0.0)),
+        SpecKeyframe(TRACK_END_PCT, listOf(1.0)),
     )
     AnimProperty.TRIM -> listOf(
-        SpecKeyframe(0.0, listOf(0.0, 0.0)), SpecKeyframe(TRACK_END_PCT, listOf(0.0, 1.0)),
+        SpecKeyframe(0.0, listOf(0.0, 0.0)),
+        SpecKeyframe(TRACK_END_PCT, listOf(0.0, 1.0)),
     )
 }
 
@@ -210,7 +217,8 @@ internal fun KeyframeTable(
         keyframes.forEachIndexed { index, keyframe ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 NumberField(
-                    Strings.editorPct, keyframe.pct,
+                    Strings.editorPct,
+                    keyframe.pct,
                     onCommit = { newPct ->
                         onChange(
                             keyframes.replaceAt(index) { it.copy(pct = newPct) }
@@ -221,7 +229,8 @@ internal fun KeyframeTable(
                 )
                 repeat(arity) { valueIndex ->
                     NumberField(
-                        Strings.editorValue, keyframe.values.getOrElse(valueIndex) { 0.0 },
+                        Strings.editorValue,
+                        keyframe.values.getOrElse(valueIndex) { 0.0 },
                         onCommit = { newValue ->
                             onChange(
                                 keyframes.replaceAt(index) { kf ->

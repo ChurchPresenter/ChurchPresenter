@@ -55,7 +55,9 @@ fun BibleEditorState.chapterRows(): List<ChapterRow> {
         .map { it.verse }
     val damagedHere = damagedInChapter()
     val count = maxOf(
-        verses.keys.maxOrNull() ?: 0, missingHere.maxOrNull() ?: 0, addedHere.maxOrNull() ?: 0,
+        verses.keys.maxOrNull() ?: 0,
+        missingHere.maxOrNull() ?: 0,
+        addedHere.maxOrNull() ?: 0,
         damagedHere.maxOfOrNull { it.verse } ?: 0,
     )
     val pastEnd = missingPastEnd()

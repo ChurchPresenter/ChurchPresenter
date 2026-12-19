@@ -206,7 +206,9 @@ internal fun ReportRangeHeader(
                 color = AppTheme.colors.onSurfaceVariant,
             )
             DatePicker(
-                year = range.fromYear, month = range.fromMonth, day = range.fromDay,
+                year = range.fromYear,
+                month = range.fromMonth,
+                day = range.fromDay,
                 yearRange = yearRange,
                 onChanged = range::setFrom,
             )
@@ -217,7 +219,9 @@ internal fun ReportRangeHeader(
                 color = AppTheme.colors.onSurfaceVariant,
             )
             DatePicker(
-                year = range.toYear, month = range.toMonth, day = range.toDay,
+                year = range.toYear,
+                month = range.toMonth,
+                day = range.toDay,
                 yearRange = yearRange,
                 onChanged = range::setTo,
             )

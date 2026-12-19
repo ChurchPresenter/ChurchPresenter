@@ -50,8 +50,11 @@ class DemoTours {
 
         say("or-type-a-reference")
         type(
-            "Or type a reference", "\"John 3:16\", \"jn 3 16\", \"mat 1\" — then Enter",
-            searchField(), "John 3:16", enter = true,
+            "Or type a reference",
+            "\"John 3:16\", \"jn 3 16\", \"mat 1\" — then Enter",
+            searchField(),
+            "John 3:16",
+            enter = true,
         )
         val verse = reveal { text("16. For God so loved the world") }
         say("double-click-to-go-live")

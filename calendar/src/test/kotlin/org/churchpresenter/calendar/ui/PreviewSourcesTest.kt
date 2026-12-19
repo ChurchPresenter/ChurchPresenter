@@ -65,7 +65,10 @@ class PreviewSourcesTest {
                 },
             )
             val item = ScheduleItem.MediaItem(
-                id = "m", mediaUrl = file.absolutePath, mediaTitle = "Welcome", mediaType = "local",
+                id = "m",
+                mediaUrl = file.absolutePath,
+                mediaTitle = "Welcome",
+                mediaType = "local",
             )
 
             preview(item, sources) {
@@ -106,7 +109,11 @@ class PreviewSourcesTest {
                 },
             )
             val item = ScheduleItem.PresentationItem(
-                id = "d", filePath = file.absolutePath, fileName = "deck", slideCount = 2, fileType = "pptx",
+                id = "d",
+                filePath = file.absolutePath,
+                fileName = "deck",
+                slideCount = 2,
+                fileType = "pptx",
             )
 
             preview(item, sources) {
@@ -127,7 +134,11 @@ class PreviewSourcesTest {
                 slideThumbnails = { _, cap -> List(cap) { stubThumbnail() } },
             )
             val item = ScheduleItem.PresentationItem(
-                id = "d", filePath = file.absolutePath, fileName = "deck", slideCount = 40, fileType = "pptx",
+                id = "d",
+                filePath = file.absolutePath,
+                fileName = "deck",
+                slideCount = 40,
+                fileType = "pptx",
             )
 
             preview(item, sources) {
@@ -148,7 +159,10 @@ class PreviewSourcesTest {
                 javax.imageio.ImageIO.write(image, "png", File(folder, "pic$index.png"))
             }
             val item = ScheduleItem.PictureItem(
-                id = "p", folderPath = folder.absolutePath, folderName = folder.name, imageCount = 12,
+                id = "p",
+                folderPath = folder.absolutePath,
+                folderName = folder.name,
+                imageCount = 12,
             )
 
             preview(item, PreviewSources()) {

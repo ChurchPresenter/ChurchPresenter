@@ -104,7 +104,8 @@ class ArchiveTrustTest {
         assertNull(subject.problem(folder))
         // Users may read and run what is in it, and may not add, delete or re-own anything.
         val rules = ProcessBuilder(
-            File(System.getenv("SystemRoot"), "System32/icacls.exe").path, folder.path,
+            File(System.getenv("SystemRoot"), "System32/icacls.exe").path,
+            folder.path,
         ).redirectErrorStream(true).start().inputStream.bufferedReader().readText()
         assertTrue(rules.contains("(OI)(CI)(RX)"), rules)
         assertTrue(rules.lines().none { it.contains("BUILTIN\\Users") && it.contains("(M)") }, rules)

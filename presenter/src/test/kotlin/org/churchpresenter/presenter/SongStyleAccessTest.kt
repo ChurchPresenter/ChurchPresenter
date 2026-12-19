@@ -34,8 +34,11 @@ class SongStyleAccessTest {
     @Test
     fun `each title-slide element keeps its own offset per output`() {
         val elements = listOf(
-            SongStyleElement.TITLE, SongStyleElement.AUTHOR, SongStyleElement.COMPOSER,
-            SongStyleElement.CCLI, SongStyleElement.TEMPO,
+            SongStyleElement.TITLE,
+            SongStyleElement.AUTHOR,
+            SongStyleElement.COMPOSER,
+            SongStyleElement.CCLI,
+            SongStyleElement.TEMPO,
         )
         val offset = ElementOffset(xPercent = 20, yPercent = 80)
         elements.forEach { element ->

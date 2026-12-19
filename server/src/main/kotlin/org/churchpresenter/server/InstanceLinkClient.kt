@@ -169,7 +169,8 @@ class InstanceLinkClient(
                 )
             }
             InstanceLinkLogger.log(
-                InstanceLinkLogSide.FOLLOWER, "connect_result",
+                InstanceLinkLogSide.FOLLOWER,
+                "connect_result",
                 mapOf("success" to false, "host" to host, "port" to port, "reason" to reason),
             )
         }
@@ -180,7 +181,8 @@ class InstanceLinkClient(
         while (scope.isActive && generation == myGeneration) {
             onStatusChanged(InstanceLinkStatus.CONNECTING)
             InstanceLinkLogger.log(
-                InstanceLinkLogSide.FOLLOWER, "connect_attempt",
+                InstanceLinkLogSide.FOLLOWER,
+                "connect_attempt",
                 mapOf("host" to host, "port" to port),
             )
             try {
@@ -206,10 +208,14 @@ class InstanceLinkClient(
                     ackTimeoutNotified = false
                     onStatusChanged(InstanceLinkStatus.CONNECTED)
                     InstanceLinkLogger.log(
-                        InstanceLinkLogSide.FOLLOWER, "connect_result",
+                        InstanceLinkLogSide.FOLLOWER,
+                        "connect_result",
                         mapOf(
-                            "success" to true, "host" to host, "port" to port,
-                            "pingIntervalMs" to WS_PING_INTERVAL_MS, "timeoutMs" to WS_TIMEOUT_MS,
+                            "success" to true,
+                            "host" to host,
+                            "port" to port,
+                            "pingIntervalMs" to WS_PING_INTERVAL_MS,
+                            "timeoutMs" to WS_TIMEOUT_MS,
                         ),
                     )
                     for (frame in incoming) {
@@ -241,7 +247,8 @@ class InstanceLinkClient(
             val delayMs = (base * Random.nextDouble(0.8, 1.2)).toLong().coerceAtLeast(reconnectDelayMs)
             attempt++
             InstanceLinkLogger.log(
-                InstanceLinkLogSide.FOLLOWER, "reconnect_backoff",
+                InstanceLinkLogSide.FOLLOWER,
+                "reconnect_backoff",
                 mapOf("host" to host, "port" to port, "attempt" to attempt, "delayMs" to delayMs),
             )
             onReconnectScheduled(delayMs)
@@ -254,7 +261,8 @@ class InstanceLinkClient(
         val decoded = runCatching { json.decodeFromString(serializer, payload) }.getOrNull()
         if (decoded == null) {
             InstanceLinkLogger.log(
-                InstanceLinkLogSide.FOLLOWER, "ws_message_decode_failed",
+                InstanceLinkLogSide.FOLLOWER,
+                "ws_message_decode_failed",
                 mapOf("context" to context),
             )
         }
@@ -334,7 +342,8 @@ class InstanceLinkClient(
         val activeSession = session
         if (activeSession == null) {
             InstanceLinkLogger.log(
-                InstanceLinkLogSide.FOLLOWER, "ws_command_dropped",
+                InstanceLinkLogSide.FOLLOWER,
+                "ws_command_dropped",
                 mapOf("type" to type, "reason" to "not_connected"),
             )
             onCommandFailed(type, "not_connected")
@@ -345,7 +354,8 @@ class InstanceLinkClient(
         pendingAcks[commandId] = ackDeferred
         scope.launch {
             InstanceLinkLogger.log(
-                InstanceLinkLogSide.FOLLOWER, "ws_command_sent",
+                InstanceLinkLogSide.FOLLOWER,
+                "ws_command_sent",
                 mapOf("type" to type, "commandId" to commandId),
             )
             val sent = runCatching {
@@ -368,7 +378,8 @@ class InstanceLinkClient(
             when {
                 ack == null -> {
                     InstanceLinkLogger.log(
-                        InstanceLinkLogSide.FOLLOWER, "command_ack_timeout",
+                        InstanceLinkLogSide.FOLLOWER,
+                        "command_ack_timeout",
                         mapOf("type" to type, "commandId" to commandId),
                     )
                     if (!ackTimeoutNotified) {
@@ -377,12 +388,14 @@ class InstanceLinkClient(
                     }
                 }
                 ack.ok -> InstanceLinkLogger.log(
-                    InstanceLinkLogSide.FOLLOWER, "command_ack",
+                    InstanceLinkLogSide.FOLLOWER,
+                    "command_ack",
                     mapOf("type" to type, "commandId" to commandId, "ok" to true, "reason" to ack.reason),
                 )
                 else -> {
                     InstanceLinkLogger.log(
-                        InstanceLinkLogSide.FOLLOWER, "command_ack",
+                        InstanceLinkLogSide.FOLLOWER,
+                        "command_ack",
                         mapOf("type" to type, "commandId" to commandId, "ok" to false, "reason" to ack.reason),
                     )
                     onCommandFailed(type, ack.reason)

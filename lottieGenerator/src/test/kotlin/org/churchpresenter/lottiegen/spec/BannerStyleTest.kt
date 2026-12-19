@@ -195,7 +195,8 @@ class BannerStyleTest {
                 val where = "style ${entry.id} layer '${layer["nm"]!!.jsonPrimitive.content}'"
                 val opacity = transform(layer, "o")
                 assertEquals(
-                    1, opacity["a"]!!.jsonPrimitive.int,
+                    1,
+                    opacity["a"]!!.jsonPrimitive.int,
                     "$where has a static opacity, so it is visible before the animation starts",
                 )
                 assertEquals(0.0, sample(opacity, 0.0).first(), "$where is visible at frame 0")

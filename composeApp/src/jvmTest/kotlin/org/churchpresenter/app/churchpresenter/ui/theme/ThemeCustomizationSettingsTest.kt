@@ -45,8 +45,13 @@ class ThemeCustomizationSettingsTest {
                 customThemeAccent = "#AA3355",
                 customThemeDark = false,
                 customThemeColors = CustomThemeColors(
-                    background = "#102030", secondary = "#20A0A0", text = "#F0F0F0",
-                    success = "#30C060", warning = "#E0A020", error = "#D02040", selection = "#405080",
+                    background = "#102030",
+                    secondary = "#20A0A0",
+                    text = "#F0F0F0",
+                    success = "#30C060",
+                    warning = "#E0A020",
+                    error = "#D02040",
+                    selection = "#405080",
                 ),
             ),
         )

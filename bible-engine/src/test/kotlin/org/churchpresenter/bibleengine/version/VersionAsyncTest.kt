@@ -56,7 +56,8 @@ class VersionAsyncTest {
     private fun VersionDetector.read(code: String, spoken: String) = observe(
         code,
         anchorText = if (code == MATT_18_13) KJV_MATT_18_13 else KJV_MATT_18_14,
-        spoken = spoken, script = Script.LATIN,
+        spoken = spoken,
+        script = Script.LATIN,
     )
 
     @Test fun `observe does no scoring on the calling thread`() {

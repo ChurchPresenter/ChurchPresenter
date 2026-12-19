@@ -145,7 +145,11 @@ internal fun BibleVerseHeader(
         HoldLivePill(holdAvailable, holdLive, holdLiveStr, verseSelectionHint, onHoldLiveToggle)
 
         TranslationControls(
-            translations, storageDirectory, translationSelectionKey, onSwapTranslations, onMoveTranslation,
+            translations,
+            storageDirectory,
+            translationSelectionKey,
+            onSwapTranslations,
+            onMoveTranslation,
         )
 
         // Beside Add to Schedule rather than out among the translation controls: this is

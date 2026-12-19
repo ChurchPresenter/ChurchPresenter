@@ -40,13 +40,20 @@ class MacroBuilderScreenshotTest {
 
     private val macros = listOf(
         Macro(
-            "walk", "Walk in",
+            "walk",
+            "Walk in",
             actions = listOf(
-                Action.ShowMedia("/media/Welcome loop.mp4"), Action.Wait(2.0), Action.ShowPassage("Psalm 23:1-6"),
-                Action.Media(MediaCommand.STOP), Action.ShowAnnouncement("Welcome!"), Action.Repeat(2),
+                Action.ShowMedia("/media/Welcome loop.mp4"),
+                Action.Wait(2.0),
+                Action.ShowPassage("Psalm 23:1-6"),
+                Action.Media(MediaCommand.STOP),
+                Action.ShowAnnouncement("Welcome!"),
+                Action.Repeat(2),
                 Action.WaitUntil("10:30"),
             ),
-            icon = "Church", color = "#5B8DEF", keySlot = 1,
+            icon = "Church",
+            color = "#5B8DEF",
+            keySlot = 1,
         ),
         Macro("sermon", "Sermon", listOf(Action.GoLive("s1")), icon = "MenuBook", color = "#E2A53B", keySlot = 2),
         Macro("outro", "Outro", listOf(Action.ClearAll), color = "#2FB59D", background = "#1E3540", keySlot = 3),
@@ -54,18 +61,25 @@ class MacroBuilderScreenshotTest {
 
     /** A macro of the integration steps, for its own shot: the others keep their list as it was. */
     private val welcome = Macro(
-        "welcome", "Welcome banner",
+        "welcome",
+        "Welcome banner",
         actions = listOf(Action.AnnouncementFont("Inter", 48, bold = true, shadow = true)),
     )
 
     private val stream = Macro(
-        "stream", "Go live online",
+        "stream",
+        "Go live online",
         actions = listOf(
-            Action.ObsStream(on = true), Action.AtemTransition(style = "DIP"), Action.AtemAuto(),
+            Action.ObsStream(on = true),
+            Action.AtemTransition(style = "DIP"),
+            Action.AtemAuto(),
             Action.HttpRequest("http://192.168.1.20/api/lights/scene", "POST", "{\"scene\": 2}"),
-            Action.SendOsc("/lights/house", "0.2"), Action.VmixFunction(function = "OverlayInput1In", input = "3"),
+            Action.SendOsc("/lights/house", "0.2"),
+            Action.VmixFunction(function = "OverlayInput1In", input = "3"),
         ),
-        icon = "Videocam", color = "#E05D5D", keySlot = 4,
+        icon = "Videocam",
+        color = "#E05D5D",
+        keySlot = 4,
     )
 
     private fun shoot(

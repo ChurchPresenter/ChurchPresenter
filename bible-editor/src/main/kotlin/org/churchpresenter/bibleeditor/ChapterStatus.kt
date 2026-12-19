@@ -69,7 +69,10 @@ val BibleEditorState.openIssues: List<EditorIssue>
 fun BibleEditorState.issueAt(step: IssueStep): EditorIssue? {
     val loaded = bible ?: return null
     val order = compareBy<EditorIssue>(
-        { loaded.getDisplayIndexForBookId(it.book) }, { it.chapter }, { it.verse }, { it.damagedLine },
+        { loaded.getDisplayIndexForBookId(it.book) },
+        { it.chapter },
+        { it.verse },
+        { it.damagedLine },
     )
     val open = openIssues.sortedWith(order)
     val from = issueCursor?.takeIf { it.book == bookId && it.chapter == chapter } ?: EditorIssue(bookId, chapter, 0)

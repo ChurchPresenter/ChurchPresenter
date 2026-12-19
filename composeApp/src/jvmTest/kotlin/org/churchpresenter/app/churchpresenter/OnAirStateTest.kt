@@ -139,8 +139,13 @@ class OnAirStateTest {
     @Test
     fun `nothing is live once the output is cleared, even with the last content still recorded`() {
         val cleared = on().copy(
-            songNumber = 42, verseBook = "John", verseChapter = 3, verseNumber = 16,
-            deckName = "Sermon.pptx", mediaUrl = "/media/loop.mp4", announcementText = "Fellowship lunch",
+            songNumber = 42,
+            verseBook = "John",
+            verseChapter = 3,
+            verseNumber = 16,
+            deckName = "Sermon.pptx",
+            mediaUrl = "/media/loop.mp4",
+            announcementText = "Fellowship lunch",
         )
         assertFalse(scheduleRowOnAir(ScheduleItem.SongItem("s", 42, "Amazing Grace", ""), cleared))
         assertFalse(scheduleRowOnAir(ScheduleItem.BibleVerseItem("b", "John", 3, 16, ""), cleared))
@@ -162,8 +167,11 @@ class OnAirStateTest {
     @Test
     fun `every other kind of row is off air once its kind of content is`() {
         val cleared = on().copy(
-            imagePath = "/pictures/one.jpg", websiteUrl = "https://example.org", sceneId = "scene-1",
-            lowerThirdName = "Pastor", dictionaryWord = "agape",
+            imagePath = "/pictures/one.jpg",
+            websiteUrl = "https://example.org",
+            sceneId = "scene-1",
+            lowerThirdName = "Pastor",
+            dictionaryWord = "agape",
         )
         assertFalse(scheduleRowOnAir(ScheduleItem.PictureItem("p", "/pictures", "pictures", 1), cleared))
         assertFalse(scheduleRowOnAir(ScheduleItem.WebsiteItem("w", "https://example.org"), cleared))

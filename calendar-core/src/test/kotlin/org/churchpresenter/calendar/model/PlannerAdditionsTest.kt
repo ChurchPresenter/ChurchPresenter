@@ -62,7 +62,11 @@ class PlannerAdditionsTest {
         val cue = ScheduleItem.CueItem("c", CueAction.BLANK, offsetMinutes = 5)
         val later = ScheduleItem.CueItem("d", CueAction.BLANK, offsetMinutes = 30)
         val statuses = cueStatuses(
-            listOf(cue, later), "10:00", armed = true, now = LocalTime.of(10, 10), skippedIds = setOf("c"),
+            listOf(cue, later),
+            "10:00",
+            armed = true,
+            now = LocalTime.of(10, 10),
+            skippedIds = setOf("c"),
         )
         val skipped = statuses.getValue("c")
         assertTrue(skipped.skipped)
@@ -77,7 +81,10 @@ class PlannerAdditionsTest {
     @Test
     fun `a planned length becomes the run length only where none was set`() {
         val service = PlannedService(
-            "svc", "2026-09-20", "Sunday", "10:00",
+            "svc",
+            "2026-09-20",
+            "Sunday",
+            "10:00",
             items = listOf(song("a"), song("b"), song("c")),
             plannedSeconds = mapOf("a" to 300, "b" to 300),
             timing = mapOf("b" to RowTiming(startAt = "10:05", runSeconds = 120)),
@@ -111,7 +118,10 @@ class PlannerAdditionsTest {
     @Test
     fun `an off-screen row is planned time the Schedule never receives`() {
         val service = PlannedService(
-            "svc", "2026-09-20", "Sunday", "10:00",
+            "svc",
+            "2026-09-20",
+            "Sunday",
+            "10:00",
             items = listOf(song("a"), poem("p"), song("b"), poem("q"), poem("r"), song("c")),
             plannedSeconds = mapOf("a" to 300, "p" to 180, "b" to 300, "q" to 60, "r" to 60),
         )

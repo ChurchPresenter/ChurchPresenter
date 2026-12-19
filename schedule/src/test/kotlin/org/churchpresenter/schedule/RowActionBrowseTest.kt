@@ -82,7 +82,9 @@ class RowActionBrowseTest {
         coEvery { chooser.chooseSingle(Path("/pics"), any(), any(), false) } returns null
         coEvery { chooser.chooseSingle(Path("/pics/Easter"), any(), any(), true) } returns null
         val steps = listOf(
-            Action.LoadSchedule(), Action.ShowPictureFile("/pics/logo.png"), Action.OpenPictures("/pics/Easter"),
+            Action.LoadSchedule(),
+            Action.ShowPictureFile("/pics/logo.png"),
+            Action.OpenPictures("/pics/Easter"),
         )
         editor(steps) {
             val browse = onAllNodesWithText("Browse...")
@@ -94,7 +96,8 @@ class RowActionBrowseTest {
             waitForIdle()
             assertEquals(
                 listOf(
-                    Action.LoadSchedule(picked.toAbsolutePath().toString()), Action.ShowPictureFile("/pics/logo.png"),
+                    Action.LoadSchedule(picked.toAbsolutePath().toString()),
+                    Action.ShowPictureFile("/pics/logo.png"),
                     Action.OpenPictures("/pics/Easter"),
                 ),
                 save(),
@@ -108,8 +111,13 @@ class RowActionBrowseTest {
         val picked: Path = Path("/picked/thing")
         coEvery { chooser.chooseSingle(any(), any(), any(), any()) } returns picked
         val steps = listOf(
-            Action.OpenMedia(), Action.ShowMedia(), Action.ShowPictures(), Action.OpenPresentation(),
-            Action.ShowPresentation(), Action.PlaySound(), Action.AddToSchedule("file", ""),
+            Action.OpenMedia(),
+            Action.ShowMedia(),
+            Action.ShowPictures(),
+            Action.OpenPresentation(),
+            Action.ShowPresentation(),
+            Action.PlaySound(),
+            Action.AddToSchedule("file", ""),
         )
         editor(steps) {
             val count = onAllNodesWithText("Browse...").fetchSemanticsNodes().size
@@ -121,8 +129,12 @@ class RowActionBrowseTest {
             val path = picked.toAbsolutePath().toString()
             assertEquals(
                 listOf(
-                    Action.OpenMedia(path), Action.ShowMedia(path), Action.ShowPictures(path),
-                    Action.OpenPresentation(path), Action.ShowPresentation(path), Action.PlaySound(path),
+                    Action.OpenMedia(path),
+                    Action.ShowMedia(path),
+                    Action.ShowPictures(path),
+                    Action.OpenPresentation(path),
+                    Action.ShowPresentation(path),
+                    Action.PlaySound(path),
                     Action.AddToSchedule("file", path),
                 ),
                 save(),

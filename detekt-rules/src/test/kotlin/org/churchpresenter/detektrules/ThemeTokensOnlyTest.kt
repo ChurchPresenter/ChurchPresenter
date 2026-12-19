@@ -27,7 +27,8 @@ class ThemeTokensOnlyTest {
             import androidx.compose.material.icons.Icons
             import androidx.compose.material.icons.filled.Add
             """,
-            "androidx.compose.material3.MaterialTheme", "androidx.compose.material.Text",
+            "androidx.compose.material3.MaterialTheme",
+            "androidx.compose.material.Text",
         )
     }
 
@@ -39,7 +40,9 @@ class ThemeTokensOnlyTest {
             val b = Color(0xFF102030)
             val c = Color(0.5f, 0.5f, 0.5f)
             """,
-            "`Color.Red`", "`Color(0xFF102030)`", "`Color(0.5f, 0.5f, 0.5f)`",
+            "`Color.Red`",
+            "`Color(0xFF102030)`",
+            "`Color(0.5f, 0.5f, 0.5f)`",
         )
     }
 
@@ -67,7 +70,9 @@ class ThemeTokensOnlyTest {
             val e = DefaultAppShapes.card.top()
             val f = AppTheme.shapes.liveTool(size)
             """,
-            "Name a shape", "Name a shape", "Name a shape",
+            "Name a shape",
+            "Name a shape",
+            "Name a shape",
         )
     }
 
@@ -80,7 +85,8 @@ class ThemeTokensOnlyTest {
             val c = CornerRadius(AppRadius.M.toPx())
             val d = CornerRadius(trackHeight / 2f)
             """,
-            "`CornerRadius(8.dp.toPx())`", "`CornerRadius(radius, 1.5.dp.toPx())`",
+            "`CornerRadius(8.dp.toPx())`",
+            "`CornerRadius(radius, 1.5.dp.toPx())`",
         )
     }
 
@@ -91,7 +97,9 @@ class ThemeTokensOnlyTest {
             fun label(fontSize: TextUnit = 13.sp) = Text("a", fontSize = 11.5.sp)
             private val CAPTION_SIZE = 10.sp
             """,
-            "`fontSize = 13.sp`", "`fontSize = 11.5.sp`", "`CAPTION_SIZE = 10.sp`",
+            "`fontSize = 13.sp`",
+            "`fontSize = 11.5.sp`",
+            "`CAPTION_SIZE = 10.sp`",
         )
     }
 

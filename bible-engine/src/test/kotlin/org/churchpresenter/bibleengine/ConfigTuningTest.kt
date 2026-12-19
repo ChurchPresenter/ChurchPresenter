@@ -9,13 +9,18 @@ import kotlin.test.assertTrue
 class ConfigTuningTest {
 
     private val saved = listOf(
-        Config.level, Config.continuationSpeed,
+        Config.level,
+        Config.continuationSpeed,
     )
     private val savedNums = listOf(
-        Config.minConfidenceEmit, Config.reverseMinScoreRatio, Config.continuationMinCoverage,
+        Config.minConfidenceEmit,
+        Config.reverseMinScoreRatio,
+        Config.continuationMinCoverage,
     )
     private val savedFlags = listOf(
-        Config.reverseEnabled, Config.normalizeStt, Config.inferBookAtEnd,
+        Config.reverseEnabled,
+        Config.normalizeStt,
+        Config.inferBookAtEnd,
     )
     private val savedTtl = Config.stickyTtlMs
 

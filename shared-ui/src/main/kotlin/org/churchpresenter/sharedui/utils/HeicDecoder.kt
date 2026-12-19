@@ -54,9 +54,13 @@ object HeicDecoder {
         val tempFile = Files.createTempFile("heic_convert_", ".jpg").toFile()
         return try {
             val process = ProcessBuilder(
-                "sips", "-s", "format", "jpeg",
+                "sips",
+                "-s",
+                "format",
+                "jpeg",
                 heicFile.absolutePath,
-                "--out", tempFile.absolutePath,
+                "--out",
+                tempFile.absolutePath,
             )
                 .redirectErrorStream(true)
                 .start()

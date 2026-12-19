@@ -265,7 +265,10 @@ private fun MediaTabScope.MediaSourceActions(viewModel: MediaViewModel) {
                     contentDescription = stringResource(Res.string.add_to_schedule),
                     onClick = {
                         onAddToSchedule(
-                            viewModel.mediaUrl, viewModel.mediaTitle, viewModel.mediaType, viewModel.subtitleUrl,
+                            viewModel.mediaUrl,
+                            viewModel.mediaTitle,
+                            viewModel.mediaType,
+                            viewModel.subtitleUrl,
                         )
                     },
                     modifier = Modifier.guideTarget(GuideTargets.MEDIA_ADD_TO_SCHEDULE),

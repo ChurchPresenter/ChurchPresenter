@@ -265,8 +265,10 @@ internal fun confirmWithSwingDialog(message: String, title: String, onConfirmed:
     SwingUtilities.invokeLater {
         val result = JOptionPane.showConfirmDialog(
             Window.getWindows().firstOrNull { it.isActive },
-            message, title,
-            JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE,
+            message,
+            title,
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.WARNING_MESSAGE,
         )
         if (result == JOptionPane.YES_OPTION) onConfirmed()
     }

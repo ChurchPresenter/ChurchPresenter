@@ -52,7 +52,12 @@ class SourcePropertiesTextTest {
     @Test
     fun `the section is headed and every control captioned`() = sourcePanel(Fixture.text()) { _ ->
         listOf(
-            "TEXT", "Edit in larger window", "Letter Spacing", "Curve", "FONT SIZE", "BACKGROUND",
+            "TEXT",
+            "Edit in larger window",
+            "Letter Spacing",
+            "Curve",
+            "FONT SIZE",
+            "BACKGROUND",
         ).forEach { caption ->
             onNodeWithText(caption).assertExists("\"$caption\" must caption a control on the text panel")
         }
@@ -76,8 +81,12 @@ class SourcePropertiesTextTest {
     @Test
     fun `every stored value is shown by the control that owns it`() {
         val styled = Fixture.text().copy(
-            text = "Welcome home", fontFamily = "Verdana", fontSize = 72,
-            fontColor = "#FFCC00", letterSpacing = 25f, curve = 40f,
+            text = "Welcome home",
+            fontFamily = "Verdana",
+            fontSize = 72,
+            fontColor = "#FFCC00",
+            letterSpacing = 25f,
+            curve = 40f,
         )
         sourcePanel(styled) { _ ->
             assertFieldShows("Welcome home", "the text box")
@@ -110,7 +119,8 @@ class SourcePropertiesTextTest {
         typeField(Field.TEXT, "First line\nSecond line")
 
         assertEquals(
-            "First line\nSecond line", (get() as SceneSource.TextSource).text,
+            "First line\nSecond line",
+            (get() as SceneSource.TextSource).text,
             "the box is multiline — a newline is content, not a commit",
         )
     }
@@ -142,7 +152,8 @@ class SourcePropertiesTextTest {
 
             assertEquals(chosen, (get() as SceneSource.TextSource).fontFamily, "the menu writes the family")
             assertEquals(
-                Fixture.text().copy(fontFamily = chosen), get(),
+                Fixture.text().copy(fontFamily = chosen),
+                get(),
                 "and changes nothing else about the source",
             )
         }
@@ -184,7 +195,8 @@ class SourcePropertiesTextTest {
             recolor(fromHex = "None", toHex = "#000000")
 
             assertEquals(
-                "#000000", (get() as SceneSource.TextSource).backgroundColor,
+                "#000000",
+                (get() as SceneSource.TextSource).backgroundColor,
                 "a colour replaces the transparent sentinel",
             )
         }

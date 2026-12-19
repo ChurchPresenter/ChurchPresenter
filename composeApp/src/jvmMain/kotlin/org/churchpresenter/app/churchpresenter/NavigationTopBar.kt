@@ -170,15 +170,25 @@ fun FrameWindowScope.NavigationTopBar(
             onExit,
         )
         ToolsMenu(
-            toolsLabel, toolsMnemonic, ::accelerator,
+            toolsLabel,
+            toolsMnemonic,
+            ::accelerator,
             ToolsActions(
-                onConverter, onSongLibrary, onCalendar, onOpenBibleEditor, onStatistics,
+                onConverter,
+                onSongLibrary,
+                onCalendar,
+                onOpenBibleEditor,
+                onStatistics,
                 InstanceActions(onConnectToInstance, onDisconnectInstance, isInstanceLinkConnected),
             ),
         )
         ViewMenu(
-            theme, currentTheme, hasCustomTheme, onCustomizeTheme,
-            ZoomActions(onZoomIn, onZoomOut, onActualSize), ::accelerator,
+            theme,
+            currentTheme,
+            hasCustomTheme,
+            onCustomizeTheme,
+            ZoomActions(onZoomIn, onZoomOut, onActualSize),
+            ::accelerator,
         )
         LanguageMenu(onLanguageChange)
         HelpMenu(
@@ -188,10 +198,18 @@ fun FrameWindowScope.NavigationTopBar(
         if (showDeveloperMenu) {
             DeveloperMenu(
                 DeveloperDisplayToggles(
-                    isPresenterWindowVisible, onSetPresenterWindowVisible, isDevWindowAlwaysOnTop,
-                    onSetDevWindowAlwaysOnTop, isSimulatingMissingOutputs, onSetSimulatingMissingOutputs,
+                    isPresenterWindowVisible,
+                    onSetPresenterWindowVisible,
+                    isDevWindowAlwaysOnTop,
+                    onSetDevWindowAlwaysOnTop,
+                    isSimulatingMissingOutputs,
+                    onSetSimulatingMissingOutputs,
                 ),
-                onOpenStyleEditor, onOpenMemoryMonitor, onOpenStoryPrompt, onOpenWickIntro, onOpenLogRetention,
+                onOpenStyleEditor,
+                onOpenMemoryMonitor,
+                onOpenStoryPrompt,
+                onOpenWickIntro,
+                onOpenLogRetention,
             )
         }
     }

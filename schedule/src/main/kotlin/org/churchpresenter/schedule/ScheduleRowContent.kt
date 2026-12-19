@@ -239,7 +239,9 @@ internal fun ScheduleRowDetailLine(item: ScheduleItem, density: ScheduleDensity)
         is ScheduleItem.LowerThirdItem -> if (item.pauseAtFrame) {
             Text(
                 text = stringResource(Res.string.pause_duration_ms, item.pauseDurationMs),
-                style = AppTheme.typography.caption, color = detailColor, maxLines = 1,
+                style = AppTheme.typography.caption,
+                color = detailColor,
+                maxLines = 1,
             )
         }
         is ScheduleItem.AnnouncementItem -> {
@@ -247,7 +249,9 @@ internal fun ScheduleRowDetailLine(item: ScheduleItem, density: ScheduleDensity)
             if (item.isTimer && timerSubtext != null) {
                 Text(
                     text = timerSubtext,
-                    style = AppTheme.typography.caption, color = detailColor, maxLines = 1,
+                    style = AppTheme.typography.caption,
+                    color = detailColor,
+                    maxLines = 1,
                 )
             }
         }

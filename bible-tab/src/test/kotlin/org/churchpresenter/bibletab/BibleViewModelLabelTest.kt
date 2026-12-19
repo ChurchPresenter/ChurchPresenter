@@ -28,7 +28,8 @@ class BibleViewModelLabelTest {
     fun loadBible() {
         dir = Files.createTempDirectory("cp-bible-label-test").toFile()
         SpbFixture.spbFile(
-            dir, name = "test.spb",
+            dir,
+            name = "test.spb",
             content = SpbFixture.buildContent(
             title = "Label Bible",
             books = listOf(SpbFixture.Book(1, "Genesis", 1)),

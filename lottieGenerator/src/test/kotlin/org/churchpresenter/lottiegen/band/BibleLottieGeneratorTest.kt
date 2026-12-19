@@ -179,8 +179,12 @@ class BibleLottieGeneratorTest {
     fun `the trio sweeps background, second and third, and the crossfade is written for the player`() {
         val doc = generate(
             BibleLottieGenConfig(
-                bandStyle = BandStyle.GRADIENT_TRIO, bgColor = "#000000", gradientColor = "#FF0000",
-                tertiaryColor = "#0000FF", accentColor = "#00FF00", swapSeconds = 0.75f,
+                bandStyle = BandStyle.GRADIENT_TRIO,
+                bgColor = "#000000",
+                gradientColor = "#FF0000",
+                tertiaryColor = "#0000FF",
+                accentColor = "#00FF00",
+                swapSeconds = 0.75f,
             ),
         )
         val fill = BandJson.layers(doc).last()["shapes"]!!.jsonArray.first().jsonObject["it"]!!.jsonArray

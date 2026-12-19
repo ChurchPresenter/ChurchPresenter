@@ -20,7 +20,10 @@ class CalendarEditsTest {
     private fun label(id: String) = ScheduleItem.LabelItem(id, "Worship", "#FFFFFF", "#336699")
     private fun cue(id: String) = ScheduleItem.CueItem(id = id, action = CueAction.BLANK)
     private fun timer(id: String) = ScheduleItem.AnnouncementItem(
-        id = id, text = "", isTimer = true, timerMode = TimerModes.DURATION,
+        id = id,
+        text = "",
+        isTimer = true,
+        timerMode = TimerModes.DURATION,
     )
 
     private fun service(id: String = "svc", items: List<ScheduleItem> = listOf(song("a"), song("b"))) = PlannedService(
@@ -42,7 +45,12 @@ class CalendarEditsTest {
     fun `a blank service is added on its day, armed as the preferences say`() {
         val added = CalendarDocument(preferences = CalendarPreferences(armByDefault = false))
             .addingService(
-                "Evening", "18:30", ServiceKind.MIDWEEK, ServiceTemplate.Blank, LocalDate.of(2026, 9, 23), nextId,
+                "Evening",
+                "18:30",
+                ServiceKind.MIDWEEK,
+                ServiceTemplate.Blank,
+                LocalDate.of(2026, 9, 23),
+                nextId,
             )
 
         assertEquals("id1", added.service.id)
@@ -66,7 +74,10 @@ class CalendarEditsTest {
     @Test
     fun `the Schedule's rows keep their ids unless another service holds one`() {
         val added = doc.addingService(
-            "Live", "10:00", ServiceKind.SUNDAY, ServiceTemplate.FromSchedule(listOf(song("a"), song("fresh"))),
+            "Live",
+            "10:00",
+            ServiceKind.SUNDAY,
+            ServiceTemplate.FromSchedule(listOf(song("a"), song("fresh"))),
             LocalDate.of(2026, 9, 27),
         )
 
@@ -120,7 +131,12 @@ class CalendarEditsTest {
         val dates = listOf(LocalDate.of(2026, 9, 27), LocalDate.of(2026, 10, 4))
 
         val copied = doc.copyingService(
-            service(), dates, includeRunOfShow = true, includeCues = true, ServiceRepeat.WEEKLY, nextId,
+            service(),
+            dates,
+            includeRunOfShow = true,
+            includeCues = true,
+            ServiceRepeat.WEEKLY,
+            nextId,
         )
 
         val copies = copied.services.filter { it.id != "svc" }
@@ -137,7 +153,11 @@ class CalendarEditsTest {
         val day = listOf(LocalDate.of(2026, 9, 27))
 
         val cuesOnly = document.copyingService(
-            inSeries, day, includeRunOfShow = false, includeCues = true, ServiceRepeat.WEEKLY,
+            inSeries,
+            day,
+            includeRunOfShow = false,
+            includeCues = true,
+            ServiceRepeat.WEEKLY,
         )
         val rowsOnly = document.copyingService(inSeries, day, includeRunOfShow = true, includeCues = false)
 

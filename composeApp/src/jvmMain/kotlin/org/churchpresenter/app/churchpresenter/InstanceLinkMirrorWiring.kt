@@ -34,8 +34,11 @@ internal fun MainDesktopScope.InstanceLinkMirrorWiring() {
     // keys re-run this when the primary announces a bible change: the cache is invalidated first so
     // FULL_REPLICA re-downloads the fresh file.
     LaunchedEffect(
-        link.connectionStatus, link.bibleSyncMode, link.role,
-        link.bibleUpdatedSignal, link.secondaryBibleUpdatedSignal,
+        link.connectionStatus,
+        link.bibleSyncMode,
+        link.role,
+        link.bibleUpdatedSignal,
+        link.secondaryBibleUpdatedSignal,
     ) {
         if (shouldInvalidateBibleCache(link.bibleUpdatedSignal, link.secondaryBibleUpdatedSignal)) {
             bibleViewModel.invalidateInstanceLinkBibleCache()

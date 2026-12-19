@@ -152,7 +152,8 @@ class AddLabelContentTest {
         }
 
         assertNotEquals(
-            light.background, forest.background,
+            light.background,
+            forest.background,
             "a themed default that is the same in every theme is not themed",
         )
     }
@@ -269,7 +270,8 @@ class AddLabelContentTest {
 
             assertEquals("#123456", result.confirmed?.second)
             assertEquals(
-                defaults.background, result.confirmed?.third,
+                defaults.background,
+                result.confirmed?.third,
                 "the background colour must be untouched by editing the text colour",
             )
         }
@@ -286,7 +288,8 @@ class AddLabelContentTest {
             onNodeWithText("OK").performClick()
 
             assertEquals(
-                defaults.text, result.confirmed?.second,
+                defaults.text,
+                result.confirmed?.second,
                 "the text colour must be untouched by editing the background colour",
             )
             assertEquals("#654321", result.confirmed?.third)

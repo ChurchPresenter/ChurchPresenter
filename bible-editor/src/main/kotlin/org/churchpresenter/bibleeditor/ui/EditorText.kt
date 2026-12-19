@@ -111,7 +111,9 @@ internal fun DiffText(spans: List<DiffSpan>, modifier: Modifier = Modifier) {
             val style = when (span.kind) {
                 DiffKind.SAME -> SpanStyle()
                 DiffKind.DELETED -> SpanStyle(
-                    color = colors.bad, background = colors.badBg, textDecoration = TextDecoration.LineThrough,
+                    color = colors.bad,
+                    background = colors.badBg,
+                    textDecoration = TextDecoration.LineThrough,
                 )
                 DiffKind.INSERTED -> SpanStyle(color = colors.good, background = colors.goodBg)
             }
@@ -119,7 +121,11 @@ internal fun DiffText(spans: List<DiffSpan>, modifier: Modifier = Modifier) {
         }
     }
     Text(
-        text, modifier, color = colors.dim, fontFamily = ScriptureFamily,
-        fontSize = AppTheme.typography.body.fontSize, lineHeight = 21.sp,
+        text,
+        modifier,
+        color = colors.dim,
+        fontFamily = ScriptureFamily,
+        fontSize = AppTheme.typography.body.fontSize,
+        lineHeight = 21.sp,
     )
 }

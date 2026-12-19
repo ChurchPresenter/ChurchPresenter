@@ -12,7 +12,8 @@ internal fun ScheduleViewModel.applyRemoteSchedule(dtos: List<ScheduleItemDto>) 
     val mapped = dtos.mapNotNull { it.toScheduleItem() }
     followRemoteSchedule(mapped)
     InstanceLinkLogger.log(
-        InstanceLinkLogSide.FOLLOWER, "schedule_sync_result",
+        InstanceLinkLogSide.FOLLOWER,
+        "schedule_sync_result",
         mapOf("receivedCount" to dtos.size, "mappedCount" to mapped.size),
     )
 }
@@ -32,8 +33,12 @@ internal fun ScheduleItemDto.toScheduleItem(): ScheduleItem? = when (type) {
         songbook = songbook ?: "",
     )
     "bible" -> ScheduleItem.BibleVerseItem(
-        id = id, bookName = bookName ?: "", chapter = chapter ?: 0, verseNumber = verseNumber ?: 0,
-        verseText = text ?: "", verseRange = verseRange ?: "",
+        id = id,
+        bookName = bookName ?: "",
+        chapter = chapter ?: 0,
+        verseNumber = verseNumber ?: 0,
+        verseText = text ?: "",
+        verseRange = verseRange ?: "",
     )
     "label" -> ScheduleItem.LabelItem(
         id = id,

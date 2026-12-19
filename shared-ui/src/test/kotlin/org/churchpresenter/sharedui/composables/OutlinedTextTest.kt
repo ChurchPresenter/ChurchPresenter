@@ -53,7 +53,12 @@ class OutlinedTextTest {
         var layouts = 0
         setContent {
             OutlinedText(
-                AnnotatedString("Peace"), on, 2f, Color.White, 24.sp, TextStyle.Default,
+                AnnotatedString("Peace"),
+                on,
+                2f,
+                Color.White,
+                24.sp,
+                TextStyle.Default,
                 onTextLayout = { layouts++ },
             )
         }
@@ -66,11 +71,22 @@ class OutlinedTextTest {
         setContent {
             Column(Modifier.testTag("col")) {
                 OutlinedText(
-                    "Hymn 12", on, 1f, Color.White, 18.sp, TextStyle.Default,
-                    modifier = Modifier.testTag("pinned"), fillWidth = false,
+                    "Hymn 12",
+                    on,
+                    1f,
+                    Color.White,
+                    18.sp,
+                    TextStyle.Default,
+                    modifier = Modifier.testTag("pinned"),
+                    fillWidth = false,
                 )
                 OutlinedText(
-                    "Hymn 12", TextOutline(), 1f, Color.White, 18.sp, TextStyle.Default,
+                    "Hymn 12",
+                    TextOutline(),
+                    1f,
+                    Color.White,
+                    18.sp,
+                    TextStyle.Default,
                     modifier = Modifier.testTag("filled"),
                 )
             }

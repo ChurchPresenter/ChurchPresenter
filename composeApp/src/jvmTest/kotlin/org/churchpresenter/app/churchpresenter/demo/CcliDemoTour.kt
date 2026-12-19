@@ -192,8 +192,11 @@ private fun seedPlayHistory(today: LocalDate) {
         verseDisplayCounts = verseEvents.groupBy { "${it.bibleName}::${it.bookName}::${it.chapter}::${it.verseNumber}" }
             .mapValues { (_, e) ->
                 VerseDisplayEntry(
-                    bibleName = BIBLE, bookName = e[0].bookName, chapter = e[0].chapter,
-                    verseNumber = e[0].verseNumber, count = e.size,
+                    bibleName = BIBLE,
+                    bookName = e[0].bookName,
+                    chapter = e[0].chapter,
+                    verseNumber = e[0].verseNumber,
+                    count = e.size,
                 )
             },
     )

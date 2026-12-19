@@ -123,7 +123,11 @@ internal class SongsTabController(
         // Before the push, so the section's history line already carries the row it came from.
         if ((goLive || isPresenting) && song != null) {
             LiveHistoryLogger.noteLiveSong(
-                song.songId, song.songbook, song.number.toIntOrNull() ?: 0, song.title, source,
+                song.songId,
+                song.songbook,
+                song.number.toIntOrNull() ?: 0,
+                song.title,
+                source,
             )
         }
         pushSections(titleSlide, tuning)

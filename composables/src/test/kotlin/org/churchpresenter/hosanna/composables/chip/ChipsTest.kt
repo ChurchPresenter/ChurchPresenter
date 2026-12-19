@@ -175,7 +175,12 @@ class ChipsTest {
         setContent {
             HosannaSurface {
                 FavoriteFileChip(
-                    "Old.pptx", { changes++ }, true, { changes++ }, "Remove from favorites", enabled = false,
+                    "Old.pptx",
+                    { changes++ },
+                    true,
+                    { changes++ },
+                    "Remove from favorites",
+                    enabled = false,
                 )
             }
         }

@@ -225,7 +225,8 @@ class RemoteLayersTest {
         follower.setPropsOn(setOf("old"))
         followProps(
             LiveStateDto(contentType = "PROPS", overlays = emptyList(), props = listOf("logo", "clock")),
-            follower, everything,
+            follower,
+            everything,
         )
         assertEquals(setOf("logo", "clock"), follower.propsOnAir)
         val none = LiveStateDto(contentType = "PROPS", overlays = emptyList(), props = emptyList())

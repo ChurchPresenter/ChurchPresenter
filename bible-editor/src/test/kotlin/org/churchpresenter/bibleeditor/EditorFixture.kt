@@ -84,7 +84,8 @@ class EditorFixture(rstContent: String = rst()) {
                 chapter(MARK, 1, MARK_1_VERSES, listOf("The beginning of the gospel of Jesus Christ."))
 
         fun kjv(): String = SpbFixture.buildContent(
-            "King James Version", books(),
+            "King James Version",
+            books(),
             firstChapters() + chapter(MATTHEW, 17, MATTHEW_17_VERSES, KJV_17),
         )
 
@@ -114,7 +115,8 @@ class EditorFixture(rstContent: String = rst()) {
         }
 
         fun rst(): String = SpbFixture.buildContent(
-            "Russian Synodal", books() + SpbFixture.Book(ROMANS, "Romans", 16),
+            "Russian Synodal",
+            books() + SpbFixture.Book(ROMANS, "Romans", 16),
             firstChapters() + chapter(MATTHEW, 17, MATTHEW_17_VERSES, KJV_17).mapNotNull { v ->
                 when (v.verse) {
                     11 -> null
@@ -150,11 +152,23 @@ class EditorFixture(rstContent: String = rst()) {
         /** Two saved fixes in RST: verse 2 yesterday, verse 9 three hours ago. */
         fun savedFixes() = listOf(
             EditEntry(
-                1, NOW - 27 * HOUR, "rst.spb", MATTHEW, 17, 2, after = VerseChange(text = KJV_17[1]),
+                1,
+                NOW - 27 * HOUR,
+                "rst.spb",
+                MATTHEW,
+                17,
+                2,
+                after = VerseChange(text = KJV_17[1]),
                 original = RST_TYPO_2,
             ),
             EditEntry(
-                2, NOW - 3 * HOUR, "rst.spb", MATTHEW, 17, 9, after = VerseChange(text = KJV_17[8]),
+                2,
+                NOW - 3 * HOUR,
+                "rst.spb",
+                MATTHEW,
+                17,
+                9,
+                after = VerseChange(text = KJV_17[8]),
                 original = RST_TYPO_9,
             ),
         )

@@ -48,7 +48,10 @@ class PlannerRoutesTest {
             CalendarDocument(
                 services = listOf(
                     PlannedService(
-                        id = "svc", date = "2026-09-20", name = "Sunday", startTime = "10:00",
+                        id = "svc",
+                        date = "2026-09-20",
+                        name = "Sunday",
+                        startTime = "10:00",
                         items = listOf(ScheduleItem.SongItem("row", 5, "Amazing Grace", "Hymns", songId = "Hymns::5")),
                         updatedAt = "2026-09-01T00:00:00Z",
                     ),

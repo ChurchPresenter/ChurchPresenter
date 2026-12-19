@@ -117,7 +117,8 @@ class MediaTabRecentFilesTest {
         mediaTab { _, _ ->
             waitForIdle()
             assertEquals(
-                1, renderedText().count { it == "every-week.mp4" },
+                1,
+                renderedText().count { it == "every-week.mp4" },
                 "the same file twice in the bar is two chips that do the same thing",
             )
         }

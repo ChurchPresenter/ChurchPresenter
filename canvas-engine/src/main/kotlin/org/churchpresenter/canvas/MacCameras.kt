@@ -30,8 +30,13 @@ internal fun avfoundationFormatsFrom(deviceIndex: String, run: CommandRunner): L
     parseAvfoundationFormats(
         run(
             listOf(
-                FfmpegBinary.path, "-f", "avfoundation",
-                "-video_size", "1x1", "-i", "$deviceIndex:none",
+                FfmpegBinary.path,
+                "-f",
+                "avfoundation",
+                "-video_size",
+                "1x1",
+                "-i",
+                "$deviceIndex:none",
             ),
             AVF_FORMAT_PROBE_TIMEOUT_S,
         ).output,

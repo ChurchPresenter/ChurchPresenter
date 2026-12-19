@@ -182,7 +182,10 @@ class PresenterWindowsLayoutTest {
                 hideCursorOnOutputs = false,
                 screenAssignments = listOf(
                     ScreenAssignment(
-                        targetBoundsX = 3360, targetBoundsY = 0, targetBoundsW = 1280, targetBoundsH = 720,
+                        targetBoundsX = 3360,
+                        targetBoundsY = 0,
+                        targetBoundsW = 1280,
+                        targetBoundsH = 720,
                     ),
                 ),
             ),

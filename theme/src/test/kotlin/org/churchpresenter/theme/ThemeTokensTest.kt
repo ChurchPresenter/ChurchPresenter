@@ -90,7 +90,12 @@ class ThemeTokensTest {
     fun `no two groups of macro steps share an ink`() {
         val inks = with(MacroPalette) {
             listOf(
-                displayInk, lowerThirdInk, announcementsInk, mediaInk, scheduleInk, bibleInk,
+                displayInk,
+                lowerThirdInk,
+                announcementsInk,
+                mediaInk,
+                scheduleInk,
+                bibleInk,
             )
         }
 

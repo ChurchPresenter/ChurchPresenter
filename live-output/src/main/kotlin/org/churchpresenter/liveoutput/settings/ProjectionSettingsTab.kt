@@ -262,8 +262,12 @@ fun ProjectionSettingsTab(
     }
     LaunchedEffect(presenterWindowCount, nonPrimaryDevices) {
         reconcileAssignments(
-            proj.screenAssignments, presenterWindowCount, nonPrimaryDevices, screenDevicesAll,
-            proj.fallbackProfileId, proj.unusedScreens,
+            proj.screenAssignments,
+            presenterWindowCount,
+            nonPrimaryDevices,
+            screenDevicesAll,
+            proj.fallbackProfileId,
+            proj.unusedScreens,
         )
             ?.let { reconciled ->
                 onSettingsChange { s ->

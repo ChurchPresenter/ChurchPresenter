@@ -394,7 +394,8 @@ class BibleTabCrossReferenceTest {
 
     private fun withSplitPanel(settings: AppSettings) = settings.copy(
         bibleSettings = settings.bibleSettings.copy(
-            crossReferencesPanel = true, splitBrowseMode = true,
+            crossReferencesPanel = true,
+            splitBrowseMode = true,
         ),
     )
 

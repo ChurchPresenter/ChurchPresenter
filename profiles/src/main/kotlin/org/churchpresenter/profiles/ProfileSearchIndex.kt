@@ -127,8 +127,10 @@ private val PLACE_ROWS = listOf(
  */
 private fun ProfilePage.searchTerms(): List<StringResource> = when (this) {
     ProfilePage.General -> listOf(
-        Res.string.profile_name, Res.string.profile_display_mode,
-        Res.string.output_profile_duplicate, Res.string.output_profile_delete,
+        Res.string.profile_name,
+        Res.string.profile_display_mode,
+        Res.string.output_profile_duplicate,
+        Res.string.output_profile_delete,
     )
     ProfilePage.Outputs -> listOf(Res.string.profile_outputs_group, Res.string.identify_screen)
     ProfilePage.Content -> listOf(
@@ -151,8 +153,11 @@ private fun ProfilePage.searchTerms(): List<StringResource> = when (this) {
             Res.string.profile_repeat_chorus, Res.string.profile_end_marker, Res.string.profile_section_label,
         )
         CustomizePane.BACKGROUND -> listOf(
-            Res.string.profile_bg_row, Res.string.customize_background_type, Res.string.song_background_dim,
-            Res.string.customize_background_opacity, Res.string.song_background_blur,
+            Res.string.profile_bg_row,
+            Res.string.customize_background_type,
+            Res.string.song_background_dim,
+            Res.string.customize_background_opacity,
+            Res.string.song_background_blur,
             Res.string.background_above_band_caption,
         )
         CustomizePane.CAPTIONS -> listOf(

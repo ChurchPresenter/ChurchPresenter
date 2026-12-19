@@ -65,7 +65,11 @@ class SharedControlsExtrasTest {
         setContent {
             ChurchPresenterTheme(themeMode = ThemeMode.LIGHT) {
                 VerticalAlignmentButtons(
-                    alignment, { alignment = it }, "top", "middle", "bottom",
+                    alignment,
+                    { alignment = it },
+                    "top",
+                    "middle",
+                    "bottom",
                     buttonSize = 32.dp,
                 )
             }

@@ -48,7 +48,9 @@ class SignageTabScreenshotTest {
                         ChurchPresenterTheme(mode) {
                             Surface(color = MaterialTheme.colorScheme.background) {
                                 SignageTab(
-                                    world.controller, serverRunning, {},
+                                    world.controller,
+                                    serverRunning,
+                                    {},
                                     modifier = Modifier.fillMaxSize(),
                                     desktop = FakeDesktop().desktop,
                                 )

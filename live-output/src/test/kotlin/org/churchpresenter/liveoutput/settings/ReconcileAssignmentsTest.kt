@@ -146,7 +146,11 @@ class ReconcileAssignmentsTest {
     @Test
     fun `a new slot skips an unused monitor and takes the next usable one, or None`() {
         val reconciled = reconcileAssignments(
-            emptyList(), 2, listOf(projector, balcony), listOf(primary, projector, balcony), FALLBACK_PROFILE,
+            emptyList(),
+            2,
+            listOf(projector, balcony),
+            listOf(primary, projector, balcony),
+            FALLBACK_PROFILE,
             unusedScreens = listOf(projector.key),
         ).orEmpty()
 
@@ -159,8 +163,11 @@ class ReconcileAssignmentsTest {
     @Test
     fun `an auto slot never resolves to an unused monitor`() {
         val reconciled = reconcileAssignments(
-            listOf(ScreenAssignment(targetDisplay = -1), ScreenAssignment(targetDisplay = -1)), 2,
-            listOf(projector, balcony), listOf(primary, projector, balcony), FALLBACK_PROFILE,
+            listOf(ScreenAssignment(targetDisplay = -1), ScreenAssignment(targetDisplay = -1)),
+            2,
+            listOf(projector, balcony),
+            listOf(primary, projector, balcony),
+            FALLBACK_PROFILE,
             unusedScreens = listOf(projector.key),
         ).orEmpty()
 

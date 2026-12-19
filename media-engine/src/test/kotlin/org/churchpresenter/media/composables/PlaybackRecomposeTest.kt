@@ -82,7 +82,12 @@ class PlaybackRecomposeTest {
         var reports by mutableStateOf(true)
         setContent {
             SoftwarePlayback(
-                vm, mp, firstFrame, audioEnabled = false, audioDeviceId = device, reportsPlaybackEnd = reports,
+                vm,
+                mp,
+                firstFrame,
+                audioEnabled = false,
+                audioDeviceId = device,
+                reportsPlaybackEnd = reports,
                 stopOn = Runnable::run,
             )
         }

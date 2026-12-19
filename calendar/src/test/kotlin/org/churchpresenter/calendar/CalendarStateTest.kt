@@ -82,7 +82,9 @@ class CalendarStateTest {
         state.addItems(planned.id, listOf(song("loaded")))
 
         val service = state.addService(
-            "Built by hand", "18:00", ServiceKind.SUNDAY,
+            "Built by hand",
+            "18:00",
+            ServiceKind.SUNDAY,
             ServiceTemplate.FromSchedule(listOf(song("by-hand"), song("loaded"))),
         )
 

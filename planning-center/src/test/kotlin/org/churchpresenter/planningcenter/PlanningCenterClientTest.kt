@@ -113,8 +113,13 @@ class PlanningCenterClientTest {
     fun `every parameter the handshake needs is present`() {
         assertEquals(
             setOf(
-                "client_id", "redirect_uri", "response_type", "scope",
-                "state", "code_challenge", "code_challenge_method",
+                "client_id",
+                "redirect_uri",
+                "response_type",
+                "scope",
+                "state",
+                "code_challenge",
+                "code_challenge_method",
             ),
             query.keys,
             "a missing parameter is refused with a generic error page",

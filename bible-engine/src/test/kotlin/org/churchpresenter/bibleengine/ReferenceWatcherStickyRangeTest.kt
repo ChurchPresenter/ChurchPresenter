@@ -24,7 +24,9 @@ class ReferenceWatcherStickyRangeTest : ReferenceWatcherFixture() {
         sticky.watchBook = 19
         sticky.watchChapter = 24
         val refs = ReferenceWatcher.process(
-            "стихи 3-го стиха по 6-й.", sticky, now = 1_000L,
+            "стихи 3-го стиха по 6-й.",
+            sticky,
+            now = 1_000L,
         )
         assertEquals(24, sticky.watchChapter, "the announcement names verses, so the chapter must survive")
         assertTrue(
@@ -92,7 +94,8 @@ class ReferenceWatcherStickyRangeTest : ReferenceWatcherFixture() {
             "Мы впускаем дверь и открываем дверь для Духа Святого тогда, когда Бог говорит нам. " +
                 "Вот это хорошая дверь. Тогда как раз, когда грешник нечестивый, вот он должен " +
                 "открыть свое сердце, когда мы говорим, чтобы сердце открой.",
-            sticky, now = 1_000L,
+            sticky,
+            now = 1_000L,
         )
         assertEquals(42, sticky.watchBook, "opening a door must not make Revelation the sticky book")
         assertEquals(11, sticky.watchChapter)
@@ -230,7 +233,8 @@ class ReferenceWatcherStickyRangeTest : ReferenceWatcherFixture() {
         val refs = ReferenceWatcher.process(
             "1-я царств, 15 глава, с 22 по 30 стих.",
             "1 Kings, chapter 15, from 22 to 30.",
-            sticky, now = 1_000L,
+            sticky,
+            now = 1_000L,
         )
         assertTrue(
             refs.any { it.bookNum == 9 && it.chapter == 15 && it.verseStart == 22 && it.verseEnd == 30 },
@@ -253,7 +257,8 @@ class ReferenceWatcherStickyRangeTest : ReferenceWatcherFixture() {
         val refs = ReferenceWatcher.process(
             "Книга Плач Иеремии, 3 глава, 21 стих.",
             "The book Lamentations of Jeremiah, 3 chapters, 21 verses.",
-            sticky, now = 1_000L,
+            sticky,
+            now = 1_000L,
         )
         assertTrue(
             refs.any { it.bookNum == 25 && it.chapter == 3 },
@@ -269,7 +274,8 @@ class ReferenceWatcherStickyRangeTest : ReferenceWatcherFixture() {
         val refs = ReferenceWatcher.process(
             "и мы читаем",
             "1 Corinthians 11.",
-            sticky, now = 1_000L,
+            sticky,
+            now = 1_000L,
         )
         assertTrue(refs.isEmpty(), "book+chapter with no verse must not emit, got $refs")
         assertEquals(46, sticky.watchBook, "translation-only book citation must still prime the sticky")
@@ -287,7 +293,8 @@ class ReferenceWatcherStickyRangeTest : ReferenceWatcherFixture() {
         val refs = ReferenceWatcher.process(
             "Послание к римлянам, 6 глава, 4 стих.",
             "Romans chapter 6 verse 4.",
-            TestSticky(), now = 1_000L,
+            TestSticky(),
+            now = 1_000L,
         )
         assertTrue(
             refs.any { it.bookNum == 45 && it.chapter == 6 && it.verseStart == 4 },
@@ -302,7 +309,10 @@ class ReferenceWatcherStickyRangeTest : ReferenceWatcherFixture() {
         // A reference-shaped utterance that WOULD emit, but tagged as music → nothing, and it must
         // not seed the sticky context.
         val sung = ReferenceWatcher.process(
-            "Матфея 7 глава 21 стих.", sticky, now = 1_000L, isMusic = true,
+            "Матфея 7 глава 21 стих.",
+            sticky,
+            now = 1_000L,
+            isMusic = true,
         )
         assertTrue(sung.isEmpty(), "music segment must not emit, got $sung")
         assertEquals(null, sticky.watchBook, "music must not seed the sticky book")
@@ -642,7 +652,8 @@ class ReferenceWatcherStickyRangeTest : ReferenceWatcherFixture() {
                     }
                 }
                 assertEquals(
-                    book, BookResolver.resolveStemPhrase(mangled),
+                    book,
+                    BookResolver.resolveStemPhrase(mangled),
                     "re-inflected \"${mangled.joinToString(" ")}\" must still name book $book",
                 )
             }
@@ -742,14 +753,16 @@ class ReferenceWatcherStickyRangeTest : ReferenceWatcherFixture() {
                 val gated = sticky(book = 45, chapter = 3)
                 feed(gated, "прочитаем $from 22 стиха, $word описывает.")
                 assertEquals(
-                    45, gated.watchBook,
+                    45,
+                    gated.watchBook,
                     "\"$from 22 стиха\" must not corroborate \"$word\" into book $book",
                 )
             }
             val corroborated = sticky(book = 45, chapter = 3)
             feed(corroborated, "в 22 главе $word написано.")
             assertEquals(
-                book, corroborated.watchBook,
+                book,
+                corroborated.watchBook,
                 "an ordinary chapter citation must still resolve \"$word\" to book $book",
             )
         }

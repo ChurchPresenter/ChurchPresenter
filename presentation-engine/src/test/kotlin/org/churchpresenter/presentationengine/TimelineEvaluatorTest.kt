@@ -118,8 +118,10 @@ class TimelineEvaluatorTest {
             Step(
                 listOf(
                     entrance(
-                        "a", EffectSpec.Pulse(EffectSpec.Role.EMPHASIS),
-                        dur = 300, repeat = RepeatSpec.Indefinite,
+                        "a",
+                        EffectSpec.Pulse(EffectSpec.Role.EMPHASIS),
+                        dur = 300,
+                        repeat = RepeatSpec.Indefinite,
                     ),
                 ),
             ),

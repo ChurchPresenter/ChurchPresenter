@@ -438,7 +438,9 @@ class ParadoxTableEdgeCasesTest {
     @Test
     fun `a song with lyrics but no title is kept`() {
         val folder = library(
-            listOf(title, words), listOf(listOf("", Memo("Verse 1\n\nline"))), folderName = "untitled",
+            listOf(title, words),
+            listOf(listOf("", Memo("Verse 1\n\nline"))),
+            folderName = "untitled",
         )
         assertTrue(songsIn(folder).single().sections.isNotEmpty())
     }
@@ -447,7 +449,9 @@ class ParadoxTableEdgeCasesTest {
     fun `lyrics held in a blob column are read like a memo`() {
         val blob = Column("Words", 0x0d, MEMO_WIDTH)
         val folder = library(
-            listOf(title, blob), listOf(listOf("Hymn", Memo("Verse 1\n\nline"))), folderName = "blob",
+            listOf(title, blob),
+            listOf(listOf("Hymn", Memo("Verse 1\n\nline"))),
+            folderName = "blob",
         )
         assertTrue(songsIn(folder).single().sections.isNotEmpty())
     }
@@ -455,7 +459,10 @@ class ParadoxTableEdgeCasesTest {
     @Test
     fun `a code page the reader does not know falls back to Windows Latin`() {
         val folder = library(
-            listOf(title, words), listOf(listOf("Café", Memo("l"))), codePage = 4242, folderName = "cp",
+            listOf(title, words),
+            listOf(listOf("Café", Memo("l"))),
+            codePage = 4242,
+            folderName = "cp",
         )
         assertEquals("Café", songsIn(folder).single().title)
     }
@@ -475,7 +482,9 @@ class ParadoxTableEdgeCasesTest {
         assertTrue(songsIn(cut).single().sections.isEmpty())
 
         val farStart = library(
-            listOf(title, words), listOf(listOf("Hymn", Memo("line", packed = true))), folderName = "far",
+            listOf(title, words),
+            listOf(listOf("Hymn", Memo("line", packed = true))),
+            folderName = "far",
         )
         val farMemo = File(farStart, "Songs.MB")
         val bytes = farMemo.readBytes()

@@ -41,7 +41,8 @@ class OutputLogicTest {
     fun `with both off the transition still has a floor`() {
         // Below this a fade reads as a flicker rather than a transition.
         val duration = modeCrossfadeDuration(
-            BibleSettings(crossfade = false), SongSettings(crossfade = false),
+            BibleSettings(crossfade = false),
+            SongSettings(crossfade = false),
         )
         assertEquals(MIN_TRANSITION_MS, duration)
     }
@@ -188,14 +189,18 @@ class OutputLogicTest {
     fun `switching between two pieces of content crossfades`() {
         assertTrue(
             isScreenCrossfadeActive(
-                BibleSettings(crossfade = true), SongSettings(crossfade = false),
-                Presenting.LYRICS, Presenting.BIBLE,
+                BibleSettings(crossfade = true),
+                SongSettings(crossfade = false),
+                Presenting.LYRICS,
+                Presenting.BIBLE,
             ),
         )
         assertTrue(
             isScreenCrossfadeActive(
-                BibleSettings(crossfade = false), SongSettings(crossfade = true),
-                Presenting.LYRICS, Presenting.BIBLE,
+                BibleSettings(crossfade = false),
+                SongSettings(crossfade = true),
+                Presenting.LYRICS,
+                Presenting.BIBLE,
             ),
         )
     }
@@ -240,7 +245,8 @@ class OutputLogicTest {
     @Test
     fun `a key output on SDI needs a device actually chosen`() {
         val chosen = ScreenAssignment(
-            keyTargetType = Constants.TARGET_TYPE_DECKLINK, keyTargetDisplay = 0,
+            keyTargetType = Constants.TARGET_TYPE_DECKLINK,
+            keyTargetDisplay = 0,
         )
         assertTrue(hasDeckLinkKeyOutput(chosen))
     }

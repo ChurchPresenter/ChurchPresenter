@@ -69,7 +69,8 @@ internal fun PolygonEditor(element: PolygonElement, onChange: (PolygonElement) -
         element.verticesEm.forEachIndexed { index, vertex ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 NumberField(
-                    Strings.editorOffsetX, vertex.getOrElse(0) { 0.0 },
+                    Strings.editorOffsetX,
+                    vertex.getOrElse(0) { 0.0 },
                     onCommit = { new ->
                         onChange(
                             element.copy(
@@ -82,7 +83,8 @@ internal fun PolygonEditor(element: PolygonElement, onChange: (PolygonElement) -
                     modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    Strings.editorOffsetY, vertex.getOrElse(1) { 0.0 },
+                    Strings.editorOffsetY,
+                    vertex.getOrElse(1) { 0.0 },
                     onCommit = { new ->
                         onChange(
                             element.copy(
@@ -158,7 +160,8 @@ internal fun ImageOptionsEditor(element: ImageElement, onChange: (ImageElement) 
             } else {
                 // base64 length × 3/4 ≈ decoded bytes; close enough for an info line.
                 EditorStrings.imageInfo(
-                    element.naturalW, element.naturalH,
+                    element.naturalW,
+                    element.naturalH,
                     element.dataUri.length * BASE64_NUM / BASE64_DEN / BYTES_PER_KB,
                 )
             },
@@ -194,7 +197,8 @@ internal fun ImageOptionsEditor(element: ImageElement, onChange: (ImageElement) 
             onSelect = { onChange(element.copy(scaleMode = it)) },
         )
         NumberField(
-            Strings.editorImageAlpha, element.alphaFactor,
+            Strings.editorImageAlpha,
+            element.alphaFactor,
             onCommit = { new -> onChange(element.copy(alphaFactor = new.coerceIn(0.0, 1.0))) },
         )
     }
@@ -214,12 +218,14 @@ internal fun PathVerticesEditor(element: PathElement, onChange: (PathElement) ->
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 NumberField(
-                    Strings.editorOffsetX, vertex.x,
+                    Strings.editorOffsetX,
+                    vertex.x,
                     onCommit = { new -> edit { it.copy(x = new) } },
                     modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    Strings.editorOffsetY, vertex.y,
+                    Strings.editorOffsetY,
+                    vertex.y,
                     onCommit = { new -> edit { it.copy(y = new) } },
                     modifier = Modifier.weight(1f),
                 )
@@ -236,22 +242,26 @@ internal fun PathVerticesEditor(element: PathElement, onChange: (PathElement) ->
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 NumberField(
-                    "${Strings.editorVertexIn} X", vertex.inX,
+                    "${Strings.editorVertexIn} X",
+                    vertex.inX,
                     onCommit = { new -> edit { it.copy(inX = new) } },
                     modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    "${Strings.editorVertexIn} Y", vertex.inY,
+                    "${Strings.editorVertexIn} Y",
+                    vertex.inY,
                     onCommit = { new -> edit { it.copy(inY = new) } },
                     modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    "${Strings.editorVertexOut} X", vertex.outX,
+                    "${Strings.editorVertexOut} X",
+                    vertex.outX,
                     onCommit = { new -> edit { it.copy(outX = new) } },
                     modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    "${Strings.editorVertexOut} Y", vertex.outY,
+                    "${Strings.editorVertexOut} Y",
+                    vertex.outY,
                     onCommit = { new -> edit { it.copy(outY = new) } },
                     modifier = Modifier.weight(1f),
                 )
@@ -284,29 +294,34 @@ internal fun RepeatEditor(repeat: RepeatSpec?, onChange: (RepeatSpec?) -> Unit) 
         if (repeat != null) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 NumberField(
-                    Strings.editorRepeatCopies, repeat.copies.toDouble(),
+                    Strings.editorRepeatCopies,
+                    repeat.copies.toDouble(),
                     onCommit = { onChange(repeat.copy(copies = it.toInt().coerceAtLeast(1))) },
                     modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    Strings.editorRepeatRotation, repeat.rotationDeg,
+                    Strings.editorRepeatRotation,
+                    repeat.rotationDeg,
                     onCommit = { onChange(repeat.copy(rotationDeg = it)) },
                     modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    Strings.editorRepeatScale, repeat.scalePct,
+                    Strings.editorRepeatScale,
+                    repeat.scalePct,
                     onCommit = { onChange(repeat.copy(scalePct = it)) },
                     modifier = Modifier.weight(1f),
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 NumberField(
-                    Strings.editorRepeatOffsetX, repeat.offsetXEm,
+                    Strings.editorRepeatOffsetX,
+                    repeat.offsetXEm,
                     onCommit = { onChange(repeat.copy(offsetXEm = it)) },
                     modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    Strings.editorRepeatOffsetY, repeat.offsetYEm,
+                    Strings.editorRepeatOffsetY,
+                    repeat.offsetYEm,
                     onCommit = { onChange(repeat.copy(offsetYEm = it)) },
                     modifier = Modifier.weight(1f),
                 )
@@ -367,24 +382,28 @@ private fun FillEditor(paint: PaintSpec, onChange: (PaintSpec) -> Unit) {
             fill.gradient?.let { gradient ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     NumberField(
-                        Strings.editorStartX, gradient.startXEm,
+                        Strings.editorStartX,
+                        gradient.startXEm,
                         onCommit = { onChange(paint.copy(fill = fill.copy(gradient = gradient.copy(startXEm = it)))) },
                         modifier = Modifier.weight(1f),
                     )
                     NumberField(
-                        Strings.editorStartY, gradient.startYEm,
+                        Strings.editorStartY,
+                        gradient.startYEm,
                         onCommit = { onChange(paint.copy(fill = fill.copy(gradient = gradient.copy(startYEm = it)))) },
                         modifier = Modifier.weight(1f),
                     )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     NumberField(
-                        Strings.editorEndX, gradient.endXEm,
+                        Strings.editorEndX,
+                        gradient.endXEm,
                         onCommit = { onChange(paint.copy(fill = fill.copy(gradient = gradient.copy(endXEm = it)))) },
                         modifier = Modifier.weight(1f),
                     )
                     NumberField(
-                        Strings.editorEndY, gradient.endYEm,
+                        Strings.editorEndY,
+                        gradient.endYEm,
                         onCommit = { onChange(paint.copy(fill = fill.copy(gradient = gradient.copy(endYEm = it)))) },
                         modifier = Modifier.weight(1f),
                     )
@@ -436,13 +455,15 @@ private fun StrokeEditor(paint: PaintSpec, onChange: (PaintSpec) -> Unit) {
             )
             (stroke.width as? StrokeWidthSpec.Em)?.let { width ->
                 NumberField(
-                    Strings.editorWidthEm, width.em,
+                    Strings.editorWidthEm,
+                    width.em,
                     onCommit = { onChange(paint.copy(stroke = stroke.copy(width = StrokeWidthSpec.Em(it)))) },
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
             NumberField(
-                Strings.editorDash, stroke.dashEm,
+                Strings.editorDash,
+                stroke.dashEm,
                 onCommit = { onChange(paint.copy(stroke = stroke.copy(dashEm = it))) },
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -472,17 +493,20 @@ internal fun TextOptionsEditor(element: TextElement, onChange: (TextElement) -> 
         if (mask != null) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 NumberField(
-                    Strings.editorMaskPad, mask.padPx,
+                    Strings.editorMaskPad,
+                    mask.padPx,
                     onCommit = { onChange(element.copy(maskReveal = mask.copy(padPx = it))) },
                     modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    Strings.editorMaskHeight, mask.heightFactor,
+                    Strings.editorMaskHeight,
+                    mask.heightFactor,
                     onCommit = { onChange(element.copy(maskReveal = mask.copy(heightFactor = it))) },
                     modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    Strings.editorMaskYOffset, mask.yOffsetFactor,
+                    Strings.editorMaskYOffset,
+                    mask.yOffsetFactor,
                     onCommit = { onChange(element.copy(maskReveal = mask.copy(yOffsetFactor = it))) },
                     modifier = Modifier.weight(1f),
                 )
@@ -498,7 +522,10 @@ internal fun TextOptionsEditor(element: TextElement, onChange: (TextElement) -> 
                     element.copy(
                         animator = if (it) {
                             TextAnimatorSpec(
-                            TextAnimatorKind.SEQUENTIAL_REVEAL, 0.0, NEW_REVEAL_SPAN_PCT, NEW_REVEAL_EASE,
+                            TextAnimatorKind.SEQUENTIAL_REVEAL,
+                                0.0,
+                                NEW_REVEAL_SPAN_PCT,
+                                NEW_REVEAL_EASE,
                         )
                         } else {
                             null
@@ -517,17 +544,20 @@ internal fun TextOptionsEditor(element: TextElement, onChange: (TextElement) -> 
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 NumberField(
-                    Strings.editorStartPct, animator.startPct,
+                    Strings.editorStartPct,
+                    animator.startPct,
                     onCommit = { onChange(element.copy(animator = animator.copy(startPct = it))) },
                     modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    Strings.editorEndPct, animator.endPct,
+                    Strings.editorEndPct,
+                    animator.endPct,
                     onCommit = { onChange(element.copy(animator = animator.copy(endPct = it))) },
                     modifier = Modifier.weight(1f),
                 )
                 NumberField(
-                    Strings.editorPosOffsetEm, animator.posOffsetEm,
+                    Strings.editorPosOffsetEm,
+                    animator.posOffsetEm,
                     onCommit = { onChange(element.copy(animator = animator.copy(posOffsetEm = it))) },
                     modifier = Modifier.weight(1f),
                 )

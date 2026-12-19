@@ -93,7 +93,9 @@ class WallGeometryTest {
             listOf(
                 tile("a", 0, kind = MergeKind.NDI),
                 tile(
-                    "b", 90, kind = MergeKind.NDI,
+                    "b",
+                    90,
+                    kind = MergeKind.NDI,
                     c = TileCorrection(blendX = EdgeBlend(overlapPx = 10), rotation = 90),
                 ),
             ),

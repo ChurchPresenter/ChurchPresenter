@@ -25,7 +25,8 @@ class BibleViewModelBoundaryInputsTest {
     fun setUp() {
         dir = Files.createTempDirectory("cp-bible-boundary").toFile()
         SpbFixture.spbFile(
-            dir, name = "test.spb",
+            dir,
+            name = "test.spb",
             content = SpbFixture.buildContent(
             title = "Boundary",
             books = listOf(SpbFixture.Book(1, "Genesis", 2), SpbFixture.Book(43, "John", 1)),

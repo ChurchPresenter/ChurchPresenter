@@ -48,8 +48,13 @@ class ColorFieldTest {
             HosannaSurface {
                 Column {
                     ColorField(
-                        color, { color = it }, "Text", labels,
-                        allowNone = allowNone, allowOpacity = allowOpacity, themeColors = theme,
+                        color,
+                        { color = it },
+                        "Text",
+                        labels,
+                        allowNone = allowNone,
+                        allowOpacity = allowOpacity,
+                        themeColors = theme,
                     )
                     ColorField(Color.Black, {}, "Other", labels)
                 }

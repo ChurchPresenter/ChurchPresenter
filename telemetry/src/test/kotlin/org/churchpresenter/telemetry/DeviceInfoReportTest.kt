@@ -125,8 +125,13 @@ class DeviceInfoReportTest {
         val text = report()
         for (section in listOf(
             "=== ChurchPresenter Diagnostic Report ===",
-            "-- App --", "-- System --", "-- Displays --", "-- DeckLink --",
-            "-- Video / Web --", "-- Libraries --", "-- Outputs & Integrations --",
+            "-- App --",
+            "-- System --",
+            "-- Displays --",
+            "-- DeckLink --",
+            "-- Video / Web --",
+            "-- Libraries --",
+            "-- Outputs & Integrations --",
         )) {
             assertTrue(section in text, "missing section: $section")
         }

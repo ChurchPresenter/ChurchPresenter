@@ -38,7 +38,11 @@ class NdiFrameCacheTest {
         address: String = SOURCE_ADDRESS,
         lowBandwidth: Boolean = false,
     ) = SceneSource.NdiSource(
-        id = "n1", name = "NDI", sourceName = name, sourceAddress = address, lowBandwidth = lowBandwidth,
+        id = "n1",
+        name = "NDI",
+        sourceName = name,
+        sourceAddress = address,
+        lowBandwidth = lowBandwidth,
     )
 
     private fun cache(lib: FakeNdiLibrary) = NdiFrameCache { info, bandwidth ->

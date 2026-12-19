@@ -125,7 +125,8 @@ class SourcePropertiesPanelTest {
 
                 assertEquals("Renamed", get().name, "${source::class.simpleName} must accept a new name")
                 assertEquals(
-                    source::class, get()::class,
+                    source::class,
+                    get()::class,
                     "renaming a ${source::class.simpleName} must not change its type",
                 )
                 assertEquals(source.id, get().id, "and must not change its id")
@@ -221,11 +222,13 @@ class SourcePropertiesPanelTest {
                 commitField(Field.X, "1440")
 
                 assertEquals(
-                    0.75f, get().transform.x,
+                    0.75f,
+                    get().transform.x,
                     "${source::class.simpleName} must accept a new transform",
                 )
                 assertEquals(
-                    source::class, get()::class,
+                    source::class,
+                    get()::class,
                     "moving a ${source::class.simpleName} must not change its type",
                 )
             }
@@ -320,7 +323,8 @@ class SourcePropertiesPanelTest {
         val opacity = get().transform.opacity
         assertTrue(opacity > 0f && opacity < 1f, "a mid-track tap lands between the ends, was $opacity")
         assertEquals(
-            1, countOf("${(opacity * 100).toInt()}%"),
+            1,
+            countOf("${(opacity * 100).toInt()}%"),
             "and the read-out shows exactly the value that was stored",
         )
     }

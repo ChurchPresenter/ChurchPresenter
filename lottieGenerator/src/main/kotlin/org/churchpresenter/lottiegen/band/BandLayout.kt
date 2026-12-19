@@ -183,7 +183,10 @@ internal fun BandStyle.textInsets(): StyleInsets = with(BandGeometry) {
         BandStyle.CHECKER_EDGE -> StyleInsets(left = CHECKER_LEFT)
         BandStyle.TWIN_RULES -> StyleInsets(left = EDGE_RULES)
         BandStyle.INNER_PANEL -> StyleInsets(
-            left = PANEL_INSET_X, right = PANEL_INSET_X, top = PANEL_INSET_Y, bottom = PANEL_INSET_Y,
+            left = PANEL_INSET_X,
+            right = PANEL_INSET_X,
+            top = PANEL_INSET_Y,
+            bottom = PANEL_INSET_Y,
         )
         BandStyle.ZIGZAG_EDGE -> StyleInsets(bottom = ZIGZAG_H + ZIGZAG_VALLEY)
         BandStyle.PENNANT -> StyleInsets(left = LEFT_BLOCK_WIDE)

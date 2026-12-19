@@ -387,7 +387,8 @@ class ReferenceWatcherTest : ReferenceWatcherFixture() {
             assertTrue(refs.isEmpty(), "book+chapter with no verse must not emit for book $book, got $refs")
             assertEquals(book, sticky.watchBook, "book should stay $book")
             assertEquals(
-                chapter, sticky.watchChapter,
+                chapter,
+                sticky.watchChapter,
                 "chapter $chapter must survive the trailing same-book re-mention for book $book",
             )
         }
@@ -434,7 +435,8 @@ class ReferenceWatcherTest : ReferenceWatcherFixture() {
                 sticky.watchChapter = 3
                 ReferenceWatcher.process(sentence, sticky, now = 1_000L)
                 assertEquals(
-                    45, sticky.watchBook,
+                    45,
+                    sticky.watchBook,
                     "bare \"$word\" with no corroboration must not hijack the sticky to book $book: \"$sentence\"",
                 )
             }

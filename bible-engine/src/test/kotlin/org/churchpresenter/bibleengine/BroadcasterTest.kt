@@ -76,10 +76,13 @@ class BroadcasterTest {
 
         broadcaster.broadcast(
             ScriptureEvent(
-                type = "scripture.detected", id = "live",
+                type = "scripture.detected",
+                id = "live",
                 reference = ScriptureReference(43, "John", 3, 16, null, "John 3:16", "B043C003V016", null, "hebrew"),
-                verseText = "For God so loved the world", confidence = 0.95,
-                matchType = "explicit", translation = "KJV",
+                verseText = "For God so loved the world",
+                confidence = 0.95,
+                matchType = "explicit",
+                translation = "KJV",
             ),
         )
 

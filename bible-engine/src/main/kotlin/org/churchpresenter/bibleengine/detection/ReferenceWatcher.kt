@@ -44,10 +44,23 @@ object ReferenceWatcher {
     // refine). The Russian глав-/стих- stems are handled separately below with inflection-aware
     // endings so look-alikes (главное, стихотворение) don't fire as keywords.
     private val CHAP_KW = listOf(
-        "kapitel", "kapit", "chapter", "chapitre", "capitul", "capitol", "розділ", "rozdzia",
+        "kapitel",
+        "kapit",
+        "chapter",
+        "chapitre",
+        "capitul",
+        "capitol",
+        "розділ",
+        "rozdzia",
     )
     private val VERSE_KW = listOf(
-        "вірш", "versicul", "versiculo", "verset", "verse", "vers", "wiersz",
+        "вірш",
+        "versicul",
+        "versiculo",
+        "verset",
+        "verse",
+        "vers",
+        "wiersz",
     )
 
     // Valid grammatical endings after the Russian stems "глав"/"стих". The whole suffix must match

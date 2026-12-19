@@ -21,13 +21,21 @@ class PreviewBusSwappedBiblesTest {
     private val preview = bus.manager
 
     private fun kjv(book: String = "Genesis", chapter: Int = 1, number: Int = 1, id: Int = 1) = SelectedVerse(
-        translationFileName = "kjv.spb", bookName = book, chapter = chapter, verseNumber = number,
-        verseText = "kjv $book $chapter:$number", bookId = id,
+        translationFileName = "kjv.spb",
+        bookName = book,
+        chapter = chapter,
+        verseNumber = number,
+        verseText = "kjv $book $chapter:$number",
+        bookId = id,
     )
 
     private fun rst(book: String = "Бытие", chapter: Int = 1, number: Int = 1, id: Int = 1) = SelectedVerse(
-        translationFileName = "rst.spb", bookName = book, chapter = chapter, verseNumber = number,
-        verseText = "rst $book $chapter:$number", bookId = id,
+        translationFileName = "rst.spb",
+        bookName = book,
+        chapter = chapter,
+        verseNumber = number,
+        verseText = "rst $book $chapter:$number",
+        bookId = id,
     )
 
     private fun onAir(vararg verses: SelectedVerse) {

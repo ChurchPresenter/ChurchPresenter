@@ -164,8 +164,11 @@ class DeckLinkManagerTest {
     // ── isInputConfigured — real logic, not hardware-gated ────────────────────────────────────
 
     private fun cameraSource(isDeckLink: Boolean, deckLinkIndex: Int) = SceneSource.CameraSource(
-        id = "cam1", name = "Camera", transform = SourceTransform(),
-        isDeckLink = isDeckLink, deckLinkIndex = deckLinkIndex,
+        id = "cam1",
+        name = "Camera",
+        transform = SourceTransform(),
+        isDeckLink = isDeckLink,
+        deckLinkIndex = deckLinkIndex,
     )
 
     @Test

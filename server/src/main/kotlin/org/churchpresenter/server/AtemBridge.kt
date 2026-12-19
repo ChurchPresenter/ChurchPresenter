@@ -162,7 +162,8 @@ internal class AtemBridge(private val json: Json) {
                 pauseDurationMs = pauseDurationMs,
             ),
             key = LowerThirdKey(mixEffect = mixEffect, keyer = keyer, useDownstreamKey = useDsk),
-            atem = atem, autoEnd = autoEnd,
+            atem = atem,
+            autoEnd = autoEnd,
         )
         val totalMs = atem.keyPreRollMs + durationMs +
             (if (pause) pauseDurationMs else 0L) + atem.keyPostRollMs

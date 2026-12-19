@@ -109,8 +109,12 @@ class BibleViewModelTrainingLogTest {
         TrainingDataLogger.sessionId = "canonical-psalm"
         vm.logLiveReference(
             LiveReference(
-            displayBookIndex = psalmsIndex, chapter = 22, verseStart = 5, verseEnd = null,
-            source = "manual", autoFollow = false,
+            displayBookIndex = psalmsIndex,
+                chapter = 22,
+                verseStart = 5,
+                verseEnd = null,
+            source = "manual",
+                autoFollow = false,
         ),
         )
 
@@ -127,8 +131,12 @@ class BibleViewModelTrainingLogTest {
         TrainingDataLogger.sessionId = "canonical-verse-shift"
         vm.logLiveReference(
             LiveReference(
-            displayBookIndex = psalmsIndex, chapter = 22, verseStart = 6, verseEnd = null,
-            source = "manual", autoFollow = false,
+            displayBookIndex = psalmsIndex,
+                chapter = 22,
+                verseStart = 6,
+                verseEnd = null,
+            source = "manual",
+                autoFollow = false,
         ),
         )
 
@@ -143,8 +151,12 @@ class BibleViewModelTrainingLogTest {
         TrainingDataLogger.sessionId = "canonical-range"
         vm.logLiveReference(
             LiveReference(
-            displayBookIndex = psalmsIndex, chapter = 22, verseStart = 5, verseEnd = 6,
-            source = "manual", autoFollow = false,
+            displayBookIndex = psalmsIndex,
+                chapter = 22,
+                verseStart = 5,
+                verseEnd = 6,
+            source = "manual",
+                autoFollow = false,
         ),
         )
 
@@ -161,8 +173,12 @@ class BibleViewModelTrainingLogTest {
         assertEquals(1, johnIndex, "fixture check: 1 John must not be at its canonical position")
         vm.logLiveReference(
             LiveReference(
-            displayBookIndex = johnIndex, chapter = 1, verseStart = 9, verseEnd = null,
-            source = "manual", autoFollow = false,
+            displayBookIndex = johnIndex,
+                chapter = 1,
+                verseStart = 9,
+                verseEnd = null,
+            source = "manual",
+                autoFollow = false,
         ),
         )
 
@@ -175,8 +191,12 @@ class BibleViewModelTrainingLogTest {
         // Chapter 99 is not in the module, so there is no code reference to map through.
         vm.logLiveReference(
             LiveReference(
-            displayBookIndex = psalmsIndex, chapter = 99, verseStart = 1, verseEnd = null,
-            source = "manual", autoFollow = false,
+            displayBookIndex = psalmsIndex,
+                chapter = 99,
+                verseStart = 1,
+                verseEnd = null,
+            source = "manual",
+                autoFollow = false,
         ),
         )
 
@@ -191,8 +211,12 @@ class BibleViewModelTrainingLogTest {
         TrainingDataLogger.sessionId = "outcome-canonical"
         vm.onEngineScripture(
             EngineScripture(
-            bookId = 62, chapter = 1, verseStart = 9, verseEnd = null,
-            verseText = "Если исповедуем грехи наши", matchType = "reverse",
+            bookId = 62,
+                chapter = 1,
+                verseStart = 9,
+                verseEnd = null,
+            verseText = "Если исповедуем грехи наши",
+                matchType = "reverse",
         ),
         )
         awaitUntil("the detection to be staged") { vm.detectedReferences.value.isNotEmpty() }
@@ -208,7 +232,10 @@ class BibleViewModelTrainingLogTest {
     fun `an operator flag names the live verse the same way a go-live does`() {
         TrainingDataLogger.sessionId = "flag-canonical"
         vm.logOperatorFlag(
-            kind = "wrong_passage", bookName = "Псалтирь", chapter = 22, verseStart = 5,
+            kind = "wrong_passage",
+            bookName = "Псалтирь",
+            chapter = 22,
+            verseStart = 5,
         )
 
         val row = rows("operator-flags-").single()

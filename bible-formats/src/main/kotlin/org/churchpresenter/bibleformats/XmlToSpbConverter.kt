@@ -73,7 +73,12 @@ object XmlToSpbConverter {
      * 147). Each keeps the number of the Hebrew psalm it opens.
      */
     private val LXX_PSALM_EXCEPTIONS = mapOf(
-        9 to 9, 113 to 114, 114 to 116, 115 to 116, 146 to 147, 147 to 147,
+        9 to 9,
+        113 to 114,
+        114 to 116,
+        115 to 116,
+        146 to 147,
+        147 to 147,
     )
 
     /** The runs where the Septuagint is exactly one behind the Hebrew numbering. */
@@ -163,8 +168,14 @@ object XmlToSpbConverter {
         val books = (0 until bookNodes.length).map { readBook(bookNodes.item(it), language) }
 
         return ParsedBible(
-            bibleName, info.description, language, books,
-            info.title, info.identifier, info.rights, info.source,
+            bibleName,
+            info.description,
+            language,
+            books,
+            info.title,
+            info.identifier,
+            info.rights,
+            info.source,
         )
     }
 

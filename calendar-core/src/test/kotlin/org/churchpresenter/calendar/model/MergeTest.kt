@@ -28,8 +28,13 @@ class MergeTest {
         items: List<ScheduleItem> = emptyList(),
         version: Long = 0L,
     ) = PlannedService(
-        id = id, date = date, name = name, startTime = "10:00", items = items,
-        updatedAt = storedInstant(updated), version = version,
+        id = id,
+        date = date,
+        name = name,
+        startTime = "10:00",
+        items = items,
+        updatedAt = storedInstant(updated),
+        version = version,
     )
 
     private fun song(id: String) = ScheduleItem.SongItem(id, 1, "Song", "Hymns", "Hymns::1")

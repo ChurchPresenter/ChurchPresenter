@@ -131,8 +131,12 @@ class EditorPanelsTest {
         val c = state.testConfig
         assertEquals(hexes, listOf(c.nameColor, c.infoColor, c.detailColor, c.accentColor, c.bgColor, c.borderColor))
         val alphas = listOf(
-            c.nameColorAlpha, c.infoColorAlpha, c.detailColorAlpha,
-            c.accentColorAlpha, c.bgColorAlpha, c.borderColorAlpha,
+            c.nameColorAlpha,
+            c.infoColorAlpha,
+            c.detailColorAlpha,
+            c.accentColorAlpha,
+            c.bgColorAlpha,
+            c.borderColorAlpha,
         )
         assertEquals(List(hexes.size) { 50 }, alphas)
     }
@@ -186,7 +190,12 @@ class EditorPanelsTest {
         showDark {
             Column {
                 EditorPreview(
-                    json, 16f / 9f, playing, seek, { playing = it }, { seek = it },
+                    json,
+                    16f / 9f,
+                    playing,
+                    seek,
+                    { playing = it },
+                    { seek = it },
                     Modifier.fillMaxWidth().height(500.dp),
                 )
             }

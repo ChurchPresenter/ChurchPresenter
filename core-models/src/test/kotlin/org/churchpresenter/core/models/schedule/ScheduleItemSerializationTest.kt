@@ -46,7 +46,11 @@ class ScheduleItemSerializationTest {
     @Test
     fun `a song keeps what is needed to find it again in the library`() {
         val song = ScheduleItem.SongItem(
-            id = "1", songNumber = 42, title = "Amazing Grace", songbook = "Hymnal", songId = "Hymnal::42",
+            id = "1",
+            songNumber = 42,
+            title = "Amazing Grace",
+            songbook = "Hymnal",
+            songId = "Hymnal::42",
         )
 
         val back = roundTrip(song)
@@ -73,8 +77,13 @@ class ScheduleItemSerializationTest {
     @Test
     fun `a verse keeps its text so a reopened service shows it without the bible loaded`() {
         val verse = ScheduleItem.BibleVerseItem(
-            id = "2", bookName = "John", chapter = 3, verseNumber = 16,
-            verseText = "For God so loved the world", verseRange = "16-18", bookId = 43,
+            id = "2",
+            bookName = "John",
+            chapter = 3,
+            verseNumber = 16,
+            verseText = "For God so loved the world",
+            verseRange = "16-18",
+            bookId = 43,
         )
 
         val back = roundTrip(verse)
@@ -102,7 +111,10 @@ class ScheduleItemSerializationTest {
     @Test
     fun `a label keeps its colours`() {
         val label = ScheduleItem.LabelItem(
-            id = "3", text = "Offering", textColor = "#FFFFFF", backgroundColor = "#2E7D32",
+            id = "3",
+            text = "Offering",
+            textColor = "#FFFFFF",
+            backgroundColor = "#2E7D32",
         )
 
         val back = roundTrip(label)
@@ -114,7 +126,10 @@ class ScheduleItemSerializationTest {
     @Test
     fun `a picture folder keeps its path as well as its name`() {
         val pictures = ScheduleItem.PictureItem(
-            id = "4", folderPath = "/Users/av/Pictures/Baptism", folderName = "Baptism", imageCount = 24,
+            id = "4",
+            folderPath = "/Users/av/Pictures/Baptism",
+            folderName = "Baptism",
+            imageCount = 24,
         )
 
         val back = roundTrip(pictures)
@@ -127,7 +142,11 @@ class ScheduleItemSerializationTest {
     @Test
     fun `a presentation keeps its file type`() {
         val deck = ScheduleItem.PresentationItem(
-            id = "5", filePath = "/decks/Sermon.pptx", fileName = "Sermon.pptx", slideCount = 12, fileType = "pptx",
+            id = "5",
+            filePath = "/decks/Sermon.pptx",
+            fileName = "Sermon.pptx",
+            slideCount = 12,
+            fileType = "pptx",
         )
 
         val back = roundTrip(deck)
@@ -140,7 +159,10 @@ class ScheduleItemSerializationTest {
     @Test
     fun `a media item keeps whether it is local or streamed`() {
         val stream = ScheduleItem.MediaItem(
-            id = "6", mediaUrl = "rtsp://cam.local/live", mediaTitle = "Overflow feed", mediaType = "local",
+            id = "6",
+            mediaUrl = "rtsp://cam.local/live",
+            mediaTitle = "Overflow feed",
+            mediaType = "local",
         )
 
         val back = roundTrip(stream)
@@ -153,7 +175,10 @@ class ScheduleItemSerializationTest {
     @Test
     fun `a media item keeps its subtitle file`() {
         val item = ScheduleItem.MediaItem(
-            id = "6", mediaUrl = "/media/clip.mp4", mediaTitle = "Clip", mediaType = "local",
+            id = "6",
+            mediaUrl = "/media/clip.mp4",
+            mediaTitle = "Clip",
+            mediaType = "local",
             subtitleUrl = "/media/clip.srt",
         )
 
@@ -173,8 +198,11 @@ class ScheduleItemSerializationTest {
     @Test
     fun `a lower third keeps its pause timing`() {
         val lowerThird = ScheduleItem.LowerThirdItem(
-            id = "7", presetId = "preset-9", presetLabel = "Guest speaker",
-            pauseAtFrame = true, pauseDurationMs = 4500L,
+            id = "7",
+            presetId = "preset-9",
+            presetLabel = "Guest speaker",
+            pauseAtFrame = true,
+            pauseDurationMs = 4500L,
         )
 
         val back = roundTrip(lowerThird)
@@ -208,7 +236,10 @@ class ScheduleItemSerializationTest {
     @Test
     fun `a dictionary entry keeps its full definition`() {
         val word = ScheduleItem.DictionaryItem(
-            id = "11", number = "G26", word = "ἀγάπη", transliteration = "agapē",
+            id = "11",
+            number = "G26",
+            word = "ἀγάπη",
+            transliteration = "agapē",
             definition = "love, benevolence, good will",
         )
 
@@ -274,8 +305,13 @@ class ScheduleItemSerializationTest {
     @Test
     fun `a countdown to a clock time keeps its target`() {
         val until = ScheduleItem.AnnouncementItem(
-            id = "8", text = "", isTimer = true, timerMode = TimerModes.CLOCK,
-            targetHour = 10, targetMinute = 30, targetSecond = 5,
+            id = "8",
+            text = "",
+            isTimer = true,
+            timerMode = TimerModes.CLOCK,
+            targetHour = 10,
+            targetMinute = 30,
+            targetSecond = 5,
         )
 
         val back = roundTrip(until)
@@ -291,7 +327,10 @@ class ScheduleItemSerializationTest {
     @Test
     fun `a live clock keeps its format string`() {
         val clock = ScheduleItem.AnnouncementItem(
-            id = "8", text = "", isTimer = true, timerMode = TimerModes.CLOCK_DISPLAY,
+            id = "8",
+            text = "",
+            isTimer = true,
+            timerMode = TimerModes.CLOCK_DISPLAY,
             liveClockFormat = "h:mm a",
         )
 
@@ -433,13 +472,22 @@ class ScheduleItemSerializationTest {
             songId = "Hymnal::42",
         ),
         ScheduleItem.BibleVerseItem(
-            id = "2", bookName = "John", chapter = 3, verseNumber = 16, verseText = "For God so loved…",
-            verseRange = "16-18", bookId = 43,
+            id = "2",
+            bookName = "John",
+            chapter = 3,
+            verseNumber = 16,
+            verseText = "For God so loved…",
+            verseRange = "16-18",
+            bookId = 43,
         ),
         ScheduleItem.LabelItem(id = "3", text = "Offering", textColor = "#FFFFFF", backgroundColor = "#2E7D32"),
         ScheduleItem.PictureItem(id = "4", folderPath = "/pics/baptism", folderName = "Baptism", imageCount = 24),
         ScheduleItem.PresentationItem(
-            id = "5", filePath = "/decks/Sermon.pptx", fileName = "Sermon.pptx", slideCount = 12, fileType = "pptx",
+            id = "5",
+            filePath = "/decks/Sermon.pptx",
+            fileName = "Sermon.pptx",
+            slideCount = 12,
+            fileType = "pptx",
         ),
         ScheduleItem.MediaItem(
             id = "6",
@@ -458,7 +506,11 @@ class ScheduleItemSerializationTest {
         ScheduleItem.WebsiteItem(id = "9", url = "https://example.org/give", title = "Giving page"),
         ScheduleItem.SceneItem(id = "10", sceneId = "scene-uuid", sceneName = "Welcome loop"),
         ScheduleItem.DictionaryItem(
-            id = "11", number = "G26", word = "agape", transliteration = "agapē", definition = "love",
+            id = "11",
+            number = "G26",
+            word = "agape",
+            transliteration = "agapē",
+            definition = "love",
         ),
     )
 }

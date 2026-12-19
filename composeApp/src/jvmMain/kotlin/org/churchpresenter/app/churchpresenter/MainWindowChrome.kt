@@ -308,7 +308,12 @@ private fun MainWindowScope.mainDesktopPublishers(): MainDesktopPublishers = wit
         onScheduleViewChanged = companionServer::updateScheduleView,
         onPresentationSlidesLoaded = { id, filePath, fileName, fileType, slides, notes ->
             companionServer.updatePresentation(
-                id, filePath, fileName, fileType, slides, notes,
+                id,
+                filePath,
+                fileName,
+                fileType,
+                slides,
+                notes,
             )
         },
         onPicturesLoaded = { folderId, folderName, folderPath, imageFiles ->
@@ -392,7 +397,10 @@ private fun MainWindowScope.instanceLinkBridge(
             val link = appSettings.instanceLink
             setInstanceLinkEnabled(true)
             instanceLinkViewModel.connect(
-                link.primaryHost, link.primaryPort, link.apiKey, link.deviceId,
+                link.primaryHost,
+                link.primaryPort,
+                link.apiKey,
+                link.deviceId,
                 link.reconnectDelayMs.toLong(),
             )
         },
@@ -475,7 +483,10 @@ private fun remoteMediaStreamUrl(link: InstanceLinkSettings, usesRemoteContent: 
     if (usesRemoteContent) {
         { itemId: String ->
             instanceLinkMediaStreamUrl(
-                link.primaryHost, link.primaryPort, link.apiKey, itemId,
+                link.primaryHost,
+                link.primaryPort,
+                link.apiKey,
+                itemId,
             )
         }
     } else { null }

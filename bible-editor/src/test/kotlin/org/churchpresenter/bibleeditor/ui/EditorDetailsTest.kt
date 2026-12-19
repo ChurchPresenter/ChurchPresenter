@@ -129,7 +129,10 @@ class EditorDismissTest {
                 setContent {
                     ChurchPresenterTheme(themeMode = ThemeMode.LIGHT) {
                         BibleEditorApp(
-                            fixture.bibles, fixture.data, onClose = {}, io = Dispatchers.Unconfined,
+                            fixture.bibles,
+                            fixture.data,
+                            onClose = {},
+                            io = Dispatchers.Unconfined,
                             tickClock = false,
                         )
                     }

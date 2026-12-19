@@ -150,8 +150,11 @@ class UsfxToSpbConverterTest {
     fun `metadata passed in is carried onto the parsed bible`() {
         val bible = UsfxToSpbConverter.parse(
             usfx("""<book id="GEN"><c id="1"/><v id="1"/>Text<ve/></book>"""),
-            null, name = "World English Bible", language = "ENG",
-            rights = "Public Domain", source = "ebible.org",
+            null,
+            name = "World English Bible",
+            language = "ENG",
+            rights = "Public Domain",
+            source = "ebible.org",
         )
         assertEquals("World English Bible", bible.name)
         assertEquals("ENG", bible.language)
@@ -222,7 +225,9 @@ class UsfxToSpbConverterTest {
     fun `a missing book names file is not an error`() {
         val bible = UsfxToSpbConverter.parse(
             usfx("""<book id="GEN"><c id="1"/><v id="1"/>Text<ve/></book>"""),
-            File(temp, "does-not-exist.xml"), name = "T", language = "ENG",
+            File(temp, "does-not-exist.xml"),
+            name = "T",
+            language = "ENG",
         )
         assertEquals(1, bible.books.size, "it falls back to the built-in names")
         assertTrue(bible.books.single().name.isNotBlank())

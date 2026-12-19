@@ -68,7 +68,11 @@ class BibleTabParametersTest {
         var round by mutableStateOf(0)
         val selected = mutableListOf<List<SelectedVerse>>()
         val item = ScheduleItem.BibleVerseItem(
-            id = "row", bookName = "John", chapter = 3, verseNumber = 16, verseText = "For God so loved the world.",
+            id = "row",
+            bookName = "John",
+            chapter = 3,
+            verseNumber = 16,
+            verseText = "For God so loved the world.",
         )
         setContent {
             val r = round

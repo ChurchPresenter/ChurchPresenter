@@ -240,7 +240,8 @@ class KeynoteShapeDetailTest {
                     F.TYPE_TSD_SHAPE,
                     shape(
                         bezierPathSource(
-                            200f, 100f,
+                            200f,
+                            100f,
                             listOf(
                                 pathElement(1, point(0f, 0f)),
                                 pathElement(2, point(100f, 50f)),
@@ -268,7 +269,8 @@ class KeynoteShapeDetailTest {
                     F.TYPE_TSD_SHAPE,
                     shape(
                         bezierPathSource(
-                            100f, 100f,
+                            100f,
+                            100f,
                             listOf(
                                 pathElement(1, point(0f, 0f)),
                                 pathElement(3, point(50f, 0f), point(100f, 50f)),
@@ -296,7 +298,8 @@ class KeynoteShapeDetailTest {
                     F.TYPE_TSD_SHAPE,
                     shape(
                         bezierPathSource(
-                            100f, 100f,
+                            100f,
+                            100f,
                             listOf(
                                 pathElement(1, point(0f, 0f)),
                                 pathElement(4, point(10f, 10f)),
@@ -322,7 +325,8 @@ class KeynoteShapeDetailTest {
                     F.TYPE_TSD_SHAPE,
                     shape(
                         bezierPathSource(
-                            100f, 100f,
+                            100f,
+                            100f,
                             listOf(pathElement(1, point(0f, 0f)), pathElement(99, point(50f, 50f))),
                         ),
                     ),
@@ -342,7 +346,8 @@ class KeynoteShapeDetailTest {
                     F.TYPE_TSD_SHAPE,
                     shape(
                         bezierPathSource(
-                            0f, 0f,
+                            0f,
+                            0f,
                             listOf(pathElement(1, point(0f, 0f)), pathElement(2, point(1f, 1f))),
                         ),
                     ),

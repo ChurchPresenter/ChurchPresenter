@@ -32,7 +32,12 @@ internal object SundayCaptions {
     fun word(n: Int): String = "w%03d%s".format(n, LETTERS[n % LETTERS.size])
 
     fun segment(index: Int, text: String = text(index)) = STTSegment(
-        id = index + 1, timestamp = "", text = text, start = index * 4.0, end = index * 4.0 + 4.0, completed = true,
+        id = index + 1,
+        timestamp = "",
+        text = text,
+        start = index * 4.0,
+        end = index * 4.0 + 4.0,
+        completed = true,
     )
 
     /** What the server sends once [count] segments exist: the newest [window] of them, oldest first. */

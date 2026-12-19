@@ -95,8 +95,12 @@ class ArchiveTrustAnywhereTest {
         val folder = File(root, "ProgramData/ChurchPresenter").apply { mkdirs() }
         val user = File(root, "user").apply { mkdirs() }
         val archive = StartupArchive(
-            archive = File(folder, "app-1.2.3.jsa"), userDir = user, classpath = emptyList(),
-            vmVersion = "21", java = File(root, "java.exe"), classList = File(root, "app.classlist"),
+            archive = File(folder, "app-1.2.3.jsa"),
+            userDir = user,
+            classpath = emptyList(),
+            vmVersion = "21",
+            java = File(root, "java.exe"),
+            classList = File(root, "app.classlist"),
         )
         val temp = File(folder, "app-1.2.3.jsa.tmp").apply { writeText("x") }
         File(folder, "app-1.2.3.lock").writeText("${ProcessHandle.current().pid()} ${System.currentTimeMillis()}\n")
@@ -134,8 +138,11 @@ class ArchiveTrustAnywhereTest {
         assertEquals("startup-archive-1.2.3.cmd", built.script.name)
 
         val subject = StartupArchive(
-            archive = File(folder, "app-1.2.3.jsa"), userDir = File(root, "user"), classpath = emptyList(),
-            vmVersion = "21", java = File(root, "java.exe").apply { writeText("x") },
+            archive = File(folder, "app-1.2.3.jsa"),
+            userDir = File(root, "user"),
+            classpath = emptyList(),
+            vmVersion = "21",
+            java = File(root, "java.exe").apply { writeText("x") },
             classList = File(root, "app.classlist").apply { writeText("x") },
             trust = object : ArchiveTrust {
                 override fun problem(folder: File): String? = null

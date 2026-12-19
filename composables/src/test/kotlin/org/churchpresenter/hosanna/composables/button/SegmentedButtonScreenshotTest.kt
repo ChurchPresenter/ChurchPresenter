@@ -54,9 +54,12 @@ class SegmentedButtonScreenshotTest {
                         options
                     }
                     SegmentedButton(
-                        shown, 0, {},
+                        shown,
+                        0,
+                        {},
                         interactionSources = sources(shown.size, frozenIndex, state),
-                        size = size, enabled = enabled,
+                        size = size,
+                        enabled = enabled,
                     )
                 }
             }
@@ -95,19 +98,26 @@ class SegmentedButtonScreenshotTest {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Box(Modifier.width(420.dp)) {
                 SegmentedButton(
-                    listOf(SegmentedOption("Lyrics"), SegmentedOption("Language 2")), 0, {}, fillWidth = true,
+                    listOf(SegmentedOption("Lyrics"), SegmentedOption("Language 2")),
+                    0,
+                    {},
+                    fillWidth = true,
                 )
             }
             Box(Modifier.width(420.dp)) {
                 SegmentedButton(
                     listOf(SegmentedOption("Timer"), SegmentedOption("Duration"), SegmentedOption("Specific Time")),
-                    2, {}, fillWidth = true,
+                    2,
+                    {},
+                    fillWidth = true,
                 )
             }
             Box(Modifier.width(300.dp)) {
                 SegmentedButton(
                     listOf(SegmentedOption("Timer"), SegmentedOption("Duration"), SegmentedOption("Specific Time")),
-                    2, {}, fillWidth = true,
+                    2,
+                    {},
+                    fillWidth = true,
                 )
             }
         }

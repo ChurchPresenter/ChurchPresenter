@@ -28,7 +28,10 @@ import kotlin.test.assertTrue
 class SongListPaneFiltersTest {
 
     private val onlyPlays = setOf(
-        SongColumnId.SONGBOOK, SongColumnId.TUNE, SongColumnId.AUTHOR, SongColumnId.COMPOSER,
+        SongColumnId.SONGBOOK,
+        SongColumnId.TUNE,
+        SongColumnId.AUTHOR,
+        SongColumnId.COMPOSER,
     )
 
     private val counts = SongPlayCounts { id ->

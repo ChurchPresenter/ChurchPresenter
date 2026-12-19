@@ -380,7 +380,11 @@ internal class AppRootState(
 
         val proj = appSettings.projectionSettings
         val assignments = reconcileScreenAssignments(
-            proj.screenAssignments, nonPrimaryDisplays, deckLinkCount, proj.fallbackProfileId, proj.unusedScreens,
+            proj.screenAssignments,
+            nonPrimaryDisplays,
+            deckLinkCount,
+            proj.fallbackProfileId,
+            proj.unusedScreens,
         )
         if (assignments != null) {
             appSettings = appSettings.copy(
@@ -401,7 +405,10 @@ private fun nonPrimaryDisplays(): List<ResolvedDisplay> {
         val bounds = device.defaultConfiguration.bounds
         ResolvedDisplay(
             deviceIndex = screenDevicesAll.indexOf(device),
-            x = bounds.x, y = bounds.y, width = bounds.width, height = bounds.height,
+            x = bounds.x,
+            y = bounds.y,
+            width = bounds.width,
+            height = bounds.height,
         )
     }
 }

@@ -50,7 +50,8 @@ fun CompanionServer.updateAtemConfig(atem: AtemSettings, lowerThirdFolder: Strin
 fun CompanionServer.updateBrowserSourceOutputs(outputs: List<ScreenAssignment>) {
     browserSource.updateBrowserSourceOutputs(outputs)
     InstanceLinkLogger.log(
-        InstanceLinkLogSide.PRIMARY, "state_updated",
+        InstanceLinkLogSide.PRIMARY,
+        "state_updated",
         mapOf("type" to "browser_source_outputs", "count" to outputs.size),
     )
 }

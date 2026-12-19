@@ -38,8 +38,13 @@ class ExportAndIdentityTest {
         planned: Map<String, Int> = mapOf("a" to 300, "b" to 240),
         timing: Map<String, RowTiming> = mapOf("a" to RowTiming(startAt = "10:00", atEnd = RowEnd.NEXT)),
     ) = PlannedService(
-        id = "svc", date = "2026-09-20", name = "Sunday Morning", startTime = "10:00",
-        items = items, plannedSeconds = planned, timing = timing,
+        id = "svc",
+        date = "2026-09-20",
+        name = "Sunday Morning",
+        startTime = "10:00",
+        items = items,
+        plannedSeconds = planned,
+        timing = timing,
     )
 
     // ── The export ──────────────────────────────────────────────────────────────
@@ -160,7 +165,9 @@ class ExportAndIdentityTest {
     @Test
     fun `a cue's payload is re-keyed with it`() {
         val cue = ScheduleItem.CueItem(
-            id = "c", action = CueAction.PROJECT, payload = song("inner"),
+            id = "c",
+            action = CueAction.PROJECT,
+            payload = song("inner"),
         )
 
         val copied = cue.withNewId() as ScheduleItem.CueItem

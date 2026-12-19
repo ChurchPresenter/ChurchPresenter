@@ -113,8 +113,12 @@ class AlignmentButtonsTest {
         setContent {
             HosannaSurface {
                 TextAlignmentButtons(
-                    TextAlignment.Left, TextAlignment.Top, { picked += it }, { it.name },
-                    enabled = enabled, disabled = setOf(TextAlignment.Justify),
+                    TextAlignment.Left,
+                    TextAlignment.Top,
+                    { picked += it },
+                    { it.name },
+                    enabled = enabled,
+                    disabled = setOf(TextAlignment.Justify),
                 )
             }
         }
@@ -131,7 +135,10 @@ class AlignmentButtonsTest {
         setContent {
             HosannaSurface {
                 TextAlignmentButtons(
-                    horizontal, TextAlignment.Top, { horizontal = it }, { it.name },
+                    horizontal,
+                    TextAlignment.Top,
+                    { horizontal = it },
+                    { it.name },
                     disabled = setOf(TextAlignment.Justify),
                 )
             }

@@ -326,7 +326,8 @@ private fun RowScope.TableHeader(
         style = AppTheme.typography.captionSmall.copy(letterSpacing = 0.6.sp),
         fontWeight = FontWeight.SemiBold,
         color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
-        modifier = mod, maxLines = 1,
+        modifier = mod,
+        maxLines = 1,
     )
 }
 

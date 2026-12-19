@@ -32,7 +32,11 @@ class CueSurfacesTest {
         plays: Int = 1,
         label: String = "",
     ) = ScheduleItem.CueItem(
-        id = "cue", action = action, label = label, payload = payload, plays = plays,
+        id = "cue",
+        action = action,
+        label = label,
+        payload = payload,
+        plays = plays,
         absoluteTime = "09:45",
     )
 

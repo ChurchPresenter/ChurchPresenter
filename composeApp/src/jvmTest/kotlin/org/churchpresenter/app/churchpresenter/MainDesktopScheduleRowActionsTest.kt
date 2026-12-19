@@ -100,7 +100,11 @@ class MainDesktopScheduleRowActionsTest {
     fun `a timer with expiry text of its own keeps it`() {
         val presenter = spyk(manager())
         val item = ScheduleItem.AnnouncementItem(
-            id = "t", text = "", isTimer = true, timerSeconds = 30, timerExpiredText = "Doors open",
+            id = "t",
+            text = "",
+            isTimer = true,
+            timerSeconds = 30,
+            timerExpiredText = "Doors open",
         )
 
         present(item, presenter)
@@ -115,7 +119,11 @@ class MainDesktopScheduleRowActionsTest {
     private fun preset(name: String): File = File(dir, "$name.json").apply { writeText("{}") }
 
     private fun row(label: String, id: String = "id-$label") = ScheduleItem.LowerThirdItem(
-        id = "row", presetId = id, presetLabel = label, pauseAtFrame = true, pauseDurationMs = 2_500,
+        id = "row",
+        presetId = id,
+        presetLabel = label,
+        pauseAtFrame = true,
+        pauseDurationMs = 2_500,
     )
 
     @Test

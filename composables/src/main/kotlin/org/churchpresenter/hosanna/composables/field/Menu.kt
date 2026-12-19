@@ -136,18 +136,15 @@ internal fun DropdownMenu(
             MenuSurface(menuWidth) {
                 if (searchable) {
                     SearchField(
-                        query, { query = it }, search.placeholder, search.clearContentDescription,
+                        query,
+                        { query = it },
+                        search.placeholder,
+                        search.clearContentDescription,
                         Modifier.fillMaxWidth().padding(bottom = MenuDefaults.Padding),
                         compact = true,
                     )
                 }
-                if (shown.isEmpty() && search != null) {
-                    BasicText(
-                        search.noMatches,
-                        Modifier.padding(MenuDefaults.RowPadding),
-                        style = AppTheme.typography.body.copy(color = AppTheme.colors.onSurfaceFaint),
-                    )
-                }
+                if (shown.isEmpty() && search != null) NoMatches(search.noMatches)
                 Box(Modifier.heightIn(max = MenuDefaults.MaxHeight)) {
                     LazyColumn(state = listState) {
                         itemsIndexed(shown) { index, entry ->

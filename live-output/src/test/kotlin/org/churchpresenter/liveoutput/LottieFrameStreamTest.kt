@@ -223,7 +223,8 @@ class LottieFrameStreamTest {
     @Test
     fun `a corrupted frame is skipped without publishing or crashing the pipeline`() {
         val file = writeCacheFile(
-            2, 2,
+            2,
+            2,
             listOf(
                 encodeTruncated(solidFrame(2, 2, opaqueRed)),
                 encodeLiteral(solidFrame(2, 2, opaqueRed)),

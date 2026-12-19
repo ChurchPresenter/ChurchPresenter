@@ -45,7 +45,8 @@ internal object PptxLayerPlanner {
         val hasTopLevelVideo = slide.shapes.any { it is XSLFPictureShape && it.isVideoFile() }
         if (targets.isEmpty && !hasTopLevelVideo) return null
         val slideBounds = RectPt(
-            0.0, 0.0,
+            0.0,
+            0.0,
             slide.slideShow.pageSize.getWidth(),
             slide.slideShow.pageSize.getHeight(),
         )

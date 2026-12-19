@@ -37,8 +37,13 @@ class CustomThemeSettingsTest {
     fun `every role starts automatic`() {
         val colors = CustomThemeColors()
         listOf(
-            colors.background, colors.secondary, colors.text, colors.success,
-            colors.warning, colors.error, colors.selection,
+            colors.background,
+            colors.secondary,
+            colors.text,
+            colors.success,
+            colors.warning,
+            colors.error,
+            colors.selection,
         ).forEach { assertEquals("", it) }
     }
 

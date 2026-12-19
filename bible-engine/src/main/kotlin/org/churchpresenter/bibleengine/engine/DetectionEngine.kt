@@ -175,13 +175,18 @@ class DetectionEngine(
         val prevWatchBook = state.watchBook
         val prevWatchChapter = state.watchChapter
         val refs = ReferenceWatcher.process(
-            state.transcript, state.translation, state, now, isMusic = isMusic(state.speechType),
+            state.transcript,
+            state.translation,
+            state,
+            now,
+            isMusic = isMusic(state.speechType),
         )
         // Trace every sticky change — even when nothing emits — so an unexpected jump (e.g. a stale
         // sticky with no corresponding logged detection) can be diagnosed after the fact.
         if (state.watchBook != prevWatchBook || state.watchChapter != prevWatchChapter) {
             DetectionLogger.logStickyChange(
-                state.transcript, state.translation,
+                state.transcript,
+                state.translation,
                 StickyChange(prevWatchBook, prevWatchChapter, state.watchBook, state.watchChapter),
             )
         }

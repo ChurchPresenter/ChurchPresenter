@@ -29,7 +29,12 @@ internal object Glossaries {
 
 /** How people type to a chat: "what can u do", "pls", "thx". */
 private val SHORTHAND = mapOf(
-    "u" to "you", "ur" to "your", "pls" to "please", "plz" to "please", "thx" to "thanks", "wat" to "what",
+    "u" to "you",
+    "ur" to "your",
+    "pls" to "please",
+    "plz" to "please",
+    "thx" to "thanks",
+    "wat" to "what",
 )
 
 /** [normalized] with each word of texting shorthand written out. */

@@ -39,8 +39,10 @@ class AppShapesRolesTest {
         assertEquals(
             listOf(3.dp, 10.dp, 11.dp, 14.dp),
             listOf(
-                AppRadius.TabIndicator, AppRadius.FileDropOutline,
-                AppRadius.AddStepOutline, AppRadius.DevBoxOutline,
+                AppRadius.TabIndicator,
+                AppRadius.FileDropOutline,
+                AppRadius.AddStepOutline,
+                AppRadius.DevBoxOutline,
             ),
         )
     }

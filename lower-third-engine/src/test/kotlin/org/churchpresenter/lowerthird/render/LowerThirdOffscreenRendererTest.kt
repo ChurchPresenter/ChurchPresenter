@@ -56,8 +56,12 @@ class LowerThirdOffscreenRendererTest {
     @Test
     fun `a lower third in Tamil is drawn, the same whichever shaping its file asks for`() = runBlocking {
         val tamil = LottieGenConfig(
-            canvasW = 640, canvasH = 360, fontFamily = "Noto Sans Tamil", nameTransform = "none",
-            nameText = "கர்த்தர் நல்லவர் என்பதை ருசித்துப்பாருங்கள்", baseSize = 40,
+            canvasW = 640,
+            canvasH = 360,
+            fontFamily = "Noto Sans Tamil",
+            nameTransform = "none",
+            nameText = "கர்த்தர் நல்லவர் என்பதை ருசித்துப்பாருங்கள்",
+            baseSize = 40,
         )
         fun render(mode: String): IntArray {
             val lottie = LottieGenerator.generate(tamil.copy(textShaping = mode))

@@ -142,7 +142,10 @@ class ApplyRemoteLiveStateTest {
     fun `a section's label becomes its header`() {
         val labelled = apply(
             LiveStateDto(
-                contentType = "LYRICS", songTitle = "Amazing Grace", sectionType = "verse", sectionLabel = "2",
+                contentType = "LYRICS",
+                songTitle = "Amazing Grace",
+                sectionType = "verse",
+                sectionLabel = "2",
             ),
         )
         val bare = apply(LiveStateDto(contentType = "LYRICS", songTitle = "Amazing Grace"))
@@ -216,11 +219,19 @@ class ApplyRemoteLiveStateTest {
     @Test
     fun `a scene the follower also has is activated`() {
         val scene = Scene(
-            id = "scene-1", name = "Opening", canvasWidth = 1920, canvasHeight = 1080,
+            id = "scene-1",
+            name = "Opening",
+            canvasWidth = 1920,
+            canvasHeight = 1080,
             sources = listOf(
                 SceneSource.ShapeSource(
-                    id = "s", name = "s", transform = SourceTransform(),
-                    shapeType = "rectangle", strokeColor = "#FFF", fillColor = "#000", strokeWidth = 1f,
+                    id = "s",
+                    name = "s",
+                    transform = SourceTransform(),
+                    shapeType = "rectangle",
+                    strokeColor = "#FFF",
+                    fillColor = "#000",
+                    strokeWidth = 1f,
                 ),
             ),
         )
@@ -285,8 +296,11 @@ class ApplyRemoteLiveStateTest {
     @Test
     fun `a full dictionary entry is shown as sent`() {
         val entry = org.churchpresenter.core.models.dictionary.StrongsEntry(
-            number = "G5485", word = "χάρις", transliteration = "charis",
-            pronunciation = "khar'-ece", definition = "grace",
+            number = "G5485",
+            word = "χάρις",
+            transliteration = "charis",
+            pronunciation = "khar'-ece",
+            definition = "grace",
         )
 
         val presenter = apply(LiveStateDto(contentType = "DICTIONARY", dictionaryEntry = entry))

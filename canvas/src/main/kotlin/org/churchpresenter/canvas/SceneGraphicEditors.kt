@@ -56,10 +56,6 @@ import org.churchpresenter.strings.generated.resources.canvas_qr_type_text
 import org.churchpresenter.strings.generated.resources.canvas_qr_type_url
 import org.churchpresenter.strings.generated.resources.canvas_qr_type_vcard
 import org.churchpresenter.strings.generated.resources.canvas_qr_type_wifi
-import org.churchpresenter.strings.generated.resources.canvas_qr_wifi_encryption
-import org.churchpresenter.strings.generated.resources.canvas_qr_wifi_hidden
-import org.churchpresenter.strings.generated.resources.canvas_qr_wifi_password
-import org.churchpresenter.strings.generated.resources.canvas_qr_wifi_ssid
 import org.churchpresenter.strings.generated.resources.canvas_shape_fill_color
 import org.churchpresenter.strings.generated.resources.canvas_shape_show_stroke
 import org.churchpresenter.strings.generated.resources.canvas_shape_stroke_color
@@ -148,7 +144,10 @@ internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSo
     if (isStrokeOnly || source.showStroke) {
         PropertySliderWithInput(
             stringResource(Res.string.canvas_shape_stroke_width),
-            source.strokeWidth, 1f, MAX_STROKE_WIDTH, "px",
+            source.strokeWidth,
+            1f,
+            MAX_STROKE_WIDTH,
+            "px",
         ) { v ->
             onUpdate(source.copy(strokeWidth = v))
         }
@@ -251,11 +250,17 @@ internal fun ClockProperties(source: SceneSource.ClockSource, onUpdate: (SceneSo
     }
     PropertySliderWithInput(
         stringResource(Res.string.canvas_letter_spacing),
-        source.letterSpacing, MIN_LETTER_SPACING, MAX_LETTER_SPACING, "%",
+        source.letterSpacing,
+        MIN_LETTER_SPACING,
+        MAX_LETTER_SPACING,
+        "%",
     ) { v -> onUpdate(source.copy(letterSpacing = v)) }
     PropertySliderWithInput(
         stringResource(Res.string.canvas_text_curve),
-        source.curve, -MAX_TEXT_CURVE, MAX_TEXT_CURVE, "%",
+        source.curve,
+        -MAX_TEXT_CURVE,
+        MAX_TEXT_CURVE,
+        "%",
     ) { v -> onUpdate(source.copy(curve = v)) }
     PropertyIntField(
         stringResource(Res.string.canvas_clock_font_size),
@@ -363,7 +368,9 @@ private fun ClockTargetTimeFields(source: SceneSource.ClockSource, onUpdate: (Sc
     Text(
         "%s %02d:%02d:%02d".format(
             stringResource(Res.string.timer_target_time),
-            source.targetTimeHour, source.targetTimeMinute, source.targetTimeSecond,
+            source.targetTimeHour,
+            source.targetTimeMinute,
+            source.targetTimeSecond,
         ),
         style = AppTheme.typography.captionStrong,
         color = AppTheme.colors.primary,
@@ -468,12 +475,22 @@ internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (Scene
     val defaultText = stringResource(Res.string.canvas_qr_default_text)
     val typeOptions = listOf(urlLabel, textLabel, emailLabel, phoneLabel, smsLabel, wifiLabel, vcardLabel)
     val typeMap = mapOf(
-        "url" to urlLabel, "text" to textLabel, "email" to emailLabel, "phone" to phoneLabel,
-        "sms" to smsLabel, "wifi" to wifiLabel, "vcard" to vcardLabel,
+        "url" to urlLabel,
+        "text" to textLabel,
+        "email" to emailLabel,
+        "phone" to phoneLabel,
+        "sms" to smsLabel,
+        "wifi" to wifiLabel,
+        "vcard" to vcardLabel,
     )
     val reverseTypeMap = mapOf(
-        urlLabel to "url", textLabel to "text", emailLabel to "email", phoneLabel to "phone",
-        smsLabel to "sms", wifiLabel to "wifi", vcardLabel to "vcard",
+        urlLabel to "url",
+        textLabel to "text",
+        emailLabel to "email",
+        phoneLabel to "phone",
+        smsLabel to "sms",
+        wifiLabel to "wifi",
+        vcardLabel to "vcard",
     )
     Dropdown(
         entries = typeOptions.map { MenuEntry.Item(key = it, label = it) },
@@ -496,24 +513,7 @@ internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (Scene
     )
 
     if (source.contentType == "wifi") {
-        PropertyTextField(stringResource(Res.string.canvas_qr_wifi_ssid), source.wifiSsid) { v ->
-            onUpdate(source.copy(wifiSsid = v))
-        }
-        PropertyTextField(stringResource(Res.string.canvas_qr_wifi_password), source.wifiPassword) { v ->
-            onUpdate(source.copy(wifiPassword = v))
-        }
-        Dropdown(
-            entries = listOf("WPA", "WPA2", "WPA3", "WEP", "None").map { MenuEntry.Item(key = it, label = it) },
-            selectedKey = source.wifiEncryption,
-            onSelect = { onUpdate(source.copy(wifiEncryption = it)) },
-            modifier = Modifier.fillMaxWidth(),
-            label = stringResource(Res.string.canvas_qr_wifi_encryption),
-        )
-        LabeledCheckbox(
-            checked = source.wifiHidden,
-            onCheckedChange = { onUpdate(source.copy(wifiHidden = it)) },
-            label = stringResource(Res.string.canvas_qr_wifi_hidden),
-        )
+        QRCodeWifiFields(source, onUpdate)
     } else {
         PropertyTextField(stringResource(Res.string.canvas_qr_content), source.content) { v ->
             onUpdate(source.copy(content = v))

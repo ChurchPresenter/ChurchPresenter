@@ -49,7 +49,11 @@ class ExecuteProjectItemTest {
         val recorder = ScheduleActionsRecorder()
         val presenter = PresenterManager()
         val song = ScheduleItem.SongItem(
-            id = "phone-1", songNumber = 7, title = "Holy", songbook = "Hymnal", songId = "Hymnal::7",
+            id = "phone-1",
+            songNumber = 7,
+            title = "Holy",
+            songbook = "Hymnal",
+            songId = "Hymnal::7",
         )
 
         executeProjectItem(song, recorder.actions().withoutAdds(), presenter, emptyList())
@@ -63,7 +67,11 @@ class ExecuteProjectItemTest {
         val recorder = ScheduleActionsRecorder()
         val presenter = PresenterManager()
         val verse = ScheduleItem.BibleVerseItem(
-            id = "phone-2", bookName = "John", chapter = 3, verseNumber = 16, verseText = "v",
+            id = "phone-2",
+            bookName = "John",
+            chapter = 3,
+            verseNumber = 16,
+            verseText = "v",
         )
 
         executeProjectItem(verse, recorder.actions().withoutAdds(), presenter, emptyList())
@@ -108,7 +116,11 @@ class ExecuteProjectItemTest {
     // ── A row already in the schedule ───────────────────────────────────────────
 
     private val scheduledSong = ScheduleItem.SongItem(
-        id = "row-1", songNumber = 42, title = "Amazing Grace", songbook = "Hymnal", songId = "Hymnal::42",
+        id = "row-1",
+        songNumber = 42,
+        title = "Amazing Grace",
+        songbook = "Hymnal",
+        songId = "Hymnal::42",
     )
 
     @Test
@@ -122,7 +134,11 @@ class ExecuteProjectItemTest {
     @Test
     fun `a verse already in the schedule still reaches the bible renderer`() {
         val verse = ScheduleItem.BibleVerseItem(
-            id = "row-2", bookName = "John", chapter = 3, verseNumber = 16, verseText = "v",
+            id = "row-2",
+            bookName = "John",
+            chapter = 3,
+            verseNumber = 16,
+            verseText = "v",
         )
 
         val (recorder, presenter) = project(verse, scheduleItems = listOf(verse))
@@ -154,7 +170,9 @@ class ExecuteProjectItemTest {
         val unnumbered = ScheduleItem.SongItem(id = "row-4", songNumber = 0, title = "Ô Dieu", songbook = "")
         val rows = listOf(
             ScheduleItem.LabelItem(id = "l", text = "Welcome", textColor = "", backgroundColor = ""),
-            numbered, other, unnumbered,
+            numbered,
+            other,
+            unnumbered,
         )
 
         assertEquals(other, scheduledSongFor(ScheduleSongDto("row-3", 0, "", ""), rows))
@@ -189,8 +207,13 @@ class ExecuteProjectItemTest {
     fun `a bible verse is added and put on the bible renderer`() {
         val (recorder, presenter) = project(
             ScheduleItem.BibleVerseItem(
-                id = "1", bookName = "John", chapter = 3, verseNumber = 16,
-                verseText = "For God so loved the world.", verseRange = "16-18", bookId = 43,
+                id = "1",
+                bookName = "John",
+                chapter = 3,
+                verseNumber = 16,
+                verseText = "For God so loved the world.",
+                verseRange = "16-18",
+                bookId = 43,
             ),
         )
 
@@ -203,8 +226,12 @@ class ExecuteProjectItemTest {
     fun `a projected verse reaches the presenter with its reference intact`() {
         val (_, presenter) = project(
             ScheduleItem.BibleVerseItem(
-                id = "1", bookName = "John", chapter = 3, verseNumber = 16,
-                verseText = "For God so loved the world.", verseRange = "16-18",
+                id = "1",
+                bookName = "John",
+                chapter = 3,
+                verseNumber = 16,
+                verseText = "For God so loved the world.",
+                verseRange = "16-18",
             ),
         )
 
@@ -239,8 +266,11 @@ class ExecuteProjectItemTest {
     fun `a presentation is added with its slide count and type`() {
         val (recorder, _) = project(
             ScheduleItem.PresentationItem(
-                id = "1", filePath = "/decks/sermon.pptx", fileName = "sermon.pptx",
-                slideCount = 24, fileType = "pptx",
+                id = "1",
+                filePath = "/decks/sermon.pptx",
+                fileName = "sermon.pptx",
+                slideCount = 24,
+                fileType = "pptx",
             ),
         )
 
@@ -327,7 +357,11 @@ class ExecuteProjectItemTest {
         // in the service order. Merging the two would add a row every time one is projected.
         val (recorder, presenter) = project(
             ScheduleItem.DictionaryItem(
-                id = "d", number = "G5485", word = "χάρις", transliteration = "charis", definition = "grace",
+                id = "d",
+                number = "G5485",
+                word = "χάρις",
+                transliteration = "charis",
+                definition = "grace",
             ),
         )
 
@@ -364,9 +398,14 @@ class ExecuteProjectItemTest {
         try {
             executeProjectItem(
                 ScheduleItem.AnnouncementItem(
-                    id = "a", text = "", isTimer = true,
-                    timerHours = 1, timerMinutes = 2, timerSeconds = 3,
-                    timerMode = Constants.TIMER_MODE_DURATION, timerExpiredText = "Time!",
+                    id = "a",
+                    text = "",
+                    isTimer = true,
+                    timerHours = 1,
+                    timerMinutes = 2,
+                    timerSeconds = 3,
+                    timerMode = Constants.TIMER_MODE_DURATION,
+                    timerExpiredText = "Time!",
                 ),
                 ScheduleActionsRecorder().actions(),
                 presenter,
@@ -388,7 +427,10 @@ class ExecuteProjectItemTest {
         try {
             executeProjectItem(
                 ScheduleItem.AnnouncementItem(
-                    id = "a", text = "", isTimer = true, timerMode = Constants.TIMER_MODE_COUNT_UP,
+                    id = "a",
+                    text = "",
+                    isTimer = true,
+                    timerMode = Constants.TIMER_MODE_COUNT_UP,
                 ),
                 ScheduleActionsRecorder().actions(),
                 presenter,
@@ -414,8 +456,14 @@ class ExecuteProjectItemTest {
             try {
                 executeProjectItem(
                     ScheduleItem.AnnouncementItem(
-                        id = "a", text = "", isTimer = true, timerMode = mode,
-                        targetHour = 11, targetMinute = 0, targetSecond = 0, liveClockFormat = "HH:mm",
+                        id = "a",
+                        text = "",
+                        isTimer = true,
+                        timerMode = mode,
+                        targetHour = 11,
+                        targetMinute = 0,
+                        targetSecond = 0,
+                        liveClockFormat = "HH:mm",
                     ),
                     ScheduleActionsRecorder().actions(),
                     presenter,

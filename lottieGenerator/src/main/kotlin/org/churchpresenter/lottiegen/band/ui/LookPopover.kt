@@ -96,12 +96,16 @@ internal fun LookPopover(
             verticalArrangement = Arrangement.spacedBy(11.dp),
         ) {
             Text(
-                roleLabel(role), fontSize = AppTheme.typography.subtitle.fontSize, fontWeight = FontWeight.Bold,
+                roleLabel(role),
+                fontSize = AppTheme.typography.subtitle.fontSize,
+                fontWeight = FontWeight.Bold,
                 color = Tokens.TitleText,
             )
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                 HexAlphaField(
-                    Strings.bandLookWash, look.washColor, look.washAlpha,
+                    Strings.bandLookWash,
+                    look.washColor,
+                    look.washAlpha,
                     onChange = { c, a -> viewModel.updateLook(role) { it.copy(washColor = c, washAlpha = a) } },
                     modifier = Modifier.weight(1f),
                 )
@@ -109,9 +113,12 @@ internal fun LookPopover(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 PictureButton(onClick = { viewModel.chooseBandImage(role, pickImage ?: { chooseWith(pickers) }) })
                 Text(
-                    image?.name ?: Strings.bandImageNone, fontSize = AppTheme.typography.overline.fontSize,
+                    image?.name ?: Strings.bandImageNone,
+                    fontSize = AppTheme.typography.overline.fontSize,
                     color = if (image != null) Tokens.OutlineText else Tokens.HintText,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
                 )
                 if (image != null) {
                     IconButton(
@@ -161,8 +168,10 @@ private fun PictureTransformSliders(viewModel: BibleLottieGenViewModel, role: Ba
             onClick = {
                 update {
                     it.copy(
-                        offsetXPercent = 0, offsetYPercent = 0,
-                        scalePercent = DEFAULT_SCALE_PERCENT, rotationDegrees = 0,
+                        offsetXPercent = 0,
+                        offsetYPercent = 0,
+                        scalePercent = DEFAULT_SCALE_PERCENT,
+                        rotationDegrees = 0,
                     )
                 }
             },
@@ -233,7 +242,9 @@ internal fun ColorRoleRow(viewModel: BibleLottieGenViewModel, role: BandColorRol
             // The colour's opacity is in its own field, on the row: it is the first thing reached
             // for on a band meant to sit over video.
             HexAlphaField(
-                roleLabel(role), cfg.colorOf(role), cfg.alphaOf(role),
+                roleLabel(role),
+                cfg.colorOf(role),
+                cfg.alphaOf(role),
                 onChange = { c, a -> viewModel.updateConfig { it.withColor(role, c).withAlpha(role, a) } },
                 // Only as wide as the field draws, so the pencil follows it by the row's gap.
                 modifier = Modifier.weight(1f, fill = false),
@@ -254,8 +265,10 @@ internal fun ColorRoleRow(viewModel: BibleLottieGenViewModel, role: BandColorRol
             Box(Modifier.size(IMAGE_MARK_SIZE), contentAlignment = Alignment.Center) {
                 if (hasImage) {
                     Icon(
-                        Icons.Default.Image, contentDescription = cfg.images[role]?.name,
-                        tint = Tokens.Accent, modifier = Modifier.size(IMAGE_MARK_SIZE),
+                        Icons.Default.Image,
+                        contentDescription = cfg.images[role]?.name,
+                        tint = Tokens.Accent,
+                        modifier = Modifier.size(IMAGE_MARK_SIZE),
                     )
                 }
             }

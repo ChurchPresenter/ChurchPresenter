@@ -477,7 +477,11 @@ class CalendarScreenshotTest {
         )
 
         fun song(id: String, number: Int, title: String) = ScheduleItem.SongItem(
-            id = id, songNumber = number, title = title, songbook = "Hymnal", songId = "Hymnal::$number",
+            id = id,
+            songNumber = number,
+            title = title,
+            songbook = "Hymnal",
+            songId = "Hymnal::$number",
         )
 
         fun heading(id: String, text: String, color: String) =
@@ -541,14 +545,21 @@ class CalendarScreenshotTest {
                 heading("h1", "Pre-Service", "#4FD3E8"),
                 ScheduleItem.PictureItem("pics", File(ASSETS, "photos/welcome").path, "Welcome loop", 24),
                 ScheduleItem.CueItem(
-                    id = "cue", action = CueAction.GO_LIVE, label = "Go live", absoluteTime = "09:58",
+                    id = "cue",
+                    action = CueAction.GO_LIVE,
+                    label = "Go live",
+                    absoluteTime = "09:58",
                 ),
                 heading("h2", "Worship", "#5B9DF5"),
                 song("a", 1, "Amazing Grace"),
                 song("b", 42, "Here I Am to Worship"),
                 ScheduleItem.BibleVerseItem(
-                    id = "v", bookName = "Psalms", chapter = 100, verseNumber = 1,
-                    verseText = "Make a joyful noise unto the LORD, all ye lands.", verseRange = "1-5",
+                    id = "v",
+                    bookName = "Psalms",
+                    chapter = 100,
+                    verseNumber = 1,
+                    verseText = "Make a joyful noise unto the LORD, all ye lands.",
+                    verseRange = "1-5",
                 ),
                 heading("h3", "Word", "#E8A33D"),
                 ScheduleItem.PresentationItem("deck", File(ASSETS, "decks/sermon.pptx").path, "Sermon", 18, "pptx"),
@@ -610,8 +621,11 @@ class CalendarScreenshotTest {
         fun seriesDocument(): CalendarDocument {
             val first = sunday().copy(seriesId = "weekly", repeat = ServiceRepeat.WEEKLY.id)
             val next = first.copy(
-                id = "sunday-2", date = TODAY.plusWeeks(1).toString(), items = emptyList(),
-                plannedSeconds = emptyMap(), timing = emptyMap(),
+                id = "sunday-2",
+                date = TODAY.plusWeeks(1).toString(),
+                items = emptyList(),
+                plannedSeconds = emptyMap(),
+                timing = emptyMap(),
             )
             return documentWith(first, next)
         }
@@ -620,12 +634,18 @@ class CalendarScreenshotTest {
             services = services.toList(),
             templates = listOf(
                 SavedTemplate(
-                    id = "t1", name = "Sunday Morning", startTime = "10:00",
-                    kind = ServiceKind.SUNDAY.id, items = listOf(heading("t-h", "Worship", "#5B9DF5")),
+                    id = "t1",
+                    name = "Sunday Morning",
+                    startTime = "10:00",
+                    kind = ServiceKind.SUNDAY.id,
+                    items = listOf(heading("t-h", "Worship", "#5B9DF5")),
                 ),
                 SavedTemplate(
-                    id = "t2", name = "Carol Service", startTime = "18:00",
-                    kind = ServiceKind.SPECIAL.id, items = listOf(song("t-s", 3, "Silent Night")),
+                    id = "t2",
+                    name = "Carol Service",
+                    startTime = "18:00",
+                    kind = ServiceKind.SPECIAL.id,
+                    items = listOf(song("t-s", 3, "Silent Night")),
                 ),
             ),
             // On, so the Defaults tab is shot with the lead-time row the switch reveals; and a
@@ -643,22 +663,33 @@ class CalendarScreenshotTest {
 
         val STOCK_PRESETS = listOf(
             ItemPreset(
-                id = "p1", name = "Countdown to start", savedAt = "2026-09-01T09:00",
+                id = "p1",
+                name = "Countdown to start",
+                savedAt = "2026-09-01T09:00",
                 item = ScheduleItem.AnnouncementItem(
-                    id = "p1i", text = "", isTimer = true, timerMinutes = 5,
+                    id = "p1i",
+                    text = "",
+                    isTimer = true,
+                    timerMinutes = 5,
                     timerExpiredText = "We begin shortly",
                 ),
             ),
             ItemPreset(
-                id = "p2", name = "Welcome slideshow", savedAt = "2026-08-30T09:00",
+                id = "p2",
+                name = "Welcome slideshow",
+                savedAt = "2026-08-30T09:00",
                 item = ScheduleItem.PictureItem("p2i", "/photos/welcome", "Welcome loop", 24),
             ),
             ItemPreset(
-                id = "p3", name = "Giving scene", savedAt = "2026-08-20T09:00",
+                id = "p3",
+                name = "Giving scene",
+                savedAt = "2026-08-20T09:00",
                 item = ScheduleItem.SceneItem("p3i", "scene-2", "Giving"),
             ),
             ItemPreset(
-                id = "p4", name = "Announcement loop", savedAt = "2026-08-10T09:00",
+                id = "p4",
+                name = "Announcement loop",
+                savedAt = "2026-08-10T09:00",
                 item = ScheduleItem.AnnouncementItem(id = "p4i", text = "Fellowship lunch after the service"),
             ),
         )

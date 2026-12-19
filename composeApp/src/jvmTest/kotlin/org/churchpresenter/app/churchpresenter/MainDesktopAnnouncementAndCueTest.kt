@@ -161,14 +161,20 @@ class MainDesktopAnnouncementAndCueTest {
         )
         seen.actions.playSlideshow(
             ScheduleItem.PictureItem(
-                id = "p", folderPath = folder.absolutePath, folderName = "Pictures", imageCount = 0,
+                id = "p",
+                folderPath = folder.absolutePath,
+                folderName = "Pictures",
+                imageCount = 0,
             ),
             0,
         )
         seen.actions.playSlideshow(
             ScheduleItem.PresentationItem(
-                id = "d", filePath = File(dir, "deck.pdf").absolutePath, fileName = "deck.pdf",
-                slideCount = 0, fileType = "pdf",
+                id = "d",
+                filePath = File(dir, "deck.pdf").absolutePath,
+                fileName = "deck.pdf",
+                slideCount = 0,
+                fileType = "pdf",
             ),
             2,
         )

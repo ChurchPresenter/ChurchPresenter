@@ -206,7 +206,9 @@ class ResolveMessageTest {
     fun `the request's own text and duration win over the saved message's`() {
         val message = resolveMessage(
             MessageRequest(
-                text = "Child {number}", template = "Nursery", durationSeconds = 5,
+                text = "Child {number}",
+                template = "Nursery",
+                durationSeconds = 5,
             tokens = mapOf("number" to "3"),
             ),
                 saved,

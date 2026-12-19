@@ -41,7 +41,12 @@ class ScreenMessageDialogTest {
 
     private fun ComposeUiTest.dialog(shown: MutableList<SignageMessage>, current: SignageMessage? = null) = show {
         ScreenMessageDialog(
-            current, screens, onShow = { shown += it }, onDismiss = {}, nowMs = { NOW }, zone = ZoneOffset.UTC,
+            current,
+            screens,
+            onShow = { shown += it },
+            onDismiss = {},
+            nowMs = { NOW },
+            zone = ZoneOffset.UTC,
         )
     }
 
@@ -130,7 +135,12 @@ class ScreenMessageDialogTest {
         val message = SignageMessage("Doors open", untilMs = NOW + 3_600_000, screenIds = listOf("lobby", "old"))
         show {
             ActiveMessageCard(
-                message, screens, onEdit = { edits++ }, onClear = { clears++ }, nowMs = NOW, zone = ZoneOffset.UTC,
+                message,
+                screens,
+                onEdit = { edits++ },
+                onClear = { clears++ },
+                nowMs = NOW,
+                zone = ZoneOffset.UTC,
             )
         }
         // The old TV is named but cannot show it, so it is not counted.

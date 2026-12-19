@@ -33,7 +33,10 @@ class SongPresenterPushTest {
     )
 
     private val dusk = SongBackground(
-        type = SongBackgroundType.GRADIENT, color = "#131a3a", colorEnd = "#3a2352", dim = 25,
+        type = SongBackgroundType.GRADIENT,
+        color = "#131a3a",
+        colorEnd = "#3a2352",
+        dim = 25,
     )
 
     private val band = SongBackground(type = SongBackgroundType.COLOR, color = "#2a1130", dim = 65)

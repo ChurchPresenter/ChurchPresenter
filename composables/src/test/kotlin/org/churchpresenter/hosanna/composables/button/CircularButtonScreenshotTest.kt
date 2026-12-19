@@ -96,8 +96,12 @@ class CircularButtonScreenshotTest {
             CircularButton(testIcon(), "Back", {})
             CircularButton(testIcon(), "Stop", {})
             CircularButton(
-                testIcon(), "Play", {},
-                size = IconButtonSize.Large, hierarchy = ButtonHierarchy.Primary, intent = ButtonIntent.Default,
+                testIcon(),
+                "Play",
+                {},
+                size = IconButtonSize.Large,
+                hierarchy = ButtonHierarchy.Primary,
+                intent = ButtonIntent.Default,
             )
             CircularButton(testIcon(), "Forward", {})
         }

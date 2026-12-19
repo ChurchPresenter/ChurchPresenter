@@ -47,7 +47,9 @@ class RowShapesTest {
     @Test
     fun `a cue's payload is re-keyed with the cue`() {
         val cue = ScheduleItem.CueItem(
-            id = "c", action = CueAction.PROJECT, payload = ScheduleItem.SceneItem("s", "scene-1", "Welcome"),
+            id = "c",
+            action = CueAction.PROJECT,
+            payload = ScheduleItem.SceneItem("s", "scene-1", "Welcome"),
         )
 
         val copy = cue.withNewId() as ScheduleItem.CueItem
@@ -119,7 +121,10 @@ class RowShapesTest {
         val document = CalendarDocument(
             services = listOf(
                 PlannedService(
-                    id = "svc", date = "2026-09-20", name = "Sunday", startTime = "10:00",
+                    id = "svc",
+                    date = "2026-09-20",
+                    name = "Sunday",
+                    startTime = "10:00",
                     items = listOf(song("dup"), song("dup"), song("other")),
                     plannedSeconds = mapOf("dup" to 300),
                     timing = mapOf("dup" to RowTiming(startAt = "10:00")),
@@ -138,7 +143,10 @@ class RowShapesTest {
     @Test
     fun `a file whose ids are already unique is opened untouched`() {
         val service = PlannedService(
-            id = "svc", date = "2026-09-20", name = "Sunday", startTime = "10:00",
+            id = "svc",
+            date = "2026-09-20",
+            name = "Sunday",
+            startTime = "10:00",
             items = listOf(song("a"), song("b")),
         )
         val document = CalendarDocument(services = listOf(service))

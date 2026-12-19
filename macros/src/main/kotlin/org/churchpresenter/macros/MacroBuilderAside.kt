@@ -253,7 +253,9 @@ private fun FoldHeader(
             modifier = Modifier.weight(1f),
         )
         Text(
-            count, fontSize = AppTheme.typography.overline.fontSize, fontWeight = FontWeight.SemiBold,
+            count,
+            fontSize = AppTheme.typography.overline.fontSize,
+            fontWeight = FontWeight.SemiBold,
             color = AppTheme.colors.outline,
         )
     }

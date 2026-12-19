@@ -74,7 +74,10 @@ object SlideFontRegistry {
      * overflow; with it every line breaks where PowerPoint breaks it.
      */
     private val BUNDLED_FONTS = listOf(
-        "Carlito-Regular.ttf", "Carlito-Bold.ttf", "Carlito-Italic.ttf", "Carlito-BoldItalic.ttf",
+        "Carlito-Regular.ttf",
+        "Carlito-Bold.ttf",
+        "Carlito-Italic.ttf",
+        "Carlito-BoldItalic.ttf",
     )
 
     private val bundledFontsRegistered = AtomicBoolean(false)

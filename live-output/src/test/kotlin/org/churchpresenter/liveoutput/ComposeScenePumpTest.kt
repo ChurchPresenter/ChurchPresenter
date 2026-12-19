@@ -121,8 +121,13 @@ class ComposeScenePumpTest {
         shouldRender: () -> Boolean = { true },
         onPark: () -> Unit = {},
     ) = ComposeScenePump(
-        width = W, height = H, fps = 60, shouldRender = shouldRender, onPark = onPark,
-        onUnchanged = { repeats.incrementAndGet() }, unchangedRenderMs = renderAfterMs,
+        width = W,
+        height = H,
+        fps = 60,
+        shouldRender = shouldRender,
+        onPark = onPark,
+        onUnchanged = { repeats.incrementAndGet() },
+        unchangedRenderMs = renderAfterMs,
     ) {
         Box(modifier = Modifier.fillMaxSize().background(colour()))
     }

@@ -48,7 +48,8 @@ internal class InstanceLinkHttpFetches(
      *  "picture_bytes"), symmetric with the primary's `rest_request` log line for the same hit. */
     private fun logFetch(kind: String, success: Boolean, status: Int? = null, reason: String? = null) {
         InstanceLinkLogger.log(
-            InstanceLinkLogSide.FOLLOWER, "fetch_result",
+            InstanceLinkLogSide.FOLLOWER,
+            "fetch_result",
             mapOf("kind" to kind, "success" to success, "status" to status, "reason" to reason),
         )
     }

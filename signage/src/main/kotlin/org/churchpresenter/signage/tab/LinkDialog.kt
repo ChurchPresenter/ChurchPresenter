@@ -369,7 +369,10 @@ private fun PageCodeFields(page: WebOptions) {
     if (!page.codeOn) return
     CodeField(page.css, { page.css = it }, stringResource(Res.string.signage_link_page_css), CSS_EXAMPLE, LINK_CSS_TAG)
     CodeField(
-        page.script, { page.script = it }, stringResource(Res.string.signage_link_page_script), SCRIPT_EXAMPLE,
+        page.script,
+        { page.script = it },
+        stringResource(Res.string.signage_link_page_script),
+        SCRIPT_EXAMPLE,
         LINK_SCRIPT_TAG,
     )
     val idlePage = page.touch && page.idleChoice == IdleChoice.WEB

@@ -94,8 +94,14 @@ class BibleDetectionPanelStateChangesTest {
 
         assertEquals(
             listOf(
-                "level CONSERVATIVE", "level BALANCED", "level AGGRESSIVE", "level OFF",
-                "speed FAST", "speed BALANCED", "follow false", "follow true",
+                "level CONSERVATIVE",
+                "level BALANCED",
+                "level AGGRESSIVE",
+                "level OFF",
+                "speed FAST",
+                "speed BALANCED",
+                "follow false",
+                "follow true",
             ),
             inputs.events,
         )
@@ -141,8 +147,13 @@ class BibleDetectionPanelStateChangesTest {
         waitForIdle()
 
         listOf(
-            "Spoken reference", "Matched by text", "Following along", "Found in current chapter",
-            "Matched an earlier chapter", "Heard in transcription", "Heard in translation",
+            "Spoken reference",
+            "Matched by text",
+            "Following along",
+            "Found in current chapter",
+            "Matched an earlier chapter",
+            "Heard in transcription",
+            "Heard in translation",
         ).forEach { desc ->
             assertTrue(
                 onAllNodes(hasContentDescription(desc), useUnmergedTree = true)

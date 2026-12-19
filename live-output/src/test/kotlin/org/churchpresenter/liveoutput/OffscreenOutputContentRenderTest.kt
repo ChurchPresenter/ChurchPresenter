@@ -520,8 +520,12 @@ class OffscreenOutputContentRenderTest {
     @Test
     fun `every other kind of content composes on an off-screen output with nothing live`() {
         listOf(
-            Presenting.PICTURES, Presenting.PRESENTATION, Presenting.MEDIA, Presenting.CANVAS,
-            Presenting.STT, Presenting.DICTIONARY,
+            Presenting.PICTURES,
+            Presenting.PRESENTATION,
+            Presenting.MEDIA,
+            Presenting.CANVAS,
+            Presenting.STT,
+            Presenting.DICTIONARY,
         ).forEach { mode ->
             render(mode = mode) {
                 waitForIdle()

@@ -49,16 +49,30 @@ class ColorFieldScreenshotTest {
     private fun Fields(state: ButtonState = ButtonState.Rest, enabled: Boolean = true) {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             ColorField(
-                Color(0xFF1F5BB0), {}, "Text", labels,
-                interactionSource = remember { frozenSource(state) }, enabled = enabled,
+                Color(0xFF1F5BB0),
+                {},
+                "Text",
+                labels,
+                interactionSource = remember { frozenSource(state) },
+                enabled = enabled,
             )
             ColorField(
-                Color(0xB31B1F24), {}, "Background", labels,
-                interactionSource = remember { frozenSource(state) }, allowOpacity = true, enabled = enabled,
+                Color(0xB31B1F24),
+                {},
+                "Background",
+                labels,
+                interactionSource = remember { frozenSource(state) },
+                allowOpacity = true,
+                enabled = enabled,
             )
             ColorField(
-                null, {}, "Outline", labels,
-                interactionSource = remember { frozenSource(state) }, allowNone = true, enabled = enabled,
+                null,
+                {},
+                "Outline",
+                labels,
+                interactionSource = remember { frozenSource(state) },
+                allowNone = true,
+                enabled = enabled,
             )
         }
     }
@@ -67,8 +81,13 @@ class ColorFieldScreenshotTest {
     private fun Anchored(allowOpacity: Boolean) {
         Box(Modifier.size(300.dp, 480.dp)) {
             ColorField(
-                if (allowOpacity) Color(0xB3C43030) else Color(0xFFC43030), {}, "Accent", labels,
-                allowOpacity = allowOpacity, themeColors = theme, recentColors = recent,
+                if (allowOpacity) Color(0xB3C43030) else Color(0xFFC43030),
+                {},
+                "Accent",
+                labels,
+                allowOpacity = allowOpacity,
+                themeColors = theme,
+                recentColors = recent,
             )
         }
     }

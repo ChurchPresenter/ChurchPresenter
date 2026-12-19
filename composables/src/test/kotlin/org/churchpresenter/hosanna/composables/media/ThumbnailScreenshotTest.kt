@@ -23,7 +23,11 @@ class ThumbnailScreenshotTest {
 
     private val section = "media/thumbnail"
     private val labels = ThumbnailLabels(
-        "Go live", "Hide from show", "Show in the show again", "Hidden · skipped when presenting", "LIVE",
+        "Go live",
+        "Hide from show",
+        "Show in the show again",
+        "Hidden · skipped when presenting",
+        "LIVE",
         ThumbnailFileLabels("File not found", "Locate…", "Offline"),
     )
 

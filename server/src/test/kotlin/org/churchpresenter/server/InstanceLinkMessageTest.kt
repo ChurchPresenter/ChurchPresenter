@@ -151,7 +151,8 @@ class InstanceLinkMessageTest {
             onStatusChanged = { },
             onScheduleUpdated = { r.schedules += it },
             onLiveStateUpdated = { r.liveStates += it },
-            onDisplayCleared = { }, onSongSectionSelected = { r.songSections += it },
+            onDisplayCleared = { },
+            onSongSectionSelected = { r.songSections += it },
             onPresentationSlideChanged = { id, _, _, _, _ -> r.slides += id },
             onSongsUpdated = { songs += it },
         )
@@ -170,9 +171,13 @@ class InstanceLinkMessageTest {
     fun `a song catalog update hands the catalog over`() {
         val songs = mutableListOf<Any>()
         val c = InstanceLinkClient(
-            onStatusChanged = { }, onScheduleUpdated = { }, onLiveStateUpdated = { },
-            onDisplayCleared = { }, onSongSectionSelected = { },
-            onPresentationSlideChanged = { _, _, _, _, _ -> }, onSongsUpdated = { songs += it },
+            onStatusChanged = { },
+            onScheduleUpdated = { },
+            onLiveStateUpdated = { },
+            onDisplayCleared = { },
+            onSongSectionSelected = { },
+            onPresentationSlideChanged = { _, _, _, _, _ -> },
+            onSongsUpdated = { songs += it },
         )
         c.handleMessage(envelope(Constants.WS_EVENT_SONGS_UPDATED, """{"song-book":[],"songBooks":0,"total":0}"""))
         assertEquals(1, songs.size)

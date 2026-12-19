@@ -144,7 +144,8 @@ class SpecPort5Test {
             val actualLayers = actual["layers"]!!.jsonArray.map { it.jsonObject }
 
             assertEquals(
-                expectedLayers.map { it.name() }, actualLayers.map { it.name() },
+                expectedLayers.map { it.name() },
+                actualLayers.map { it.name() },
                 "layer names/order [$label]",
             )
 

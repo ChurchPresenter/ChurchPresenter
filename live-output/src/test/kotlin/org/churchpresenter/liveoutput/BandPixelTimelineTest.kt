@@ -45,7 +45,10 @@ class BandPixelTimelineTest {
     private val template = quickBandTemplate(dir)
 
     private val john16 = SelectedVerse(
-        bookName = "John", chapter = 3, verseNumber = 16, verseText = "For God so loved the world",
+        bookName = "John",
+        chapter = 3,
+        verseNumber = 16,
+        verseText = "For God so loved the world",
     )
     private val john17 = john16.copy(verseNumber = 17, verseText = "For God did not send his Son")
 

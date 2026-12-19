@@ -40,8 +40,12 @@ import kotlin.test.assertEquals
 class TabVisibilityButtonTest {
 
     private val labels = TabMenuLabels(
-        "Tab visibility", TabStyleLabels("Tab style", "Icon + text", "Text", "Icon"),
-        "Show tabs", "Reset to default", "At least one tab has to stay visible", MoveLabels("Move up", "Move down"),
+        "Tab visibility",
+        TabStyleLabels("Tab style", "Icon + text", "Text", "Icon"),
+        "Show tabs",
+        "Reset to default",
+        "At least one tab has to stay visible",
+        MoveLabels("Move up", "Move down"),
     )
 
     private var order by mutableStateOf(listOf("Bible", "Songs", "Media"))
@@ -53,9 +57,14 @@ class TabVisibilityButtonTest {
     private fun Menu() {
         HosannaSurface {
             TabVisibilityButton(
-                order.map { NavigationTab(it, it, testIcon()) }, hidden,
+                order.map { NavigationTab(it, it, testIcon()) },
+                hidden,
                 { key, visible -> hidden = if (visible) hidden - key else hidden + key },
-                { order = it }, { resets++ }, style, { style = it }, labels,
+                { order = it },
+                { resets++ },
+                style,
+                { style = it },
+                labels,
             )
         }
     }

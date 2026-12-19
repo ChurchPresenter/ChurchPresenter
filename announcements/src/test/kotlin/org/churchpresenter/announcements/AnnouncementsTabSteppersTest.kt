@@ -80,7 +80,10 @@ class AnnouncementsTabSteppersTest {
     fun `the target keys step a specific time, carrying across the hour`() =
         announcementsTab(
             initial = AnnouncementsSettings(
-                timerMode = Constants.TIMER_MODE_CLOCK, targetHour = 9, targetMinute = 59, targetSecond = 55,
+                timerMode = Constants.TIMER_MODE_CLOCK,
+                targetHour = 9,
+                targetMinute = 59,
+                targetSecond = 55,
             ),
         ) { _, reports ->
             step(SEC, up = true)

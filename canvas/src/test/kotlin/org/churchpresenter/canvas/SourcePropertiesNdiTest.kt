@@ -24,8 +24,11 @@ class SourcePropertiesNdiTest {
 
     private fun ndi(sourceName: String = "", sourceAddress: String = "", lowBandwidth: Boolean = false) =
         SceneSource.NdiSource(
-            id = "ndi", name = "NDI", sourceName = sourceName,
-            sourceAddress = sourceAddress, lowBandwidth = lowBandwidth,
+            id = "ndi",
+            name = "NDI",
+            sourceName = sourceName,
+            sourceAddress = sourceAddress,
+            lowBandwidth = lowBandwidth,
         )
 
     // ── What the picker offers ────────────────────────────────────────────────

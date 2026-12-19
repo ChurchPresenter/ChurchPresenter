@@ -80,7 +80,8 @@ class RemoteItemDtoTest {
         )
 
         assertEquals(
-            5, item.bookId,
+            5,
+            item.bookId,
             "a Russian book name cannot be matched against an English Bible; the number can",
         )
     }

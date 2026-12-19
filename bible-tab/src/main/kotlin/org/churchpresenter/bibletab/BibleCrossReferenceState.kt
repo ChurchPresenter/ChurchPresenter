@@ -160,8 +160,13 @@ internal fun rememberBibleCrossReferenceState(
     // selection is already Genesis 1:1 but there is no verse text to read a number off and no
     // index to map it to a canonical reference, so the anchor comes out empty.
     LaunchedEffect(
-        selectedBookIndex, selectedChapter, selectedVerseIndex, verses,
-        verseSelectionToken, state.anchorEpoch, loadedModule,
+        selectedBookIndex,
+        selectedChapter,
+        selectedVerseIndex,
+        verses,
+        verseSelectionToken,
+        state.anchorEpoch,
+        loadedModule,
     ) {
         val selectedNumbers = selectedVerseNumbers().ifEmpty {
             listOfNotNull(verses.getOrNull(selectedVerseIndex)?.let(::verseNumberOf))
@@ -179,8 +184,14 @@ internal fun rememberBibleCrossReferenceState(
     // Resolve the column's contents. Keyed on the anchor, so a fast arrow-key scroll cancels the
     // in-flight resolution rather than queueing one per verse.
     LaunchedEffect(
-        available, panelDocked, state.anchors, state.passageMode, state.run,
-        state.anchorEpoch, loadedModule, fallbackAbbreviations,
+        available,
+        panelDocked,
+        state.anchors,
+        state.passageMode,
+        state.run,
+        state.anchorEpoch,
+        loadedModule,
+        fallbackAbbreviations,
     ) {
         if (!available || !panelDocked || state.anchors.isEmpty()) {
             state.rows = emptyList()

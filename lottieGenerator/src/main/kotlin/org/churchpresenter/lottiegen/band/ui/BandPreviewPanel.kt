@@ -73,14 +73,18 @@ internal fun BandPreviewPanel(viewModel: BibleLottieGenViewModel) {
         ) {
             Caption(Strings.previewLabel)
             Text(
-                "${cfg.canvasW} × ${cfg.canvasH}", fontSize = AppTheme.typography.captionSmall.fontSize,
-                color = Tokens.DimText, maxLines = 1,
+                "${cfg.canvasW} × ${cfg.canvasH}",
+                fontSize = AppTheme.typography.captionSmall.fontSize,
+                color = Tokens.DimText,
+                maxLines = 1,
             )
             Box(Modifier.weight(1f))
             Text(
                 "%.1fs / %.1fs".format(seekValue * total, total),
-                fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold,
-                    color = Tokens.Accent, maxLines = 1,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
+                fontWeight = FontWeight.Bold,
+                    color = Tokens.Accent,
+                maxLines = 1,
             )
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(Tokens.PreviewDivider))
@@ -99,8 +103,10 @@ internal fun BandPreviewPanel(viewModel: BibleLottieGenViewModel) {
             Text(
                 viewModel.statusText,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 2.dp),
-                fontSize = AppTheme.typography.captionSmall.fontSize, color = Tokens.DimText,
-                    textAlign = TextAlign.Center, maxLines = 2,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
+                color = Tokens.DimText,
+                    textAlign = TextAlign.Center,
+                maxLines = 2,
             )
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(Tokens.PreviewDivider))
@@ -143,7 +149,9 @@ private fun Stage(
         val grouped = rememberTextGrouping(jsonString)
         val textMotion = rememberPreviewTextMotion(viewModel.config, viewModel.timeline, jsonString)
         val progress by animateLottieCompositionAsState(
-            composition = composition, isPlaying = isPlaying, iterations = Int.MAX_VALUE,
+            composition = composition,
+            isPlaying = isPlaying,
+            iterations = Int.MAX_VALUE,
         )
         LaunchedEffect(progress) { if (isPlaying) onProgress(progress) }
         val shown = if (isPlaying) progress else seekValue

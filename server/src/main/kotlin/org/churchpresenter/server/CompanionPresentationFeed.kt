@@ -18,7 +18,8 @@ fun CompanionServer.updatePresentationRemoteSettings(settings: PresentationRemot
     presentationRemotePassword = apiKey
     if (wasEnabled && !presentationRemoteEnabled) clearPresentationState()
     InstanceLinkLogger.log(
-        InstanceLinkLogSide.PRIMARY, "state_updated",
+        InstanceLinkLogSide.PRIMARY,
+        "state_updated",
         mapOf("type" to "presentation_remote_settings", "remoteControlEnabled" to settings.remoteControlEnabled),
     )
 }

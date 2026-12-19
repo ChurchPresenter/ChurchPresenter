@@ -123,7 +123,9 @@ private fun TabBody(
                     if (iconOnly) {
                         tab.badge?.let {
                             TabBadge(
-                                it, colors, NavigationDefaults.SmallBadge,
+                                it,
+                                colors,
+                                NavigationDefaults.SmallBadge,
                                 Modifier.align(Alignment.TopEnd).offset(
                                     x = NavigationDefaults.SmallBadge / 2,
                                     y = -NavigationDefaults.SmallBadge / 2,

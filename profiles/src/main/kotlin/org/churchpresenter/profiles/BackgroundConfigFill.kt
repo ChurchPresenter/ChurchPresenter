@@ -81,7 +81,10 @@ internal fun BackgroundConfigFill(
     Box(modifier = modifier) {
         when (config.backgroundType) {
             Constants.BACKGROUND_IMAGE -> StillFill(
-                shaped, Icons.Default.Movie, glyph = false, key = config.backgroundImage,
+                shaped,
+                Icons.Default.Movie,
+                glyph = false,
+                key = config.backgroundImage,
             ) { w, h ->
                 PreviewStills.picture(File(config.backgroundImage), w, h)
             }

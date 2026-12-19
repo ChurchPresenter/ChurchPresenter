@@ -112,7 +112,13 @@ private fun AnnouncementsPresenterContent(
         val availableHeight = (maxHeight - TEXT_PADDING_VERTICAL * 2).value.toInt()
 
         val effectiveFontSize = rememberAnnouncementFontSize(
-            text, textStyle, settings.fontSize, availableWidth, availableHeight, isDirectional, isHorizontal,
+            text,
+            textStyle,
+            settings.fontSize,
+            availableWidth,
+            availableHeight,
+            isDirectional,
+            isHorizontal,
         )
 
         val painter = rememberTextBackdropPainter(settings.backdrop)

@@ -20,8 +20,12 @@ class CuePlacementTest {
         ScheduleItem.CueItem(id = id, action = CueAction.BLANK, absoluteTime = at, offsetMinutes = offset)
 
     private fun service(vararg items: ScheduleItem, planned: Map<String, Int> = emptyMap()) = PlannedService(
-        id = "s", date = "2026-09-20", name = "Sunday", startTime = "10:00",
-        items = items.toList(), plannedSeconds = planned,
+        id = "s",
+        date = "2026-09-20",
+        name = "Sunday",
+        startTime = "10:00",
+        items = items.toList(),
+        plannedSeconds = planned,
     )
 
     @Test
@@ -35,7 +39,11 @@ class CuePlacementTest {
     @Test
     fun `a cue goes after the cues and rows before its time, and before the first at or after it`() {
         val placed = service(
-            cue("early", at = "09:50"), heading("h"), song("a"), song("b"), planned = mapOf("a" to 600),
+            cue("early", at = "09:50"),
+            heading("h"),
+            song("a"),
+            song("b"),
+            planned = mapOf("a" to 600),
         ).withCue(cue("c", at = "10:05"))
 
         assertEquals(listOf("early", "h", "a", "c", "b"), placed.items.map { it.id })

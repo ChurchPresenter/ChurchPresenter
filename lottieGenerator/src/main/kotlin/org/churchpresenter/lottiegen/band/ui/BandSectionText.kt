@@ -86,12 +86,16 @@ internal fun TextSection(viewModel: BibleLottieGenViewModel, fontPicker: BandFon
     // colour is the preview's and the app's Bible settings supply the real one.
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         HexAlphaField(
-            Strings.bandLabel("preview_text_1", kind).substringBefore(' '), cfg.previewTextColor, cfg.textAlpha,
+            Strings.bandLabel("preview_text_1", kind).substringBefore(' '),
+            cfg.previewTextColor,
+            cfg.textAlpha,
             onChange = { c, a -> viewModel.updateConfig { it.copy(previewTextColor = c, textAlpha = a) } },
             modifier = Modifier.weight(1f),
         )
         HexAlphaField(
-            Strings.bandLabel("reference", kind), cfg.previewReferenceColor, cfg.referenceAlpha,
+            Strings.bandLabel("reference", kind),
+            cfg.previewReferenceColor,
+            cfg.referenceAlpha,
             onChange = { c, a -> viewModel.updateConfig { it.copy(previewReferenceColor = c, referenceAlpha = a) } },
             modifier = Modifier.weight(1f),
         )
@@ -99,19 +103,29 @@ internal fun TextSection(viewModel: BibleLottieGenViewModel, fontPicker: BandFon
     SliderGrid(
         listOf(
             GridSlider(
-                Strings.bandLabel("text_size", kind), cfg.previewTextSizePx, MAX_PREVIEW_SIZE, MIN_PREVIEW_SIZE,
+                Strings.bandLabel("text_size", kind),
+                cfg.previewTextSizePx,
+                MAX_PREVIEW_SIZE,
+                MIN_PREVIEW_SIZE,
             ) { v -> viewModel.updateConfig { it.copy(previewTextSizePx = v) } },
             GridSlider(
-                Strings.bandLabel("reference_size", kind), cfg.previewReferenceSizePx, MAX_PREVIEW_SIZE,
+                Strings.bandLabel("reference_size", kind),
+                cfg.previewReferenceSizePx,
+                MAX_PREVIEW_SIZE,
                 MIN_PREVIEW_SIZE,
             ) { v -> viewModel.updateConfig { it.copy(previewReferenceSizePx = v) } },
         ),
     )
     EnumDropdown(
-        Strings.textShaping, cfg.textShaping, TextShaping.entries, { Strings.bandEnumLabel("shaping", it.key) },
+        Strings.textShaping,
+        cfg.textShaping,
+        TextShaping.entries,
+        { Strings.bandEnumLabel("shaping", it.key) },
     ) { v -> viewModel.updateConfig { it.copy(textShaping = v) } }
     Text(
-        Strings.textShapingHint, fontSize = AppTheme.typography.overline.fontSize, lineHeight = 14.sp,
+        Strings.textShapingHint,
+        fontSize = AppTheme.typography.overline.fontSize,
+        lineHeight = 14.sp,
         color = Tokens.HintText,
     )
     Hairline()

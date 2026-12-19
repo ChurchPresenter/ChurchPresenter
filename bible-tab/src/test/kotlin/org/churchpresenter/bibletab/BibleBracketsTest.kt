@@ -42,7 +42,8 @@ class BibleBracketsTest {
     private fun viewModel(italicBrackets: Boolean): BibleViewModel {
         val dir = Files.createTempDirectory("cp-brackets").toFile().also { dirs += it }
         SpbFixture.spbFile(
-            dir, name = "test.spb",
+            dir,
+            name = "test.spb",
             content = SpbFixture.buildContent(
                 title = "Bracket Bible",
                 books = listOf(SpbFixture.Book(1, "Genesis", 1)),

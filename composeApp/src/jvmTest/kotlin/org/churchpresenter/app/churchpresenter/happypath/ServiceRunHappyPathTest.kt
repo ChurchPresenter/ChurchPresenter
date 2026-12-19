@@ -49,7 +49,9 @@ class ServiceRunHappyPathTest : HappyPathHarness() {
         song(3, "Benediction Song", listOf("Verse 1" to CLOSING))
         bible("test.spb", bibleFixture)
         return settings(
-            Tabs.SONGS, Tabs.BIBLE, Tabs.ANNOUNCEMENTS,
+            Tabs.SONGS,
+            Tabs.BIBLE,
+            Tabs.ANNOUNCEMENTS,
             songSettings = verseMode(),
             bibleFile = "test.spb",
         )

@@ -111,7 +111,9 @@ private fun BannerBody(
         val hasActions = action != null || otherActions.isNotEmpty()
         Row(horizontalArrangement = Arrangement.spacedBy(MessageDefaults.BannerGap)) {
             MessageIcon(
-                intent, colors, MessageDefaults.BannerIcon,
+                intent,
+                colors,
+                MessageDefaults.BannerIcon,
                 Modifier.padding(top = MessageDefaults.BannerTextGap),
             )
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(MessageDefaults.ActionGap)) {

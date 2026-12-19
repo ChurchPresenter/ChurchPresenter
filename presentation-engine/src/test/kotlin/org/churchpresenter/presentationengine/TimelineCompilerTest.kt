@@ -101,7 +101,8 @@ class TimelineCompilerTest {
         node(TimeNodeKind.PAR, delayMs = TimeNode.INDEFINITE_MS, children = effects.toList())
 
     private fun slide(vararg groups: TimeNode) = node(
-        TimeNodeKind.PAR, nodeType = "tmRoot",
+        TimeNodeKind.PAR,
+        nodeType = "tmRoot",
         children = listOf(node(TimeNodeKind.SEQ, nodeType = "mainSeq", children = groups.toList())),
     )
 
@@ -260,7 +261,14 @@ class TimelineCompilerTest {
         val behavior = node(
             TimeNodeKind.BEHAVIOR,
             behavior = TimingBehavior.AnimateValue(
-                target(), 500, 0, "style.fontWeight", "400", "700", null, emptyList(),
+                target(),
+                500,
+                0,
+                "style.fontWeight",
+                "400",
+                "700",
+                null,
+                emptyList(),
             ),
         )
         compiler(warnings).compile(slide(clickGroup(effect(behaviors = listOf(behavior)))))
@@ -360,11 +368,13 @@ class TimelineCompilerTest {
         // Output windows are not clickable, so the trigger is reachable by next-click instead.
         val warnings = mutableListOf<String>()
         val root = node(
-            TimeNodeKind.PAR, nodeType = "tmRoot",
+            TimeNodeKind.PAR,
+            nodeType = "tmRoot",
             children = listOf(
                 node(TimeNodeKind.SEQ, nodeType = "mainSeq", children = listOf(clickGroup(effect()))),
                 node(
-                    TimeNodeKind.SEQ, nodeType = "interactiveSeq",
+                    TimeNodeKind.SEQ,
+                    nodeType = "interactiveSeq",
                     children = listOf(
                         node(TimeNodeKind.PAR, children = listOf(effect(behaviors = listOf(animEffect(2L))))),
                     ),
@@ -381,7 +391,8 @@ class TimelineCompilerTest {
     fun `the main sequence is found under either spelling, or as the only sequence`() {
         for (nodeType in listOf("main_seq", null)) {
             val root = node(
-                TimeNodeKind.PAR, nodeType = "tmRoot",
+                TimeNodeKind.PAR,
+                nodeType = "tmRoot",
                 children = listOf(node(TimeNodeKind.SEQ, nodeType = nodeType, children = listOf(clickGroup(effect())))),
             )
             assertEquals(1, assertNotNull(compiler().compile(root), "$nodeType").timeline.stepCount)
@@ -436,15 +447,18 @@ class TimelineCompilerTest {
         val warnings = mutableListOf<String>()
         val empty = node(TimeNodeKind.BEHAVIOR, behavior = null)
         val root = node(
-            TimeNodeKind.PAR, nodeType = "tmRoot",
+            TimeNodeKind.PAR,
+            nodeType = "tmRoot",
             children = listOf(
                 node(TimeNodeKind.SEQ, nodeType = "mainSeq", children = listOf(clickGroup(effect()))),
                 node(
-                    TimeNodeKind.SEQ, nodeType = "interactiveSeq",
+                    TimeNodeKind.SEQ,
+                    nodeType = "interactiveSeq",
                     children = listOf(effect(behaviors = listOf(empty))),
                 ),
                 node(
-                    TimeNodeKind.SEQ, nodeType = "otherSeq",
+                    TimeNodeKind.SEQ,
+                    nodeType = "otherSeq",
                     children = listOf(clickGroup(effect(behaviors = listOf(animEffect(3L))))),
                 ),
             ),

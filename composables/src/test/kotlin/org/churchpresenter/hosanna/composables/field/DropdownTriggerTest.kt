@@ -42,7 +42,9 @@ class DropdownTriggerTest {
             HosannaSurface {
                 Column(Modifier.width(220.dp)) {
                     DropdownTrigger(
-                        expanded = expanded, onClick = { expanded = !expanded }, name = "Plays Welcome",
+                        expanded = expanded,
+                        onClick = { expanded = !expanded },
+                        name = "Plays Welcome",
                         fillWidth = false,
                     ) { BasicText("Welcome") }
                 }

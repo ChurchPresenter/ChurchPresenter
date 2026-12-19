@@ -190,7 +190,11 @@ private fun <T> Segment(
             .then(
                 when {
                     isSelected -> Modifier.raised(
-                        segmentShape, selectedFill, palette, hovered = hovered, lift = 2.dp,
+                        segmentShape,
+                        selectedFill,
+                        palette,
+                        hovered = hovered,
+                        lift = 2.dp,
                     )
                     // A faint wash under the pointer, so an unchosen option shows it can be picked.
                     hovered -> Modifier.drawShiftedY(-SEGMENT_HOVER_SHIFT)

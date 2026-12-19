@@ -35,25 +35,39 @@ class ContextMenuScreenshotTest {
                 },
             ) {
                 ContextMenuItem(
-                    "Go Live", painterResource(Res.drawable.ic_go_live), MaterialTheme.colorScheme.primary,
-                    onClick = {}, shortcut = "Enter", emphasized = true,
+                    "Go Live",
+                    painterResource(Res.drawable.ic_go_live),
+                    MaterialTheme.colorScheme.primary,
+                    onClick = {},
+                    shortcut = "Enter",
+                    emphasized = true,
                 )
                 ContextMenuItem(
-                    "Add to Schedule", painterResource(Res.drawable.ic_playlist_add), MaterialTheme.semantic.success,
-                    onClick = {}, shortcut = "F2",
+                    "Add to Schedule",
+                    painterResource(Res.drawable.ic_playlist_add),
+                    MaterialTheme.semantic.success,
+                    onClick = {},
+                    shortcut = "F2",
                 )
                 ContextMenuItem(
-                    "Add to favorites", painterResource(Res.drawable.ic_star), MaterialTheme.semantic.favorite,
+                    "Add to favorites",
+                    painterResource(Res.drawable.ic_star),
+                    MaterialTheme.semantic.favorite,
                     onClick = {},
                 )
                 ContextMenuItem(
-                    "Edit Song", painterResource(Res.drawable.ic_edit), MaterialTheme.colorScheme.tertiary,
+                    "Edit Song",
+                    painterResource(Res.drawable.ic_edit),
+                    MaterialTheme.colorScheme.tertiary,
                     onClick = {},
                 )
                 ContextMenuDivider()
                 ContextMenuItem(
-                    "Delete", painterResource(Res.drawable.ic_delete), MaterialTheme.colorScheme.error,
-                    onClick = {}, danger = true,
+                    "Delete",
+                    painterResource(Res.drawable.ic_delete),
+                    MaterialTheme.colorScheme.error,
+                    onClick = {},
+                    danger = true,
                 )
             }
         }
@@ -70,11 +84,16 @@ class ContextMenuScreenshotTest {
                 },
             ) {
                 ContextMenuItem(
-                    "Go Live", painterResource(Res.drawable.ic_go_live), MaterialTheme.colorScheme.primary,
-                    onClick = {}, emphasized = true,
+                    "Go Live",
+                    painterResource(Res.drawable.ic_go_live),
+                    MaterialTheme.colorScheme.primary,
+                    onClick = {},
+                    emphasized = true,
                 )
                 ContextMenuItem(
-                    "Add to Schedule", painterResource(Res.drawable.ic_playlist_add), MaterialTheme.semantic.success,
+                    "Add to Schedule",
+                    painterResource(Res.drawable.ic_playlist_add),
+                    MaterialTheme.semantic.success,
                     onClick = {},
                 )
                 ContextMenuDivider()

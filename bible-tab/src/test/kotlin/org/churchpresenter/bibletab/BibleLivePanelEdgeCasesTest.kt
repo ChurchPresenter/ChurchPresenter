@@ -63,7 +63,9 @@ class BibleLivePanelEdgeCasesTest {
 
     private fun settings() = AppSettings(
         bibleSettings = BibleSettings(
-            storageDirectory = dir.absolutePath, primaryBible = "test.spb", splitBrowseMode = true,
+            storageDirectory = dir.absolutePath,
+            primaryBible = "test.spb",
+            splitBrowseMode = true,
         ),
     )
 
@@ -94,8 +96,13 @@ class BibleLivePanelEdgeCasesTest {
                     live = BibleLiveNavState(),
                     ui = BibleTabUiState(),
                     widths = BibleColumnWidths(
-                        mutableStateOf(100f), mutableStateOf(100f), mutableStateOf(100f), mutableStateOf(100f),
-                        Density(1f), true, mutableStateOf({}),
+                        mutableStateOf(100f),
+                        mutableStateOf(100f),
+                        mutableStateOf(100f),
+                        mutableStateOf(100f),
+                        Density(1f),
+                        true,
+                        mutableStateOf({}),
                     ),
                     displayedVersesState = mutableStateOf(emptyList()),
                     currentIsPresentingState = mutableStateOf(false),

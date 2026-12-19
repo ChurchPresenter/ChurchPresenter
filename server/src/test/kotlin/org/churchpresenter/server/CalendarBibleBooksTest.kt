@@ -28,9 +28,12 @@ class CalendarBibleBooksTest {
             title = "Test Bible",
             books = listOf(SpbFixture.Book(1, "Genesis", 2), SpbFixture.Book(2, "Exodus", 1)),
             verses = listOf(
-                verse(1, 1, 1), verse(1, 1, 2), verse(1, 1, 3),
+                verse(1, 1, 1),
+                verse(1, 1, 2),
+                verse(1, 1, 3),
                 verse(1, 2, 1),
-                verse(2, 1, 1), verse(2, 1, 2),
+                verse(2, 1, 1),
+                verse(2, 1, 2),
             ),
         ),
     )

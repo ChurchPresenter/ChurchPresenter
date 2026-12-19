@@ -436,7 +436,11 @@ class StockMediaClientTest {
         isVideo: Boolean = false,
         url: String = "https://img/orig.jpg",
     ) = StockMediaClient.StockMediaItem(
-        id = id, source = source, isVideo = isVideo, thumbnailUrl = url, downloadUrl = url,
+        id = id,
+        source = source,
+        isVideo = isVideo,
+        thumbnailUrl = url,
+        downloadUrl = url,
     )
 
     @Test

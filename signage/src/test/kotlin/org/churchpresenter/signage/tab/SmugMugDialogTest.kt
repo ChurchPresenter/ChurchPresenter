@@ -214,7 +214,12 @@ class SmugMugDialogTest {
     fun `a slideshow's row says how its photos stand, and picks new ones on request`() = runComposeUiTest {
         val picks = mutableListOf<String>()
         val row = PlaylistSummary(
-            "smugmug:1", "Photos", pictures = 50, kind = SourceKind.SMUGMUG, detail = "photos.example.org", seconds = 8,
+            "smugmug:1",
+            "Photos",
+            pictures = 50,
+            kind = SourceKind.SMUGMUG,
+            detail = "photos.example.org",
+            seconds = 8,
         )
         var state by mutableStateOf(
             SignageFolderState(listOf(row), ready = true, slideshows = mapOf("smugmug:1" to SmugMugState())),

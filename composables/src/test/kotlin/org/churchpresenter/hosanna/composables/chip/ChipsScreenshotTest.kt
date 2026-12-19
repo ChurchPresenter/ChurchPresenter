@@ -45,8 +45,13 @@ class ChipsScreenshotTest {
                 Wrap {
                     ChipColor.entries.forEach { color ->
                         ActionChip(
-                            color.name, {}, interactionSource = remember { frozenSource(state) },
-                            icon = testIcon(), size = size, color = color, enabled = state != ButtonState.Disabled,
+                            color.name,
+                            {},
+                            interactionSource = remember { frozenSource(state) },
+                            icon = testIcon(),
+                            size = size,
+                            color = color,
+                            enabled = state != ButtonState.Disabled,
                         )
                     }
                 }
@@ -65,13 +70,23 @@ class ChipsScreenshotTest {
                     ) {
                         listOf(ChipColor.Neutral, ChipColor.Chorus, ChipColor.Bible).forEach { color ->
                             FilterChip(
-                                color.name, selected, {}, interactionSource = remember { frozenSource(state) },
-                                size = size, color = color, enabled = state != ButtonState.Disabled,
+                                color.name,
+                                selected,
+                                {},
+                                interactionSource = remember { frozenSource(state) },
+                                size = size,
+                                color = color,
+                                enabled = state != ButtonState.Disabled,
                             )
                         }
                         FilterChip(
-                            "With icon", selected, {}, interactionSource = remember { frozenSource(state) },
-                            icon = testIcon(), size = size, enabled = state != ButtonState.Disabled,
+                            "With icon",
+                            selected,
+                            {},
+                            interactionSource = remember { frozenSource(state) },
+                            icon = testIcon(),
+                            size = size,
+                            enabled = state != ButtonState.Disabled,
                         )
                     }
                 }

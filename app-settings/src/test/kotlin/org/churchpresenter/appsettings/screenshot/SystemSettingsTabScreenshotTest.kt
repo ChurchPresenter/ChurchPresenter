@@ -209,8 +209,11 @@ class SystemSettingsTabScreenshotTest {
         )
         val songs = dirWith(
             "many-songs",
-            "001 Amazing Grace.sps", "002 It Is Well.sps", "003 How Great Thou Art.sps",
-            "004 Be Thou My Vision.sps", "005 Rock of Ages.sps",
+            "001 Amazing Grace.sps",
+            "002 It Is Well.sps",
+            "003 How Great Thou Art.sps",
+            "004 Be Thou My Vision.sps",
+            "005 Rock of Ages.sps",
         )
         listOf(
             "Baptism", "Choir", "Christmas", "Communion", "Easter", "Hymns of Faith", "Kids Church",

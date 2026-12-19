@@ -109,13 +109,17 @@ private fun TemplateRow(
     ) {
         StyleThumbnail(viewModel, style, thumbHeight)
         Text(
-            Strings.bandEnumLabel("style", style.name), fontSize = AppTheme.typography.caption.fontSize,
+            Strings.bandEnumLabel("style", style.name),
+            fontSize = AppTheme.typography.caption.fontSize,
                 fontWeight = FontWeight.SemiBold,
-            color = if (selected) Tokens.Accent else Tokens.PrimaryText, maxLines = 1,
-            overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
+            color = if (selected) Tokens.Accent else Tokens.PrimaryText,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
         )
         Text(
-            Strings.bandTemplateColors(count), fontSize = AppTheme.typography.micro.fontSize,
+            Strings.bandTemplateColors(count),
+            fontSize = AppTheme.typography.micro.fontSize,
                 fontWeight = FontWeight.Bold,
             color = Tokens.LabelText,
         )
@@ -126,7 +130,10 @@ private fun TemplateRow(
 @Composable
 private fun CountBadge(text: String) {
     Text(
-        text, fontSize = AppTheme.typography.micro.fontSize, fontWeight = FontWeight.Bold, color = Tokens.Accent,
+        text,
+        fontSize = AppTheme.typography.micro.fontSize,
+        fontWeight = FontWeight.Bold,
+        color = Tokens.Accent,
             maxLines = 1,
         modifier = Modifier
             .clip(AppTheme.shapes.swatch)

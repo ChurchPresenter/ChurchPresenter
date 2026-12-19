@@ -37,8 +37,12 @@ class ControlPanelTest {
 
     private fun openAll(test: ComposeUiTest) = with(test) {
         listOf(
-            Strings.sectionCanvas, Strings.sectionTextStyle, Strings.sectionShape,
-            Strings.sectionLogo, Strings.sectionTiming, Strings.sectionPosition,
+            Strings.sectionCanvas,
+            Strings.sectionTextStyle,
+            Strings.sectionShape,
+            Strings.sectionLogo,
+            Strings.sectionTiming,
+            Strings.sectionPosition,
         ).forEach { click(it) }
     }
 
@@ -166,8 +170,13 @@ class ControlPanelTest {
         openAll(this)
         val before = state.config
         listOf(
-            Strings.scale, Strings.corners, Strings.borderThickness, Strings.logoSize,
-            Strings.marginH, Strings.marginV, Strings.lineSpacing,
+            Strings.scale,
+            Strings.corners,
+            Strings.borderThickness,
+            Strings.logoSize,
+            Strings.marginH,
+            Strings.marginV,
+            Strings.lineSpacing,
         ).forEach { tapBelow(it, 17.dp, 0.9f) }
         val after = state.config
         assertTrue(after.scaleFactor > before.scaleFactor)
@@ -181,7 +190,9 @@ class ControlPanelTest {
     @Test
     fun `library and colour themes route to the state`() = runDesktopComposeUiTest(1400, 2600) {
         val state = FakeLottieGenState(
-            hasOutputDir = true, colorThemes = listOf(theme), presets = listOf(preset),
+            hasOutputDir = true,
+            colorThemes = listOf(theme),
+            presets = listOf(preset),
             styleThumbnails = mapOf("1" to ImageBitmap(4, 2)),
         )
         showDark {
@@ -199,7 +210,12 @@ class ControlPanelTest {
         assertTrue(thumbnails.fetchSemanticsNodes().isNotEmpty())
         assertEquals(
             listOf(
-                "saveTheme", "loadTheme 0", "deleteTheme 0", "loadPreset 0", "applyAll", "batchDownload null",
+                "saveTheme",
+                "loadTheme 0",
+                "deleteTheme 0",
+                "loadPreset 0",
+                "applyAll",
+                "batchDownload null",
                 "saveLowerThird",
             ),
             state.calls.filterNot { it == "thumbnails" },
@@ -275,7 +291,8 @@ class ControlPanelTest {
         val state = FakeLottieGenState()
         showDark {
             ControlPanel(
-                state, 600.dp,
+                state,
+                600.dp,
                 fontPicker = { family, onPick, _ -> Text("host:$family", Modifier.clickable { onPick("Lora") }) },
             )
         }

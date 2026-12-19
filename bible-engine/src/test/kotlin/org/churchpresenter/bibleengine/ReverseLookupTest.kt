@@ -52,7 +52,9 @@ class ReverseLookupTest {
         requireBibles()
         // Psalm 51:1 — "lovingkindness" disambiguates from other "have mercy upon me" Psalms
         val result = ReverseLookup.search(
-            "Have mercy upon me O God according to thy lovingkindness", index, translations,
+            "Have mercy upon me O God according to thy lovingkindness",
+            index,
+            translations,
         )
         assertNotNull(result)
         assertEquals(19, result.bookNum, "Expected Psalms (book 19)")

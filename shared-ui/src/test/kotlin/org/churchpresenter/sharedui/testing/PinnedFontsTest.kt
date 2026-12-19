@@ -48,7 +48,9 @@ class PinnedFontsTest {
         val bytes = checkNotNull(javaClass.getResourceAsStream("/fonts/$file")).use { it.readBytes() }
         return FontFamily(
             Font(
-                "$file-${weight.weight}", bytes, weight,
+                "$file-${weight.weight}",
+                bytes,
+                weight,
                 variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight)),
             ),
         )

@@ -202,7 +202,11 @@ class ScheduleTabScreenshotTest {
         )
         addRow(
             ScheduleItem.PresentationItem(
-                "deck", "/Users/Shared/ChurchPresenter/Decks/Sermon.pptx", "Sermon.pptx", 24, "pptx",
+                "deck",
+                "/Users/Shared/ChurchPresenter/Decks/Sermon.pptx",
+                "Sermon.pptx",
+                24,
+                "pptx",
             ),
             RowTiming(runSeconds = 1920),
         )

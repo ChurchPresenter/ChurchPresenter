@@ -51,11 +51,13 @@ class SourcePropertiesRecompositionTest {
                     redraw()
 
                     assertEquals(
-                        source, get(),
+                        source,
+                        get(),
                         "redrawing a ${source::class.simpleName} panel must not edit the source",
                     )
                     assertEquals(
-                        before, renderedText(),
+                        before,
+                        renderedText(),
                         "nor change a single thing the ${source::class.simpleName} panel displays",
                     )
                 }
@@ -87,7 +89,8 @@ class SourcePropertiesRecompositionTest {
 
             assertFieldShows("99999", "the X field, still holding what was typed")
             assertEquals(
-                SourceTransform(), get().transform,
+                SourceTransform(),
+                get().transform,
                 "and still uncommitted — a redraw is not an Enter",
             )
         }
@@ -180,7 +183,8 @@ class SourcePropertiesRecompositionTest {
                 sourcePanel(source) { _ -> withoutSettings = renderedText() }
                 sourcePanel(source, appSettings = AppSettings()) { _ ->
                     assertEquals(
-                        withoutSettings, renderedText(),
+                        withoutSettings,
+                        renderedText(),
                         "app settings must not change a ${source::class.simpleName} panel",
                     )
                 }
@@ -200,7 +204,8 @@ class SourcePropertiesRecompositionTest {
             redraw() // the odd tick applies a 1dp top padding
             val padded = onNodeWithText(Label.PROPERTIES).fetchSemanticsNode().boundsInRoot.top
             assertEquals(
-                true, padded > withoutPadding,
+                true,
+                padded > withoutPadding,
                 "the panel must sit inside the modifier it was handed (was $padded, unpadded $withoutPadding)",
             )
         }

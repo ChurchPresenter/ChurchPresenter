@@ -96,7 +96,11 @@ class FollowerPushTest {
     @Test
     fun `a service the relay never had is sent whole, stamped now when it has no edit time`() {
         val fresh = PlannedService(
-            id = "n1", date = "2026-09-28", name = "Prayer", startTime = "19:00", version = 0L,
+            id = "n1",
+            date = "2026-09-28",
+            name = "Prayer",
+            startTime = "19:00",
+            version = 0L,
             items = listOf(ScheduleItem.MinistryItem("r", "Prayer time")),
         )
 

@@ -366,7 +366,14 @@ internal fun PreviewModeLayers(
         ) {
             LowerThirdLayout(mode, profile, outputSettings, showsBackground) {
                 PreviewMode(
-                    mode, presenterManager, profile, outputSettings, showsBackground, primaryRole, qaUrl, sttManager,
+                    mode,
+                    presenterManager,
+                    profile,
+                    outputSettings,
+                    showsBackground,
+                    primaryRole,
+                    qaUrl,
+                    sttManager,
                 )
             }
         }

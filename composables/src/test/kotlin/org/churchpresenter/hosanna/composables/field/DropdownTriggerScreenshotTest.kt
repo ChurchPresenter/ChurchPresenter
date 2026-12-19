@@ -22,8 +22,11 @@ class DropdownTriggerScreenshotTest {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             listOf(ButtonState.Rest, ButtonState.Hovered, ButtonState.Focused).forEach { state ->
                 DropdownTrigger(
-                    expanded = false, onClick = {}, modifier = Modifier.width(240.dp),
-                    interactionSource = remember { frozenSource(state) }, label = "Font",
+                    expanded = false,
+                    onClick = {},
+                    modifier = Modifier.width(240.dp),
+                    interactionSource = remember { frozenSource(state) },
+                    label = "Font",
                 ) { BasicText("Georgia") }
             }
             DropdownTrigger(expanded = true, onClick = {}, modifier = Modifier.width(240.dp)) { BasicText("Georgia") }

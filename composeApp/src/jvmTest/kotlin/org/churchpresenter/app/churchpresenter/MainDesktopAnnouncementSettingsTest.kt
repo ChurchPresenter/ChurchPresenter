@@ -97,14 +97,16 @@ class MainDesktopAnnouncementSettingsTest {
         )
 
         val after = withAnnouncementFrom(
-            AppSettings(announcementsSettings = stale), item,
+            AppSettings(announcementsSettings = stale),
+            item,
         ).announcementsSettings
 
         val survived = AnnouncementsSettings::class.memberProperties
             .filter { it.get(after) == it.get(stale) }
             .map { it.name }
         assertEquals(
-            emptyList(), survived,
+            emptyList(),
+            survived,
             "these settings were not taken from the scheduled announcement: $survived",
         )
     }

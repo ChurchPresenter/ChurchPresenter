@@ -22,8 +22,13 @@ class StyleTabsForProfileTest {
     fun `a full screen showing everything offers every category`() {
         assertEquals(
             listOf(
-                CustomizePane.BIBLE, CustomizePane.SONGS, CustomizePane.BACKGROUND, CustomizePane.CAPTIONS,
-                CustomizePane.SUBTITLES, CustomizePane.QA, CustomizePane.DICTIONARY,
+                CustomizePane.BIBLE,
+                CustomizePane.SONGS,
+                CustomizePane.BACKGROUND,
+                CustomizePane.CAPTIONS,
+                CustomizePane.SUBTITLES,
+                CustomizePane.QA,
+                CustomizePane.DICTIONARY,
             ),
             stylePanesFor(allOn),
         )

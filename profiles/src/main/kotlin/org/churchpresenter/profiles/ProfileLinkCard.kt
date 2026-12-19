@@ -241,7 +241,9 @@ private fun DifferencesCard(
 private fun CardTitle(text: String, count: Int) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            text, fontSize = AppTheme.typography.label.fontSize, fontWeight = FontWeight.SemiBold,
+            text,
+            fontSize = AppTheme.typography.label.fontSize,
+            fontWeight = FontWeight.SemiBold,
             modifier = Modifier.weight(1f, fill = false),
         )
         if (count > 0) ChangesChip(count, short = true)

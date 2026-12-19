@@ -109,7 +109,11 @@ class SongBackgroundLibraryTest {
     fun `the cameras tab offers each camera but no display, marks the chosen one, and a tap picks another`() {
         val webcam = CameraDevice("FaceTime HD Camera", "avfoundation://0", "FaceTime HD Camera")
         val card = CameraDevice(
-            "DeckLink Mini", "decklink://0", "DeckLink: DeckLink Mini", isDeckLink = true, deckLinkIndex = 0,
+            "DeckLink Mini",
+            "decklink://0",
+            "DeckLink: DeckLink Mini",
+            isDeckLink = true,
+            deckLinkIndex = 0,
         )
         val screen = CameraDevice("Capture screen 0", "avfoundation://1", "Capture screen 0")
         val current = cameraBackground(SongBackground(), webcam)

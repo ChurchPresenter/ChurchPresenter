@@ -45,8 +45,12 @@ class PlanningCenterSongMatchTest {
         songTitle: String? = null,
         ccli: String? = null,
     ) = PlanningCenterClient.PlanItem(
-        id = "i-1", title = title, itemType = itemType, sequence = 0,
-        songTitle = songTitle, songCcliNumber = ccli,
+        id = "i-1",
+        title = title,
+        itemType = itemType,
+        sequence = 0,
+        songTitle = songTitle,
+        songCcliNumber = ccli,
     )
 
     private val catalog = listOf(

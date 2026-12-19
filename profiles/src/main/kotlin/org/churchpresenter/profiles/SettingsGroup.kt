@@ -303,7 +303,9 @@ internal fun GroupCaptionAction(
     ) {
         Icon(icon, contentDescription = null, modifier = Modifier.size(13.dp), tint = profilesPalette().faintText)
         Text(
-            label, fontSize = AppTheme.typography.captionSmall.fontSize, color = AppTheme.colors.onSurfaceVariant,
+            label,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
+            color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
         )
     }

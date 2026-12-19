@@ -30,7 +30,10 @@ private val cameraFormatCache = mutableMapOf<String, List<CameraFormat>>()
 fun listCameraFormats(devicePath: String, deviceName: String): List<CameraFormat> {
     cameraFormatCache[devicePath]?.let { return it }
     val formats = cameraFormatsFor(
-        System.getProperty("os.name", "").lowercase(), devicePath, deviceName, ::readCommandOutput,
+        System.getProperty("os.name", "").lowercase(),
+        devicePath,
+        deviceName,
+        ::readCommandOutput,
     )
     Log.info("Camera", "Found ${formats.size} format(s) for $deviceName")
     formats.forEach { Log.info("Camera", "  ${it.displayName}") }

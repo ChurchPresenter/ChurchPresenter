@@ -104,8 +104,11 @@ class BandControlPanelTest {
         val c = vm.config
         assertEquals(List(4) { "#123456" }, listOf(c.bgColor, c.gradientColor, c.accentColor, c.tertiaryColor))
         listOf(
-            Strings.bandGradientPosition, Strings.bandBorderThickness, Strings.bandCornerRadius,
-            Strings.bandInset, Strings.bandPadding,
+            Strings.bandGradientPosition,
+            Strings.bandBorderThickness,
+            Strings.bandCornerRadius,
+            Strings.bandInset,
+            Strings.bandPadding,
         )
             .forEach { tapBelow(it, 13.dp, 0.9f) }
         val m = vm.config
@@ -138,8 +141,11 @@ class BandControlPanelTest {
         waitForIdle()
         assertTrue(hasNode("wood.png"))
         listOf(
-            Strings.bandLookBlur, Strings.bandLookOffsetX, Strings.bandLookOffsetY,
-            Strings.bandLookScale, Strings.bandLookRotation,
+            Strings.bandLookBlur,
+            Strings.bandLookOffsetX,
+            Strings.bandLookOffsetY,
+            Strings.bandLookScale,
+            Strings.bandLookRotation,
         )
             .forEach { tapRightOf(it, 60.dp) }
         val image = vm.config.images.getValue(BandColorRole.BACKGROUND)
@@ -340,7 +346,8 @@ class BandControlPanelTest {
         val vm = viewModel()
         showDark {
             BandControlPanel(
-                vm, 460.dp,
+                vm,
+                460.dp,
                 fontPicker = { family, onPick, _ -> Text("host:$family", Modifier.clickable { onPick("Lora") }) },
             )
         }

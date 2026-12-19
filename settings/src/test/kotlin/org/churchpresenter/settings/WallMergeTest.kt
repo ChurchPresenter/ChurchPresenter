@@ -26,7 +26,11 @@ class WallMergeTest {
     }
 
     private fun display(x: Int, y: Int = 0) = ScreenAssignment(
-        targetDisplay = 1, targetBoundsX = x, targetBoundsY = y, targetBoundsW = 1920, targetBoundsH = 1080,
+        targetDisplay = 1,
+        targetBoundsX = x,
+        targetBoundsY = y,
+        targetBoundsW = 1920,
+        targetBoundsH = 1080,
         activeProfileId = "wall",
     )
 

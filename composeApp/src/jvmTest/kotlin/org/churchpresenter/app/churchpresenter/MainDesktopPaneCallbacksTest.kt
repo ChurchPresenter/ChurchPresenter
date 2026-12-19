@@ -171,8 +171,10 @@ class MainDesktopPaneCallbacksTest : MainDesktopComposeHarness() {
         root(withOneSong(), media = media) { actions ->
             actions.playSlideshow(
                 ScheduleItem.MediaItem(
-                    id = "m", mediaUrl = File(dir, "clip.mp4").toURI().toString(),
-                    mediaTitle = "Clip", mediaType = "local",
+                    id = "m",
+                    mediaUrl = File(dir, "clip.mp4").toURI().toString(),
+                    mediaTitle = "Clip",
+                    mediaType = "local",
                 ),
                 2,
             )
@@ -187,7 +189,10 @@ class MainDesktopPaneCallbacksTest : MainDesktopComposeHarness() {
         root(withOneSong(), presenterManager = manager) { actions ->
             actions.playSlideshow(
                 ScheduleItem.MediaItem(
-                    id = "m", mediaUrl = "file:///clip.mp4", mediaTitle = "Clip", mediaType = "local",
+                    id = "m",
+                    mediaUrl = "file:///clip.mp4",
+                    mediaTitle = "Clip",
+                    mediaType = "local",
                 ),
                 1,
             )

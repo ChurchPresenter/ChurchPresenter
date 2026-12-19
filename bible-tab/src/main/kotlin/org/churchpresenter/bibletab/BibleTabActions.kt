@@ -106,7 +106,9 @@ internal fun BibleTabScope.liveVerseClicked(viewModel: BibleViewModel, verseNum:
             ),
             )
             viewModel.canonicalRefForBookName(
-                liveBookName, primary.chapter, primary.verseNumber,
+                liveBookName,
+                primary.chapter,
+                primary.verseNumber,
             )?.let(crossRefs::anchorLiveVerse)
         }
     }

@@ -198,8 +198,11 @@ class SongsSavingTest {
         )
         val songs = Songs()
         val original = SongItem(
-            number = "1", title = "Amazing Grace", author = "Newton",
-            lyrics = listOf("[Verse 1]", "line"), sourceFile = songFile.absolutePath,
+            number = "1",
+            title = "Amazing Grace",
+            author = "Newton",
+            lyrics = listOf("[Verse 1]", "line"),
+            sourceFile = songFile.absolutePath,
         )
 
         assertTrue(songs.saveSongToFile(original, original.copy(author = "John Newton"), dir.absolutePath))

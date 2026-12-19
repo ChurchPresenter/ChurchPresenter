@@ -39,7 +39,12 @@ class BibleCrossReferencePanelCardsTest {
     @Test
     fun `fallback rows take the book list's abbreviation, or nothing past its end`() {
         val spec = CrossRefRowSpec(
-            { _, _, _ -> null }, listOf("Gen", "Exo"), bookId = 2, chapter = 3, verse = 4, endVerse = 6,
+            { _, _, _ -> null },
+            listOf("Gen", "Exo"),
+            bookId = 2,
+            chapter = 3,
+            verse = 4,
+            endVerse = 6,
         )
         val row = crossRefRow(spec)
         assertEquals("Exo 3:4-6", row.label)
@@ -51,8 +56,14 @@ class BibleCrossReferencePanelCardsTest {
     @Test
     fun `module rows use the module's own position and text`() {
         val spec = CrossRefRowSpec(
-            { _, _, _ -> BibleViewModel.ModuleRef("Jn", 3, 17, "text") }, emptyList(), 43, 3, 16, null,
-            learned = true, count = 2,
+            { _, _, _ -> BibleViewModel.ModuleRef("Jn", 3, 17, "text") },
+            emptyList(),
+            43,
+            3,
+            16,
+            null,
+            learned = true,
+            count = 2,
         )
         val row = crossRefRow(spec)
         assertEquals("Jn 3:17", row.label)

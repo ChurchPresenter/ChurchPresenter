@@ -207,8 +207,10 @@ class StateSyncTest {
         state.addItems(service.id, listOf(heading("h"), song("a"), cue("c")))
 
         state.copyService(
-            state.document.serviceById(service.id)!!, listOf(today.plusDays(7)),
-            includeRunOfShow = false, includeCues = true,
+            state.document.serviceById(service.id)!!,
+            listOf(today.plusDays(7)),
+            includeRunOfShow = false,
+            includeCues = true,
         )
 
         val copy = state.servicesOn(today.plusDays(7)).single()

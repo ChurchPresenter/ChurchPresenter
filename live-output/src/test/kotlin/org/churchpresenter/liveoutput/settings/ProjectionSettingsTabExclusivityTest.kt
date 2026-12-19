@@ -34,12 +34,20 @@ class ProjectionSettingsTabExclusivityTest {
 
     /** The second external display, as the tab's own resolver fills it in. */
     private fun display2() = ScreenAssignment(
-        targetDisplay = 2, targetBoundsX = 3200, targetBoundsY = 0, targetBoundsW = 3840, targetBoundsH = 2160,
+        targetDisplay = 2,
+        targetBoundsX = 3200,
+        targetBoundsY = 0,
+        targetBoundsW = 3840,
+        targetBoundsH = 2160,
     )
 
     /** The first external display. */
     private fun display1() = ScreenAssignment(
-        targetDisplay = 1, targetBoundsX = 1920, targetBoundsY = 0, targetBoundsW = 1280, targetBoundsH = 720,
+        targetDisplay = 1,
+        targetBoundsX = 1920,
+        targetBoundsY = 0,
+        targetBoundsW = 1280,
+        targetBoundsH = 720,
     )
 
     private val pickDisplay2 = "Display 2 (3840x2160 @ 3200,0)"
@@ -81,9 +89,12 @@ class ProjectionSettingsTabExclusivityTest {
                 screenAssignments = listOf(
                     display1(),
                     display2().copy(
-                        keyTargetDisplay = 1, keyTargetType = "screen",
-                        keyTargetBoundsX = 1920, keyTargetBoundsY = 0,
-                        keyTargetBoundsW = 1280, keyTargetBoundsH = 720,
+                        keyTargetDisplay = 1,
+                        keyTargetType = "screen",
+                        keyTargetBoundsX = 1920,
+                        keyTargetBoundsY = 0,
+                        keyTargetBoundsW = 1280,
+                        keyTargetBoundsH = 720,
                     ),
                 ),
             )
@@ -136,9 +147,12 @@ class ProjectionSettingsTabExclusivityTest {
                 screenAssignments = listOf(
                     display1(),
                     display2().copy(
-                        keyTargetDisplay = 1, keyTargetType = "screen",
-                        keyTargetBoundsX = 1920, keyTargetBoundsY = 0,
-                        keyTargetBoundsW = 1280, keyTargetBoundsH = 720,
+                        keyTargetDisplay = 1,
+                        keyTargetType = "screen",
+                        keyTargetBoundsX = 1920,
+                        keyTargetBoundsY = 0,
+                        keyTargetBoundsW = 1280,
+                        keyTargetBoundsH = 720,
                     ),
                 ),
             )

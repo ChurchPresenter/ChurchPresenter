@@ -325,7 +325,13 @@ private const val TIP_H = 30f
 private const val LIBRARY_H = 880f
 
 private val TYPICAL = mapOf(
-    "12" to 262, "78" to 241, "103" to 318, "320" to 274, "455" to 296, "45" to 205, "367" to 287,
+    "12" to 262,
+    "78" to 241,
+    "103" to 318,
+    "320" to 274,
+    "455" to 296,
+    "45" to 205,
+    "367" to 287,
 )
 
 private val BILINGUAL = """

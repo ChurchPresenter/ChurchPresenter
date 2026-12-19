@@ -18,9 +18,12 @@ class DictionaryFilesTest {
     @Test
     fun `every bundled file is shipped`() = runBlocking {
         listOf(
-            DictionaryFiles.STRONGS_HEBREW, DictionaryFiles.STRONGS_GREEK,
-            DictionaryFiles.STRONGS_HEBREW_RU, DictionaryFiles.STRONGS_GREEK_RU,
-            DictionaryFiles.INTERLINEAR_GREEK, DictionaryFiles.INTERLINEAR_HEBREW,
+            DictionaryFiles.STRONGS_HEBREW,
+            DictionaryFiles.STRONGS_GREEK,
+            DictionaryFiles.STRONGS_HEBREW_RU,
+            DictionaryFiles.STRONGS_GREEK_RU,
+            DictionaryFiles.INTERLINEAR_GREEK,
+            DictionaryFiles.INTERLINEAR_HEBREW,
         ).forEach { name ->
             assertTrue(DictionaryFiles.Bundled.read(name).isNotEmpty(), "$name is empty or missing")
         }

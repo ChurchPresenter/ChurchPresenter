@@ -494,8 +494,13 @@ private val SPACING_RANGE = -20..160
 
 /** Everything the Translations group writes. */
 private val TRANSLATIONS_PATHS = listOf(
-    "bilingualLayout", "bilingualLayoutLowerThird", "multiTranslationDivider", "multiTranslationSpacing",
-    "splitLongVerses", "longVerseWordCount", "looksFollowPosition",
+    "bilingualLayout",
+    "bilingualLayoutLowerThird",
+    "multiTranslationDivider",
+    "multiTranslationSpacing",
+    "splitLongVerses",
+    "longVerseWordCount",
+    "looksFollowPosition",
 ).map { "bibleSettings.$it" }
 private const val SPACING_STEP = 4
 
@@ -515,7 +520,8 @@ private fun TranslationsGroup(edit: BibleEdit, profile: OutputProfile) {
         (profile.bibleTranslations.size > 1 || profile.bibleTranslations.isEmpty()) &&
         stack.size > 1
     SettingsGroup(
-        caption = stringResource(Res.string.profile_group_translations), key = "translations",
+        caption = stringResource(Res.string.profile_group_translations),
+        key = "translations",
         paths = TRANSLATIONS_PATHS,
         action = ResetAction(bs.translationsGroupChanged()) { updateBible { it.withTranslationsGroupReset() } },
     ) {

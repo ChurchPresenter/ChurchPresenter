@@ -275,7 +275,11 @@ internal fun openVlcSceneVideo(spec: SceneVideoSpec): SceneVideoHandle? {
     try {
         if (spec.loop) {
             player.media().play(
-                file.absolutePath, VLC_OPT_SOFTWARE_CODEC, VLC_OPT_FAST_DECODE, VLC_OPT_TIGHT_CLOCK, VLC_OPT_LOOP,
+                file.absolutePath,
+                VLC_OPT_SOFTWARE_CODEC,
+                VLC_OPT_FAST_DECODE,
+                VLC_OPT_TIGHT_CLOCK,
+                VLC_OPT_LOOP,
             )
         } else {
             player.media().play(file.absolutePath, VLC_OPT_SOFTWARE_CODEC, VLC_OPT_FAST_DECODE, VLC_OPT_TIGHT_CLOCK)

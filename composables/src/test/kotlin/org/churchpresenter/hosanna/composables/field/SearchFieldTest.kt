@@ -111,8 +111,13 @@ class SearchFieldTest {
         setContent {
             HosannaSurface {
                 SearchField(
-                    query, { query = it }, "Search", "Clear search", width,
-                    detection = "Reference", onDetectionClick = { switched++ },
+                    query,
+                    { query = it },
+                    "Search",
+                    "Clear search",
+                    width,
+                    detection = "Reference",
+                    onDetectionClick = { switched++ },
                 )
             }
         }
@@ -133,8 +138,13 @@ class SearchFieldTest {
         setContent {
             HosannaSurface {
                 SearchField(
-                    query, { query = it }, "Search", "Clear", width,
-                    onSearch = { searches++ }, onMoveDown = { moves++ },
+                    query,
+                    { query = it },
+                    "Search",
+                    "Clear",
+                    width,
+                    onSearch = { searches++ },
+                    onMoveDown = { moves++ },
                 )
             }
         }

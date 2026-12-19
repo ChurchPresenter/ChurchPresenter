@@ -115,7 +115,8 @@ class MirroredBackgroundDownloadTest {
     private fun assertCached(path: String, expectedContents: String) {
         val file = File(path)
         assertEquals(
-            instanceLinkBackgroundCacheDir.canonicalFile, file.canonicalFile.parentFile,
+            instanceLinkBackgroundCacheDir.canonicalFile,
+            file.canonicalFile.parentFile,
             "the rewritten path must point into the follower's own cache, not at the primary's disk",
         )
         assertTrue(file.exists(), "the cached file should have been written: $path")
@@ -268,7 +269,8 @@ class MirroredBackgroundDownloadTest {
 
         assertEquals(first.bibleBackground.backgroundImage, second.bibleBackground.backgroundImage)
         assertEquals(
-            "the first version", File(second.bibleBackground.backgroundImage).readText(),
+            "the first version",
+            File(second.bibleBackground.backgroundImage).readText(),
             "the cached copy should have been reused rather than re-downloaded",
         )
     }

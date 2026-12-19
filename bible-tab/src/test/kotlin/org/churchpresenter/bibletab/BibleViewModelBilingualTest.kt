@@ -33,7 +33,8 @@ class BibleViewModelBilingualTest {
 
         // Primary: display numbering == canonical numbering.
         SpbFixture.spbFile(
-            dir, name = "primary.spb",
+            dir,
+            name = "primary.spb",
             content = SpbFixture.buildContent(
                 title = "English Bible",
                 books = listOf(SpbFixture.Book(19, "Psalms", 1)),
@@ -45,14 +46,20 @@ class BibleViewModelBilingualTest {
 
         // Secondary: LXX-style, one chapter lower in DISPLAY numbering, same canonical codes.
         SpbFixture.spbFile(
-            dir, name = "secondary.spb",
+            dir,
+            name = "secondary.spb",
             content = SpbFixture.buildContent(
                 title = "Русская Библия",
                 books = listOf(SpbFixture.Book(19, "Псалтирь", 1)),
                 verses = (1..4).map {
                     SpbFixture.Verse(
-                        book = 19, chapter = 22, verse = it, text = "Русский стих $it",
-                        codeBook = 19, codeChapter = 23, codeVerse = it,
+                        book = 19,
+                        chapter = 22,
+                        verse = it,
+                        text = "Русский стих $it",
+                        codeBook = 19,
+                        codeChapter = 23,
+                        codeVerse = it,
                     )
                 },
             ),

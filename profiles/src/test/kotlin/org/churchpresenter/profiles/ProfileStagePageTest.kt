@@ -181,7 +181,8 @@ class ProfileStagePageTest {
         toggleCheckbox("Shadow")
         val after = get().stage().styleFor(StageMonitorStyleZone.B)
         assertEquals(
-            before.fontSize + 4, after.fontSize,
+            before.fontSize + 4,
+            after.fontSize,
                 StageMonitorStyleZone.entries.joinToString { z -> "$z=${get().stage().styleFor(z).fontSize}" },
         )
         assertEquals(Constants.RIGHT, after.horizontalAlignment)

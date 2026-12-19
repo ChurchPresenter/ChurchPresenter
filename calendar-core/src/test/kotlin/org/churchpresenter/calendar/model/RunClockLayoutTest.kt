@@ -12,11 +12,18 @@ import kotlin.test.assertTrue
 class RunClockLayoutTest {
 
     private fun song(id: String) = ScheduleItem.SongItem(
-        id = id, songNumber = 1, title = "Song", songbook = "", songId = "",
+        id = id,
+        songNumber = 1,
+        title = "Song",
+        songbook = "",
+        songId = "",
     )
 
     private fun heading(id: String) = ScheduleItem.LabelItem(
-        id = id, text = "Worship", textColor = "#FFFFFF", backgroundColor = "#5B9DF5",
+        id = id,
+        text = "Worship",
+        textColor = "#FFFFFF",
+        backgroundColor = "#5B9DF5",
     )
 
     private fun service(

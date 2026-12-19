@@ -38,8 +38,14 @@ class TimeFieldScreenshotTest {
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             TimeField(
-                480, {}, "From", labels, actions, interactionSource = remember { frozenSource(state) },
-                error = error, enabled = enabled,
+                480,
+                {},
+                "From",
+                labels,
+                actions,
+                interactionSource = remember { frozenSource(state) },
+                error = error,
+                enabled = enabled,
             )
             TimeField(
                 30, {}, "To", labels, actions, interactionSource = remember { frozenSource(state) },

@@ -8,7 +8,8 @@ fun BibleViewModel.navigatePreviousVerse(): Boolean {
         _selectedVerseIndex.value--
         // Backwards through a split verse means its last page first, not its first.
         publishLandingPage(
-            selectedVersesUnsplit().firstOrNull()?.verseText.orEmpty(), fromBehind = true,
+            selectedVersesUnsplit().firstOrNull()?.verseText.orEmpty(),
+            fromBehind = true,
         )
         return true
     }

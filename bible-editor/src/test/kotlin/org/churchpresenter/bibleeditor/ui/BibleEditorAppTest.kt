@@ -43,7 +43,10 @@ class BibleEditorAppTest {
                 setContent {
                     ChurchPresenterTheme(themeMode = ThemeMode.LIGHT) {
                         BibleEditorApp(
-                            empty, File(empty, "data"), onClose = {}, io = Dispatchers.Unconfined,
+                            empty,
+                            File(empty, "data"),
+                            onClose = {},
+                            io = Dispatchers.Unconfined,
                             tickClock = false,
                         )
                     }
@@ -65,7 +68,10 @@ class BibleEditorAppTest {
                 setContent {
                     ChurchPresenterTheme(themeMode = ThemeMode.LIGHT) {
                         BibleEditorApp(
-                            empty, File(empty, "data"), onClose = {}, io = Dispatchers.Unconfined,
+                            empty,
+                            File(empty, "data"),
+                            onClose = {},
+                            io = Dispatchers.Unconfined,
                             clock = {
                                 reads++
                             0L

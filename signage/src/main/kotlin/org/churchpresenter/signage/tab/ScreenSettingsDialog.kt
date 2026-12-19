@@ -161,7 +161,11 @@ internal fun ScreenSettingsDialog(
                 onClick = {
                     onSave(
                         ScreenSettingsEdit(
-                            newName.trim(), mounted, touch.pinChange, touch.gesture, touch.playlistId,
+                            newName.trim(),
+                            mounted,
+                            touch.pinChange,
+                            touch.gesture,
+                            touch.playlistId,
                         ),
                     )
                     onDismiss()

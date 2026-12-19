@@ -88,7 +88,10 @@ class RemoteEventLabelTest {
     fun `a single verse is labelled by its reference`() {
         val (title, detail) = remoteEventLabel(
             ScheduleItem.BibleVerseItem(
-                id = "1", bookName = "John", chapter = 3, verseNumber = 16,
+                id = "1",
+                bookName = "John",
+                chapter = 3,
+                verseNumber = 16,
                 verseText = "For God so loved the world.",
             ),
         )
@@ -101,8 +104,12 @@ class RemoteEventLabelTest {
     fun `a verse range is labelled by the range rather than the first verse`() {
         val (title, _) = remoteEventLabel(
             ScheduleItem.BibleVerseItem(
-                id = "1", bookName = "John", chapter = 3, verseNumber = 16,
-                verseText = "…", verseRange = "16-18",
+                id = "1",
+                bookName = "John",
+                chapter = 3,
+                verseNumber = 16,
+                verseText = "…",
+                verseRange = "16-18",
             ),
         )
 
@@ -114,7 +121,10 @@ class RemoteEventLabelTest {
     fun `a long verse preview is truncated`() {
         val (_, detail) = remoteEventLabel(
             ScheduleItem.BibleVerseItem(
-                id = "1", bookName = "Psalm", chapter = 119, verseNumber = 1,
+                id = "1",
+                bookName = "Psalm",
+                chapter = 119,
+                verseNumber = 1,
                 verseText = "x".repeat(500),
             ),
         )

@@ -146,8 +146,13 @@ class SongsFolderPromptDialogTest {
                     host = hostFor(opened),
                 )
                 EditSongDialog(
-                    isVisible = false, song = aSong, backgroundButton = testBackgroundButton,
-                    theme = ThemeMode.LIGHT, onDismiss = {}, onSave = { _, _ -> }, host = hostFor(opened),
+                    isVisible = false,
+                    song = aSong,
+                    backgroundButton = testBackgroundButton,
+                    theme = ThemeMode.LIGHT,
+                    onDismiss = {},
+                    onSave = { _, _ -> },
+                    host = hostFor(opened),
                 )
             }
         }

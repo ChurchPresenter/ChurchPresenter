@@ -191,7 +191,13 @@ private fun spsLineFor(existingLine: String, song: SongItem): String {
     val categoryId = parts.getOrElse(2) { "" }
     val lyricsText = spsLyricsText(song.lyrics)
     return listOf(
-        song.number, song.title, categoryId, song.tune, song.author, song.composer, lyricsText,
+        song.number,
+        song.title,
+        categoryId,
+        song.tune,
+        song.author,
+        song.composer,
+        lyricsText,
     ).joinToString(SPS_FIELD_SEPARATOR)
 }
 

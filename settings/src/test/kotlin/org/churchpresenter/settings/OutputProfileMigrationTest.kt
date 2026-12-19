@@ -292,7 +292,8 @@ class OutputProfileMigrationTest {
         val proj = decode(raw).projectionSettings
 
         assertEquals(
-            listOf("profile2", "profile1", "profile1"), proj.screenAssignments.map { it.activeProfileId },
+            listOf("profile2", "profile1", "profile1"),
+            proj.screenAssignments.map { it.activeProfileId },
             "a valid reference is left alone; a null one follows the first profile",
         )
         assertEquals(listOf("profile1"), proj.browserSourceOutputs.map { it.activeProfileId })

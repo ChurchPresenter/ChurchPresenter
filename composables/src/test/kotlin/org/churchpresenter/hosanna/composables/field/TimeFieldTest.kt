@@ -39,11 +39,17 @@ class TimeFieldTest {
         setContent {
             HosannaSurface {
                 TimeField(
-                    minutes, {
+                    minutes,
+                    {
                         minutes = it
                     onChange(it)
-                    }, "From", labels, actions,
-                    use24Hour = use24Hour, enabled = enabled, currentMinutes = { 615 },
+                    },
+                    "From",
+                    labels,
+                    actions,
+                    use24Hour = use24Hour,
+                    enabled = enabled,
+                    currentMinutes = { 615 },
                 )
             }
         }

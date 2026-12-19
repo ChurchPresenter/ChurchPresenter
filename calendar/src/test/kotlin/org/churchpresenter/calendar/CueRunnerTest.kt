@@ -19,7 +19,11 @@ class CueRunnerTest {
         LocalDateTime.of(today, LocalTime.of(hour, minute, second))
 
     private fun song(id: String) = ScheduleItem.SongItem(
-        id = id, songNumber = 1, title = "Song $id", songbook = "", songId = "",
+        id = id,
+        songNumber = 1,
+        title = "Song $id",
+        songbook = "",
+        songId = "",
     )
 
     /** What the engine did, in order: `project:<id>` and `blank`. */
@@ -49,7 +53,9 @@ class CueRunnerTest {
     )
 
     private fun cue(id: String, minute: Int) = ScheduleItem.CueItem(
-        id = id, action = CueAction.BLANK, absoluteTime = "10:%02d".format(minute),
+        id = id,
+        action = CueAction.BLANK,
+        absoluteTime = "10:%02d".format(minute),
     )
 
     @Test

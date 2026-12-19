@@ -137,7 +137,10 @@ class PreflightAndMeasuredTest {
         val found = File(pics, "found.mp3").apply { writeText("x") }
         try {
             val row = ScheduleItem.PictureItem(
-                "p", pics.absolutePath, pics.name, 1,
+                "p",
+                pics.absolutePath,
+                pics.name,
+                1,
                 soundtrack = PictureSoundtrack(tracks = listOf("/gone/song.mp3")),
             )
             withCalendar(
@@ -162,7 +165,10 @@ class PreflightAndMeasuredTest {
         val pics = Files.createTempDirectory("preflight-pics").toFile()
         try {
             val row = ScheduleItem.PictureItem(
-                "p", pics.absolutePath, pics.name, 1,
+                "p",
+                pics.absolutePath,
+                pics.name,
+                1,
                 soundtrack = PictureSoundtrack(tracks = listOf("/gone/song.mp3")),
             )
             withCalendar(
@@ -221,7 +227,10 @@ class PreflightAndMeasuredTest {
                     items = listOf(
                         clip("m", "/gone/a.mp4"),
                         ScheduleItem.CueItem(
-                            "c", CueAction.PROJECT, label = "Play", payload = clip("p", "/gone/b.mp4"),
+                            "c",
+                            CueAction.PROJECT,
+                            label = "Play",
+                            payload = clip("p", "/gone/b.mp4"),
                         ),
                     ),
                     planned = emptyMap(),
@@ -311,8 +320,13 @@ class PreflightAndMeasuredTest {
         }
         waitForIdle()
         listOf(
-            "File not found", "Folder not found", "Audio file not found", "Not in the song library",
-            "Book not in", "Chapter not in", "Verse not in",
+            "File not found",
+            "Folder not found",
+            "Audio file not found",
+            "Not in the song library",
+            "Book not in",
+            "Chapter not in",
+            "Verse not in",
         ).forEach {
             val marked = onAllNodesWithContentDescription(it, substring = true).fetchSemanticsNodes()
             assertTrue(marked.isNotEmpty(), it)

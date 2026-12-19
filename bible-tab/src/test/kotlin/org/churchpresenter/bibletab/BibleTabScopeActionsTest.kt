@@ -134,8 +134,13 @@ class BibleTabScopeActionsTest {
                     live = BibleLiveNavState(),
                     ui = BibleTabUiState(),
                     widths = BibleColumnWidths(
-                        mutableStateOf(100f), mutableStateOf(100f), mutableStateOf(100f), mutableStateOf(100f),
-                        Density(1f), true, mutableStateOf({}),
+                        mutableStateOf(100f),
+                        mutableStateOf(100f),
+                        mutableStateOf(100f),
+                        mutableStateOf(100f),
+                        Density(1f),
+                        true,
+                        mutableStateOf({}),
                     ),
                     displayedVersesState = mutableStateOf(emptyList()),
                     currentIsPresentingState = mutableStateOf(false),
@@ -494,7 +499,8 @@ class BibleTabScopeActionsTest {
     fun `in split mode a split live verse steps to its other half first`() = runComposeUiTest {
         vm.dispose()
         SpbFixture.spbFile(
-            dir, name = "test.spb",
+            dir,
+            name = "test.spb",
             content = SpbFixture.buildContent(
                 title = "Long",
                 books = listOf(SpbFixture.Book(1, "Genesis", 1)),

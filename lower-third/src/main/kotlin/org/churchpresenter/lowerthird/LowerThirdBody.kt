@@ -320,7 +320,9 @@ private fun LowerThirdTabScope.LowerThirdPreviewCard(previewOutput: PreviewOutpu
                         progress = { animatedProgress.value },
                         fontManager = LottieFonts,
                     ),
-                        contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize(),
+                        contentDescription = null,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize(),
                     )
                 } else if (selectedFile != null && isCompositionLoading) {
                     ProgressSpinner(size = ProgressSpinnerSize.Regular)

@@ -24,8 +24,13 @@ class ResolverRowsTest {
     private fun service(vararg rows: RemoteRow, seriesId: String = "", timing: Map<String, RowTiming> = emptyMap()) =
         resolver.resolve(
             RemoteService(
-                id = "svc", date = "2026-09-27", startTime = "10:00", name = "Sunday",
-                rows = rows.toList(), seriesId = seriesId, timing = timing,
+                id = "svc",
+                date = "2026-09-27",
+                startTime = "10:00",
+                name = "Sunday",
+                rows = rows.toList(),
+                seriesId = seriesId,
+                timing = timing,
             ),
             local = null,
         )!!

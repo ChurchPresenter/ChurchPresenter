@@ -27,7 +27,9 @@ class VolumeControlScreenshotTest {
         ) {
             listOf(100.0, 35.0, 0.0).forEach { level ->
                 VolumeControl(
-                    level, {}, labels,
+                    level,
+                    {},
+                    labels,
                     interactionSource = remember { frozenSource(slider) },
                     muteInteractionSource = remember { frozenSource(mute) },
                     enabled = enabled,

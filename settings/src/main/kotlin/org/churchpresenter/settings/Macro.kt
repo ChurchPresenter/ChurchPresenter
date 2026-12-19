@@ -37,7 +37,14 @@ data class Macro(
 
 /** The colors a macro is offered first, and the one its place in the list gives it when it has none. */
 val MACRO_COLORS: List<String> = listOf(
-    "#5B8DEF", "#A77BF3", "#2FB59D", "#3FA679", "#E2A53B", "#D96A8A", "#47B3C9", "#EF5350",
+    "#5B8DEF",
+    "#A77BF3",
+    "#2FB59D",
+    "#3FA679",
+    "#E2A53B",
+    "#D96A8A",
+    "#47B3C9",
+    "#EF5350",
 )
 
 /** This macro's color, `#RRGGBB`: its own, or the one its place [index] in the list gives it. */

@@ -113,7 +113,8 @@ class DuplicateFinderTest {
         file.writeText(
             MarkdownToSongConverter.buildSongContent(
                 ParsedSong(
-                    title = "Amazing Grace", author = "Newton",
+                    title = "Amazing Grace",
+                    author = "Newton",
                     sections = listOf(SongSection("Verse 1", listOf("Amazing grace how sweet"))),
                 ),
             ),

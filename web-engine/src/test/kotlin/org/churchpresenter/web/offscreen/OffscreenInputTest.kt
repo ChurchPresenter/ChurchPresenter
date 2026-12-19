@@ -23,7 +23,12 @@ class OffscreenInputTest {
 
     private fun key(id: Int, code: Int, char: Char, mods: Int = 0, location: Int = KeyEvent.KEY_LOCATION_STANDARD) =
         KeyEvent(
-            source, id, 0, mods, if (id == KeyEvent.KEY_TYPED) KeyEvent.VK_UNDEFINED else code, char,
+            source,
+            id,
+            0,
+            mods,
+            if (id == KeyEvent.KEY_TYPED) KeyEvent.VK_UNDEFINED else code,
+            char,
             if (id == KeyEvent.KEY_TYPED) KeyEvent.KEY_LOCATION_UNKNOWN else location,
         )
 

@@ -128,7 +128,10 @@ internal fun CompanionServer.browserSourceOverlayPageHtml(
     output: ScreenAssignment,
     bgOverride: String? = null,
 ): String = browserSourceOverlayPage(
-    index, output, _apiKey.value, bgOverride,
+    index,
+    output,
+    _apiKey.value,
+    bgOverride,
 )
 
 /**

@@ -144,8 +144,10 @@ class KeyboardShortcutsSearchTest {
         search("arrow")
 
         listOf(
-            ShortcutAction.BIBLE_PREVIOUS_CHAPTER, ShortcutAction.BIBLE_NEXT_CHAPTER,
-            ShortcutAction.BIBLE_PREVIOUS_VERSE, ShortcutAction.BIBLE_NEXT_VERSE,
+            ShortcutAction.BIBLE_PREVIOUS_CHAPTER,
+            ShortcutAction.BIBLE_NEXT_CHAPTER,
+            ShortcutAction.BIBLE_PREVIOUS_VERSE,
+            ShortcutAction.BIBLE_NEXT_VERSE,
         ).forEach { assertTrue(rowExists(it), "$it is bound to an arrow and should match") }
         assertTrue(!rowExists(ShortcutAction.MEDIA_MUTE))
     }

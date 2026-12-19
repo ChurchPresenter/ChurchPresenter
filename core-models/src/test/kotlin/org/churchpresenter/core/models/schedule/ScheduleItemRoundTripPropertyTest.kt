@@ -38,7 +38,11 @@ class ScheduleItemRoundTripPropertyTest {
         },
         Arb.bind(text, text, count, count, text) { id, book, chapter, verse, body ->
             ScheduleItem.BibleVerseItem(
-                id = id, bookName = book, chapter = chapter, verseNumber = verse, verseText = body,
+                id = id,
+                bookName = book,
+                chapter = chapter,
+                verseNumber = verse,
+                verseText = body,
             )
         },
         Arb.bind(text, text, text, text) { id, label, fg, bg ->
@@ -49,7 +53,11 @@ class ScheduleItemRoundTripPropertyTest {
         },
         Arb.bind(text, text, text, count, text) { id, path, name, slides, type ->
             ScheduleItem.PresentationItem(
-                id = id, filePath = path, fileName = name, slideCount = slides, fileType = type,
+                id = id,
+                filePath = path,
+                fileName = name,
+                slideCount = slides,
+                fileType = type,
             )
         },
         Arb.bind(text, text, text, text) { id, url, title, type ->
@@ -57,7 +65,11 @@ class ScheduleItemRoundTripPropertyTest {
         },
         Arb.bind(text, text, text, Arb.boolean(), Arb.long(0L..60_000L)) { id, preset, label, pause, pauseMs ->
             ScheduleItem.LowerThirdItem(
-                id = id, presetId = preset, presetLabel = label, pauseAtFrame = pause, pauseDurationMs = pauseMs,
+                id = id,
+                presetId = preset,
+                presetLabel = label,
+                pauseAtFrame = pause,
+                pauseDurationMs = pauseMs,
             )
         },
     )

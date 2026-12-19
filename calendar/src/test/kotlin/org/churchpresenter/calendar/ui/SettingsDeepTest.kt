@@ -193,7 +193,10 @@ class SettingsDeepTest {
     @Test
     fun `a saved template is listed with what it holds, and can be deleted`() {
         val template = SavedTemplate(
-            id = "t1", name = "Sunday Morning", startTime = "10:00", kind = ServiceKind.SUNDAY.id,
+            id = "t1",
+            name = "Sunday Morning",
+            startTime = "10:00",
+            kind = ServiceKind.SUNDAY.id,
             items = listOf(song("a", "Amazing Grace"), heading("h", "Worship")),
         )
         withCalendar(documentWith(service()).copy(templates = listOf(template))) { folder ->

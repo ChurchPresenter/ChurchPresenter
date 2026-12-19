@@ -41,8 +41,13 @@ class RangeSliderTest {
         setContent {
             HosannaSurface {
                 RangeSlider(
-                    range.first, range.second, { a, b -> range = a to b }, "Trim start", "Trim end",
-                    Modifier.width(width), onRangeChangeFinished = { finished++ },
+                    range.first,
+                    range.second,
+                    { a, b -> range = a to b },
+                    "Trim start",
+                    "Trim end",
+                    Modifier.width(width),
+                    onRangeChangeFinished = { finished++ },
                 )
             }
         }
@@ -74,7 +79,12 @@ class RangeSliderTest {
         setContent {
             HosannaSurface {
                 RangeSlider(
-                    range.first, range.second, { a, b -> range = a to b }, "Start", "End", Modifier.width(width),
+                    range.first,
+                    range.second,
+                    { a, b -> range = a to b },
+                    "Start",
+                    "End",
+                    Modifier.width(width),
                     valueText = "${range.first.toInt()}–${range.second.toInt()}",
                 )
             }

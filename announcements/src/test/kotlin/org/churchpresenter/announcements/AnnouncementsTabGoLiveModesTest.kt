@@ -27,7 +27,10 @@ class AnnouncementsTabGoLiveModesTest {
     fun `going live in Specific Time starts it for its target and puts the time on screen`() =
         announcementsTab(
             initial = AnnouncementsSettings(
-                timerMode = Constants.TIMER_MODE_CLOCK, targetHour = 9, targetMinute = 30, targetSecond = 15,
+                timerMode = Constants.TIMER_MODE_CLOCK,
+                targetHour = 9,
+                targetMinute = 30,
+                targetSecond = 15,
             ),
         ) { presenter, _ ->
             timerButton(AnnouncementLabel.GO_LIVE).performClick()
@@ -42,7 +45,8 @@ class AnnouncementsTabGoLiveModesTest {
     fun `going live on the Clock starts it in its chosen format`() =
         announcementsTab(
             initial = AnnouncementsSettings(
-                timerMode = Constants.TIMER_MODE_CLOCK_DISPLAY, liveClockFormat = "HH:mm",
+                timerMode = Constants.TIMER_MODE_CLOCK_DISPLAY,
+                liveClockFormat = "HH:mm",
             ),
         ) { presenter, _ ->
             timerButton(AnnouncementLabel.GO_LIVE).performClick()
@@ -102,7 +106,8 @@ class AnnouncementsTabGoLiveModesTest {
     fun `starting the Clock previews it in its format without going live`() =
         announcementsTab(
             initial = AnnouncementsSettings(
-                timerMode = Constants.TIMER_MODE_CLOCK_DISPLAY, liveClockFormat = "HH:mm:ss",
+                timerMode = Constants.TIMER_MODE_CLOCK_DISPLAY,
+                liveClockFormat = "HH:mm:ss",
             ),
         ) { presenter, _ ->
             annButton(AnnouncementLabel.START).performClick()

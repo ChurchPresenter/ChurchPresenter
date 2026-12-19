@@ -350,7 +350,11 @@ private fun label(id: String, text: String, color: String) =
     ScheduleItem.LabelItem(id = id, text = text, textColor = "#FFFFFF", backgroundColor = color)
 
 private fun song(number: Int, title: String) = ScheduleItem.SongItem(
-    id = "song-$number", songNumber = number, title = title, songbook = "Hymnal", songId = "Hymnal::$number",
+    id = "song-$number",
+    songNumber = number,
+    title = title,
+    songbook = "Hymnal",
+    songId = "Hymnal::$number",
 )
 
 /** The phone's Sunday Morning, as the church computer holds it once synced. */

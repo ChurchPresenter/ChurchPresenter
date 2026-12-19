@@ -113,7 +113,11 @@ fun RichTooltip(
         if (shown.currentState || shown.targetState) {
             RichTooltipPopup(shown) {
                 RichTooltipCard(
-                    title, body, actionText, onAction, actionInteractionSource,
+                    title,
+                    body,
+                    actionText,
+                    onAction,
+                    actionInteractionSource,
                     Modifier.pointerInput(Unit) {
                         awaitPointerEventScope {
                             while (true) {

@@ -61,7 +61,8 @@ class RegistryStyleSmokeTest {
         for (entry in registry) {
             val label = StyleCatalog.labelFor(entry.id)
             assertEquals(
-                Strings.styleLabel(entry.id), label,
+                Strings.styleLabel(entry.id),
+                label,
                 "style ${entry.id} must use its style_<id> bundle key, not the fallback format",
             )
             assertTrue(label.contains(entry.id), "label '$label' should carry the style number")

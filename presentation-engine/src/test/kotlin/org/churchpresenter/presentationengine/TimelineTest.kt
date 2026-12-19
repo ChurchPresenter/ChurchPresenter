@@ -139,7 +139,9 @@ class TimelineTest {
             ),
         )
         val evaluator = TimelineEvaluator(
-            timeline, 720.0, 405.0,
+            timeline,
+            720.0,
+            405.0,
             layerBounds = mapOf("L" to RectPt(100.0, 100.0, 200.0, 50.0)),
             initiallyHiddenLayerIds = setOf("L"),
         )

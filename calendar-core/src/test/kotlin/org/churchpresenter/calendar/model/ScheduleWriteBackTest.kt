@@ -13,7 +13,11 @@ import kotlin.test.assertTrue
 class ScheduleWriteBackTest {
 
     private fun song(id: String) = ScheduleItem.SongItem(
-        id = id, songNumber = 1, title = "Song $id", songbook = "", songId = "",
+        id = id,
+        songNumber = 1,
+        title = "Song $id",
+        songbook = "",
+        songId = "",
     )
 
     private fun offScreen(id: String) = ScheduleItem.MinistryItem(id = id, title = "Prayer $id")

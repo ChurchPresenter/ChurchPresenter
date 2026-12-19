@@ -78,7 +78,8 @@ internal fun ChapterView(state: BibleEditorState, rows: List<ChapterRow>, now: L
             item(key = "hint") {
                 Text(
                     stringResource(Res.string.bible_editor_double_click_hint),
-                    Modifier.padding(start = 50.dp, top = 22.dp), fontSize = AppTheme.typography.caption.fontSize,
+                    Modifier.padding(start = 50.dp, top = 22.dp),
+                    fontSize = AppTheme.typography.caption.fontSize,
                         color = editorColors().faint,
                 )
             }
@@ -98,14 +99,18 @@ private fun ChapterTitle(state: BibleEditorState, rows: List<ChapterRow>) {
     Column(Modifier.padding(start = 50.dp, bottom = 16.dp)) {
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             Text(
-                "$book ${state.chapter}", color = colors.ink, fontFamily = ScriptureFamily,
+                "$book ${state.chapter}",
+                color = colors.ink,
+                fontFamily = ScriptureFamily,
                     fontSize = AppTheme.typography.display.fontSize,
                 fontWeight = FontWeight.SemiBold,
             )
             Text(
                 "${state.selected?.abbreviation.orEmpty()} · " +
                     stringResource(Res.string.bible_editor_verses_present, present, verseRows),
-                Modifier.padding(bottom = 6.dp), fontSize = AppTheme.typography.caption.fontSize, color = colors.dim,
+                Modifier.padding(bottom = 6.dp),
+                fontSize = AppTheme.typography.caption.fontSize,
+                color = colors.dim,
             )
         }
         Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -114,23 +119,33 @@ private fun ChapterTitle(state: BibleEditorState, rows: List<ChapterRow>) {
             when {
                 gaps > 0 -> StatusChip(
                     countString(gaps, Res.string.bible_editor_missing_one, Res.string.bible_editor_missing_other),
-                    colors.warnBg, colors.warn, dot = true,
+                    colors.warnBg,
+                    colors.warn,
+                    dot = true,
                 )
                 matched == null -> StatusChip(
-                    stringResource(Res.string.bible_editor_checking), colors.accentBg, colors.accent, dot = true,
+                    stringResource(Res.string.bible_editor_checking),
+                    colors.accentBg,
+                    colors.accent,
+                    dot = true,
                 )
                 else -> StatusChip(
                     stringResource(Res.string.bible_editor_matches, numberingName(matched)),
-                    colors.goodBg, colors.good, dot = true,
+                    colors.goodBg,
+                    colors.good,
+                    dot = true,
                 )
             }
             if (here > 0) {
                 StatusChip(
                     countString(
-                        here, Res.string.bible_editor_chapter_changes_one,
+                        here,
+                        Res.string.bible_editor_chapter_changes_one,
                         Res.string.bible_editor_chapter_changes_other,
                     ),
-                    colors.accentBg, colors.accent, dot = false,
+                    colors.accentBg,
+                    colors.accent,
+                    dot = false,
                 )
             }
         }
@@ -168,12 +183,18 @@ private fun CareNote(onHide: () -> Unit) {
                 append("\n\n")
                 append(stringResource(Res.string.bible_editor_numbering_caution))
             },
-            Modifier.weight(1f), fontSize = AppTheme.typography.caption.fontSize, lineHeight = 19.sp,
+            Modifier.weight(1f),
+            fontSize = AppTheme.typography.caption.fontSize,
+            lineHeight = 19.sp,
                 color = colors.dim,
         )
         EditorIconButton(
-            painterResource(IconRes.drawable.ic_close), stringResource(Res.string.bible_editor_hide_note), onHide,
-            tint = colors.faint, size = 24.dp, iconSize = 10.dp,
+            painterResource(IconRes.drawable.ic_close),
+            stringResource(Res.string.bible_editor_hide_note),
+            onHide,
+            tint = colors.faint,
+            size = 24.dp,
+            iconSize = 10.dp,
         )
     }
 }
@@ -197,7 +218,9 @@ private fun ChapterRowView(state: BibleEditorState, row: ChapterRow, now: Long) 
 internal fun VerseNumber(number: Int, color: Color, top: Int = 4) {
     Box(Modifier.width(44.dp).padding(top = top.dp, end = 12.dp), contentAlignment = Alignment.TopEnd) {
         Text(
-            number.toString(), color = color, fontSize = AppTheme.typography.caption.fontSize,
+            number.toString(),
+            color = color,
+            fontSize = AppTheme.typography.caption.fontSize,
             fontWeight = FontWeight.Bold,
         )
     }

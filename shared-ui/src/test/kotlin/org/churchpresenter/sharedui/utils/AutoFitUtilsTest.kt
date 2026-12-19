@@ -135,7 +135,11 @@ class AutoFitUtilsTest {
     fun `more lines of text yield a smaller font in the same box`() {
         val one = calculateAutoFitFontSize(measurer, "Amazing grace", style, 1600, 400)
         val many = calculateAutoFitFontSize(
-            measurer, List(6) { "Amazing grace" }.joinToString("\n"), style, 1600, 400,
+            measurer,
+            List(6) { "Amazing grace" }.joinToString("\n"),
+            style,
+            1600,
+            400,
         )
         assertTrue(many < one, "6 lines gave $many, not smaller than 1 line's $one")
     }
@@ -224,7 +228,12 @@ class AutoFitUtilsTest {
         val sections = listOf(section("Amazing grace"), section("How sweet the sound"))
         val without = calculateAutoFitForAllSections(measurer, sections, style, 1600, 120)
         val with = calculateAutoFitForAllSections(
-            measurer, sections, style, 1600, 120, includeEndIndicator = true,
+            measurer,
+            sections,
+            style,
+            1600,
+            120,
+            includeEndIndicator = true,
         )
         assertTrue(with <= without, "indicator made the font larger ($with vs $without)")
     }

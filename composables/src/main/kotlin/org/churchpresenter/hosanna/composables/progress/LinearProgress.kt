@@ -86,7 +86,8 @@ fun LinearProgress(
                 ProgressStatusText(status, trailing, colors)
                 if (status == ProgressStatus.Failed && retryText != null) {
                     StandardButton(
-                        retryText, onRetry,
+                        retryText,
+                        onRetry,
                         interactionSource = retryInteractionSource,
                         hierarchy = ButtonHierarchy.Tertiary,
                     )

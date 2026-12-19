@@ -51,10 +51,16 @@ class SharedRecomposeTest {
                         onClick = {
                             lives++
                         gen
-                        }, tooltipText = "Go Live", enabled = f.enabled, dimmed = f.on,
+                        },
+                        tooltipText = "Go Live",
+                        enabled = f.enabled,
+                        dimmed = f.on,
                     )
                     AddToScheduleButton(
-                        onClick = { gen }, tooltipText = "Add", enabled = f.enabled, modifier = Modifier,
+                        onClick = { gen },
+                        tooltipText = "Add",
+                        enabled = f.enabled,
+                        modifier = Modifier,
                     )
                     SavePresetButton(onClick = { gen }, tooltipText = "Save", enabled = f.enabled, modifier = Modifier)
                 }
@@ -82,19 +88,28 @@ class SharedRecomposeTest {
                 val gen = f.generation
                 Column {
                     LabeledCheckbox(
-                        checked = f.on, onCheckedChange = {
+                        checked = f.on,
+                        onCheckedChange = {
                             f.on = it
                         gen
-                        }, label = "Box",
-                        enabled = f.enabled, supporting = if (f.atEnd) "help" else null,
+                        },
+                        label = "Box",
+                        enabled = f.enabled,
+                        supporting = if (f.atEnd) "help" else null,
                     )
                     LabeledRadioButton(
-                        selected = f.on, onClick = { gen }, label = "Radio",
-                        enabled = f.enabled, supporting = if (f.atEnd) "help" else null,
+                        selected = f.on,
+                        onClick = { gen },
+                        label = "Radio",
+                        enabled = f.enabled,
+                        supporting = if (f.atEnd) "help" else null,
                     )
                     LabeledSwitch(
-                        checked = f.on, onCheckedChange = { gen }, label = "Switch",
-                        enabled = f.enabled, supporting = if (f.atEnd) "help" else null,
+                        checked = f.on,
+                        onCheckedChange = { gen },
+                        label = "Switch",
+                        enabled = f.enabled,
+                        supporting = if (f.atEnd) "help" else null,
                     )
                 }
             }
@@ -143,7 +158,10 @@ class SharedRecomposeTest {
                 val gen = f.generation
                 Column {
                     SettingsSection(
-                        title = "Section $gen", collapsible = f.atEnd, expanded = f.on, onExpandedChange = { gen },
+                        title = "Section $gen",
+                        collapsible = f.atEnd,
+                        expanded = f.on,
+                        onExpandedChange = { gen },
                     ) { DropdownSettingsField("One", listOf("One", "Two"), { gen }, label = if (f.on) "L" else "") }
                     SettingRow("Row", width = if (f.on) 100.dp else 120.dp) { ColorPickerField("#FF0000", { gen }) }
                     SettingSwitchRow("Switch", f.on, { gen })

@@ -191,7 +191,10 @@ fun ScheduleTab(
         ScheduleRowList(
             viewModel = viewModel,
             look = rememberRowLook(
-                viewModel, density, legacyRowActions, showThumbnails,
+                viewModel,
+                density,
+                legacyRowActions,
+                showThumbnails,
                 liveMark = if (highlightLive) liveMark(scheduleItems, viewModel.liveRowId, isOnAir) else null,
             ),
             onRowClick = { item ->

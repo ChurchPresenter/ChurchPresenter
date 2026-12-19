@@ -34,8 +34,10 @@ class RichTooltipTest {
             HosannaSurface {
                 Box(Modifier.padding(start = 160.dp)) {
                     RichTooltip(
-                        "Companion port", "Companion connects here.",
-                        actionText = action, onAction = { actions++ },
+                        "Companion port",
+                        "Companion connects here.",
+                        actionText = action,
+                        onAction = { actions++ },
                     ) {
                         IconButton(testIcon(), "Help", {})
                     }

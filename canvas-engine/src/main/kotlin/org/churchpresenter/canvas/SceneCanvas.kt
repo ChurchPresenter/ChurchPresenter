@@ -151,7 +151,9 @@ fun SceneCanvas(
                                         val shape = drawnShape(
                                             tool = activeTool,
                                             stroke = ShapeStroke(
-                                                drawingStrokeColor, drawingFillColor, drawingStrokeWidth,
+                                                drawingStrokeColor,
+                                                drawingFillColor,
+                                                drawingStrokeWidth,
                                             ),
                                             start = drawStartNorm,
                                             end = drawCurrentNorm,
@@ -172,22 +174,13 @@ fun SceneCanvas(
             val fontScale =
                 if (drawn.canvasWidth > 0 && cw > 0) (cw / density.density) / drawn.canvasWidth.toFloat() else 1f
 
-            // Render sources in order (first = back, last = front)
-            drawn.sources.forEach { source ->
-                if (!source.visible) return@forEach
-                SceneSourceLayer(
-                    source = source,
-                    canvasPx = Size(cw, ch),
-                    fontScale = fontScale,
-                    isSelected = isInteractive && source.id == selectedSourceId,
-                    isInteractive = isInteractive,
-                    activeTool = activeTool,
-                    onSourceSelected = onSourceSelected,
-                )
-            }
+            SceneLayers(drawn, Size(cw, ch), fontScale, selectedSourceId, isInteractive, activeTool, onSourceSelected)
             // The selected layer's grip goes above them all, so a covered layer can still be moved.
             SelectedSourceGrip(
-                drawn.sources, selectedSourceId.takeIf { isInteractive }, Size(cw, ch), activeTool,
+                drawn.sources,
+                selectedSourceId.takeIf { isInteractive },
+                Size(cw, ch),
+                activeTool,
                 onTransformChanged,
             ) { activeSnapLines = it }
 
@@ -231,7 +224,8 @@ internal fun drawnShape(
                 val maxX = maxOf(start.x, end.x)
                 val maxY = maxOf(start.y, end.y)
                 SourceTransform(
-                    x = minX, y = minY,
+                    x = minX,
+                    y = minY,
                     width = (maxX - minX).coerceAtLeast(MIN_SHAPE_EXTENT),
                     height = (maxY - minY).coerceAtLeast(MIN_SHAPE_EXTENT),
                 )
@@ -242,7 +236,8 @@ internal fun drawnShape(
                 val maxX = freehand.maxOf { it.x }
                 val maxY = freehand.maxOf { it.y }
                 SourceTransform(
-                    x = minX, y = minY,
+                    x = minX,
+                    y = minY,
                     width = (maxX - minX).coerceAtLeast(MIN_SHAPE_EXTENT),
                     height = (maxY - minY).coerceAtLeast(MIN_SHAPE_EXTENT),
                 )
@@ -664,3 +659,28 @@ internal fun RotateHandle(
 private fun solidHex(hex: String): String = "#%06X".format(parseHexColor(hex).toArgb() and RGB_MASK)
 
 private const val RGB_MASK = 0xFFFFFF
+
+/** Every visible source, in order: first at the back, last at the front. */
+@Composable
+private fun SceneLayers(
+    drawn: Scene,
+    canvasPx: Size,
+    fontScale: Float,
+    selectedSourceId: String?,
+    isInteractive: Boolean,
+    activeTool: String,
+    onSourceSelected: (String?) -> Unit,
+) {
+    drawn.sources.forEach { source ->
+        if (!source.visible) return@forEach
+        SceneSourceLayer(
+            source = source,
+            canvasPx = canvasPx,
+            fontScale = fontScale,
+            isSelected = isInteractive && source.id == selectedSourceId,
+            isInteractive = isInteractive,
+            activeTool = activeTool,
+            onSourceSelected = onSourceSelected,
+        )
+    }
+}

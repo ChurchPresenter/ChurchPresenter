@@ -171,7 +171,8 @@ private fun DrawScope.drawLayer(frame: PresentationFrame, layer: PlacedLayer, al
         // Transforms compose about the layer's center (in its translated position).
         rotate(state.rotationDeg.toFloat(), pivot = Offset(bitmapW / 2f, bitmapH / 2f)) {
             scale(
-                state.scaleX.toFloat(), state.scaleY.toFloat(),
+                state.scaleX.toFloat(),
+                state.scaleY.toFloat(),
                 pivot = Offset(bitmapW / 2f, bitmapH / 2f),
             ) {
                 val clip = state.clip

@@ -81,7 +81,10 @@ class RunLoopsTest {
         val outputs = Outputs()
         val cue = ScheduleItem.CueItem(id = "c", action = CueAction.BLANK, absoluteTime = "10:00")
         val runner = CueRunner(
-            items = { listOf(song("a"), cue) }, armed = { true }, host = outputs.host(), now = { at(10, 0, 20) },
+            items = { listOf(song("a"), cue) },
+            armed = { true },
+            host = outputs.host(),
+            now = { at(10, 0, 20) },
         )
 
         runner.tick()
@@ -167,7 +170,11 @@ class RunLoopsTest {
 
     private fun planned(id: String = "s", start: String = "10:00", rows: List<ScheduleItem> = listOf(song("$id-1"))) =
         PlannedService(
-            id = id, date = today.toString(), name = "Service", startTime = start, items = rows,
+            id = id,
+            date = today.toString(),
+            name = "Service",
+            startTime = start,
+            items = rows,
             plannedSeconds = rows.associate { it.id to 600 },
         )
 
@@ -180,7 +187,9 @@ class RunLoopsTest {
     fun `the loader waits for the schedule to be ready, then loads and keeps checking`() = runTest {
         val outputs = Outputs()
         val loader = ServiceAutoLoader(
-            document = { calendar(planned()) }, host = outputs.host(), now = { at(9, 57) },
+            document = { calendar(planned()) },
+            host = outputs.host(),
+            now = { at(9, 57) },
             // The loop runs on virtual time, so its passes must too.
             compute = UnconfinedTestDispatcher(testScheduler),
         )
@@ -226,7 +235,9 @@ class RunLoopsTest {
     fun `a service with no rows is never loaded`() = runTest {
         val outputs = Outputs()
         val loader = ServiceAutoLoader(
-            document = { calendar(planned(rows = emptyList())) }, host = outputs.host(), now = { at(9, 57) },
+            document = { calendar(planned(rows = emptyList())) },
+            host = outputs.host(),
+            now = { at(9, 57) },
         )
 
         loader.tick()

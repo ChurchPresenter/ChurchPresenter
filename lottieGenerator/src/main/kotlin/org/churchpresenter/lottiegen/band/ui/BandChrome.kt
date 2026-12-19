@@ -80,17 +80,25 @@ internal fun ThinSlider(
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
-                label, fontSize = AppTheme.typography.captionSmall.fontSize, color = Tokens.LabelText, maxLines = 1,
-                overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
+                label,
+                fontSize = AppTheme.typography.captionSmall.fontSize,
+                color = Tokens.LabelText,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
             )
             Text(
-                format(value), fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold,
+                format(value),
+                fontSize = AppTheme.typography.captionSmall.fontSize,
+                fontWeight = FontWeight.Bold,
                     color = Tokens.PrimaryText,
                 maxLines = 1,
             )
             if (unit.isNotEmpty()) {
                 Text(
-                    unit, fontSize = AppTheme.typography.micro.fontSize, color = Tokens.HintText,
+                    unit,
+                    fontSize = AppTheme.typography.micro.fontSize,
+                    color = Tokens.HintText,
                 maxLines = 1,
                 )
             }
@@ -124,8 +132,12 @@ internal fun InlineSlider(
     ) {
         if (swatch != null) Box(Modifier.size(13.dp).clip(AppTheme.shapes.tag).background(swatch))
         Text(
-            label, fontSize = AppTheme.typography.captionSmall.fontSize, color = Tokens.LabelText, maxLines = 1,
-            overflow = TextOverflow.Ellipsis, modifier = Modifier.width(labelWidth),
+            label,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
+            color = Tokens.LabelText,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.width(labelWidth),
         )
         LottieSlider(
             value = value,
@@ -135,13 +147,19 @@ internal fun InlineSlider(
             modifier = Modifier.weight(1f),
         )
         Text(
-            format(value), fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold,
+            format(value),
+            fontSize = AppTheme.typography.captionSmall.fontSize,
+            fontWeight = FontWeight.Bold,
                 color = Tokens.PrimaryText,
-            textAlign = TextAlign.End, maxLines = 1, modifier = Modifier.width(28.dp),
+            textAlign = TextAlign.End,
+            maxLines = 1,
+            modifier = Modifier.width(28.dp),
         )
         if (unit.isNotEmpty()) {
             Text(
-                unit, fontSize = AppTheme.typography.micro.fontSize, color = Tokens.HintText,
+                unit,
+                fontSize = AppTheme.typography.micro.fontSize,
+                color = Tokens.HintText,
             maxLines = 1,
             )
         }

@@ -74,7 +74,10 @@ class BibleTabFlagPillTooltipTest {
         BibleEngineSettings(enabled = true, helpDevMode = helpDev)
 
     private fun liveVerse() = SelectedVerse(
-        bookName = "John", chapter = 3, verseNumber = 16, verseText = "For God so loved the world",
+        bookName = "John",
+        chapter = 3,
+        verseNumber = 16,
+        verseText = "For God so loved the world",
     )
 
     private fun ComposeUiTest.countOf(text: String) =
@@ -101,7 +104,8 @@ class BibleTabFlagPillTooltipTest {
             hover(WRONG_LABEL)
 
             assertEquals(
-                before + 1, countOf(NEEDS_LIVE),
+                before + 1,
+                countOf(NEEDS_LIVE),
                 "grey has to mean 'not available right now', and the tooltip is what says so",
             )
         }
@@ -124,7 +128,8 @@ class BibleTabFlagPillTooltipTest {
 
             assertEquals(beforeHint + 1, countOf(WRONG_HINT), "now it describes what pressing it does")
             assertEquals(
-                beforeNeedsLive, countOf(NEEDS_LIVE),
+                beforeNeedsLive,
+                countOf(NEEDS_LIVE),
                 "and must not still be telling the operator it is unavailable",
             )
         }
@@ -148,7 +153,8 @@ class BibleTabFlagPillTooltipTest {
 
             assertEquals(beforeOwnHint + 1, countOf(MISSED_HINT), "it offers what it does")
             assertEquals(
-                beforeNeedsLive, countOf(NEEDS_LIVE),
+                beforeNeedsLive,
+                countOf(NEEDS_LIVE),
                 "and never borrows its neighbours' explanation for being unavailable",
             )
         }

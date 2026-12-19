@@ -61,13 +61,17 @@ class InstanceLinkRoleGatingTest {
     fun `backgrounds are mirrored only on an explicit opt-in`() {
         assertTrue(
             shouldMirrorRemoteBackgrounds(
-                InstanceLinkStatus.CONNECTED, InstanceLinkRole.CONTROLLED, mirrorBackgrounds = true,
+                InstanceLinkStatus.CONNECTED,
+                InstanceLinkRole.CONTROLLED,
+                mirrorBackgrounds = true,
             ),
         )
         // Off by default — backgrounds are usually venue-specific, so a follower keeps its own.
         assertFalse(
             shouldMirrorRemoteBackgrounds(
-                InstanceLinkStatus.CONNECTED, InstanceLinkRole.CONTROLLED, mirrorBackgrounds = false,
+                InstanceLinkStatus.CONNECTED,
+                InstanceLinkRole.CONTROLLED,
+                mirrorBackgrounds = false,
             ),
         )
     }

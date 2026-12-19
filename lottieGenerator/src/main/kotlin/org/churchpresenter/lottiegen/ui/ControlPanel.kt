@@ -178,7 +178,8 @@ fun ControlPanel(
             text = {
                 Column {
                     Text(
-                        Strings.batchImportHint, fontSize = AppTheme.typography.caption.fontSize,
+                        Strings.batchImportHint,
+                        fontSize = AppTheme.typography.caption.fontSize,
                         color = Tokens.LabelText,
                     )
                     Spacer(Modifier.height(8.dp))

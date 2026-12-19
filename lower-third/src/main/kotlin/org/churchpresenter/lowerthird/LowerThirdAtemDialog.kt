@@ -87,7 +87,9 @@ internal fun LowerThirdTabScope.LowerThirdAtemDialog() {
                                 add(
                                     stringResource(
                                         Res.string.atem_clip_capacity_info,
-                                        atemClipFramesNeeded, atemSlotCapacity, secs,
+                                        atemClipFramesNeeded,
+                                        atemSlotCapacity,
+                                        secs,
                                     ),
                                 )
                             }
@@ -103,7 +105,10 @@ internal fun LowerThirdTabScope.LowerThirdAtemDialog() {
                         Text(
                             stringResource(
                                 Res.string.atem_clip_too_long,
-                                atemClipFramesNeeded, atemSlot + 1, atemSlotCapacity, maxSecs,
+                                atemClipFramesNeeded,
+                                atemSlot + 1,
+                                atemSlotCapacity,
+                                maxSecs,
                             ),
                             style = AppTheme.typography.captionSmall,
                             color = AppTheme.colors.error,
@@ -173,7 +178,8 @@ private fun LowerThirdTabScope.AtemFrameWarnings() {
             Text(
                 stringResource(
                     Res.string.atem_aspect_mismatch,
-                    "$cw×$ch", "${s.renderWidth}×${s.renderHeight}",
+                    "$cw×$ch",
+                    "${s.renderWidth}×${s.renderHeight}",
                 ),
                 style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.warning,

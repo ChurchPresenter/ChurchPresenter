@@ -113,7 +113,10 @@ class ModelBasicsTest {
     @Test
     fun `a duration timer's length can be read and set`() {
         val timer = ScheduleItem.AnnouncementItem(
-            id = "t", text = "", isTimer = true, timerMode = TimerModes.DURATION,
+            id = "t",
+            text = "",
+            isTimer = true,
+            timerMode = TimerModes.DURATION,
             timerMinutes = 5,
         )
 
@@ -125,7 +128,10 @@ class ModelBasicsTest {
     @Test
     fun `a clock timer has no duration to report`() {
         val clock = ScheduleItem.AnnouncementItem(
-            id = "t", text = "", isTimer = true, timerMode = TimerModes.CLOCK,
+            id = "t",
+            text = "",
+            isTimer = true,
+            timerMode = TimerModes.CLOCK,
         )
 
         assertNull(clock.timerSeconds())
@@ -137,7 +143,10 @@ class ModelBasicsTest {
     @Test
     fun `a planned length becomes the run length the engine measures`() {
         val service = PlannedService(
-            id = "s", date = "2026-09-20", name = "Sunday", startTime = "10:00",
+            id = "s",
+            date = "2026-09-20",
+            name = "Sunday",
+            startTime = "10:00",
             items = listOf(ScheduleItem.SongItem("a", 1, "Song", "", "")),
             plannedSeconds = mapOf("a" to 300),
             timing = mapOf("a" to RowTiming(startAt = "10:00", atEnd = RowEnd.NEXT)),

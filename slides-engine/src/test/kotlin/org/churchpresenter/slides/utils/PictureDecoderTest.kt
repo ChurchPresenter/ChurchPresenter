@@ -236,7 +236,10 @@ class PictureDecoderTest {
     @Test
     fun `cover still never upscales a picture smaller than the box`() {
         val scaled = PictureDecoder.decodeScaled(
-            write("small.png", "png"), maxWidth = 1920, maxHeight = 1080, cover = true,
+            write("small.png", "png"),
+            maxWidth = 1920,
+            maxHeight = 1080,
+            cover = true,
         )
 
         assertEquals(12, scaled.width)

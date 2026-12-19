@@ -89,7 +89,8 @@ class ScreenshotInvariantsTest {
             if (declared.endsWith("ScreenshotTest")) null else "${file.name}: class $declared"
         }
         assertEquals(
-            emptyList(), offenders,
+            emptyList(),
+            offenders,
             "the record job runs --tests '*ScreenshotTest*'; a class outside that pattern is never " +
                 "rendered in CI and its images are never compared",
         )
@@ -120,7 +121,8 @@ class ScreenshotInvariantsTest {
                 .map { (i, line) -> "${file.name}:${i + 1}: ${line.trim()}" }
         }
         assertEquals(
-            emptyList(), offenders,
+            emptyList(),
+            offenders,
             "images are matched between the two sides of the comparison by their path relative to " +
                 "SCREENSHOT_ROOT, so one written elsewhere is not reported as differing — it has no " +
                 "counterpart and silently stops being compared",
@@ -155,7 +157,8 @@ class ScreenshotInvariantsTest {
                     .map { (i, line) -> "${file.name}:${i + 1}: ${line.trim()}" }
             }
         assertEquals(
-            emptyList(), offenders,
+            emptyList(),
+            offenders,
             "pin the date instead — pass a fixed value in, the way AppPreviewStatisticsScreenshotTest " +
                 "does with FIXED_TODAY, so the committed image does not go stale overnight",
         )
@@ -174,7 +177,8 @@ class ScreenshotInvariantsTest {
                     .map { (i, line) -> "${file.name}:${i + 1}: ${line.trim()}" }
             }
         assertEquals(
-            emptyList(), offenders,
+            emptyList(),
+            offenders,
             "SCREENSHOT_ROOT is the single definition of that path; a second copy moves out of step " +
                 "with it without anything noticing",
         )

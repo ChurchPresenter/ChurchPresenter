@@ -80,7 +80,11 @@ private class BannerGeometry(builder: LottieBuilder, val cfg: LottieGenConfig) {
     val infoSizePx = emToPx(cfg.infoSize.toDouble(), baseSize)
     val detailSizePx = emToPx(cfg.detailSize.toDouble(), baseSize)
     private val nameM = TextMeasurer.measure(
-        cfg.nameText, cfg.fontFamily, nameSizePx.toFloat(), cfg.nameWeight, cfg.nameTransform,
+        cfg.nameText,
+        cfg.fontFamily,
+        nameSizePx.toFloat(),
+        cfg.nameWeight,
+        cfg.nameTransform,
     )
 
     private val paddingX = emToPx(PAD_X_EM, baseSize)

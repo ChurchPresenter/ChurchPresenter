@@ -90,19 +90,29 @@ internal fun CaptionedButton(
         leading?.invoke()
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(
-                caption.uppercase(), fontSize = AppTheme.typography.micro.fontSize, lineHeight = 10.sp,
+                caption.uppercase(),
+                fontSize = AppTheme.typography.micro.fontSize,
+                lineHeight = 10.sp,
                     fontWeight = FontWeight.ExtraBold,
-                letterSpacing = (8.5f * CAPTION_TRACKING).sp, color = Tokens.HintText, maxLines = 1,
+                letterSpacing = (8.5f * CAPTION_TRACKING).sp,
+                color = Tokens.HintText,
+                maxLines = 1,
             )
             Text(
-                value, fontSize = AppTheme.typography.caption.fontSize, lineHeight = 15.sp,
+                value,
+                fontSize = AppTheme.typography.caption.fontSize,
+                lineHeight = 15.sp,
                     fontWeight = FontWeight.SemiBold,
-                color = Tokens.PrimaryText, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                color = Tokens.PrimaryText,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
         trailing?.invoke()
         Icon(
-            Icons.Default.KeyboardArrowDown, contentDescription = null, tint = Tokens.Caret,
+            Icons.Default.KeyboardArrowDown,
+            contentDescription = null,
+            tint = Tokens.Caret,
             modifier = Modifier.size(14.dp),
         )
     }

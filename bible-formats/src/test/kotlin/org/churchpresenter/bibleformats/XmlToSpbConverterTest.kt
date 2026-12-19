@@ -86,7 +86,8 @@ class XmlToSpbConverterTest {
             bible(
                 books = listOf(
                     BibleBook(
-                        1, "Genesis",
+                        1,
+                        "Genesis",
                         listOf(
                             BibleChapter(1, listOf(BibleVerse(1, "a"))),
                             BibleChapter(2, listOf(BibleVerse(1, "b"))),

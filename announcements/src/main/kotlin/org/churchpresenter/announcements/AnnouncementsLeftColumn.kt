@@ -420,5 +420,8 @@ private val SHADOW_OPACITY_RANGE = 10..100
 
 /** The styles an announcement's text can switch: no strikethrough. */
 private val ANNOUNCEMENT_TEXT_STYLES = setOf(
-    TextStyleToggle.Bold, TextStyleToggle.Italic, TextStyleToggle.Underline, TextStyleToggle.Shadow,
+    TextStyleToggle.Bold,
+    TextStyleToggle.Italic,
+    TextStyleToggle.Underline,
+    TextStyleToggle.Shadow,
 )

@@ -134,14 +134,7 @@ internal fun PresenterWindows(
     val animationType by presenterManager.animationType
     val transitionDuration by presenterManager.transitionDuration
     val announcementText by presenterManager.announcementText
-    val clearAnnouncementOnFinish = {
-        presenterManager.setAnnouncementText("")
-        presenterManager.setDisplayedAnnouncementText("")
-        presenterManager.overlayFinished(
-            Presenting.ANNOUNCEMENTS,
-            appSettings.projectionSettings.overlayEndClearsDisplay,
-        )
-    }
+    val clearAnnouncementOnFinish = { finishAnnouncement(presenterManager, appSettings) }
 
     val proj = appSettings.projectionSettings
 
@@ -157,7 +150,12 @@ internal fun PresenterWindows(
     if (previewBus.enabled.value) rememberPresenterDrivers(previewBus.manager, appSettings)
 
     val env = OutputEnvironment(
-        presenterManager, mediaViewModel, sttManager, serverUrl, qaDisplayUrl, lottieComposition,
+        presenterManager,
+        mediaViewModel,
+        sttManager,
+        serverUrl,
+        qaDisplayUrl,
+        lottieComposition,
         clearAnnouncementOnFinish,
     )
 
@@ -188,7 +186,8 @@ internal fun PresenterWindows(
     // Outputs with nothing real behind them, opened as windows -- see simulatedOutputCount. Each
     // keeps its own slot number, so it is the same output with or without its monitor.
     val devFallbackCount = simulatedOutputCount(
-        windowCount, proj.devWindowCount,
+        windowCount,
+        proj.devWindowCount,
         developmentFallback = !BuildConfig.IS_RELEASE || DevFlags.forceDevWindow,
         simulateMissing = LocalSimulateMissingOutputs.current,
     )
@@ -229,8 +228,14 @@ internal fun PresenterWindows(
             isDeckLinkPrimaryOutput(screenAssignment) ->
                 DeckLinkOutputs(slot, screens, showPresenterWindow, hideCursor, env, window)
             else -> ScreenOutputs(
-                slot, screens, positionalScreens.getOrNull(i), showPresenterWindow, hideCursor, env,
-                presenterOutputContent, window,
+                slot,
+                screens,
+                positionalScreens.getOrNull(i),
+                showPresenterWindow,
+                hideCursor,
+                env,
+                presenterOutputContent,
+                window,
             )
         }
     }
@@ -355,7 +360,10 @@ private fun CrossfadedOutput(
 ) {
     var prevEffectiveMode by remember { mutableStateOf(effectiveMode) }
     val screenCrossfadeActive = isScreenCrossfadeActive(
-        outputSettings.bibleSettings, outputSettings.songSettings, effectiveMode, prevEffectiveMode,
+        outputSettings.bibleSettings,
+        outputSettings.songSettings,
+        effectiveMode,
+        prevEffectiveMode,
     )
     if (effectiveMode != prevEffectiveMode) prevEffectiveMode = effectiveMode
     Crossfade(
@@ -402,7 +410,9 @@ private fun PresenterManager.screenSlotMode(
 ): Presenting = shownModeFor(
     profile,
     effectiveOutputMode(
-        screenLocks, mergeHostIndex(merges, Constants.PREVIEW_OUTPUT_SCREEN, slotIndex), slideContent,
+        screenLocks,
+        mergeHostIndex(merges, Constants.PREVIEW_OUTPUT_SCREEN, slotIndex),
+        slideContent,
     ),
 )
 
@@ -496,11 +506,19 @@ private fun DeckLinkOutputs(
             mergeOutput = slot.outputKey,
         ) {
             CrossfadedOutput(
-                env.presenterManager, slot.profile, slot.effectiveMode, slot.crossfadeMs, slot.outputSettings,
+                env.presenterManager,
+                slot.profile,
+                slot.effectiveMode,
+                slot.crossfadeMs,
+                slot.outputSettings,
             ) { mode ->
                 OutputModeContent(
-                    mode, slot.profile, slot.outputSettings, deckLinkRole,
-                    showsOutputBackground(slot.profile), env,
+                    mode,
+                    slot.profile,
+                    slot.outputSettings,
+                    deckLinkRole,
+                    showsOutputBackground(slot.profile),
+                    env,
                 )
             }
         }
@@ -515,11 +533,19 @@ private fun DeckLinkOutputs(
             isLowerThird = slot.profile.isLowerThird,
         ) {
             CrossfadedOutput(
-                env.presenterManager, slot.profile, slot.effectiveMode, slot.crossfadeMs, slot.outputSettings,
+                env.presenterManager,
+                slot.profile,
+                slot.effectiveMode,
+                slot.crossfadeMs,
+                slot.outputSettings,
             ) { mode ->
                 OutputModeContent(
-                    mode, slot.profile, slot.outputSettings, Constants.OUTPUT_ROLE_KEY,
-                    showsOutputBackground(slot.profile), env,
+                    mode,
+                    slot.profile,
+                    slot.outputSettings,
+                    Constants.OUTPUT_ROLE_KEY,
+                    showsOutputBackground(slot.profile),
+                    env,
                 )
             }
         }
@@ -627,7 +653,11 @@ private fun ScreenOutputs(
                 isLowerThird = slot.profile.isLowerThird,
             ) {
                 CrossfadedOutput(
-                    env.presenterManager, slot.profile, slot.effectiveMode, slot.crossfadeMs, slot.outputSettings,
+                    env.presenterManager,
+                    slot.profile,
+                    slot.effectiveMode,
+                    slot.crossfadeMs,
+                    slot.outputSettings,
                 ) { mode ->
                     OutputModeContent(mode, slot.profile, slot.outputSettings, primaryRole, showBg, env)
                 }
@@ -703,11 +733,19 @@ private fun KeyOutputWindow(
                         },
                 ) {
                     CrossfadedOutput(
-                    env.presenterManager, slot.profile, slot.effectiveMode, slot.crossfadeMs, slot.outputSettings,
+                    env.presenterManager,
+                        slot.profile,
+                        slot.effectiveMode,
+                        slot.crossfadeMs,
+                        slot.outputSettings,
                 ) { mode ->
                         OutputModeContent(
-                            mode, slot.profile, slot.outputSettings, Constants.OUTPUT_ROLE_KEY,
-                            showsOutputBackground(slot.profile), env,
+                            mode,
+                            slot.profile,
+                            slot.outputSettings,
+                            Constants.OUTPUT_ROLE_KEY,
+                            showsOutputBackground(slot.profile),
+                            env,
                         )
                     }
                 }

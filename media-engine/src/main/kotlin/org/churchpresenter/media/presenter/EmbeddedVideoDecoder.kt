@@ -166,7 +166,10 @@ class EmbeddedVideoDecoder internal constructor(
         // no-op. The real gate is [pause]/[resume], called every frame by PresentationPlayer —
         // no need to duplicate the call here.
         player.media().play(
-            videoFile.absolutePath, VLC_OPT_SOFTWARE_CODEC, VLC_OPT_FAST_DECODE, VLC_OPT_TIGHT_CLOCK,
+            videoFile.absolutePath,
+            VLC_OPT_SOFTWARE_CODEC,
+            VLC_OPT_FAST_DECODE,
+            VLC_OPT_TIGHT_CLOCK,
         )
 
         pollJob = scope.launch {

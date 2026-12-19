@@ -128,8 +128,12 @@ internal fun classifyCameraFfmpegStderr(
     val text = stderrTail.joinToString("\n").lowercase()
     return when {
         text.containsAny(
-            "not authorized to use", "not permitted to use", "-11852", "operation not permitted",
-            "permission denied", "access denied",
+            "not authorized to use",
+            "not permitted to use",
+            "-11852",
+            "operation not permitted",
+            "permission denied",
+            "access denied",
         ) -> CameraFailure.PERMISSION_DENIED
 
         text.contains("supported pixel formats") ||
@@ -141,15 +145,20 @@ internal fun classifyCameraFfmpegStderr(
             CameraFailure.UNSUPPORTED_FRAMERATE
 
         text.containsAny(
-            "video device not found", "input device not found", "no such file or directory",
-            "cannot find a device", "could not find video device",
+            "video device not found",
+            "input device not found",
+            "no such file or directory",
+            "cannot find a device",
+            "could not find video device",
         ) -> CameraFailure.DEVICE_NOT_FOUND
 
         text.contains("configuration of video device failed") -> CameraFailure.DEVICE_CONFIG_REFUSED
 
         text.containsAny(
-            "device or resource busy", "could not run graph",
-            "resource temporarily unavailable", "already in use",
+            "device or resource busy",
+            "could not run graph",
+            "resource temporarily unavailable",
+            "already in use",
         ) -> CameraFailure.DEVICE_BUSY
 
         // An I/O error means "busy" on the two APIs that only ever emit it for a device another

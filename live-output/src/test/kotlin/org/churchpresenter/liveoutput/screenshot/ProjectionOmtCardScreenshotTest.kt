@@ -86,8 +86,12 @@ class ProjectionOmtCardScreenshotTest {
         "output_fill_disabled",
         settings(
             ScreenAssignment(
-                omtName = "Overflow", omtEnabled = false, omtMode = Constants.OMT_MODE_FILL,
-                omtQuality = Constants.OMT_QUALITY_HIGH, omtWidth = 1280, omtHeight = 720,
+                omtName = "Overflow",
+                omtEnabled = false,
+                omtMode = Constants.OMT_MODE_FILL,
+                omtQuality = Constants.OMT_QUALITY_HIGH,
+                omtWidth = 1280,
+                omtHeight = 720,
                 activeProfileId = "main",
             ),
         ),

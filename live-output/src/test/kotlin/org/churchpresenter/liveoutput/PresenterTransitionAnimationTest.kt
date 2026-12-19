@@ -339,7 +339,10 @@ class PresenterTransitionAnimationTest {
         const val SHORT_TRANSITION_MS = 30
 
         val VERSE = SelectedVerse(
-            bookName = "John", chapter = 3, verseNumber = 16, verseText = "For God so loved the world",
+            bookName = "John",
+            chapter = 3,
+            verseNumber = 16,
+            verseText = "For God so loved the world",
         )
     }
 }

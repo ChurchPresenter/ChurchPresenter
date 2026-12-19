@@ -240,8 +240,12 @@ private fun DetectionStatusRow(
             }
 
             DetectionEngineChips(
-                autoFollowEnabled, textMatchLevel, continuationSpeed,
-                onAutoFollowChange, onTextMatchLevelChange, onContinuationSpeedChange,
+                autoFollowEnabled,
+                textMatchLevel,
+                continuationSpeed,
+                onAutoFollowChange,
+                onTextMatchLevelChange,
+                onContinuationSpeedChange,
             )
             if (showFlagButtons) {
                 DetectionFlagButtons(canFlagLive, onFlag)
@@ -440,23 +444,28 @@ private fun DetectionBadges(ref: DetectedReference) {
         ref.sources.forEach { src ->
             val (icon, descRes, tint) = when (src) {
                 DetectionSource.EXPLICIT -> Triple(
-                    Icons.Filled.RecordVoiceOver, Res.string.bible_stt_src_explicit,
+                    Icons.Filled.RecordVoiceOver,
+                    Res.string.bible_stt_src_explicit,
                     AppTheme.colors.primary,
                 )
                 DetectionSource.REVERSE -> Triple(
-                    Icons.Filled.FormatQuote, Res.string.bible_stt_src_reverse,
+                    Icons.Filled.FormatQuote,
+                    Res.string.bible_stt_src_reverse,
                     AppTheme.colors.tertiary,
                 )
                 DetectionSource.CONTINUATION -> Triple(
-                    Icons.AutoMirrored.Filled.ArrowForward, Res.string.bible_stt_src_continuation,
+                    Icons.AutoMirrored.Filled.ArrowForward,
+                    Res.string.bible_stt_src_continuation,
                     AppTheme.colors.secondary,
                 )
                 DetectionSource.CHAPTER_SCAN -> Triple(
-                    Icons.AutoMirrored.Filled.ManageSearch, Res.string.bible_stt_src_chapter_scan,
+                    Icons.AutoMirrored.Filled.ManageSearch,
+                    Res.string.bible_stt_src_chapter_scan,
                     AppTheme.colors.tertiary,
                 )
                 DetectionSource.CHAPTER_HISTORY -> Triple(
-                    Icons.Filled.History, Res.string.bible_stt_src_chapter_history,
+                    Icons.Filled.History,
+                    Res.string.bible_stt_src_chapter_history,
                     AppTheme.colors.tertiary,
                 )
             }

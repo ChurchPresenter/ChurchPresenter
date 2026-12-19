@@ -99,36 +99,63 @@ private fun RemoteItemDto.toAnnouncementItem(safeId: String, text: String): Sche
  */
 internal fun ScheduleItem.toDto(): ScheduleItemDto = when (this) {
     is ScheduleItem.SongItem -> ScheduleItemDto(
-        id = id, type = "song", displayText = displayText,
-        songNumber = songNumber, title = title, songbook = songbook,
+        id = id,
+        type = "song",
+        displayText = displayText,
+        songNumber = songNumber,
+        title = title,
+        songbook = songbook,
     )
     is ScheduleItem.BibleVerseItem -> ScheduleItemDto(
-        id = id, type = "bible", displayText = displayText,
-        bookName = bookName, chapter = chapter, verseNumber = verseNumber,
+        id = id,
+        type = "bible",
+        displayText = displayText,
+        bookName = bookName,
+        chapter = chapter,
+        verseNumber = verseNumber,
         verseRange = verseRange.ifEmpty { null },
         text = verseText,
     )
     is ScheduleItem.LabelItem -> ScheduleItemDto(
-        id = id, type = "label", displayText = displayText,
-        text = text, textColor = textColor, backgroundColor = backgroundColor,
+        id = id,
+        type = "label",
+        displayText = displayText,
+        text = text,
+        textColor = textColor,
+        backgroundColor = backgroundColor,
     )
     is ScheduleItem.PictureItem -> ScheduleItemDto(
-        id = id, type = "picture", displayText = displayText,
-        folderPath = folderPath, folderName = folderName, imageCount = imageCount,
+        id = id,
+        type = "picture",
+        displayText = displayText,
+        folderPath = folderPath,
+        folderName = folderName,
+        imageCount = imageCount,
         imagePath = imagePath.ifEmpty { null },
     )
     is ScheduleItem.PresentationItem -> ScheduleItemDto(
-        id = id, type = "presentation", displayText = displayText,
-        filePath = filePath, fileName = fileName,
-        slideCount = slideCount, fileType = fileType,
+        id = id,
+        type = "presentation",
+        displayText = displayText,
+        filePath = filePath,
+        fileName = fileName,
+        slideCount = slideCount,
+        fileType = fileType,
     )
     is ScheduleItem.MediaItem -> ScheduleItemDto(
-        id = id, type = "media", displayText = displayText,
-        mediaUrl = mediaUrl, mediaTitle = mediaTitle, mediaType = mediaType,
+        id = id,
+        type = "media",
+        displayText = displayText,
+        mediaUrl = mediaUrl,
+        mediaTitle = mediaTitle,
+        mediaType = mediaType,
     )
     is ScheduleItem.LowerThirdItem -> ScheduleItemDto(
-        id = id, type = "lower_third", displayText = displayText,
-        presetId = presetId, presetLabel = presetLabel,
+        id = id,
+        type = "lower_third",
+        displayText = displayText,
+        presetId = presetId,
+        presetLabel = presetLabel,
     )
     is ScheduleItem.AnnouncementItem -> ScheduleItemDto(
         id = id, type = "announcement", displayText = displayText,
@@ -141,21 +168,30 @@ internal fun ScheduleItem.toDto(): ScheduleItemDto = when (this) {
         targetMinute = targetMinute, liveClockFormat = liveClockFormat,
     )
     is ScheduleItem.WebsiteItem -> ScheduleItemDto(
-        id = id, type = "website", displayText = displayText,
-        url = url, title = title,
+        id = id,
+        type = "website",
+        displayText = displayText,
+        url = url,
+        title = title,
     )
-    is ScheduleItem.SceneItem -> ScheduleItemDto(
-        id = id, type = "scene", displayText = displayText,
-    )
+    is ScheduleItem.SceneItem -> ScheduleItemDto(id = id, type = "scene", displayText = displayText)
     is ScheduleItem.DictionaryItem -> ScheduleItemDto(
-        id = id, type = "dictionary", displayText = displayText,
+        id = id,
+        type = "dictionary",
+        displayText = displayText,
         text = "$word ($transliteration): $definition",
     )
     is ScheduleItem.CueItem -> ScheduleItemDto(
-        id = id, type = "cue", displayText = displayText, text = absoluteTime,
+        id = id,
+        type = "cue",
+        displayText = displayText,
+        text = absoluteTime,
     )
     is ScheduleItem.MinistryItem -> ScheduleItemDto(
-        id = id, type = "ministry", displayText = displayText, text = detail,
+        id = id,
+        type = "ministry",
+        displayText = displayText,
+        text = detail,
     )
 }
 

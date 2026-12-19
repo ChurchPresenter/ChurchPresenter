@@ -163,7 +163,10 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
                     modifier = Modifier.weight(1f),
                 )
                 AtemNumberField(
-                    atem.port, "", PORT_RANGE, Modifier.width(110.dp),
+                    atem.port,
+                    "",
+                    PORT_RANGE,
+                    Modifier.width(110.dp),
                     name = stringResource(Res.string.server_port),
                 ) { update { copy(port = it) } }
             }
@@ -181,13 +184,17 @@ private fun AtemConnectionCard(atem: AtemSettings, update: (AtemSettings.() -> A
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             AtemNumberField(
-                atem.renderWidth, stringResource(Res.string.atem_render_width), RENDER_SIZE_RANGE,
+                atem.renderWidth,
+                stringResource(Res.string.atem_render_width),
+                RENDER_SIZE_RANGE,
                 Modifier.weight(1f),
             ) {
                 update { copy(renderWidth = it) }
             }
             AtemNumberField(
-                atem.renderHeight, stringResource(Res.string.atem_render_height), RENDER_SIZE_RANGE,
+                atem.renderHeight,
+                stringResource(Res.string.atem_render_height),
+                RENDER_SIZE_RANGE,
                 Modifier.weight(1f),
             ) {
                 update { copy(renderHeight = it) }
@@ -331,14 +338,16 @@ private fun AtemLowerThirdUploadsCard(
         ) {
             AtemSlotField(
                 stringResource(Res.string.atem_default_still_slot),
-                atem.defaultStillSlot, atem.detectedStillSlots,
+                atem.defaultStillSlot,
+                atem.detectedStillSlots,
                 modifier = Modifier.weight(1f),
             ) {
                 update { copy(defaultStillSlot = it) }
             }
             AtemSlotField(
                 stringResource(Res.string.atem_default_clip_slot),
-                atem.defaultClipSlot, atem.detectedClipSlots,
+                atem.defaultClipSlot,
+                atem.detectedClipSlots,
                 modifier = Modifier.weight(1f),
             ) {
                 update { copy(defaultClipSlot = it) }
@@ -417,27 +426,37 @@ private fun AtemKeyFields(atem: AtemSettings, update: (AtemSettings.() -> AtemSe
     ) {
         if (atem.useDownstreamKey) {
             AtemSlotField(
-                "DSK", atem.dskIndex, atem.detectedDownstreamKeyers,
+                "DSK",
+                atem.dskIndex,
+                atem.detectedDownstreamKeyers,
                 Modifier.weight(SLOT_WEIGHT),
             ) { update { copy(dskIndex = it) } }
         } else {
             AtemSlotField(
-                "M/E", atem.keyMixEffect, atem.detectedMixEffects,
+                "M/E",
+                atem.keyMixEffect,
+                atem.detectedMixEffects,
                 Modifier.weight(SLOT_WEIGHT),
             ) { update { copy(keyMixEffect = it) } }
             AtemSlotField(
-                "Key", atem.keyIndex, keyersOnMe,
+                "Key",
+                atem.keyIndex,
+                keyersOnMe,
                 Modifier.weight(SLOT_WEIGHT),
             ) { update { copy(keyIndex = it) } }
         }
         AtemNumberField(
-            atem.keyPreRollMs, stringResource(Res.string.atem_key_preroll), ROLL_RANGE,
+            atem.keyPreRollMs,
+            stringResource(Res.string.atem_key_preroll),
+            ROLL_RANGE,
             Modifier.weight(ROLL_WEIGHT),
         ) {
             update { copy(keyPreRollMs = it.coerceAtLeast(0)) }
         }
         AtemNumberField(
-            atem.keyPostRollMs, stringResource(Res.string.atem_key_postroll), ROLL_RANGE,
+            atem.keyPostRollMs,
+            stringResource(Res.string.atem_key_postroll),
+            ROLL_RANGE,
             Modifier.weight(ROLL_WEIGHT),
         ) {
             update { copy(keyPostRollMs = it.coerceAtLeast(0)) }
@@ -521,14 +540,16 @@ private fun AtemBackgroundUploadsCard(
         ) {
             AtemSlotField(
                 stringResource(Res.string.atem_background_slot_1),
-                atem.backgroundSlot1, atem.detectedStillSlots,
+                atem.backgroundSlot1,
+                atem.detectedStillSlots,
                 modifier = Modifier.weight(1f),
             ) {
                 update { copy(backgroundSlot1 = it) }
             }
             AtemSlotField(
                 stringResource(Res.string.atem_background_slot_2),
-                atem.backgroundSlot2, atem.detectedStillSlots,
+                atem.backgroundSlot2,
+                atem.detectedStillSlots,
                 modifier = Modifier.weight(1f),
             ) {
                 update { copy(backgroundSlot2 = it) }

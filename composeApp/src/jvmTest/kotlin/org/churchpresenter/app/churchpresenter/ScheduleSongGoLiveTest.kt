@@ -169,7 +169,11 @@ class ScheduleSongGoLiveTest {
         }
         waitForIdle()
         val row = ScheduleItem.SongItem(
-            id = "r", songNumber = 1, title = "A Test Song", songbook = "Hymnal", songId = "Hymnal::1",
+            id = "r",
+            songNumber = 1,
+            title = "A Test Song",
+            songbook = "Hymnal",
+            songId = "Hymnal::1",
         )
         remoteSongs.tryEmit(RemoteSongSelection(row, goLive = true, source = "remote"))
         waitUntil(timeoutMillis = 5_000) { presenter.slideContent.value == Presenting.LYRICS }

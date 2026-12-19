@@ -282,7 +282,11 @@ object SharedBrowserFrameCache {
         )
 
         val command = buildBrowserLaunchCommand(
-            browserPath, port, userDataDir.absolutePath, page.renderWidth, page.renderHeight,
+            browserPath,
+            port,
+            userDataDir.absolutePath,
+            page.renderWidth,
+            page.renderHeight,
         )
 
         val process = withContext(Dispatchers.IO) {

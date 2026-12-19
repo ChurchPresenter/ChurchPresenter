@@ -109,7 +109,10 @@ internal fun SongSlide.TitlePart(
             .alpha(visibilityAlpha),
     ) {
         TitleText(
-            Modifier.then(if (fillWidth) Modifier.fillMaxWidth() else Modifier), 1f, fillWidth, titlePainter,
+            Modifier.then(if (fillWidth) Modifier.fillMaxWidth() else Modifier),
+            1f,
+            fillWidth,
+            titlePainter,
             moved = false,
         )
         TitleCreditsText(credits, fillWidth)

@@ -40,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -327,7 +328,12 @@ private fun LyricsActionBar(
         verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
     ) {
         SongLanguageOrder(
-            currentSong, songSettings, panelHiddenLanguages, onMoveLanguage, onRenameLanguage, onShowLanguageInPanel,
+            currentSong,
+            songSettings,
+            panelHiddenLanguages,
+            onMoveLanguage,
+            onRenameLanguage,
+            onShowLanguageInPanel,
         )
 
         if (currentSong != null) {
@@ -733,23 +739,7 @@ private fun LyricSectionEntry(
             null
         }
 
-        if (panelLanguages.size > 1) {
-            Row(modifier = Modifier.fillMaxWidth()) {
-                panelLanguages.forEach { languageLines ->
-                    Column(modifier = Modifier.weight(1f)) {
-                        LyricLines(
-                            languageLines, textColor, activeLineIndex,
-                            lineClickHandler, lineDoubleClickHandler,
-                        )
-                    }
-                }
-            }
-        } else {
-            LyricLines(
-                panelLanguages.first(),
-                textColor, activeLineIndex, lineClickHandler, lineDoubleClickHandler,
-            )
-        }
+        LyricColumns(panelLanguages, textColor, activeLineIndex, lineClickHandler, lineDoubleClickHandler)
     }
 }
 
@@ -807,4 +797,38 @@ private fun SongLanguageOrder(
         // As tall as the 34dp buttons beside it.
         modifier = Modifier.widthIn(min = 127.dp, max = 174.dp).height(34.dp),
     )
+}
+
+/** A section's words: one column for each language the panel keeps. */
+@Composable
+private fun LyricColumns(
+    panelLanguages: List<List<String>>,
+    textColor: Color,
+    activeLineIndex: Int,
+    lineClickHandler: ((Int) -> Unit)?,
+    lineDoubleClickHandler: ((Int) -> Unit)?,
+) {
+    if (panelLanguages.size > 1) {
+        Row(modifier = Modifier.fillMaxWidth()) {
+            panelLanguages.forEach { languageLines ->
+                Column(modifier = Modifier.weight(1f)) {
+                    LyricLines(
+                        languageLines,
+                        textColor,
+                        activeLineIndex,
+                        lineClickHandler,
+                        lineDoubleClickHandler,
+                    )
+                }
+            }
+        }
+    } else {
+        LyricLines(
+            panelLanguages.first(),
+            textColor,
+            activeLineIndex,
+            lineClickHandler,
+            lineDoubleClickHandler,
+        )
+    }
 }

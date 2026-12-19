@@ -179,7 +179,9 @@ class XmlToSpbEdgeCasesTest {
         val patched = XmlToSpbConverter.applyPatch(
             "Сына [одной] женщины из дочерей Дановых, — а отец его Тирянин, — умеющего делать",
             "rus",
-            14, 2, 14,
+            14,
+            2,
+            14,
         )
         assertTrue(patched.endsWith("отца твоего."), "got '$patched'")
     }
@@ -316,7 +318,9 @@ class XmlToSpbEdgeCasesTest {
         val reported = mutableListOf<Float>()
         XmlToSpbConverter.write(
             ParsedBible(
-                "Two Books", "", "ENG",
+                "Two Books",
+                "",
+                "ENG",
                 listOf(BibleBook(1, "Genesis", emptyList()), BibleBook(2, "Exodus", emptyList())),
             ),
             File(temp, "progress.spb"),

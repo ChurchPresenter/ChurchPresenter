@@ -55,8 +55,12 @@ class SpecDegenerateElementTest {
     }
 
     private fun image(dataUri: String = png, w: Int = 100, h: Int = 50) = ImageElement(
-        id = "img", name = "Art", dataUri = dataUri,
-        naturalW = w, naturalH = h, size = SizeSpec.Em(2.0, 2.0),
+        id = "img",
+        name = "Art",
+        dataUri = dataUri,
+        naturalW = w,
+        naturalH = h,
+        size = SizeSpec.Em(2.0, 2.0),
     )
 
     @Test
@@ -73,8 +77,12 @@ class SpecDegenerateElementTest {
     @Test
     fun `an image with a zero resolved box draws nothing`() {
         val flat = ImageElement(
-            id = "img", name = "Art", dataUri = png,
-            naturalW = 100, naturalH = 50, size = SizeSpec.Em(0.0, 0.0),
+            id = "img",
+            name = "Art",
+            dataUri = png,
+            naturalW = 100,
+            naturalH = 50,
+            size = SizeSpec.Em(0.0, 0.0),
         )
 
         assertTrue(generate(flat).imageLayers().isEmpty())

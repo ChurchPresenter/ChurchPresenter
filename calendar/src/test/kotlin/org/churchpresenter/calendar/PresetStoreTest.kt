@@ -27,7 +27,11 @@ class PresetStoreTest {
     private fun store(at: Instant = now) = PresetStore(folder, now = { at }, onSaved = { saves++ })
 
     private fun song(id: String) = ScheduleItem.SongItem(
-        id = id, songNumber = 1, title = "Song $id", songbook = "", songId = "",
+        id = id,
+        songNumber = 1,
+        title = "Song $id",
+        songbook = "",
+        songId = "",
     )
 
     private fun preset(id: String, name: String, savedAt: String = "2026-09-01T00:00:00Z") =

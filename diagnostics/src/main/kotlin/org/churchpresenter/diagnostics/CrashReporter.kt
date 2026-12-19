@@ -399,7 +399,10 @@ object CrashReporter {
             cause?.let { put("exit.cause", it) }
         }
         reportWarning(
-            UncleanExit.TITLE, tags = tags, extras = summary, fingerprint = UncleanExit.fingerprint(kind, cause),
+            UncleanExit.TITLE,
+            tags = tags,
+            extras = summary,
+            fingerprint = UncleanExit.fingerprint(kind, cause),
         )
     }
 

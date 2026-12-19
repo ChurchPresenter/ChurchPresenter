@@ -26,7 +26,8 @@ class CameraToolHintsTest {
     @Test
     fun `nothing is said before the first enumeration answers`() {
         assertEquals(
-            emptyList(), cameraHintStringRes("Windows 11", devices = null, ffmpegAvailable = false),
+            emptyList(),
+            cameraHintStringRes("Windows 11", devices = null, ffmpegAvailable = false),
             "\"No cameras found\" before anything has looked is a wrong answer the operator acts on",
         )
     }
@@ -68,7 +69,8 @@ class CameraToolHintsTest {
         val hints = cameraHintStringRes("Linux", listOf(camera()), ffmpegAvailable = false)
 
         assertEquals(
-            emptyList(), hints,
+            emptyList(),
+            hints,
             "linux opens cameras through v4l2 and wants ffmpeg only for virtual ones",
         )
     }
@@ -92,7 +94,8 @@ class CameraToolHintsTest {
         )
 
         assertEquals(
-            listOf(Res.string.canvas_camera_unopenable_listing), hints,
+            listOf(Res.string.canvas_camera_unopenable_listing),
+            hints,
             "bundling ffmpeg made the old condition always false, which left a dropdown of cameras " +
                 "that cannot open with nothing on screen saying so",
         )
@@ -132,7 +135,8 @@ class CameraToolHintsTest {
         )
 
         assertEquals(
-            listOf(Res.string.canvas_camera_ffmpeg_required), hints,
+            listOf(Res.string.canvas_camera_ffmpeg_required),
+            hints,
             "with no ffmpeg at all, finding one is the first thing to do and the more specific " +
                 "sentence would only be noise beside it",
         )
@@ -148,7 +152,8 @@ class CameraToolHintsTest {
         )
 
         assertEquals(
-            listOf(Res.string.canvas_camera_none_found), hints,
+            listOf(Res.string.canvas_camera_none_found),
+            hints,
             "there is no listing to explain, and a machine with no camera is not a fault",
         )
     }
@@ -164,7 +169,8 @@ class CameraToolHintsTest {
     @Test
     fun `a machine with ffmpeg and a camera is told nothing`() {
         assertEquals(
-            emptyList(), cameraHintStringRes("Windows 11", listOf(camera()), ffmpegAvailable = true),
+            emptyList(),
+            cameraHintStringRes("Windows 11", listOf(camera()), ffmpegAvailable = true),
             "a working picker needs no explanation, and one that always explains is read past",
         )
     }

@@ -154,7 +154,8 @@ class RunOfShowRowsTest {
 
         clickIcon("Move up")
         assertEquals(
-            listOf("a", "b"), stored(folder).services.single().items.map { it.id },
+            listOf("a", "b"),
+            stored(folder).services.single().items.map { it.id },
             "the first row has nothing above it to swap with",
         )
 

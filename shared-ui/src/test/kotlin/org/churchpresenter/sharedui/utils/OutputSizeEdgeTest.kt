@@ -10,8 +10,10 @@ class OutputSizeEdgeTest {
     @Test
     fun `a screen with a width but no height is treated as having no bounds`() {
         val slot = ScreenAssignment(
-            targetBoundsW = 1920, targetBoundsH = 0,
-            devWindowWidth = 800, devWindowHeight = 600,
+            targetBoundsW = 1920,
+            targetBoundsH = 0,
+            devWindowWidth = 800,
+            devWindowHeight = 600,
         )
         assertEquals(OutputSize(800, 600), outputSizeOf(slot, OutputKind.SCREEN))
     }
@@ -26,7 +28,11 @@ class OutputSizeEdgeTest {
     fun `a preview output carries what it was built from`() {
         val assignment = ScreenAssignment(targetBoundsW = 1024, targetBoundsH = 768)
         val output = PreviewOutput(
-            "screen-1", "Projector", OutputSize(1024, 768), showsMode = true, assignment = assignment,
+            "screen-1",
+            "Projector",
+            OutputSize(1024, 768),
+            showsMode = true,
+            assignment = assignment,
         )
         assertEquals("screen-1", output.component1())
         assertEquals("Projector", output.component2())

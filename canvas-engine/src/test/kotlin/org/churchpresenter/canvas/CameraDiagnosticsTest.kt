@@ -171,7 +171,10 @@ class CameraDiagnosticsTest {
     @Test
     fun `a refused pixel format becomes the next attempt's explicit format`() {
         val next = nextCaptureOverride(
-            CameraFailure.UNSUPPORTED_PIXEL_FORMAT, unsupportedPixelFormat, emptyList(), emptySet(),
+            CameraFailure.UNSUPPORTED_PIXEL_FORMAT,
+            unsupportedPixelFormat,
+            emptyList(),
+            emptySet(),
         )
         assertEquals(CaptureOverride(pixelFormat = "uyvy422"), next)
     }

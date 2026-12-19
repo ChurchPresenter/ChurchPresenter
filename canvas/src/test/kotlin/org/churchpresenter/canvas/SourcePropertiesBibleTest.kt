@@ -122,8 +122,14 @@ class SourcePropertiesBibleTest {
             onNodeWithText("No Primary Bible Configured").assertExists("the operator must be told why")
 
             listOf(
-                "VERSE TEXT", "Verse Style", "FONT SIZE", "Reference Style", "REFERENCE FONT SIZE",
-                "BACKGROUND", "Letter Spacing", "Curve",
+                "VERSE TEXT",
+                "Verse Style",
+                "FONT SIZE",
+                "Reference Style",
+                "REFERENCE FONT SIZE",
+                "BACKGROUND",
+                "Letter Spacing",
+                "Curve",
             ).forEach { caption ->
                 onNodeWithText(caption).assertExists("\"$caption\" must caption a control on the Bible panel")
             }
@@ -182,7 +188,8 @@ class SourcePropertiesBibleTest {
         typeField(Field.VERSE_TEXT, "For God so loved the world")
 
         assertEquals(
-            Fixture.bible().copy(verseText = "For God so loved the world"), get(),
+            Fixture.bible().copy(verseText = "For God so loved the world"),
+            get(),
             "the verse box may write only the verse text",
         )
         assertFieldShows("For God so loved the world", "the verse text box after typing")
@@ -200,7 +207,8 @@ class SourcePropertiesBibleTest {
         typeField(Field.REFERENCE, "John 3:16")
 
         assertEquals(
-            Fixture.bible().copy(referenceText = "John 3:16"), get(),
+            Fixture.bible().copy(referenceText = "John 3:16"),
+            get(),
             "the reference box may write only the reference",
         )
         assertFieldShows("John 3:16", "the reference box after typing")
@@ -283,9 +291,14 @@ class SourcePropertiesBibleTest {
     fun `every face is off out of the box`() = sourcePanel(Fixture.bible()) { get ->
         val source = get() as SceneSource.BibleSource
         listOf(
-            source.bold, source.italic, source.underline, source.strikethrough,
-            source.referenceBold, source.referenceItalic,
-            source.referenceUnderline, source.referenceStrikethrough,
+            source.bold,
+            source.italic,
+            source.underline,
+            source.strikethrough,
+            source.referenceBold,
+            source.referenceItalic,
+            source.referenceUnderline,
+            source.referenceStrikethrough,
         ).forEach { assertEquals(false, it) }
     }
 
@@ -322,7 +335,8 @@ class SourcePropertiesBibleTest {
         clickStyleButton("Bold", StyleRow.REFERENCE)
 
         assertEquals(
-            Fixture.bible().copy(referenceBold = true), get(),
+            Fixture.bible().copy(referenceBold = true),
+            get(),
             "the reference's B must not reach the verse's own flag",
         )
     }
@@ -360,7 +374,8 @@ class SourcePropertiesBibleTest {
         clickStyleButton("Outline", StyleRow.REFERENCE)
 
         assertEquals(
-            Fixture.bible().copy(referenceOutline = Fixture.bible().referenceOutline.copy(enabled = true)), get(),
+            Fixture.bible().copy(referenceOutline = Fixture.bible().referenceOutline.copy(enabled = true)),
+            get(),
             "the reference's outline must not reach the verse's own",
         )
     }
@@ -410,7 +425,8 @@ class SourcePropertiesBibleTest {
 
         assertEquals("top", (get() as SceneSource.BibleSource).verticalAlignment)
         assertEquals(
-            "center", (get() as SceneSource.BibleSource).horizontalAlignment,
+            "center",
+            (get() as SceneSource.BibleSource).horizontalAlignment,
             "the horizontal alignment is untouched",
         )
     }
@@ -587,11 +603,13 @@ class SourcePropertiesBibleTest {
 
             val source = get() as SceneSource.BibleSource
             assertEquals(
-                "In the beginning God created the heaven and the earth.", source.verseText,
+                "In the beginning God created the heaven and the earth.",
+                source.verseText,
                 "Insert must pull the verse's own text out of the module",
             )
             assertEquals(
-                "Genesis 1:1", source.referenceText,
+                "Genesis 1:1",
+                source.referenceText,
                 "and format a single-verse reference from the selection",
             )
         }
@@ -609,7 +627,8 @@ class SourcePropertiesBibleTest {
 
             val source = get() as SceneSource.BibleSource
             assertEquals(
-                "Genesis 1:1-3", source.referenceText,
+                "Genesis 1:1-3",
+                source.referenceText,
                 "a range reference names both ends",
             )
             assertTrue(
@@ -658,7 +677,8 @@ class SourcePropertiesBibleTest {
             waitForIdle()
 
             assertEquals(
-                "Genesis 1:2-3", (get() as SceneSource.BibleSource).referenceText,
+                "Genesis 1:2-3",
+                (get() as SceneSource.BibleSource).referenceText,
                 "a start inside the range leaves the end where it was, and text that is no number changes nothing",
             )
         }
@@ -673,7 +693,8 @@ class SourcePropertiesBibleTest {
             typeField(LoadedField.VERSE_TEXT, "Edited by hand")
 
             assertEquals(
-                "Edited by hand", (get() as SceneSource.BibleSource).verseText,
+                "Edited by hand",
+                (get() as SceneSource.BibleSource).verseText,
                 "an operator may always overwrite what Insert produced",
             )
         }

@@ -28,7 +28,9 @@ class InlineMessagesScreenshotTest {
         Column(Modifier.width(640.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             texts.forEach { (intent, text) ->
                 Banner(
-                    text.second, intent = intent, title = text.first,
+                    text.second,
+                    intent = intent,
+                    title = text.first,
                     action = MessageAction("Fix it") {},
                     otherActions = listOf(MessageAction("Details") {}),
                     dismiss = MessageAction("Dismiss") {},
@@ -42,7 +44,9 @@ class InlineMessagesScreenshotTest {
         Column(Modifier.width(360.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             texts.forEach { (intent, text) ->
                 Banner(
-                    text.second, intent = intent, title = text.first,
+                    text.second,
+                    intent = intent,
+                    title = text.first,
                     action = MessageAction("Fix it") {},
                     dismiss = MessageAction("Dismiss") {},
                 )

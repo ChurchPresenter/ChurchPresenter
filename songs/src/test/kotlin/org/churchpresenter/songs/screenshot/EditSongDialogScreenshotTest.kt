@@ -409,7 +409,11 @@ class EditSongDialogScreenshotTest {
         const val SECTION = "editSongDialog"
 
         val DUSK = SongBackground(
-            type = SongBackgroundType.GRADIENT, color = "#131a3a", colorEnd = "#3a2352", dim = 25, blur = 3,
+            type = SongBackgroundType.GRADIENT,
+            color = "#131a3a",
+            colorEnd = "#3a2352",
+            dim = 25,
+            blur = 3,
         )
         val BAND = SongBackground(type = SongBackgroundType.COLOR, color = "#2a1130", dim = 65)
 

@@ -68,7 +68,8 @@ class DeviceEnumerationParsingTest {
         assertEquals(1280, format.width)
         assertEquals(720, format.height)
         assertEquals(
-            60, format.fps,
+            60,
+            format.fps,
             "the range's top is the fastest the device will run, which is the rate worth asking for",
         )
     }

@@ -57,7 +57,8 @@ class BibleLanguageNamesTest {
         val names = BibleLanguageNames.resolve(mapOf("GER" to LanguageNaming("Standard German", "Hochdeutsch")))
 
         assertEquals(
-            LanguageNaming("Standard German", "Hochdeutsch"), names["GER"],
+            LanguageNaming("Standard German", "Hochdeutsch"),
+            names["GER"],
             "published data replaces the snapshot entry whole, which is what lets a fix take effect",
         )
     }

@@ -51,8 +51,13 @@ internal object Vocabulary {
      * downloaded, not added. Matched after [normalizeLanguage] fixes the spelling.
      */
     val ADD_LANGUAGE = listOf(
-        "add a language", "add language", "add another language", "add a new language", "add a second language",
-        "add second language", "new language",
+        "add a language",
+        "add language",
+        "add another language",
+        "add a new language",
+        "add a second language",
+        "add second language",
+        "new language",
     )
 
     /** "langauge", "languge", "langage" → "language", so the phrases above match however it is typed. */
@@ -61,7 +66,14 @@ internal object Vocabulary {
     /** "Text is too small" asks for bigger; "too big" for smaller. */
     val TOO_SMALL = listOf("too small", "too tiny", "hard to read", "can't read", "cannot read")
     val TOO_BIG = listOf(
-        "too big", "too large", "too much text", "doesn't fit", "does not fit", "don't fit", "do not fit", "won't fit",
+        "too big",
+        "too large",
+        "too much text",
+        "doesn't fit",
+        "does not fit",
+        "don't fit",
+        "do not fit",
+        "won't fit",
     )
 
     /** A screen that is not doing what it should — display setup is the answer. */
@@ -124,7 +136,12 @@ internal object Vocabulary {
 
     /** The time of day, on the screen. */
     val CLOCK = listOf(
-        "clock", "current time", "time of day", "show the time", "display the time", "what time it is",
+        "clock",
+        "current time",
+        "time of day",
+        "show the time",
+        "display the time",
+        "what time it is",
         "the time on",
     )
 

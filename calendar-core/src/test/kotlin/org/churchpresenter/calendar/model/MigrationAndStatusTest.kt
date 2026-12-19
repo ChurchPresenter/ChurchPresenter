@@ -28,8 +28,13 @@ class MigrationAndStatusTest {
         cues: List<ServiceCue> = emptyList(),
         armed: Boolean = true,
     ) = PlannedService(
-        id = "svc", date = today.toString(), name = "Sunday", startTime = "10:00",
-        items = items, cues = cues, armed = armed,
+        id = "svc",
+        date = today.toString(),
+        name = "Sunday",
+        startTime = "10:00",
+        items = items,
+        cues = cues,
+        armed = armed,
     )
 
     // ── The old shape ───────────────────────────────────────────────────────────
@@ -124,7 +129,10 @@ class MigrationAndStatusTest {
     @Test
     fun `only rows with something to say carry timing into the schedule`() {
         val service = PlannedService(
-            id = "s", date = today.toString(), name = "x", startTime = "10:00",
+            id = "s",
+            date = today.toString(),
+            name = "x",
+            startTime = "10:00",
             items = listOf(song("a"), song("b")),
             plannedSeconds = mapOf("b" to 300),
             timing = mapOf("a" to RowTiming.DEFAULT),

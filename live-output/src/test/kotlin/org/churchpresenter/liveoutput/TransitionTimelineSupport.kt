@@ -269,9 +269,13 @@ internal fun TransitionTimeline.assertOutgoingOnlyWhileSwapping() {
 internal fun quickBandTemplate(dir: File): File = LottieBandTestSupport.writeTemplate(
     dir,
     cfg = BibleLottieGenConfig(
-        canvasW = 960, canvasH = 180,
-        bgInSeconds = 0.1f, textInSeconds = 0.1f, holdSeconds = 0.2f,
-        textOutSeconds = 0.1f, bgOutSeconds = 0.1f,
+        canvasW = 960,
+        canvasH = 180,
+        bgInSeconds = 0.1f,
+        textInSeconds = 0.1f,
+        holdSeconds = 0.2f,
+        textOutSeconds = 0.1f,
+        bgOutSeconds = 0.1f,
     ),
 )
 

@@ -66,7 +66,9 @@ class ScheduleWireExtrasTest {
     @Test
     fun `a follower's single picture reaches the primary as one picture`() {
         val dto = RemoteItemDto(
-            folderPath = "/pics/Welcome", folderName = "Welcome", imageCount = 4,
+            folderPath = "/pics/Welcome",
+            folderName = "Welcome",
+            imageCount = 4,
             imagePath = "/pics/Welcome/sunrise.jpg",
         )
         val row = dto.toScheduleItem() as ScheduleItem.PictureItem
@@ -76,8 +78,12 @@ class ScheduleWireExtrasTest {
     @Test
     fun `the schedule feed names the picture only for a single-picture row`() {
         val single = ScheduleItem.PictureItem(
-            "p1", "/pics/Welcome", "Welcome", 4,
-            displayText = "sunrise.jpg", imagePath = "/pics/Welcome/sunrise.jpg",
+            "p1",
+            "/pics/Welcome",
+            "Welcome",
+            4,
+            displayText = "sunrise.jpg",
+            imagePath = "/pics/Welcome/sunrise.jpg",
         )
         val folder = ScheduleItem.PictureItem("p2", "/pics/Welcome", "Welcome", 4)
 

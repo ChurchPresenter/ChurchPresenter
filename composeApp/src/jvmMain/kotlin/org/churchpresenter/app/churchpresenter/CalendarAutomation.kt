@@ -52,8 +52,10 @@ internal fun AppRootState.projectFromCalendar(item: ScheduleItem, plays: Int, ru
             currentScheduleActions.playSlideshow(shown, plays)
             coroutineScope.launch {
                 emitRemoteTabSelection(
-                    shown, remoteSelectSongFlow,
-                    remoteSelectPictureFlow, remoteSelectPresentationFlow,
+                    shown,
+                    remoteSelectSongFlow,
+                    remoteSelectPictureFlow,
+                    remoteSelectPresentationFlow,
                     remoteSelectMediaFlow,
                     source = "calendar",
                 )

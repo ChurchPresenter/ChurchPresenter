@@ -128,15 +128,21 @@ class OmtOutputsTest {
         val settings = ProjectionSettings(
             omtOutputs = listOf(
                 ScreenAssignment(
-                    omtName = "Stage", omtEnabled = false, omtWidth = 1280, omtHeight = 720, omtFps = 60,
-                    omtMode = Constants.OMT_MODE_FILL, omtQuality = Constants.OMT_QUALITY_HIGH,
+                    omtName = "Stage",
+                    omtEnabled = false,
+                    omtWidth = 1280,
+                    omtHeight = 720,
+                    omtFps = 60,
+                    omtMode = Constants.OMT_MODE_FILL,
+                    omtQuality = Constants.OMT_QUALITY_HIGH,
                 ),
             ),
             omtLibraryPath = "/opt/omt",
             omtDiscoveryServer = "omt://server:6400",
         )
         val back = json.decodeFromString(
-            ProjectionSettings.serializer(), json.encodeToString(ProjectionSettings.serializer(), settings),
+            ProjectionSettings.serializer(),
+            json.encodeToString(ProjectionSettings.serializer(), settings),
         )
         assertEquals(settings, back)
     }

@@ -43,8 +43,13 @@ class PresentationFrameTest {
     @Test
     fun `a frame with no transition running carries none`() {
         val frame = PresentationFrame(
-            slideIndex = 2, frameWidthPx = 1920, frameHeightPx = 1080, scalePxPerPt = 2f,
-            layers = listOf(layer), completedSteps = 1, stepCount = 3,
+            slideIndex = 2,
+            frameWidthPx = 1920,
+            frameHeightPx = 1080,
+            scalePxPerPt = 2f,
+            layers = listOf(layer),
+            completedSteps = 1,
+            stepCount = 3,
         )
 
         assertNull(frame.transition)

@@ -35,8 +35,13 @@ class TitleSlideDriverTest {
     private val template = LottieBandTestSupport.writeTemplate(
         dir,
         cfg = BibleLottieGenConfig(
-            canvasW = 960, canvasH = 540,
-            bgInSeconds = 0.1f, textInSeconds = 0.1f, holdSeconds = 0.2f, textOutSeconds = 0.1f, bgOutSeconds = 0.1f,
+            canvasW = 960,
+            canvasH = 540,
+            bgInSeconds = 0.1f,
+            textInSeconds = 0.1f,
+            holdSeconds = 0.2f,
+            textOutSeconds = 0.1f,
+            bgOutSeconds = 0.1f,
         ),
     )
     private val title =
@@ -102,8 +107,11 @@ class TitleSlideDriverTest {
         waitUntil("verse 1 is on the output") { manager.displayedLyricSection.value == verse1 }
         assertEquals(
             listOf(
-                BibleBandPhase.IDLE, BibleBandPhase.ENTER, BibleBandPhase.HOLD,
-                BibleBandPhase.EXIT, BibleBandPhase.IDLE,
+                BibleBandPhase.IDLE,
+                BibleBandPhase.ENTER,
+                BibleBandPhase.HOLD,
+                BibleBandPhase.EXIT,
+                BibleBandPhase.IDLE,
             ),
             phases,
         )

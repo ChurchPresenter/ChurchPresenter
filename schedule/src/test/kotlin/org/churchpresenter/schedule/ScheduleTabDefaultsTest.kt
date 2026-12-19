@@ -113,8 +113,10 @@ class ScheduleTabDefaultsTest {
             onNodeWithTag(ScheduleToolbarTags.OPTIONS).performClick()
             waitForIdle()
             listOf(
-                ScheduleToolbarTags.OPTIONS_LEGACY_ACTIONS, ScheduleToolbarTags.OPTIONS_THUMBNAILS,
-                ScheduleToolbarTags.OPTIONS_HIGHLIGHT_LIVE, ScheduleToolbarButton.ZOOM.menuTag,
+                ScheduleToolbarTags.OPTIONS_LEGACY_ACTIONS,
+                ScheduleToolbarTags.OPTIONS_THUMBNAILS,
+                ScheduleToolbarTags.OPTIONS_HIGHLIGHT_LIVE,
+                ScheduleToolbarButton.ZOOM.menuTag,
                 ScheduleToolbarIconSize.LARGE.menuTag,
             ).forEach {
                 onNodeWithTag(it).performClick()

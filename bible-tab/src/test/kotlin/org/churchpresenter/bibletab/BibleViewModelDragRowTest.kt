@@ -24,7 +24,8 @@ class BibleViewModelDragRowTest {
     fun loadBible() {
         dir = Files.createTempDirectory("cp-bible-drag-test").toFile()
         SpbFixture.spbFile(
-            dir, name = "test.spb",
+            dir,
+            name = "test.spb",
             content = SpbFixture.buildContent(
             title = "Drag Bible",
             books = listOf(SpbFixture.Book(43, "John", 1)),

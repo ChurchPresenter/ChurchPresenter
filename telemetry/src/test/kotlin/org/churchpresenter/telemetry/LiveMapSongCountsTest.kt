@@ -120,7 +120,10 @@ class LiveMapSongCountsTest {
 
         val counts = LiveMapReporter.gatherSongCounts(settingsFor(root))
         val url = LiveMapReporter.buildPingUrl(
-            "linux", "1.0", null, isDevBuild = false,
+            "linux",
+            "1.0",
+            null,
+            isDevBuild = false,
             setup = LiveMapReporter.setupFacts(AppSettings(), screenCount = 1, songCounts = counts),
         )
         assertEquals(true, "songbooks=1" in url, url)

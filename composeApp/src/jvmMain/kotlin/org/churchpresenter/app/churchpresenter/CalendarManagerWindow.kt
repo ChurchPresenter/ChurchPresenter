@@ -172,7 +172,8 @@ private suspend fun locateMissingFolder(missing: File): File? =
         path = missing.parentFile?.toPath()?.takeIf { Files.isDirectory(it) },
         filters = emptyList(),
         title = getString(
-            Res.string.calendar_locate_folder_title, missing.name,
+            Res.string.calendar_locate_folder_title,
+            missing.name,
         ),
         selectDirectory = true,
     )?.toFile()
@@ -192,7 +193,10 @@ private suspend fun chooseCalendarLogoFile(): File? =
         path = null,
         filters = listOf(
             FileNameExtensionFilter(
-                "Images (*.png, *.jpg)", "png", "jpg", "jpeg",
+                "Images (*.png, *.jpg)",
+                "png",
+                "jpg",
+                "jpeg",
             ),
         ),
         title = getString(Res.string.calendar_choose_logo_title),

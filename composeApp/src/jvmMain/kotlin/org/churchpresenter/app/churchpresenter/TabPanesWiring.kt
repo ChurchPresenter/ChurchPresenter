@@ -213,7 +213,11 @@ internal fun MainDesktopScope.MediaTabPane() {
         onInstanceLinkSendProject = link.sendProject,
         previewOutputPicker = { pickerModifier ->
             PreviewOutputPicker(
-                appSettings, Constants.PREVIEW_TAB_MEDIA, Presenting.MEDIA, onSettingsChange, pickerModifier,
+                appSettings,
+                Constants.PREVIEW_TAB_MEDIA,
+                Presenting.MEDIA,
+                onSettingsChange,
+                pickerModifier,
             )
             rememberPreviewOutput(appSettings, Constants.PREVIEW_TAB_MEDIA, Presenting.MEDIA)
         },

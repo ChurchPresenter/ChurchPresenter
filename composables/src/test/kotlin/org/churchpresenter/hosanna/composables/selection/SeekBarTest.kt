@@ -58,8 +58,13 @@ class SeekBarTest {
         setContent {
             HosannaSurface {
                 SeekBar(
-                    position, 200.0, { position = it }, "Seek", bar,
-                    showTimes = false, onSeekFinished = { finished++ },
+                    position,
+                    200.0,
+                    { position = it },
+                    "Seek",
+                    bar,
+                    showTimes = false,
+                    onSeekFinished = { finished++ },
                 )
             }
         }

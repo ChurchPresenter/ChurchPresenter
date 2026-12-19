@@ -141,7 +141,11 @@ internal fun EditorButton(
     ) {
         leading?.invoke(this)
         Text(
-            text, color = ink, fontSize = fontSize, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            text,
+            color = ink,
+            fontSize = fontSize,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
             fontWeight = if (tone == ButtonTone.PRIMARY) FontWeight.Bold else FontWeight.SemiBold,
         )
         trailing?.invoke(this)
@@ -173,7 +177,10 @@ internal fun EditorIconButton(
             .background(if (hovered) colors.hover else Color.Transparent)
             .hoverable(interaction, enabled)
             .iconClick(
-                enabled = enabled, role = Role.Button, interactionSource = interaction, wash = false,
+                enabled = enabled,
+                role = Role.Button,
+                interactionSource = interaction,
+                wash = false,
                 onClick = onClick,
             )
             .semantics { contentDescription = description },
@@ -181,7 +188,9 @@ internal fun EditorIconButton(
     ) {
         val ink = if (hovered) colors.ink else tint
         Icon(
-            painter, contentDescription = null, tint = if (enabled) ink else ink.copy(alpha = DISABLED_ALPHA),
+            painter,
+            contentDescription = null,
+            tint = if (enabled) ink else ink.copy(alpha = DISABLED_ALPHA),
             modifier = Modifier.size(iconSize),
         )
     }
@@ -199,8 +208,11 @@ internal fun Pill(text: String, background: Color, ink: Color, modifier: Modifie
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text.uppercase(), color = ink, fontSize = AppTheme.typography.overline.fontSize,
-            fontWeight = FontWeight.ExtraBold, letterSpacing = 0.7.sp,
+            text.uppercase(),
+            color = ink,
+            fontSize = AppTheme.typography.overline.fontSize,
+            fontWeight = FontWeight.ExtraBold,
+            letterSpacing = 0.7.sp,
         )
     }
 }
@@ -236,8 +248,12 @@ internal fun SegmentTrack(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    label, fontSize = fontSize, fontWeight = FontWeight.SemiBold, maxLines = 1,
-                    color = if (on) colors.ink else colors.dim, overflow = TextOverflow.Ellipsis,
+                    label,
+                    fontSize = fontSize,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    color = if (on) colors.ink else colors.dim,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
@@ -252,8 +268,12 @@ internal fun Caption(
     fontSize: TextUnit = TypeSizes.overline,
 ) {
     Text(
-        text.uppercase(), modifier = modifier, color = editorColors().faint, fontSize = fontSize,
-        fontWeight = FontWeight.ExtraBold, letterSpacing = 1.2.sp,
+        text.uppercase(),
+        modifier = modifier,
+        color = editorColors().faint,
+        fontSize = fontSize,
+        fontWeight = FontWeight.ExtraBold,
+        letterSpacing = 1.2.sp,
     )
 }
 

@@ -30,7 +30,8 @@ class BibleViewModelBookMatchTest {
     fun loadBible() {
         dir = Files.createTempDirectory("cp-bible-bookmatch-test").toFile()
         SpbFixture.spbFile(
-            dir, name = "test.spb",
+            dir,
+            name = "test.spb",
             content = SpbFixture.buildContent(
             title = "Book Match Bible",
             books = listOf(

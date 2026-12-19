@@ -113,7 +113,10 @@ private fun MainDesktopScope.PictureWiring() {
         // Through the ViewModel's own lock: walking the state list directly races the download
         // coroutine and the folder watcher, and the CME lands on the event thread.
         currentOnPicturesLoaded?.invoke(
-            folderId, folder.name, folder.absolutePath, picturesViewModel.imagesSnapshot(),
+            folderId,
+            folder.name,
+            folder.absolutePath,
+            picturesViewModel.imagesSnapshot(),
         )
     }
 

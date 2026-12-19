@@ -54,7 +54,9 @@ internal fun simulatedWindowFrame(position: WindowPosition, size: DpSize): Simul
         null
     } else {
         SimulatedWindowFrame(
-            position.x.value.roundToInt(), position.y.value.roundToInt(),
-            size.width.value.roundToInt(), size.height.value.roundToInt(),
+            position.x.value.roundToInt(),
+            position.y.value.roundToInt(),
+            size.width.value.roundToInt(),
+            size.height.value.roundToInt(),
         )
     }

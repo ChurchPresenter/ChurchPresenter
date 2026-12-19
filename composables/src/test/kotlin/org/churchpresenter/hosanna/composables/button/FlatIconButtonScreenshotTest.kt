@@ -30,8 +30,13 @@ class FlatIconButtonScreenshotTest {
                     FlatIconButtonSize.entries.forEach { size ->
                         val source = remember { frozenSource(state) }
                         FlatIconButton(
-                            testIcon(), "Present", {}, interactionSource = source,
-                            size = size, tone = tone, enabled = state != ButtonState.Disabled,
+                            testIcon(),
+                            "Present",
+                            {},
+                            interactionSource = source,
+                            size = size,
+                            tone = tone,
+                            enabled = state != ButtonState.Disabled,
                         )
                     }
                 }

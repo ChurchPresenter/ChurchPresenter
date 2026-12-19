@@ -114,8 +114,11 @@ class CrosswordEngineTest {
         val puzzle = assertNotNull(
             CrosswordEngine.build(
                 listOf(
-                    clue(1, "PATIENCE"), clue(2, "PEACE", Direction.DOWN),
-                    clue(3, "GENTLENESS"), clue(4, "JOY", Direction.DOWN), clue(5, "LOVE"),
+                    clue(1, "PATIENCE"),
+                    clue(2, "PEACE", Direction.DOWN),
+                    clue(3, "GENTLENESS"),
+                    clue(4, "JOY", Direction.DOWN),
+                    clue(5, "LOVE"),
                 ),
             ),
         )

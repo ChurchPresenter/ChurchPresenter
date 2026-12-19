@@ -117,8 +117,11 @@ class FontPickerPartsTest {
                 Column {
                     FontFamilyRow(face(), selected = true, highlighted = false, onPick = { picks++ }, onHover = {})
                     FontFamilyRow(
-                        face().copy(name = "Other"), selected = false, highlighted = true,
-                        onPick = { picks++ }, onHover = {},
+                        face().copy(name = "Other"),
+                        selected = false,
+                        highlighted = true,
+                        onPick = { picks++ },
+                        onHover = {},
                     )
                 }
             }

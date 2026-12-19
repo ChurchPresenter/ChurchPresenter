@@ -34,15 +34,23 @@ internal fun drawWithEffects(graphics: Graphics2D, layout: TextLayout, text: Att
     spans.forEach { span ->
         span.effects.shadow?.let { shadow ->
             paintBlurred(
-                graphics, span.glyphs, shadow.color, spreadPt = 0.0, blurPt = shadow.blurPt,
-                offsetXPt = shadow.offsetXPt, offsetYPt = shadow.offsetYPt,
+                graphics,
+                span.glyphs,
+                shadow.color,
+                spreadPt = 0.0,
+                blurPt = shadow.blurPt,
+                offsetXPt = shadow.offsetXPt,
+                offsetYPt = shadow.offsetYPt,
             )
         }
     }
     spans.forEach { span ->
         span.effects.glow?.let { glow ->
             paintBlurred(
-                graphics, span.glyphs, glow.color, spreadPt = glow.radiusPt * GLOW_SPREAD,
+                graphics,
+                span.glyphs,
+                glow.color,
+                spreadPt = glow.radiusPt * GLOW_SPREAD,
                 blurPt = glow.radiusPt * (1 - GLOW_SPREAD),
             )
         }

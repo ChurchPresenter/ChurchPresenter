@@ -119,7 +119,10 @@ internal fun SongListScope.SongTableHeader(
     } // end header Row
 
         SongColumnsButton(
-            allColLabels, showColumnsMenu, { showColumnsMenu = it }, Modifier.align(Alignment.CenterEnd),
+            allColLabels,
+            showColumnsMenu,
+            { showColumnsMenu = it },
+            Modifier.align(Alignment.CenterEnd),
         )
 
         SongColumnsContextMenu(allColLabels, showMenu, menuOffset) { showMenu = false }

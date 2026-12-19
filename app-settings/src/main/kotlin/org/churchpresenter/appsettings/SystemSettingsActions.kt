@@ -111,8 +111,14 @@ internal object SwingSettingsActionUi : SettingsActionUi {
 
     override fun pickOption(question: String, title: String, options: Array<String>): Int =
         JOptionPane.showOptionDialog(
-            activeWindow(), question, title, JOptionPane.YES_NO_CANCEL_OPTION,
-            JOptionPane.QUESTION_MESSAGE, null, options, options[0],
+            activeWindow(),
+            question,
+            title,
+            JOptionPane.YES_NO_CANCEL_OPTION,
+            JOptionPane.QUESTION_MESSAGE,
+            null,
+            options,
+            options[0],
         )
 
     override fun onUiThread(block: () -> Unit) = SwingUtilities.invokeLater(block)

@@ -169,11 +169,18 @@ internal val documentJson = Json { encodeDefaults = true }
 internal val TODAY: LocalDate = LocalDate.of(2026, 9, 20)
 
 internal fun song(id: String, title: String = "Song $id") = ScheduleItem.SongItem(
-    id = id, songNumber = 1, title = title, songbook = "Hymns", songId = "Hymns::1",
+    id = id,
+    songNumber = 1,
+    title = title,
+    songbook = "Hymns",
+    songId = "Hymns::1",
 )
 
 internal fun heading(id: String, text: String = "Worship") = ScheduleItem.LabelItem(
-    id = id, text = text, textColor = "#FFFFFF", backgroundColor = "#5B9DF5",
+    id = id,
+    text = text,
+    textColor = "#FFFFFF",
+    backgroundColor = "#5B9DF5",
 )
 
 internal fun service(

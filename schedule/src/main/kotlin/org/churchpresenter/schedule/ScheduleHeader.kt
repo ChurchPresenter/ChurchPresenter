@@ -164,15 +164,25 @@ internal fun ScheduleHeader(
         ) {
             PillGroup {
                 ScheduleFileButtons(
-                    hiddenButtons, toolbarIconSize,
-                    onNewSchedule, onOpenSchedule, onSaveSchedule, onClearSchedule, canClear,
+                    hiddenButtons,
+                    toolbarIconSize,
+                    onNewSchedule,
+                    onOpenSchedule,
+                    onSaveSchedule,
+                    onClearSchedule,
+                    canClear,
                 )
                 if (scheduleToolbarDividerVisible(0, hiddenButtons)) PillDivider()
                 ScheduleHistoryButtons(hiddenButtons, toolbarIconSize, canUndo, canRedo, onUndo, onRedo)
                 if (scheduleToolbarDividerVisible(1, hiddenButtons)) PillDivider()
                 SchedulePlanningButtons(
-                    hiddenButtons, toolbarIconSize, onAddLabel, onImportPlanningCenter, onOpenCalendar,
-                    canResetProgress, onResetProgress,
+                    hiddenButtons,
+                    toolbarIconSize,
+                    onAddLabel,
+                    onImportPlanningCenter,
+                    onOpenCalendar,
+                    canResetProgress,
+                    onResetProgress,
                 )
             }
         }

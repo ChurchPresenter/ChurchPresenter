@@ -36,22 +36,33 @@ internal fun LayoutSection(viewModel: BibleLottieGenViewModel) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             EnumDropdown(
-                Strings.bandLayout, cfg.layout, SlotLayout.entries, { Strings.bandEnumLabel("layout", it.name) },
+                Strings.bandLayout,
+                cfg.layout,
+                SlotLayout.entries,
+                { Strings.bandEnumLabel("layout", it.name) },
                 modifier = Modifier.weight(1f),
             ) { v -> viewModel.updateConfig { it.copy(layout = v) } }
             EnumDropdown(
-                Strings.bandLabel("reference", kind), cfg.referencePlacement, ReferencePlacement.entries,
+                Strings.bandLabel("reference", kind),
+                cfg.referencePlacement,
+                ReferencePlacement.entries,
                 { Strings.bandLabel("reference_${it.name.lowercase()}", kind) },
                 modifier = Modifier.weight(1f),
             ) { v -> viewModel.updateConfig { it.copy(referencePlacement = v) } }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             EnumDropdown(
-                Strings.bandLabel("text_align", kind), cfg.textAlign, BandTextAlign.entries, alignLabel,
+                Strings.bandLabel("text_align", kind),
+                cfg.textAlign,
+                BandTextAlign.entries,
+                alignLabel,
                 modifier = Modifier.weight(1f),
             ) { v -> viewModel.updateConfig { it.copy(textAlign = v) } }
             EnumDropdown(
-                Strings.bandLabel("reference_align", kind), cfg.referenceAlign, BandTextAlign.entries, alignLabel,
+                Strings.bandLabel("reference_align", kind),
+                cfg.referenceAlign,
+                BandTextAlign.entries,
+                alignLabel,
                 modifier = Modifier.weight(1f),
             ) { v -> viewModel.updateConfig { it.copy(referenceAlign = v) } }
         }

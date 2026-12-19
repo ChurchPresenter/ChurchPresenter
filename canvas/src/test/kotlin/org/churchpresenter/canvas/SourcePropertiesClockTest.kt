@@ -174,7 +174,8 @@ class SourcePropertiesClockTest {
         chooseFromDropdown(showing = "24h", option = "12h")
 
         assertEquals(
-            Fixture.clock("clk-12h").copy(timeFormat = "12h"), get(),
+            Fixture.clock("clk-12h").copy(timeFormat = "12h"),
+            get(),
             "the format dropdown may write only the format",
         )
     }
@@ -203,7 +204,8 @@ class SourcePropertiesClockTest {
         toggleCheckbox(Check.SHOW_HOURS)
 
         assertEquals(
-            Fixture.clock("clk-hours").copy(showHours = false), get(),
+            Fixture.clock("clk-hours").copy(showHours = false),
+            get(),
             "Show Hours may write only its own flag",
         )
         checkboxes()[Check.SHOW_HOURS].assertIsOff()
@@ -214,7 +216,8 @@ class SourcePropertiesClockTest {
         toggleCheckbox(Check.SHOW_SECONDS)
 
         assertEquals(
-            Fixture.clock("clk-seconds").copy(showSeconds = false), get(),
+            Fixture.clock("clk-seconds").copy(showSeconds = false),
+            get(),
             "Show Seconds may write only its own flag",
         )
         checkboxes()[Check.SHOW_SECONDS].assertIsOff()
@@ -225,7 +228,8 @@ class SourcePropertiesClockTest {
         clickStyleButton("Bold")
 
         assertEquals(
-            Fixture.clock("clk-bold").copy(bold = false), get(),
+            Fixture.clock("clk-bold").copy(bold = false),
+            get(),
             "B may write only the bold flag",
         )
     }
@@ -401,7 +405,8 @@ class SourcePropertiesClockTest {
         commitField(Field.TARGET_MINUTE, "-5")
 
         assertEquals(
-            5, (get() as SceneSource.ClockSource).targetMinute,
+            5,
+            (get() as SceneSource.ClockSource).targetMinute,
             "the minus is refused, so it never goes below zero",
         )
     }
@@ -461,7 +466,8 @@ class SourcePropertiesClockTest {
             waitForIdle()
 
             assertEquals(
-                true, TimerStateManager.getState(id, 0).isRunning,
+                true,
+                TimerStateManager.getState(id, 0).isRunning,
                 "pressing Start must set the shared timer running",
             )
             onNodeWithText("Pause").assertExists("and the button must now offer the opposite action")
@@ -607,7 +613,8 @@ class SourcePropertiesClockTest {
             chooseFromDropdown(showing = "Countdown", option = "Count Up")
 
             assertEquals(
-                TimerStateManager.TimerState(0, false), TimerStateManager.getState(id, 0),
+                TimerStateManager.TimerState(0, false),
+                TimerStateManager.getState(id, 0),
                 "a stopwatch must not open holding what the countdown left behind",
             )
         }

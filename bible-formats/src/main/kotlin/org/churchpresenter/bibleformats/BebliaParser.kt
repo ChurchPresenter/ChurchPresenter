@@ -255,7 +255,11 @@ internal object BebliaParser {
                 "verse" -> {
                     inVerse = false
                     val patched = XmlToSpbConverter.applyPatch(
-                        verseText.toString(), resolvedLanguage, bookNumber, chapterNumber, verseNumber,
+                        verseText.toString(),
+                        resolvedLanguage,
+                        bookNumber,
+                        chapterNumber,
+                        verseNumber,
                     )
                     verses.add(BibleVerse(verseNumber, patched))
                 }

@@ -299,7 +299,11 @@ fun StageMonitorScreen(
                         layoutRow.cells.forEachIndexed { cellIndex, cell ->
                             if (cellIndex > 0) VerticalDivider(color = Color.DarkGray, thickness = 1.dp)
                             StageZoneBox(
-                                sm, cell.slot.toZone(), renderData, mediaViewModel, ::inCell,
+                                sm,
+                                cell.slot.toZone(),
+                                renderData,
+                                mediaViewModel,
+                                ::inCell,
                                 Modifier.weight(sizes.rowCellWidths[rowIndex][cellIndex]),
                             )
                         }

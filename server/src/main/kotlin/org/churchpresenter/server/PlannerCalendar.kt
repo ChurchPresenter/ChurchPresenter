@@ -124,7 +124,12 @@ internal fun ScheduleItem.asPlannerRow(): PlannerRow {
         is ScheduleItem.BibleVerseItem -> PlannerRow(id, kind, displayText, bookId = bookId)
         is ScheduleItem.MinistryItem -> PlannerRow(id, kind, title, subtitle = detail)
         is ScheduleItem.CueItem -> PlannerRow(
-            id, kind, displayText, cueAt = absoluteTime, cueOffsetMinutes = offsetMinutes, enabled = enabled,
+            id,
+            kind,
+            displayText,
+            cueAt = absoluteTime,
+            cueOffsetMinutes = offsetMinutes,
+            enabled = enabled,
         )
         else -> PlannerRow(id, kind, displayText)
     }

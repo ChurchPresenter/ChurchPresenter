@@ -260,7 +260,8 @@ class AtemClientSocketTest {
             val frameCount = ((commit[commit.size - 2].toInt() and 0xFF) shl 8) or
                 (commit[commit.size - 1].toInt() and 0xFF)
             assertEquals(
-                3, frameCount,
+                3,
+                frameCount,
                 "the commit carries the frame count",
             )
         }
@@ -413,7 +414,10 @@ class AtemClientSocketTest {
         FakeAtemSwitcher().use { fake ->
             runBlocking {
                 AtemClient.cutKey(
-                    "127.0.0.1", fake.port, AtemKey(useDsk = false, mixEffect = 0, keyer = 0), onAir = true,
+                    "127.0.0.1",
+                    fake.port,
+                    AtemKey(useDsk = false, mixEffect = 0, keyer = 0),
+                    onAir = true,
                 )
             }
             assertTrue(fake.commandsNamed("CKOn").isNotEmpty(), "the keyer command reached the switcher")
@@ -591,7 +595,10 @@ class AtemClientSocketTest {
             try {
                 runBlocking {
                     client.uploadClipEncoded(
-                        slot = 1, frameCount = 1, name = "stateless", nextFrame = { payload },
+                        slot = 1,
+                        frameCount = 1,
+                        name = "stateless",
+                        nextFrame = { payload },
                     )
                 }
             } finally {

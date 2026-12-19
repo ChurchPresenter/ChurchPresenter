@@ -11,7 +11,12 @@ class BibleTabRemoteSelectionTest {
     @Test
     fun `a matching verse item navigates the browser to it`() = bibleTab(
         selectedVerseItem = ScheduleItem.BibleVerseItem(
-            id = "1", bookName = "John", chapter = 3, verseNumber = 16, verseText = "v", bookId = 43,
+            id = "1",
+            bookName = "John",
+            chapter = 3,
+            verseNumber = 16,
+            verseText = "v",
+            bookId = 43,
         ),
     ) { vm, _ ->
         waitForIdle()
@@ -23,7 +28,11 @@ class BibleTabRemoteSelectionTest {
     @Test
     fun `a verse item resolves by book name even without a bookId`() = bibleTab(
         selectedVerseItem = ScheduleItem.BibleVerseItem(
-            id = "1", bookName = "Psalms", chapter = 23, verseNumber = 1, verseText = "v",
+            id = "1",
+            bookName = "Psalms",
+            chapter = 23,
+            verseNumber = 1,
+            verseText = "v",
         ),
     ) { vm, _ ->
         waitForIdle()
@@ -34,7 +43,11 @@ class BibleTabRemoteSelectionTest {
     @Test
     fun `a verse item for a book that doesn't exist leaves the default selection alone`() = bibleTab(
         selectedVerseItem = ScheduleItem.BibleVerseItem(
-            id = "1", bookName = "Acts", chapter = 1, verseNumber = 1, verseText = "v",
+            id = "1",
+            bookName = "Acts",
+            chapter = 1,
+            verseNumber = 1,
+            verseText = "v",
         ),
     ) { vm, _ ->
         waitForIdle()

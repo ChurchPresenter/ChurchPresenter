@@ -76,7 +76,13 @@ class OmtVideoRendererTest {
             kind = OffscreenOutputKind.OMT,
         )
         return OmtVideoRenderer(
-            sender, context, assignment, width = W, height = H, fps = 60, onReceiverSeen = onReceiverSeen,
+            sender,
+            context,
+            assignment,
+            width = W,
+            height = H,
+            fps = 60,
+            onReceiverSeen = onReceiverSeen,
         )
     }
 

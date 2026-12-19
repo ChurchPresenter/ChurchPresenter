@@ -91,7 +91,10 @@ class PresetPreviewTest {
         try {
             repeat(3) { index -> writePng(File(folder, "shot$index.png")) }
             val item = ScheduleItem.PictureItem(
-                id = "p", folderPath = folder.absolutePath, folderName = folder.name, imageCount = 3,
+                id = "p",
+                folderPath = folder.absolutePath,
+                folderName = folder.name,
+                imageCount = 3,
             )
 
             preview(item) {
@@ -113,7 +116,10 @@ class PresetPreviewTest {
             File(folder, "notes.txt").writeText("not a picture")
             File(folder, "nested.png").mkdirs()
             val item = ScheduleItem.PictureItem(
-                id = "p", folderPath = folder.absolutePath, folderName = folder.name, imageCount = 4,
+                id = "p",
+                folderPath = folder.absolutePath,
+                folderName = folder.name,
+                imageCount = 4,
             )
 
             preview(item) { awaitText("2 pictures") }
@@ -125,7 +131,10 @@ class PresetPreviewTest {
     @Test
     fun `a folder that is not there says so rather than drawing nothing`() {
         val item = ScheduleItem.PictureItem(
-            id = "p", folderPath = "/no/such/folder", folderName = "gone", imageCount = 3,
+            id = "p",
+            folderPath = "/no/such/folder",
+            folderName = "gone",
+            imageCount = 3,
         )
 
         preview(item) { assertTrue(shows("/no/such/folder")) }
@@ -137,7 +146,10 @@ class PresetPreviewTest {
         try {
             writePng(File(folder, "one.png"))
             val item = ScheduleItem.PictureItem(
-                id = "p", folderPath = folder.absolutePath, folderName = folder.name, imageCount = 1,
+                id = "p",
+                folderPath = folder.absolutePath,
+                folderName = folder.name,
+                imageCount = 1,
                 soundtrack = PictureSoundtrack(tracks = listOf("/music/a.mp3", "/music/b.mp3")),
             )
             preview(item) { awaitText("With audio: 2 track(s)") }
@@ -156,7 +168,11 @@ class PresetPreviewTest {
     @Test
     fun `a deck that is not there says so`() {
         val item = ScheduleItem.PresentationItem(
-            id = "d", filePath = "/no/such/deck.pptx", fileName = "deck", slideCount = 4, fileType = "pptx",
+            id = "d",
+            filePath = "/no/such/deck.pptx",
+            fileName = "deck",
+            slideCount = 4,
+            fileType = "pptx",
         )
 
         preview(item) { assertTrue(shows("/no/such/deck.pptx")) }
@@ -165,7 +181,10 @@ class PresetPreviewTest {
     @Test
     fun `a stream is described rather than played`() {
         val item = ScheduleItem.MediaItem(
-            id = "m", mediaUrl = "rtsp://camera.local/live", mediaTitle = "camera", mediaType = "url",
+            id = "m",
+            mediaUrl = "rtsp://camera.local/live",
+            mediaTitle = "camera",
+            mediaType = "url",
         )
 
         preview(item, PreviewSources(video = { _, _ -> })) { assertTrue(shows("rtsp://camera.local/live")) }
@@ -174,7 +193,10 @@ class PresetPreviewTest {
     @Test
     fun `without a player a clip says the preview is unavailable`() {
         val item = ScheduleItem.MediaItem(
-            id = "m", mediaUrl = "/clips/welcome.mp4", mediaTitle = "welcome", mediaType = "local",
+            id = "m",
+            mediaUrl = "/clips/welcome.mp4",
+            mediaTitle = "welcome",
+            mediaType = "local",
         )
 
         preview(item) { assertTrue(shows("needs the app")) }

@@ -400,8 +400,13 @@ class StartupArchiveTest {
     @Test
     fun `clean-up in a folder that is not there does nothing`() {
         val archive = StartupArchive(
-            archive = File(root, "nowhere/app-26.1.2.jsa"), userDir = File(root, "none"), classpath = listOf(jar),
-            vmVersion = "v", java = java, classList = classList, trust = trusting,
+            archive = File(root, "nowhere/app-26.1.2.jsa"),
+            userDir = File(root, "none"),
+            classpath = listOf(jar),
+            vmVersion = "v",
+            java = java,
+            classList = classList,
+            trust = trusting,
         )
 
         assertTrue(archive.cleanUp().isEmpty())

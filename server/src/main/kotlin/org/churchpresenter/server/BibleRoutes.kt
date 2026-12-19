@@ -209,8 +209,11 @@ private fun Route.dictionaryRoutes(
                         val text = bible.getChapterVerses(bId, ch)
                             .firstOrNull { it.verseNumber == vs }?.verseText ?: ""
                         DictionaryVerseDto(
-                            bookName = bookName, chapter = ch, verse = vs,
-                            reference = "$bookName $ch:$vs", text = text,
+                            bookName = bookName,
+                            chapter = ch,
+                            verse = vs,
+                            reference = "$bookName $ch:$vs",
+                            text = text,
                         )
                     }
                     call.respondText(

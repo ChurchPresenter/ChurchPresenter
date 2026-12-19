@@ -51,7 +51,8 @@ class ThemeFromSettingsTest {
     @Test
     fun `system itself round-trips rather than only being the fallback`() {
         assertEquals(
-            ThemeMode.SYSTEM, themeFromSettings("SYSTEM"),
+            ThemeMode.SYSTEM,
+            themeFromSettings("SYSTEM"),
             "SYSTEM must be reachable by name, not only by failing to match",
         )
     }

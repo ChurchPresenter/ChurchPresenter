@@ -76,7 +76,8 @@ internal object KeynoteDrawableParser {
     private fun parseShapeCore(index: ObjectIndex, message: IwaMessage): KnDrawable.Shape {
         val geometry = geometryOf(message.message(F.SHAPE_SUPER))
         val style = KeynoteStyleResolver.resolveShapeStyle(
-            index, message.message(F.SHAPE_STYLE)?.varint(F.REFERENCE_IDENTIFIER),
+            index,
+            message.message(F.SHAPE_STYLE)?.varint(F.REFERENCE_IDENTIFIER),
         )
         val path = message.message(F.SHAPE_PATHSOURCE)?.let { parsePathSource(it) }
         return KnDrawable.Shape(
@@ -100,10 +101,16 @@ internal object KeynoteDrawableParser {
         val paragraphs = storage?.let { KeynoteTextParser.parseParagraphs(index, it) } ?: emptyList()
         return if (paragraphs.any { it.text.isNotBlank() }) {
             val layout = KeynoteTextBoxStyle.resolveTextBoxLayout(
-                index, shapeArchive.message(F.SHAPE_STYLE)?.varint(F.REFERENCE_IDENTIFIER),
+                index,
+                shapeArchive.message(F.SHAPE_STYLE)?.varint(F.REFERENCE_IDENTIFIER),
             )
             KnDrawable.Text(
-                shape.geometry, shape, paragraphs, layout.shrinkToFit, layout.verticalAlignment, layout.padding,
+                shape.geometry,
+                shape,
+                paragraphs,
+                layout.shrinkToFit,
+                layout.verticalAlignment,
+                layout.padding,
             )
         } else {
             shape
@@ -192,9 +199,12 @@ internal object KeynoteDrawableParser {
                 }
                 PATH_CURVE_TO -> if (points.size >= CURVE_POINTS) {
                     result.curveTo(
-                        points[0].first, points[0].second,
-                        points[1].first, points[1].second,
-                        points[2].first, points[2].second,
+                        points[0].first,
+                        points[0].second,
+                        points[1].first,
+                        points[1].second,
+                        points[2].first,
+                        points[2].second,
                     )
                     hasContent = true
                 }

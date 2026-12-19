@@ -80,9 +80,7 @@ fun PresenterOutputContent(
     // Resolved here rather than at the caller so no output path can forget to do it.
     // Remembered: a profile is merged into the document and decoded, which is real work to repeat
     // on every recomposition. Keyed on both sides, so it is redone exactly when one changes.
-    val outputSettings = remember(appSettings, profile) {
-        appSettings.resolvedFor(profile)
-    }
+    val outputSettings = remember(appSettings, profile) { appSettings.resolvedFor(profile) }
     val modeCrossfadeDuration = modeCrossfadeDuration(outputSettings.bibleSettings, outputSettings.songSettings)
     val displayedVerses by presenterManager.displayedVerses
     val nextVerses by presenterManager.nextVerses
@@ -146,7 +144,10 @@ fun PresenterOutputContent(
                     ) {
                         var prevEffectiveMode by remember { mutableStateOf(effectiveMode) }
                         val screenCrossfadeActive = isScreenCrossfadeActive(
-                        outputSettings.bibleSettings, outputSettings.songSettings, effectiveMode, prevEffectiveMode,
+                        outputSettings.bibleSettings,
+                            outputSettings.songSettings,
+                            effectiveMode,
+                            prevEffectiveMode,
                     )
                         if (effectiveMode != prevEffectiveMode) prevEffectiveMode = effectiveMode
                         val modeContent: @Composable (Presenting) -> Unit = { mode ->

@@ -18,8 +18,11 @@ class PlannerLibraryTest {
     private val songs = listOf(
         SongItem("12", "Holy, Holy, Holy", "Hymns", lyrics = listOf("\nHoly, holy, holy! Lord God Almighty")),
         SongItem(
-            "3", "Amazing Grace", "Hymns",
-            secondaryTitle = "Удивительная благодать", lyrics = listOf("how sweet"),
+            "3",
+            "Amazing Grace",
+            "Hymns",
+            secondaryTitle = "Удивительная благодать",
+            lyrics = listOf("how sweet"),
         ),
         SongItem("1", "Here I Am", "Praise"),
     )
@@ -54,14 +57,22 @@ class PlannerLibraryTest {
     @Test
     fun `rows go to the page with their kind, and what lets the picker open them again`() {
         val service = PlannedService(
-            id = "s", date = "2026-09-20", name = "Sunday", startTime = "10:00",
+            id = "s",
+            date = "2026-09-20",
+            name = "Sunday",
+            startTime = "10:00",
             items = listOf(
                 ScheduleItem.LabelItem("l", "Worship", "#FFFFFF", "#336699"),
                 ScheduleItem.SongItem("a", 3, "Amazing Grace", "Hymns", songId = "Hymns::3"),
                 ScheduleItem.SongItem("b", 0, "Untitled", "Loose"),
                 ScheduleItem.BibleVerseItem(
-                    id = "v", bookName = "John", chapter = 3, verseNumber = 16, verseText = "",
-                    bookId = 43, displayText = "John 3:16",
+                    id = "v",
+                    bookName = "John",
+                    chapter = 3,
+                    verseNumber = 16,
+                    verseText = "",
+                    bookId = 43,
+                    displayText = "John 3:16",
                 ),
                 ScheduleItem.MinistryItem("m", "Offering", "Ushers"),
                 ScheduleItem.CueItem(id = "c", action = CueAction.BLANK, absoluteTime = "09:55", enabled = false),

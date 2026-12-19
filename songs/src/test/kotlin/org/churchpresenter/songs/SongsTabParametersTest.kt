@@ -234,8 +234,11 @@ class SongsTabParametersTest {
             MaterialTheme {
                 Column {
                     LyricLines(
-                        listOf("one", "two"), Color.Black, activeLineIndex = 1,
-                        onLineClick = { clicks += it }, onLineDoubleClick = { doubles += it },
+                        listOf("one", "two"),
+                        Color.Black,
+                        activeLineIndex = 1,
+                        onLineClick = { clicks += it },
+                        onLineDoubleClick = { doubles += it },
                     )
                 }
             }

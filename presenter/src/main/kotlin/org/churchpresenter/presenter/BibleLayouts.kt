@@ -136,7 +136,14 @@ internal fun BoxWithConstraintsScope.BibleFullScreenStack(
         // measurement and returns 1f when it fits, so gating here measured every
         // translation twice over.
         val fitScale = rememberFitScale(
-            visible, bs, isLowerThird, scaleFactor, density, textMeasurer, constraints.maxWidth, constraints.maxHeight,
+            visible,
+            bs,
+            isLowerThird,
+            scaleFactor,
+            density,
+            textMeasurer,
+            constraints.maxWidth,
+            constraints.maxHeight,
         ) { scale -> everyBlockFits(scale) }
         val dividerColor = if (isKey) Color.White else Color.White.copy(alpha = BIBLE_DIVIDER_ALPHA)
         // Half the spacing either side of the divider, so the rule sits on the centre line of
@@ -256,8 +263,14 @@ internal fun BoxWithConstraintsScope.BibleLowerThirdGrid(slide: BibleSlide) {
             }
         }
         val fitScale = rememberFitScale(
-            lowerThirdMultiVisible, bs, isLowerThird, scaleFactor, density, textMeasurer,
-            constraints.maxWidth, constraints.maxHeight,
+            lowerThirdMultiVisible,
+            bs,
+            isLowerThird,
+            scaleFactor,
+            density,
+            textMeasurer,
+            constraints.maxWidth,
+            constraints.maxHeight,
         ) { scale -> everyBlockFits(scale) }
         val gap = with(density) { gapPx(fitScale).toDp() }
         Column(modifier = Modifier.fillMaxWidth().wrapContentHeight()) {

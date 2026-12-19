@@ -114,7 +114,9 @@ internal fun DefaultsTab(
             CardText(
                 title = stringResource(Res.string.calendar_auto_load_lead),
                 subtitle = stringResource(
-                    Res.string.calendar_auto_load_lead_sub, AUTO_LOAD_LEAD_MIN, AUTO_LOAD_LEAD_MAX,
+                    Res.string.calendar_auto_load_lead_sub,
+                    AUTO_LOAD_LEAD_MIN,
+                    AUTO_LOAD_LEAD_MAX,
                 ),
             )
             NumberField(

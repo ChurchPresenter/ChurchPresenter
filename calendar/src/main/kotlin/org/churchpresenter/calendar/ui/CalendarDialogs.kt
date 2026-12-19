@@ -144,26 +144,7 @@ internal fun CalendarDialogs(
         )
     }
 
-    dialogs.loadConfirmFor?.let { service ->
-        LoadServiceConfirm(
-            currentCount = host.currentSchedule().size,
-            onReplace = {
-                host.loadIntoSchedule(
-                    service.rowsForSchedule(), service.timingForSchedule(), true, service.armed, service.startTime,
-                )
-                dialogs.loadConfirmFor = null
-                onLoaded()
-            },
-            onAppend = {
-                host.loadIntoSchedule(
-                    service.rowsForSchedule(), service.timingForSchedule(), false, service.armed, service.startTime,
-                )
-                dialogs.loadConfirmFor = null
-                onLoaded()
-            },
-            onDismiss = { dialogs.loadConfirmFor = null },
-        )
-    }
+    LoadConfirmation(host, dialogs, onLoaded)
 }
 
 /** The service sheet: a new service on the selected day, or [existing] being edited. */
@@ -361,3 +342,36 @@ private suspend fun ScheduleItem.withBookResolved(
 }
 
 private val CONFIRM_WIDTH = 420.dp
+
+/** Asked before a run of show goes into a Schedule tab: replace what is there, or add to it. */
+@Composable
+private fun LoadConfirmation(host: CalendarHost, dialogs: CalendarDialogState, onLoaded: () -> Unit) {
+    dialogs.loadConfirmFor?.let { service ->
+        LoadServiceConfirm(
+            currentCount = host.currentSchedule().size,
+            onReplace = {
+                host.loadIntoSchedule(
+                    service.rowsForSchedule(),
+                    service.timingForSchedule(),
+                    true,
+                    service.armed,
+                    service.startTime,
+                )
+                dialogs.loadConfirmFor = null
+                onLoaded()
+            },
+            onAppend = {
+                host.loadIntoSchedule(
+                    service.rowsForSchedule(),
+                    service.timingForSchedule(),
+                    false,
+                    service.armed,
+                    service.startTime,
+                )
+                dialogs.loadConfirmFor = null
+                onLoaded()
+            },
+            onDismiss = { dialogs.loadConfirmFor = null },
+        )
+    }
+}

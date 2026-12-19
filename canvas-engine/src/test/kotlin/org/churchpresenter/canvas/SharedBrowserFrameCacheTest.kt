@@ -509,7 +509,11 @@ class SharedBrowserFrameCacheTest {
     @Test
     fun `buildBrowserLaunchCommand includes the browser path, debug port, user data dir and window size`() {
         val command = buildBrowserLaunchCommand(
-            "/usr/bin/google-chrome", 9222, "/tmp/cp-browser-xyz", 1920, 1080,
+            "/usr/bin/google-chrome",
+            9222,
+            "/tmp/cp-browser-xyz",
+            1920,
+            1080,
         )
         assertTrue(command.first() == "/usr/bin/google-chrome")
         assertTrue(command.contains("--remote-debugging-port=9222"))
@@ -579,6 +583,10 @@ private const val SESSION_END_TIMEOUT_MS = 5_000L
 private const val SHUTDOWN_TIMEOUT_MS = 5_000L
 
 private val PAGE = SharedBrowserFrameCache.BrowserPage(
-    url = "https://example.org", renderWidth = 640, renderHeight = 360,
-    customCss = "", fps = 30, forceTransparent = false,
+    url = "https://example.org",
+    renderWidth = 640,
+    renderHeight = 360,
+    customCss = "",
+    fps = 30,
+    forceTransparent = false,
 )

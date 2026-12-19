@@ -206,9 +206,14 @@ fun StatisticsManager.exportFilteredXls(file: File, fromMs: Long, toMs: Long): B
     getAllVersesInRange(fromMs, toMs).forEachIndexed { rank, verse ->
         val row = versesSheet.createRow(rowIndex++)
         row.writeCells(
-            (rank + 1).toDouble(), verse.bibleName, verse.bookName, verse.chapter.toDouble(),
-            verse.verseNumber.toDouble(), verse.count.toDouble(),
-            dateFmt.format(Date(verse.firstUsed)), dateFmt.format(Date(verse.lastUsed)),
+            (rank + 1).toDouble(),
+            verse.bibleName,
+            verse.bookName,
+            verse.chapter.toDouble(),
+            verse.verseNumber.toDouble(),
+            verse.count.toDouble(),
+            dateFmt.format(Date(verse.firstUsed)),
+            dateFmt.format(Date(verse.lastUsed)),
         )
     }
     for (column in 0..7) versesSheet.autoSizeColumn(column)
@@ -226,7 +231,9 @@ fun StatisticsManager.exportFilteredXls(file: File, fromMs: Long, toMs: Long): B
     getActivityByPeriod(fromMs, toMs).forEach { pt ->
         val row = actSheet.createRow(rowIndex++)
         row.writeCells(
-            pt.label, pt.songCount.toDouble(), pt.verseCount.toDouble(),
+            pt.label,
+            pt.songCount.toDouble(),
+            pt.verseCount.toDouble(),
             (pt.songCount + pt.verseCount).toDouble(),
         )
     }

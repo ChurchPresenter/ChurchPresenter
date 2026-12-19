@@ -87,7 +87,9 @@ class ResolverTest {
             "c" to RowTiming(startAt = "10:30", leadSeconds = 999_999, atEnd = "hold"),
         )
         val rows = arrayOf(
-            RemoteRow.Ministry("a", "A"), RemoteRow.Ministry("b", "B"), RemoteRow.Ministry("c", "C"),
+            RemoteRow.Ministry("a", "A"),
+            RemoteRow.Ministry("b", "B"),
+            RemoteRow.Ministry("c", "C"),
         )
         val resolved = resolver.resolve(remote(*rows).copy(timing = timing), local = null)!!.service.timing
 
@@ -157,7 +159,10 @@ class ResolverTest {
     @Test
     fun `a ref comes back only from the local copy of the same service`() {
         val local = PlannedService(
-            id = "svc", date = "2026-09-27", name = "Sunday", startTime = "10:00",
+            id = "svc",
+            date = "2026-09-27",
+            name = "Sunday",
+            startTime = "10:00",
             items = listOf(ScheduleItem.WebsiteItem("w", "https://church.example/live", "Stream")),
         )
 
@@ -234,9 +239,14 @@ class ResolverTest {
     fun `hostile input never throws and never creates a row that goes on screen`() {
         val random = Random(20260920)
         val onScreen = setOf(
-            ScheduleItem.PictureItem::class, ScheduleItem.PresentationItem::class, ScheduleItem.MediaItem::class,
-            ScheduleItem.WebsiteItem::class, ScheduleItem.CueItem::class, ScheduleItem.LowerThirdItem::class,
-            ScheduleItem.SceneItem::class, ScheduleItem.DictionaryItem::class,
+            ScheduleItem.PictureItem::class,
+            ScheduleItem.PresentationItem::class,
+            ScheduleItem.MediaItem::class,
+            ScheduleItem.WebsiteItem::class,
+            ScheduleItem.CueItem::class,
+            ScheduleItem.LowerThirdItem::class,
+            ScheduleItem.SceneItem::class,
+            ScheduleItem.DictionaryItem::class,
         )
         val junk = { "\u0000‮<script>../../etc/passwd" + random.nextBytes(64).decodeToString() }
         repeat(200) {

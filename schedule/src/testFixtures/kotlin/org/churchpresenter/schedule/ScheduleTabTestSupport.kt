@@ -226,7 +226,9 @@ internal fun ScheduleViewModel.seedService() {
     addLabel("Welcome", "#FFFFFF", "#203040")
     addSong(songNumber = 42, title = "Amazing Grace", songbook = "Hymnal")
     addBibleVerse(
-        bookName = "John", chapter = 3, verseNumber = 16,
+        bookName = "John",
+        chapter = 3,
+        verseNumber = 16,
         verseText = "For God so loved the world.",
     )
     addWebsite(url = "https://example.org", title = "Notices")

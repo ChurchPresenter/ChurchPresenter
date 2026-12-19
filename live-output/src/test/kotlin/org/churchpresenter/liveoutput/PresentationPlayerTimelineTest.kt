@@ -56,7 +56,12 @@ class PresentationPlayerTimelineTest {
         timeline: Timeline? = null,
         transition: SlideTransitionSpec? = null,
     ) = Slide(
-        index, notes = "", transition = transition, layers = layers, timeline = timeline, fidelity = Fidelity.NATIVE,
+        index,
+        notes = "",
+        transition = transition,
+        layers = layers,
+        timeline = timeline,
+        fidelity = Fidelity.NATIVE,
     )
 
     private fun deck(vararg slides: Slide): Deck {
@@ -196,7 +201,12 @@ class PresentationPlayerTimelineTest {
     @Test
     fun `a slide with a movie layer and no extracted file still draws its poster`() {
         val movie = LayerSpec.Media(
-            id = "movie", zIndex = 0, boundsPt = bounds, shapeIndex = 0, contentRectPt = bounds, mediaFile = null,
+            id = "movie",
+            zIndex = 0,
+            boundsPt = bounds,
+            shapeIndex = 0,
+            contentRectPt = bounds,
+            mediaFile = null,
         )
         val p = player(
             deck(

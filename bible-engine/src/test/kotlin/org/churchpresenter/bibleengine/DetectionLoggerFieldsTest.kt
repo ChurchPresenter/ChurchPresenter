@@ -98,7 +98,8 @@ class DetectionLoggerFieldsTest {
     @Test
     fun `optional correlation fields are written when present`() {
         DetectionLogger.log(
-            "spoken", "",
+            "spoken",
+            "",
             event(sessionId = "S01", segmentId = "seg-7", sttStartTime = 12.5, bm25Score = 3.5, bm25Ratio = 2.0),
         )
 

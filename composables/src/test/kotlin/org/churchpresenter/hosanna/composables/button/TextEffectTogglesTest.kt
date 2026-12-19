@@ -36,7 +36,12 @@ class TextEffectTogglesTest {
         setContent {
             HosannaSurface {
                 TextOutlineToggle(
-                    checked, { checked = it }, { opened++ }, "Outline", "Outline options", color = Color.Red,
+                    checked,
+                    { checked = it },
+                    { opened++ },
+                    "Outline",
+                    "Outline options",
+                    color = Color.Red,
                 )
             }
         }
@@ -57,7 +62,12 @@ class TextEffectTogglesTest {
         setContent {
             HosannaSurface {
                 TextBackingToggle(
-                    checked, { checked = it }, { opened++ }, "Backing", "Backing options", color = Color.Blue,
+                    checked,
+                    { checked = it },
+                    { opened++ },
+                    "Backing",
+                    "Backing options",
+                    color = Color.Blue,
                 )
             }
         }

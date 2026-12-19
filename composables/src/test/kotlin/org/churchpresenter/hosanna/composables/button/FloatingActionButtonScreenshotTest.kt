@@ -39,13 +39,24 @@ class FloatingActionButtonScreenshotTest {
                 ) {
                     FabSize.entries.forEach { size ->
                         FloatingActionButton(
-                            testIcon(), "Add", {}, interactionSource = remember { frozenSource(state) },
-                            size = size, intent = intent, tonal = tonal, enabled = enabled,
+                            testIcon(),
+                            "Add",
+                            {},
+                            interactionSource = remember { frozenSource(state) },
+                            size = size,
+                            intent = intent,
+                            tonal = tonal,
+                            enabled = enabled,
                         )
                     }
                     ExtendedFloatingActionButton(
-                        "Add layer", testIcon(), {}, interactionSource = remember { frozenSource(state) },
-                        intent = intent, tonal = tonal, enabled = enabled,
+                        "Add layer",
+                        testIcon(),
+                        {},
+                        interactionSource = remember { frozenSource(state) },
+                        intent = intent,
+                        tonal = tonal,
+                        enabled = enabled,
                     )
                 }
             }

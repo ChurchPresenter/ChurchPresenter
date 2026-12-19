@@ -161,7 +161,12 @@ internal fun report(
         val cpu = it.cpuMs?.let { total -> (total - previousCpu).also { previousCpu = total }.toString() } ?: "-"
         appendLine(
             "%8d | %8d | %8s | %8s | %s".format(
-                Locale.ROOT, it.atMs, it.atMs - previous, cpu, it.classes?.toString() ?: "-", it.name,
+                Locale.ROOT,
+                it.atMs,
+                it.atMs - previous,
+                cpu,
+                it.classes?.toString() ?: "-",
+                it.name,
             ),
         )
         previous = it.atMs

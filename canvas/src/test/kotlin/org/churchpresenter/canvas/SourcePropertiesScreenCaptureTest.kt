@@ -73,7 +73,11 @@ class SourcePropertiesScreenCaptureTest {
     @Test
     fun `every stored value is shown by the field that owns it`() {
         val region = Fixture.capture().copy(
-            captureX = 100, captureY = 200, captureWidth = 800, captureHeight = 600, captureInterval = 250,
+            captureX = 100,
+            captureY = 200,
+            captureWidth = 800,
+            captureHeight = 600,
+            captureInterval = 250,
         )
         capturePanel(region) { _ ->
             assertFieldShows("100", "the capture X field")
@@ -255,7 +259,8 @@ class SourcePropertiesScreenCaptureTest {
         commitField(Field.INTERVAL, "1")
 
         assertEquals(
-            33, (get() as SceneSource.ScreenCaptureSource).captureInterval,
+            33,
+            (get() as SceneSource.ScreenCaptureSource).captureInterval,
             "the fastest capture is 33ms — about 30fps",
         )
     }
@@ -297,7 +302,8 @@ class SourcePropertiesScreenCaptureTest {
         tapSliderUnder("Capture Interval", fraction = 1f)
 
         assertEquals(
-            1000, (get() as SceneSource.ScreenCaptureSource).captureInterval,
+            1000,
+            (get() as SceneSource.ScreenCaptureSource).captureInterval,
             "the interval applies to both capture modes",
         )
     }

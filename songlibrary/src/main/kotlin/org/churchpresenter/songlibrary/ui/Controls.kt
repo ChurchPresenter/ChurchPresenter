@@ -125,7 +125,9 @@ object LibraryType {
     val title: TextStyle
         @Composable @ReadOnlyComposable
         get() = style(
-            AppTheme.typography.reading.fontSize, FontWeight.ExtraBold, tracking = (-0.3).sp,
+            AppTheme.typography.reading.fontSize,
+            FontWeight.ExtraBold,
+            tracking = (-0.3).sp,
         )
     val body: TextStyle
         @Composable @ReadOnlyComposable
@@ -142,7 +144,9 @@ object LibraryType {
     val columnHead: TextStyle
         @Composable @ReadOnlyComposable
         get() = style(
-            AppTheme.typography.micro.fontSize, FontWeight.ExtraBold, tracking = 0.9.sp,
+            AppTheme.typography.micro.fontSize,
+            FontWeight.ExtraBold,
+            tracking = 0.9.sp,
         )
 
     /** [size] in the theme's font; what is left out is inherited from where the text is drawn. */

@@ -73,13 +73,25 @@ private class BoxGeometry(builder: LottieBuilder, val cfg: LottieGenConfig) {
     val infoSizePx = emToPx(cfg.infoSize.toDouble(), baseSize)
     val detailSizePx = emToPx(cfg.detailSize.toDouble(), baseSize)
     val nameM = TextMeasurer.measure(
-        cfg.nameText, cfg.fontFamily, nameSizePx.toFloat(), cfg.nameWeight, cfg.nameTransform,
+        cfg.nameText,
+        cfg.fontFamily,
+        nameSizePx.toFloat(),
+        cfg.nameWeight,
+        cfg.nameTransform,
     )
     val infoM = TextMeasurer.measure(
-        cfg.infoText, cfg.fontFamily, infoSizePx.toFloat(), cfg.infoWeight, cfg.infoTransform,
+        cfg.infoText,
+        cfg.fontFamily,
+        infoSizePx.toFloat(),
+        cfg.infoWeight,
+        cfg.infoTransform,
     )
     val detailM = TextMeasurer.measure(
-        cfg.detailText, cfg.fontFamily, detailSizePx.toFloat(), cfg.detailWeight, cfg.detailTransform,
+        cfg.detailText,
+        cfg.fontFamily,
+        detailSizePx.toFloat(),
+        cfg.detailWeight,
+        cfg.detailTransform,
     )
 
     val paddingX = emToPx(BOX_PAD_X_EM, baseSize)
@@ -332,7 +344,8 @@ private fun LottieBuilder.addLogo(g: BoxGeometry) {
         KeyframeInput(END_PCT, jsonArrayOf(FULL_PERCENT_D)),
     )
     addImageLayer(
-        "Logo", "logo_0",
+        "Logo",
+        "logo_0",
         LottieBuilder.defaultTransform(
             opacity = LottieBuilder.animatedProp(opKFs),
             position = LottieBuilder.animatedProp(posKFs),

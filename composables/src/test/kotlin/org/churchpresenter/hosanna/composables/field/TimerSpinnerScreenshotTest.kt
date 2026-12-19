@@ -36,7 +36,9 @@ class TimerSpinnerScreenshotTest {
     @Test
     fun stepperHovered() = hosannaComponent(section, "stepper_hovered") {
         TimerSpinner(
-            3725, {}, labels,
+            3725,
+            {},
+            labels,
             interactionSources = remember {
                 TimerUnit.entries.associateWith {
                     if (it == TimerUnit.Minutes) frozenSource(ButtonState.Hovered) else MutableInteractionSource()

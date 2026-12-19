@@ -36,12 +36,21 @@ class AddScheduleItemTest {
         )
 
     private fun bibleVerse() = ScheduleItem.BibleVerseItem(
-        id = "b", bookName = "John", chapter = 3, verseNumber = 16,
-        verseText = "For God so loved", verseRange = "16", bookId = 43,
+        id = "b",
+        bookName = "John",
+        chapter = 3,
+        verseNumber = 16,
+        verseText = "For God so loved",
+        verseRange = "16",
+        bookId = 43,
     )
 
     private fun presentation() = ScheduleItem.PresentationItem(
-        id = "p", filePath = "/decks/sunday.pdf", fileName = "sunday", slideCount = 4, fileType = "pdf",
+        id = "p",
+        filePath = "/decks/sunday.pdf",
+        fileName = "sunday",
+        slideCount = 4,
+        fileType = "pdf",
     )
 
     private fun picture() =
@@ -51,7 +60,11 @@ class AddScheduleItemTest {
         ScheduleItem.MediaItem(id = "m", mediaUrl = "/clips/welcome.mp4", mediaTitle = "Welcome", mediaType = "local")
 
     private fun dictionary() = ScheduleItem.DictionaryItem(
-        id = "d", number = "G5485", word = "χάρις", transliteration = "charis", definition = "grace",
+        id = "d",
+        number = "G5485",
+        word = "χάρις",
+        transliteration = "charis",
+        definition = "grace",
     )
 
     private fun announcement() = ScheduleItem.AnnouncementItem(id = "a", text = "Service starts at 10")
@@ -83,8 +96,12 @@ class AddScheduleItemTest {
     @Test
     fun `a single picture is added as that picture, not its folder`() {
         val one = ScheduleItem.PictureItem(
-            id = "pic", folderPath = "/photos/advent", folderName = "advent", imageCount = 12,
-            displayText = "candle.jpg", imagePath = "/photos/advent/candle.jpg",
+            id = "pic",
+            folderPath = "/photos/advent",
+            folderName = "advent",
+            imageCount = 12,
+            displayText = "candle.jpg",
+            imagePath = "/photos/advent/candle.jpg",
         )
         assertEquals(listOf("singlePicture:/photos/advent/candle.jpg:12"), add(one).first.added)
     }
@@ -138,8 +155,11 @@ class AddScheduleItemTest {
         val notContent = listOf(
             ScheduleItem.LabelItem(id = "l", text = "Part 2", textColor = "#fff", backgroundColor = "#000"),
             ScheduleItem.LowerThirdItem(
-                id = "lt", presetId = "welcome", presetLabel = "Welcome",
-                pauseAtFrame = false, pauseDurationMs = 0,
+                id = "lt",
+                presetId = "welcome",
+                presetLabel = "Welcome",
+                pauseAtFrame = false,
+                pauseDurationMs = 0,
             ),
             ScheduleItem.SceneItem(id = "sc", sceneId = "scene-1", sceneName = "Opening"),
         )
@@ -156,8 +176,11 @@ class AddScheduleItemTest {
         val plan = listOf(
             ScheduleItem.LabelItem(id = "l", text = "Part 2", textColor = "#fff", backgroundColor = "#000"),
             ScheduleItem.LowerThirdItem(
-                id = "lt", presetId = "welcome", presetLabel = "Welcome",
-                pauseAtFrame = true, pauseDurationMs = 1500,
+                id = "lt",
+                presetId = "welcome",
+                presetLabel = "Welcome",
+                pauseAtFrame = true,
+                pauseDurationMs = 1500,
             ),
             ScheduleItem.SceneItem(id = "sc", sceneId = "scene-1", sceneName = "Opening"),
             ScheduleItem.CueItem(id = "cue", action = "blank"),

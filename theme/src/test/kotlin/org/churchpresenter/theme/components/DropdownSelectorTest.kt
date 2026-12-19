@@ -303,7 +303,9 @@ class DropdownSelectorTest {
         setContent {
             MaterialTheme {
                 DropdownSelector(
-                    label = "Fruit", items = listOf("Pear", "Plum"), selected = selected,
+                    label = "Fruit",
+                    items = listOf("Pear", "Plum"),
+                    selected = selected,
                     onSelectedChange = { selected = it },
                 )
             }

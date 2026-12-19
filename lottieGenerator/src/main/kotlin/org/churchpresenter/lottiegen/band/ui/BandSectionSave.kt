@@ -54,7 +54,9 @@ internal fun SaveSection(viewModel: BibleLottieGenViewModel) {
         modifier = Modifier.fillMaxWidth(),
     )
     Text(
-        Strings.bandSaveHint, fontSize = AppTheme.typography.overline.fontSize, lineHeight = 15.sp,
+        Strings.bandSaveHint,
+        fontSize = AppTheme.typography.overline.fontSize,
+        lineHeight = 15.sp,
         color = Tokens.HintText,
     )
 }
@@ -63,11 +65,17 @@ internal fun SaveSection(viewModel: BibleLottieGenViewModel) {
 private fun SummaryRow(label: String, value: String) {
     Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            label, fontSize = AppTheme.typography.overline.fontSize, color = Tokens.HintText, maxLines = 1,
+            label,
+            fontSize = AppTheme.typography.overline.fontSize,
+            color = Tokens.HintText,
+            maxLines = 1,
             modifier = Modifier.width(74.dp),
         )
         Text(
-            value, fontSize = AppTheme.typography.captionSmall.fontSize, color = Tokens.OutlineText, maxLines = 1,
+            value,
+            fontSize = AppTheme.typography.captionSmall.fontSize,
+            color = Tokens.OutlineText,
+            maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
     }

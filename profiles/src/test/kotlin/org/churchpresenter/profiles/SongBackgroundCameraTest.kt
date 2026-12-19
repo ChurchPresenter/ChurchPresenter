@@ -25,11 +25,16 @@ import kotlin.test.assertEquals
 class SongBackgroundCameraTest {
 
     private val webcam = CameraDevice(
-        name = "Logitech BRIO", path = "avfoundation://1", displayName = "Logitech BRIO",
+        name = "Logitech BRIO",
+        path = "avfoundation://1",
+        displayName = "Logitech BRIO",
     )
     private val card = CameraDevice(
-        name = "DeckLink Mini Recorder", path = "decklink://1", displayName = "DeckLink: Mini Recorder",
-        isDeckLink = true, deckLinkIndex = 1,
+        name = "DeckLink Mini Recorder",
+        path = "decklink://1",
+        displayName = "DeckLink: Mini Recorder",
+        isDeckLink = true,
+        deckLinkIndex = 1,
     )
 
     private fun blankLayer() = SceneSource.CameraSource(id = "layer", name = "Stage")
@@ -83,8 +88,12 @@ class SongBackgroundCameraTest {
     @Test
     fun `changing device clears the format and connection the old one was set to`() {
         val pinned = CameraDeviceRef(
-            devicePath = "decklink://1", deviceName = "DeckLink Mini Recorder",
-            videoFormat = "1920x1080@30", videoConnection = 4, isDeckLink = true, deckLinkIndex = 1,
+            devicePath = "decklink://1",
+            deviceName = "DeckLink Mini Recorder",
+            videoFormat = "1920x1080@30",
+            videoConnection = 4,
+            isDeckLink = true,
+            deckLinkIndex = 1,
         )
 
         val moved = cameraRefOn(pinned, webcam)

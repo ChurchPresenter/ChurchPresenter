@@ -88,7 +88,9 @@ class WentLiveUsageEventsTest {
     @Test
     fun `a bilingual song on outputs set to different languages is dual language and split screen`() {
         val song = SongItem(
-            number = "1", title = "Amazing Grace", lyrics = listOf("Amazing grace"),
+            number = "1",
+            title = "Amazing Grace",
+            lyrics = listOf("Amazing grace"),
             secondaryLyrics = listOf("Divnaya blagodat"),
         )
         val settings = settings(

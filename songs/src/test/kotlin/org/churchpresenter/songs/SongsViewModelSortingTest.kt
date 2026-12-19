@@ -75,8 +75,12 @@ class SongsViewModelSortingTest {
         val target = File(File(dir, songbook), "$number - $title.song")
         SongFileParser().writeSongFile(
             SongItem(
-                number = number, title = title, songbook = songbook,
-                author = author, composer = composer, tune = tune,
+                number = number,
+                title = title,
+                songbook = songbook,
+                author = author,
+                composer = composer,
+                tune = tune,
                 lyrics = listOf("[Verse 1]", "a line"),
             ),
             target.absolutePath,

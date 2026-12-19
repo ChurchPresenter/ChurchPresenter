@@ -45,7 +45,9 @@ class SongsViewModelPlayCountSortTest {
     private fun song(number: String, title: String) {
         SongFileParser().writeSongFile(
             SongItem(
-                number = number, title = title, songbook = "Hymnal",
+                number = number,
+                title = title,
+                songbook = "Hymnal",
                 lyrics = listOf("[Verse 1]", "a line"),
             ),
             File(File(dir, "Hymnal"), "$number - $title.song").absolutePath,

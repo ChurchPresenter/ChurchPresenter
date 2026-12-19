@@ -58,8 +58,12 @@ class ControlOptionsTest {
         setContent {
             MaterialTheme {
                 TooltipIconButton(
-                    painter = ColorPainter(Color.Blue), text = "Refresh", onClick = { clicks++ },
-                    modifier = Modifier, enabled = true, size = FlatIconButtonSize.Panel,
+                    painter = ColorPainter(Color.Blue),
+                    text = "Refresh",
+                    onClick = { clicks++ },
+                    modifier = Modifier,
+                    enabled = true,
+                    size = FlatIconButtonSize.Panel,
                     tone = IconTone.Success,
                 )
             }

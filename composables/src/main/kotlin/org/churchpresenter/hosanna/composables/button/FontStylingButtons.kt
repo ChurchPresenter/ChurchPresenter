@@ -200,7 +200,11 @@ fun SplitToggleButton(
                 enabled = enabled,
                 contentDescription = optionsContentDescription,
                 click = Modifier.clickable(
-                    optionsInteractionSource, null, enabled, role = Role.Button, onClick = onOpenOptions,
+                    optionsInteractionSource,
+                    null,
+                    enabled,
+                    role = Role.Button,
+                    onClick = onOpenOptions,
                 ),
             ) {
                 SegmentGlyph(painterResource(Res.drawable.ic_arrow_down), base.content, SplitButtonDefaults.ChevronIcon)

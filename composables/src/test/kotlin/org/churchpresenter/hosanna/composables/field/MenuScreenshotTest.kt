@@ -25,7 +25,9 @@ class MenuScreenshotTest {
                     MenuItem("Paste", {}, enabled = false)
                     MenuDivider()
                     MenuItem(
-                        "Export", {}, supporting = "A copy for the congregation, with no row times",
+                        "Export",
+                        {},
+                        supporting = "A copy for the congregation, with no row times",
                         supportingLines = 3,
                     )
                 }

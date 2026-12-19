@@ -163,7 +163,14 @@ internal class DemoNarrator(root: File) {
 
     private fun mac(text: String, wav: File) {
         val process = ProcessBuilder(
-            "say", "-v", voice, "--file-format=WAVE", "--data-format=LEI16@44100", "-o", wav.path, text,
+            "say",
+            "-v",
+            voice,
+            "--file-format=WAVE",
+            "--data-format=LEI16@44100",
+            "-o",
+            wav.path,
+            text,
         ).redirectErrorStream(true).start()
         val log = process.inputStream.bufferedReader().readText()
         check(process.waitFor() == 0 && wav.isFile) { "say failed: $log" }

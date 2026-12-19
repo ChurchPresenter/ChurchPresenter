@@ -259,7 +259,10 @@ internal fun SongBoxLayer(
             ) {
                 OutlinedText(
                     text = voicedDisplayText(
-                        item.lines, profile.transform, letterEm, wordEm,
+                        item.lines,
+                        profile.transform,
+                        letterEm,
+                        wordEm,
                         voiceColors = if (isKey || item.element != SongStyleElement.LYRICS) {
                             null
                         } else {

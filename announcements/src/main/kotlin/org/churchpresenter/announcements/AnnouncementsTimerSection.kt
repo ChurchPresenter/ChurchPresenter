@@ -126,7 +126,10 @@ internal fun AnnouncementsTabScope.AnnouncementsTimerSection(viewModel: Announce
             val amPmSuffix = if (use24Hour) "" else " $amPm"
             Text(
                 text = "$timerTargetTimeLabel %02d:%02d:%02d%s".format(
-                    displayHour(viewModel.targetHour), viewModel.targetMinute, viewModel.targetSecond, amPmSuffix,
+                    displayHour(viewModel.targetHour),
+                    viewModel.targetMinute,
+                    viewModel.targetSecond,
+                    amPmSuffix,
                 ),
                 style = AppTheme.typography.captionStrong,
                 color = AppTheme.colors.primary,
@@ -183,7 +186,8 @@ private fun AnnouncementsTabScope.DurationSteppers(viewModel: AnnouncementsViewM
         verticalAlignment = Alignment.Top,
     ) {
         TimerColumn(
-            hrText, hrLabel,
+            hrText,
+            hrLabel,
             onIncrement = {
                 viewModel.stepTimerHours(1)
             viewModel.saveToSettings(onSettingsChange)
@@ -203,7 +207,8 @@ private fun AnnouncementsTabScope.DurationSteppers(viewModel: AnnouncementsViewM
         )
         sepBox()
         TimerColumn(
-            minText, minLabel,
+            minText,
+            minLabel,
             onIncrement = {
                 viewModel.stepTimerMinutes(1)
             viewModel.saveToSettings(onSettingsChange)
@@ -223,7 +228,8 @@ private fun AnnouncementsTabScope.DurationSteppers(viewModel: AnnouncementsViewM
         )
         sepBox()
         TimerColumn(
-            secText, secLabel,
+            secText,
+            secLabel,
             onIncrement = {
                 viewModel.stepTimerSeconds(1)
             viewModel.saveToSettings(onSettingsChange)
@@ -273,7 +279,8 @@ private fun AnnouncementsTabScope.ClockSteppers(
         verticalAlignment = Alignment.Top,
     ) {
         TimerColumn(
-            tHrText, hrLabel,
+            tHrText,
+            hrLabel,
             onIncrement = {
                 viewModel.stepTargetHour(1)
             viewModel.saveToSettings(onSettingsChange)
@@ -293,7 +300,8 @@ private fun AnnouncementsTabScope.ClockSteppers(
         )
         sepBox()
         TimerColumn(
-            tMinText, minLabel,
+            tMinText,
+            minLabel,
             onIncrement = {
                 viewModel.stepTargetMinute(1)
             viewModel.saveToSettings(onSettingsChange)
@@ -313,7 +321,8 @@ private fun AnnouncementsTabScope.ClockSteppers(
         )
         sepBox()
         TimerColumn(
-            tSecText, secLabel,
+            tSecText,
+            secLabel,
             onIncrement = {
                 viewModel.stepTargetSecond(1)
             viewModel.saveToSettings(onSettingsChange)

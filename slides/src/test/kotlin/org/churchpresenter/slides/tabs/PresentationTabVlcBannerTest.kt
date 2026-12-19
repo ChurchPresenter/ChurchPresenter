@@ -160,7 +160,8 @@ class PresentationTabVlcBannerTest {
             node.boundsInRoot.center.y in title.top..title.bottom
         }
         assertEquals(
-            1, inTitleRow.size,
+            1,
+            inTitleRow.size,
             "expected exactly one dismiss button in the banner's row, found ${inTitleRow.size}",
         )
         clears[inTitleRow.single().index].performClick()

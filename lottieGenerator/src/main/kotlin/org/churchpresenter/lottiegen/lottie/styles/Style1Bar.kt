@@ -95,13 +95,25 @@ private class BarGeometry(builder: LottieBuilder, val cfg: LottieGenConfig) {
     val infoSizePx = emToPx(cfg.infoSize.toDouble(), baseSize)
     val detailSizePx = emToPx(cfg.detailSize.toDouble(), baseSize)
     val nameM = TextMeasurer.measure(
-        cfg.nameText, cfg.fontFamily, nameSizePx.toFloat(), cfg.nameWeight, cfg.nameTransform,
+        cfg.nameText,
+        cfg.fontFamily,
+        nameSizePx.toFloat(),
+        cfg.nameWeight,
+        cfg.nameTransform,
     )
     val infoM = TextMeasurer.measure(
-        cfg.infoText, cfg.fontFamily, infoSizePx.toFloat(), cfg.infoWeight, cfg.infoTransform,
+        cfg.infoText,
+        cfg.fontFamily,
+        infoSizePx.toFloat(),
+        cfg.infoWeight,
+        cfg.infoTransform,
     )
     val detailM = TextMeasurer.measure(
-        cfg.detailText, cfg.fontFamily, detailSizePx.toFloat(), cfg.detailWeight, cfg.detailTransform,
+        cfg.detailText,
+        cfg.fontFamily,
+        detailSizePx.toFloat(),
+        cfg.detailWeight,
+        cfg.detailTransform,
     )
 
     /** Zero when Detail is hidden, so a preset with it off renders byte-identically to before. */
@@ -220,7 +232,8 @@ private fun LottieBuilder.addLogo(g: BarGeometry) {
         KeyframeInput(END_PCT, jsonArrayOf(FULL_PERCENT_D)),
     )
     addImageLayer(
-        "Logo", "logo_0",
+        "Logo",
+        "logo_0",
         LottieBuilder.defaultTransform(
             opacity = LottieBuilder.animatedProp(opKFs),
             position = LottieBuilder.animatedProp(posKFs),
@@ -319,7 +332,8 @@ private fun LottieBuilder.addMaskedLine(g: BarGeometry, line: BarLine) {
         )
     }
     addShapeLayer(
-        line.maskName, maskShapes,
+        line.maskName,
+        maskShapes,
         LottieBuilder.defaultTransform(
             position = LottieBuilder.staticPropArray(
                 g.textBaseX + maskOffsetX,
@@ -383,7 +397,8 @@ private fun LottieBuilder.addAccentBar(g: BarGeometry) {
         )
     }
     addShapeLayer(
-        "Accent Bar", shapes,
+        "Accent Bar",
+        shapes,
         LottieBuilder.defaultTransform(
             opacity = LottieBuilder.animatedProp(opKFs),
             position = LottieBuilder.animatedProp(posKFs),
@@ -431,7 +446,8 @@ private fun LottieBuilder.addBackground(g: BarGeometry) {
     }
 
     addShapeLayer(
-        "Background", buildJsonArray { add(makeGroup(items)) },
+        "Background",
+        buildJsonArray { add(makeGroup(items)) },
         LottieBuilder.defaultTransform(
             position = LottieBuilder.staticPropArray(bgX, g.baseY, 0.0),
             anchor = LottieBuilder.staticPropArray(anchorX, 0.0, 0.0),

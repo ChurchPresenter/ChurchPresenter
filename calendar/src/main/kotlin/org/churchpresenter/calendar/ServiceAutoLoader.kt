@@ -199,7 +199,11 @@ class ServiceAutoLoader(
 
     private fun load(service: PlannedService, replace: Boolean) {
         host.loadIntoSchedule(
-            service.rowsForSchedule(), service.timingForSchedule(), replace, service.armed, service.startTime,
+            service.rowsForSchedule(),
+            service.timingForSchedule(),
+            replace,
+            service.armed,
+            service.startTime,
         )
     }
 

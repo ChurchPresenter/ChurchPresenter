@@ -111,7 +111,10 @@ class ProfileOutputsPageTest {
                     ScreenAssignment(
                         activeProfileId = "main",
                         targetDisplay = 1,
-                        targetBoundsX = 1920, targetBoundsY = 0, targetBoundsW = 1920, targetBoundsH = 1080,
+                        targetBoundsX = 1920,
+                        targetBoundsY = 0,
+                        targetBoundsW = 1920,
+                        targetBoundsH = 1080,
                     ),
                     ScreenAssignment(activeProfileId = "stage", targetDisplay = 2),
                 ),

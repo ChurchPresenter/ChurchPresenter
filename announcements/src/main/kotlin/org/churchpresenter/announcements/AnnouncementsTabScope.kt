@@ -363,9 +363,12 @@ internal fun rememberAnnouncementsLabels(): AnnouncementsLabels {
     val fadeText = stringResource(Res.string.animation_fade)
     val noneText = stringResource(Res.string.animation_none)
     val animItems = listOf(
-        slideFromBottomText, slideFromTopText,
-        slideFromLeftText, slideFromRightText,
-        fadeText, noneText,
+        slideFromBottomText,
+        slideFromTopText,
+        slideFromLeftText,
+        slideFromRightText,
+        fadeText,
+        noneText,
     )
     return remember(
         timerExpiredLabel, startLabel, pauseLabel, resetLabel, hrLabel, minLabel, secLabel, slideFromLeftText,

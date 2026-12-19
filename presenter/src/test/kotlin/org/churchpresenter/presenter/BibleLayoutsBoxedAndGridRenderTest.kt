@@ -104,8 +104,10 @@ class BibleLayoutsBoxedAndGridRenderTest {
             settings(
                 2,
                 listOf(
-                    0 to BibleStyleElement.TEXT, 0 to BibleStyleElement.REFERENCE,
-                    1 to BibleStyleElement.TEXT, 1 to BibleStyleElement.REFERENCE,
+                    0 to BibleStyleElement.TEXT,
+                    0 to BibleStyleElement.REFERENCE,
+                    1 to BibleStyleElement.TEXT,
+                    1 to BibleStyleElement.REFERENCE,
                 ),
                 lowerThird = true,
             ),

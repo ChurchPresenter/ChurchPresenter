@@ -89,8 +89,14 @@ private fun paintGtkTitleBar(window: Window, style: TitleBarStyle) {
         val display = display ?: return
         val value = gtkThemeVariant(style).toByteArray()
         api.XChangeProperty(
-            display, NativeLong(id), api.XInternAtom(display, "_GTK_THEME_VARIANT", false),
-            api.XInternAtom(display, "UTF8_STRING", false), BYTE_FORMAT, PROP_MODE_REPLACE, value, value.size,
+            display,
+            NativeLong(id),
+            api.XInternAtom(display, "_GTK_THEME_VARIANT", false),
+            api.XInternAtom(display, "UTF8_STRING", false),
+            BYTE_FORMAT,
+            PROP_MODE_REPLACE,
+            value,
+            value.size,
         )
         api.XFlush(display)
     }
@@ -146,7 +152,9 @@ private object MacAppearance {
         send(
             send(cls("NSApplication"), sel("sharedApplication")),
             sel("performSelectorOnMainThread:withObject:waitUntilDone:"),
-            sel("setAppearance:"), appearance, 0,
+            sel("setAppearance:"),
+            appearance,
+            0,
         )
     }
 

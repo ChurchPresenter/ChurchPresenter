@@ -19,7 +19,9 @@ class SongPresenterPushFallbackTest {
     @Test
     fun `a translation's background directives never reach its slide lines`() {
         val song = SongItem(
-            number = "1", title = "A", lyrics = listOf("one"),
+            number = "1",
+            title = "A",
+            lyrics = listOf("one"),
             translations = listOf(SongTranslation(title = "B", lyrics = listOf("[background: color]", "uno"))),
         )
         assertEquals(listOf("uno"), song.presentableTranslations().single().lines)

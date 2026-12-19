@@ -44,7 +44,8 @@ class BibleViewModelTranslationOrderTest {
     private fun threeModules(): BibleSettings {
         listOf("p.spb" to "English", "s.spb" to "Русский", "t.spb" to "Deutsch").forEach { (file, text) ->
             SpbFixture.spbFile(
-                dir, name = file,
+                dir,
+                name = file,
                 content = SpbFixture.buildContent(
                     title = file,
                     books = listOf(SpbFixture.Book(43, "John", 1)),
@@ -112,7 +113,8 @@ class BibleViewModelTranslationOrderTest {
 
         assertEquals(listOf("p.spb", "s.spb", "t.spb"), model.loadedTranslations.value.map { it.fileName })
         assertEquals(
-            tokenBefore, model.verseSelectionToken.value,
+            tokenBefore,
+            model.verseSelectionToken.value,
             "nothing moved, so the live verse must not be re-emitted",
         )
     }

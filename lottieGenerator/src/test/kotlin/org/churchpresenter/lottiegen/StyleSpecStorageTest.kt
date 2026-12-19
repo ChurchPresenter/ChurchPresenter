@@ -169,8 +169,11 @@ class StyleSpecStorageTest {
         for (theme in themes) {
             val c = theme.colors
             for ((label, value) in listOf(
-                "name" to c.nameColor, "info" to c.infoColor, "accent" to c.accentColor,
-                "bg" to c.bgColor, "border" to c.borderColor,
+                "name" to c.nameColor,
+                "info" to c.infoColor,
+                "accent" to c.accentColor,
+                "bg" to c.bgColor,
+                "border" to c.borderColor,
             )) {
                 assertTrue(hex.matches(value), "${theme.name} $label is '$value', not a hex colour")
             }

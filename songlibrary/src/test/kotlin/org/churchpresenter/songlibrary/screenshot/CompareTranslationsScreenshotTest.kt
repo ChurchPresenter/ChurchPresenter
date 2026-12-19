@@ -124,7 +124,8 @@ class CompareTranslationsScreenshotTest {
         ).withTranslations(
             listOf(
                 language(
-                    "Русский", "О благодать",
+                    "Русский",
+                    "О благодать",
                     verses(
                         listOf(
                             "О благодать, спасён тобой",
@@ -152,7 +153,8 @@ class CompareTranslationsScreenshotTest {
                     ),
                 ),
                 language(
-                    "Українська", "О благодать",
+                    "Українська",
+                    "О благодать",
                     verses(
                         listOf(
                             "О благодать, мене знайшла,",
@@ -175,7 +177,8 @@ class CompareTranslationsScreenshotTest {
                     ),
                 ),
                 language(
-                    "Кыргызча", "Оо ырайым",
+                    "Кыргызча",
+                    "Оо ырайым",
                     verses(
                         listOf(
                             "Оо ырайым, кандай таттуу үн,",
@@ -218,7 +221,8 @@ class CompareTranslationsScreenshotTest {
         ).withTranslations(
             listOf(
                 language(
-                    "Русский", "Тихая ночь",
+                    "Русский",
+                    "Тихая ночь",
                     verses(
                         listOf("Тихая ночь, дивная ночь,", "Всё вокруг спит"),
                         listOf("Пастухи", "Видят свет"),

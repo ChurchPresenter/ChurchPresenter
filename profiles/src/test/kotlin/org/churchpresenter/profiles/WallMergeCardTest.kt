@@ -35,7 +35,11 @@ class WallMergeCardTest {
     private val wall = OutputProfile(id = "wall", name = "Sanctuary")
 
     private fun display() = ScreenAssignment(
-        targetDisplay = 1, targetBoundsX = 0, targetBoundsY = 0, targetBoundsW = 1920, targetBoundsH = 1080,
+        targetDisplay = 1,
+        targetBoundsX = 0,
+        targetBoundsY = 0,
+        targetBoundsW = 1920,
+        targetBoundsH = 1080,
         activeProfileId = "wall",
     )
 
@@ -48,7 +52,9 @@ class WallMergeCardTest {
 
     private fun proj(p: OutputProfile) =
         ProjectionSettings(
-            screenAssignments = listOf(display()), ndiOutputs = listOf(ndi()), outputProfiles = listOf(p),
+            screenAssignments = listOf(display()),
+            ndiOutputs = listOf(ndi()),
+            outputProfiles = listOf(p),
         )
 
     @AfterTest
@@ -61,9 +67,12 @@ class WallMergeCardTest {
         setContent {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 ProfileMergeCard(
-                    profile = profile, proj = proj(profile), tiles = tiles,
+                    profile = profile,
+                    proj = proj(profile),
+                    tiles = tiles,
                     onMergeChange = { profile = profile.copy(merge = it) },
-                    onMac = false, deckLinkSize = { null },
+                    onMac = false,
+                    deckLinkSize = { null },
                 )
             }
         }

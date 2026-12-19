@@ -31,8 +31,13 @@ class HiddenDialogsTest {
                 MemoryMonitorWindow(false, ThemeMode.LIGHT, {})
                 KonamiEasterEggDialog(false, {})
                 RemoteEventDialog(
-                    event = null, onAllow = {}, onAllowForSession = {}, onAllowPermanently = {},
-                    onBlockForSession = {}, onBlockPermanently = {}, onDeny = {},
+                    event = null,
+                    onAllow = {},
+                    onAllowForSession = {},
+                    onAllowPermanently = {},
+                    onBlockForSession = {},
+                    onBlockPermanently = {},
+                    onDeny = {},
                 )
             }
         }

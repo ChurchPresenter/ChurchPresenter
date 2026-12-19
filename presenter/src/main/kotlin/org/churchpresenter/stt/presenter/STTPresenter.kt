@@ -121,15 +121,13 @@ private fun STTPresenterContent(
     val translationShownPace = translationPace.takeIf { rsvp || !sttSettings.showTranslationInProgress }
     val transcript = rememberRevealed(segments, transcriptEpoch, transcriptShownPace)
     val translation = rememberRevealed(translationSegments, translationEpoch, translationShownPace)
-    val dripTranscription = transcript.drip
-    val dripTranslation = translation.drip
 
     // Only the newest [STTSettings.maxSegments] of them (0 keeps every one): how much of the
     // running transcript this output keeps is set per profile. A ticker, an RSVP flash and the
     // interleaved languages take them cut down so; a paragraph keeps them by where they start
     // instead (see paragraphCaption), so cutting the oldest out never re-wraps the lines after it.
-    val keptTranscription = keepNewest(dripTranscription.segments, sttSettings.maxSegments)
-    val keptTranslation = keepNewest(dripTranslation.segments, sttSettings.maxSegments)
+    val keptTranscription = keepNewest(transcript.drip.segments, sttSettings.maxSegments)
+    val keptTranslation = keepNewest(translation.drip.segments, sttSettings.maxSegments)
     val wordEm = spacingEm(sttSettings.wordSpacing, sttSettings.fontSize)
     val spaceTrackingEm = (spacingEm(sttSettings.letterSpacing, sttSettings.fontSize) + wordEm).takeIf { wordEm != 0f }
     // A ticker only ever adds words, so it never shows the ones still being rewritten; nor does RSVP,
@@ -139,19 +137,21 @@ private fun STTPresenterContent(
     val transcriptInk = CaptionInk(textColor, highlights, spaceTrackingEm)
     val translationInk = CaptionInk(translationColor, highlights, spaceTrackingEm)
     val transcriptSide = CaptionSide(
-        keptTranscription, inProgressText.takeIf { sttSettings.showInProgress && !ticker }, transcriptInk,
+        keptTranscription,
+        inProgressText.takeIf { sttSettings.showInProgress && !ticker },
+        transcriptInk,
         sttSettings.transcriptAllCaps,
     )
     val translationSide = CaptionSide(
-        keptTranslation, inProgressTranslation.takeIf { sttSettings.showTranslationInProgress && !ticker },
-        translationInk, sttSettings.translationAllCaps,
+        keptTranslation,
+        inProgressTranslation.takeIf { sttSettings.showTranslationInProgress && !ticker },
+        translationInk,
+        sttSettings.translationAllCaps,
     )
     val transcriptionText = shownCaption(transcript, transcriptSide, reading, sttSettings.maxSegments, ticker)
     val translationText = shownCaption(translation, translationSide, reading, sttSettings.maxSegments, ticker)
     val silenceFade = rememberSilenceFade(transcriptionText.text.text + "\u0000" + translationText.text.text, reading)
-    val faded = modifier.graphicsLayer {
-        alpha = silenceFade.value
-    }
+    val faded = modifier.graphicsLayer { alpha = silenceFade.value }
 
     val isBothMode = showTranscription && showTranslation
     // A ticker is one line, so two of them always stack
@@ -450,7 +450,10 @@ internal fun captionText(side: CaptionSide, flashWords: Int, reading: CaptionRea
     withReadingAids(
         buildDisplayText(
             captionBody(side.segments, side.inProgress, reading, side.allCaps),
-            side.segments.isNotEmpty(), reading, side.ink,
+            side.segments.isNotEmpty(),
+            reading,
+            side.ink,
         ),
-        flashWords, reading,
+        flashWords,
+        reading,
     )

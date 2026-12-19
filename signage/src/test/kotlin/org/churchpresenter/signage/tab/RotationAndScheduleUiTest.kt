@@ -133,13 +133,22 @@ class RotationAndScheduleUiTest {
         val folder = SignageFolderState(entries, settings, ready = true)
         val screen = PairedScreen("p", "Lobby", "h", Platform.LINUX_ARM64, "26.0.32", 1920, 1080, 0)
         val status = PlayerMessage.Status(
-            cec = CecState.WORKING, cpuPercent = 23, memoryPercent = 61, temperatureC = 54.6, uptimeSeconds = 270_000,
+            cec = CecState.WORKING,
+            cpuPercent = 23,
+            memoryPercent = 61,
+            temperatureC = 54.6,
+            uptimeSeconds = 270_000,
         )
         val result = PlayerMessage.WebTestResult(listOf(WebTestRun(15, 15.0, 30.0)), gpu = false)
         val link =
             ScreenLink(
-                "10.0.0.5", 0, "v", session = 1,
-                features = listOf(Features.WEB_TEST), status = status, webTest = result,
+                "10.0.0.5",
+                0,
+                "v",
+                session = 1,
+                features = listOf(Features.WEB_TEST),
+                status = status,
+                webTest = result,
             )
         val scheduled = mutableListOf<List<ScheduleBlock>>()
         val actions = ScreenActions({ _, _ -> }, {}, { _, _ -> }, {}, onSchedule = { _, blocks -> scheduled += blocks })

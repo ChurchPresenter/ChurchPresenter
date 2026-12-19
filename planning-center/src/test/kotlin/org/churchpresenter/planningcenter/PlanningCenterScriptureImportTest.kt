@@ -38,7 +38,8 @@ class PlanningCenterScriptureImportTest {
 
         val bibleDir = File(home, "bibles").also { it.mkdirs() }
         SpbFixture.spbFile(
-            bibleDir, name = "test.spb",
+            bibleDir,
+            name = "test.spb",
             content = SpbFixture.buildContent(
                 title = "Test Bible",
                 books = listOf(SpbFixture.Book(19, "Psalms", 1), SpbFixture.Book(43, "John", 3)),
@@ -101,7 +102,11 @@ class PlanningCenterScriptureImportTest {
 
     private fun item(id: String, title: String, description: String = "", itemType: String = "item") =
         PlanningCenterClient.PlanItem(
-            id = id, title = title, description = description, itemType = itemType, sequence = 0,
+            id = id,
+            title = title,
+            description = description,
+            itemType = itemType,
+            sequence = 0,
         )
 
     private fun loadPlan(vm: PlanningCenterImportViewModel, items: List<PlanningCenterClient.PlanItem>) {

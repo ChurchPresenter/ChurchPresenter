@@ -47,8 +47,10 @@ private fun MainWindowScope.askToShowDrawing(request: PendingDrawingRequest, sho
     val clientId = request.clientId
     val access = remoteAccessDecision(
         clientId,
-        remoteClientManager.allowedClients, remoteClientManager.blockedClients,
-        sessionAllowedClients, sessionBlockedClients,
+        remoteClientManager.allowedClients,
+        remoteClientManager.blockedClients,
+        sessionAllowedClients,
+        sessionBlockedClients,
     )
     val allow: () -> Unit = {
         if (!request.decision.isCompleted) {

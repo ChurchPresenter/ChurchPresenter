@@ -188,7 +188,8 @@ class KeynoteRasterizerTest {
             listOf(
                 Triple(1L, 1, Fixtures.ProtoWriter().apply { bytesField(2, reference(2L)) }.toByteArray()),
                 Triple(
-                    2L, 2,
+                    2L,
+                    2,
                     Fixtures.ProtoWriter().apply {
                     bytesField(3, tree)
                 bytesField(4, size)

@@ -182,8 +182,14 @@ class BibleEngineClientLinkTest {
     private fun BibleEngineClient.connect(level: String = "balanced", speed: String = "balanced") {
         start(
             EngineStart(
-                sttUrl = "http://127.0.0.1:1", bibleRoot = "", bibleFiles = emptyList(),
-                runLocal = false, host = "127.0.0.1", port = engine.port, level = level, continuationSpeed = speed,
+                sttUrl = "http://127.0.0.1:1",
+                bibleRoot = "",
+                bibleFiles = emptyList(),
+                runLocal = false,
+                host = "127.0.0.1",
+                port = engine.port,
+                level = level,
+                continuationSpeed = speed,
             ),
         )
         awaitUntil("the engine link to come up") { connected.value && engine.sessions.isNotEmpty() }
@@ -252,8 +258,13 @@ class BibleEngineClientLinkTest {
 
         c.start(
             EngineStart(
-            sttUrl = "http://127.0.0.1:1", bibleRoot = "", bibleFiles = emptyList(),
-            runLocal = false, host = "127.0.0.1", port = engine.port, level = "off",
+            sttUrl = "http://127.0.0.1:1",
+                bibleRoot = "",
+                bibleFiles = emptyList(),
+            runLocal = false,
+                host = "127.0.0.1",
+                port = engine.port,
+                level = "off",
         ),
         )
         awaitUntil("the second link to come up") {

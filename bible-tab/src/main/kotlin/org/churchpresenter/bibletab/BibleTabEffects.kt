@@ -117,7 +117,10 @@ internal fun BibleTabScope.BibleSplitLiveEffects(viewModel: BibleViewModel) {
             val primary = verses.first()
             if (!liveNavPageStep) {
                 verseStatistics?.recordVerseDisplay(
-                    primary.bibleName, primary.bookName, primary.chapter, primary.verseNumber,
+                    primary.bibleName,
+                    primary.bookName,
+                    primary.chapter,
+                    primary.verseNumber,
                 )
             }
             onVerseSelected(verses)

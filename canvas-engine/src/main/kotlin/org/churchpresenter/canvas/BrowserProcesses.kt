@@ -101,9 +101,12 @@ internal object BrowserProcesses {
             if (isWindows) {
                 // Find headless Chrome/Edge processes via wmic
                 val proc = ProcessBuilder(
-                    "wmic", "process", "where",
+                    "wmic",
+                    "process",
+                    "where",
                     "CommandLine like '%--headless%' and (Name='msedge.exe' or Name='chrome.exe')",
-                    "get", "ProcessId",
+                    "get",
+                    "ProcessId",
                 ).redirectErrorStream(true).start()
                 val output = proc.inputStream.bufferedReader().readText()
                 proc.waitFor(WMIC_TIMEOUT_S, java.util.concurrent.TimeUnit.SECONDS)

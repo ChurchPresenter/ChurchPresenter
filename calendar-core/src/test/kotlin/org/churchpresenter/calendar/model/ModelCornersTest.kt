@@ -33,8 +33,13 @@ class ModelCornersTest {
         date: String = "2026-09-27",
         id: String = "svc",
     ) = PlannedService(
-        id = id, date = date, name = "Sunday", startTime = start,
-        items = items, plannedSeconds = planned, timing = timing,
+        id = id,
+        date = date,
+        name = "Sunday",
+        startTime = start,
+        items = items,
+        plannedSeconds = planned,
+        timing = timing,
     )
 
     // ── Clock text ─────────────────────────────────────────────────────────────
@@ -59,7 +64,8 @@ class ModelCornersTest {
         assertEquals(ten, clockAfter(nine, planned = null, timing = loop, serviceStart = ten))
         assertNull(clockAfter(nine, planned = null, timing = loop, serviceStart = null), "no start, no end to it")
         assertEquals(
-            LocalTime.of(10, 5), clockAfter(ten, planned = 300, timing = loop, serviceStart = ten),
+            LocalTime.of(10, 5),
+            clockAfter(ten, planned = 300, timing = loop, serviceStart = ten),
             "a loop at the start itself runs its one pass",
         )
     }

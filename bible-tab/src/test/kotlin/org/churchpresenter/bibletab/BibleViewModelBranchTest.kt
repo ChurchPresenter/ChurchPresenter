@@ -181,7 +181,8 @@ class BibleViewModelBranchTest {
         val russianDir = Files.createTempDirectory("cp-bible-ru-test").toFile()
         try {
             SpbFixture.spbFile(
-                russianDir, name = "ru.spb",
+                russianDir,
+                name = "ru.spb",
                 content = SpbFixture.buildContent(
                     title = "Русская Библия",
                     books = listOf(
@@ -224,8 +225,12 @@ class BibleViewModelBranchTest {
     private fun detect(model: BibleViewModel, matchType: String, verseStart: Int = 16) =
         model.onEngineScripture(
             EngineScripture(
-            bookId = 43, chapter = 3, verseStart = verseStart, verseEnd = null,
-            verseText = "For God so loved the world.", matchType = matchType,
+            bookId = 43,
+                chapter = 3,
+                verseStart = verseStart,
+                verseEnd = null,
+            verseText = "For God so loved the world.",
+                matchType = matchType,
         ),
         )
 
@@ -284,8 +289,12 @@ class BibleViewModelBranchTest {
         )
         model.onEngineScripture(
             EngineScripture(
-            bookId = 43, chapter = 3, verseStart = 16, verseEnd = 17,
-            verseText = "text", matchType = "explicit",
+            bookId = 43,
+                chapter = 3,
+                verseStart = 16,
+                verseEnd = 17,
+            verseText = "text",
+                matchType = "explicit",
         ),
         )
         val chip = model.detectedReferences.value.single()
@@ -300,8 +309,12 @@ class BibleViewModelBranchTest {
     fun `a verse end equal to the start is not treated as a range`() {
         vm.onEngineScripture(
             EngineScripture(
-            bookId = 43, chapter = 3, verseStart = 16, verseEnd = 16,
-            verseText = "text", matchType = "explicit",
+            bookId = 43,
+                chapter = 3,
+                verseStart = 16,
+                verseEnd = 16,
+            verseText = "text",
+                matchType = "explicit",
         ),
         )
         assertEquals(null, vm.detectedReferences.value.single().verseEnd)
@@ -311,8 +324,12 @@ class BibleViewModelBranchTest {
     fun `a canonical code resolves through the module's own numbering`() {
         vm.onEngineScripture(
             EngineScripture(
-            bookId = 0, chapter = 0, verseStart = 0, verseEnd = null,
-            verseText = "text", matchType = "explicit",
+            bookId = 0,
+                chapter = 0,
+                verseStart = 0,
+                verseEnd = null,
+            verseText = "text",
+                matchType = "explicit",
             canonicalCodeStart = "B043C003V016",
         ),
         )
@@ -326,9 +343,14 @@ class BibleViewModelBranchTest {
     fun `a canonical range code resolves its end verse too`() {
         vm.onEngineScripture(
             EngineScripture(
-            bookId = 0, chapter = 0, verseStart = 0, verseEnd = null,
-            verseText = "text", matchType = "explicit",
-            canonicalCodeStart = "B043C003V016", canonicalCodeEnd = "B043C003V017",
+            bookId = 0,
+                chapter = 0,
+                verseStart = 0,
+                verseEnd = null,
+            verseText = "text",
+                matchType = "explicit",
+            canonicalCodeStart = "B043C003V016",
+                canonicalCodeEnd = "B043C003V017",
         ),
         )
         assertEquals(17, vm.detectedReferences.value.single().verseEnd)
@@ -338,8 +360,13 @@ class BibleViewModelBranchTest {
     fun `an unparseable code falls back to the plain numbers`() {
         vm.onEngineScripture(
             EngineScripture(
-            bookId = 43, chapter = 3, verseStart = 16, verseEnd = null,
-            verseText = "text", matchType = "explicit", canonicalCodeStart = "not-a-code",
+            bookId = 43,
+                chapter = 3,
+                verseStart = 16,
+                verseEnd = null,
+            verseText = "text",
+                matchType = "explicit",
+                canonicalCodeStart = "not-a-code",
         ),
         )
         val chip = vm.detectedReferences.value.single()
@@ -351,8 +378,12 @@ class BibleViewModelBranchTest {
     fun `an unknown track name is ignored rather than failing the detection`() {
         vm.onEngineScripture(
             EngineScripture(
-            bookId = 43, chapter = 3, verseStart = 16, verseEnd = null,
-            verseText = "text", matchType = "explicit",
+            bookId = 43,
+                chapter = 3,
+                verseStart = 16,
+                verseEnd = null,
+            verseText = "text",
+                matchType = "explicit",
             tracks = listOf("transcription", "some-future-track"),
         ),
         )
@@ -364,8 +395,12 @@ class BibleViewModelBranchTest {
     fun `a detection with blank text falls back to this bible's wording`() {
         vm.onEngineScripture(
             EngineScripture(
-            bookId = 43, chapter = 3, verseStart = 16, verseEnd = null,
-            verseText = "", matchType = "explicit",
+            bookId = 43,
+                chapter = 3,
+                verseStart = 16,
+                verseEnd = null,
+            verseText = "",
+                matchType = "explicit",
         ),
         )
         assertEquals("For God so loved the world.", vm.detectedReferences.value.single().verseText)
@@ -376,8 +411,12 @@ class BibleViewModelBranchTest {
         val empty = BibleViewModel(AppSettings())
         empty.onEngineScripture(
             EngineScripture(
-            bookId = 43, chapter = 3, verseStart = 16, verseEnd = null,
-            verseText = "text", matchType = "explicit",
+            bookId = 43,
+                chapter = 3,
+                verseStart = 16,
+                verseEnd = null,
+            verseText = "text",
+                matchType = "explicit",
         ),
         )
         assertTrue(empty.detectedReferences.value.isEmpty())

@@ -57,7 +57,8 @@ class BibleViewModelSelectedVersesTest {
         secondaryHeaderOnly: Boolean = false,
     ): BibleViewModel {
         SpbFixture.spbFile(
-            dir, name = "p.spb",
+            dir,
+            name = "p.spb",
             content = SpbFixture.buildContent(
                 title = "Primary",
                 books = listOf(SpbFixture.Book(43, "John", 3)),
@@ -66,7 +67,8 @@ class BibleViewModelSelectedVersesTest {
         )
         if (secondaryVerses != null || secondaryHeaderOnly) {
             SpbFixture.spbFile(
-                dir, name = "s.spb",
+                dir,
+                name = "s.spb",
                 content = SpbFixture.buildContent(
                     title = "Secondary",
                     books = listOf(SpbFixture.Book(43, "Иоанна", 3)),
@@ -104,7 +106,8 @@ class BibleViewModelSelectedVersesTest {
             Triple("t.spb", "Third", "Deutsch"),
         ).forEach { (file, title, text) ->
             SpbFixture.spbFile(
-                dir, name = file,
+                dir,
+                name = file,
                 content = SpbFixture.buildContent(
                     title = title,
                     books = listOf(SpbFixture.Book(43, "John", 1)),
@@ -136,7 +139,8 @@ class BibleViewModelSelectedVersesTest {
             Triple("t.spb", "Johannes", "Deutsch"),
         ).forEach { (file, bookName, text) ->
             SpbFixture.spbFile(
-                dir, name = file,
+                dir,
+                name = file,
                 content = SpbFixture.buildContent(
                     title = file,
                     books = listOf(SpbFixture.Book(43, bookName, 1)),
@@ -184,7 +188,8 @@ class BibleViewModelSelectedVersesTest {
             Triple("t.spb", "Third", "Deutsch 1"),
         ).forEach { (file, title, text) ->
             SpbFixture.spbFile(
-                dir, name = file,
+                dir,
+                name = file,
                 content = SpbFixture.buildContent(
                     title = title,
                     books = listOf(SpbFixture.Book(43, "John", 1)),
@@ -210,7 +215,8 @@ class BibleViewModelSelectedVersesTest {
     @Test
     fun `a missing primary module never promotes a later translation to primary`() {
         SpbFixture.spbFile(
-            dir, name = "s.spb",
+            dir,
+            name = "s.spb",
             content = SpbFixture.buildContent(
                 title = "Secondary",
                 books = listOf(SpbFixture.Book(43, "John", 1)),

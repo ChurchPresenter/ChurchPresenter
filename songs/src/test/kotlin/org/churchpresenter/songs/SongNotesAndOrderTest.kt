@@ -23,10 +23,14 @@ class SongNotesAndOrderTest {
         number = "12",
         title = "Amazing Grace",
         lyrics = listOf(
-            "[Verse 1]", "Amazing grace how sweet the sound",
-            "[---]", "That saved a wretch like me",
-            "{Chorus}", "Praise the Lord",
-            "[Verse 2]", "Twas grace that taught my heart",
+            "[Verse 1]",
+            "Amazing grace how sweet the sound",
+            "[---]",
+            "That saved a wretch like me",
+            "{Chorus}",
+            "Praise the Lord",
+            "[Verse 2]",
+            "Twas grace that taught my heart",
         ),
         sectionOrder = listOf("[Verse 1]", "{Chorus}", "[Verse 2]", "{Chorus}", "[Verse 1]", "{Chorus}", "[Verse 2]"),
         notes = "Capo 2 for the band. Piano intro, 4 bars.",
@@ -40,7 +44,10 @@ class SongNotesAndOrderTest {
     private val narrowTitle = SongSettings(colWidthTitle = 60)
 
     private val withOrderColumn = listOf(
-        SongColumnId.NUMBER, SongColumnId.TITLE, SongColumnId.ORDER, SongColumnId.ADD_TO_SCHEDULE,
+        SongColumnId.NUMBER,
+        SongColumnId.TITLE,
+        SongColumnId.ORDER,
+        SongColumnId.ADD_TO_SCHEDULE,
         SongColumnId.FAVORITES,
     )
 

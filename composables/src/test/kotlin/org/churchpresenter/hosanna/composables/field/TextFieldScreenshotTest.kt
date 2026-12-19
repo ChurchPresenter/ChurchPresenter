@@ -85,7 +85,9 @@ class TextFieldScreenshotTest {
             TextField("1920", {}, width, label = "Width", suffix = "px")
             TextField("Too long for the limit", {}, width, helper = "Short name", maxLength = 10)
             TextField(
-                "Grace", {}, width,
+                "Grace",
+                {},
+                width,
                 interactionSource = remember { frozenSource(ButtonState.Hovered) },
                 leadingIcon = painterResource(Res.drawable.ic_search),
                 clearContentDescription = "Clear",

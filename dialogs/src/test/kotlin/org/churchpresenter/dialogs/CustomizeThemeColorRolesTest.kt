@@ -30,8 +30,13 @@ class CustomizeThemeColorRolesTest {
 
     /** Every optional colour set to a hex no default would produce, so each field is found by it. */
     private val allSet = CustomThemeColors(
-        background = "#101010", text = "#202020", secondary = "#303030", selection = "#404040",
-        success = "#505050", warning = "#606060", error = "#707070",
+        background = "#101010",
+        text = "#202020",
+        secondary = "#303030",
+        selection = "#404040",
+        success = "#505050",
+        warning = "#606060",
+        error = "#707070",
     )
 
     private fun content(
@@ -58,8 +63,12 @@ class CustomizeThemeColorRolesTest {
         }
 
     private fun choice(useCustomColors: Boolean = true) = ThemeCustomizationChoice(
-        useCustomColors = useCustomColors, accentHex = "#3F7FBF", dark = true, colors = allSet,
-        fontFamily = "", fontScale = 1f,
+        useCustomColors = useCustomColors,
+        accentHex = "#3F7FBF",
+        dark = true,
+        colors = allSet,
+        fontFamily = "",
+        fontScale = 1f,
     )
 
     private fun ComposeUiTest.recolour(fromHex: String, toHex: String) {

@@ -30,8 +30,10 @@ private val KONAMI_SEQUENCE = listOf(
 
 /** Opens the crossword tab: ←→←→ */
 private val CROSSWORD_SEQUENCE = listOf(
-    Key.DirectionLeft, Key.DirectionRight,
-    Key.DirectionLeft, Key.DirectionRight,
+    Key.DirectionLeft,
+    Key.DirectionRight,
+    Key.DirectionLeft,
+    Key.DirectionRight,
 )
 
 private const val DEVELOPER_UNLOCK_PRESSES = 7

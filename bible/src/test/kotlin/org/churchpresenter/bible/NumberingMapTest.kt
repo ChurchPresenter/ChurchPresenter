@@ -55,8 +55,11 @@ class NumberingMapTest {
         load(
             "synodal",
             rows(
-                Triple(44, 19, 39), Triple(44, 19, 40),
-                Triple(47, 13, 11), Triple(47, 13, 12), Triple(47, 13, 13),
+                Triple(44, 19, 39),
+                Triple(44, 19, 40),
+                Triple(47, 13, 11),
+                Triple(47, 13, 12),
+                Triple(47, 13, 13),
             ),
         )
     }
@@ -65,8 +68,13 @@ class NumberingMapTest {
         load(
             "english",
             rows(
-                Triple(44, 19, 39), Triple(44, 19, 40), Triple(44, 19, 41),
-                Triple(47, 13, 11), Triple(47, 13, 12), Triple(47, 13, 13), Triple(47, 13, 14),
+                Triple(44, 19, 39),
+                Triple(44, 19, 40),
+                Triple(44, 19, 41),
+                Triple(47, 13, 11),
+                Triple(47, 13, 12),
+                Triple(47, 13, 13),
+                Triple(47, 13, 14),
             ),
         )
     }

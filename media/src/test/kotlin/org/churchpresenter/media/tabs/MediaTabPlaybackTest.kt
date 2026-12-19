@@ -196,7 +196,10 @@ class MediaTabPlaybackTest {
     @Test
     fun `a scheduled item with a subtitle file loads it into the player`() {
         val item = ScheduleItem.MediaItem(
-            id = "1", mediaUrl = "/media/clip.mp4", mediaTitle = "Clip", mediaType = Constants.MEDIA_TYPE_LOCAL,
+            id = "1",
+            mediaUrl = "/media/clip.mp4",
+            mediaTitle = "Clip",
+            mediaType = Constants.MEDIA_TYPE_LOCAL,
             subtitleUrl = "/media/en.srt",
         )
 

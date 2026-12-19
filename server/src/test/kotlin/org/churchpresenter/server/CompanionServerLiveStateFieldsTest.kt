@@ -81,8 +81,11 @@ class CompanionServerLiveStateFieldsTest {
         val state = goLive(
             mode = "BIBLE",
             verse = SelectedVerse(
-                bookName = "John", chapter = 3, verseNumber = 16,
-                verseRange = "16-17", verseText = "For God so loved the world",
+                bookName = "John",
+                chapter = 3,
+                verseNumber = 16,
+                verseRange = "16-17",
+                verseText = "For God so loved the world",
             ),
             verseCode = Triple(43, 3, 16),
         )
@@ -134,7 +137,9 @@ class CompanionServerLiveStateFieldsTest {
         val state = goLive(
             mode = "LYRICS",
             section = LyricSection(
-                title = "Amazing Grace", songNumber = 42, type = "verse",
+                title = "Amazing Grace",
+                songNumber = 42,
+                type = "verse",
                 lines = listOf("Amazing grace, how sweet the sound"),
             ),
             songSectionIndex = 2,
@@ -171,7 +176,10 @@ class CompanionServerLiveStateFieldsTest {
         server.updateSchedule(
             listOf(
                 ScheduleItem.MediaItem(
-                    id = "media-item-1", mediaUrl = path, mediaTitle = "Clip", mediaType = "local",
+                    id = "media-item-1",
+                    mediaUrl = path,
+                    mediaTitle = "Clip",
+                    mediaType = "local",
                 ),
             ),
         )
@@ -248,8 +256,12 @@ class CompanionServerLiveStateFieldsTest {
     @Test
     fun `a dictionary word travels with the whole entry`() {
         val entry = StrongsEntry(
-            number = "G26", word = "ἀγάπη", transliteration = "agape",
-            pronunciation = "ag-ah'-pay", definition = "love", kjvUsage = "love",
+            number = "G26",
+            word = "ἀγάπη",
+            transliteration = "agape",
+            pronunciation = "ag-ah'-pay",
+            definition = "love",
+            kjvUsage = "love",
         )
 
         val state = goLive(mode = "DICTIONARY", dictionaryWord = "agape", dictionaryEntry = entry)

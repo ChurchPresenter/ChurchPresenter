@@ -78,8 +78,12 @@ class RowActionMoreStepFieldsTest {
     @Test
     fun `flow, song, display and schedule steps take what is typed and picked`() = editor(
         listOf(
-            Action.RunMacroInBackground(""), Action.OperatorNote(), Action.IfLive(), Action.GoToSection(),
-            Action.Blackout(), Action.SelectRow(""),
+            Action.RunMacroInBackground(""),
+            Action.OperatorNote(),
+            Action.IfLive(),
+            Action.GoToSection(),
+            Action.Blackout(),
+            Action.SelectRow(""),
         ),
     ) { seen ->
         type("Macro name", "Lights")
@@ -91,8 +95,12 @@ class RowActionMoreStepFieldsTest {
         pick("Row", song.displayText)
         assertEquals(
             listOf(
-                Action.RunMacroInBackground("Lights"), Action.OperatorNote("Pastor up"), Action.IfLive("LYRICS", false),
-                Action.GoToSection("Bridge"), Action.Blackout(true), Action.SelectRow("s1"),
+                Action.RunMacroInBackground("Lights"),
+                Action.OperatorNote("Pastor up"),
+                Action.IfLive("LYRICS", false),
+                Action.GoToSection("Bridge"),
+                Action.Blackout(true),
+                Action.SelectRow("s1"),
             ),
             save(seen),
         )
@@ -117,7 +125,9 @@ class RowActionMoreStepFieldsTest {
         type("Value", "300")
         assertEquals(
             listOf(
-                Action.AtemPreview(1, 3010), Action.ObsStream(true), Action.HttpRequest("http://x/go", "POST", "{}"),
+                Action.AtemPreview(1, 3010),
+                Action.ObsStream(true),
+                Action.HttpRequest("http://x/go", "POST", "{}"),
                 Action.SendOsc("/go", "1"),
                 Action.SendMidi(controlChange = true, channel = 16, number = 7, value = 127),
             ),
@@ -147,8 +157,12 @@ class RowActionMoreStepFieldsTest {
     @Test
     fun `window, web, scene, captions, fade and profile steps take what is picked`() = editor(
         listOf(
-            Action.OpenWindow(), Action.ShowWebPage(), Action.ShowScene("Intro"), Action.Captions(true),
-            Action.FadeVolume(), Action.SwitchOutputProfile(),
+            Action.OpenWindow(),
+            Action.ShowWebPage(),
+            Action.ShowScene("Intro"),
+            Action.Captions(true),
+            Action.FadeVolume(),
+            Action.SwitchOutputProfile(),
         ),
     ) { seen ->
         pick("Window", "Calendar")
@@ -161,8 +175,12 @@ class RowActionMoreStepFieldsTest {
         pick("Profile", "Stage")
         assertEquals(
             listOf(
-                Action.OpenWindow("CALENDAR"), Action.ShowWebPage("https://example.com"), Action.ShowScene("Worship"),
-                Action.Captions(false), Action.FadeVolume(100, 2.5), Action.SwitchOutputProfile("2", "Stage"),
+                Action.OpenWindow("CALENDAR"),
+                Action.ShowWebPage("https://example.com"),
+                Action.ShowScene("Worship"),
+                Action.Captions(false),
+                Action.FadeVolume(100, 2.5),
+                Action.SwitchOutputProfile("2", "Stage"),
             ),
             save(seen),
         )
@@ -263,7 +281,10 @@ class RowActionMoreStepFieldsTest {
     @Test
     fun `what is not a number is not taken, and keeps the step as it was`() = editor(
         listOf(
-            Action.TransposeChords(), Action.PlaySound(), Action.AtemAux(), Action.FadeVolume(),
+            Action.TransposeChords(),
+            Action.PlaySound(),
+            Action.AtemAux(),
+            Action.FadeVolume(),
             Action.SendMidi(),
         ),
     ) { seen ->
@@ -275,7 +296,11 @@ class RowActionMoreStepFieldsTest {
         type("Channel", "ch")
         assertEquals(
             listOf(
-                Action.TransposeChords(), Action.PlaySound(), Action.AtemAux(), Action.FadeVolume(), Action.SendMidi(),
+                Action.TransposeChords(),
+                Action.PlaySound(),
+                Action.AtemAux(),
+                Action.FadeVolume(),
+                Action.SendMidi(),
             ),
             save(seen),
         )

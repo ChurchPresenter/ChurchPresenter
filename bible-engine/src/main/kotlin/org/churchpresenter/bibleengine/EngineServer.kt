@@ -173,7 +173,10 @@ object EngineServer {
             try {
                 if (sttUrl.isNotBlank()) {
                     SttSocketClient(
-                        sttUrl, detectionEngine, broadcaster, detectionScope,
+                        sttUrl,
+                        detectionEngine,
+                        broadcaster,
+                        detectionScope,
                         onSttStatus = { connected -> broadcaster.broadcastStatus(statusJson(connected)) },
                     ).also { it.connect() }
                 } else {

@@ -23,7 +23,11 @@ private const val WAIT_MS = 4_000L
 /** [W]x[H] of opaque red, as BGRA. */
 private fun redFrame() = OmtVideoFrame(
     ByteArray(W * H * 4) { i -> if (i % 4 == 2 || i % 4 == 3) 0xFF.toByte() else 0 },
-    W, H, alpha = true, frameRateN = 30_000, frameRateD = 1_000,
+    W,
+    H,
+    alpha = true,
+    frameRateN = 30_000,
+    frameRateD = 1_000,
 )
 
 /**

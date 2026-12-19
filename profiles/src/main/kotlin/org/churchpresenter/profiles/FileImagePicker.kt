@@ -53,7 +53,11 @@ fun FileImagePicker(
                         filters = listOf(
                             FileNameExtensionFilter(
                                 imageFilesFilterStr,
-                                "jpg", "jpeg", "png", "gif", "bmp",
+                                "jpg",
+                                "jpeg",
+                                "png",
+                                "gif",
+                                "bmp",
                             ),
                         ),
                         title = "",

@@ -35,7 +35,11 @@ import kotlin.test.assertFalse
 class ThumbnailTest {
 
     private val labels = ThumbnailLabels(
-        "Go live", "Hide from show", "Show in the show again", "Hidden · skipped when presenting", "LIVE",
+        "Go live",
+        "Hide from show",
+        "Show in the show again",
+        "Hidden · skipped when presenting",
+        "LIVE",
         ThumbnailFileLabels("File not found", "Locate…", "Offline"),
     )
     private val events = mutableListOf<String>()

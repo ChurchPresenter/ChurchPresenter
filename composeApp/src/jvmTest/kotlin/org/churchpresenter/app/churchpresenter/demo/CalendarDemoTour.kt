@@ -542,7 +542,11 @@ private fun label(id: String, text: String, color: String) =
     ScheduleItem.LabelItem(id = id, text = text, textColor = "#FFFFFF", backgroundColor = color)
 
 private fun song(number: Int, title: String) = ScheduleItem.SongItem(
-    id = "song-$number", songNumber = number, title = title, songbook = "Hymnal", songId = "Hymnal::$number",
+    id = "song-$number",
+    songNumber = number,
+    title = title,
+    songbook = "Hymnal",
+    songId = "Hymnal::$number",
 )
 
 /** This morning's service, with the pre-service loop the tour explains, and a month around it. */
@@ -585,8 +589,13 @@ private fun month(): CalendarDocument {
         startTime = "10:00",
         items = rows,
         plannedSeconds = mapOf(
-            "countdown" to 300, "song-12" to 300, "song-320" to 270, "reading" to 120, "sermon" to 1800,
-            "violin" to 240, "song-455" to 300,
+            "countdown" to 300,
+            "song-12" to 300,
+            "song-320" to 270,
+            "reading" to 120,
+            "sermon" to 1800,
+            "violin" to 240,
+            "song-455" to 300,
         ),
         timing = mapOf(
             "announcements" to RowTiming(startAt = "09:30", repeats = 0),
@@ -596,8 +605,11 @@ private fun month(): CalendarDocument {
         ),
     )
     fun sundayOn(day: Int) = PlannedService(
-        id = "sunday-$day", date = TODAY.withDayOfMonth(day).toString(), name = "Sunday Morning",
-        startTime = "10:00", items = listOf(label("w$day", "Worship", "#5B9DF5"), song(12, "Amazing Grace")),
+        id = "sunday-$day",
+        date = TODAY.withDayOfMonth(day).toString(),
+        name = "Sunday Morning",
+        startTime = "10:00",
+        items = listOf(label("w$day", "Worship", "#5B9DF5"), song(12, "Amazing Grace")),
     )
     return CalendarDocument(
         services = listOf(
@@ -606,12 +618,18 @@ private fun month(): CalendarDocument {
             sundayOn(15),
             sundayOn(22),
             PlannedService(
-                id = "prayer", date = TODAY.withDayOfMonth(4).toString(), name = "Midweek Prayer",
-                startTime = "19:00", kind = ServiceKind.MIDWEEK.id,
+                id = "prayer",
+                date = TODAY.withDayOfMonth(4).toString(),
+                name = "Midweek Prayer",
+                startTime = "19:00",
+                kind = ServiceKind.MIDWEEK.id,
             ),
             PlannedService(
-                id = "thanksgiving", date = TODAY.withDayOfMonth(26).toString(), name = "Thanksgiving Service",
-                startTime = "18:30", kind = ServiceKind.SPECIAL.id,
+                id = "thanksgiving",
+                date = TODAY.withDayOfMonth(26).toString(),
+                name = "Thanksgiving Service",
+                startTime = "18:30",
+                kind = ServiceKind.SPECIAL.id,
             ),
         ),
     )

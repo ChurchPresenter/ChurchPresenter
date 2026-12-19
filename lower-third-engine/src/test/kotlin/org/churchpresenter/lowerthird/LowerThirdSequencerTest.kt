@@ -63,7 +63,8 @@ class LowerThirdSequencerTest {
                     pauseDurationMs = 0L,
                 ),
                 key = LowerThirdKey(mixEffect = null, keyer = null),
-                atem = noAtem, autoEnd = false,
+                atem = noAtem,
+                autoEnd = false,
             )
         }
         assertEquals("{\"lottie\":true}", request.json, "the UI layer needs the lottie to render")
@@ -84,7 +85,8 @@ class LowerThirdSequencerTest {
                     pauseDurationMs = 1234L,
                 ),
                 key = LowerThirdKey(mixEffect = null, keyer = null),
-                atem = noAtem, autoEnd = false,
+                atem = noAtem,
+                autoEnd = false,
             )
         }
         assertTrue(request.pauseAtFrame, "a hold-on-frame lower third must tell the player to pause")
@@ -102,7 +104,8 @@ class LowerThirdSequencerTest {
                 pauseDurationMs = 0L,
             ),
             key = LowerThirdKey(mixEffect = null, keyer = null),
-            atem = noAtem, autoEnd = false,
+            atem = noAtem,
+            autoEnd = false,
         )
         assertEquals("running:Live", LowerThirdSequencer.status.value)
 
@@ -128,7 +131,8 @@ class LowerThirdSequencerTest {
                 pauseDurationMs = 0L,
             ),
             key = LowerThirdKey(mixEffect = null, keyer = null),
-            atem = noAtem, autoEnd = false,
+            atem = noAtem,
+            autoEnd = false,
         )
         assertNull(keyError, "with no key control requested there is no ATEM error to report")
     }
@@ -148,7 +152,8 @@ class LowerThirdSequencerTest {
                 pauseDurationMs = 0L,
             ),
             key = LowerThirdKey(mixEffect = null, keyer = null),
-            atem = noAtem, autoEnd = true,
+            atem = noAtem,
+            autoEnd = true,
         )
 
         withTimeout(1_000) { cleared.receive() }
@@ -173,7 +178,8 @@ class LowerThirdSequencerTest {
                 pauseDurationMs = 0L,
             ),
             key = LowerThirdKey(mixEffect = null, keyer = null),
-            atem = noAtem, autoEnd = false,
+            atem = noAtem,
+            autoEnd = false,
         )
         LowerThirdSequencer.run(
             clip = LowerThirdClip(
@@ -184,7 +190,8 @@ class LowerThirdSequencerTest {
                 pauseDurationMs = 0L,
             ),
             key = LowerThirdKey(mixEffect = null, keyer = null),
-            atem = noAtem, autoEnd = false,
+            atem = noAtem,
+            autoEnd = false,
         )
 
         assertEquals("running:Second", LowerThirdSequencer.status.value)

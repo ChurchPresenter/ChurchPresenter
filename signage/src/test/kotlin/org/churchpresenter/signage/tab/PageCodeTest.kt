@@ -34,7 +34,12 @@ class PageCodeTest {
     private val code = PageCode("footer { display: none }", "document.title = 'Events'")
 
     private fun link(pageCode: PageCode? = null, touch: InteractiveLink? = null) = LinkPlaylist(
-        "link:e", "Events", "https://events.example.org", LinkKind.WEB, interactive = touch, pageCode = pageCode,
+        "link:e",
+        "Events",
+        "https://events.example.org",
+        LinkKind.WEB,
+        interactive = touch,
+        pageCode = pageCode,
     )
 
     private fun ComposeUiTest.dialog(saved: MutableList<NewLink>, initial: LinkPlaylist) =

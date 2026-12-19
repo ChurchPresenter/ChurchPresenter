@@ -74,7 +74,8 @@ private suspend fun uploadStillFrame(
         AtemConnectionManager.use(atem.host, atem.port, needsState = true) { client ->
             LottieRenderCache.Reader(cached).use { reader ->
                 client.uploadStillEncoded(
-                    slot, reader.nextAtemFrame(atem.renderWidth, atem.renderHeight),
+                    slot,
+                    reader.nextAtemFrame(atem.renderWidth, atem.renderHeight),
                     file.nameWithoutExtension,
                 ) { p ->
                     AtemUploadStatus.progress(uploadId, p)
@@ -137,7 +138,9 @@ internal suspend fun uploadClipFrames(clip: AtemClip, atem: AtemSettings, slot: 
         AtemConnectionManager.use(atem.host, atem.port, needsState = true) { client ->
             LottieRenderCache.Reader(cached).use { reader ->
                 client.uploadClipEncoded(
-                    slot, reader.frameCount, clip.file.nameWithoutExtension,
+                    slot,
+                    reader.frameCount,
+                    clip.file.nameWithoutExtension,
                     nextFrame = { reader.nextAtemFrame(atem.renderWidth, atem.renderHeight) },
                 ) { p -> AtemUploadStatus.progress(uploadId, p) }
             }

@@ -16,7 +16,10 @@ import kotlin.test.assertTrue
 class ClearInterruptionTest {
 
     private val verse = SelectedVerse(
-        bookName = "John", chapter = 3, verseNumber = 16, verseText = "For God so loved the world",
+        bookName = "John",
+        chapter = 3,
+        verseNumber = 16,
+        verseText = "For God so loved the world",
     )
     private val next = verse.copy(verseNumber = 17, verseText = "For God did not send his Son")
     private val section = LyricSection(type = "verse", lines = listOf("Amazing grace"))

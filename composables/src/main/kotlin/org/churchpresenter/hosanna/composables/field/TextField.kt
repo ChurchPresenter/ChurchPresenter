@@ -248,7 +248,10 @@ internal fun TextFieldFrame(
     val typography = AppTheme.typography
     val multiline = look.multiline
     val clear = showClear(
-        look.clearContentDescription != null, text, look.enabled && !look.readOnly, hovered || focused,
+        look.clearContentDescription != null,
+        text,
+        look.enabled && !look.readOnly,
+        hovered || focused,
     )
     Column(modifier) {
         val area = if (look.fillHeight) Modifier.weight(1f) else Modifier

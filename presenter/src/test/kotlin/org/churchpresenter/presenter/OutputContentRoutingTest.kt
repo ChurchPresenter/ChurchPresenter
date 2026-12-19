@@ -15,7 +15,8 @@ import kotlin.test.assertTrue
 class OutputContentRoutingTest {
 
     private val nothing = OutputProfile(
-        bibleMode = Constants.SONG_LANG_OFF, songMode = Constants.SONG_LANG_OFF,
+        bibleMode = Constants.SONG_LANG_OFF,
+        songMode = Constants.SONG_LANG_OFF,
         look = OutputLook(
             media = MediaLook(pictures = false, video = false),
             slide = SlideLook(web = false, canvas = false, qa = false, dictionary = false),
