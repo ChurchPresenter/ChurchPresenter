@@ -11,7 +11,7 @@ Clear groups), Add Label, Add Website, STT settings, the memory monitor, the cra
 already-running dialogs, and the frames they open in (`DialogFrame`, `ToolWindowFrame`,
 `DialogSizes`).
 
-A real Gradle module of this build: `include(":dialogs")`, `implementation(projects.dialogs)`. Its
+A real Gradle module of this build: `include(":dialogs")`, `implementation(project(":dialogs"))`. Its
 only consumer is `:composeApp`. It takes `:shared-ui`, `:strings`, `:icons`, `:composables`, `:core-models`,
 `:settings`, `:theme`, `:telemetry`, `:live-show`, `:live-output`, `:control-in`, `:schedule`,
 `:helper`, `:server`, `:calendar`, `:profiles` and `:songs`, and nothing of `:composeApp`'s.

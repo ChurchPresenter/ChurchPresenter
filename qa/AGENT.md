@@ -11,7 +11,7 @@ The **Q&A** tab and the session behind it. It holds:
 - not `QAPresenter` and `QAQRCodePresenter`, the question and the QR code on an output: they are
   `:presenter`'s, in this module's `presenter` package. The QR image is `generateQRCodeBitmap` in `:shared-ui`, which the presentation remote also draws.
 
-A real Gradle module of this build: `include(":qa")`, `implementation(projects.qa)`. Its consumers
+A real Gradle module of this build: `include(":qa")`, `implementation(project(":qa"))`. Its consumers
 are `:composeApp` and `:live-output`. The app's Companion server and the remote dialog drive the
 same `QAManager`.
 

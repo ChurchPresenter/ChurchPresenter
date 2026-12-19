@@ -18,7 +18,7 @@ What was presented and when, and the report a church files with CCLI. It holds:
 The report window lives here with the data because it reads the period arithmetic
 (`ROLLING_MONTHS`, `availableYears`, `resolveDates`) that is internal to this module.
 
-A real Gradle module of this build: `include(":statistics")`, `implementation(projects.statistics)`.
+A real Gradle module of this build: `include(":statistics")`, `implementation(project(":statistics"))`.
 `:composeApp` is its only consumer: `AppRootState` owns the manager, `MainWindowDialogs` opens the
 report, the go-live wiring records plays (`recordSongWentLive` stays in the app because it also
 sends usage telemetry), the remote projection reads it, and the duration log (`asDurationRow`)

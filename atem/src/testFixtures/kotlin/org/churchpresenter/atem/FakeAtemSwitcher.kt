@@ -32,7 +32,7 @@ import kotlin.concurrent.thread
  *
  * Public rather than `internal` because it is a test *fixture* of `:atem`: `:composeApp`'s ATEM
  * suites — the bridge, the upload routes, the lower third — drive the same fake through
- * `testFixtures(projects.atem)`, and `internal` does not cross a module boundary.
+ * `testFixtures(project(":atem"))`, and `internal` does not cross a module boundary.
  */
 class FakeAtemSwitcher(
     private val videoMode: Int = VIDEO_MODE_1080P5994,

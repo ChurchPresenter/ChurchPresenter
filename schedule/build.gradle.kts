@@ -10,17 +10,17 @@ plugins {
 }
 
 dependencies {
-    implementation(projects.sharedUi)
-    implementation(projects.strings)
-    implementation(projects.icons)
-    implementation(projects.coreModels)
-    implementation(projects.settings)
-    implementation(projects.theme)
-    implementation(projects.composables)
-    implementation(projects.calendarCore)
+    implementation(project(":shared-ui"))
+    implementation(project(":strings"))
+    implementation(project(":icons"))
+    implementation(project(":core-models"))
+    implementation(project(":settings"))
+    implementation(project(":theme"))
+    implementation(project(":composables"))
+    implementation(project(":calendar-core"))
     // What a row does when it goes live is a list of show-control actions.
-    api(projects.showControl)
-    implementation(projects.diagnostics)
+    api(project(":show-control"))
+    implementation(project(":diagnostics"))
 
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.swing)
@@ -32,12 +32,12 @@ dependencies {
     implementation(libs.compose.material.icons.extended)
 
     // The tab-driving harness and its fixtures, shared with :composeApp's suites.
-    testFixturesImplementation(projects.theme)
-    testFixturesImplementation(projects.settings)
-    testFixturesImplementation(projects.coreModels)
-    testFixturesImplementation(projects.sharedUi)
-    testFixturesImplementation(projects.calendarCore)
-    testFixturesImplementation(testFixtures(projects.sharedUi))
+    testFixturesImplementation(project(":theme"))
+    testFixturesImplementation(project(":settings"))
+    testFixturesImplementation(project(":core-models"))
+    testFixturesImplementation(project(":shared-ui"))
+    testFixturesImplementation(project(":calendar-core"))
+    testFixturesImplementation(testFixtures(project(":shared-ui")))
     testFixturesImplementation(compose.desktop.currentOs)
     testFixturesImplementation(libs.compose.material3)
     testFixturesImplementation(libs.compose.uiTest)
@@ -46,8 +46,8 @@ dependencies {
 
     testImplementation(kotlin("test"))
     testImplementation(libs.kotest.property)
-    testImplementation(testFixtures(projects.sharedUi))
-    testImplementation(testFixtures(projects.diagnostics))
+    testImplementation(testFixtures(project(":shared-ui")))
+    testImplementation(testFixtures(project(":diagnostics")))
     testImplementation(libs.compose.uiTestJunit4)
     testImplementation(libs.compose.uiTest)
     testImplementation(libs.kotlinx.coroutines.test)

@@ -7,7 +7,7 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 **NDI** — Vizrt's Network Device Interface — as a plain Kotlin library, both directions: find the
 runtime, bring it up, create a named source, push frames at it, count who is watching, tear it down;
 and, coming the other way, discover who else is sending and pull one of those sources back in as
-packed ARGB. A real Gradle module of this build: `include(":ndi")`, `implementation(projects.ndi)`.
+packed ARGB. A real Gradle module of this build: `include(":ndi")`, `implementation(project(":ndi"))`.
 
 The package is `org.churchpresenter.ndi`.
 

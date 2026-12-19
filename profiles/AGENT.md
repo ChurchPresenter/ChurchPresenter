@@ -20,7 +20,7 @@ The Profiles settings pages and what they are built from:
   `HintTooltip`, `MetronomeDot`, `previewOutputSize`) are `:shared-ui`'s;
 - `FileManager`, which the Bible page lists translations with.
 
-A real Gradle module of this build: `include(":profiles")`, `implementation(projects.profiles)`. Its
+A real Gradle module of this build: `include(":profiles")`, `implementation(project(":profiles"))`. Its
 consumers are `:composeApp`, `:app-settings`, `:dialogs`, `:server-ui` and `:telemetry` — not
 `:live-output`, which is a layer below it (see the root AGENT.md, "Layers"). The app keeps the settings pages that need app
 services — Projection, Server, System, Companion — and the Options dialog that hosts every page.
@@ -46,7 +46,7 @@ It takes `:shared-ui`, `:strings`, `:icons`, `:core-models`, `:settings`, `:them
 
 `src/testFixtures` holds the colour-field helpers (`ColorPickerFieldTestSupport`), the Lottie folder
 helpers (`LottieFolderTestSupport`) and the settings control locators (`SettingsTabControlLocators`),
-which `:composeApp`'s dialog and settings suites use too (`testFixtures(projects.profiles)`).
+which `:composeApp`'s dialog and settings suites use too (`testFixtures(project(":profiles"))`).
 
 ## Rules
 

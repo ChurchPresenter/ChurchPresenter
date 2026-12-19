@@ -7,11 +7,11 @@ plugins {
 }
 
 dependencies {
-    implementation(projects.strings)
-    implementation(projects.theme)
-    implementation(projects.composables)
-    implementation(projects.icons)
-    implementation(projects.settings)
+    implementation(project(":strings"))
+    implementation(project(":theme"))
+    implementation(project(":composables"))
+    implementation(project(":icons"))
+    implementation(project(":settings"))
 
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.swing)
@@ -22,7 +22,7 @@ dependencies {
     implementation(libs.compose.material.icons.extended)
 
     testImplementation(kotlin("test"))
-    testImplementation(testFixtures(projects.sharedUi))
+    testImplementation(testFixtures(project(":shared-ui")))
     testImplementation(libs.compose.uiTestJunit4)
     testImplementation(libs.compose.uiTest)
     testImplementation(libs.kotlinx.coroutines.test)

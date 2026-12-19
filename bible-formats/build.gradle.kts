@@ -13,11 +13,11 @@ dependencies {
     implementation(libs.ktor.client.cio)
 
     // Constants only — the app data directory the installer writes modules into.
-    implementation(projects.settings)
+    implementation(project(":settings"))
     // checkSpbRows: what is left malformed in a file after a repair.
-    implementation(projects.bible)
+    implementation(project(":bible"))
     // CrashReporter.reportWarning on a failed fetch or a malformed catalogue entry.
-    implementation(projects.diagnostics)
+    implementation(project(":diagnostics"))
 
     testImplementation(kotlin("test"))
     testImplementation(libs.kotlinx.coroutines.test)

@@ -7,7 +7,7 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 
 The app's look: the **twelve themes**, the semantic color roles, the typography and shape
 scales, and the theme-mode plumbing. A real Gradle module of this build —
-`include(":theme")`, `implementation(projects.theme)` — in the package
+`include(":theme")`, `implementation(project(":theme"))` — in the package
 `org.churchpresenter.theme`.
 
 It held `org.churchpresenter.app.churchpresenter.ui.theme` until that was renamed. That package is

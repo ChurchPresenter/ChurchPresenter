@@ -5,16 +5,16 @@ plugins {
 }
 
 dependencies {
-    implementation(projects.sharedUi)
-    implementation(projects.strings)
-    implementation(projects.icons)
-    implementation(projects.composables)
-    implementation(projects.coreModels)
-    implementation(projects.settings)
-    implementation(projects.theme)
-    implementation(projects.showControl)
-    implementation(projects.schedule)
-    implementation(projects.dialogs)
+    implementation(project(":shared-ui"))
+    implementation(project(":strings"))
+    implementation(project(":icons"))
+    implementation(project(":composables"))
+    implementation(project(":core-models"))
+    implementation(project(":settings"))
+    implementation(project(":theme"))
+    implementation(project(":show-control"))
+    implementation(project(":schedule"))
+    implementation(project(":dialogs"))
 
     implementation(libs.kotlinx.coroutines.core)
 
@@ -24,7 +24,7 @@ dependencies {
     implementation(libs.compose.material.icons.extended)
 
     testImplementation(kotlin("test"))
-    testImplementation(testFixtures(projects.sharedUi))
+    testImplementation(testFixtures(project(":shared-ui")))
     testImplementation(libs.roborazzi.composeDesktop)
     testImplementation(libs.compose.uiTestJunit4)
     testImplementation(libs.compose.uiTest)

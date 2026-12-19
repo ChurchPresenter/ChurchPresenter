@@ -8,7 +8,7 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 `[G]Amazing [C]grace` — and this module owns every rule about that markup: what counts as a chord,
 what counts as a section heading, how a chord transposes and how the result is spelled, and how a
 pasted chord sheet becomes markup in the first place. A real Gradle module of this build:
-`include(":song-chords")`, `implementation(projects.songChords)`.
+`include(":song-chords")`, `implementation(project(":song-chords"))`.
 
 | File | Owns |
 |---|---|

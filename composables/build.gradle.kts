@@ -5,8 +5,8 @@ plugins {
 }
 
 dependencies {
-    implementation(projects.theme)
-    implementation(projects.icons)
+    implementation(project(":theme"))
+    implementation(project(":icons"))
     implementation(libs.compose.runtime)
     implementation(libs.compose.foundation)
     implementation(libs.compose.ui)
@@ -16,7 +16,7 @@ dependencies {
     testImplementation(compose.desktop.currentOs)
     testImplementation(libs.compose.uiTest)
     testImplementation(libs.roborazzi.composeDesktop)
-    testImplementation(testFixtures(projects.sharedUi))
+    testImplementation(testFixtures(project(":shared-ui")))
     // Only for ThemeMode, which the shared harness's bothThemes labels its two renders with.
 }
 

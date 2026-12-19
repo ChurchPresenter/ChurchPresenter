@@ -6,13 +6,13 @@ plugins {
 
 dependencies {
     // PresentationFrame, the frame PresentationPresenter draws, is the deck port's.
-    api(projects.outputApi)
-    api(projects.presentationEngine)
-    implementation(projects.sharedUi)
-    implementation(projects.strings)
-    implementation(projects.coreModels)
-    implementation(projects.settings)
-    implementation(projects.diagnostics)
+    api(project(":output-api"))
+    api(project(":presentation-engine"))
+    implementation(project(":shared-ui"))
+    implementation(project(":strings"))
+    implementation(project(":core-models"))
+    implementation(project(":settings"))
+    implementation(project(":diagnostics"))
 
     // ImageIO readers for what Skia refuses -- see PictureDecoder. jpeg covers CMYK/YCCK JPEGs, psd
     // a Photoshop file saved with a picture's name.
@@ -25,9 +25,9 @@ dependencies {
     implementation(libs.compose.material3)
 
     testImplementation(kotlin("test"))
-    testImplementation(testFixtures(projects.sharedUi))
-    testImplementation(testFixtures(projects.diagnostics))
-    testImplementation(testFixtures(projects.presentationEngine))
+    testImplementation(testFixtures(project(":shared-ui")))
+    testImplementation(testFixtures(project(":diagnostics")))
+    testImplementation(testFixtures(project(":presentation-engine")))
     testImplementation(libs.compose.uiTestJunit4)
     testImplementation(libs.compose.uiTest)
     testImplementation(libs.kotlinx.coroutines.test)

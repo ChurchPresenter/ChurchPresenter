@@ -10,7 +10,7 @@ The **OBS Studio** integration: switching OBS scenes as the live content changes
 - `obsSceneFor`, which scene a content type switches to, from `OBSSettings`;
 - `OBSSettingsTab`, the OBS page of the Options dialog.
 
-A real Gradle module of this build: `include(":obs")`, `implementation(projects.obs)`.
+A real Gradle module of this build: `include(":obs")`, `implementation(project(":obs"))`.
 `:composeApp` is its only consumer: `ObsSceneWiring.kt` calls `obsSceneFor` when the presenting mode
 changes, `AppRootState` owns the manager, and `OptionsDialog` draws the page.
 

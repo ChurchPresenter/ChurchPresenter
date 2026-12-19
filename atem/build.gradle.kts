@@ -8,7 +8,7 @@ dependencies {
 
     // CrashReporter only. Not `api`: no ATEM signature mentions a Sentry or diagnostics type, so
     // the dependency stops at this module's own call sites.
-    implementation(projects.diagnostics)
+    implementation(project(":diagnostics"))
 
     testImplementation(kotlin("test"))
     testImplementation(libs.kotlinx.coroutines.test)

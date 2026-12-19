@@ -7,11 +7,11 @@ plugins {
 }
 
 dependencies {
-    implementation(projects.sharedUi)
-    implementation(projects.settings)
-    implementation(projects.diagnostics)
+    implementation(project(":shared-ui"))
+    implementation(project(":settings"))
+    implementation(project(":diagnostics"))
     // SoundtrackPlayer is the Pictures tab's SoundtrackOutput (#1175).
-    implementation(projects.outputApi)
+    implementation(project(":output-api"))
 
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.swing)
@@ -24,9 +24,9 @@ dependencies {
     implementation(libs.compose.material3)
 
     testImplementation(kotlin("test"))
-    testImplementation(testFixtures(projects.coreModels))
-    testImplementation(testFixtures(projects.sharedUi))
-    testImplementation(testFixtures(projects.diagnostics))
+    testImplementation(testFixtures(project(":core-models")))
+    testImplementation(testFixtures(project(":shared-ui")))
+    testImplementation(testFixtures(project(":diagnostics")))
     testImplementation(libs.compose.uiTestJunit4)
     testImplementation(libs.compose.uiTest)
     testImplementation(libs.kotlinx.coroutines.test)

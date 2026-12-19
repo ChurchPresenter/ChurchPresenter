@@ -16,7 +16,7 @@ What the app reports about itself, and nothing that draws:
 - `GpuInfo`: the display adapters (Windows `EnumDisplayDevices`) for that report and the crash tags;
 - `TelemetryIdentity`: the build these describe, in place of the app's `BuildConfig`.
 
-A real Gradle module of this build: `include(":telemetry")`, `implementation(projects.telemetry)`.
+A real Gradle module of this build: `include(":telemetry")`, `implementation(project(":telemetry"))`.
 `:composeApp` is its only consumer: `Main.kt` pings and tags the crash reporter, the Songs and Bible
 tabs and the tool windows record usage events, `ContactUsDialog` submits, and `AboutDialog` saves the
 device report.

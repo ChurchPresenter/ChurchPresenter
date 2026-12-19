@@ -4,21 +4,21 @@ plugins {
 }
 
 dependencies {
-    implementation(projects.coreModels)
-    implementation(projects.settings)
-    implementation(projects.sharedUi)
-    implementation(projects.diagnostics)
-    implementation(projects.calendar)
-    implementation(projects.lowerThirdEngine)
-    implementation(projects.presentationEngine)
-    implementation(projects.atem)
-    implementation(projects.dictionary)
-    implementation(projects.bible)
-    implementation(projects.songs)
-    implementation(projects.slidesEngine)
-    implementation(projects.qa)
+    implementation(project(":core-models"))
+    implementation(project(":settings"))
+    implementation(project(":shared-ui"))
+    implementation(project(":diagnostics"))
+    implementation(project(":calendar"))
+    implementation(project(":lower-third-engine"))
+    implementation(project(":presentation-engine"))
+    implementation(project(":atem"))
+    implementation(project(":dictionary"))
+    implementation(project(":bible"))
+    implementation(project(":songs"))
+    implementation(project(":slides-engine"))
+    implementation(project(":qa"))
     // The signage screens: their wire types and the hub the Signage tab shares with the server.
-    implementation(projects.signageCore)
+    implementation(project(":signage-core"))
 
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.serialization.json)
@@ -51,9 +51,9 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.ktor.client.mock)
     testImplementation(libs.mockk)
-    testImplementation(testFixtures(projects.atem))
-    testImplementation(testFixtures(projects.bible))
-    testImplementation(testFixtures(projects.dictionary))
+    testImplementation(testFixtures(project(":atem")))
+    testImplementation(testFixtures(project(":bible")))
+    testImplementation(testFixtures(project(":dictionary")))
     testImplementation(libs.pdfbox)
 }
 

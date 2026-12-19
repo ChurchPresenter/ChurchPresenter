@@ -9,8 +9,8 @@ plugins {
 }
 
 dependencies {
-    implementation(projects.sharedUi)
-    implementation(projects.coreModels)
+    implementation(project(":shared-ui"))
+    implementation(project(":core-models"))
 
     implementation(libs.kotlinx.coroutines.core)
     // The STT server speaks socket.io; org.json comes with it.
@@ -24,7 +24,7 @@ dependencies {
     testFixturesImplementation(compose.runtime)
 
     testImplementation(kotlin("test"))
-    testImplementation(testFixtures(projects.sharedUi))
+    testImplementation(testFixtures(project(":shared-ui")))
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.mockk)
 }

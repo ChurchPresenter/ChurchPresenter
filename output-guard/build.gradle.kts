@@ -6,7 +6,7 @@ plugins {
 // its window and shows it if the app dies (docs/SHOW_CONTROL.md, Output isolation). Nothing here
 // may load Compose, Skiko or VLC: the guard starts in a fraction of the app's time and memory.
 dependencies {
-    implementation(projects.diagnostics)
+    implementation(project(":diagnostics"))
 
     testImplementation(kotlin("test"))
 }

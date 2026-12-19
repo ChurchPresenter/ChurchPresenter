@@ -10,14 +10,14 @@ plugins {
 
 dependencies {
     // The Satellite protocol client stays free of any UI toolkit; this module is its Compose face.
-    api(projects.companionSatellite)
-    implementation(projects.sharedUi)
-    implementation(projects.strings)
-    implementation(projects.coreModels)
-    implementation(projects.settings)
-    implementation(projects.theme)
-    implementation(projects.composables)
-    implementation(projects.diagnostics)
+    api(project(":companion-satellite"))
+    implementation(project(":shared-ui"))
+    implementation(project(":strings"))
+    implementation(project(":core-models"))
+    implementation(project(":settings"))
+    implementation(project(":theme"))
+    implementation(project(":composables"))
+    implementation(project(":diagnostics"))
 
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.swing)
@@ -28,8 +28,8 @@ dependencies {
     implementation(libs.compose.material.icons.extended)
 
     testImplementation(kotlin("test"))
-    testImplementation(testFixtures(projects.sharedUi))
-    testImplementation(testFixtures(projects.coreModels))
+    testImplementation(testFixtures(project(":shared-ui")))
+    testImplementation(testFixtures(project(":core-models")))
     testImplementation(libs.compose.uiTestJunit4)
     testImplementation(libs.compose.uiTest)
     testImplementation(libs.kotlinx.coroutines.test)

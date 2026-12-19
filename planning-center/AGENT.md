@@ -7,7 +7,7 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 **The Planning Center Online client**: the OAuth2 conversation, the Services/People REST calls, and
 the one-shot loopback listener that catches the consent redirect — and, under `ui/`, **the import
 window** that turns a plan into schedule items. A real Gradle module of this build:
-`include(":planning-center")`, `implementation(projects.planningCenter)`.
+`include(":planning-center")`, `implementation(project(":planning-center"))`.
 
 The module holds no credentials. The app's build injects one shared PCO OAuth application's client
 id and secret (`BuildConfig`, from CI secrets), passed in through `PlanningCenterImportServices`;

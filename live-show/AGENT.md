@@ -10,7 +10,7 @@ The **layer model** of `docs/LAYER_MODEL.md`:
 - `LiveShow`: program (on air) and preview (cued), one cue per layer, with `set`, `cue`, `take`,
   `clear` and `clearAll`.
 
-A real Gradle module of this build: `include(":live-show")`, `implementation(projects.liveShow)`.
+A real Gradle module of this build: `include(":live-show")`, `implementation(project(":live-show"))`.
 Its consumers are `:composeApp` and `:live-output`. It takes `:core-models` (the cues carry its
 models) and Compose's runtime for snapshot state, and nothing of `:composeApp`'s. A background cue
 names whose setting it is (`BackgroundSource`) rather than carrying settings, so each output

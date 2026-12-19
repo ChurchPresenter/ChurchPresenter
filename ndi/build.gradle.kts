@@ -10,7 +10,7 @@ dependencies {
     implementation(libs.jna)
 
     // CrashReporter only. Not `api`: no NDI signature mentions a diagnostics type.
-    implementation(projects.diagnostics)
+    implementation(project(":diagnostics"))
 
     testImplementation(kotlin("test"))
     // FakeNdiLibrary is a fixture rather than a test class because :composeApp's own NDI tests need
