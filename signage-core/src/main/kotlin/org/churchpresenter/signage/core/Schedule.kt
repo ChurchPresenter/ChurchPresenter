@@ -10,19 +10,26 @@ import java.time.ZoneId
 
 @Serializable
 enum class Day(val dayOfWeek: DayOfWeek) {
-    @SerialName("mon") MON(DayOfWeek.MONDAY),
+    @SerialName("mon")
+    MON(DayOfWeek.MONDAY),
 
-    @SerialName("tue") TUE(DayOfWeek.TUESDAY),
+    @SerialName("tue")
+    TUE(DayOfWeek.TUESDAY),
 
-    @SerialName("wed") WED(DayOfWeek.WEDNESDAY),
+    @SerialName("wed")
+    WED(DayOfWeek.WEDNESDAY),
 
-    @SerialName("thu") THU(DayOfWeek.THURSDAY),
+    @SerialName("thu")
+    THU(DayOfWeek.THURSDAY),
 
-    @SerialName("fri") FRI(DayOfWeek.FRIDAY),
+    @SerialName("fri")
+    FRI(DayOfWeek.FRIDAY),
 
-    @SerialName("sat") SAT(DayOfWeek.SATURDAY),
+    @SerialName("sat")
+    SAT(DayOfWeek.SATURDAY),
 
-    @SerialName("sun") SUN(DayOfWeek.SUNDAY),
+    @SerialName("sun")
+    SUN(DayOfWeek.SUNDAY),
     ;
 
     companion object {

@@ -217,7 +217,8 @@ class LottieGenViewModel(
     }
 
     override fun batchDownloadAll(dir: File?) {
-        @Suppress("NAME_SHADOWING") val dir = dir ?: outputDir
+        @Suppress("NAME_SHADOWING")
+        val dir = dir ?: outputDir
         val targetDir = dir ?: return
         if (!targetDir.isDirectory) return
         scope.launch {

@@ -130,8 +130,6 @@ formatting:
     active: false
   ParameterListWrapping:
     active: false
-  AnnotationOnSeparateLine:
-    active: false
   TrailingCommaOnCallSite:
     active: false
   TrailingCommaOnDeclarationSite:
