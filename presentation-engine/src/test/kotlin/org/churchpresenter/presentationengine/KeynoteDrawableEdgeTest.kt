@@ -71,7 +71,10 @@ class KeynoteDrawableEdgeTest {
 
     @Test
     fun `a path with points missing coordinates or segments missing points keeps what it can`() {
-        val size = proto { floatField(F.SIZE_WIDTH, 0f); floatField(F.SIZE_HEIGHT, -1f) }
+        val size = proto {
+            floatField(F.SIZE_WIDTH, 0f)
+        floatField(F.SIZE_HEIGHT, -1f)
+        }
         val path = assertNotNull(
             shapePath(
                 element(1, point(null, null)),

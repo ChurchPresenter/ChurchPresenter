@@ -92,9 +92,11 @@ internal fun ColumnScope.BibleTabContent(
                     focusRequester.requestFocus()
                     val names = rowWarnings.map { it.fileName }
                     onSettingsChange { s ->
-                        s.copy(bibleSettings = s.bibleSettings.copy(
+                        s.copy(
+                            bibleSettings = s.bibleSettings.copy(
                             hiddenRowWarnings = (s.bibleSettings.hiddenRowWarnings + names).distinct(),
-                        ))
+                        ),
+                        )
                     }
                 },
                 modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 4.dp),
@@ -129,10 +131,19 @@ internal fun ColumnScope.BibleTabContent(
             modeOptions = modeOptions,
             selectedMode = selectedMode,
             onQueryChange = { searchQueryChanged(viewModel, it) },
-            onClear = { viewModel.clearSearch(); focusRequester.requestFocus() },
-            onSubmit = { viewModel.submitSmartQuery(); focusRequester.requestFocus() },
+            onClear = {
+                viewModel.clearSearch()
+            focusRequester.requestFocus()
+            },
+            onSubmit = {
+                viewModel.submitSmartQuery()
+            focusRequester.requestFocus()
+            },
             onFocusChanged = { searchFieldFocused = it },
-            onCycleSearchMode = { viewModel.cycleSearchMode(); focusRequester.requestFocus() },
+            onCycleSearchMode = {
+                viewModel.cycleSearchMode()
+            focusRequester.requestFocus()
+            },
             onScopeSelected = viewModel::updateSelectedScopeIndex,
             onModeSelected = viewModel::updateSelectedModeIndex,
             searchFocus = searchFocus,
@@ -166,8 +177,14 @@ internal fun ColumnScope.BibleTabContent(
                 scopeBook = scopeBook,
                 bookScoped = scopeBookName != null,
                 wholeWords = selectedModeIndex == MODE_EXACT_MATCH,
-                onMatchInsideWords = { viewModel.updateSelectedModeIndex(0); viewModel.performSearch() },
-                onClear = { viewModel.clearSearch(); focusRequester.requestFocus() },
+                onMatchInsideWords = {
+                    viewModel.updateSelectedModeIndex(0)
+                viewModel.performSearch()
+                },
+                onClear = {
+                    viewModel.clearSearch()
+                focusRequester.requestFocus()
+                },
             )
         } else {
             BibleBrowser(viewModel, tab, focusRescue, showBibleList)
@@ -262,7 +279,8 @@ private fun BibleTabScope.BibleTabDetection(viewModel: BibleViewModel, sttManage
         appSettings.bibleSettings.secondaryBible.isBlank() &&
         viewModel.primaryBible.value == null
     BibleDetectionPanel(
-        status = bibleSttStatus(BibleSttSignals(
+        status = bibleSttStatus(
+            BibleSttSignals(
             engineStartFailed = engineStartFailed,
             noBibleSelected = noBibleSelected,
             sttConnected = sttConnected,
@@ -273,7 +291,8 @@ private fun BibleTabScope.BibleTabDetection(viewModel: BibleViewModel, sttManage
             sttReconnecting = sttManager.reconnecting.value == true,
             sttConnectError = sttConnectError,
             sttConnecting = sttManager.connecting.value == true,
-        )),
+        ),
+        ),
         statusIsError = engineStartFailed || noBibleSelected || sttConnectError || engineSttDown,
         autoFollowEnabled = autoFollowEnabled,
         textMatchLevel = textMatchLevel,
@@ -288,15 +307,19 @@ private fun BibleTabScope.BibleTabDetection(viewModel: BibleViewModel, sttManage
         },
         onTextMatchLevelChange = { next ->
             viewModel.setTextMatchLevel(next)
-            onSettingsChange { it.copy(
+            onSettingsChange {
+                it.copy(
                 bibleEngineSettings = it.bibleEngineSettings.copy(textMatchLevel = next.name.lowercase()),
-            ) }
+            )
+            }
         },
         onContinuationSpeedChange = { next ->
             viewModel.setContinuationSpeed(next)
-            onSettingsChange { it.copy(
+            onSettingsChange {
+                it.copy(
                 bibleEngineSettings = it.bibleEngineSettings.copy(continuationSpeed = next.name.lowercase()),
-            ) }
+            )
+            }
         },
         onFlag = { kind ->
             val live = displayedVerses
@@ -428,7 +451,10 @@ private fun ColumnScope.BibleBrowser(
                     onSettingsChange { s -> withBibleCrossReferencePanel(s, false) }
                     focusRequester.requestFocus()
                 },
-                onDismissPopover = { crossRefs.closePopover(); focusRequester.requestFocus() },
+                onDismissPopover = {
+                    crossRefs.closePopover()
+                focusRequester.requestFocus()
+                },
                 onRefsChipClicked = { index -> refsChipClicked(viewModel, index) },
                 onBookSelected = { index -> selectFilteredBook(viewModel, index) },
                 onChapterSelected = { index ->
@@ -453,7 +479,10 @@ private fun ColumnScope.BibleBrowser(
                         if (realIndex >= 0) viewModel.selectVerse(realIndex)
                     }
                 },
-                onVerseDoubleClicked = { goLiveWithHistory(viewModel); focusRequester.requestFocus() },
+                onVerseDoubleClicked = {
+                    goLiveWithHistory(viewModel)
+                focusRequester.requestFocus()
+                },
                 onCopyVerse = { copySelectedVerse() },
                 onAddToSchedule = { scheduleCurrentVerse(viewModel) },
                 translationTitle = viewModel.primaryBible.value?.getBibleTitle().orEmpty(),
@@ -498,7 +527,10 @@ private fun BibleTabScope.BibleTabVerseHeader(viewModel: BibleViewModel, showLab
             focusRequester.requestFocus()
         },
         onAddToSchedule = { scheduleCurrentVerse(viewModel) },
-        onGoLive = { goLiveWithHistory(viewModel); focusRequester.requestFocus() },
+        onGoLive = {
+            goLiveWithHistory(viewModel)
+        focusRequester.requestFocus()
+        },
     )
 }
 

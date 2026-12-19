@@ -439,12 +439,16 @@ private fun Route.pictureSelectAndUploadRoutes(
                         scope.launch { server.onSelectPicture.emit(req.copy(index = resolvedIndex)) }
                         val folderName = server.pictures.catalogs[req.folderId]?.folderName ?: req.folderId
                         val imageLabel = req.fileName?.let(RemoteLabel::Text) ?: RemoteLabel.Image(resolvedIndex)
-                        scope.launch { server.onInstantAction.emit(CompanionServer.RemoteInstantAction(
+                        scope.launch {
+                            server.onInstantAction.emit(
+                                CompanionServer.RemoteInstantAction(
                             actionType = "present",
                             title = RemoteLabel.Text(folderName),
                             detail = imageLabel,
                             clientId = clientId,
-                        )) }
+                        ),
+                            )
+                        }
                         call.respondText("""{"ok":true}""", ContentType.Application.Json)
                     } catch (_: Exception) {
                         call.respond(HttpStatusCode.BadRequest, """{"error":"invalid request body"}""")
@@ -507,17 +511,23 @@ private fun Route.pictureSelectAndUploadRoutes(
                         // Do NOT update server.pictures.catalog here — that would replace the desktop's
                         // active folder with device_uploads, making GET /api/pictures return the
                         // wrong folder to the mobile companion app.
-                        server.broadcast(WebSocketMessage(
+                        server.broadcast(
+                            WebSocketMessage(
                             type = Constants.WS_EVENT_PICTURES_UPDATED,
                             payload = json.encodeToString(PictureFolderResponse.serializer(), catalog),
-                        ))
+                        ),
+                        )
                         val picUploadClientId = call.request.headers[Constants.HEADER_DEVICE_ID] ?: ""
-                        scope.launch { server.onInstantAction.emit(CompanionServer.RemoteInstantAction(
+                        scope.launch {
+                            server.onInstantAction.emit(
+                                CompanionServer.RemoteInstantAction(
                             actionType = "upload",
                             title = RemoteLabel.Text(file.name),
                             detail = RemoteLabel.Text(catalog.folderName),
                             clientId = picUploadClientId,
-                        )) }
+                        ),
+                            )
+                        }
                         call.respondText(
                             """{"ok":true,"folder-id":"$dateFolderId","image-index":""" +
                                 """$newIndex,"file-name":"${file.name}"}""",

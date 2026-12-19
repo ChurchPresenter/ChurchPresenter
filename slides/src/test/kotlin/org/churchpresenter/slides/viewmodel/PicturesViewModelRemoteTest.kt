@@ -102,7 +102,10 @@ class PicturesViewModelRemoteTest {
             folderId = "folder-a",
             folderPath = "/Volumes/primary-only/Sunday",
             imageCount = 3,
-        ) { index -> asked.add(index); pngBytes() }
+        ) { index ->
+            asked.add(index)
+        pngBytes()
+        }
 
         awaitUntil("three mirrored images") { vm.images.size == 3 }
         assertEquals(listOf("image_0000.jpg", "image_0001.jpg", "image_0002.jpg"), vm.names)
@@ -159,7 +162,10 @@ class PicturesViewModelRemoteTest {
         val slot = File(cacheDir("folder-blocked"), "image_0000.jpg")
 
         vm.loadPictureFromRemote(folderId = "folder-blocked", folderPath = "/elsewhere/Blocked", imageCount = 1) {
-            File(slot, "occupant").apply { parentFile.mkdirs(); writeText("x") }
+            File(slot, "occupant").apply {
+                parentFile.mkdirs()
+            writeText("x")
+            }
             pngBytes()
         }
 
@@ -254,7 +260,10 @@ class PicturesViewModelRemoteTest {
             folderId = "folder-cached",
             folderPath = "/Volumes/primary-only/Cached",
             imageCount = 2,
-        ) { fetches++; pngBytes() }
+        ) {
+            fetches++
+        pngBytes()
+        }
         awaitUntil("the first download") { first.images.size == 2 }
         assertEquals(2, fetches)
 
@@ -263,7 +272,10 @@ class PicturesViewModelRemoteTest {
             folderId = "folder-cached",
             folderPath = "/Volumes/primary-only/Cached",
             imageCount = 2,
-        ) { fetches++; pngBytes() }
+        ) {
+            fetches++
+        pngBytes()
+        }
         awaitUntil("the cached folder to reappear") { second.images.size == 2 }
 
         assertEquals(2, fetches, "a folder mirrored once must come off disk the next time")
@@ -400,7 +412,10 @@ class PicturesViewModelRemoteTest {
             folderId = "folder-empty",
             folderPath = "/Volumes/primary-only/Empty",
             imageCount = 0,
-        ) { fetches++; pngBytes() }
+        ) {
+            fetches++
+        pngBytes()
+        }
 
         awaitUntil("the cache directory to be created") { cacheDir("folder-empty").isDirectory }
         assertEquals(0, fetches)

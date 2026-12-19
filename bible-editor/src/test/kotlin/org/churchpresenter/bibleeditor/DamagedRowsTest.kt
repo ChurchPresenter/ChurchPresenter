@@ -92,8 +92,10 @@ class DamagedRowsTest {
         assertEquals(1, state.openDamaged.size)
         assertEquals(1, state.history.unsavedCount)
         assertEquals(DAMAGED_11, state.history.entries.single().original)
-        assertTrue((state.chapterRows().first { it is ChapterRow.Damaged && it.verse == 11 } as ChapterRow.Damaged)
-            .dismissed)
+        assertTrue(
+            (state.chapterRows().first { it is ChapterRow.Damaged && it.verse == 11 } as ChapterRow.Damaged)
+            .dismissed,
+        )
 
         state.bringBackDamaged(row)
         assertFalse(state.isDismissed(row))
@@ -239,9 +241,11 @@ class DamagedRowsTest {
 
     @Test
     fun `a row beyond the chapter's last verse still has a place`() {
-        val withLate = EditorFixture(EditorFixture.rstDamaged().trimEnd() + "\n" +
+        val withLate = EditorFixture(
+            EditorFixture.rstDamaged().trimEnd() + "\n" +
             EditorFixture.rstDamaged().lines().last { it.endsWith(EditorFixture.DAMAGED_12) }
-                .replace(" 17 12 ", " 17 40 "))
+                .replace(" 17 12 ", " 17 40 "),
+        )
         try {
             val dispatcher = UnconfinedTestDispatcher()
             val state = BibleEditorState(

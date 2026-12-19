@@ -33,13 +33,18 @@ object RecentMediaFiles {
     fun togglePin(path: String) {
         if (path in pinned) {
             pinned.remove(path)
-        } else { pinned.remove(path); pinned.add(0, path) }
+        } else {
+            pinned.remove(path)
+        pinned.add(0, path)
+        }
         savePinned()
     }
 
     fun clear() {
         val keep = paths.filter { it in pinned }
-        paths.clear(); paths.addAll(keep); save()
+        paths.clear()
+        paths.addAll(keep)
+        save()
     }
 
     internal fun load() {

@@ -102,7 +102,8 @@ private fun ScheduleRowActionsChip(actions: List<Action>, rows: List<ScheduleIte
         ScheduleRowActionButton(
             painter = painterResource(IconRes.drawable.ic_edit),
             text = stringResource(Res.string.tooltip_row_actions),
-            onClick = onEdit,)
+            onClick = onEdit,
+        )
     }
 }
 
@@ -129,7 +130,8 @@ private fun ScheduleRowNoteChip(note: String, onEdit: () -> Unit) {
         ScheduleRowActionButton(
             painter = painterResource(IconRes.drawable.ic_edit),
             text = stringResource(Res.string.tooltip_note),
-            onClick = onEdit,)
+            onClick = onEdit,
+        )
     }
 }
 

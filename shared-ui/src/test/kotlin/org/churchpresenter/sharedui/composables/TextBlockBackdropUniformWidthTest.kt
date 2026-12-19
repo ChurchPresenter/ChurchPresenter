@@ -138,8 +138,14 @@ class TextBlockBackdropUniformWidthTest {
         // nothing left to say there -- there is only one shape -- so it must not change the picture.
         var shared = emptyList<Int>()
         var own = emptyList<Int>()
-        runComposeUiTest { showBordered(uniform = true); shared = bandWidths() }
-        runComposeUiTest { showBordered(uniform = false); own = bandWidths() }
+        runComposeUiTest {
+            showBordered(uniform = true)
+        shared = bandWidths()
+        }
+        runComposeUiTest {
+            showBordered(uniform = false)
+        own = bandWidths()
+        }
 
         assertEquals(own, shared, "the block plate is one shape either way")
         assertTrue(own.isNotEmpty(), "and it is drawn at all")
@@ -148,7 +154,10 @@ class TextBlockBackdropUniformWidthTest {
     @Test
     fun `off, each lyric line keeps a band of its own width`() {
         var widths = emptyList<Int>()
-        runComposeUiTest { show(uniform = false); widths = bandWidths() }
+        runComposeUiTest {
+            show(uniform = false)
+        widths = bandWidths()
+        }
 
         assertEquals(lines.size, widths.size, "one band per line, got $widths")
         assertTrue(
@@ -160,7 +169,10 @@ class TextBlockBackdropUniformWidthTest {
     @Test
     fun `on, every lyric line's band comes out the same width`() {
         var widths = emptyList<Int>()
-        runComposeUiTest { show(uniform = true); widths = bandWidths() }
+        runComposeUiTest {
+            show(uniform = true)
+        widths = bandWidths()
+        }
 
         assertEquals(lines.size, widths.size, "one band per line, got $widths")
         // Exactly equal, not "close": they are one pair of edges by construction. A one-pixel spread
@@ -172,8 +184,14 @@ class TextBlockBackdropUniformWidthTest {
     fun `on, the shared band is as wide as the widest line`() {
         var own = emptyList<Int>()
         var shared = emptyList<Int>()
-        runComposeUiTest { show(uniform = false); own = bandWidths() }
-        runComposeUiTest { show(uniform = true); shared = bandWidths() }
+        runComposeUiTest {
+            show(uniform = false)
+        own = bandWidths()
+        }
+        runComposeUiTest {
+            show(uniform = true)
+        shared = bandWidths()
+        }
 
         // Every band, not just the first: the widest line's own band already equals the shared
         // width, so asserting on `shared.first()` alone passes against the bug this test is for.

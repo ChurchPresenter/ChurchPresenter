@@ -350,10 +350,12 @@ class InstanceLinkClient(
             )
             val sent = runCatching {
                 activeSession.send(
-                    Frame.Text(json.encodeToString(
+                    Frame.Text(
+                        json.encodeToString(
                         WebSocketMessage.serializer(),
                         WebSocketMessage(type = type, payload = payload, commandId = commandId),
-                    )),
+                    ),
+                    ),
                 )
             }.isSuccess
             if (!sent) {

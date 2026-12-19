@@ -137,7 +137,10 @@ class ObsSettingsTabScreenshotTest {
         handshake: Handshake,
         expected: OBSWebSocketManager.ConnectionStatus,
     ) = bothThemes(SECTION, name) { mode, file ->
-        val server = FakeObs(handshake).also { servers += it; it.start() }
+        val server = FakeObs(handshake).also {
+            servers += it
+        it.start()
+        }
         val manager = OBSWebSocketManager().also { managers += it }
         manager.connect(LOOPBACK, server.port, "")
         awaitStatus(manager, expected)

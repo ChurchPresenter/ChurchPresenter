@@ -97,8 +97,10 @@ class BibleCrossReferencePanelCardsTest {
         onAllNodes(hasContentDescription("Close panel"), useUnmergedTree = true)[0].performClick()
         waitForIdle()
         assertTrue("add 1" in clicks && "close" in clicks, clicks.toString())
-        assertTrue(onAllNodes(hasContentDescription("Add to Schedule Gen 1:1"), useUnmergedTree = true)
-            .fetchSemanticsNodes().isEmpty())
+        assertTrue(
+            onAllNodes(hasContentDescription("Add to Schedule Gen 1:1"), useUnmergedTree = true)
+            .fetchSemanticsNodes().isEmpty(),
+        )
 
         span = null
         rows = emptyList()

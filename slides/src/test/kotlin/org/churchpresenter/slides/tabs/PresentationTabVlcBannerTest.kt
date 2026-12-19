@@ -75,7 +75,10 @@ class PresentationTabVlcBannerTest {
     private fun pdf(): File {
         val dir = Files.createTempDirectory("cp-vlc-banner").toFile().also { temps += it }
         val file = File(dir, "deck.pdf")
-        PDDocument().use { doc -> doc.addPage(PDPage()); doc.save(file) }
+        PDDocument().use { doc ->
+            doc.addPage(PDPage())
+        doc.save(file)
+        }
         return file
     }
 
@@ -119,7 +122,10 @@ class PresentationTabVlcBannerTest {
     private fun ComposeUiTest.awaitLoad(vm: PresentationViewModel, generationBefore: Int) {
         val deadline = System.currentTimeMillis() + 10_000
         while (System.currentTimeMillis() < deadline) {
-            if (vm.loadGeneration != generationBefore && !vm.isLoading) { waitForIdle(); return }
+            if (vm.loadGeneration != generationBefore && !vm.isLoading) {
+                waitForIdle()
+            return
+            }
             Thread.sleep(20)
         }
         throw AssertionError("the deck never finished rasterising")

@@ -19,7 +19,10 @@ class NdiRuntimeHostTest {
     @Test
     fun `nothing installed reports NotInstalled and never tries to load`() {
         var loadAttempts = 0
-        val h = NdiRuntimeHost(locate = { null }, loader = { loadAttempts++; null })
+        val h = NdiRuntimeHost(locate = { null }, loader = {
+            loadAttempts++
+        null
+        })
         assertEquals(NdiRuntimeStatus.NotInstalled, h.start())
         assertEquals(0, loadAttempts)
     }
@@ -85,7 +88,10 @@ class NdiRuntimeHostTest {
     @Test
     fun `the custom path is passed through to discovery`() {
         var seen: String? = null
-        NdiRuntimeHost(locate = { seen = it; null }, loader = { null }).start("/home/op/ndi")
+        NdiRuntimeHost(locate = {
+            seen = it
+        null
+        }, loader = { null }).start("/home/op/ndi")
         assertEquals("/home/op/ndi", seen)
     }
 

@@ -356,8 +356,14 @@ private fun ProfileListRow(
                     // Alt+↑ / Alt+↓ move the focused profile a place, as the menu's Move does.
                     if (event.type != KeyEventType.KeyDown || !event.isAltPressed) return@onPreviewKeyEvent false
                     when (event.key) {
-                        Key.DirectionUp -> { onMoveBy(-1); true }
-                        Key.DirectionDown -> { onMoveBy(1); true }
+                        Key.DirectionUp -> {
+                            onMoveBy(-1)
+                        true
+                        }
+                        Key.DirectionDown -> {
+                            onMoveBy(1)
+                        true
+                        }
                         else -> false
                     }
                 }

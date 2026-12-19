@@ -62,8 +62,10 @@ private val PREVIEW_CHECKER_SQUARE = 14.dp
 /** The checkerboard [PreviewBackgroundMode.CHECKER] puts in place of a background. */
 @Composable
 internal fun PreviewCheckerboard(modifier: Modifier) {
-    CheckerboardFill(modifier, square = PREVIEW_CHECKER_SQUARE,
-        colors = AppTheme.colors.checkerLight to AppTheme.colors.checkerDark,)
+    CheckerboardFill(
+        modifier, square = PREVIEW_CHECKER_SQUARE,
+        colors = AppTheme.colors.checkerLight to AppTheme.colors.checkerDark,
+    )
 }
 
 /**
@@ -97,11 +99,13 @@ internal fun BoxScope.PreviewBackgroundLayer(
         PreviewBackgroundSurface.SONGS -> if (lowerThird) BackgroundScope.SONG_LOWER_THIRD else BackgroundScope.SONG
     }
     val shown = (if (lowerThird) profile.look.background.lowerThird else profile.look.background.fullscreen) &&
-        (if (surface == PreviewBackgroundSurface.BIBLE) {
+        (
+            if (surface == PreviewBackgroundSurface.BIBLE) {
             profile.look.background.bible
         } else {
             profile.look.background.songs
-        })
+        }
+        )
     BoxWithConstraints(modifier = Modifier.matchParentSize()) {
         val previewWidth = maxWidth
         val checker = mode == PreviewBackgroundMode.CHECKER

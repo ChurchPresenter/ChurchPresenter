@@ -63,7 +63,8 @@ class EasyWorshipScheduleEdgeCasesTest {
     @Test
     fun `a schedule claiming a negative number of entries is refused`() {
         val file = damaged("negative-count.ews") { bytes, buffer ->
-            buffer.putInt(V5_HEADER, -1); bytes
+            buffer.putInt(V5_HEADER, -1)
+            bytes
         }
         val error = assertFailsWith<IllegalArgumentException> { EasyWorshipSchedule.parse(file) }
         assertTrue(error.message!!.contains("readable schedule entries"), error.message!!)
@@ -72,7 +73,8 @@ class EasyWorshipScheduleEdgeCasesTest {
     @Test
     fun `a schedule whose entries have no length is refused`() {
         val file = damaged("zero-stride.ews") { bytes, buffer ->
-            buffer.putShort(V5_HEADER + ENTRY_COUNT_TO_LENGTH, 0); bytes
+            buffer.putShort(V5_HEADER + ENTRY_COUNT_TO_LENGTH, 0)
+            bytes
         }
         assertFailsWith<IllegalArgumentException> { EasyWorshipSchedule.parse(file) }
     }

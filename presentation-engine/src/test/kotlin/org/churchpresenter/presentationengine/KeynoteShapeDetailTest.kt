@@ -41,13 +41,25 @@ class KeynoteShapeDetailTest {
     private fun reference(id: Long) = ProtoWriter().apply { varintField(F.REFERENCE_IDENTIFIER, id) }.toByteArray()
 
     private fun geometry(x: Float = 0f, y: Float = 0f, w: Float = 400f, h: Float = 200f): ByteArray {
-        val point = ProtoWriter().apply { floatField(F.POINT_X, x); floatField(F.POINT_Y, y) }.toByteArray()
-        val size = ProtoWriter().apply { floatField(F.SIZE_WIDTH, w); floatField(F.SIZE_HEIGHT, h) }.toByteArray()
-        return ProtoWriter().apply { bytesField(1, point); bytesField(2, size) }.toByteArray()
+        val point = ProtoWriter().apply {
+            floatField(F.POINT_X, x)
+        floatField(F.POINT_Y, y)
+        }.toByteArray()
+        val size = ProtoWriter().apply {
+            floatField(F.SIZE_WIDTH, w)
+        floatField(F.SIZE_HEIGHT, h)
+        }.toByteArray()
+        return ProtoWriter().apply {
+            bytesField(1, point)
+        bytesField(2, size)
+        }.toByteArray()
     }
 
     private fun point(x: Float, y: Float) =
-        ProtoWriter().apply { floatField(F.POINT_X, x); floatField(F.POINT_Y, y) }.toByteArray()
+        ProtoWriter().apply {
+            floatField(F.POINT_X, x)
+        floatField(F.POINT_Y, y)
+        }.toByteArray()
 
     private fun pathElement(type: Int, vararg points: ByteArray) = ProtoWriter().apply {
         varintField(F.PATH_ELEMENT_TYPE, type.toLong())

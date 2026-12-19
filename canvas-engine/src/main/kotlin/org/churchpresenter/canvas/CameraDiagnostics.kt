@@ -298,8 +298,10 @@ internal fun nextCaptureOverride(
                 ?.let { CaptureOverride(pixelFormat = it) }
 
         CameraFailure.UNSUPPORTED_FRAMERATE ->
-            (parseSupportedFramerates(stderrTail).firstOrNull()?.toInt()
-                ?: knownFormats.firstOrNull()?.fps)
+            (
+                parseSupportedFramerates(stderrTail).firstOrNull()?.toInt()
+                ?: knownFormats.firstOrNull()?.fps
+            )
                 ?.let { CaptureOverride(framerate = it.toString()) }
 
         // Neither of these names anything to try instead, and both are states a device reaches

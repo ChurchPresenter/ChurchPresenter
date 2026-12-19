@@ -132,8 +132,10 @@ internal fun ProfilePreviewColumn(
                 }
             }
             if (pane != null) {
-                Text(text = previewNote(pane, draft, profile), fontSize = AppTheme.typography.captionSmall.fontSize,
-                    color = palette.faintText,)
+                Text(
+                    text = previewNote(pane, draft, profile), fontSize = AppTheme.typography.captionSmall.fontSize,
+                    color = palette.faintText,
+                )
             }
             underPreview()
             contextCard()

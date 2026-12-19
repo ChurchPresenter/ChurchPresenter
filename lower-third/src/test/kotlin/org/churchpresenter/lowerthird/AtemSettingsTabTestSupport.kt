@@ -67,7 +67,10 @@ internal fun atemTab(
             var state by remember { mutableStateOf(current) }
             AtemSettingsTab(
                 settings = state,
-                onSettingsChange = { transform -> state = transform(state); current = state },
+                onSettingsChange = { transform ->
+                    state = transform(state)
+                current = state
+                },
             )
         }
     }
@@ -224,9 +227,11 @@ private fun ComposeUiTest.boxes(): List<SemanticsNode> =
     atemBoxes().fetchSemanticsNodes(atLeastOneRootRequired = false)
 
 private fun ComposeUiTest.hostRowBoxes(): List<SemanticsNode> {
-    val caption = onAllNodes(SemanticsMatcher("row caption \"${AtemLabel.HOST_ROW}\"") { node ->
+    val caption = onAllNodes(
+        SemanticsMatcher("row caption \"${AtemLabel.HOST_ROW}\"") { node ->
         node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == AtemLabel.HOST_ROW }
-    }).fetchSemanticsNodes(atLeastOneRootRequired = false)
+    },
+    ).fetchSemanticsNodes(atLeastOneRootRequired = false)
         .minByOrNull { it.boundsInRoot.top }
         ?: error("no \"${AtemLabel.HOST_ROW}\" row on screen")
     val bounds = caption.boundsInRoot

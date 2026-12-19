@@ -90,8 +90,10 @@ class PlanningCenterDownloadTest {
             val deadline = System.currentTimeMillis() + 5000
             while (System.currentTimeMillis() < deadline) {
                 val code = runCatching {
-                    (java.net.URI("http://127.0.0.1:$port/attachment.pdf").toURL().openConnection()
-                        as java.net.HttpURLConnection).run {
+                    (
+                        java.net.URI("http://127.0.0.1:$port/attachment.pdf").toURL().openConnection()
+                        as java.net.HttpURLConnection
+                    ).run {
                         connectTimeout = 200
                         readTimeout = 200
                         requestMethod = "GET"

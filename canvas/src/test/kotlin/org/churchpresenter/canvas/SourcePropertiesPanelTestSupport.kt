@@ -112,7 +112,10 @@ internal fun sourcePanel(
                 appSettings = appSettings,
                 fileChooser = fileChooser,
                 cameraHost = cameraHost,
-                onSourceUpdate = { updated -> state = updated; current = updated },
+                onSourceUpdate = { updated ->
+                    state = updated
+                current = updated
+                },
             )
         }
     }
@@ -150,11 +153,17 @@ internal fun redrawablePanel(
                 modifier = Modifier.padding(top = (tick % 2).dp),
                 appSettings = appSettings,
                 cameraHost = cameraHost,
-                onSourceUpdate = { updated -> state = updated; current = updated },
+                onSourceUpdate = { updated ->
+                    state = updated
+                current = updated
+                },
             )
         }
     }
-    block({ current }, { bump?.invoke(); waitForIdle() })
+    block({ current }, {
+        bump?.invoke()
+    waitForIdle()
+    })
 }
 
 /**

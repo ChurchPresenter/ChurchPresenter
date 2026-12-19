@@ -131,12 +131,18 @@ class PresentationViewModelRemoteTest {
     fun `a cached remote deck is not downloaded twice`() {
         var fetches = 0
         val first = viewModel()
-        first.loadPresentationFromRemote("sched-cache", remotePath, slideCount = 2) { fetches++; slideBytes(it) }
+        first.loadPresentationFromRemote("sched-cache", remotePath, slideCount = 2) {
+            fetches++
+        slideBytes(it)
+        }
         awaitUntil("first download") { !first.isLoading && first.slideFiles.size == 2 }
         assertEquals(2, fetches)
 
         val second = viewModel()
-        second.loadPresentationFromRemote("sched-cache", remotePath, slideCount = 2) { fetches++; slideBytes(it) }
+        second.loadPresentationFromRemote("sched-cache", remotePath, slideCount = 2) {
+            fetches++
+        slideBytes(it)
+        }
         awaitUntil("second load") { !second.isLoading && second.slideFiles.size == 2 }
         assertEquals(2, fetches, "the cached slides must be reused on reconnect")
     }

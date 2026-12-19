@@ -44,8 +44,10 @@ object SongGrid {
     private fun SongItem.matches(query: String): Boolean {
         val words = query.trim().lowercase().split(WHITESPACE).filter { it.isNotEmpty() }
         if (words.isEmpty()) return true
-        val haystack = (listOf(number, title, author, composer, tune, ccliNumber, songbook) +
-            extraTranslations().map { it.title })
+        val haystack = (
+            listOf(number, title, author, composer, tune, ccliNumber, songbook) +
+            extraTranslations().map { it.title }
+        )
             .joinToString(" ") { it.lowercase() }
         return words.all { it in haystack }
     }

@@ -197,7 +197,10 @@ class BibleTabScopeActionsTest {
 
     @Test
     fun `the mic disconnects a connected feed`() = runComposeUiTest {
-        val stt = STTManager().also { managers += it; it.applyConnected() }
+        val stt = STTManager().also {
+            managers += it
+        it.applyConnected()
+        }
         val tab = scope(stt = stt)
 
         runOnIdle { tab.toggleStt() }

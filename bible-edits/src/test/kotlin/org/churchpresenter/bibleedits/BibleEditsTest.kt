@@ -6,8 +6,10 @@ import kotlin.test.assertEquals
 class BibleEditsTest {
 
     private fun entry(before: VerseChange?, after: VerseChange?, revertOf: Long? = null, verse: Int = 1) =
-        EditEntry(id = 1, time = 0, bible = "kjv.spb", book = 1, chapter = 1, verse = verse,
-            before = before, after = after, revertOf = revertOf,)
+        EditEntry(
+            id = 1, time = 0, bible = "kjv.spb", book = 1, chapter = 1, verse = verse,
+            before = before, after = after, revertOf = revertOf,
+        )
 
     @Test
     fun `each entry is named for what it did`() {

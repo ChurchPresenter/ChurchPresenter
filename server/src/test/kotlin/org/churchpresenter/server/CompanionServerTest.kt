@@ -260,12 +260,14 @@ class CompanionServerTest {
                 incoming.receive()
 
                 server.updateSchedule(
-                    listOf(ScheduleItem.LabelItem(
+                    listOf(
+                        ScheduleItem.LabelItem(
                         id = "after-connect",
                         text = "Broadcast Me",
                         textColor = "#FFF",
                         backgroundColor = "#000",
-                    )),
+                    ),
+                    ),
                 )
 
                 // Read until the broadcast for THIS change arrives, rather than reading until the

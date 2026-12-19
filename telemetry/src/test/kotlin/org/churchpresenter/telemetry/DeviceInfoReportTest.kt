@@ -241,10 +241,14 @@ class DeviceInfoReportTest {
 
     @Test
     fun `unavailable VLC includes the reason`() {
-        assertTrue("VLC: unavailable (libvlc not found)" in render(facts(
+        assertTrue(
+            "VLC: unavailable (libvlc not found)" in render(
+                facts(
             vlcAvailable = false,
             vlcReason = "libvlc not found",
-        )))
+        ),
+            ),
+        )
     }
 
     @Test

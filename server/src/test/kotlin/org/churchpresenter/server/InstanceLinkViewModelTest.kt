@@ -51,13 +51,15 @@ class InstanceLinkViewModelTest {
         every { anyConstructed<InstanceLinkClient>().sendAddToSchedule(any(), any()) } returns Unit
         every { anyConstructed<InstanceLinkClient>().sendRemoveFromSchedule(any()) } returns Unit
         every { anyConstructed<InstanceLinkClient>().sendProject(any()) } returns Unit
-        every { anyConstructed<InstanceLinkClient>().sendSelectBibleVerse(
+        every {
+            anyConstructed<InstanceLinkClient>().sendSelectBibleVerse(
             any(),
             any(),
             any(),
             any(),
             any(),
-        ) } returns Unit
+        )
+        } returns Unit
         every { anyConstructed<InstanceLinkClient>().sendSelectPicture(any(), any(), any()) } returns Unit
         every { anyConstructed<InstanceLinkClient>().sendSelectSongSection(any(), any(), any()) } returns Unit
         every { anyConstructed<InstanceLinkClient>().sendSelectSlide(any(), any()) } returns Unit
@@ -440,13 +442,15 @@ class InstanceLinkViewModelTest {
         )
         vm.disconnect()
 
-        verify(exactly = 1) { anyConstructed<InstanceLinkClient>().connect(
+        verify(exactly = 1) {
+            anyConstructed<InstanceLinkClient>().connect(
             "10.0.0.9",
             8765,
             "secret",
             "follower-1",
             3_000L,
-        ) }
+        )
+        }
         verify(exactly = 1) { anyConstructed<InstanceLinkClient>().disconnect() }
     }
 
@@ -498,13 +502,15 @@ class InstanceLinkViewModelTest {
         vm.sendClear()
         vm.sendBibleHold(true)
 
-        verify(exactly = 1) { anyConstructed<InstanceLinkClient>().sendSelectBibleVerse(
+        verify(exactly = 1) {
+            anyConstructed<InstanceLinkClient>().sendSelectBibleVerse(
             "John",
             3,
             16,
             "For God so loved the world",
             "16-18",
-        ) }
+        )
+        }
         verify(exactly = 1) { anyConstructed<InstanceLinkClient>().sendSelectPicture("folder-1", 4, "photo.jpg") }
         verify(exactly = 1) { anyConstructed<InstanceLinkClient>().sendSelectSlide("deck-1", 2) }
         verify(exactly = 1) { anyConstructed<InstanceLinkClient>().sendClear() }
@@ -530,9 +536,11 @@ class InstanceLinkViewModelTest {
     @Test
     fun `a media stream url comes straight from the client`() {
         val vm = vm()
-        every { anyConstructed<InstanceLinkClient>().mediaStreamUrl(
+        every {
+            anyConstructed<InstanceLinkClient>().mediaStreamUrl(
             "media-1",
-        ) } returns "http://10.0.0.9:8765/media/media-1"
+        )
+        } returns "http://10.0.0.9:8765/media/media-1"
 
         assertEquals("http://10.0.0.9:8765/media/media-1", vm.mediaStreamUrl("media-1"))
     }

@@ -113,8 +113,10 @@ private fun TextShapingRow(viewModel: LottieGenState) {
         onSelect = { mode -> viewModel.updateConfig { it.copy(textShaping = mode.key) } },
         modifier = Modifier.fillMaxWidth(),
     )
-    Text(Strings.textShapingHint, fontSize = AppTheme.typography.overline.fontSize, lineHeight = 14.sp,
-        color = Tokens.UnitText,)
+    Text(
+        Strings.textShapingHint, fontSize = AppTheme.typography.overline.fontSize, lineHeight = 14.sp,
+        color = Tokens.UnitText,
+    )
 }
 
 /** The family, the base size, and the two line sizes. */
@@ -148,7 +150,8 @@ private fun FontAndSizeRows(viewModel: LottieGenState, fontPicker: BandFontPicke
             value = cfg.baseSize,
             onCommit = { s -> viewModel.updateConfig { c -> c.copy(baseSize = s) } },
             range = MIN_BASE_SIZE..MAX_BASE_SIZE,
-            modifier = Modifier.weight(1f),)
+            modifier = Modifier.weight(1f),
+        )
     }
     FieldRow {
         LottieFloatField(
@@ -158,7 +161,8 @@ private fun FontAndSizeRows(viewModel: LottieGenState, fontPicker: BandFontPicke
             range = MIN_TEXT_EM..MAX_TEXT_EM,
             step = EM_STEP,
             decimals = 2,
-            modifier = Modifier.weight(1f),)
+            modifier = Modifier.weight(1f),
+        )
         LottieFloatField(
             label = Strings.infoSize,
             value = cfg.infoSize,
@@ -166,7 +170,8 @@ private fun FontAndSizeRows(viewModel: LottieGenState, fontPicker: BandFontPicke
             range = MIN_TEXT_EM..MAX_TEXT_EM,
             step = EM_STEP,
             decimals = 2,
-            modifier = Modifier.weight(1f),)
+            modifier = Modifier.weight(1f),
+        )
     }
     FieldRow {
         LottieFloatField(
@@ -176,7 +181,8 @@ private fun FontAndSizeRows(viewModel: LottieGenState, fontPicker: BandFontPicke
             range = MIN_TEXT_EM..MAX_TEXT_EM,
             step = EM_STEP,
             decimals = 2,
-            modifier = Modifier.weight(1f),)
+            modifier = Modifier.weight(1f),
+        )
         Box(Modifier.weight(1f))
     }
 }

@@ -97,7 +97,10 @@ internal class PicturesTabScope(
                 if (target < viewModel.images.size) viewModel.selectImage(target)
                 true
             }
-            shortcuts.matches(ShortcutAction.PICTURES_PLAY_PAUSE, keyEvent) -> { viewModel.togglePlayPause(); true }
+            shortcuts.matches(ShortcutAction.PICTURES_PLAY_PAUSE, keyEvent) -> {
+                viewModel.togglePlayPause()
+            true
+            }
             else -> false
         }
     }

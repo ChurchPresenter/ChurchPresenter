@@ -54,7 +54,10 @@ class QARemoteContentControlsTest {
                     onStartTunnel = {},
                     onStopTunnel = {},
                     qaSettings = state.qaSettings,
-                    onSettingsChange = { transform -> state = transform(state); current = state.qaSettings },
+                    onSettingsChange = { transform ->
+                        state = transform(state)
+                    current = state.qaSettings
+                    },
                     onDismiss = {},
                 )
             }

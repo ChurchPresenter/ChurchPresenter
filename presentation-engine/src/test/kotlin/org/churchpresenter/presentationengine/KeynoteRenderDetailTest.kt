@@ -55,11 +55,17 @@ class KeynoteRenderDetailTest {
     private fun geometry(x: Float, y: Float, w: Float, h: Float, angle: Float? = null) = ProtoWriter().apply {
         bytesField(
             F.GEOMETRY_POSITION,
-            ProtoWriter().apply { floatField(F.POINT_X, x); floatField(F.POINT_Y, y) }.toByteArray(),
+            ProtoWriter().apply {
+                floatField(F.POINT_X, x)
+            floatField(F.POINT_Y, y)
+            }.toByteArray(),
         )
         bytesField(
             F.GEOMETRY_SIZE,
-            ProtoWriter().apply { floatField(F.SIZE_WIDTH, w); floatField(F.SIZE_HEIGHT, h) }.toByteArray(),
+            ProtoWriter().apply {
+                floatField(F.SIZE_WIDTH, w)
+            floatField(F.SIZE_HEIGHT, h)
+            }.toByteArray(),
         )
         if (angle != null) floatField(F.GEOMETRY_ANGLE, angle)
     }.toByteArray()
@@ -188,7 +194,11 @@ class KeynoteRenderDetailTest {
 
     private fun png(color: Color, w: Int = 40, h: Int = 40): ByteArray {
         val image = BufferedImage(w, h, BufferedImage.TYPE_INT_RGB)
-        image.createGraphics().apply { paint = color; fillRect(0, 0, w, h); dispose() }
+        image.createGraphics().apply {
+            paint = color
+        fillRect(0, 0, w, h)
+        dispose()
+        }
         val out = ByteArrayOutputStream()
         ImageIO.write(image, "png", out)
         return out.toByteArray()

@@ -64,7 +64,10 @@ class InstanceLinkClientMalformedMessageTest {
         fun stop() = server.stop(0, 0)
     }
 
-    private fun startFake(): FakePrimary = FakePrimary().also { it.start(); fakePrimary = it }
+    private fun startFake(): FakePrimary = FakePrimary().also {
+        it.start()
+    fakePrimary = it
+    }
 
     private fun connectedClient(
         fake: FakePrimary,

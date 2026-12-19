@@ -69,11 +69,13 @@ class SceneImageSourceTest {
 
             setContent {
                 MaterialTheme {
-                    SceneSourceRenderer(SceneSource.ImageSource(
+                    SceneSourceRenderer(
+                        SceneSource.ImageSource(
                         id = "i1",
                         name = "Photo",
                         filePath = file.absolutePath,
-                    ))
+                    ),
+                    )
                 }
             }
             awaitPicture("Photo")
@@ -99,11 +101,13 @@ class SceneImageSourceTest {
             file.writeText("this is not image data")
             setContent {
                 MaterialTheme {
-                    SceneSourceRenderer(SceneSource.ImageSource(
+                    SceneSourceRenderer(
+                        SceneSource.ImageSource(
                         id = "i3",
                         name = "Photo",
                         filePath = file.absolutePath,
-                    ))
+                    ),
+                    )
                 }
             }
             // A corrupt file must be caught, not crash the renderer.

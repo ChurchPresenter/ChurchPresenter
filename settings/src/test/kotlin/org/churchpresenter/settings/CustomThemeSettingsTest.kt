@@ -15,7 +15,10 @@ import kotlin.test.assertEquals
  */
 class CustomThemeSettingsTest {
 
-    private val json = Json { encodeDefaults = true; ignoreUnknownKeys = true }
+    private val json = Json {
+        encodeDefaults = true
+    ignoreUnknownKeys = true
+    }
 
     @Test
     fun `a settings file from before the custom theme loads with every choice at its default`() {

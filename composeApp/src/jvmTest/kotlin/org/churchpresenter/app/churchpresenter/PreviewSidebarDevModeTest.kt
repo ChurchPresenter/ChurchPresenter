@@ -100,7 +100,14 @@ class PreviewSidebarDevModeTest {
     @Test
     fun `the preview toggle says whether it is on`() = runComposeUiTest {
         var on by mutableStateOf(false)
-        setContent { MaterialTheme { LiveToolStrip { LiveToolDivider(); PreviewModeToggle(on) {} } } }
+        setContent {
+            MaterialTheme {
+                LiveToolStrip {
+            LiveToolDivider()
+        PreviewModeToggle(on) {}
+        }
+        }
+        }
         onNodeWithTag(PREVIEW_MODE_TOGGLE_TAG).assertIsNotSelected()
         on = true
         waitForIdle()

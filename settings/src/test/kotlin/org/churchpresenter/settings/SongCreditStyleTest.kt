@@ -14,7 +14,10 @@ import kotlin.test.assertTrue
  */
 class SongCreditStyleTest {
 
-    private val json = Json { encodeDefaults = true; ignoreUnknownKeys = true }
+    private val json = Json {
+        encodeDefaults = true
+    ignoreUnknownKeys = true
+    }
 
     @Test
     fun `a credit opens in the title's face, plain and centred`() {

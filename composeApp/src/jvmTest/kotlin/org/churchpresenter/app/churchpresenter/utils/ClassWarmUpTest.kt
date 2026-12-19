@@ -62,7 +62,10 @@ class ClassWarmUpTest {
                     "p/q/A.class", "p/q/A\$1.class", "p/q/r/B.class", "p/Other.class", "p/q/data.txt",
                     "p/q/module-info.class",
                 )
-                    .forEach { out.putNextEntry(JarEntry(it)); out.closeEntry() }
+                    .forEach {
+                        out.putNextEntry(JarEntry(it))
+                    out.closeEntry()
+                    }
             }
 
             assertEquals(setOf("p.q.A", "p.q.A\$1", "p.q.r.B"), classNamesUnder(jar, "p/q/").toSet())

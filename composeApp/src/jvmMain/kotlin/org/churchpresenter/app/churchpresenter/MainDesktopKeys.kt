@@ -140,13 +140,16 @@ internal fun handleMainDesktopKey(keyEvent: KeyEvent, context: MainDesktopKeyCon
     val live = actions.presentationLive()
     return when {
         shortcuts.matches(ShortcutAction.REDO, keyEvent) -> {
-            actions.redo(); true
+            actions.redo()
+            true
         }
         shortcuts.matches(ShortcutAction.UNDO, keyEvent) -> {
-            actions.undo(); true
+            actions.undo()
+            true
         }
         shortcuts.matches(ShortcutAction.QUICK_BACKGROUND_RESET, keyEvent) -> {
-            actions.pickQuickBackground(null); true
+            actions.pickQuickBackground(null)
+            true
         }
         quickBackgroundSlot != null -> {
             settings.quickBackgrounds.getOrNull(quickBackgroundSlot - 1)
@@ -156,13 +159,16 @@ internal fun handleMainDesktopKey(keyEvent: KeyEvent, context: MainDesktopKeyCon
             true
         }
         shortcuts.matches(ShortcutAction.CLEAR_OUTPUT, keyEvent) -> {
-            actions.clearOutput(); true
+            actions.clearOutput()
+            true
         }
         shortcuts.matches(ShortcutAction.CLEAR_TEXT, keyEvent) -> {
-            actions.clearText(); true
+            actions.clearText()
+            true
         }
         shortcuts.matches(ShortcutAction.CLEAR_TEXT_AND_BACKGROUND, keyEvent) -> {
-            actions.clearTextAndBackground(); true
+            actions.clearTextAndBackground()
+            true
         }
         handleMacroKey(keyEvent, context) -> true
         clearGroupSlot != null -> {
@@ -170,7 +176,8 @@ internal fun handleMainDesktopKey(keyEvent: KeyEvent, context: MainDesktopKeyCon
             true
         }
         shortcuts.matches(ShortcutAction.TAKE, keyEvent) && context.devMode -> {
-            actions.take(); true
+            actions.take()
+            true
         }
         handleScreenHoldKey(shortcuts, keyEvent, actions) -> true
         handleAdvanceKey(shortcuts, keyEvent, actions) -> true
@@ -187,7 +194,10 @@ internal fun handleMainDesktopKey(keyEvent: KeyEvent, context: MainDesktopKeyCon
             actions.clickPresentation(false)
             true
         }
-        shortcutTab != null -> { actions.selectTab(shortcutTab); true }
+        shortcutTab != null -> {
+            actions.selectTab(shortcutTab)
+        true
+        }
         else -> advanceKeySequences(keyEvent.key, context.sequences, actions)
     }
 }

@@ -43,7 +43,8 @@ internal fun MainDesktopScope.BibleWiring() {
         appSettings.bibleSettings.storageDirectory,
     ) {
         if (shouldRunBibleEngine(sttConnected, bibleEngineSettings.enabled, engineBibles)) {
-            bibleEngineClient.start(EngineStart(
+            bibleEngineClient.start(
+                EngineStart(
                 sttUrl = appSettings.sttSettings.serverUrl,
                 bibleRoot = appSettings.bibleSettings.storageDirectory,
                 bibleFiles = engineBibles,
@@ -52,7 +53,8 @@ internal fun MainDesktopScope.BibleWiring() {
                 port = bibleEngineSettings.port,
                 level = bibleViewModel.textMatchLevel.value.name.lowercase(),
                 continuationSpeed = bibleViewModel.continuationSpeed.value.name.lowercase(),
-            ))
+            ),
+            )
         } else {
             bibleEngineClient.stop()
             bibleViewModel.clearDetectedReferences(reason = "expired")
@@ -112,7 +114,8 @@ private fun MainDesktopScope.AutoFollowWiring() {
         if (verses.isNotEmpty()) {
             live.onVerseSelected(verses)
             val primary = verses.first()
-            bibleViewModel.logLiveReference(LiveReference(
+            bibleViewModel.logLiveReference(
+                LiveReference(
                 displayBookIndex = bibleViewModel.selectedBookIndex.value,
                 chapter = primary.chapter,
                 verseStart = primary.verseNumber,
@@ -120,7 +123,8 @@ private fun MainDesktopScope.AutoFollowWiring() {
                 source = "auto",
                 autoFollow = true,
                 matchType = bibleViewModel.autoFollowLiveMatchType.value,
-            ))
+            ),
+            )
         }
     }
 }

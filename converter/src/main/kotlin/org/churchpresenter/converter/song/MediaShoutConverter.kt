@@ -52,7 +52,10 @@ object MediaShoutConverter {
     private const val CUE_TYPE_LYRIC = 1
     private const val TEXT_ITEM = "VisualItem+Text"
 
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+    isLenient = true
+    }
 
     fun isScript(file: File): Boolean {
         if (!file.isFile || file.length() < HEADER_SIZE) return false

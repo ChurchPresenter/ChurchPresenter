@@ -353,7 +353,10 @@ class SystemSettingsActionsTest {
     private val appDir get() = File(home, ".churchpresenter")
 
     private fun uploads(): List<File> = listOf("device_uploads", "device_presentations", "device_media").map {
-        File(appDir, "$it/phone/file.bin").apply { parentFile.mkdirs(); writeText("x") }.parentFile.parentFile
+        File(appDir, "$it/phone/file.bin").apply {
+            parentFile.mkdirs()
+        writeText("x")
+        }.parentFile.parentFile
     }
 
     @Test
@@ -371,7 +374,10 @@ class SystemSettingsActionsTest {
     @Test
     fun `clearing uploads deletes all three trees and nothing else, then says so`() {
         val trees = uploads()
-        val other = File(appDir, "lottie_presets/keep.json").apply { parentFile.mkdirs(); writeText("{}") }
+        val other = File(appDir, "lottie_presets/keep.json").apply {
+            parentFile.mkdirs()
+        writeText("{}")
+        }
         val ui = FakeUi(confirms = listOf(true))
 
         clearRemoteUploads("Clear", "Delete uploads?", "Cleared", ui = ui)

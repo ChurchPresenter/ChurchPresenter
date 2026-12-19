@@ -314,7 +314,8 @@ fun bibleTab(
                             verseSequenceLog = sequenceLog,
                             crossReferences = crossReferences ?: noCrossReferences(),
                             onInstanceLinkSendVerse = onInstanceLinkSendVerse?.let { send ->
-                                { book, chapter, verseNumber, verseText, verseRange ->
+                                {
+                                    book, chapter, verseNumber, verseText, verseRange ->
                                     send(
                                         SelectedVerse(
                                             bookName = book,

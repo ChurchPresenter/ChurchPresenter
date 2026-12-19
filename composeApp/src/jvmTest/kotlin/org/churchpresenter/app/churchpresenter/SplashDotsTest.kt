@@ -12,7 +12,12 @@ class SplashDotsTest {
         image.getRGB((FIRST_DOT_X + DOT_SPACING * dot).toInt(), DOT_Y.toInt()) ushr 24
 
     private fun drawn(atMs: Long, onto: BufferedImage = blank()) =
-        onto.also { image -> image.createGraphics().run { drawSplashDots(this, atMs); dispose() } }
+        onto.also { image ->
+            image.createGraphics().run {
+            drawSplashDots(this, atMs)
+        dispose()
+        }
+        }
 
     private fun blank() = BufferedImage(SPLASH_WIDTH, SPLASH_HEIGHT, BufferedImage.TYPE_INT_ARGB)
 
@@ -47,7 +52,10 @@ class SplashDotsTest {
     @Test
     fun `the animation runs frame after frame until one says to stop`() {
         val times = mutableListOf<Long>()
-        animateDots(pauseMs = 1) { at -> times.add(at); times.size < 3 }
+        animateDots(pauseMs = 1) { at ->
+            times.add(at)
+        times.size < 3
+        }
 
         assertEquals(3, times.size)
         assertEquals(times.sorted(), times)

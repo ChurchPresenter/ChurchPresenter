@@ -216,7 +216,8 @@ class XmlToSpbConverterTest {
         xml.writeText(
             """<?xml version="1.0" encoding="UTF-8"?>
             <bible translation="Ukrainian Bible"><book number="1"><chapter number="1">
-            <verse number="1">text</verse></chapter></book></bible>""".trimIndent(),
+            <verse number="1">text</verse></chapter></book></bible>
+""".trimIndent(),
             Charsets.UTF_8,
         )
         assertEquals(BookNames.UKRAINIAN[1], XmlToSpbConverter.parse(xml).books.single().name)
@@ -230,7 +231,8 @@ class XmlToSpbConverterTest {
             <bible translation="Russian Synodal">
             <book><chapter number="1"><verse number="1">orphan</verse></chapter></book>
             <book number="2"><chapter number="1"><verse number="1">kept</verse></chapter></book>
-            </bible>""".trimIndent(),
+            </bible>
+""".trimIndent(),
             Charsets.UTF_8,
         )
         assertEquals(listOf(2), XmlToSpbConverter.parse(xml).books.map { it.number })
@@ -242,7 +244,8 @@ class XmlToSpbConverterTest {
         xml.writeText(
             """<?xml version="1.0" encoding="UTF-8"?>
             <bible translation="Russian Synodal"><book number="1"><chapter number="1">
-            <verse number="1">В начале</verse></chapter></book></bible>""".trimIndent(),
+            <verse number="1">В начале</verse></chapter></book></bible>
+""".trimIndent(),
             Charsets.UTF_8,
         )
         val out = File(temp, "end2end.spb")

@@ -12,7 +12,10 @@ import java.io.IOException
  * it for the other kind of content.
  */
 internal object BandConfigStorage {
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+    encodeDefaults = true
+    }
 
     private fun file(): File {
         val dir = File(System.getProperty("user.home"), ".churchpresenter/churchpresenter-lottiegen")

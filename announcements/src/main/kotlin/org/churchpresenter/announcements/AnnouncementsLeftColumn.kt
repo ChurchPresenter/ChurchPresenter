@@ -230,14 +230,18 @@ private fun AnnouncementsTabScope.AnnouncementsTextActions(viewModel: Announceme
             IconButton(
                 icon = painterResource(IconRes.drawable.ic_playlist_add),
                 contentDescription = stringResource(Res.string.tooltip_add_to_schedule),
-                onClick = { onAddToSchedule.invoke(viewModel.buildSettings().copy(
+                onClick = {
+                    onAddToSchedule.invoke(
+                        viewModel.buildSettings().copy(
                     timerHours = 0,
                     timerMinutes = 0,
                     timerSeconds = 0,
                     timerTextColor = "#FFFFFF",
                     timerExpiredText = "",
                     timerMode = Constants.TIMER_MODE_DURATION,
-                )) },
+                ),
+                    )
+                },
                 enabled = viewModel.text.isNotBlank(),
                 modifier = Modifier.guideTarget(GuideTargets.ANNOUNCEMENT_ADD_TO_SCHEDULE),
                 hierarchy = ButtonHierarchy.Primary,
@@ -265,7 +269,10 @@ private fun AnnouncementsTabScope.AnnouncementsTextInput(viewModel: Announcement
     // ── Text input ────────────────────────────────────────────────
     TextField(
         value = viewModel.text,
-        onValueChange = { viewModel.text = it; viewModel.saveToSettings(onSettingsChange) },
+        onValueChange = {
+            viewModel.text = it
+        viewModel.saveToSettings(onSettingsChange)
+        },
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 16.dp, end = 16.dp, bottom = 8.dp)
@@ -301,7 +308,10 @@ private fun AnnouncementsTabScope.AnnouncementsFormattingBar(viewModel: Announce
         HexColorField(
             label = stringResource(Res.string.text_color),
             color = viewModel.textColor,
-            onColorChange = { viewModel.textColor = it; viewModel.saveToSettings(onSettingsChange) },
+            onColorChange = {
+                viewModel.textColor = it
+            viewModel.saveToSettings(onSettingsChange)
+            },
         )
         val styleNames = mapOf(
             TextStyleToggle.Bold to stringResource(Res.string.tooltip_bold),
@@ -363,13 +373,19 @@ private fun AnnouncementsTabScope.AnnouncementsFormattingBar(viewModel: Announce
             label = stringResource(Res.string.font_type),
             value = viewModel.fontType,
             fonts = availableFonts,
-            onValueChange = { viewModel.fontType = it; viewModel.saveToSettings(onSettingsChange) },
+            onValueChange = {
+                viewModel.fontType = it
+            viewModel.saveToSettings(onSettingsChange)
+            },
         )
         NumberSettingsTextField(
             label = stringResource(Res.string.font_size),
             initialText = viewModel.fontSize,
             range = 8..200,
-            onValueChange = { viewModel.fontSize = it; viewModel.saveToSettings(onSettingsChange) },
+            onValueChange = {
+                viewModel.fontSize = it
+            viewModel.saveToSettings(onSettingsChange)
+            },
         )
     }
 }

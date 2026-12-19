@@ -104,11 +104,13 @@ private fun StepEditor(model: MacroBuilderModel, rows: List<ScheduleItem>) {
     }
     val group = MacroActionGroup.of(action.kind)
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        MacroFieldLabel(stringResource(
+        MacroFieldLabel(
+            stringResource(
             Res.string.macro_builder_step_header,
             model.step + 1,
             stringResource(group.title),
-        ))
+        ),
+        )
         Text(
             stringResource(action.kind?.label ?: Res.string.action_unknown),
             fontSize = AppTheme.typography.subtitle.fontSize,
@@ -250,8 +252,10 @@ private fun FoldHeader(
             color = ink,
             modifier = Modifier.weight(1f),
         )
-        Text(count, fontSize = AppTheme.typography.overline.fontSize, fontWeight = FontWeight.SemiBold,
-            color = AppTheme.colors.outline,)
+        Text(
+            count, fontSize = AppTheme.typography.overline.fontSize, fontWeight = FontWeight.SemiBold,
+            color = AppTheme.colors.outline,
+        )
     }
 }
 

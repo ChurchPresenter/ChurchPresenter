@@ -226,8 +226,22 @@ private fun TabRow(
             }
             .semantics {
                 customActions = listOfNotNull(
-                    if (!first) CustomAccessibilityAction(labels.move.up) { move(-1); true } else null,
-                    if (!last) CustomAccessibilityAction(labels.move.down) { move(1); true } else null,
+                    if (!first) {
+                        CustomAccessibilityAction(labels.move.up) {
+                        move(-1)
+                    true
+                    }
+                    } else {
+                        null
+                    },
+                    if (!last) {
+                        CustomAccessibilityAction(labels.move.down) {
+                        move(1)
+                    true
+                    }
+                    } else {
+                        null
+                    },
                 )
             }
             .padding(start = TabMenuDefaults.RowPadding, end = TabMenuDefaults.RowPadding),
@@ -250,15 +264,30 @@ private fun TabRow(
                 .alpha(if (hovered || dragging) 1f else 0f)
                 .pointerInput(Unit) {
                     detectDragGestures(
-                        onDragStart = { dragging = true; offset = 0f },
-                        onDragEnd = { dragging = false; offset = 0f },
-                        onDragCancel = { dragging = false; offset = 0f },
+                        onDragStart = {
+                            dragging = true
+                        offset = 0f
+                        },
+                        onDragEnd = {
+                            dragging = false
+                        offset = 0f
+                        },
+                        onDragCancel = {
+                            dragging = false
+                        offset = 0f
+                        },
                     ) { change, amount ->
                         change.consume()
                         offset += amount.y
                         when {
-                            offset > row / 2 && canMoveDown -> { move(1); offset -= row }
-                            offset < -row / 2 && canMoveUp -> { move(-1); offset += row }
+                            offset > row / 2 && canMoveDown -> {
+                                move(1)
+                            offset -= row
+                            }
+                            offset < -row / 2 && canMoveUp -> {
+                                move(-1)
+                            offset += row
+                            }
                         }
                     }
                 },

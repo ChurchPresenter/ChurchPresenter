@@ -112,11 +112,13 @@ class ScreenAssignmentReconcileTest {
     @Test
     fun `the device index is the one in the full device list, not the non-primary list`() {
         // Primary is device 0, so the two extra screens are devices 1 and 2 — never 0 and 1.
-        val result = assertNotNull(reconcile(
+        val result = assertNotNull(
+            reconcile(
             listOf(auto(), auto()),
             listOf(display(1), display(2)),
             0,
-        ))
+        ),
+        )
 
         assertEquals(
             listOf(1, 2), result.map { it.targetDisplay },
@@ -165,10 +167,12 @@ class ScreenAssignmentReconcileTest {
     @Test
     fun `an unused monitor still counts as a slot but is never handed to one`() {
         val unused = display(1, x = 1920)
-        val result = assertNotNull(reconcileScreenAssignments(
+        val result = assertNotNull(
+            reconcileScreenAssignments(
             emptyList(), listOf(unused, display(2, x = 3840)), 0, FALLBACK_PROFILE,
             unusedScreens = listOf(screenKey(1920, 0, 1920, 1080)),
-        ))
+        ),
+        )
 
         assertEquals(2, result.size, "the unused monitor keeps its slot")
         assertEquals(listOf(2, Constants.KEY_TARGET_NONE), result.map { it.targetDisplay })
@@ -177,10 +181,12 @@ class ScreenAssignmentReconcileTest {
 
     @Test
     fun `auto skips an unused monitor and takes the next usable one, or None`() {
-        val result = assertNotNull(reconcileScreenAssignments(
+        val result = assertNotNull(
+            reconcileScreenAssignments(
             listOf(auto(), auto()), listOf(display(1, x = 1920), display(2, x = 3840)), 0, FALLBACK_PROFILE,
             unusedScreens = listOf(screenKey(1920, 0, 1920, 1080)),
-        ))
+        ),
+        )
 
         assertEquals(listOf(2, Constants.KEY_TARGET_NONE), result.map { it.targetDisplay })
         assertEquals(3840, result[0].targetBoundsX)
@@ -188,10 +194,12 @@ class ScreenAssignmentReconcileTest {
 
     @Test
     fun `an unused monitor no assignment names changes nothing about the others`() {
-        val result = assertNotNull(reconcileScreenAssignments(
+        val result = assertNotNull(
+            reconcileScreenAssignments(
             listOf(auto()), listOf(display(1, x = 1920)), 0, FALLBACK_PROFILE,
             unusedScreens = listOf(screenKey(9999, 0, 1920, 1080)),
-        ))
+        ),
+        )
 
         assertEquals(1, result.single().targetDisplay)
     }

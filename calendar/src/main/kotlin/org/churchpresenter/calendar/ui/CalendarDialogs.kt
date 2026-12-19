@@ -207,7 +207,8 @@ private fun ServiceDialog(
             onClose()
         },
         onDelete = existing?.let {
-            { wholeSeries ->
+            {
+                wholeSeries ->
                 state.deleteService(it.id, wholeSeries)
                 onClose()
             }
@@ -249,7 +250,8 @@ private fun AddItemDialog(
                 state.setPlannedSeconds(target.id, row.id, seconds)
             }
         },
-        onAdd = { picked, plannedSeconds, timing -> dialogScope.launch {
+        onAdd = { picked, plannedSeconds, timing ->
+            dialogScope.launch {
             // A typed reference knows only the name it was typed as; settle its book now, the
             // way go-live would, so the row carries the id and the Bible's own spelling.
             val items = picked.map { it.withBookResolved(state.bibleBooks, host.resolveBookId) }
@@ -278,7 +280,8 @@ private fun AddItemDialog(
                 }
             }
             onClose()
-        } },
+        }
+        },
         onDismiss = onClose,
     )
 }

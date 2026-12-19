@@ -214,9 +214,12 @@ class SpbLoaderFixtureTest {
 
     @Test
     fun `a cyrillic translation is detected as cyrillic and a latin one as latin`() {
-        spb("RUS_TWO.spb", "Two", "TWO", (1..12).joinToString("\n") {
+        spb(
+            "RUS_TWO.spb", "Two", "TWO",
+            (1..12).joinToString("\n") {
             verse("B040C009V%03d".format(it), 40, 9, it, "слово номер $it")
-        })
+        },
+        )
         spb("ENG_ONE.spb", "One", "ONE", pad())
 
         val byId = SpbLoader.loadAll().associateBy { it.abbreviation }
@@ -226,9 +229,12 @@ class SpbLoaderFixtureTest {
 
     @Test
     fun `a translation with no letters at all is neither latin nor cyrillic`() {
-        spb("XXX_NUM.spb", "Numbers", "NUM", (1..12).joinToString("\n") {
+        spb(
+            "XXX_NUM.spb", "Numbers", "NUM",
+            (1..12).joinToString("\n") {
             verse("B040C009V%03d".format(it), 40, 9, it, "123 456 789")
-        })
+        },
+        )
 
         assertEquals(Script.OTHER, SpbLoader.loadAll().single().script)
     }

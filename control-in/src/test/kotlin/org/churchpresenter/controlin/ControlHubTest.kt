@@ -217,7 +217,10 @@ class ControlHubTest {
 
     @Test
     fun `settings with a kind from a newer build load, and the trigger just never matches`() {
-        val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+        val json = Json {
+            ignoreUnknownKeys = true
+        encodeDefaults = true
+        }
         val text = """{"mappings":[{"id":"x","trigger":{"kind":"midiPitchBend","number":1,"futureField":true},""" +
             """"actions":[{"type":"clearAll"}]}],"outputs":[{"id":"o","on":"someday"}],"newThing":1}"""
 
@@ -238,7 +241,10 @@ class ControlSettingsTest {
 
     @Test
     fun `every field of a full settings round-trips through JSON`() {
-        val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+        val json = Json {
+            ignoreUnknownKeys = true
+        encodeDefaults = true
+        }
         val full = ControlSettings(
             midiInput = "Pad",
             midiOutput = "Desk",

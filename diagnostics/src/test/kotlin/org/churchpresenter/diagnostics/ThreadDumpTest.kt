@@ -30,7 +30,10 @@ class ThreadDumpTest {
         val thread = Thread({
             parked.countDown()
             release.await(10, TimeUnit.SECONDS)
-        }, "dump-test-parked").apply { isDaemon = true; start() }
+        }, "dump-test-parked").apply {
+            isDaemon = true
+        start()
+        }
         try {
             assertTrue(parked.await(10, TimeUnit.SECONDS))
             val stack = assertNotNull(ThreadDump.stackOf("dump-test-parked", depth = 3))
@@ -54,7 +57,10 @@ class ThreadDumpTest {
                 bothHold.await(10, TimeUnit.SECONDS)
                 synchronized(second) { release.await(10, TimeUnit.SECONDS) }
             }
-        }, name).apply { isDaemon = true; start() }
+        }, name).apply {
+            isDaemon = true
+        start()
+        }
         val one = locker("deadlock-one", a, b)
         val two = locker("deadlock-two", b, a)
         try {

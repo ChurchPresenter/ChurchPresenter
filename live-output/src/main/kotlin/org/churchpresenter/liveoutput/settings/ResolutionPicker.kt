@@ -96,13 +96,19 @@ fun ResolutionPicker(
                     // ultrawide until it says 21:9 next to it.
                     label = "${formatResolution(size.width, size.height)}" +
                         "  ${formatAspectRatio(size.width, size.height)}",
-                    onClick = { expanded = false; onChange(size.width, size.height) },
+                    onClick = {
+                        expanded = false
+                    onChange(size.width, size.height)
+                    },
                 )
             }
             MenuDivider()
             MenuItem(
                 label = stringResource(Res.string.output_resolution_custom),
-                onClick = { expanded = false; customOpen = true },
+                onClick = {
+                    expanded = false
+                customOpen = true
+                },
             )
         }
     }
@@ -112,7 +118,10 @@ fun ResolutionPicker(
             width = width,
             height = height,
             onDismiss = { customOpen = false },
-            onConfirm = { w, h -> customOpen = false; onChange(w, h) },
+            onConfirm = { w, h ->
+                customOpen = false
+            onChange(w, h)
+            },
         )
     }
 }

@@ -416,7 +416,10 @@ object CefManager {
             legacyDirs.forEach { dir ->
                 runCatching { if (dir.isDirectory) dir.deleteRecursively() }
             }
-        }.apply { isDaemon = true; name = "jcef-legacy-cleanup" }.start()
+        }.apply {
+            isDaemon = true
+        name = "jcef-legacy-cleanup"
+        }.start()
     }
 
     /**

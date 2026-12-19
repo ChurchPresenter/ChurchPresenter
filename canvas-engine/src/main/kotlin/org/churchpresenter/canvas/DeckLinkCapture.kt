@@ -36,8 +36,11 @@ internal class DeckLinkCapture(
     private val inputs: DeckLinkInputs = DeckLinkManagerInputs,
 ) {
     suspend fun run() {
-        Log.info("DeckLink Input", "Opening device ${source.deckLinkIndex}, " +
-            "format: ${source.videoFormat.ifEmpty { "auto" }}, connection: ${source.videoConnection}")
+        Log.info(
+            "DeckLink Input",
+            "Opening device ${source.deckLinkIndex}, " +
+            "format: ${source.videoFormat.ifEmpty { "auto" }}, connection: ${source.videoConnection}",
+        )
 
         val index = source.deckLinkIndex
         val device = withContext(Dispatchers.IO) { inputs.findDevice(index) }

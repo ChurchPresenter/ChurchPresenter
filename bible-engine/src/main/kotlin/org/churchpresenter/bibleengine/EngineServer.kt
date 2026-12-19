@@ -89,7 +89,10 @@ object EngineServer {
                         },
                     )
                 }
-                    .onSuccess { versionCorpus.set(it); System.err.println(versionCorpusReport(it.labels)) }
+                    .onSuccess {
+                        versionCorpus.set(it)
+                    System.err.println(versionCorpusReport(it.labels))
+                    }
                     .onFailure { System.err.println("bible-engine: version corpus failed to build — ${it.message}") }
             }, "ble-version-corpus").apply { isDaemon = true }.start()
         }

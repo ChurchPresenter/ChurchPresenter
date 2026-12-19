@@ -29,7 +29,9 @@ class BibleViewModelBookMatchTest {
     @BeforeTest
     fun loadBible() {
         dir = Files.createTempDirectory("cp-bible-bookmatch-test").toFile()
-        SpbFixture.spbFile(dir, name = "test.spb", content = SpbFixture.buildContent(
+        SpbFixture.spbFile(
+            dir, name = "test.spb",
+            content = SpbFixture.buildContent(
             title = "Book Match Bible",
             books = listOf(
                 SpbFixture.Book(1, "Genesis", 1),
@@ -45,7 +47,8 @@ class BibleViewModelBookMatchTest {
                 SpbFixture.Verse(46, 1, 1, "Paul called"),
                 SpbFixture.Verse(47, 1, 1, "Paul an apostle"),
             ),
-        ))
+        ),
+        )
         vm = BibleViewModel(
             AppSettings(bibleSettings = BibleSettings(storageDirectory = dir.absolutePath, primaryBible = "test.spb")),
         )

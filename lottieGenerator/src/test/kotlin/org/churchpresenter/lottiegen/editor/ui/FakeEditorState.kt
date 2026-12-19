@@ -38,10 +38,22 @@ internal class FakeEditorState(
     override fun selectElement(id: String?) { selectedElementId = id }
     override fun setMatrixModeEnabled(enabled: Boolean) { matrixMode = enabled }
     override fun newProject(templateResource: String?) { calls += "new $templateResource" }
-    override fun openProject(file: File): Boolean { calls += "open ${file.name}"; return true }
-    override fun saveProject(): Boolean { calls += "save"; return saveSucceeds }
+    override fun openProject(file: File): Boolean {
+        calls += "open ${file.name}"
+    return true
+    }
+    override fun saveProject(): Boolean {
+        calls += "save"
+    return saveSucceeds
+    }
     override fun saveProjectAs(name: String) { calls += "saveAs $name" }
     override fun validateForExport(): List<ExportIssue> = issues
-    override fun exportTo(file: File): Boolean { calls += "export"; return true }
-    override fun registerIntoBuild(): RegisterResult? { calls += "register"; return registerResult }
+    override fun exportTo(file: File): Boolean {
+        calls += "export"
+    return true
+    }
+    override fun registerIntoBuild(): RegisterResult? {
+        calls += "register"
+    return registerResult
+    }
 }

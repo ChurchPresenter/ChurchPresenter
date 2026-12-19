@@ -766,14 +766,16 @@ internal fun reconcileAssignments(
     while (assignments.size < presenterWindowCount) {
         val npIdx = assignments.size
         val device = usableDevices.getOrNull(npIdx)
-        assignments.add(ScreenAssignment(
+        assignments.add(
+            ScreenAssignment(
             targetDisplay = device?.index ?: Constants.KEY_TARGET_NONE,
             targetBoundsX = device?.boundsX ?: Int.MIN_VALUE,
             targetBoundsY = device?.boundsY ?: Int.MIN_VALUE,
             targetBoundsW = device?.boundsW ?: 0,
             targetBoundsH = device?.boundsH ?: 0,
             activeProfileId = fallbackProfileId,
-        ))
+        ),
+        )
         changed = true
     }
     for (idx in assignments.indices) {

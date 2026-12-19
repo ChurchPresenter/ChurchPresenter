@@ -68,14 +68,16 @@ private fun Route.bibleReadRoutes(
                         }
                         val bookName = bible.getBookName(bookIdParam) ?: "Book $bookIdParam"
                         val verseDtos = rawVerses.map { BibleVerseDto(verse = it.verseNumber, text = it.verseText) }
-                        call.respond(BibleChapterResponse(
+                        call.respond(
+                            BibleChapterResponse(
                             translation = catalog.translation,
                             bookId = bookIdParam,
                             bookName = bookName,
                             chapter = chapterFilter,
                             verseTotal = verseDtos.size,
                             verses = verseDtos,
-                        ))
+                        ),
+                        )
                         return@get
                     }
 
@@ -91,11 +93,13 @@ private fun Route.bibleReadRoutes(
                                 book
                             }
                         }
-                        call.respond(catalog.copy(
+                        call.respond(
+                            catalog.copy(
                             books = filteredBooks,
                             bookTotal = filteredBooks.size,
                             verseTotal = filteredBooks.sumOf { b -> b.chapters.sumOf { it.verseTotal } },
-                        ))
+                        ),
+                        )
                     }
                 }
 
@@ -252,12 +256,16 @@ private fun Route.bibleSelectRoutes(
                     } else {
                         "${req.bookName} ${req.chapter}:${req.verseNumber}"
                     }
-                    scope.launch { server.onInstantAction.emit(CompanionServer.RemoteInstantAction(
+                    scope.launch {
+                        server.onInstantAction.emit(
+                            CompanionServer.RemoteInstantAction(
                         actionType = "present",
                         title = RemoteLabel.Text(verseRef),
                         detail = RemoteLabel.Text(req.verseText.take(SUMMARY_PREVIEW_CHARS)),
                         clientId = clientId,
-                    )) }
+                    ),
+                        )
+                    }
                     call.respondText("""{"ok":true}""", ContentType.Application.Json)
                 }
 

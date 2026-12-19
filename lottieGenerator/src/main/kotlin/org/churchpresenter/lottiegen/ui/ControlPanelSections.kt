@@ -79,13 +79,15 @@ internal fun CanvasSection(viewModel: LottieGenState) {
                 value = cfg.canvasW,
                 onCommit = { w -> viewModel.updateConfig { c -> c.copy(canvasW = w) } },
                 range = MIN_CANVAS_PX..MAX_CANVAS_W_PX,
-                modifier = Modifier.weight(1f),)
+                modifier = Modifier.weight(1f),
+            )
             LottieIntField(
                 label = Strings.height,
                 value = cfg.canvasH,
                 onCommit = { h -> viewModel.updateConfig { c -> c.copy(canvasH = h) } },
                 range = MIN_CANVAS_PX..MAX_CANVAS_H_PX,
-                modifier = Modifier.weight(1f),)
+                modifier = Modifier.weight(1f),
+            )
         }
         SliderWithLabel(
             Strings.scale, cfg.scaleFactor,
@@ -314,7 +316,8 @@ internal fun TimingSection(viewModel: LottieGenState) {
                 range = MIN_ANIM_SECONDS..MAX_ANIM_SECONDS,
                 step = SECONDS_STEP,
                 decimals = 1,
-                modifier = Modifier.weight(1f),)
+                modifier = Modifier.weight(1f),
+            )
             LottieFloatField(
                 label = Strings.holdDuration,
                 value = cfg.holdDuration,
@@ -322,7 +325,8 @@ internal fun TimingSection(viewModel: LottieGenState) {
                 range = 0f..MAX_HOLD_SECONDS,
                 step = SECONDS_STEP,
                 decimals = 1,
-                modifier = Modifier.weight(1f),)
+                modifier = Modifier.weight(1f),
+            )
         }
     }
 }
@@ -418,7 +422,8 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
                         intent = ButtonIntent.Neutral,
                     )
                 } else {
-                    StandardButton(Strings.saveAllLowerThirds, {
+                    StandardButton(
+                        Strings.saveAllLowerThirds, {
                         SwingUtilities.invokeLater { pickers.openDirectory()?.let { viewModel.batchDownloadAll(it) } }
                     }, hierarchy = ButtonHierarchy.Secondary, intent = ButtonIntent.Neutral,
                     )
@@ -438,8 +443,10 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(preset.name, fontSize = AppTheme.typography.caption.fontSize, color = Tokens.PrimaryText,
-                            maxLines = 1,)
+                        Text(
+                            preset.name, fontSize = AppTheme.typography.caption.fontSize, color = Tokens.PrimaryText,
+                            maxLines = 1,
+                        )
                         Text(
                             "${preset.config.canvasW}×${preset.config.canvasH} · " +
                                 StyleCatalog.labelFor(preset.config.style),

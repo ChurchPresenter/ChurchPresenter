@@ -63,7 +63,8 @@ internal fun songBackgroundName(background: SongBackground): String = when {
     background.type == SongBackgroundType.CAMERA ->
         background.camera.deviceName.ifBlank { background.camera.devicePath }
     background.mediaPath.isNotBlank() -> File(background.mediaPath).name
-    else -> SONG_BACKGROUND_COLORS
+    else ->
+        SONG_BACKGROUND_COLORS
         .firstOrNull { !it.own && it.selects(background, SONG_BACKGROUND_NAMED_COLORS) }
         ?.let { stringResource(it.label) }
         ?: stringResource(Res.string.song_background_custom_color)
@@ -111,7 +112,10 @@ fun SongBackgroundFill(background: SongBackground, modifier: Modifier, stills: B
     BoxWithConstraints(modifier) {
         val fill = Modifier.fillMaxSize()
         val blurred = if (background.blur > 0) {
-            fill.graphicsLayer { scaleX = BLUR_OVERSCAN; scaleY = BLUR_OVERSCAN }
+            fill.graphicsLayer {
+                scaleX = BLUR_OVERSCAN
+            scaleY = BLUR_OVERSCAN
+            }
                 .blur(backgroundBlurRadius(background.blur, maxWidth))
         } else {
             fill

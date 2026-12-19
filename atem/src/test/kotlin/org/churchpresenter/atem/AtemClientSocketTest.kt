@@ -259,8 +259,10 @@ class AtemClientSocketTest {
             val commit = fake.commandsNamed("SMPC").single()
             val frameCount = ((commit[commit.size - 2].toInt() and 0xFF) shl 8) or
                 (commit[commit.size - 1].toInt() and 0xFF)
-            assertEquals(3, frameCount,
-                "the commit carries the frame count",)
+            assertEquals(
+                3, frameCount,
+                "the commit carries the frame count",
+            )
         }
     }
 

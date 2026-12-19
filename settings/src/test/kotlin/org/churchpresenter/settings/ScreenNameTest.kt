@@ -149,7 +149,10 @@ class ScreenNameTest {
 
     @Test
     fun `a name survives a settings round trip`() {
-        val json = Json { encodeDefaults = true; ignoreUnknownKeys = true }
+        val json = Json {
+            encodeDefaults = true
+        ignoreUnknownKeys = true
+        }
         val settings = AppSettings(
             projectionSettings = ProjectionSettings().withScreenName(key, "Foyer TV"),
         )

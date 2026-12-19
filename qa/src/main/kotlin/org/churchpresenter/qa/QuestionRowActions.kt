@@ -134,7 +134,10 @@ internal fun DeleteControl(state: QuestionRowState, onDelete: () -> Unit) = with
     QAIconButton(
         tooltip = strDelete,
         icon = Icons.Default.Delete,
-        onClick = { confirmDelete = false; onDelete() },
+        onClick = {
+            confirmDelete = false
+        onDelete()
+        },
         intent = ButtonIntent.Critical,
     )
     QAIconButton(tooltip = strCancel, icon = Icons.Default.Close, onClick = { confirmDelete = false })

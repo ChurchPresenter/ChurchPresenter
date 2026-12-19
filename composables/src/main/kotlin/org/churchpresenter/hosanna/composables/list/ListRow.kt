@@ -88,8 +88,10 @@ fun ListRow(
         threeLine -> ListDefaults.ThreeLine
         else -> ListDefaults.TwoLine
     }
-    val showActions = actions != null && (keepActions || selected || state == ButtonState.Hovered ||
-        state == ButtonState.Pressed || state == ButtonState.Focused)
+    val showActions = actions != null && (
+        keepActions || selected || state == ButtonState.Hovered ||
+        state == ButtonState.Pressed || state == ButtonState.Focused
+    )
     RowFrame(colors, height, dragging, modifier) {
         Row(
             modifier = Modifier

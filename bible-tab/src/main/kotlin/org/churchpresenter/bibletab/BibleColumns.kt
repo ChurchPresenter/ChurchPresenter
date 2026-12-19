@@ -261,7 +261,8 @@ internal fun BibleSearchField(
             .onFocusChanged { onFocusChanged(it.hasFocus) }
             .onPreviewKeyEvent { e ->
                 if (e.type == KeyEventType.KeyDown && e.key == Key.Enter) {
-                    onSubmit(); true
+                    onSubmit()
+                    true
                 } else {
                     false
                 }

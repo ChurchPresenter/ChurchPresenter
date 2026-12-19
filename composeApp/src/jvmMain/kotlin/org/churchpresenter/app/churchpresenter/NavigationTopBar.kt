@@ -164,9 +164,11 @@ fun FrameWindowScope.NavigationTopBar(
         shortcuts.chordsFor(action).firstOrNull()?.toKeyShortcut()
 
     MenuBar {
-        FileMenu(fileLabel, fileMnemonic, ::accelerator, onNewSchedule, onOpenSchedule, onSaveSchedule,
+        FileMenu(
+            fileLabel, fileMnemonic, ::accelerator, onNewSchedule, onOpenSchedule, onSaveSchedule,
             onSaveScheduleAs, onCloseSchedule, onAddToSchedule, onRemoveFromSchedule, onClearSchedule, onSettings,
-            onExit,)
+            onExit,
+        )
         ToolsMenu(
             toolsLabel, toolsMnemonic, ::accelerator,
             ToolsActions(
@@ -174,11 +176,15 @@ fun FrameWindowScope.NavigationTopBar(
                 InstanceActions(onConnectToInstance, onDisconnectInstance, isInstanceLinkConnected),
             ),
         )
-        ViewMenu(theme, currentTheme, hasCustomTheme, onCustomizeTheme,
-            ZoomActions(onZoomIn, onZoomOut, onActualSize), ::accelerator,)
+        ViewMenu(
+            theme, currentTheme, hasCustomTheme, onCustomizeTheme,
+            ZoomActions(onZoomIn, onZoomOut, onActualSize), ::accelerator,
+        )
         LanguageMenu(onLanguageChange)
-        HelpMenu(helpLabel, helpMnemonic, ::accelerator, onGettingStarted, onShowHelper, onKeyboardShortcuts,
-            onHowToBlog, onTutorialVideos, onAbout, onHelp, onContactUs, onCheckForUpdates,)
+        HelpMenu(
+            helpLabel, helpMnemonic, ::accelerator, onGettingStarted, onShowHelper, onKeyboardShortcuts,
+            onHowToBlog, onTutorialVideos, onAbout, onHelp, onContactUs, onCheckForUpdates,
+        )
         if (showDeveloperMenu) {
             DeveloperMenu(
                 DeveloperDisplayToggles(

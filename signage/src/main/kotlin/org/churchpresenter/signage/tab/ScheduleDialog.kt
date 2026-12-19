@@ -393,8 +393,10 @@ private fun WeekOverview(blocks: List<ScheduleBlock>, colours: ScheduleColours) 
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Swatch(colour)
                         Spacer(Modifier.width(6.dp))
-                        Text(colours.nameOf(block.action), fontSize = AppTheme.typography.captionSmall.fontSize,
-                            color = scheme.onSurfaceVariant,)
+                        Text(
+                            colours.nameOf(block.action), fontSize = AppTheme.typography.captionSmall.fontSize,
+                            color = scheme.onSurfaceVariant,
+                        )
                     }
                 }
             }

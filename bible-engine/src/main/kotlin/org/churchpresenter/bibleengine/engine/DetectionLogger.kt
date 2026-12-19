@@ -60,7 +60,10 @@ object DetectionLogger {
                 runCatching { file.appendText(text, Charsets.UTF_8) }
                 pending.decrementAndGet()
             }
-        }, "ble-log-writer").apply { isDaemon = true; start() }
+        }, "ble-log-writer").apply {
+            isDaemon = true
+        start()
+        }
     }
 
     private fun enqueue(target: File, line: String) {

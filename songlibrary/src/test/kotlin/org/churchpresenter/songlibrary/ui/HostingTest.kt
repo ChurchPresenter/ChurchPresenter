@@ -25,7 +25,10 @@ class HostingTest {
     @Test
     fun `a row asks the host to edit the song it belongs to`() {
         var asked: SongItem? = null
-        withLibrary(songEditor = { request -> asked = request.song; Text("editing ${request.song.title}") }) { _ ->
+        withLibrary(songEditor = { request ->
+            asked = request.song
+        Text("editing ${request.song.title}")
+        }) { _ ->
             onAllNodesWithContentDescription("Edit song")[0].performClick()
             waitForIdle()
 
@@ -72,7 +75,10 @@ class HostingTest {
     @Test
     fun `the host's save puts the edited song in the grid, and its dismiss closes the editor`() {
         var request: SongEditorRequest? = null
-        withLibrary(songEditor = { request = it; Text("editing ${it.song.title}") }) { _ ->
+        withLibrary(songEditor = {
+            request = it
+        Text("editing ${it.song.title}")
+        }) { _ ->
             onAllNodesWithContentDescription("Edit song")[0].performClick()
             waitForIdle()
             val asked = request!!

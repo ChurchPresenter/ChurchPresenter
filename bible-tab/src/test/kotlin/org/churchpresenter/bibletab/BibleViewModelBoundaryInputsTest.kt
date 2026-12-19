@@ -24,7 +24,9 @@ class BibleViewModelBoundaryInputsTest {
     @BeforeTest
     fun setUp() {
         dir = Files.createTempDirectory("cp-bible-boundary").toFile()
-        SpbFixture.spbFile(dir, name = "test.spb", content = SpbFixture.buildContent(
+        SpbFixture.spbFile(
+            dir, name = "test.spb",
+            content = SpbFixture.buildContent(
             title = "Boundary",
             books = listOf(SpbFixture.Book(1, "Genesis", 2), SpbFixture.Book(43, "John", 1)),
             verses = listOf(
@@ -34,7 +36,8 @@ class BibleViewModelBoundaryInputsTest {
                 SpbFixture.Verse(43, 1, 1, "In the beginning was the Word."),
                 SpbFixture.Verse(43, 1, 2, "The same was in the beginning with God."),
             ),
-        ))
+        ),
+        )
         vm = BibleViewModel(
             AppSettings(bibleSettings = BibleSettings(storageDirectory = dir.absolutePath, primaryBible = "test.spb")),
             dispatcher = Dispatchers.Unconfined,

@@ -304,7 +304,10 @@ internal fun RowScope.SongbookCard(
                 IconButton(
                     icon = Icons.Default.Close,
                     contentDescription = stringResource(Res.string.cancel),
-                    onClick = { onSongbookChange(originalSongbook); isAddingNew = false },
+                    onClick = {
+                        onSongbookChange(originalSongbook)
+                    isAddingNew = false
+                    },
                     size = IconButtonSize.Compact,
                     hierarchy = ButtonHierarchy.Tertiary,
                 )

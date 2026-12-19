@@ -55,7 +55,10 @@ internal fun embeddedPlayerEvents(
                             mediaPlayer.controls().setTime(0)
                         }
                     }
-                }.also { it.isRepeats = false; it.start() }
+                }.also {
+                    it.isRepeats = false
+                it.start()
+                }
             } else {
                 SwingUtilities.invokeLater { gate.ifLive { mediaPlayer.controls().pause() } }
             }

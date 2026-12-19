@@ -53,7 +53,10 @@ class PicturesDropTest {
 
     @Test
     fun `a drop with neither a folder nor a picture opens nothing`() {
-        val text = File(dir, "notes.txt").apply { parentFile.mkdirs(); writeText("x") }
+        val text = File(dir, "notes.txt").apply {
+            parentFile.mkdirs()
+        writeText("x")
+        }
         assertNull(droppedPictureFolder(listOf(text)))
         assertNull(droppedPictureFolder(emptyList()))
     }

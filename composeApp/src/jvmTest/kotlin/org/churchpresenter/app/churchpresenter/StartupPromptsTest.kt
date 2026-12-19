@@ -142,7 +142,12 @@ class StartupPromptsTest {
         val root = AppRootState(application, scope, secondaryDisplays = { emptyList() }, SettingsManager(settingsDir))
         root.beginStartupPrompts()
         root.appReady = true
-        runBlocking { root.openStartupPrompts(checkForUpdate = { checks++; UpdateCheckResult.UpToDate }) }
+        runBlocking {
+            root.openStartupPrompts(checkForUpdate = {
+            checks++
+        UpdateCheckResult.UpToDate
+        })
+        }
 
         assertEquals(false, root.eulaAccepted)
         assertEquals(true, root.showSetupWizard)

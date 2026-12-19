@@ -59,7 +59,10 @@ internal fun SongListScope.SongColumnsButton(
                 contentDescription = columnsStr,
                 // Focus goes back to the tab, as the search's clear button does: left on this
                 // button, it would keep its focus tint and read as still pressed.
-                onClick = { onExpandedChange(true); tabFocusRequester.requestFocus() },
+                onClick = {
+                    onExpandedChange(true)
+                tabFocusRequester.requestFocus()
+                },
                 // Kept at the 36dp the toolbar key had.
                 modifier = Modifier.size(36.dp),
                 hierarchy = ButtonHierarchy.Tertiary,

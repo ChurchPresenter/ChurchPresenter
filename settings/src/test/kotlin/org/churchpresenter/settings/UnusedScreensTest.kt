@@ -204,7 +204,10 @@ class UnusedScreensTest {
 
     @Test
     fun `the unused monitors survive a settings round trip`() {
-        val json = Json { encodeDefaults = true; ignoreUnknownKeys = true }
+        val json = Json {
+            encodeDefaults = true
+        ignoreUnknownKeys = true
+        }
         val settings = AppSettings(
             projectionSettings = ProjectionSettings(unusedScreens = listOf(foyerKey, balconyKey)),
         )

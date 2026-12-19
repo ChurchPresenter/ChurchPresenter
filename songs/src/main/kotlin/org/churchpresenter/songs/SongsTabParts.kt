@@ -272,16 +272,25 @@ private fun SongsTabController.SongListSide(row: RowScope) = with(row) {
         favoriteSongs = { viewModel.getFavoriteSongs() },
         playCountFor = { id -> playCounts?.getSongPlayCount(id) },
         searchMatchFor = viewModel::searchMatchFor,
-        onSearchQueryChange = { libraryJustLoaded = false; searchFor(it) },
+        onSearchQueryChange = {
+            libraryJustLoaded = false
+        searchFor(it)
+        },
         onSearchFocusChanged = { searchFieldFocused = it },
         onFilterTypeChange = { viewModel.updateFilterType(it) },
         onSongbookChange = { pickSongbook(it) },
         onSortChange = { viewModel.updateSort(it) },
-        onSelectSong = { libraryJustLoaded = false; viewModel.selectSong(it) },
+        onSelectSong = {
+            libraryJustLoaded = false
+        viewModel.selectSong(it)
+        },
         onSelectSongByDetails = { number, title, songbook, songId ->
             viewModel.selectSongByDetails(number, title, songbook, songId)
         },
-        onSelectSection = { libraryJustLoaded = false; viewModel.selectSection(it) },
+        onSelectSection = {
+            libraryJustLoaded = false
+        viewModel.selectSection(it)
+        },
         onToggleFavorite = { songId ->
             viewModel.toggleFavorite(songId)
             onSettingsChange { s -> s.copy(songFavorites = viewModel.favorites.value.toList()) }
@@ -481,7 +490,10 @@ internal fun SongsTabController.DeleteSongDialog() {
         val s = dialogs.deleting
         if (s != null) {
             AlertDialog(
-                onDismissRequest = { dialogs.closeDelete(); dialogs.closeDelete() },
+                onDismissRequest = {
+                    dialogs.closeDelete()
+                dialogs.closeDelete()
+                },
                 title = { Text(stringResource(Res.string.confirm_delete)) },
                 text = {
                     Column {
@@ -510,7 +522,10 @@ internal fun SongsTabController.DeleteSongDialog() {
                 dismissButton = {
                     StandardButton(
                         text = stringResource(Res.string.cancel),
-                        onClick = { dialogs.closeDelete(); dialogs.closeDelete() },
+                        onClick = {
+                            dialogs.closeDelete()
+                        dialogs.closeDelete()
+                        },
                         hierarchy = ButtonHierarchy.Tertiary,
                     )
                 },

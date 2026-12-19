@@ -83,17 +83,26 @@ internal fun OutputProfilePicker(
             if (onDontUse != null) {
                 MenuItem(
                     label = stringResource(Res.string.output_profile_dont_use),
-                    onClick = { expanded = false; onDontUse() },
+                    onClick = {
+                        expanded = false
+                    onDontUse()
+                    },
                 )
             }
             MenuItem(
                 label = stringResource(Res.string.output_profile_blank),
-                onClick = { expanded = false; onPick(BLANK_OUTPUT_PROFILE_ID) },
+                onClick = {
+                    expanded = false
+                onPick(BLANK_OUTPUT_PROFILE_ID)
+                },
             )
             profiles.forEach { profile ->
                 MenuItem(
                     label = profile.name.ifBlank { profile.id },
-                    onClick = { expanded = false; onPick(profile.id) },
+                    onClick = {
+                        expanded = false
+                    onPick(profile.id)
+                    },
                 )
             }
         }

@@ -302,21 +302,25 @@ private fun TitleSlideText(
             val numberSpan = spanStyleOf(numberStyle, numberStyle.fontType.ifBlank { fallbackFont }, isKey, scaleFactor)
                 .let { if (dropShadow) it.copy(shadow = null) else it }
             withStyle(outlineColor?.let { numberSpan.copy(color = it) } ?: numberSpan) {
-                append(styledDisplayText(
+                append(
+                    styledDisplayText(
                     number,
                     numberStyle.transform,
                     spacingEm(numberStyle.letterSpacing, numberStyle.fontSize),
                     spacingEm(numberStyle.wordSpacing, numberStyle.fontSize),
-                ))
+                ),
+                )
             }
             append(NUMBER_GAP)
         }
-        append(styledDisplayText(
+        append(
+            styledDisplayText(
             line.text,
             style.transform,
             spacingEm(style.letterSpacing, style.fontSize),
             spacingEm(style.wordSpacing, style.fontSize),
-        ))
+        ),
+        )
     }
     // The number's outline where it shares this line: the two elements are drawn as one paragraph,
     // and `drawStyle` is a property of the whole text rather than of a span, so they cannot be

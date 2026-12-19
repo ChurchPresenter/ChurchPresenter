@@ -176,10 +176,12 @@ class LivePreviewPanelTest {
     @Test
     fun `browser source outputs render as additional, separately labeled previews`() = runComposeUiTest {
         val settings = AppSettings(
-            projectionSettings = ProjectionSettings(browserSourceOutputs = listOf(
+            projectionSettings = ProjectionSettings(
+                browserSourceOutputs = listOf(
                 ScreenAssignment(),
                 ScreenAssignment(),
-            )),
+            ),
+            ),
         )
         setContent {
             MaterialTheme {
@@ -193,10 +195,12 @@ class LivePreviewPanelTest {
     @Test
     fun `a renamed browser source is previewed under its own name`() = runComposeUiTest {
         val settings = AppSettings(
-            projectionSettings = ProjectionSettings(browserSourceOutputs = listOf(
+            projectionSettings = ProjectionSettings(
+                browserSourceOutputs = listOf(
                 ScreenAssignment(browserSourceName = "Stage"),
                 ScreenAssignment(),
-            )),
+            ),
+            ),
         )
         setContent {
             MaterialTheme {
@@ -459,11 +463,13 @@ class LivePreviewPanelTest {
     @Test
     fun `omt outputs are previewed under their own names, and a disabled one is not`() = runComposeUiTest {
         val settings = AppSettings(
-            projectionSettings = ProjectionSettings(omtOutputs = listOf(
+            projectionSettings = ProjectionSettings(
+                omtOutputs = listOf(
                 ScreenAssignment(),
                 ScreenAssignment(omtEnabled = false),
                 ScreenAssignment(omtName = "Overflow"),
-            )),
+            ),
+            ),
         )
         setContent {
             MaterialTheme {
@@ -478,10 +484,12 @@ class LivePreviewPanelTest {
     @Test
     fun `ndi outputs render as additional, separately labeled previews`() = runComposeUiTest {
         val settings = AppSettings(
-            projectionSettings = ProjectionSettings(ndiOutputs = listOf(
+            projectionSettings = ProjectionSettings(
+                ndiOutputs = listOf(
                 ScreenAssignment(),
                 ScreenAssignment(),
-            )),
+            ),
+            ),
         )
         setContent {
             MaterialTheme {
@@ -511,10 +519,12 @@ class LivePreviewPanelTest {
         // Main.kt renders nothing for a switched-off output, so a preview would show the operator a
         // picture the network is not actually receiving.
         val settings = AppSettings(
-            projectionSettings = ProjectionSettings(ndiOutputs = listOf(
+            projectionSettings = ProjectionSettings(
+                ndiOutputs = listOf(
                 ScreenAssignment(ndiEnabled = false),
                 ScreenAssignment(ndiName = "Live one"),
-            )),
+            ),
+            ),
         )
         setContent {
             MaterialTheme {

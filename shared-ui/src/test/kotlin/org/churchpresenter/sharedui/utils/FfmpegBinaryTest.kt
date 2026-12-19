@@ -171,13 +171,19 @@ class FfmpegBinaryTest {
     @Test
     fun `the search stops at the first candidate that actually runs`() {
         val resources = newFolder()
-        val bundled = File(resources, "ffmpeg").apply { writeText("x"); setExecutable(true) }
+        val bundled = File(resources, "ffmpeg").apply {
+            writeText("x")
+        setExecutable(true)
+        }
         val tried = mutableListOf<String>()
 
         val chosen = resolveFfmpegPath(
             candidates = ffmpegSearchOrder("", bundled.absolutePath, listOf("ffmpeg", "/usr/bin/ffmpeg")),
             isExecutable = { true },
-        ) { tried += it; it == bundled.absolutePath }
+        ) {
+            tried += it
+        it == bundled.absolutePath
+        }
 
         assertEquals(bundled.absolutePath, chosen)
         assertEquals(listOf(bundled.absolutePath), tried, "nothing after the winner is probed")
@@ -218,7 +224,10 @@ class FfmpegBinaryTest {
         val candidates = listOf("ffmpeg", "/opt/homebrew/bin/ffmpeg")
 
         val tried = mutableListOf<String>()
-        val resolved = resolveFfmpegPath(candidates, isExecutable = { false }) { tried += it; false }
+        val resolved = resolveFfmpegPath(candidates, isExecutable = { false }) {
+            tried += it
+        false
+        }
         // Nothing answered, so the bare name is reported and the callers say "install ffmpeg" —
         // which is the right thing to say when no candidate exists.
         assertEquals("ffmpeg", resolved)

@@ -131,13 +131,15 @@ class SceneSourceRendererTest {
     fun `bold and italic text sources render without error`() = runComposeUiTest {
         setContent {
             MaterialTheme {
-                SceneSourceRenderer(SceneSource.TextSource(
+                SceneSourceRenderer(
+                    SceneSource.TextSource(
                     id = "t5",
                     name = "T",
                     text = "Styled",
                     bold = true,
                     italic = true,
-                ))
+                ),
+                )
             }
         }
         onNodeWithText("Styled").assertExists()
@@ -240,10 +242,12 @@ class SceneSourceRendererTest {
                     SceneSource.ShapeSource(
                         id = "s3", name = "S", shapeType = "freehand",
                         strokeColor = "#FFFFFF",
-                        points = listOf(PathPoint(
+                        points = listOf(
+                            PathPoint(
                             0.5f,
                             0.5f,
-                        )),
+                        ),
+                        ),
                     ),
                     modifier = Modifier.testTag("renderer").size(40.dp),
                 )
@@ -832,12 +836,14 @@ class SceneSourceRendererTest {
     fun `a Bible source with no reference text does not show a reference line`() = runComposeUiTest {
         setContent {
             MaterialTheme {
-                SceneSourceRenderer(SceneSource.BibleSource(
+                SceneSourceRenderer(
+                    SceneSource.BibleSource(
                     id = "b3",
                     name = "B",
                     verseText = "Some verse",
                     referenceText = "",
-                ))
+                ),
+                )
             }
         }
         onNodeWithText("Some verse").assertExists()
@@ -942,12 +948,14 @@ class SceneSourceRendererTest {
         runComposeUiTest {
             setContent {
                 MaterialTheme {
-                    SceneSourceRenderer(SceneSource.CameraSource(
+                    SceneSourceRenderer(
+                        SceneSource.CameraSource(
                         id = "cam1",
                         name = "Cam",
                         devicePath = "",
                         deviceName = "",
-                    ))
+                    ),
+                    )
                 }
             }
             onNodeWithText("Camera").assertExists()

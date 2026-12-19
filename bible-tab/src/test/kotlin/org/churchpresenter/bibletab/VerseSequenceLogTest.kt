@@ -92,10 +92,16 @@ class VerseSequenceLogTest {
         val log = log()
 
         repeat(3) {
-            log.goLive(john316); advance(2); log.goLive(romans623); advance(2)
+            log.goLive(john316)
+            advance(2)
+            log.goLive(romans623)
+            advance(2)
         }
         repeat(2) {
-            log.goLive(john316); advance(2); log.goLive(ephesians28); advance(2)
+            log.goLive(john316)
+            advance(2)
+            log.goLive(ephesians28)
+            advance(2)
         }
 
         assertEquals(
@@ -108,8 +114,18 @@ class VerseSequenceLogTest {
     fun `the more recent successor wins a tie on count`() {
         val log = log()
 
-        repeat(2) { log.goLive(john316); advance(2); log.goLive(romans623); advance(2) }
-        repeat(2) { log.goLive(john316); advance(2); log.goLive(ephesians28); advance(2) }
+        repeat(2) {
+            log.goLive(john316)
+        advance(2)
+        log.goLive(romans623)
+        advance(2)
+        }
+        repeat(2) {
+            log.goLive(john316)
+        advance(2)
+        log.goLive(ephesians28)
+        advance(2)
+        }
 
         assertEquals(
             listOf(LearnedRef(49, 2, 8, 2), LearnedRef(45, 6, 23, 2)),
@@ -141,7 +157,12 @@ class VerseSequenceLogTest {
     fun `a learned successor keeps the stamp its ranking depends on`() {
         val log = log()
 
-        repeat(2) { log.goLive(john316); advance(2); log.goLive(romans623); advance(2) }
+        repeat(2) {
+            log.goLive(john316)
+        advance(2)
+        log.goLive(romans623)
+        advance(2)
+        }
 
         assertTrue(
             "045006023" in log.snapshot().seen,
@@ -208,8 +229,10 @@ class VerseSequenceLogTest {
         val log = log()
 
         // John 3:16 → 3:17 → 3:18: sequential reading, already an arrow-key away.
-        log.goLive(john316); advance(1)
-        log.goLive(Triple(43, 3, 17)); advance(1)
+        log.goLive(john316)
+        advance(1)
+        log.goLive(Triple(43, 3, 17))
+        advance(1)
         log.goLive(Triple(43, 3, 18))
 
         assertTrue(log.snapshot().pairs.isEmpty())
@@ -221,8 +244,10 @@ class VerseSequenceLogTest {
 
         // Three verses apart is past ADJACENT_SKIP, so it is a deliberate move.
         repeat(2) {
-            log.goLive(john316); advance(1)
-            log.goLive(Triple(43, 3, 19)); advance(1)
+            log.goLive(john316)
+            advance(1)
+            log.goLive(Triple(43, 3, 19))
+            advance(1)
         }
 
         assertEquals(listOf(LearnedRef(43, 3, 19, 2)), log.after(john316))
@@ -232,7 +257,10 @@ class VerseSequenceLogTest {
     fun `showing the same verse twice in a row is not a transition`() {
         val log = log()
 
-        repeat(4) { log.goLive(john316); advance(1) }
+        repeat(4) {
+            log.goLive(john316)
+        advance(1)
+        }
 
         assertTrue(log.snapshot().pairs.isEmpty())
     }
@@ -245,8 +273,10 @@ class VerseSequenceLogTest {
 
         for (verse in 1..12) {
             repeat(2) {
-                log.goLive(john316); advance(1)
-                log.goLive(Triple(45, 6, verse)); advance(1)
+                log.goLive(john316)
+                advance(1)
+                log.goLive(Triple(45, 6, verse))
+                advance(1)
             }
         }
 
@@ -266,16 +296,20 @@ class VerseSequenceLogTest {
         // Eight successors, each firmly established, filling every slot.
         for (verse in 1..8) {
             repeat(5) {
-                log.goLive(john316); advance(1)
-                log.goLive(Triple(45, 6, verse)); advance(1)
+                log.goLive(john316)
+                advance(1)
+                log.goLive(Triple(45, 6, verse))
+                advance(1)
             }
         }
         // A ninth the operator starts using now. Evicting by count would drop it on arrival every
         // time — it could never reach a count of two, so a habit they have actually formed would
         // stay invisible behind ones they abandoned.
         repeat(2) {
-            log.goLive(john316); advance(1)
-            log.goLive(ephesians28); advance(1)
+            log.goLive(john316)
+            advance(1)
+            log.goLive(ephesians28)
+            advance(1)
         }
 
         // It accumulates rather than being reset to one on each sighting. It does not yet outrank
@@ -290,8 +324,10 @@ class VerseSequenceLogTest {
 
         for (verse in 1..8) {
             repeat(2) {
-                log.goLive(john316); advance(1)
-                log.goLive(Triple(45, 6, verse)); advance(1)
+                log.goLive(john316)
+                advance(1)
+                log.goLive(Triple(45, 6, verse))
+                advance(1)
             }
         }
 
@@ -303,7 +339,12 @@ class VerseSequenceLogTest {
     @Test
     fun `what was learned survives a restart`() {
         val first = log()
-        repeat(2) { first.goLive(john316); advance(2); first.goLive(romans623); advance(2) }
+        repeat(2) {
+            first.goLive(john316)
+        advance(2)
+        first.goLive(romans623)
+        advance(2)
+        }
 
         assertEquals(listOf(LearnedRef(45, 6, 23, 2)), log().after(john316))
     }
@@ -317,7 +358,12 @@ class VerseSequenceLogTest {
         assertTrue(log.snapshot().pairs.isEmpty())
 
         // And it recovers: recording works and rewrites the file.
-        repeat(2) { log.goLive(john316); advance(2); log.goLive(romans623); advance(2) }
+        repeat(2) {
+            log.goLive(john316)
+        advance(2)
+        log.goLive(romans623)
+        advance(2)
+        }
         assertEquals(listOf(LearnedRef(45, 6, 23, 2)), log().after(john316))
     }
 

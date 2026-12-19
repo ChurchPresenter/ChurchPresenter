@@ -30,8 +30,10 @@ internal fun loadSpsSqlite(file: java.io.File): List<SongItem> {
         } catch (_: Exception) { null } ?: file.nameWithoutExtension
 
         // Load all items
-        val result = JdbcDatabase.executeQuery(c,
-            "SELECT number, title, category, tune, words, music, song_text FROM Songs ORDER BY number",)
+        val result = JdbcDatabase.executeQuery(
+            c,
+            "SELECT number, title, category, tune, words, music, song_text FROM Songs ORDER BY number",
+        )
         for (row in result) {
             val songText = row.getString(6)
             val lyrics = parseSqliteLyrics(songText)

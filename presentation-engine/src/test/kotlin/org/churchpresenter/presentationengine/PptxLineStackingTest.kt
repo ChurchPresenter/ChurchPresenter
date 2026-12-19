@@ -80,9 +80,17 @@ class PptxLineStackingTest {
         withTextBox({ it.addLines("First line", "Second line") }) { asParagraphs += textHeight(it, SlideDrawFactory) }
         withTextBox({ box ->
             val paragraph = box.addNewTextParagraph()
-            paragraph.addNewTextRun().apply { setText("First line"); fontSize = size; fontFamily = "Arial" }
+            paragraph.addNewTextRun().apply {
+                setText("First line")
+            fontSize = size
+            fontFamily = "Arial"
+            }
             paragraph.addLineBreak()
-            paragraph.addNewTextRun().apply { setText("Second line"); fontSize = size; fontFamily = "Arial" }
+            paragraph.addNewTextRun().apply {
+                setText("Second line")
+            fontSize = size
+            fontFamily = "Arial"
+            }
         }) { asParagraphs += textHeight(it, SlideDrawFactory) }
 
         assertEquals(asParagraphs[0], asParagraphs[1], 0.5)
@@ -114,7 +122,11 @@ class PptxLineStackingTest {
             val paragraph = box.addNewTextParagraph()
             // The break carries its own size, POI's 18pt default unless set.
             paragraph.addLineBreak().fontSize = size
-            paragraph.addNewTextRun().apply { setText("After the break"); fontSize = size; fontFamily = "Arial" }
+            paragraph.addNewTextRun().apply {
+                setText("After the break")
+            fontSize = size
+            fontFamily = "Arial"
+            }
         }) { box ->
             assertEquals(2 * 1.2 * size, textHeight(box, SlideDrawFactory), 0.5)
         }

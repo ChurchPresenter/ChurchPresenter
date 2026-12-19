@@ -163,7 +163,8 @@ fun CCLIReportContent(
     val successMsg = stringResource(Res.string.ccli_exported_success)
     val errorMsg = stringResource(Res.string.ccli_exported_error)
     val onExported: (Boolean) -> Unit = { ok ->
-        statusIsSuccess = ok; statusMessage = if (ok) successMsg else errorMsg
+        statusIsSuccess = ok
+        statusMessage = if (ok) successMsg else errorMsg
     }
 
     AppWindowRoot(theme = theme) {

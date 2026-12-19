@@ -39,8 +39,14 @@ class CrashReporterStartupTest {
         CrashReporter.startUp(
             analyticsReportingEnabled,
             build,
-            setUncaughtHandler = { handler = it; order += "handler" },
-            addShutdownHook = { onExit = it; order += "shutdown" },
+            setUncaughtHandler = {
+                handler = it
+            order += "handler"
+            },
+            addShutdownHook = {
+                onExit = it
+            order += "shutdown"
+            },
             exit = { exitCode = it },
         )
 

@@ -56,12 +56,16 @@ internal fun MoveHandle(model: AdjustModel, frame: AdjustFrame, scale: Float) {
                 },
                 onDrag = { total ->
                     dragged = total
-                    from?.let { model.region?.onChange?.invoke(it.movedBy(
+                    from?.let {
+                        model.region?.onChange?.invoke(
+                            it.movedBy(
                         total,
                         regionWidthPx,
                         regionHeightPx,
                         vertical = false,
-                    )) }
+                    ),
+                        )
+                    }
                 },
                 onEnd = { total ->
                     dragged = null
@@ -69,12 +73,14 @@ internal fun MoveHandle(model: AdjustModel, frame: AdjustFrame, scale: Float) {
                     val region = from
                     when {
                         snap != null -> model.alignment.onChange(snap)
-                        region != null -> model.region?.onChange?.invoke(region.movedBy(
+                        region != null -> model.region?.onChange?.invoke(
+                            region.movedBy(
                             total,
                             regionWidthPx,
                             regionHeightPx,
                             true,
-                        ))
+                        ),
+                        )
                     }
                 },
             )

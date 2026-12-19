@@ -71,18 +71,26 @@ internal fun PolygonEditor(element: PolygonElement, onChange: (PolygonElement) -
                 NumberField(
                     Strings.editorOffsetX, vertex.getOrElse(0) { 0.0 },
                     onCommit = { new ->
-                        onChange(element.copy(verticesEm = element.verticesEm.replaceAt(index) {
+                        onChange(
+                            element.copy(
+                                verticesEm = element.verticesEm.replaceAt(index) {
                             listOf(new, it.getOrElse(1) { 0.0 })
-                        }))
+                        },
+                            ),
+                        )
                     },
                     modifier = Modifier.weight(1f),
                 )
                 NumberField(
                     Strings.editorOffsetY, vertex.getOrElse(1) { 0.0 },
                     onCommit = { new ->
-                        onChange(element.copy(verticesEm = element.verticesEm.replaceAt(index) {
+                        onChange(
+                            element.copy(
+                                verticesEm = element.verticesEm.replaceAt(index) {
                             listOf(it.getOrElse(0) { 0.0 }, new)
-                        }))
+                        },
+                            ),
+                        )
                     },
                     modifier = Modifier.weight(1f),
                 )

@@ -99,10 +99,12 @@ fun PreviewArea.withDividerAt(path: List<Int>, index: Int, share: Float): Previe
     if (index !in 0 until split.ratios.lastIndex) return@updatedAt split
     val pair = split.ratios[index] + split.ratios[index + 1]
     val first = (share * pair).coerceIn(MIN_AREA_SHARE, pair - MIN_AREA_SHARE)
-    split.copy(ratios = split.ratios.toMutableList().also {
+    split.copy(
+        ratios = split.ratios.toMutableList().also {
         it[index] = first
         it[index + 1] = pair - first
-    })
+    },
+    )
 }
 
 /** [this] with every leaf showing [output] emptied: an output is shown in one area at most. */

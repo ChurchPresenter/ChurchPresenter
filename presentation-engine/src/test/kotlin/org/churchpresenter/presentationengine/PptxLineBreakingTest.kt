@@ -215,7 +215,10 @@ class PptxLineBreakingTest {
                         paragraph.leftMargin = 30.0
                         paragraph.indent = -30.0
                     }
-                    paragraph.addNewTextRun().apply { setText("Item"); fontSize = size }
+                    paragraph.addNewTextRun().apply {
+                        setText("Item")
+                    fontSize = size
+                    }
                 }
                 val canvas = BufferedImage(300, 120, BufferedImage.TYPE_INT_ARGB)
                 val graphics = canvas.createGraphics()

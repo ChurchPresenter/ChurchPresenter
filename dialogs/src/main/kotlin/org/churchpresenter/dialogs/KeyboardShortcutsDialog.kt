@@ -257,10 +257,16 @@ internal fun KeyboardShortcutsDialogContent(
                 // simply never fire, and which one is an accident of registry order. The toolbar's
                 // count is the way back to the rows that have to be settled first.
                 savable = conflicts.isEmpty(),
-                onResetAll = { editOverrides { emptyMap() }; filter.recording = null },
+                onResetAll = {
+                    editOverrides { emptyMap() }
+                filter.recording = null
+                },
                 onDismiss = onDismiss,
                 onApply = { onSave(currentSettings) },
-                onOk = { onSave(currentSettings); onDismiss() },
+                onOk = {
+                    onSave(currentSettings)
+                onDismiss()
+                },
             )
         }
     }

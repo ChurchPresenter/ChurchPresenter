@@ -154,9 +154,11 @@ private object JumpClassifier {
         val stemToken = tokens.firstOrNull { BookResolver.resolveStem(it)?.bookNum == newBook } ?: return null
         val extension = extensionOverBestStem(stemToken, newBook)
         return if (extension >= STEM_OVEREXTENSION_CHARS) {
-            Verdict(row, Category.STEM_OVEREXTENSION,
+            Verdict(
+                row, Category.STEM_OVEREXTENSION,
                 "\"$stemToken\" extends $extension chars past its matched book alias's stem — " +
-                    "confirm this wasn't an unrelated word",)
+                    "confirm this wasn't an unrelated word",
+                        )
         } else {
             Verdict(row, Category.CONFIDENT, "")
         }

@@ -144,11 +144,18 @@ class PictureDecoderTest {
         // The same container carrying video is not a picture and must not reach the HEIC decoder.
         assertTrue(!PictureDecoder.isHeif(ftyp("isom")))
         assertTrue(!PictureDecoder.isHeif(ByteArray(4)))
-        assertTrue(!PictureDecoder.isHeif(image().let { ImageIO.write(
+        assertTrue(
+            !PictureDecoder.isHeif(
+                image().let {
+                    ImageIO.write(
             it,
             "png",
             File(folder, "p.png"),
-        ); File(folder, "p.png").readBytes() }))
+        )
+        File(folder, "p.png").readBytes()
+                },
+            ),
+        )
     }
 
     @Test

@@ -250,8 +250,10 @@ private fun OutputTileCard(
             val follows = if (mine) profile else other
             val description = listOfNotNull(follows?.let { displayModeLabel(it.displayMode) }, tile.size)
             if (description.isNotEmpty()) {
-                Text(description.joinToString(" · "), fontSize = AppTheme.typography.captionSmall.fontSize,
-                    color = palette.faintText, maxLines = 1,)
+                Text(
+                    description.joinToString(" · "), fontSize = AppTheme.typography.captionSmall.fontSize,
+                    color = palette.faintText, maxLines = 1,
+                )
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 when {
@@ -288,12 +290,14 @@ private fun OutputTileCard(
             }
         }
         if (mine) {
-            Box { Icon(
+            Box {
+                Icon(
                 Icons.Filled.CheckCircle,
                 contentDescription = null,
                 tint = scheme.primary,
                 modifier = Modifier.size(18.dp),
-            ) }
+            )
+            }
         }
     }
 }

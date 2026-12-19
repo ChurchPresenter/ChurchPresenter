@@ -292,11 +292,18 @@ class SceneCanvasDrawingTest {
     fun `a second freehand stroke does not inherit the first one's points`() {
         val drawn = draw("freehand") {
             onNodeWithTag(canvasTag).performMouseInput {
-                moveTo(Offset(40f, 40f)); press(); moveTo(Offset(60f, 60f)); moveTo(Offset(80f, 80f)); release()
+                moveTo(Offset(40f, 40f))
+                press()
+                moveTo(Offset(60f, 60f))
+                moveTo(Offset(80f, 80f))
+                release()
             }
             waitForIdle()
             onNodeWithTag(canvasTag).performMouseInput {
-                moveTo(Offset(200f, 40f)); press(); moveTo(Offset(220f, 60f)); release()
+                moveTo(Offset(200f, 40f))
+                press()
+                moveTo(Offset(220f, 60f))
+                release()
             }
             waitForIdle()
         }
@@ -324,7 +331,11 @@ class SceneCanvasDrawingTest {
     @Test
     fun `a tap without a drag draws nothing`() {
         val drawn = draw("rectangle") {
-            onNodeWithTag(canvasTag).performMouseInput { moveTo(Offset(80f, 80f)); press(); release() }
+            onNodeWithTag(canvasTag).performMouseInput {
+                moveTo(Offset(80f, 80f))
+            press()
+            release()
+            }
             waitForIdle()
         }
 

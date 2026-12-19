@@ -74,7 +74,14 @@ class InstanceLinkMessageTest {
 
     private fun quote(s: String) = buildString {
         append('"')
-        s.forEach { if (it == '"' || it == '\\') { append('\\'); append(it) } else append(it) }
+        s.forEach {
+            if (it == '"' || it == '\\') {
+            append('\\')
+        append(it)
+        } else {
+            append(it)
+        }
+        }
         append('"')
     }
 

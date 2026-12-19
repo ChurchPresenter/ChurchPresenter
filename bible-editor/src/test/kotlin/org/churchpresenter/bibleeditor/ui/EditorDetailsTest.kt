@@ -128,8 +128,10 @@ class EditorDismissTest {
             runDesktopComposeUiTest(width = WINDOW_WIDTH, height = 1800) {
                 setContent {
                     ChurchPresenterTheme(themeMode = ThemeMode.LIGHT) {
-                        BibleEditorApp(fixture.bibles, fixture.data, onClose = {}, io = Dispatchers.Unconfined,
-                            tickClock = false,)
+                        BibleEditorApp(
+                            fixture.bibles, fixture.data, onClose = {}, io = Dispatchers.Unconfined,
+                            tickClock = false,
+                        )
                     }
                 }
                 awaitText("Matthew 1")

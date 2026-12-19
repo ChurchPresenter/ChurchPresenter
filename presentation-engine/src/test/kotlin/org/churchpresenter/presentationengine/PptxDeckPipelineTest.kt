@@ -373,7 +373,11 @@ class PptxDeckPipelineTest {
 
     private fun pngBytes(): ByteArray {
         val image = BufferedImage(32, 18, BufferedImage.TYPE_INT_RGB)
-        image.createGraphics().apply { paint = Color.BLUE; fillRect(0, 0, 32, 18); dispose() }
+        image.createGraphics().apply {
+            paint = Color.BLUE
+        fillRect(0, 0, 32, 18)
+        dispose()
+        }
         val out = java.io.ByteArrayOutputStream()
         javax.imageio.ImageIO.write(image, "png", out)
         return out.toByteArray()

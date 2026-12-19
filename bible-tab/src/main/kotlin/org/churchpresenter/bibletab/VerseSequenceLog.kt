@@ -54,7 +54,10 @@ class VerseSequenceLog(
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
     private val lock = Any()
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+    encodeDefaults = true
+    }
 
     private var state: VerseSequenceFile = load()
 
@@ -95,9 +98,11 @@ class VerseSequenceLog(
             val seen = state.seen + (target to now)
             if (previous != null && shouldLink(previous, target, now)) {
                 val successors = pairs[previous].orEmpty()
-                pairs = pairs + (previous to capSuccessors(
+                pairs = pairs + (
+                    previous to capSuccessors(
                     successors + (target to (successors[target] ?: 0) + 1), seen,
-                ))
+                )
+                )
             }
 
             val capped = capKeys(pairs)
@@ -123,9 +128,11 @@ class VerseSequenceLog(
         val (pairs, seen) = synchronized(lock) { state.pairs[key].orEmpty() to state.seen }
         return pairs.asSequence()
             .filter { it.value >= MIN_CONFIDENCE }
-            .sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }
+            .sortedWith(
+                compareByDescending<Map.Entry<String, Int>> { it.value }
                 .thenByDescending { seen[it.key] ?: 0L }
-                .thenBy { it.key })
+                .thenBy { it.key },
+            )
             .take(limit)
             .mapNotNull { (target, count) ->
                 unpackRef(target)?.let { LearnedRef(it.first, it.second, it.third, count) }
@@ -217,7 +224,8 @@ class VerseSequenceLog(
         } else {
             pairs.entries.sortedWith(
             compareByDescending<Map.Entry<String, Map<String, Int>>> { it.value.values.sum() }
-                .thenBy { it.key })
+                .thenBy { it.key },
+            )
             .take(MAX_KEYS)
             .associate { it.key to it.value }
         }

@@ -163,17 +163,24 @@ fun ControlPanel(
 
     if (showBatchImport) {
         AlertDialog(
-            onDismissRequest = { showBatchImport = false; batchImportText = "" },
-            title = { Text(
+            onDismissRequest = {
+                showBatchImport = false
+            batchImportText = ""
+            },
+            title = {
+                Text(
                 Strings.batchImportTitle,
                 fontSize = AppTheme.typography.title.fontSize,
                 fontWeight = FontWeight.Bold,
                 color = Tokens.TitleText,
-            ) },
+            )
+            },
             text = {
                 Column {
-                    Text(Strings.batchImportHint, fontSize = AppTheme.typography.caption.fontSize,
-                        color = Tokens.LabelText,)
+                    Text(
+                        Strings.batchImportHint, fontSize = AppTheme.typography.caption.fontSize,
+                        color = Tokens.LabelText,
+                    )
                     Spacer(Modifier.height(8.dp))
                     LottieTextField(
                         value = batchImportText,
@@ -195,7 +202,10 @@ fun ControlPanel(
             dismissButton = {
                 StandardButton(
                     Strings.cancelBtn,
-                    { showBatchImport = false; batchImportText = "" },
+                    {
+                        showBatchImport = false
+                    batchImportText = ""
+                    },
                     hierarchy = ButtonHierarchy.Secondary,
                     intent = ButtonIntent.Neutral,
                 )

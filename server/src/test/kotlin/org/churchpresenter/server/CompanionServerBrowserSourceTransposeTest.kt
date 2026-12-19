@@ -59,10 +59,12 @@ class CompanionServerBrowserSourceTransposeTest {
             }
         } ?: error("server did not start")
         client = HttpClient(CIO) { install(WebSockets) }
-        server.updateBrowserSourceOutputs(listOf(
+        server.updateBrowserSourceOutputs(
+            listOf(
             ScreenAssignment(browserSourceEnabled = true),
             ScreenAssignment(browserSourceEnabled = true),
-        ))
+        ),
+        )
     }
 
     @AfterTest

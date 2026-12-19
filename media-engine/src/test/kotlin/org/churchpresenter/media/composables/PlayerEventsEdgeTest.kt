@@ -88,7 +88,10 @@ class PlayerEventsEdgeTest {
         vlcInstalledOn(
             "darwin",
             "",
-            { _, _ -> asked = true; org.churchpresenter.sharedui.utils.CommandResult(0, "") },
+            { _, _ ->
+                asked = true
+            org.churchpresenter.sharedui.utils.CommandResult(0, "")
+            },
             detect = { "" },
         )
         assertFalse(asked)

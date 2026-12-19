@@ -215,10 +215,14 @@ class SettingsCompanionMigrationTest {
             """{"companionSatelliteConnections":[{"rows":2,"columns":6,"tabStartRow":0,"tabEndRow":1}]}""",
         )
 
-        val json = SettingsManager().let { it.saveSettings(once); it.flushSettings(); File(
+        val json = SettingsManager().let {
+            it.saveSettings(once)
+            it.flushSettings()
+            File(
             home,
             ".churchpresenter/settings.json",
-        ).readText() }
+        ).readText()
+        }
         val twice = manager.migrateAndDecode(json.replace(Regex(""""settingsVersion":\d+,?"""), ""))
 
         assertEquals(

@@ -51,8 +51,18 @@ class ProfilePagesRecompositionTest {
             var folded by mutableStateOf(emptySet<String>())
             val present = mutableSetOf<String>()
             setContent {
-                val onChange = remember { { t: (AppSettings) -> AppSettings -> writes++; state = t(state) } }
-                val onProfile = remember { { p: OutputProfile -> writes++; current = p } }
+                val onChange = remember { {
+                    t: (AppSettings) -> AppSettings ->
+                    writes++
+                state = t(state)
+                }
+                }
+                val onProfile = remember { {
+                    p: OutputProfile ->
+                    writes++
+                current = p
+                }
+                }
                 MaterialTheme {
                     CompositionLocalProvider(LocalFoldedGroups provides FoldedGroups(folded, present) { folded = it }) {
                         Column(Modifier.verticalScroll(rememberScrollState()).testTag("churn_$tick")) {
@@ -67,8 +77,14 @@ class ProfilePagesRecompositionTest {
             val groups = present.size
             folded = present.toSet()
             waitForIdle()
-            edits.forEach { edit -> state = edit(state); waitForIdle() }
-            profileEdits.forEach { edit -> current = edit(current); waitForIdle() }
+            edits.forEach { edit ->
+                state = edit(state)
+            waitForIdle()
+            }
+            profileEdits.forEach { edit ->
+                current = edit(current)
+            waitForIdle()
+            }
             state = state.copy(schedulePanelWidthDp = state.schedulePanelWidthDp + 1)
             waitForIdle()
             folded = emptySet()

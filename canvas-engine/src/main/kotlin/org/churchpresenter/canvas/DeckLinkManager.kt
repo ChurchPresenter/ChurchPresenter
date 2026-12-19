@@ -260,7 +260,8 @@ open class DeckLinkBridge internal constructor(
                 source is SceneSource.CameraSource &&
                     source.isDeckLink && source.deckLinkIndex == deviceIndex
             }
-        }) {
+        }
+        ) {
             return true
         }
 

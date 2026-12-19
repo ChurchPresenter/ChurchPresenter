@@ -77,8 +77,10 @@ object PresentationLoader {
                         format = DeckFormat.PDF,
                         slideWidthPt = meta.pageWidthPt,
                         slideHeightPt = meta.pageHeightPt,
-                        slides = staticSlides(meta.pageCount, meta.pageWidthPt, meta.pageHeightPt,
-                            notes = emptyList(), fidelity = Fidelity.NATIVE,),
+                        slides = staticSlides(
+                            meta.pageCount, meta.pageWidthPt, meta.pageHeightPt,
+                            notes = emptyList(), fidelity = Fidelity.NATIVE,
+                        ),
                         source = DeckSource.Pdf(file),
                     ),
                 )

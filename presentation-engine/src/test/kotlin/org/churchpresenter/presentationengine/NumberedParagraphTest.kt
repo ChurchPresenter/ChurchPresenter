@@ -210,8 +210,10 @@ class NumberedParagraphTest {
         val drawn = paragraphLayers(file).map { assertNotNull(ink(it), "every layer draws its line") }
 
         assertOneLineEach(drawn)
-        assertFalse(differ(frame(file), frame(deck(decorated.let { Setup(it.paragraph, it.run) }))),
-            "and the settled slide is the one a deck with no builds draws",)
+        assertFalse(
+            differ(frame(file), frame(deck(decorated.let { Setup(it.paragraph, it.run) }))),
+            "and the settled slide is the one a deck with no builds draws",
+        )
     }
 
     /** Each of [drawn] is one line tall, below the one before: a leak makes a layer two or three tall. */

@@ -116,7 +116,12 @@ class OutputGuardWiringTest {
         var enabled by mutableStateOf(true)
         var link: OutputGuardLink? = null
         var starts = 0
-        setContent { link = rememberOutputGuard(enabled, startGuard = { starts++; null }) }
+        setContent {
+            link = rememberOutputGuard(enabled, startGuard = {
+            starts++
+        null
+        })
+        }
 
         waitUntil(timeoutMillis = 5_000) { link != null }
         val state = GuardState.open(files.state)

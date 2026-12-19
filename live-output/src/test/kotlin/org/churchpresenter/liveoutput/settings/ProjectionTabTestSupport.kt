@@ -89,7 +89,10 @@ internal fun projectionTab(
             CompositionLocalProvider(LocalPathChooser provides chooser) {
             ProjectionSettingsTab(
                 settings = state,
-                onSettingsChange = { transform -> state = transform(state); current = state },
+                onSettingsChange = { transform ->
+                    state = transform(state)
+                current = state
+                },
                 serverUrl = "",
                 detectScreens = { screens },
                 ndiStatus = { ndiStatus },

@@ -37,13 +37,15 @@ internal fun listCameraDevicesWithDeckLinkListing(
         // An output-only card has no input to open, so it is never offered as a camera.
         val deckLinkDevices = DeckLinkManager.listDevices().filter { DeckLinkManager.hasInput(it.index) }
         for (device in deckLinkDevices) {
-            devices.add(CameraDevice(
+            devices.add(
+                CameraDevice(
                 name = device.name,
                 path = "decklink://${device.index}",
                 displayName = deckLinkDeviceFormat.format(device.name),
                 isDeckLink = true,
                 deckLinkIndex = device.index,
-            ))
+            ),
+            )
         }
     }
 

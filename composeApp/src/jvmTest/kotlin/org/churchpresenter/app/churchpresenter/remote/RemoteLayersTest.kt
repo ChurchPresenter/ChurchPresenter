@@ -223,8 +223,10 @@ class RemoteLayersTest {
     @Test
     fun `the follower matches the primary's props when it follows them`() {
         follower.setPropsOn(setOf("old"))
-        followProps(LiveStateDto(contentType = "PROPS", overlays = emptyList(), props = listOf("logo", "clock")),
-            follower, everything,)
+        followProps(
+            LiveStateDto(contentType = "PROPS", overlays = emptyList(), props = listOf("logo", "clock")),
+            follower, everything,
+        )
         assertEquals(setOf("logo", "clock"), follower.propsOnAir)
         val none = LiveStateDto(contentType = "PROPS", overlays = emptyList(), props = emptyList())
         followProps(none, follower, everything)

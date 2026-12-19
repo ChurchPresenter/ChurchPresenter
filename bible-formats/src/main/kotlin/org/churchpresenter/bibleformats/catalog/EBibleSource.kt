@@ -422,16 +422,20 @@ internal object Csv {
             val char = body[index]
             when {
                 quoted && char == '"' && body.getOrNull(index + 1) == '"' -> {
-                    field.append('"'); index++
+                    field.append('"')
+                    index++
                 }
                 char == '"' -> quoted = !quoted
                 !quoted && char == ',' -> {
-                    row.add(field.toString()); field.setLength(0)
+                    row.add(field.toString())
+                    field.setLength(0)
                 }
                 !quoted && (char == '\n' || char == '\r') -> {
                     if (field.isNotEmpty() || row.isNotEmpty()) {
-                        row.add(field.toString()); field.setLength(0)
-                        rows.add(row.toList()); row.clear()
+                        row.add(field.toString())
+                        field.setLength(0)
+                        rows.add(row.toList())
+                        row.clear()
                     }
                     if (char == '\r' && body.getOrNull(index + 1) == '\n') index++
                 }

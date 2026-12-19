@@ -145,9 +145,13 @@ private fun LowerThirdTabScope.LowerThirdAtemButtons() {
             IconButton(
                 icon = painterResource(IconRes.drawable.ic_key),
                 contentDescription = goLiveKeyLabel,
-                onClick = { onSettingsChangeState.value { s -> s.copy(
+                onClick = {
+                    onSettingsChangeState.value { s ->
+                        s.copy(
                     atemSettings = s.atemSettings.copy(goLiveKey = !s.atemSettings.goLiveKey),
-                ) } },
+                )
+                    }
+                },
                 hierarchy = ButtonHierarchy.Secondary,
             )
         }
@@ -242,9 +246,15 @@ private fun LowerThirdTabScope.LowerThirdPlayButton() {
             onClick = {
                 if (canPlay) {
                     if (isPlaying) {
-                        val job = animJob; animJob = null; isPlaying = false; job?.cancel()
+                        val job = animJob
+                        animJob = null
+                        isPlaying = false
+                        job?.cancel()
                     } else if (animatedProgress.value >= 1f) {
-                        scope.launch { animatedProgress.snapTo(0f); startPlaying() }
+                        scope.launch {
+                            animatedProgress.snapTo(0f)
+                        startPlaying()
+                        }
                     } else {
                         startPlaying()
                     }

@@ -11,25 +11,37 @@ import kotlin.math.roundToInt
 /** Cubic-bezier(0.19, 0.76, 0.32, 1) mapped to Lottie tangents */
 object Easing {
     val DEFAULT: JsonObject = buildJsonObject {
-        put("o", buildJsonObject {
+        put(
+            "o",
+            buildJsonObject {
             put("x", buildJsonArray { add(JsonPrimitive(0.4)) })
             put("y", buildJsonArray { add(JsonPrimitive(0.0)) })
-        })
-        put("i", buildJsonObject {
+        },
+        )
+        put(
+            "i",
+            buildJsonObject {
             put("x", buildJsonArray { add(JsonPrimitive(0.2)) })
             put("y", buildJsonArray { add(JsonPrimitive(1.0)) })
-        })
+        },
+        )
     }
 
     val LINEAR: JsonObject = buildJsonObject {
-        put("o", buildJsonObject {
+        put(
+            "o",
+            buildJsonObject {
             put("x", buildJsonArray { add(JsonPrimitive(0.0)) })
             put("y", buildJsonArray { add(JsonPrimitive(0.0)) })
-        })
-        put("i", buildJsonObject {
+        },
+        )
+        put(
+            "i",
+            buildJsonObject {
             put("x", buildJsonArray { add(JsonPrimitive(1.0)) })
             put("y", buildJsonArray { add(JsonPrimitive(1.0)) })
-        })
+        },
+        )
     }
 }
 

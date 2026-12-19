@@ -344,7 +344,10 @@ private fun PresentationTabScope.PresentationOutputButtons(viewModel: Presentati
         IconButton(
             icon = painterResource(IconRes.drawable.ic_stop),
             contentDescription = clearStr,
-            onClick = { viewModel.clearPresentations(); onClearPresentation() },
+            onClick = {
+                viewModel.clearPresentations()
+            onClearPresentation()
+            },
             enabled = viewModel.slideFiles.isNotEmpty(),
             hierarchy = ButtonHierarchy.Secondary,
             intent = ButtonIntent.Critical,

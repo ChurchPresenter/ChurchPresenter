@@ -56,7 +56,9 @@ class JdbcDatabaseRowsTest {
         JdbcDatabase.openConnection(File(dir, "db.sqlite").absolutePath).use { c ->
             c.createStatement().use { it.executeUpdate("CREATE TABLE t (a TEXT, b TEXT)") }
             c.prepareStatement("INSERT INTO t VALUES (?, ?)").use { st ->
-                st.setString(1, "x"); st.setString(2, null); st.executeUpdate()
+                st.setString(1, "x")
+                st.setString(2, null)
+                st.executeUpdate()
             }
             val result = JdbcDatabase.executeQueryParameterized(c, "SELECT b FROM t WHERE b IS ?", listOf(null))
             assertEquals(listOf(""), result.map { it.getString(0) })

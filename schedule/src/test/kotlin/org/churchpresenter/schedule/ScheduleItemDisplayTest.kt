@@ -198,47 +198,62 @@ class ScheduleItemDisplayTest {
         // harmless if a future refactor ever did reach it.
         assertEquals(
             Res.string.songs,
-            scheduleItemKindLabel(ScheduleItem.LabelItem(
+            scheduleItemKindLabel(
+                ScheduleItem.LabelItem(
                 id = "1",
                 text = "l",
                 textColor = "#fff",
                 backgroundColor = "#000",
-            )),
+            ),
+            ),
         )
 
     // ── detail line ────────────────────────────────────────────────────────────
 
     @Test fun `a short bible verse shows in full`() =
-        assertEquals("For God so loved", scheduleItemDetailText(
+        assertEquals(
+            "For God so loved",
+            scheduleItemDetailText(
             ScheduleItem.BibleVerseItem(
                 id = "1",
                 bookName = "John",
                 chapter = 3,
                 verseNumber = 16,
                 verseText = "For God so loved",
-            )))
+            ),
+            ),
+        )
 
     @Test fun `a long bible verse is truncated to 100 chars with an ellipsis`() {
         val verse = "a".repeat(150)
         val detail = scheduleItemDetailText(
-            ScheduleItem.BibleVerseItem(id = "1", bookName = "John", chapter = 3, verseNumber = 16, verseText = verse))
+            ScheduleItem.BibleVerseItem(id = "1", bookName = "John", chapter = 3, verseNumber = 16, verseText = verse),
+        )
         assertEquals(103, detail!!.length, "100 chars + ellipsis")
         assertTrue(detail.endsWith("..."))
     }
 
     @Test fun `a presentation detail is its uppercased type and path`() =
-        assertEquals("PPTX - /decks/a.pptx", scheduleItemDetailText(
+        assertEquals(
+            "PPTX - /decks/a.pptx",
+            scheduleItemDetailText(
             ScheduleItem.PresentationItem(
                 id = "1",
                 filePath = "/decks/a.pptx",
                 fileName = "a",
                 slideCount = 3,
                 fileType = "pptx",
-            )))
+            ),
+            ),
+        )
 
     @Test fun `a media detail is its uppercased type and url`() =
-        assertEquals("LOCAL - /clips/a.mp4", scheduleItemDetailText(
-            ScheduleItem.MediaItem(id = "1", mediaUrl = "/clips/a.mp4", mediaTitle = "a", mediaType = "local")))
+        assertEquals(
+            "LOCAL - /clips/a.mp4",
+            scheduleItemDetailText(
+            ScheduleItem.MediaItem(id = "1", mediaUrl = "/clips/a.mp4", mediaTitle = "a", mediaType = "local"),
+            ),
+        )
 
     @Test fun `a type with no simple detail line returns null`() =
         assertNull(scheduleItemDetailText(ScheduleItem.SongItem(id = "1", songNumber = 1, title = "t", songbook = "b")))

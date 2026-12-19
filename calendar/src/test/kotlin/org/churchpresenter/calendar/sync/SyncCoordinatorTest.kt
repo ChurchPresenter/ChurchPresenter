@@ -99,8 +99,10 @@ class SyncCoordinatorTest {
     )
 
     private fun phoneDeletion(id: String, version: Long = 2L) =
-        RemoteService(id = id, date = "2026-09-20", startTime = "", name = "", deleted = true, version = version,
-            editedAt = "2026-09-20T09:00:00Z",)
+        RemoteService(
+            id = id, date = "2026-09-20", startTime = "", name = "", deleted = true, version = version,
+            editedAt = "2026-09-20T09:00:00Z",
+        )
 
     private fun registered(): String {
         relay.desktopToken = "desk-token"

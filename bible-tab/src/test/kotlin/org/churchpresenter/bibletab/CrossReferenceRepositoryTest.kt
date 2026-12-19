@@ -37,7 +37,10 @@ class CrossReferenceRepositoryTest {
     """.trimIndent()
 
     private fun repository(json: String = fixture, onLoad: () -> Unit = {}) =
-        CrossReferenceRepository { onLoad(); json.toByteArray() }
+        CrossReferenceRepository {
+            onLoad()
+        json.toByteArray()
+        }
 
     @Test
     fun `parses plain targets in the order they are written`() = runTest {
@@ -120,7 +123,10 @@ class CrossReferenceRepositoryTest {
         val first = launch { repository.ensureLoaded() }
         started.await() // the load is genuinely in flight — not merely scheduled
 
-        val second = async { repository.ensureLoaded(); repository.forVerse(43, 3, 16).size }
+        val second = async {
+            repository.ensureLoaded()
+        repository.forVerse(43, 3, 16).size
+        }
         runCurrent() // second gets to run as far as it can while the load is still blocked
 
         release.complete(Unit)

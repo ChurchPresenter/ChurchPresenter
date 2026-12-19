@@ -26,7 +26,10 @@ import kotlin.test.assertTrue
 class MediaShoutEdgeCasesTest {
 
     private val temp: File = Files.createTempDirectory("mediashout-edges").toFile()
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+    isLenient = true
+    }
 
     @AfterTest
     fun cleanUp() {
@@ -74,14 +77,16 @@ class MediaShoutEdgeCasesTest {
     fun `a cue type is read whether it is a bare number or a wrapped one`() {
         val bare = """{"Properties":{"Name":"Bare","Type":1},"Pages":[${page(""""Name":"V1"""", textItem("x"))}]}"""
         val wrapped = """{"Properties":{"Name":"Wrapped","Type":{"${'$'}value":1}},
-            |"Pages":[${page(""""Name":"V1"""", textItem("y"))}]}""".trimMargin().replace("\n", "")
+            |"Pages":[${page(""""Name":"V1"""", textItem("y"))}]}
+""".trimMargin().replace("\n", "")
         assertEquals(listOf("Bare", "Wrapped"), songsOf("""{"Cues":[$bare,$wrapped]}""").map { it.title })
     }
 
     @Test
     fun `a cue type that is neither a number nor a wrapper is not a song`() {
         val cue = """{"Properties":{"Name":"Odd","Type":["array"]},
-            |"Pages":[${page(""""Name":"V1"""", textItem("x"))}]}""".trimMargin().replace("\n", "")
+            |"Pages":[${page(""""Name":"V1"""", textItem("x"))}]}
+""".trimMargin().replace("\n", "")
         assertTrue(songsOf("""{"Cues":[$cue]}""").isEmpty())
     }
 

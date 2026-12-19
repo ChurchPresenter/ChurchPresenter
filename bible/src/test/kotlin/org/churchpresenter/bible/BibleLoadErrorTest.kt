@@ -152,8 +152,10 @@ class BibleLoadErrorTest {
         assertTrue(error.partial, "verses were read before the failure")
         assertTrue(b.getVerseCount() > 0, "what parsed is kept")
         assertEquals(listOf("Genesis"), b.getBooks(), "and its book list is still built")
-        assertEquals("Verse 1, padded out so the readable part fills more than one decode buffer.",
-            b.getVerseDetails(1, 1, 1)?.second,)
+        assertEquals(
+            "Verse 1, padded out so the readable part fills more than one decode buffer.",
+            b.getVerseDetails(1, 1, 1)?.second,
+        )
     }
 
     @Test

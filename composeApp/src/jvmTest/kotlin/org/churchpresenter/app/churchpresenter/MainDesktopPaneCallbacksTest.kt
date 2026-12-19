@@ -170,8 +170,10 @@ class MainDesktopPaneCallbacksTest : MainDesktopComposeHarness() {
         val media = MediaViewModel()
         root(withOneSong(), media = media) { actions ->
             actions.playSlideshow(
-                ScheduleItem.MediaItem(id = "m", mediaUrl = File(dir, "clip.mp4").toURI().toString(),
-                    mediaTitle = "Clip", mediaType = "local",),
+                ScheduleItem.MediaItem(
+                    id = "m", mediaUrl = File(dir, "clip.mp4").toURI().toString(),
+                    mediaTitle = "Clip", mediaType = "local",
+                ),
                 2,
             )
             waitForIdle()

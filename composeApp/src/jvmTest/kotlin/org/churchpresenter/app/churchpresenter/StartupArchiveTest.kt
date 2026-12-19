@@ -36,8 +36,14 @@ class StartupArchiveTest {
         root = createTempDirectory("startup-archive").toFile()
         programData = File(root, "ProgramData/ChurchPresenter").apply { mkdirs() }
         userDir = File(root, "user").apply { mkdirs() }
-        jar = File(root, "app/a.jar").apply { parentFile.mkdirs(); writeText("jar") }
-        java = File(root, "runtime/bin/java.exe").apply { parentFile.mkdirs(); writeText("x") }
+        jar = File(root, "app/a.jar").apply {
+            parentFile.mkdirs()
+        writeText("jar")
+        }
+        java = File(root, "runtime/bin/java.exe").apply {
+            parentFile.mkdirs()
+        writeText("x")
+        }
         classList = File(root, "app.classlist").apply { writeText("java/lang/Object") }
     }
 
@@ -286,7 +292,10 @@ class StartupArchiveTest {
         var launched: File? = null
         val subject = subject()
 
-        val outcome = subject.start { script -> launched = script; 777L }
+        val outcome = subject.start { script ->
+            launched = script
+        777L
+        }
 
         assertEquals(DumpOutcome.Started, outcome)
         assertEquals(subject.script, launched)
@@ -349,7 +358,10 @@ class StartupArchiveTest {
 
     @Test
     fun `clean-up removes other versions' archives, stamps, locks and temporary files, even read-only ones`() {
-        val old = File(programData, "app-26.1.1.jsa").apply { writeText("old"); setReadOnly() }
+        val old = File(programData, "app-26.1.1.jsa").apply {
+            writeText("old")
+        setReadOnly()
+        }
         val oldStamp = File(programData, "app-26.1.1.stamp").apply { writeText("x") }
         val oldTemp = File(programData, "app-26.1.1.jsa.tmp").apply { writeText("x") }
         val oldMarker = File(userDir, "startup-archive-26.1.1.failed").apply { writeText("x") }
@@ -431,7 +443,10 @@ class StartupArchiveTest {
     @Test
     fun `a dump replaces a stale archive from another install, though the JVM wrote it read-only`() {
         assumeTrue(isWindows)
-        archiveFile().apply { writeText("stale"); setReadOnly() }
+        archiveFile().apply {
+            writeText("stale")
+        setReadOnly()
+        }
         File(programData, "app-26.1.2.stamp").writeText("another install\n")
         val temp = File(programData, "app-26.1.2.jsa.tmp").path
         val (exit, subject) = runScript("@echo off\r\necho fresh> \"$temp\"\r\nattrib +R \"$temp\"\r\nexit /b 0\r\n")
@@ -500,9 +515,15 @@ class StartupArchiveTest {
         override fun awaitFirstFrame() { events += "frame" }
         override fun pause(ms: Long) { events += "pause $ms" }
         override fun uptimeMs() = uptime
-        override fun launch(script: File): Long? { events += "launch"; return pid }
+        override fun launch(script: File): Long? {
+            events += "launch"
+        return pid
+        }
         override fun report(inspection: ArchiveInspection) { events += "report ${inspection.reportLine}" }
-        override fun onProcessEnd(pid: Long, then: () -> Unit) { events += "watch $pid"; ended = then }
+        override fun onProcessEnd(pid: Long, then: () -> Unit) {
+            events += "watch $pid"
+        ended = then
+        }
     }
 
     @Test

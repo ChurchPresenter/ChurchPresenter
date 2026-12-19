@@ -20,7 +20,10 @@ class MediaPresenterDefaultsTest {
 
     @Test
     fun `an output on its own defaults shows the clip without pausing it`() = runComposeUiTest {
-        val vm = MediaViewModel().apply { loadMedia("https://example.org/clip.mp4", "url"); play() }
+        val vm = MediaViewModel().apply {
+            loadMedia("https://example.org/clip.mp4", "url")
+        play()
+        }
         setContent { CompositionLocalProvider(LocalMediaViewModel provides vm) { MediaPresenter() } }
         waitForIdle()
         assertTrue(vm.isPlaying)
@@ -28,7 +31,10 @@ class MediaPresenterDefaultsTest {
 
     @Test
     fun `an output that changes its settings keeps showing, and hiding it pauses`() = runComposeUiTest {
-        val vm = MediaViewModel().apply { loadMedia("https://example.org/clip.mp4", "url"); play() }
+        val vm = MediaViewModel().apply {
+            loadMedia("https://example.org/clip.mp4", "url")
+        play()
+        }
         var visible by mutableStateOf(true)
         var alpha by mutableStateOf(1f)
         var subtitles by mutableStateOf(true)

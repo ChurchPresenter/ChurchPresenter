@@ -381,7 +381,8 @@ class SettingsManagerTest {
                 {"targetDisplay":0,"bibleMode":"primary"},
                 {"targetDisplay":1,"bibleMode":"secondary"},
                 {"targetDisplay":2,"bibleMode":"both"},
-                {"targetDisplay":3,"bibleMode":"off"}]}}""".trimIndent().replace("\n", ""),
+                {"targetDisplay":3,"bibleMode":"off"}]}}
+""".trimIndent().replace("\n", ""),
         )
         val outputs = migrated.projectionSettings.screenAssignments.map { migrated.profileOf(it) }
 

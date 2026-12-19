@@ -134,7 +134,10 @@ class BibleViewModelFollowerTest {
         vm.setInstanceLinkSource(
             active = true,
             mode = BibleSyncMode.REFERENCE_ONLY,
-            fetchBibleFile = { fetched = true; remoteBible.readBytes() },
+            fetchBibleFile = {
+                fetched = true
+            remoteBible.readBytes()
+            },
             fetchSecondaryBibleFile = null,
         )
         awaitUntil("reload") { vm.isFullyLoaded }
@@ -166,7 +169,10 @@ class BibleViewModelFollowerTest {
         var downloads = 0
         vm.setInstanceLinkSource(
             active = true, mode = BibleSyncMode.FULL_REPLICA,
-            fetchBibleFile = { downloads++; remoteBible.readBytes() },
+            fetchBibleFile = {
+                downloads++
+            remoteBible.readBytes()
+            },
             fetchSecondaryBibleFile = null,
         )
         awaitUntil("first download") { downloads == 1 }
@@ -175,7 +181,10 @@ class BibleViewModelFollowerTest {
         val second = follower()
         second.setInstanceLinkSource(
             active = true, mode = BibleSyncMode.FULL_REPLICA,
-            fetchBibleFile = { downloads++; remoteBible.readBytes() },
+            fetchBibleFile = {
+                downloads++
+            remoteBible.readBytes()
+            },
             fetchSecondaryBibleFile = null,
         )
         // Wait for proof the replica was actually applied, rather than sleeping and hoping:
@@ -190,7 +199,10 @@ class BibleViewModelFollowerTest {
         var attempted = false
         vm.setInstanceLinkSource(
             active = true, mode = BibleSyncMode.FULL_REPLICA,
-            fetchBibleFile = { attempted = true; null }, // the primary is unreachable
+            fetchBibleFile = {
+                attempted = true
+            null
+            }, // the primary is unreachable
             fetchSecondaryBibleFile = null,
         )
         // Wait for the fetch itself rather than a fixed delay — the sync gives up as soon as it
@@ -206,7 +218,10 @@ class BibleViewModelFollowerTest {
         vm.setInstanceLinkSource(
             active = true, mode = BibleSyncMode.FULL_REPLICA,
             fetchBibleFile = { remoteBible.readBytes() },
-            fetchSecondaryBibleFile = { secondaryFetched = true; remoteBible.readBytes() },
+            fetchSecondaryBibleFile = {
+                secondaryFetched = true
+            remoteBible.readBytes()
+            },
         )
         awaitUntil("both downloads") { secondaryFetched }
         awaitUntil("replica loaded") { vm.verseTextAt(0, 3).contains("PRIMARY") }
@@ -252,7 +267,10 @@ class BibleViewModelFollowerTest {
         var downloads = 0
         vm.setInstanceLinkSource(
             active = true, mode = BibleSyncMode.FULL_REPLICA,
-            fetchBibleFile = { downloads++; remoteBible.readBytes() },
+            fetchBibleFile = {
+                downloads++
+            remoteBible.readBytes()
+            },
             fetchSecondaryBibleFile = null,
         )
         // Wait for the bytes to actually land on disk: the counter increments inside the fetch
@@ -263,7 +281,10 @@ class BibleViewModelFollowerTest {
         vm.invalidateInstanceLinkBibleCache()
         vm.setInstanceLinkSource(
             active = true, mode = BibleSyncMode.FULL_REPLICA,
-            fetchBibleFile = { downloads++; remoteBible.readBytes() },
+            fetchBibleFile = {
+                downloads++
+            remoteBible.readBytes()
+            },
             fetchSecondaryBibleFile = null,
         )
         awaitUntil("re-download after invalidation") { downloads == 2 }
@@ -332,10 +353,12 @@ class BibleViewModelFollowerTest {
                 ),
             )
             val vm = BibleViewModel(
-                AppSettings(bibleSettings = BibleSettings(
+                AppSettings(
+                    bibleSettings = BibleSettings(
                     storageDirectory = rangeDir.absolutePath,
                     primaryBible = "r.spb",
-                )),
+                ),
+                ),
             )
             models += vm
             awaitUntil("load") { vm.books.value.isNotEmpty() && vm.isFullyLoaded }

@@ -19,7 +19,11 @@ class ReferenceWatcherServiceWordsTest {
     }
 
     private fun reading(book: Int, chapter: Int) =
-        TestSticky().also { it.watchBook = book; it.watchChapter = chapter; it.watchExpiresAt = 100_000L }
+        TestSticky().also {
+            it.watchBook = book
+        it.watchChapter = chapter
+        it.watchExpiresAt = 100_000L
+        }
 
     private fun feed(s: TestSticky, utterance: String) = ReferenceWatcher.process(utterance, s, 1_000L)
 

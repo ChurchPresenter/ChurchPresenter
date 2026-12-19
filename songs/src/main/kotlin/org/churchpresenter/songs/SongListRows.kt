@@ -391,12 +391,14 @@ private fun SongListScope.SongActionCell(colId: String, song: SongItem) {
         SongColumnId.ADD_TO_SCHEDULE -> IconButton(
             icon = painterResource(IconRes.drawable.ic_playlist_add),
             contentDescription = stringResource(Res.string.add_to_schedule),
-            onClick = { onAddToSchedule?.invoke(
+            onClick = {
+                onAddToSchedule?.invoke(
                 song.number.toIntOrNull() ?: 0,
                 song.title,
                 song.songbook,
                 song.songId,
-            ) },
+            )
+            },
             size = IconButtonSize.Compact,
             hierarchy = ButtonHierarchy.Tertiary,
         )
@@ -534,13 +536,17 @@ private fun titleOffset(visibleCols: List<String>, actionCols: Set<String>, widt
 @Composable
 private fun SongMatchLine(match: SongSearchMatch, query: String, indent: Dp) {
     val (container, onContainer) = when (match.kind) {
-        SongMatchKind.TITLE -> AppTheme.colors.secondaryContainer to
+        SongMatchKind.TITLE ->
+            AppTheme.colors.secondaryContainer to
             AppTheme.colors.onSecondaryContainer
-        SongMatchKind.VERSE -> AppTheme.colors.tertiaryContainer to
+        SongMatchKind.VERSE ->
+            AppTheme.colors.tertiaryContainer to
             AppTheme.colors.onTertiaryContainer
-        SongMatchKind.CHORUS -> AppTheme.colors.primaryContainer to
+        SongMatchKind.CHORUS ->
+            AppTheme.colors.primaryContainer to
             AppTheme.colors.onPrimaryContainer
-        SongMatchKind.OTHER_SECTION, SongMatchKind.LYRICS -> AppTheme.colors.surfaceVariant to
+        SongMatchKind.OTHER_SECTION, SongMatchKind.LYRICS ->
+            AppTheme.colors.surfaceVariant to
             AppTheme.colors.onSurfaceVariant
     }
     val name = when (match.kind) {

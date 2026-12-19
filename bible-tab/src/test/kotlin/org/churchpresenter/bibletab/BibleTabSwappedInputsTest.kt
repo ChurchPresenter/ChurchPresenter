@@ -71,7 +71,10 @@ class BibleTabSwappedInputsTest {
         BibleViewModel(settings, dispatcher = Dispatchers.Unconfined, ioDispatcher = Dispatchers.Unconfined)
             .also { models += it }
 
-    private fun stt() = STTManager().also { managers += it; it.applyConnected() }
+    private fun stt() = STTManager().also {
+        managers += it
+    it.applyConnected()
+    }
 
     private fun inputs(settings: AppSettings, up: Boolean) = Inputs(
         vm = model(settings),

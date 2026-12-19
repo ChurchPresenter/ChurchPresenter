@@ -69,7 +69,10 @@ class TimerSpinnerTest {
         mainClock.autoAdvance = false
         val value = spinner(0)
         mainClock.advanceTimeByFrame()
-        plus(seconds).performMouseInput { moveTo(center); press() }
+        plus(seconds).performMouseInput {
+            moveTo(center)
+        press()
+        }
         mainClock.advanceTimeBy(HoldRepeatDefaults.DELAY_MILLIS + HoldRepeatDefaults.REPEAT_MILLIS * 2)
         val held = value()
         assertTrue(held >= 2, "held for ${held}s")
@@ -86,7 +89,10 @@ class TimerSpinnerTest {
     @Test
     fun `the wheel steps the unit under it`() = runComposeUiTest {
         val value = spinner(300)
-        onAllNodesWithText("05")[0].performMouseInput { moveTo(center); scroll(-1f) }
+        onAllNodesWithText("05")[0].performMouseInput {
+            moveTo(center)
+        scroll(-1f)
+        }
         waitForIdle()
         assertEquals(360, value())
     }

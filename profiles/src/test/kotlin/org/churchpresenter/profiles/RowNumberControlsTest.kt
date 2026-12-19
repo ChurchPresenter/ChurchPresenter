@@ -33,7 +33,10 @@ class RowNumberControlsTest {
             MaterialTheme {
                 RowNumberField(
                     value = value,
-                    onValueChange = { writes++; value = it },
+                    onValueChange = {
+                        writes++
+                    value = it
+                    },
                     range = -5..50,
                     unit = "px",
                     caption = "Top",

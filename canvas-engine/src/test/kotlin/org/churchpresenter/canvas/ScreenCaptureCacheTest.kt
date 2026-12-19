@@ -62,7 +62,10 @@ class ScreenCaptureCacheTest {
     @Test
     fun `two layers of one configuration share a single grab loop`() {
         val opened = AtomicInteger()
-        val cache = ScreenCaptureCache { opened.incrementAndGet(); image() }
+        val cache = ScreenCaptureCache {
+            opened.incrementAndGet()
+        image()
+        }
 
         val editor = cache.acquire(source(id = "editor"))
         val output = cache.acquire(source(id = "output"))

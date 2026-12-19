@@ -272,7 +272,10 @@ internal fun RowScope.SongLyricsPanel(
             SongsLoaded(justLoadedSongs)
         } else {
             currentSong?.notes?.takeIf { it.isNotBlank() }?.let { notes ->
-                SongNotesCard(notes, onEdit = { dialogs.edit(currentSong); tabFocusRequester.requestFocus() })
+                SongNotesCard(notes, onEdit = {
+                    dialogs.edit(currentSong)
+                tabFocusRequester.requestFocus()
+                })
             }
             LyricsList(
                 appSettings = appSettings,
@@ -367,7 +370,10 @@ private fun LyricsActionBar(
                 IconButton(
                     icon = painterResource(IconRes.drawable.ic_edit),
                     contentDescription = editSongStr,
-                    onClick = { dialogs.edit(currentSong); tabFocusRequester.requestFocus() },
+                    onClick = {
+                        dialogs.edit(currentSong)
+                    tabFocusRequester.requestFocus()
+                    },
                     modifier = Modifier.guideTarget(GuideTargets.EDIT_SONG),
                     hierarchy = ButtonHierarchy.Primary,
                     intent = ButtonIntent.Warning,
@@ -380,7 +386,10 @@ private fun LyricsActionBar(
             IconButton(
                 icon = painterResource(IconRes.drawable.ic_add),
                 contentDescription = newSongStr,
-                onClick = { dialogs.createNew(); tabFocusRequester.requestFocus() },
+                onClick = {
+                    dialogs.createNew()
+                tabFocusRequester.requestFocus()
+                },
                 modifier = Modifier.guideTarget(GuideTargets.NEW_SONG),
                 hierarchy = ButtonHierarchy.Primary,
                 intent = ButtonIntent.Warning,
@@ -417,7 +426,11 @@ private fun LyricsActionBar(
             IconButton(
                 icon = Icons.Default.Tv,
                 contentDescription = goLiveStr,
-                onClick = { sendToPresenter(true); onPresenting(Presenting.LYRICS); tabFocusRequester.requestFocus() },
+                onClick = {
+                    sendToPresenter(true)
+                onPresenting(Presenting.LYRICS)
+                tabFocusRequester.requestFocus()
+                },
                 enabled = hasSongSelected,
                 hierarchy = ButtonHierarchy.Primary,
             )
@@ -610,7 +623,10 @@ private fun TitleSlideEntry(
                 // Clicking in this pane also takes the keyboard back: it is
                 // the operator saying "I am working here now", and a caret left
                 // in the search box means the verse keys still do nothing.
-                onClick = { sendTitleSlide(isPresenting); tabFocusRequester.requestFocus() },
+                onClick = {
+                    sendTitleSlide(isPresenting)
+                tabFocusRequester.requestFocus()
+                },
                 onDoubleClick = {
                     sendTitleSlide(true)
                     onPresenting(Presenting.LYRICS)

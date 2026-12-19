@@ -60,9 +60,11 @@ internal fun EditorHeader(state: BibleEditorState, openMissing: Int) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text(stringResource(Res.string.bible_editor_title), color = colors.ink,
+        Text(
+            stringResource(Res.string.bible_editor_title), color = colors.ink,
             fontSize = AppTheme.typography.title.fontSize,
-            fontWeight = FontWeight.Bold,)
+            fontWeight = FontWeight.Bold,
+        )
         Spacer(Modifier.weight(1f))
         BiblePicker(state)
         BookPicker(state)
@@ -72,8 +74,10 @@ internal fun EditorHeader(state: BibleEditorState, openMissing: Int) {
             stringResource(Res.string.bible_editor_validate),
             onClick = { state.missingOpen = true },
             leading = {
-                Icon(painterResource(IconRes.drawable.ic_check), null, tint = colors.good,
-                    modifier = Modifier.size(14.dp),)
+                Icon(
+                    painterResource(IconRes.drawable.ic_check), null, tint = colors.good,
+                    modifier = Modifier.size(14.dp),
+                )
             },
             trailing = if (openMissing > 0) {
                 { CountBadge(openMissing) }
@@ -120,8 +124,10 @@ private fun CountBadge(count: Int) {
             .padding(horizontal = 5.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(count.toString(), color = colors.shell, fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.ExtraBold,)
+        Text(
+            count.toString(), color = colors.shell, fontSize = AppTheme.typography.captionSmall.fontSize,
+            fontWeight = FontWeight.ExtraBold,
+        )
     }
 }
 
@@ -134,14 +140,18 @@ private fun HistoryToggle(state: BibleEditorState) {
         onClick = { state.historyOpen = !on },
         tone = if (on) ButtonTone.QUIET else ButtonTone.KEY,
         modifier = if (on) {
-            Modifier.border(1.dp, colors.accentLine, ButtonShape).background(colors.accentBg,
-            ButtonShape,)
+            Modifier.border(1.dp, colors.accentLine, ButtonShape).background(
+                colors.accentBg,
+            ButtonShape,
+            )
         } else {
             Modifier
         },
         leading = {
-            Icon(Icons.Filled.History, null, tint = if (on) colors.accent else colors.ink,
-                modifier = Modifier.size(15.dp),)
+            Icon(
+                Icons.Filled.History, null, tint = if (on) colors.accent else colors.ink,
+                modifier = Modifier.size(15.dp),
+            )
         },
     )
 }

@@ -537,10 +537,12 @@ data class BibleSettings(
         val target = index + offset
         val current = translationList()
         if (index !in current.indices || target !in current.indices) return this
-        return withTranslations(current.toMutableList().also {
+        return withTranslations(
+            current.toMutableList().also {
             val item = it.removeAt(index)
             it.add(target, item)
-        })
+        },
+        )
     }
 
     /**

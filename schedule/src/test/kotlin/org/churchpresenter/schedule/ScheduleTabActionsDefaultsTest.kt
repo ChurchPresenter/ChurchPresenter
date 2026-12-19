@@ -74,7 +74,10 @@ class ScheduleTabActionsDefaultsTest {
         val root = java.nio.file.Files.createTempDirectory("tab-actions-library").toFile()
         try {
             val media = File(root, "Media").apply { mkdirs() }
-            val clip = File(root, "usb/clip.mp4").apply { parentFile.mkdirs(); writeText("x") }
+            val clip = File(root, "usb/clip.mp4").apply {
+                parentFile.mkdirs()
+            writeText("x")
+            }
             val vm = ScheduleViewModel(mediaFolder = { media.absolutePath }, picturesFolder = { "" })
             vm.addOrPush(
                 ScheduleItem.MediaItem(

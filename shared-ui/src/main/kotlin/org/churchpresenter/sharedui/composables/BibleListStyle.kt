@@ -149,7 +149,10 @@ fun DragHandle(
                 orientation = orientation,
                 state = rememberDraggableState { delta -> onDrag(delta) },
                 onDragStarted = { dragging = true },
-                onDragStopped = { dragging = false; onDragEnd() },
+                onDragStopped = {
+                    dragging = false
+                onDragEnd()
+                },
             ),
         contentAlignment = Alignment.Center,
     ) {

@@ -163,7 +163,9 @@ internal suspend fun DefaultWebSocketServerSession.sendCommandAck(
 ) {
                 if (commandId == null) return
                 try {
-                    send(Frame.Text(json.encodeToString(
+                    send(
+                        Frame.Text(
+                            json.encodeToString(
                         WebSocketMessage.serializer(),
                         WebSocketMessage(
                             type = Constants.WS_EVENT_COMMAND_ACK,
@@ -172,7 +174,9 @@ internal suspend fun DefaultWebSocketServerSession.sendCommandAck(
                                 CommandAckPayload(commandId, ok, reason),
                             ),
                         ),
-                    )))
+                    ),
+                        ),
+                    )
                 } catch (_: Exception) {
                     // session already closing — the follower's timeout covers this
                 }
@@ -195,26 +199,64 @@ private suspend fun DefaultWebSocketServerSession.sendConnectSnapshot(
     val schedule = server._schedule.value
     // A phone gets the bare signal and fetches /api/songs itself; see phoneFrame.
     val songs = if (toPhone) "" else json.encodeToString(SongCatalogResponse.serializer(), catalog)
-    send(Frame.Text(json.encodeToString(WebSocketMessage.serializer(),
-        WebSocketMessage(Constants.WS_EVENT_SONGS_UPDATED, songs),)))
+    send(
+        Frame.Text(
+            json.encodeToString(
+                WebSocketMessage.serializer(),
+        WebSocketMessage(Constants.WS_EVENT_SONGS_UPDATED, songs),
+            ),
+        ),
+    )
     server._bibleCatalog.value?.let { bibleCatalog ->
-        send(Frame.Text(json.encodeToString(WebSocketMessage.serializer(),
-            WebSocketMessage(Constants.WS_EVENT_BIBLE_UPDATED,
-                json.encodeToString(BibleCatalogResponse.serializer(), bibleCatalog),),)))
+        send(
+            Frame.Text(
+                json.encodeToString(
+                    WebSocketMessage.serializer(),
+            WebSocketMessage(
+                Constants.WS_EVENT_BIBLE_UPDATED,
+                json.encodeToString(BibleCatalogResponse.serializer(), bibleCatalog),
+            ),
+                    ),
+            ),
+        )
     }
-    send(Frame.Text(json.encodeToString(WebSocketMessage.serializer(),
-        WebSocketMessage(Constants.WS_EVENT_SCHEDULE_UPDATED,
-            json.encodeToString(ScheduleResponse.serializer(), ScheduleResponse(schedule, schedule.size)),),)))
+    send(
+        Frame.Text(
+            json.encodeToString(
+                WebSocketMessage.serializer(),
+        WebSocketMessage(
+            Constants.WS_EVENT_SCHEDULE_UPDATED,
+            json.encodeToString(ScheduleResponse.serializer(), ScheduleResponse(schedule, schedule.size)),
+        ),
+                ),
+        ),
+    )
     val presentationCatalog = server.presentations._presentationCatalog.value
     if (presentationCatalog.presentations.isNotEmpty()) {
-        send(Frame.Text(json.encodeToString(WebSocketMessage.serializer(),
-            WebSocketMessage(Constants.WS_EVENT_PRESENTATION_UPDATED,
-                json.encodeToString(PresentationCatalogResponse.serializer(), presentationCatalog),),)))
+        send(
+            Frame.Text(
+                json.encodeToString(
+                    WebSocketMessage.serializer(),
+            WebSocketMessage(
+                Constants.WS_EVENT_PRESENTATION_UPDATED,
+                json.encodeToString(PresentationCatalogResponse.serializer(), presentationCatalog),
+            ),
+                    ),
+            ),
+        )
     }
     server.pictures.catalog.value?.let { pictureCatalog ->
-        send(Frame.Text(json.encodeToString(WebSocketMessage.serializer(),
-            WebSocketMessage(Constants.WS_EVENT_PICTURES_UPDATED,
-                json.encodeToString(PictureFolderResponse.serializer(), pictureCatalog),),)))
+        send(
+            Frame.Text(
+                json.encodeToString(
+                    WebSocketMessage.serializer(),
+            WebSocketMessage(
+                Constants.WS_EVENT_PICTURES_UPDATED,
+                json.encodeToString(PictureFolderResponse.serializer(), pictureCatalog),
+            ),
+                    ),
+            ),
+        )
     }
     // Resent on every (re)connect so a follower mirroring backgrounds
     // (InstanceLinkSettings.mirrorBackgrounds) always invalidates its local asset
@@ -222,26 +264,52 @@ private suspend fun DefaultWebSocketServerSession.sendConnectSnapshot(
     // this, a follower that reconnects (app restart, network blip, the automatic
     // backoff reconnect) keeps serving whatever it cached last session even if the
     // primary's background changed while it was disconnected.
-    send(Frame.Text(json.encodeToString(WebSocketMessage.serializer(),
-        WebSocketMessage(Constants.WS_EVENT_BACKGROUNDS_UPDATED, payload = ""),)))
+    send(
+        Frame.Text(
+            json.encodeToString(
+                WebSocketMessage.serializer(),
+        WebSocketMessage(Constants.WS_EVENT_BACKGROUNDS_UPDATED, payload = ""),
+            ),
+        ),
+    )
     // The secondary bible needs exactly the same treatment, and for exactly the same
     // reason: it is an invalidation signal with an empty payload, so a follower that
     // reconnects without it keeps serving the .spb it cached last session even if the
     // primary changed translation while it was away.
-    send(Frame.Text(json.encodeToString(WebSocketMessage.serializer(),
-        WebSocketMessage(Constants.WS_EVENT_SECONDARY_BIBLE_UPDATED, payload = ""),)))
-    send(Frame.Text(json.encodeToString(WebSocketMessage.serializer(),
+    send(
+        Frame.Text(
+            json.encodeToString(
+                WebSocketMessage.serializer(),
+        WebSocketMessage(Constants.WS_EVENT_SECONDARY_BIBLE_UPDATED, payload = ""),
+            ),
+        ),
+    )
+    send(
+        Frame.Text(
+            json.encodeToString(
+                WebSocketMessage.serializer(),
         WebSocketMessage(
             type = Constants.WS_EVENT_PRESENTATION_SLIDE_CHANGED,
             payload =
                 """{"id":"${server._currentPresentationId}","index":${server._currentSlideIndex},"total":""" +
                     """${server._currentSlideTotalCount},"isPlaying":${server._presentationIsPlaying},"isLive":""" +
                         """${server._presentationIsLive}}""",
-        ),)))
+        ),
+            ),
+        ),
+    )
     server._liveState.value?.let { state ->
-        send(Frame.Text(json.encodeToString(WebSocketMessage.serializer(),
-            WebSocketMessage(Constants.WS_EVENT_LIVE_STATE_CHANGED,
-                json.encodeToString(LiveStateDto.serializer(), state),),)))
+        send(
+            Frame.Text(
+                json.encodeToString(
+                    WebSocketMessage.serializer(),
+            WebSocketMessage(
+                Constants.WS_EVENT_LIVE_STATE_CHANGED,
+                json.encodeToString(LiveStateDto.serializer(), state),
+            ),
+                    ),
+            ),
+        )
     }
 }
 

@@ -55,7 +55,10 @@ class CanvasTabScreenshotTest {
         // Every state starts from a scene: with none the tab has nothing to draw into and no source
         // panel at all, and a shot of that is the one state `no_scene` already covers.
         canvasTab(
-            seed = { addScene("Sunday Morning"); seed() },
+            seed = {
+                addScene("Sunday Morning")
+            seed()
+            },
             settings = settings,
             width = width,
             themeMode = mode,
@@ -70,7 +73,10 @@ class CanvasTabScreenshotTest {
     private fun selected(name: String, source: SceneSource) = shoot(
         name,
         seed = { addSource(source) },
-        drive = { vm -> vm.selectSource(source.id); waitForIdle() },
+        drive = { vm ->
+            vm.selectSource(source.id)
+        waitForIdle()
+        },
     )
 
     // ── The scene and source lists ──────────────────────────────────────────────────────────────
@@ -133,7 +139,10 @@ class CanvasTabScreenshotTest {
     fun `the canvas size menu, with Landscape and portrait on`() = shoot(
         "canvas_size_menu_dual",
         rootIndex = 1,
-        seed = { stack(); dual() },
+        seed = {
+            stack()
+        dual()
+        },
     ) { _ ->
         onNodeWithTag(CANVAS_SIZE_BUTTON_TAG).performClick()
         waitForIdle()
@@ -180,7 +189,10 @@ class CanvasTabScreenshotTest {
     fun `turning the second layout off asks first`() = shoot(
         "dual_layout_off_confirm",
         rootIndex = 1,
-        seed = { stack(); dual() },
+        seed = {
+            stack()
+        dual()
+        },
     ) { _ ->
         onNodeWithTag(CANVAS_SIZE_BUTTON_TAG).performClick()
         waitForIdle()

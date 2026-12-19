@@ -56,7 +56,10 @@ class OrderSelectorRenameTest {
                             hint = "Names this language everywhere",
                             onRename = { key, name -> renames.calls += key to name },
                             addLabel = "Add a language",
-                            onAdd = { renames.adds += 1; Unit }.takeIf { canAdd },
+                            onAdd = {
+                                renames.adds += 1
+                            Unit
+                            }.takeIf { canAdd },
                         ),
                     )
                 }

@@ -47,9 +47,15 @@ class KeynoteDrawableParsingTest {
     private fun document(showId: Long) = ProtoWriter().apply { bytesField(2, reference(showId)) }.toByteArray()
 
     private fun show(nodeIds: List<Long>): ByteArray {
-        val size = ProtoWriter().apply { floatField(1, 1920f); floatField(2, 1080f) }.toByteArray()
+        val size = ProtoWriter().apply {
+            floatField(1, 1920f)
+        floatField(2, 1080f)
+        }.toByteArray()
         val tree = ProtoWriter().apply { nodeIds.forEach { bytesField(2, reference(it)) } }.toByteArray()
-        return ProtoWriter().apply { bytesField(3, tree); bytesField(4, size) }.toByteArray()
+        return ProtoWriter().apply {
+            bytesField(3, tree)
+        bytesField(4, size)
+        }.toByteArray()
     }
 
     private fun slideNode(slideId: Long) = ProtoWriter().apply { bytesField(2, reference(slideId)) }.toByteArray()
@@ -60,9 +66,18 @@ class KeynoteDrawableParsingTest {
     }.toByteArray()
 
     private fun geometry(x: Float = 0f, y: Float = 0f, w: Float = 100f, h: Float = 50f): ByteArray {
-        val point = ProtoWriter().apply { floatField(1, x); floatField(2, y) }.toByteArray()
-        val size = ProtoWriter().apply { floatField(1, w); floatField(2, h) }.toByteArray()
-        return ProtoWriter().apply { bytesField(1, point); bytesField(2, size) }.toByteArray()
+        val point = ProtoWriter().apply {
+            floatField(1, x)
+        floatField(2, y)
+        }.toByteArray()
+        val size = ProtoWriter().apply {
+            floatField(1, w)
+        floatField(2, h)
+        }.toByteArray()
+        return ProtoWriter().apply {
+            bytesField(1, point)
+        bytesField(2, size)
+        }.toByteArray()
     }
 
     /** TSP.Color in the rgb model, components 0..1. */

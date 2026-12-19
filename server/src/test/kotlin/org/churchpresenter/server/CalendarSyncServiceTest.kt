@@ -82,7 +82,10 @@ class CalendarSyncServiceTest {
                     """{"rev":$rev,"records":[],"tombstones":[],"devices":$devicesJson,""" +
                         """"lastDesktopInstall":"$otherInstall"}""",
                 )
-                path == "state" -> { rev += 1; RelayReply(200, """{"rev":$rev}""") }
+                path == "state" -> {
+                    rev += 1
+                RelayReply(200, """{"rev":$rev}""")
+                }
                 path.startsWith("devices/") && method == "PUT" -> {
                     enrolled[path.removePrefix("devices/")] = body.orEmpty()
                     RelayReply(200, "{}")
@@ -109,7 +112,10 @@ class CalendarSyncServiceTest {
         folder = folder,
         songFolder = songFolder,
         settings = { settings },
-        saveSettings = { settings = it; saved += it },
+        saveSettings = {
+            settings = it
+        saved += it
+        },
         transport = relay,
         typicalSeconds = { 270 },
         endpoints = RelayEndpoints("https://relay.example", CLIENT_KEY_URL),

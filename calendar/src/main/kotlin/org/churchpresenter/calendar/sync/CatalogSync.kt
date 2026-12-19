@@ -24,7 +24,11 @@ data class CatalogSyncState(val instanceId: String = "", val pushed: Map<String,
 
 /** `catalog-sync.json` beside `calendar.json`: the memory that keeps an unchanged library costing nothing. */
 class CatalogSyncStore(private val folder: File) {
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true; prettyPrint = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+    encodeDefaults = true
+    prettyPrint = true
+    }
     internal val file: File = File(folder, CATALOG_SYNC_FILE)
 
     fun load(): CatalogSyncState {
@@ -63,7 +67,10 @@ class CatalogSync(
     private val today: () -> LocalDate = LocalDate::now,
     private val now: () -> Instant = Instant::now,
 ) {
-    private val json = Json { encodeDefaults = true; explicitNulls = false }
+    private val json = Json {
+        encodeDefaults = true
+    explicitNulls = false
+    }
 
     /** One pass; how many parts were written or deleted. Nothing happens while the library has not loaded. */
     fun push(token: String): Int {

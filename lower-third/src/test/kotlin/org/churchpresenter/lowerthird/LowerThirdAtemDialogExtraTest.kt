@@ -113,7 +113,10 @@ class LowerThirdAtemDialogExtraTest {
         val answer = CompletableDeferred<Unit>()
         lowerThirdTab(
             atemReachable = true,
-            queryAtemState = { _, _ -> answer.await(); state(fps = 25.0) },
+            queryAtemState = { _, _ ->
+                answer.await()
+            state(fps = 25.0)
+            },
             settings = { s -> s.copy(atemSettings = s.atemSettings.copy(detectedClipMaxFrames = listOf(600))) },
         ) { _ ->
             openAtemDialog()
@@ -132,7 +135,10 @@ class LowerThirdAtemDialogExtraTest {
         val queried = mutableListOf<String>()
         lowerThirdTab(
             atemReachable = true,
-            queryAtemState = { host, _ -> queried += host; state() },
+            queryAtemState = { host, _ ->
+                queried += host
+            state()
+            },
         ) { _ ->
             openAtemDialog()
             onAllNodes(isSelectable())[1].performClick()

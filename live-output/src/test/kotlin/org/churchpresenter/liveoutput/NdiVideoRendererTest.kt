@@ -308,12 +308,18 @@ class NdiVideoRendererTest {
         val (r, sender) = renderer(lib, receivers = 0, onReceiverSeen = { seen++ })
         sender.open()
         var now = 0L
-        repeat(POLLS_OVER_SEVERAL_SECONDS) { r.refreshReceivers(nowMs = now); now += NdiVideoRenderer.RECEIVER_POLL_MS }
+        repeat(POLLS_OVER_SEVERAL_SECONDS) {
+            r.refreshReceivers(nowMs = now)
+        now += NdiVideoRenderer.RECEIVER_POLL_MS
+        }
         assertEquals(0, seen)
 
         // The OBS operator opens the source ten minutes in, which is the normal case.
         lib.connections = 1
-        repeat(POLLS_OVER_SEVERAL_SECONDS) { r.refreshReceivers(nowMs = now); now += NdiVideoRenderer.RECEIVER_POLL_MS }
+        repeat(POLLS_OVER_SEVERAL_SECONDS) {
+            r.refreshReceivers(nowMs = now)
+        now += NdiVideoRenderer.RECEIVER_POLL_MS
+        }
 
         assertEquals(1, seen)
     }

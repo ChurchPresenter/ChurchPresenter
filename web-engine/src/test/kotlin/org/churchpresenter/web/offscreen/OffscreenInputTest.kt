@@ -22,8 +22,10 @@ class OffscreenInputTest {
     private val source = Canvas()
 
     private fun key(id: Int, code: Int, char: Char, mods: Int = 0, location: Int = KeyEvent.KEY_LOCATION_STANDARD) =
-        KeyEvent(source, id, 0, mods, if (id == KeyEvent.KEY_TYPED) KeyEvent.VK_UNDEFINED else code, char,
-            if (id == KeyEvent.KEY_TYPED) KeyEvent.KEY_LOCATION_UNKNOWN else location,)
+        KeyEvent(
+            source, id, 0, mods, if (id == KeyEvent.KEY_TYPED) KeyEvent.VK_UNDEFINED else code, char,
+            if (id == KeyEvent.KEY_TYPED) KeyEvent.KEY_LOCATION_UNKNOWN else location,
+        )
 
     @Test
     fun `on Linux a key with no character goes with its keysym, not Delete's`() {

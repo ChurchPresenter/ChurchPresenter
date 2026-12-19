@@ -98,12 +98,18 @@ internal fun DamagedRowCard(state: BibleEditorState, row: ChapterRow.Damaged) {
                 color = colors.ink,
             )
             if (present != null) {
-                Column(Modifier.fillMaxWidth().clip(DefaultAppShapes.m).background(colors.well)
-                    .padding(horizontal = 10.dp, vertical = 8.dp)) {
-                    Caption(stringResource(Res.string.bible_editor_damaged_existing, target),
-                        Modifier.padding(bottom = 3.dp), fontSize = type.micro.fontSize,)
-                    Text(present, fontFamily = ScriptureFamily, fontSize = type.label.fontSize, lineHeight = 19.sp,
-                        color = colors.dim,)
+                Column(
+                    Modifier.fillMaxWidth().clip(DefaultAppShapes.m).background(colors.well)
+                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                ) {
+                    Caption(
+                        stringResource(Res.string.bible_editor_damaged_existing, target),
+                        Modifier.padding(bottom = 3.dp), fontSize = type.micro.fontSize,
+                    )
+                    Text(
+                        present, fontFamily = ScriptureFamily, fontSize = type.label.fontSize, lineHeight = 19.sp,
+                        color = colors.dim,
+                    )
                 }
             }
             Row(Modifier.heightIn(min = 34.dp), verticalAlignment = Alignment.CenterVertically) {

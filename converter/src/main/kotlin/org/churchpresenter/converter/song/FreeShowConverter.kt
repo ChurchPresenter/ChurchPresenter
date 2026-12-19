@@ -29,7 +29,10 @@ data class FreeShowSong(
  */
 object FreeShowConverter {
 
-    private val json = Json { isLenient = true; ignoreUnknownKeys = true }
+    private val json = Json {
+        isLenient = true
+    ignoreUnknownKeys = true
+    }
 
     fun parse(file: File): FreeShowSong {
         val show = showObject(json.parseToJsonElement(file.readText(Charsets.UTF_8)))

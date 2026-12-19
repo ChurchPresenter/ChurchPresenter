@@ -178,8 +178,14 @@ private fun OrderChips(
                     .pointerHoverIcon(PointerIcon.Hand)
                     .pointerInput(effective, index) {
                         detectDragGestures(
-                            onDragStart = { dragged = index; dragOffset = 0f },
-                            onDrag = { change, amount -> change.consume(); dragOffset += amount.y },
+                            onDragStart = {
+                                dragged = index
+                            dragOffset = 0f
+                            },
+                            onDrag = { change, amount ->
+                                change.consume()
+                            dragOffset += amount.y
+                            },
                             onDragEnd = {
                                 val target = (index + (dragOffset / slotPx).roundToInt())
                                     .coerceIn(0, effective.lastIndex)
@@ -191,7 +197,10 @@ private fun OrderChips(
                                     onOrderChange(next)
                                 }
                             },
-                            onDragCancel = { dragged = -1; dragOffset = 0f },
+                            onDragCancel = {
+                                dragged = -1
+                            dragOffset = 0f
+                            },
                         )
                     },
             )
@@ -269,7 +278,10 @@ private fun PresetsButton(state: EditSongState, sections: EditSongSections) {
                 val sequence = preset.keys.ifEmpty { sections.defaultOrder }
                 MenuItem(
                     label = presetName(preset.kind),
-                    onClick = { state.order = preset.keys; open = false },
+                    onClick = {
+                        state.order = preset.keys
+                    open = false
+                    },
                     supporting = sequenceOf(sections, sequence),
                     selected = selected,
                 )
@@ -315,7 +327,10 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
                 val count = effective.count { it == section.key }
                 MenuItem(
                     label = section.label.ifBlank { untitled },
-                    onClick = { onAdd(section.key); open = false },
+                    onClick = {
+                        onAdd(section.key)
+                    open = false
+                    },
                     supporting = section.lines.firstOrNull().orEmpty(),
                     leading = {
                         Text(

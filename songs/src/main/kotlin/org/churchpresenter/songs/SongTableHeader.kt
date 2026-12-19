@@ -168,9 +168,15 @@ private fun SongListScope.columnReorderDrag(colId: String): Modifier = Modifier.
             columns.draggingId = null
             columns.dragAccumX = 0f
         },
-        onDragCancel = { columns.draggingId = null; columns.dragAccumX = 0f },
+        onDragCancel = {
+            columns.draggingId = null
+        columns.dragAccumX = 0f
+        },
     ) { _, amount ->
-        if (columns.draggingId != colId) { columns.draggingId = colId; columns.dragAccumX = 0f }
+        if (columns.draggingId != colId) {
+            columns.draggingId = colId
+        columns.dragAccumX = 0f
+        }
         columns.dragAccumX += amount
     }
 }

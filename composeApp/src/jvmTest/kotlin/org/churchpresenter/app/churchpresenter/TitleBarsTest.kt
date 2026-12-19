@@ -73,7 +73,10 @@ class TitleBarsTest {
     @Test
     fun `windows gets dark mode, then the caption, border and text as COLORREFs`() {
         val set = mutableListOf<Pair<Int, Int>>()
-        setDwmTitleBar(dark) { attribute, value -> set += attribute to value; 0 }
+        setDwmTitleBar(dark) { attribute, value ->
+            set += attribute to value
+        0
+        }
 
         assertEquals(
             listOf(

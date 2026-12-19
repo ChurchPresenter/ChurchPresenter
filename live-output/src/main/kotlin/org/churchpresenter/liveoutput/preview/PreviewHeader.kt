@@ -221,13 +221,19 @@ private fun ProfileMenu(
                 name = stringResource(Res.string.output_profile_blank),
                 dot = unusedDot(),
                 selected = activeProfileId == BLANK_OUTPUT_PROFILE_ID,
-            ) { onDismiss(); onPick(BLANK_OUTPUT_PROFILE_ID) }
+            ) {
+                onDismiss()
+            onPick(BLANK_OUTPUT_PROFILE_ID)
+            }
             profiles.forEach { profile ->
                 ProfileMenuItem(
                     name = profile.name.ifBlank { profile.id },
                     dot = AppTheme.colors.success,
                     selected = profile.id == activeProfileId,
-                ) { onDismiss(); onPick(profile.id) }
+                ) {
+                    onDismiss()
+                onPick(profile.id)
+                }
             }
         }
     }

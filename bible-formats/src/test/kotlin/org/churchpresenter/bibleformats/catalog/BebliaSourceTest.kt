@@ -57,7 +57,8 @@ class BebliaSourceTest {
         <verse number="1">In the beginning God created the heaven and the earth.</verse>
         <verse number="2">And the earth was without form, and void.</verse>
         </chapter></book></testament>
-        </bible>""".trimIndent()
+        </bible>
+""".trimIndent()
 
     private fun httpServingBytes(body: ByteArray, status: HttpStatusCode = HttpStatusCode.OK) = HttpClient(
         MockEngine {

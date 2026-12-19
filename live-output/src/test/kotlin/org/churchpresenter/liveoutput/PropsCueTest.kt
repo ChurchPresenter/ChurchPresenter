@@ -121,7 +121,11 @@ class PropsCueTest {
         val file = Files.createTempFile("cp-prop", ".png")
         try {
             val red = BufferedImage(40, 40, BufferedImage.TYPE_INT_RGB).apply {
-                createGraphics().apply { color = java.awt.Color.RED; fillRect(0, 0, 40, 40); dispose() }
+                createGraphics().apply {
+                    color = java.awt.Color.RED
+                fillRect(0, 0, 40, 40)
+                dispose()
+                }
             }
             ImageIO.write(red, "png", file.toFile())
             val logo =

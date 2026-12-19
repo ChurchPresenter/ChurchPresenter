@@ -320,11 +320,15 @@ private fun AppRootState.MainWindow(
                     // Settings and the other windows Wick's tours reach carry the lamp too.
                     // Each window says where it is (LocalWickPlace), which picks what its lamp offers.
                     LocalWickCorner provides remember {
-                        { placed: Modifier -> WickLamp(placed, LocalWickPlace.current) }
+                        {
+                            placed: Modifier ->
+                                WickLamp(placed, LocalWickPlace.current)
+                            }
                     },
                     // A window in a module below the helper (the Bible catalogue) wraps itself in this.
                     LocalSpotlightHost provides remember {
-                        { modifier: Modifier, content: @Composable BoxScope.() -> Unit ->
+                        {
+                            modifier: Modifier, content: @Composable BoxScope.() -> Unit ->
                             GuideSpotlightHost(modifier) { content() }
                         }
                     },

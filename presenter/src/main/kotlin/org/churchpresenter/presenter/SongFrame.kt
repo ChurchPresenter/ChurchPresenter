@@ -125,11 +125,13 @@ internal class SongFrame(
         )
     }
     val titleTextStyleScaled = if (effectiveTitleShadow) {
-        titleTextStyle.copy(shadow = scaleElementShadow(
+        titleTextStyle.copy(
+            shadow = scaleElementShadow(
             if (isLowerThird) ss.titleLowerThirdShadowColor else ss.titleShadowColor,
             if (isLowerThird) ss.titleLowerThirdShadowSize else ss.titleShadowSize,
             if (isLowerThird) ss.titleLowerThirdShadowOpacity else ss.titleShadowOpacity,
-        ))
+        ),
+        )
     } else {
         titleTextStyle
     }
@@ -145,11 +147,13 @@ internal class SongFrame(
         songNumberTextStyle
     }
     val lyricsTextStyleScaled = if (effectiveLyricsShadow) {
-        lyricsTextStyle.copy(shadow = scaleElementShadow(
+        lyricsTextStyle.copy(
+            shadow = scaleElementShadow(
             if (isLowerThird) ss.lyricsLowerThirdShadowColor else ss.lyricsShadowColor,
             if (isLowerThird) ss.lyricsLowerThirdShadowSize else ss.lyricsShadowSize,
             if (isLowerThird) ss.lyricsLowerThirdShadowOpacity else ss.lyricsShadowOpacity,
-        ))
+        ),
+        )
     } else {
         lyricsTextStyle
     }

@@ -189,8 +189,10 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
                 modifier = Modifier.widthIn(max = STATUS_MAX_WIDTH),
             )
             SmallKey(onClick = actions.onConfirm, height = 28.dp, fill = elevationPalette().accent) {
-                Text(stringResource(Res.string.macros_run), fontSize = AppTheme.typography.captionSmall.fontSize,
-                    fontWeight = FontWeight.Bold,)
+                Text(
+                    stringResource(Res.string.macros_run), fontSize = AppTheme.typography.captionSmall.fontSize,
+                    fontWeight = FontWeight.Bold,
+                )
             }
             SmallKey(onClick = actions.onCancelAsk, height = 28.dp) {
                 Text(stringResource(Res.string.cancel), fontSize = AppTheme.typography.captionSmall.fontSize)
@@ -210,8 +212,10 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
                 modifier = Modifier.widthIn(max = STATUS_MAX_WIDTH),
             )
             SmallKey(onClick = actions.onContinue, height = 28.dp, fill = elevationPalette().accent) {
-                Text(stringResource(Res.string.macros_deck_continue),
-                    fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold,)
+                Text(
+                    stringResource(Res.string.macros_deck_continue),
+                    fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold,
+                )
             }
         }
         return
@@ -220,8 +224,10 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
     val runningMacro = running?.let { r -> state.macros.firstOrNull { it.id == r.macroId } }
     Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.widthIn(max = STATUS_MAX_WIDTH)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Box(Modifier.size(7.dp).clip(CircleShape)
-                .background(if (running != null) AppTheme.colors.success else AppTheme.colors.onSurfaceFaint))
+            Box(
+                Modifier.size(7.dp).clip(CircleShape)
+                .background(if (running != null) AppTheme.colors.success else AppTheme.colors.onSurfaceFaint),
+            )
             Text(
                 if (runningMacro != null) {
                     stringResource(Res.string.macros_deck_running, runningMacro.name)

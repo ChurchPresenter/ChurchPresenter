@@ -66,11 +66,13 @@ class EBibleSourceTest {
     private fun csv(vararg rows: String) = (listOf(header) + rows).joinToString("\n")
 
     private fun httpServing(body: String, status: HttpStatusCode = HttpStatusCode.OK) = HttpClient(
-        MockEngine { respond(
+        MockEngine {
+            respond(
             content = body,
             status = status,
             headers = headersOf(HttpHeaders.ContentType, "text/csv"),
-        ) },
+        )
+        },
     )
 
     private fun httpServingBytes(body: ByteArray, status: HttpStatusCode = HttpStatusCode.OK) = HttpClient(
@@ -535,12 +537,14 @@ class EBibleSourceTest {
         <book id="GEN"><c id="1"/><v id="1"/>In the beginning God created the heavens and the earth.<ve/>
         <v id="2"/>Now the earth was formless and void.<ve/></book>
         <book id="MAT"><c id="1"/><v id="1"/>This is the record of the genealogy of Jesus Christ.<ve/></book>
-        </usfx>""".trimIndent()
+        </usfx>
+""".trimIndent()
 
     private fun bookNames() = """<?xml version="1.0" encoding="utf-8"?><BookNames>
         <book code="GEN" abbr="Gen" short="Genesis" long="Genesis"/>
         <book code="MAT" abbr="Mat" short="Matthew" long="Matthew"/>
-        </BookNames>""".trimIndent()
+        </BookNames>
+""".trimIndent()
 
     private fun zipOf(vararg entries: Pair<String, String>): ByteArray {
         val out = ByteArrayOutputStream()

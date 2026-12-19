@@ -27,11 +27,14 @@ class BibleViewModelLabelTest {
     @BeforeTest
     fun loadBible() {
         dir = Files.createTempDirectory("cp-bible-label-test").toFile()
-        SpbFixture.spbFile(dir, name = "test.spb", content = SpbFixture.buildContent(
+        SpbFixture.spbFile(
+            dir, name = "test.spb",
+            content = SpbFixture.buildContent(
             title = "Label Bible",
             books = listOf(SpbFixture.Book(1, "Genesis", 1)),
             verses = (1..5).map { SpbFixture.Verse(1, 1, it, "Genesis one verse $it") },
-        ))
+        ),
+        )
         vm = BibleViewModel(
             AppSettings(bibleSettings = BibleSettings(storageDirectory = dir.absolutePath, primaryBible = "test.spb")),
         )

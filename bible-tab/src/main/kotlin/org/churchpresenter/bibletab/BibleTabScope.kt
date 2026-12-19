@@ -44,22 +44,26 @@ internal class BibleTabScope(
     val onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
     val onOpenBibleSettings: () -> Unit,
     val onFixDamagedVerses: ((path: String) -> Unit)? = null,
-    val onAddToSchedule: ((
+    val onAddToSchedule: (
+        (
         bookName: String,
         chapter: Int,
         verseNumber: Int,
         verseText: String,
         verseRange: String,
         bookId: Int,
-    ) -> Unit)?,
+    ) -> Unit
+    )?,
     val onVerseSelected: (List<SelectedVerse>) -> Unit,
-    val onInstanceLinkSendVerse: ((
+    val onInstanceLinkSendVerse: (
+        (
         bookName: String,
         chapter: Int,
         verseNumber: Int,
         verseText: String,
         verseRange: String,
-    ) -> Unit)?,
+    ) -> Unit
+    )?,
     val onInstanceLinkSendBibleHold: ((hold: Boolean) -> Unit)?,
     val onPresenting: (Presenting) -> Unit,
     val bibleOutput: BibleOutput?,
@@ -228,7 +232,8 @@ internal class BibleTabScope(
         }
         if (primaryVerse != null) {
             val (verseStart, verseEnd) = verseSpan(primaryVerse.verseRange, primaryVerse.verseNumber)
-            viewModel.logLiveReference(LiveReference(
+            viewModel.logLiveReference(
+                LiveReference(
                 displayBookIndex = viewModel.selectedBookIndex.value,
                 chapter = primaryVerse.chapter,
                 verseStart = verseStart,
@@ -236,7 +241,8 @@ internal class BibleTabScope(
                 source = source,
                 autoFollow = viewModel.autoFollowEnabled.value,
                 matchType = matchType,
-            ))
+            ),
+            )
 
             viewModel.logGoLiveCorrection(viewModel.selectedBookIndex.value, primaryVerse.chapter, verseStart)
 
@@ -253,10 +259,12 @@ internal class BibleTabScope(
         if (viewModel.multiVerseEnabled.value) {
             viewModel.clearMultiVerseSelection()
         }
-        bibleOutput?.let { if (it.bibleHold.value) {
+        bibleOutput?.let {
+            if (it.bibleHold.value) {
             it.setBibleHold(false)
             onInstanceLinkSendBibleHold?.invoke(false)
-        } }
+        }
+        }
         ui.heldForSearch = false
         onPresenting(Presenting.BIBLE)
     }

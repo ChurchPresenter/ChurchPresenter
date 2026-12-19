@@ -171,7 +171,10 @@ class WebTabScreenshotTest {
             url = URL,
             title = "Church Notices",
         ),
-    ) { presenter -> presenter.setWebSnapshot(pageSnapshot()); waitForIdle() }
+    ) { presenter ->
+        presenter.setWebSnapshot(pageSnapshot())
+    waitForIdle()
+    }
 
     // ── The engine failing to start ─────────────────────────────────────────────────────────────
 

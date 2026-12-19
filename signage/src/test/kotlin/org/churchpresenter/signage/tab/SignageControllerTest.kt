@@ -68,7 +68,10 @@ class SignageControllerTest {
         val order = mutableListOf<ServerMessage>()
         val wiped = async(start = CoroutineStart.UNDISPATCHED) {
             withTimeout(SignageWorld.WAIT_MS) {
-                hub.links.messagesFor("player-1").first { order += it; it == ServerMessage.Wipe }
+                hub.links.messagesFor("player-1").first {
+                    order += it
+                it == ServerMessage.Wipe
+                }
             }
         }
         controller.wipe("player-1")

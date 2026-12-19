@@ -34,11 +34,13 @@ class DictionaryViewModelTest {
         every { anyConstructed<InterlinearRepository>().getVersesForEntry(any()) } returns emptyList()
         every { anyConstructed<InterlinearRepository>().getBooksWithGreekData() } returns emptyList()
         every { anyConstructed<InterlinearRepository>().getBooksWithHebrewData() } returns emptyList()
-        every { anyConstructed<InterlinearRepository>().getStrongsForBookChapter(
+        every {
+            anyConstructed<InterlinearRepository>().getStrongsForBookChapter(
             any(),
             any(),
             any(),
-        ) } returns emptySet()
+        )
+        } returns emptySet()
     }
 
     @AfterTest
@@ -137,7 +139,10 @@ class DictionaryViewModelTest {
         listOf("G1", "G2", "G3", "G4").forEach { d.onEntrySelected(entry(it)) }
 
         var steps = 0
-        while (d.canGoBack) { d.goBack(); steps++ }
+        while (d.canGoBack) {
+            d.goBack()
+        steps++
+        }
         assertEquals(3, steps, "4 entries means 3 steps back")
         assertTrue(d.canGoForward)
     }

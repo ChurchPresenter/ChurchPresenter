@@ -117,7 +117,8 @@ object FileKitFileChooser : FileChooser() {
             openWith(path, filters, selectDirectory, multiple) { mode, type, directory ->
                 withOwnerRetry(title) { settings ->
                     when (mode) {
-                        PickerMode.DIRECTORY -> FileKit
+                        PickerMode.DIRECTORY ->
+                            FileKit
                             .openDirectoryPicker(directory = directory, dialogSettings = settings)
                             ?.file?.let { listOf(it) }
                         PickerMode.MULTIPLE_FILES -> FileKit.openFilePicker(

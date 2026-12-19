@@ -25,7 +25,8 @@ internal enum class BibleSttStatus {
  * (engine failed, no bible, engine reachable but its STT socket down) outranks the app's own
  * "listening", which outranks the reconnect/connect/idle states.
  */
-internal fun bibleSttStatus(signals: BibleSttSignals): BibleSttStatus = with(signals) { when {
+internal fun bibleSttStatus(signals: BibleSttSignals): BibleSttStatus = with(signals) {
+    when {
     engineStartFailed -> BibleSttStatus.ENGINE_UNAVAILABLE
     noBibleSelected -> BibleSttStatus.NO_BIBLE
     sttConnected && !engineConnected -> BibleSttStatus.ENGINE_CONNECTING
@@ -36,7 +37,8 @@ internal fun bibleSttStatus(signals: BibleSttSignals): BibleSttStatus = with(sig
     sttConnectError -> BibleSttStatus.UNREACHABLE
     sttConnecting -> BibleSttStatus.CONNECTING
     else -> BibleSttStatus.NOT_CONNECTED
-} }
+}
+}
 
 /** What [bibleSttStatus] reads: the engine's, the speech feed's and the selection's state. */
 internal data class BibleSttSignals(

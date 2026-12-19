@@ -220,7 +220,10 @@ class SlideLoaderTest {
         File(cacheDir, "slide_0000.jpg").writeBytes(byteArrayOf(1))
         val fetched = mutableListOf<Int>()
         run(onMain) {
-            p.loader.downloadSlides(cacheDir, 2) { index -> fetched += index; byteArrayOf(2) }
+            p.loader.downloadSlides(cacheDir, 2) { index ->
+                fetched += index
+            byteArrayOf(2)
+            }
         }
         assertEquals(listOf(1), fetched)
         assertEquals(2, p.state.slideFiles.size)
@@ -246,7 +249,10 @@ class SlideLoaderTest {
         val cacheDir = File(dir, "remote-blocked-${seq++}").apply { mkdirs() }
         run(onMain) {
             p.loader.downloadSlides(cacheDir, 1) {
-                File(cacheDir, "slide_0000.jpg/inside").apply { parentFile.mkdirs(); writeText("x") }
+                File(cacheDir, "slide_0000.jpg/inside").apply {
+                    parentFile.mkdirs()
+                writeText("x")
+                }
                 byteArrayOf(3)
             }
         }

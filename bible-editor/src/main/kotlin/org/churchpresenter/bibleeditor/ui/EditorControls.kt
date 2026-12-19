@@ -180,8 +180,10 @@ internal fun EditorIconButton(
         contentAlignment = Alignment.Center,
     ) {
         val ink = if (hovered) colors.ink else tint
-        Icon(painter, contentDescription = null, tint = if (enabled) ink else ink.copy(alpha = DISABLED_ALPHA),
-            modifier = Modifier.size(iconSize),)
+        Icon(
+            painter, contentDescription = null, tint = if (enabled) ink else ink.copy(alpha = DISABLED_ALPHA),
+            modifier = Modifier.size(iconSize),
+        )
     }
 }
 
@@ -196,8 +198,10 @@ internal fun Pill(text: String, background: Color, ink: Color, modifier: Modifie
             .padding(horizontal = 7.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text.uppercase(), color = ink, fontSize = AppTheme.typography.overline.fontSize,
-            fontWeight = FontWeight.ExtraBold, letterSpacing = 0.7.sp,)
+        Text(
+            text.uppercase(), color = ink, fontSize = AppTheme.typography.overline.fontSize,
+            fontWeight = FontWeight.ExtraBold, letterSpacing = 0.7.sp,
+        )
     }
 }
 

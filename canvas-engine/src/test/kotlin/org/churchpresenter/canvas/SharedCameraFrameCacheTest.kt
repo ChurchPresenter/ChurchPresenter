@@ -85,12 +85,18 @@ class SharedCameraFrameCacheTest {
 
     @Test
     fun `the device name is passed through in the form each backend expects`() {
-        assertTrue(buildFfmpegCommand(camera(devicePath = "dshow://Logitech Cam"))!!
-            .contains("video=Logitech Cam"))
-        assertTrue(buildFfmpegCommand(camera(devicePath = "v4l2:///dev/video2"))!!
-            .contains("/dev/video2"))
-        assertTrue(buildFfmpegCommand(camera(devicePath = "avfoundation://1"))!!
-            .contains("1:none"))
+        assertTrue(
+            buildFfmpegCommand(camera(devicePath = "dshow://Logitech Cam"))!!
+            .contains("video=Logitech Cam"),
+        )
+        assertTrue(
+            buildFfmpegCommand(camera(devicePath = "v4l2:///dev/video2"))!!
+            .contains("/dev/video2"),
+        )
+        assertTrue(
+            buildFfmpegCommand(camera(devicePath = "avfoundation://1"))!!
+            .contains("1:none"),
+        )
     }
 
     @Test

@@ -82,7 +82,10 @@ internal class PictureLibrary {
         File(System.getProperty("user.home"), ".churchpresenter/device_uploads").deleteRecursively()
         files.keys
             .filter { it == DEVICE_UPLOADS_FOLDER_ID || it.startsWith("${DEVICE_UPLOADS_FOLDER_ID}_") }
-            .forEach { id -> files.remove(id); catalogs.remove(id) }
+            .forEach { id ->
+                files.remove(id)
+            catalogs.remove(id)
+            }
     }
 
     /** Which registered folder (if any) holds [path], as folderId to index. */

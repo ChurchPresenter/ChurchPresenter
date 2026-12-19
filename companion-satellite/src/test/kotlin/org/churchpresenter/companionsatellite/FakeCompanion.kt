@@ -136,7 +136,10 @@ internal class FakeCompanion(
     private fun send(line: String) {
         val sock = out.get() ?: return
         runCatching {
-            sock.getOutputStream().apply { write((line + "\n").toByteArray(Charsets.UTF_8)); flush() }
+            sock.getOutputStream().apply {
+                write((line + "\n").toByteArray(Charsets.UTF_8))
+            flush()
+            }
         }.onFailure { if (it !is IOException) throw it }
     }
 

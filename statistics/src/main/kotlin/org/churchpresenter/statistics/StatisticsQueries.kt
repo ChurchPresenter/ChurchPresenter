@@ -80,11 +80,13 @@ fun StatisticsManager.getActivityByPeriod(fromMs: Long, toMs: Long): List<Activi
             while (!cur.isAfter(end)) {
                 val mStart = cur.atStartOfDay(zone).toInstant().toEpochMilli()
                 val mEnd = cur.plusMonths(1).atStartOfDay(zone).toInstant().toEpochMilli()
-                points.add(ActivityPoint(
+                points.add(
+                    ActivityPoint(
                     label = cur.format(labelFmt),
                     songCount = songEvents.count { it.timestamp in mStart until mEnd },
                     verseCount = verseEvents.count { it.timestamp in mStart until mEnd },
-                ))
+                ),
+                )
                 cur = cur.plusMonths(1)
             }
             points
@@ -176,7 +178,10 @@ fun StatisticsManager.exportFilteredXls(file: File, fromMs: Long, toMs: Long): B
     val sHeader = songsSheet.createRow(rowIndex++)
     listOf("Rank", "Title", "Author", "Songbook", "Song #", "CCLI #", "Times Used", "First Used", "Last Used")
         .forEachIndexed { col, label ->
-            sHeader.createCell(col).also { it.setCellValue(label); it.cellStyle = headerStyle }
+            sHeader.createCell(col).also {
+                it.setCellValue(label)
+            it.cellStyle = headerStyle
+            }
         }
     getAllSongsInRange(fromMs, toMs).forEachIndexed { rank, song ->
         val row = songsSheet.createRow(rowIndex++)
@@ -193,7 +198,10 @@ fun StatisticsManager.exportFilteredXls(file: File, fromMs: Long, toMs: Long): B
     val vHeader = versesSheet.createRow(rowIndex++)
     listOf("Rank", "Bible", "Book", "Chapter", "Verse", "Times Used", "First Used", "Last Used")
         .forEachIndexed { col, label ->
-            vHeader.createCell(col).also { it.setCellValue(label); it.cellStyle = headerStyle }
+            vHeader.createCell(col).also {
+                it.setCellValue(label)
+            it.cellStyle = headerStyle
+            }
         }
     getAllVersesInRange(fromMs, toMs).forEachIndexed { rank, verse ->
         val row = versesSheet.createRow(rowIndex++)
@@ -210,7 +218,10 @@ fun StatisticsManager.exportFilteredXls(file: File, fromMs: Long, toMs: Long): B
     val aHeader = actSheet.createRow(rowIndex++)
     listOf("Period", "Song Presentations", "Bible Verse Presentations", "Total")
         .forEachIndexed { col, label ->
-            aHeader.createCell(col).also { it.setCellValue(label); it.cellStyle = headerStyle }
+            aHeader.createCell(col).also {
+                it.setCellValue(label)
+            it.cellStyle = headerStyle
+            }
         }
     getActivityByPeriod(fromMs, toMs).forEach { pt ->
         val row = actSheet.createRow(rowIndex++)

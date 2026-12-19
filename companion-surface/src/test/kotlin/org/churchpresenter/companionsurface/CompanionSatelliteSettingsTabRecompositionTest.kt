@@ -48,7 +48,10 @@ class CompanionSatelliteSettingsTabRecompositionTest {
                 )
             }
         }
-        block({ next -> state = next; waitForIdle() }, { state })
+        block({ next ->
+            state = next
+        waitForIdle()
+        }, { state })
     }
 
     @Test

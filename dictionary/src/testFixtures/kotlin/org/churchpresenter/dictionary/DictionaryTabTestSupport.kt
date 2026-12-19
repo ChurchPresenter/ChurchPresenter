@@ -147,9 +147,11 @@ fun dictionaryTab(
                                 val before = reports.settings.lastOrNull() ?: appSettings ?: AppSettings()
                                 reports.settings += change(before)
                             },
-                            onAddToSchedule = if (withOnAddToSchedule) { { number, word, transliteration, definition ->
+                            onAddToSchedule = if (withOnAddToSchedule) {
+                                { number, word, transliteration, definition ->
                                 reports.scheduled += listOf(number, word, transliteration, definition)
-                            } } else {
+                            }
+                            } else {
                                 null
                             },
                             onGoLive = if (withOnGoLive) { { reports.live += it } } else null,

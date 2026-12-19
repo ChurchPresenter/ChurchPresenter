@@ -283,7 +283,10 @@ class WindowsWindowCaptureTest {
     private fun stubGetWindowRect(user32: User32, left: Int, top: Int, right: Int, bottom: Int) {
         every { user32.GetWindowRect(any(), any()) } answers {
             secondArg<WinDef.RECT>().apply {
-                this.left = left; this.top = top; this.right = right; this.bottom = bottom
+                this.left = left
+                this.top = top
+                this.right = right
+                this.bottom = bottom
             }
             true
         }

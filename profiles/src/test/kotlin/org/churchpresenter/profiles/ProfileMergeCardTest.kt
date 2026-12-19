@@ -70,14 +70,16 @@ class ProfileMergeCardTest {
         var profile by mutableStateOf(initial)
         setContent {
             // In a scrolling column, as the settings dialog holds it: rows are found by scrolling to them.
-            Column(Modifier.verticalScroll(rememberScrollState())) { ProfileMergeCard(
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                ProfileMergeCard(
                 profile = profile,
                 proj = proj(profile),
                 tiles = tiles,
                 onMergeChange = { profile = profile.copy(merge = it) },
                 onMac = onMac,
                 deckLinkSize = { null },
-            ) }
+            )
+            }
         }
         waitForIdle()
         body { profile }
@@ -105,8 +107,10 @@ class ProfileMergeCardTest {
 
     @Test
     fun `once merged, the candidates are of the merge's own kind`() {
-        val tiles = ndiTiles + listOf(tile(OutputKind.SCREEN, 0, "A"), tile(OutputKind.SCREEN, 1, "B"),
-            tile(OutputKind.SCREEN, 2, "C"),)
+        val tiles = ndiTiles + listOf(
+            tile(OutputKind.SCREEN, 0, "A"), tile(OutputKind.SCREEN, 1, "B"),
+            tile(OutputKind.SCREEN, 2, "C"),
+        )
         val merged = wall.copy(merge = OutputMerge(listOf(MergeTile("ndi:0"), MergeTile("ndi:1"))))
         val proj = ProjectionSettings(
             screenAssignments = listOf(display(0), display(1920), display(3840)),
@@ -206,8 +210,12 @@ class ProfileMergeCardTest {
     fun `an output of another kind is listed as not in the merge`() =
         card(
             sideBySide,
-            proj = { ProjectionSettings(screenAssignments = listOf(display(0)), ndiOutputs = listOf(ndi(), ndi()),
-                outputProfiles = listOf(it),) },
+            proj = {
+                ProjectionSettings(
+                    screenAssignments = listOf(display(0)), ndiOutputs = listOf(ndi(), ndi()),
+                outputProfiles = listOf(it),
+                )
+            },
             tiles = ndiTiles + tile(OutputKind.SCREEN, 0, "Lobby TV"),
         ) {
             onNodeWithText("Not in the merge: a different kind of output").assertExists()

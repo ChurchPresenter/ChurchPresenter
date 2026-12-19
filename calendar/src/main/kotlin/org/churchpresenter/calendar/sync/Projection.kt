@@ -64,7 +64,10 @@ object Projection {
         return parts
     }
 
-    private val catalogJson = Json { encodeDefaults = true; explicitNulls = false }
+    private val catalogJson = Json {
+        encodeDefaults = true
+    explicitNulls = false
+    }
 
     /** `catalog:<songbook>` for the first part, `catalog:<songbook>:<part>` after. */
     fun catalogRecordId(songbook: String, part: Int): String =

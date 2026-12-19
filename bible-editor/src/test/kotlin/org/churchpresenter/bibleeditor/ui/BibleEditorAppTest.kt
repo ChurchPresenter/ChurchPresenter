@@ -42,8 +42,10 @@ class BibleEditorAppTest {
             runDesktopComposeUiTest(width = WINDOW_WIDTH, height = WINDOW_HEIGHT) {
                 setContent {
                     ChurchPresenterTheme(themeMode = ThemeMode.LIGHT) {
-                        BibleEditorApp(empty, File(empty, "data"), onClose = {}, io = Dispatchers.Unconfined,
-                            tickClock = false,)
+                        BibleEditorApp(
+                            empty, File(empty, "data"), onClose = {}, io = Dispatchers.Unconfined,
+                            tickClock = false,
+                        )
                     }
                 }
                 awaitText("No Bible files found in ${empty.path}")
@@ -62,8 +64,13 @@ class BibleEditorAppTest {
                 mainClock.autoAdvance = false
                 setContent {
                     ChurchPresenterTheme(themeMode = ThemeMode.LIGHT) {
-                        BibleEditorApp(empty, File(empty, "data"), onClose = {}, io = Dispatchers.Unconfined,
-                            clock = { reads++; 0L },)
+                        BibleEditorApp(
+                            empty, File(empty, "data"), onClose = {}, io = Dispatchers.Unconfined,
+                            clock = {
+                                reads++
+                            0L
+                            },
+                        )
                     }
                 }
                 mainClock.advanceTimeByFrame()

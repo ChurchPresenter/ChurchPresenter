@@ -118,10 +118,22 @@ fun ValueDialog(
                 .onPreviewKeyEvent { event ->
                     if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                     when (event.key) {
-                        Key.Enter, Key.NumPadEnter -> { confirm(); true }
-                        Key.Escape -> { onDismiss(); true }
-                        Key.DirectionUp -> { step(spec.step); true }
-                        Key.DirectionDown -> { step(-spec.step); true }
+                        Key.Enter, Key.NumPadEnter -> {
+                            confirm()
+                        true
+                        }
+                        Key.Escape -> {
+                            onDismiss()
+                        true
+                        }
+                        Key.DirectionUp -> {
+                            step(spec.step)
+                        true
+                        }
+                        Key.DirectionDown -> {
+                            step(-spec.step)
+                        true
+                        }
                         else -> false
                     }
                 }

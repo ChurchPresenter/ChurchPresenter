@@ -146,10 +146,12 @@ class ScheduleViewModelFollowingTest {
     @Test
     fun `in-place edits while following are refused`() {
         val vm = newViewModel()
-        vm.followRemoteSchedule(listOf(
+        vm.followRemoteSchedule(
+            listOf(
             ScheduleItem.LabelItem("l1", "Offering", "#FFF", "#000"),
             ScheduleItem.WebsiteItem("w1", "https://example.org", "https://example.org"),
-        ))
+        ),
+        )
 
         vm.updateLabel("l1", "Communion", "#000000", "#FFEB3B")
         vm.updateWebsiteTitle("https://example.org", "Example Domain")

@@ -284,14 +284,16 @@ private fun RemoteBibleEffects(
                 // Capture the full span the client asked for: parse req.verseRange ("1-3", "2,4,5")
                 // and take its max as the end, rather than hardcoding null (which dropped the range).
                 val verseEnd = parseVerseRangeEnd(req.verseRange, req.verseNumber)
-                bibleViewModel.logLiveReference(LiveReference(
+                bibleViewModel.logLiveReference(
+                    LiveReference(
                     displayBookIndex = bookIndex,
                     chapter = req.chapter,
                     verseStart = req.verseNumber,
                     verseEnd = verseEnd,
                     source = "remote",
                     autoFollow = bibleViewModel.autoFollowEnabled.value,
-                ))
+                ),
+                )
             }
         }
     }

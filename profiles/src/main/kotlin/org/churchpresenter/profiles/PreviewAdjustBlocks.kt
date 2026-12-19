@@ -81,7 +81,10 @@ internal fun BlockOutlines(targets: BlockTargets, frames: List<AdjustFrame?>, sc
                     },
                     onDrag = { total ->
                         val move = shift ?: return@adjustDrag
-                        val start = from ?: move.value.also { from = it; base = total }
+                        val start = from ?: move.value.also {
+                            from = it
+                        base = total
+                        }
                         val x = (start.first + total.x - base.x).roundToInt()
                         move.onChange(x to (start.second + total.y - base.y).roundToInt())
                     },

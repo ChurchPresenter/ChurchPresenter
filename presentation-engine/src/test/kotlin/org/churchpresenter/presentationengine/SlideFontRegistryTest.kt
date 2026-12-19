@@ -101,8 +101,10 @@ class SlideFontRegistryTest {
         // The engine renders outside the app too (the converter, the companion server, tests),
         // where nothing calls initialize; an empty index used to send every request to SansSerif.
         assertTrue(SlideFontRegistry.resolveFamily("Georgia").isNotEmpty())
-        assertTrue(SlideFontRegistry.isFamilyAvailable(SlideFontRegistry.resolveFamily("Georgia")) ||
-            SlideFontRegistry.resolveFamily("Georgia") == Font.SANS_SERIF)
+        assertTrue(
+            SlideFontRegistry.isFamilyAvailable(SlideFontRegistry.resolveFamily("Georgia")) ||
+            SlideFontRegistry.resolveFamily("Georgia") == Font.SANS_SERIF,
+        )
     }
 
     @Test

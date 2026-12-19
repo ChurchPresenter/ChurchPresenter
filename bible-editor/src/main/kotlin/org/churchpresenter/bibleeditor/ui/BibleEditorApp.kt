@@ -139,8 +139,10 @@ private fun EditorFooter(state: BibleEditorState, now: Long, onClose: () -> Unit
         Spacer(Modifier.size(10.dp))
         Text(
             when {
-                unsaved > 0 -> countString(unsaved, Res.string.bible_editor_unsaved_one,
-                    Res.string.bible_editor_unsaved_other,)
+                unsaved > 0 -> countString(
+                    unsaved, Res.string.bible_editor_unsaved_one,
+                    Res.string.bible_editor_unsaved_other,
+                )
                 lastSaved != null -> stringResource(Res.string.bible_editor_all_saved, stamp(lastSaved.time, now))
                 else -> stringResource(Res.string.bible_editor_no_changes)
             },
@@ -158,8 +160,10 @@ private fun EditorFooter(state: BibleEditorState, now: Long, onClose: () -> Unit
         Spacer(Modifier.size(10.dp))
         EditorButton(
             if (unsaved > 0) {
-                countString(unsaved, Res.string.bible_editor_save_changes_one,
-                Res.string.bible_editor_save_changes_other,)
+                countString(
+                    unsaved, Res.string.bible_editor_save_changes_one,
+                Res.string.bible_editor_save_changes_other,
+                )
             } else {
                 stringResource(Res.string.bible_editor_saved)
             },

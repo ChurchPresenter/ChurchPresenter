@@ -246,7 +246,10 @@ class LottieOutputFramesTest {
         val blank = cacheFile().also { file ->
             // Rewrite both pixel runs as transparent.
             RandomAccessFile(file, "rw").use { raf ->
-                listOf(30L, 42L).forEach { raf.seek(it); raf.writeInt(0) }
+                listOf(30L, 42L).forEach {
+                    raf.seek(it)
+                raf.writeInt(0)
+                }
             }
         }
         val job = synchronized(pending) { pending.getValue(variant) }

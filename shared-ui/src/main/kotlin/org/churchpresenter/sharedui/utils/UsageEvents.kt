@@ -315,7 +315,10 @@ open class UsageEventStore(private val fileProvider: () -> File) {
     }
 }
 
-private val usageJson = Json { ignoreUnknownKeys = true; prettyPrint = false }
+private val usageJson = Json {
+    ignoreUnknownKeys = true
+prettyPrint = false
+}
 
 private fun loadUsageLog(file: File): UsageEventLog = try {
     if (file.exists()) {

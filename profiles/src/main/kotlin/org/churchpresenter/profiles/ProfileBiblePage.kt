@@ -259,7 +259,8 @@ private fun BibleTextGroup(
     ) {
         // Keyed on what the rows point at: one set of controls stands for many stored styles, and
         // without this a field keeps the text it was typing into the translation it left.
-        key(edit.index, edit.styleElement) { CompositionLocalProvider(LocalStyleTarget provides edit.styleTarget()) {
+        key(edit.index, edit.styleElement) {
+            CompositionLocalProvider(LocalStyleTarget provides edit.styleTarget()) {
             val boxes = edit.boxTarget()
             // A boxed element is placed by its box; its shift stands aside until the box is off.
             val boxed = boxes?.box?.enabled == true
@@ -287,7 +288,8 @@ private fun BibleTextGroup(
                     }
                 },
             )
-        } }
+        }
+        }
     }
 }
 

@@ -337,8 +337,10 @@ class STTManagerParsingTest {
     @Test
     fun `setLive reflects whether STT is being projected`() {
         val stt = manager()
-        stt.setLive(true); assertTrue(stt.isLive.value)
-        stt.setLive(false); assertTrue(!stt.isLive.value)
+        stt.setLive(true)
+        assertTrue(stt.isLive.value)
+        stt.setLive(false)
+        assertTrue(!stt.isLive.value)
     }
 
     @Test

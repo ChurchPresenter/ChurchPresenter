@@ -302,12 +302,15 @@ private fun MediaTabScope.MediaVolume(viewModel: MediaViewModel) {
         )
         Tooltip(text = muteLabel) {
             IconButton(
-                icon = painterResource(if (viewModel.isMuted ||
-                        viewModel.volume == 0f) {
+                icon = painterResource(
+                    if (viewModel.isMuted ||
+                        viewModel.volume == 0f
+                    ) {
                             IconRes.drawable.ic_volume_off
                         } else {
                             IconRes.drawable.ic_volume_up
-                        }),
+                        },
+                ),
                 contentDescription = muteLabel,
                 onClick = { viewModel.audio.toggleMute() },
                 hierarchy = ButtonHierarchy.Secondary,

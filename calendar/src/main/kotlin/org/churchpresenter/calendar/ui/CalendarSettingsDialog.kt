@@ -384,8 +384,10 @@ private fun AddSectionRow(existing: List<SectionStyle>, onAdd: (String, String) 
 private fun NoteLine(text: String) {
     Text(
         text = text,
-        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize,
-            lineHeight = 16.sp,),
+        style = AppTheme.typography.caption.copy(
+            fontSize = AppTheme.typography.captionSmall.fontSize,
+            lineHeight = 16.sp,
+        ),
         color = AppTheme.colors.onSurfaceVariant,
     )
 }

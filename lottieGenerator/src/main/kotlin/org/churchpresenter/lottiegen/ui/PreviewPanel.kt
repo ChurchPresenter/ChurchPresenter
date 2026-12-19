@@ -102,9 +102,11 @@ private fun CheckerBoard(modifier: Modifier = Modifier) {
                         ),
                     )
                 }
-                x += cell; col++
+                x += cell
+                col++
             }
-            y += cell; row++
+            y += cell
+            row++
         }
     }
 }
@@ -167,7 +169,10 @@ fun PreviewPanel(
             isPlaying = isPlaying,
             seekValue = seekValue,
             onPlayPause = { isPlaying = !isPlaying },
-            onSeek = { seekValue = it; isPlaying = false },
+            onSeek = {
+                seekValue = it
+            isPlaying = false
+            },
         )
     }
 }
@@ -196,8 +201,10 @@ private fun PreviewHeader(canvasW: Int, canvasH: Int, durationSeconds: Float, se
             color = Tokens.HintText,
         )
         if (canvasW > 0 && canvasH > 0) {
-            Text("$canvasW × $canvasH", fontSize = AppTheme.typography.captionSmall.fontSize, color = Tokens.DimText,
-                maxLines = 1,)
+            Text(
+                "$canvasW × $canvasH", fontSize = AppTheme.typography.captionSmall.fontSize, color = Tokens.DimText,
+                maxLines = 1,
+            )
         }
         Spacer(Modifier.weight(1f))
         if (durationSeconds > 0f) {

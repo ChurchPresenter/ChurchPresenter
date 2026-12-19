@@ -32,8 +32,10 @@ fun SectionOrderTokens(order: List<String>, asWrittenLabel: String, modifier: Mo
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (order.isEmpty()) {
-            Text(text = asWrittenLabel, fontSize = AppTheme.typography.captionSmall.fontSize, color = muted,
-                maxLines = 1, overflow = TextOverflow.Ellipsis,)
+            Text(
+                text = asWrittenLabel, fontSize = AppTheme.typography.captionSmall.fontSize, color = muted,
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
             return@Row
         }
         order.take(ORDER_TOKENS_SHOWN).forEach { key ->

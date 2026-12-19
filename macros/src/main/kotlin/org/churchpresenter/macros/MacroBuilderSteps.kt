@@ -71,8 +71,10 @@ internal fun MacroBuilderSteps(model: MacroBuilderModel, rows: List<ScheduleItem
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = modifier) {
         HorizontalDivider(color = AppTheme.colors.outlineVariant)
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(Res.string.macro_builder_steps), fontSize = AppTheme.typography.subtitle.fontSize,
-                fontWeight = FontWeight.Bold,)
+            Text(
+                stringResource(Res.string.macro_builder_steps), fontSize = AppTheme.typography.subtitle.fontSize,
+                fontWeight = FontWeight.Bold,
+            )
             Spacer(Modifier.weight(1f))
             Text(
                 stringResource(Res.string.macro_builder_steps_hint),
@@ -161,8 +163,12 @@ private fun StepRow(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.size(22.dp).clip(CircleShape)
                     .background(AppTheme.colors.surfaceContainerHigh),
-            ) { Text((index + 1).toString(), fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontWeight = FontWeight.Bold,) }
+            ) {
+                Text(
+                    (index + 1).toString(), fontSize = AppTheme.typography.captionSmall.fontSize,
+                fontWeight = FontWeight.Bold,
+                )
+            }
             GroupBadge(group)
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
@@ -222,8 +228,10 @@ private fun UndoBar(text: String, onUndo: () -> Unit) {
             .border(1.dp, AppTheme.colors.outlineVariant, shape)
             .padding(start = 12.dp, end = 4.dp),
     ) {
-        Text(text, fontSize = AppTheme.typography.caption.fontSize, color = AppTheme.colors.onSurface,
-            modifier = Modifier.weight(1f),)
+        Text(
+            text, fontSize = AppTheme.typography.caption.fontSize, color = AppTheme.colors.onSurface,
+            modifier = Modifier.weight(1f),
+        )
         StandardButton(
             text = stringResource(Res.string.macro_builder_undo),
             onClick = onUndo,

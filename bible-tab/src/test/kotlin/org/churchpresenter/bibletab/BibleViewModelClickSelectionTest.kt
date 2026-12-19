@@ -28,14 +28,17 @@ class BibleViewModelClickSelectionTest {
     @BeforeTest
     fun loadBible() {
         dir = Files.createTempDirectory("cp-bible-click-test").toFile()
-        SpbFixture.spbFile(dir, name = "test.spb", content = SpbFixture.buildContent(
+        SpbFixture.spbFile(
+            dir, name = "test.spb",
+            content = SpbFixture.buildContent(
             title = "Click Bible",
             books = listOf(SpbFixture.Book(1, "Бытие", 1), SpbFixture.Book(43, "Иоанна", 1)),
             verses = buildList {
                 for (v in 1..5) add(SpbFixture.Verse(1, 1, v, "Бытие 1:$v"))
                 for (v in 1..3) add(SpbFixture.Verse(43, 1, v, "Иоанна 1:$v"))
             },
-        ))
+        ),
+        )
         vm = BibleViewModel(
             AppSettings(bibleSettings = BibleSettings(storageDirectory = dir.absolutePath, primaryBible = "test.spb")),
         )

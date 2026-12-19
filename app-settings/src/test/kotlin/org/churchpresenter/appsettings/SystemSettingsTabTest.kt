@@ -462,7 +462,10 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = current,
-                    onSettingsChange = { transform -> changes++; current = transform(current) },
+                    onSettingsChange = { transform ->
+                        changes++
+                    current = transform(current)
+                    },
                 )
             }
         }

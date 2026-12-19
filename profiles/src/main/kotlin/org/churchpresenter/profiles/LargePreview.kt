@@ -137,7 +137,8 @@ internal fun LargePreview(
             BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 val output = OutputSize(profile.previewWidth, profile.previewHeight)
                 val width = minOf(maxWidth - SIDE_ROOM, maxHeight * output.aspectRatio, LARGEST_PREVIEW)
-                Box(Modifier.width(width)) { CompositionLocalProvider(LocalPresentedBlocks provides blocks) {
+                Box(Modifier.width(width)) {
+                    CompositionLocalProvider(LocalPresentedBlocks provides blocks) {
                     CustomizeStagePanel(
                         pane = pane,
                         element = element,
@@ -149,7 +150,8 @@ internal fun LargePreview(
                         backgroundMode = backgroundMode,
                     )
                     if (adjust && adjustModel != null) PreviewAdjustOverlay(adjustModel, width, output)
-                } }
+                }
+                }
             }
         }
     }

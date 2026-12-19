@@ -83,7 +83,11 @@ class SyncCoordinator(
     /** A joined computer's copies of what the relay holds -- see [FollowerPush]. */
     private val shadow: FollowerShadowStore? = null,
 ) {
-    private val json = Json { encodeDefaults = true; explicitNulls = false; classDiscriminator = "type" }
+    private val json = Json {
+        encodeDefaults = true
+    explicitNulls = false
+    classDiscriminator = "type"
+    }
 
     /** Pull, merge, save and push. Retries the push when the relay moved on mid-round. */
     fun sync(token: String, cursor: Long): SyncOutcome {

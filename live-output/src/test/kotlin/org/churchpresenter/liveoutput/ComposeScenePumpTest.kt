@@ -200,7 +200,10 @@ class ComposeScenePumpTest {
             width = W,
             height = H,
             fps = 60,
-            shouldRender = { polls.incrementAndGet(); false },
+            shouldRender = {
+                polls.incrementAndGet()
+            false
+            },
             onPark = { parks.incrementAndGet() },
         ) { Box(modifier = Modifier.fillMaxSize()) }
         pump.start(scope) { _, _, _, _ -> }

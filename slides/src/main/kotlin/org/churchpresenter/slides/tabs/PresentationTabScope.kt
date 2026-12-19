@@ -89,8 +89,14 @@ internal class PresentationTabScope(
             val hasInstanceLinkNav = onInstanceLinkSendNextSlide != null || onInstanceLinkSendPreviousSlide != null
             return if (hasInstanceLinkNav) {
                 when {
-                    goesBack(shortcuts, keyEvent) -> { viewModel.previousSlide(onInstanceLinkSendPreviousSlide); true }
-                    goesForward(shortcuts, keyEvent) -> { viewModel.nextSlide(onInstanceLinkSendNextSlide); true }
+                    goesBack(shortcuts, keyEvent) -> {
+                        viewModel.previousSlide(onInstanceLinkSendPreviousSlide)
+                    true
+                    }
+                    goesForward(shortcuts, keyEvent) -> {
+                        viewModel.nextSlide(onInstanceLinkSendNextSlide)
+                    true
+                    }
                     else -> false
                 }
             } else {
@@ -98,9 +104,18 @@ internal class PresentationTabScope(
             }
         }
         return when {
-            goesBack(shortcuts, keyEvent) -> { goPrevious(viewModel); true }
-            goesForward(shortcuts, keyEvent) -> { goNext(viewModel); true }
-            shortcuts.matches(ShortcutAction.PRESENTATION_PLAY_PAUSE, keyEvent) -> { viewModel.togglePlayPause(); true }
+            goesBack(shortcuts, keyEvent) -> {
+                goPrevious(viewModel)
+            true
+            }
+            goesForward(shortcuts, keyEvent) -> {
+                goNext(viewModel)
+            true
+            }
+            shortcuts.matches(ShortcutAction.PRESENTATION_PLAY_PAUSE, keyEvent) -> {
+                viewModel.togglePlayPause()
+            true
+            }
             // Clicker blank-screen button ('b' or '.' depending on model): toggle the
             // same Blank Output state as the eye button — a truly blank output
             // (PowerPoint's own 'B'), NOT Clear Display, which shows the configured

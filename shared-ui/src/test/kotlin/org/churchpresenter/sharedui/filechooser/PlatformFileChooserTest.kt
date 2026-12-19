@@ -212,7 +212,10 @@ class PlatformFileChooserTest {
         val frame = recordingFrame()
         var owner: JFrame? = null
 
-        showOwned(frame) { owner = it; JFileChooser.CANCEL_OPTION }
+        showOwned(frame) {
+            owner = it
+        JFileChooser.CANCEL_OPTION
+        }
 
         assertEquals(frame, owner, "an unowned dialog loses the app icon and the modality")
     }
@@ -1119,7 +1122,10 @@ class PlatformFileChooserTest {
         val result = FileKitFileChooser.withNativeDialog(
             context = "test",
             attempt = { "native" },
-            fallback = { fellBack = true; "swing" },
+            fallback = {
+                fellBack = true
+            "swing"
+            },
         )
 
         assertEquals("native", result)
@@ -1134,7 +1140,10 @@ class PlatformFileChooserTest {
         val result = FileKitFileChooser.withNativeDialog(
             context = "test",
             attempt = { throw IllegalStateException("no native dialog library") },
-            fallback = { fellBack = true; "swing" },
+            fallback = {
+                fellBack = true
+            "swing"
+            },
         )
 
         assertEquals("swing", result, "the operator still gets a dialog, just the Swing one")
@@ -1149,7 +1158,10 @@ class PlatformFileChooserTest {
 
         val result = FileKitFileChooser.withNativeDialog(
             context = "test",
-            attempt = { attempted = true; "native" },
+            attempt = {
+                attempted = true
+            "native"
+            },
             fallback = { "swing" },
         )
 
@@ -1168,7 +1180,10 @@ class PlatformFileChooserTest {
                 FileKitFileChooser.withNativeDialog(
                     context = "test",
                     attempt = { throw CancellationException("operator dismissed the dialog") },
-                    fallback = { fellBack = true; "swing" },
+                    fallback = {
+                        fellBack = true
+                    "swing"
+                    },
                 )
             }
         }

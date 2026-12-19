@@ -11,7 +11,10 @@ import kotlin.test.assertTrue
 
 class KeyChordTest {
 
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+    encodeDefaults = true
+    }
 
     @Test
     fun `round-trips through json`() {

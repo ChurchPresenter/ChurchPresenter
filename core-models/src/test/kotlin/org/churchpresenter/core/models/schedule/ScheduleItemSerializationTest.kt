@@ -363,7 +363,10 @@ class ScheduleItemSerializationTest {
         // Schedule items also travel over the companion API and instance link, which do not all
         // encode defaults. Dropping a field that is at its default has to be lossless — including
         // `displayText`, which is a default computed from the other fields.
-        val terse = Json { ignoreUnknownKeys = true; encodeDefaults = false }
+        val terse = Json {
+            ignoreUnknownKeys = true
+        encodeDefaults = false
+        }
 
         allKinds().forEach {
             val encoded = terse.encodeToString(ScheduleItem.serializer(), it)

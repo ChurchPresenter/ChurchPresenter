@@ -58,7 +58,10 @@ class WindowsCameraPrivacyTest {
     @Test
     fun `the switch is not consulted for other failures or other platforms`() {
         var asked = false
-        val blocked = { asked = true; true }
+        val blocked = {
+            asked = true
+        true
+        }
         assertEquals(
             CameraFailure.DEVICE_BUSY,
             refineForWindowsPrivacy(CameraFailure.DEVICE_BUSY, DSHOW_SCHEME, blocked),

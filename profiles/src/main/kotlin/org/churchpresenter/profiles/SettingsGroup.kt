@@ -196,7 +196,10 @@ internal fun SettingsGroup(
         layout(width, cardTop + cardHeight) {
             captionP?.place(0, gap)
             var y = cardTop
-            headerP?.let { it.place(0, y); y += it.height }
+            headerP?.let {
+                it.place(0, y)
+            y += it.height
+            }
             rows.place(0, y)
             y += rows.height
             footerP?.place(0, y)
@@ -295,8 +298,10 @@ internal fun GroupCaptionAction(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Icon(icon, contentDescription = null, modifier = Modifier.size(13.dp), tint = profilesPalette().faintText)
-        Text(label, fontSize = AppTheme.typography.captionSmall.fontSize, color = AppTheme.colors.onSurfaceVariant,
-            maxLines = 1,)
+        Text(
+            label, fontSize = AppTheme.typography.captionSmall.fontSize, color = AppTheme.colors.onSurfaceVariant,
+            maxLines = 1,
+        )
     }
 }
 

@@ -128,20 +128,24 @@ internal fun BibleTabScope.BibleSplitLiveEffects(viewModel: BibleViewModel) {
                 primary.verseText,
                 primary.verseRange,
             )
-            bibleOutput?.let { if (it.bibleHold.value) {
+            bibleOutput?.let {
+                if (it.bibleHold.value) {
                 it.setBibleHold(false)
                 onInstanceLinkSendBibleHold?.invoke(false)
-            } }
+            }
+            }
             onPresenting(Presenting.BIBLE)
             if (!liveNavPageStep) {
-                viewModel.logLiveReference(LiveReference(
+                viewModel.logLiveReference(
+                    LiveReference(
                     displayBookIndex = viewModel.selectedBookIndex.value,
                     chapter = primary.chapter,
                     verseStart = primary.verseNumber,
                     verseEnd = null,
                     source = "manual",
                     autoFollow = viewModel.autoFollowEnabled.value,
-                ))
+                ),
+                )
             }
         }
     }
@@ -155,7 +159,8 @@ internal fun BibleTabScope.BibleSelectionEffects(viewModel: BibleViewModel) {
     val autoFollowTokenGate = rememberTokenGate(autoFollowLiveToken)
     LaunchedEffect(autoFollowLiveToken) {
         if (!autoFollowTokenGate.consume()) return@LaunchedEffect
-        goLiveWithHistory(viewModel,
+        goLiveWithHistory(
+            viewModel,
             source = viewModel.autoFollowLiveSource.value,
             matchType = viewModel.autoFollowLiveMatchType.value,
         )
@@ -168,7 +173,10 @@ internal fun BibleTabScope.BibleSelectionEffects(viewModel: BibleViewModel) {
         // A Bibles-list click's reload: a double-click puts the verse live in the new Bible, in any
         // mode; a single click only previews it, so the screen is left as it was.
         when (bibleListFollow.also { bibleListFollow = BibleListFollow.NONE }) {
-            BibleListFollow.GO_LIVE -> { goLiveWithHistory(viewModel, source = "bible_list"); return@LaunchedEffect }
+            BibleListFollow.GO_LIVE -> {
+                goLiveWithHistory(viewModel, source = "bible_list")
+            return@LaunchedEffect
+            }
             BibleListFollow.HOLD -> return@LaunchedEffect
             BibleListFollow.NONE -> Unit
         }
@@ -194,14 +202,16 @@ internal fun BibleTabScope.BibleSelectionEffects(viewModel: BibleViewModel) {
                     verseSelectionToken != viewModel.stackChangeToken
                 ) {
                     val primary = selectedVerses.first()
-                    viewModel.logLiveReference(LiveReference(
+                    viewModel.logLiveReference(
+                        LiveReference(
                         displayBookIndex = viewModel.selectedBookIndex.value,
                         chapter = primary.chapter,
                         verseStart = primary.verseNumber,
                         verseEnd = null,
                         source = "manual",
                         autoFollow = viewModel.autoFollowEnabled.value,
-                    ))
+                    ),
+                    )
                 }
             }
         }

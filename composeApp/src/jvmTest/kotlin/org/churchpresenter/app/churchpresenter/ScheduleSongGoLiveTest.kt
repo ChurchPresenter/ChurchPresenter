@@ -107,7 +107,10 @@ class ScheduleSongGoLiveTest {
                     live = LiveOutputCallbacks(
                         presenting = { presenter.setPresentingMode(it) },
                         onVerseSelected = { presenter.setSelectedVerses(it) },
-                        onSongItemSelected = { pushed += it; presenter.setLyricSection(it) },
+                        onSongItemSelected = {
+                            pushed += it
+                        presenter.setLyricSection(it)
+                        },
                         onSectionIndexChanged = { presenter.setSongDisplaySectionIndex(it) },
                         onLineIndexChanged = { presenter.setSongDisplayLineIndex(it) },
                     ),
@@ -155,7 +158,10 @@ class ScheduleSongGoLiveTest {
                     live = LiveOutputCallbacks(
                         presenting = { presenter.setPresentingMode(it) },
                         onVerseSelected = { presenter.setSelectedVerses(it) },
-                        onSongItemSelected = { pushed += it; presenter.setLyricSection(it) },
+                        onSongItemSelected = {
+                            pushed += it
+                        presenter.setLyricSection(it)
+                        },
                     ),
                     flows = RemoteControlFlows(remoteSelectSongFlow = remoteSongs),
                 )

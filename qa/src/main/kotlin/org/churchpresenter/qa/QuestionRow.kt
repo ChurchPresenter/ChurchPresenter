@@ -309,7 +309,10 @@ private fun EditButtons(question: Question, state: QuestionRowState, onEdit: (St
         QAIconButton(
             tooltip = strCancel,
             icon = Icons.Default.Close,
-            onClick = { editText = question.text; editing = false },
+            onClick = {
+                editText = question.text
+            editing = false
+            },
         )
     }
 }

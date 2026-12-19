@@ -23,7 +23,10 @@ class WickPackStoreTest {
 
     private val store = WickPackStore(
         cacheFile = { cache },
-        fetch = { url -> fetched += url; answer },
+        fetch = { url ->
+            fetched += url
+        answer
+        },
         nowMillis = { now },
     )
 

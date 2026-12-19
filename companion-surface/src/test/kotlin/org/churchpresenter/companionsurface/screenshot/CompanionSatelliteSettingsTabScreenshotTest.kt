@@ -164,7 +164,10 @@ class CompanionSatelliteSettingsTabScreenshotTest {
         registration: Registration,
         expected: CompanionConnectionStatus,
     ) = bothThemes(SECTION, name) { mode, file ->
-        val fake = FakeCompanion(registration).also { fakes += it; it.start() }
+        val fake = FakeCompanion(registration).also {
+            fakes += it
+        it.start()
+        }
         val model = viewModel()
         model.connectAll(connectionFor(host = LOOPBACK, port = fake.port))
         awaitStatus(model, expected)
@@ -268,7 +271,10 @@ class CompanionSatelliteSettingsTabScreenshotTest {
                 runCatching {
                     server.accept().use { socket -> serve(socket) }
                 }
-            }.apply { isDaemon = true; start() }
+            }.apply {
+                isDaemon = true
+            start()
+            }
         }
 
         private fun serve(socket: Socket) {

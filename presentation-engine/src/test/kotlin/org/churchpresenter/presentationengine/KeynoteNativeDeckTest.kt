@@ -47,9 +47,15 @@ class KeynoteNativeDeckTest {
         ProtoWriter().apply { bytesField(2, reference(showId)) }.toByteArray()
 
     private fun show(width: Float, height: Float, nodeIds: List<Long>): ByteArray {
-        val size = ProtoWriter().apply { floatField(1, width); floatField(2, height) }.toByteArray()
+        val size = ProtoWriter().apply {
+            floatField(1, width)
+        floatField(2, height)
+        }.toByteArray()
         val tree = ProtoWriter().apply { nodeIds.forEach { bytesField(2, reference(it)) } }.toByteArray()
-        return ProtoWriter().apply { bytesField(3, tree); bytesField(4, size) }.toByteArray()
+        return ProtoWriter().apply {
+            bytesField(3, tree)
+        bytesField(4, size)
+        }.toByteArray()
     }
 
     private fun slideNode(slideId: Long): ByteArray =
@@ -62,9 +68,18 @@ class KeynoteNativeDeckTest {
         }.toByteArray()
 
     private fun geometry(x: Float, y: Float, w: Float, h: Float): ByteArray {
-        val point = ProtoWriter().apply { floatField(1, x); floatField(2, y) }.toByteArray()
-        val size = ProtoWriter().apply { floatField(1, w); floatField(2, h) }.toByteArray()
-        return ProtoWriter().apply { bytesField(1, point); bytesField(2, size) }.toByteArray()
+        val point = ProtoWriter().apply {
+            floatField(1, x)
+        floatField(2, y)
+        }.toByteArray()
+        val size = ProtoWriter().apply {
+            floatField(1, w)
+        floatField(2, h)
+        }.toByteArray()
+        return ProtoWriter().apply {
+            bytesField(1, point)
+        bytesField(2, size)
+        }.toByteArray()
     }
 
     private fun textShape(x: Float, y: Float, w: Float, h: Float, storageId: Long): ByteArray {
@@ -84,7 +99,11 @@ class KeynoteNativeDeckTest {
 
     private fun jpeg(): ByteArray {
         val image = BufferedImage(64, 36, BufferedImage.TYPE_INT_RGB)
-        image.createGraphics().apply { paint = Color.DARK_GRAY; fillRect(0, 0, 64, 36); dispose() }
+        image.createGraphics().apply {
+            paint = Color.DARK_GRAY
+        fillRect(0, 0, 64, 36)
+        dispose()
+        }
         val out = ByteArrayOutputStream()
         ImageIO.write(image, "jpg", out)
         return out.toByteArray()

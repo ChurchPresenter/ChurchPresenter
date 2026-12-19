@@ -36,7 +36,10 @@ class SongFormatAdaptersTest {
     private fun out(name: String): File = File(temp, name).apply { mkdirs() }
 
     private fun file(name: String, body: String): File =
-        File(temp, name).apply { parentFile.mkdirs(); writeText(body, Charsets.UTF_8) }
+        File(temp, name).apply {
+            parentFile.mkdirs()
+        writeText(body, Charsets.UTF_8)
+        }
 
     // ── SongBeamer ────────────────────────────────────────────────────────────
 
@@ -48,8 +51,10 @@ class SongFormatAdaptersTest {
     @Test
     fun `SongBeamer describes and converts one file at a time`() {
         val input = sng("grace.sng")
-        assertEquals(SongPreviewInfo("Amazing Grace", sectionCount = 1, verseOrder = listOf("Verse 1")),
-            SongBeamerFormat.describe(input),)
+        assertEquals(
+            SongPreviewInfo("Amazing Grace", sectionCount = 1, verseOrder = listOf("Verse 1")),
+            SongBeamerFormat.describe(input),
+        )
         assertEquals("grace.song", SongBeamerFormat.outputNameFor(input))
         assertTrue(SongBeamerFormat.convert(input, out("sb")).outputFiles.single().exists())
     }
@@ -298,7 +303,8 @@ class SongFormatAdaptersTest {
         val rtf = """{\rtf1\ansi\pard Amazing grace}""".replace("\\", "\\\\")
         val model = """{"Cues":[{"Properties":{"Name":"Amazing Grace","Type":1},
             |"Pages":[{"Properties":{"Name":"Verse 1"},"Items":[{"TypeId":"VisualItem+Text",
-            |"Properties":{"Text":"$rtf"}}]}]}]}""".trimMargin().replace("\n", "")
+            |"Properties":{"Text":"$rtf"}}]}]}]}
+""".trimMargin().replace("\n", "")
         val zip = ByteArrayOutputStream().also { out ->
             ZipOutputStream(out).use { stream ->
                 stream.putNextEntry(ZipEntry("scriptModel.json"))
@@ -309,7 +315,10 @@ class SongFormatAdaptersTest {
         val header = ByteBuffer.allocate(20).order(ByteOrder.LITTLE_ENDIAN)
         header.put("sc7x".toByteArray(Charsets.US_ASCII))
         header.putInt(20).putInt(0).putInt(20).putInt(zip.size)
-        return File(temp, name).apply { parentFile.mkdirs(); writeBytes(header.array() + zip) }
+        return File(temp, name).apply {
+            parentFile.mkdirs()
+        writeBytes(header.array() + zip)
+        }
     }
 
     @Test
@@ -317,8 +326,10 @@ class SongFormatAdaptersTest {
         val input = mediaShoutScript("mediashout/service.sc7x")
         assertEquals(1, MediaShoutFormat.describe(input).songCount)
         assertEquals("service", MediaShoutFormat.outputNameFor(input))
-        assertEquals(listOf("Amazing Grace.song"),
-            MediaShoutFormat.convert(input, out("ms-out")).outputFiles.map { it.name },)
+        assertEquals(
+            listOf("Amazing Grace.song"),
+            MediaShoutFormat.convert(input, out("ms-out")).outputFiles.map { it.name },
+        )
     }
 
     @Test

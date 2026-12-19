@@ -210,9 +210,11 @@ private fun PicturesTabScope.PicturesRecentBar(viewModel: PicturesViewModel) {
                             scope.launch {
                                 if (!withContext(Dispatchers.IO) { folder.isDirectory }) return@launch
                                 viewModel.openFolder(folder)
-                                onSettingsChange { s -> s.copy(
+                                onSettingsChange { s ->
+                                    s.copy(
                                     pictureSettings = s.pictureSettings.copy(storageDirectory = path),
-                                ) }
+                                )
+                                }
                                 RecentPictureFolders.add(path)
                             }
                         },

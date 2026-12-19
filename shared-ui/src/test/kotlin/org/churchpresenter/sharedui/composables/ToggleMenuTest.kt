@@ -48,7 +48,10 @@ class ToggleMenuTest {
                         title = "Tabs",
                         shown = menu.shown.size,
                         total = items.size,
-                        onShowAll = { menu.showAllClicks++; menu.shown = items.toSet() },
+                        onShowAll = {
+                            menu.showAllClicks++
+                        menu.shown = items.toSet()
+                        },
                     )
                     items.forEach { item ->
                         ToggleMenuItem(

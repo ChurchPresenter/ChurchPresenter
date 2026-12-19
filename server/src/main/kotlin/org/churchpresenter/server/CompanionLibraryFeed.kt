@@ -116,10 +116,12 @@ fun CompanionServer.updateSongs(songs: List<SongItem>) {
     _songs = songs
     val catalog = buildCatalog(songs)
     _catalog.value = catalog
-    broadcast(WebSocketMessage(
+    broadcast(
+        WebSocketMessage(
         type = Constants.WS_EVENT_SONGS_UPDATED,
         payload = json.encodeToString(SongCatalogResponse.serializer(), catalog),
-    ))
+    ),
+    )
 }
 
 /** Feed the primary Bible — builds full nested catalog and broadcasts to WS clients. */
@@ -128,10 +130,12 @@ fun CompanionServer.updateBible(bible: Bible, translation: String, filePath: Str
     _bibleFilePath = filePath
     val catalog = buildBibleCatalog(bible, translation)
     _bibleCatalog.value = catalog
-    broadcast(WebSocketMessage(
+    broadcast(
+        WebSocketMessage(
         type = Constants.WS_EVENT_BIBLE_UPDATED,
         payload = json.encodeToString(BibleCatalogResponse.serializer(), catalog),
-    ))
+    ),
+    )
 }
 
 /** Records the secondary bible's file path for GET /api/bible/file/secondary — no mobile

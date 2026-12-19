@@ -43,7 +43,10 @@ class BibleLeftOffFieldTest {
                         BibleLeftOffField(
                             BibleLeftOffNote(
                                 text = harness.text,
-                                onSave = { harness.saved += it; harness.text = it },
+                                onSave = {
+                                    harness.saved += it
+                                harness.text = it
+                                },
                                 onFocusChanged = { harness.focused = it },
                                 onDone = { harness.done++ },
                             ),

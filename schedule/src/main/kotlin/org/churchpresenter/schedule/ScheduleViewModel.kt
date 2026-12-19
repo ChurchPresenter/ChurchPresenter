@@ -179,7 +179,11 @@ class ScheduleViewModel(
         internal set
 
     // Fields a newer build adds are skipped, not a reason to read the file as something else.
-    internal val json = Json { prettyPrint = true; encodeDefaults = true; ignoreUnknownKeys = true }
+    internal val json = Json {
+        prettyPrint = true
+    encodeDefaults = true
+    ignoreUnknownKeys = true
+    }
     internal var currentFilePath: String? = null
 
     // ── Undo / Redo ───────────────────────────────────────────────────────────

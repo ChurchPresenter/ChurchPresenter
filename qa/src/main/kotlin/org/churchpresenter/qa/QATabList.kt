@@ -369,7 +369,8 @@ internal fun QATabScope.ClearAllDialog() {
                             presenting(Presenting.NONE)
                         }
                     }
-                },)
+                },
+                )
                 StandardButton(
                     text = stringResource(Res.string.cancel),
                     onClick = { showClearConfirm = false },

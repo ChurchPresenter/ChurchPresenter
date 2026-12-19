@@ -532,7 +532,12 @@ class JnaNdiLibraryTest {
         val pixels = byteArrayOf(1, 2, 3, 4, 5, 6, 7, 8)
         val memory = nativeFrame(listOf(pixels), stride = 8)
         c.nextFrameType = FRAME_TYPE_VIDEO
-        c.fillCapturedFrame = { it.xres = 2; it.yres = 1; it.FourCC = NdiPixelFormat.BGRA.fourCc; it.p_data = memory }
+        c.fillCapturedFrame = {
+            it.xres = 2
+        it.yres = 1
+        it.FourCC = NdiPixelFormat.BGRA.fourCc
+        it.p_data = memory
+        }
 
         val frame = assertNotNull(JnaNdiLibrary(c).recvCaptureVideo(RECEIVER_HANDLE_VALUE, timeoutMs = 100))
 
@@ -552,8 +557,11 @@ class JnaNdiLibraryTest {
         val memory = nativeFrame(rows, stride = 8)
         c.nextFrameType = FRAME_TYPE_VIDEO
         c.fillCapturedFrame = {
-            it.xres = 1; it.yres = 2; it.FourCC = NdiPixelFormat.BGRX.fourCc
-            it.p_data = memory; it.line_stride_in_bytes = 8
+            it.xres = 1
+            it.yres = 2
+            it.FourCC = NdiPixelFormat.BGRX.fourCc
+            it.p_data = memory
+            it.line_stride_in_bytes = 8
         }
 
         val frame = assertNotNull(JnaNdiLibrary(c).recvCaptureVideo(RECEIVER_HANDLE_VALUE, 0))
@@ -583,7 +591,10 @@ class JnaNdiLibraryTest {
         val c = FakeNdiLibC()
         c.nextFrameType = FRAME_TYPE_VIDEO
         c.fillCapturedFrame = {
-            it.xres = 2; it.yres = 1; it.FourCC = UYVY_FOURCC; it.p_data = nativeFrame(listOf(ByteArray(8)), 8)
+            it.xres = 2
+            it.yres = 1
+            it.FourCC = UYVY_FOURCC
+            it.p_data = nativeFrame(listOf(ByteArray(8)), 8)
         }
 
         assertEquals(null, JnaNdiLibrary(c).recvCaptureVideo(RECEIVER_HANDLE_VALUE, 0))
@@ -594,12 +605,18 @@ class JnaNdiLibraryTest {
     fun `a frame with no data pointer, or no pixels, is dropped rather than read`() {
         val c = FakeNdiLibC()
         c.nextFrameType = FRAME_TYPE_VIDEO
-        c.fillCapturedFrame = { it.xres = 2; it.yres = 1; it.FourCC = NdiPixelFormat.BGRA.fourCc }
+        c.fillCapturedFrame = {
+            it.xres = 2
+        it.yres = 1
+        it.FourCC = NdiPixelFormat.BGRA.fourCc
+        }
         val lib = JnaNdiLibrary(c)
         assertEquals(null, lib.recvCaptureVideo(RECEIVER_HANDLE_VALUE, 0))
 
         c.fillCapturedFrame = {
-            it.xres = 0; it.yres = 0; it.FourCC = NdiPixelFormat.BGRA.fourCc
+            it.xres = 0
+            it.yres = 0
+            it.FourCC = NdiPixelFormat.BGRA.fourCc
             it.p_data = nativeFrame(listOf(ByteArray(4)), 4)
         }
         assertEquals(null, lib.recvCaptureVideo(RECEIVER_HANDLE_VALUE, 0))
@@ -610,7 +627,12 @@ class JnaNdiLibraryTest {
         val c = FakeNdiLibC()
         c.nextFrameType = FRAME_TYPE_VIDEO
         val memory = nativeFrame(listOf(byteArrayOf(1, 2, 3, 4)), stride = 4)
-        c.fillCapturedFrame = { it.xres = 1; it.yres = 1; it.FourCC = NdiPixelFormat.BGRA.fourCc; it.p_data = memory }
+        c.fillCapturedFrame = {
+            it.xres = 1
+        it.yres = 1
+        it.FourCC = NdiPixelFormat.BGRA.fourCc
+        it.p_data = memory
+        }
         val lib = JnaNdiLibrary(c)
 
         val first = assertNotNull(lib.recvCaptureVideo(RECEIVER_HANDLE_VALUE, 0))
@@ -626,7 +648,12 @@ class JnaNdiLibraryTest {
         val c = FakeNdiLibC()
         c.nextFrameType = FRAME_TYPE_VIDEO
         val memory = nativeFrame(listOf(byteArrayOf(1, 2, 3, 4)), stride = 4)
-        c.fillCapturedFrame = { it.xres = 1; it.yres = 1; it.FourCC = NdiPixelFormat.BGRA.fourCc; it.p_data = memory }
+        c.fillCapturedFrame = {
+            it.xres = 1
+        it.yres = 1
+        it.FourCC = NdiPixelFormat.BGRA.fourCc
+        it.p_data = memory
+        }
         val lib = JnaNdiLibrary(c)
 
         val first = assertNotNull(lib.recvCaptureVideo(RECEIVER_HANDLE_VALUE, 0))
@@ -643,7 +670,12 @@ class JnaNdiLibraryTest {
         val c = FakeNdiLibC()
         c.nextFrameType = FRAME_TYPE_VIDEO
         val memory = nativeFrame(listOf(byteArrayOf(1, 2, 3, 4)), stride = 4)
-        c.fillCapturedFrame = { it.xres = 1; it.yres = 1; it.FourCC = NdiPixelFormat.BGRA.fourCc; it.p_data = memory }
+        c.fillCapturedFrame = {
+            it.xres = 1
+        it.yres = 1
+        it.FourCC = NdiPixelFormat.BGRA.fourCc
+        it.p_data = memory
+        }
         val lib = JnaNdiLibrary(c)
 
         val first = assertNotNull(lib.recvCaptureVideo(RECEIVER_HANDLE_VALUE, 0))

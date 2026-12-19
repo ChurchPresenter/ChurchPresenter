@@ -86,9 +86,11 @@ class PresentationTabPlaybackSettingsTest {
     @Test
     fun `Slide Left renders as the current animation label`() = presentationTab(
         settings =
-            { it.copy(
+            {
+                it.copy(
                 presentationSettings = it.presentationSettings.copy(animationType = Constants.ANIMATION_SLIDE_LEFT),
-            ) },
+            )
+            },
     ) { _, _ ->
         onNodeWithText("Slide Left").assertExists()
     }
@@ -96,9 +98,11 @@ class PresentationTabPlaybackSettingsTest {
     @Test
     fun `Slide Right renders as the current animation label`() = presentationTab(
         settings =
-            { it.copy(
+            {
+                it.copy(
                 presentationSettings = it.presentationSettings.copy(animationType = Constants.ANIMATION_SLIDE_RIGHT),
-            ) },
+            )
+            },
     ) { _, _ ->
         onNodeWithText("Slide Right").assertExists()
     }

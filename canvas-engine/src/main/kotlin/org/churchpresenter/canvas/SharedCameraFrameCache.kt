@@ -545,21 +545,27 @@ internal fun buildFfmpegCommand(
     return when {
         path.startsWith("dshow://") -> {
             val deviceName = path.removePrefix("dshow://").removePrefix(":dshow-vdev=")
-            listOf(FfmpegBinary.path, "-f", "dshow") + formatArgs + listOf("-i", "video=$deviceName",
+            listOf(FfmpegBinary.path, "-f", "dshow") + formatArgs + listOf(
+                "-i", "video=$deviceName",
                 "-an", "-vf", "fps=30", "-pix_fmt", "bgra",
-                "-f", "rawvideo", "-",)
+                "-f", "rawvideo", "-",
+            )
         }
         path.startsWith("v4l2://") -> {
             val device = path.removePrefix("v4l2://")
-            listOf(FfmpegBinary.path, "-f", "v4l2") + formatArgs + listOf("-i", device,
+            listOf(FfmpegBinary.path, "-f", "v4l2") + formatArgs + listOf(
+                "-i", device,
                 "-an", "-vf", "fps=30", "-pix_fmt", "bgra",
-                "-f", "rawvideo", "-",)
+                "-f", "rawvideo", "-",
+            )
         }
         path.startsWith("avfoundation://") -> {
             val index = path.removePrefix("avfoundation://")
-            listOf(FfmpegBinary.path, "-f", "avfoundation") + formatArgs + listOf("-i", "$index:none",
+            listOf(FfmpegBinary.path, "-f", "avfoundation") + formatArgs + listOf(
+                "-i", "$index:none",
                 "-an", "-vf", "fps=30", "-pix_fmt", "bgra",
-                "-f", "rawvideo", "-",)
+                "-f", "rawvideo", "-",
+            )
         }
         else -> null
     }

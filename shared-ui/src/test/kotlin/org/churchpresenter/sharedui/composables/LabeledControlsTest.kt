@@ -100,7 +100,10 @@ class LabeledControlsTest {
             MaterialTheme {
                 LabeledCheckbox(
                     checked = checked,
-                    onCheckedChange = { checked = it; seen += it },
+                    onCheckedChange = {
+                        checked = it
+                    seen += it
+                    },
                     label = "Enabled",
                 )
             }

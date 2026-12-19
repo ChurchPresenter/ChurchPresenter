@@ -78,7 +78,10 @@ class PanelResizeHandleTest {
                             reports.drags += amount
                             widthPx = resizedPanelWidth(widthPx, amount, invert = false, minPx = 50f, maxPx = 300f)
                         },
-                        onResizeEnd = { reports.ends++; savedPx = widthPx },
+                        onResizeEnd = {
+                            reports.ends++
+                        savedPx = widthPx
+                        },
                         onToggleCollapsed = { reports.toggles++ },
                         icon = ColorPainter(Color.Gray),
                         contentDescription = TOGGLE,
