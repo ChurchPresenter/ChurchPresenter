@@ -18,7 +18,7 @@ The settings that belong to the app as a whole rather than to one feature:
 - the sample songs the System page copies into a new library, as plain JVM resources under
   `src/main/resources/song_samples`.
 
-A real Gradle module of this build: `include(":app-settings")`, `implementation(projects.appSettings)`.
+A real Gradle module of this build: `include(":app-settings")`, `implementation(project(":app-settings"))`.
 `:composeApp` is its only consumer: `OptionsDialog` draws the System page, `MainWindow` opens the
 wizard, and `Main.kt` refreshes the auto-start entry.
 

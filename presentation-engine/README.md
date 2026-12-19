@@ -3,7 +3,7 @@
 Parses and renders presentation files — **PPTX (animated), PPT (static), PDF, Keynote
 (animated via a reverse-engineered IWA parser)** — entirely in-JVM, cross-platform, with no
 external processes. A Gradle module of the ChurchPresenter build (`:presentation-engine`), taken by
-the app as `implementation(projects.presentationEngine)` and runnable/testable on its own.
+the app as `implementation(project(":presentation-engine"))` and runnable/testable on its own.
 
 ## Public API
 

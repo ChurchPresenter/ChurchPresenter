@@ -6,7 +6,7 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 ## What it is
 
 The new composables, drawn in the app's active theme. A real Gradle module of this build —
-`include(":composables")`, `implementation(projects.composables)` — in the package
+`include(":composables")`, `implementation(project(":composables"))` — in the package
 `org.churchpresenter.hosanna.composables`. Layer: foundation.
 
 ## The one rule that matters

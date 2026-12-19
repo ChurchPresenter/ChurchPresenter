@@ -8,7 +8,7 @@ The **Pictures** and **Presentation** tabs: the tabs themselves, their viewmodel
 store and the recent folders and files. The presenters that draw a picture or a deck on an output
 and picture decoding (HEIC included) are `:slides-engine`'s, in this module's packages, which this
 module takes with `api`. A real Gradle module of this build — `include(":slides")`,
-`implementation(projects.slides)`. Its consumer is `:composeApp`.
+`implementation(project(":slides"))`. Its consumer is `:composeApp`.
 
 It takes `:shared-ui`, `:strings`, `:icons`, `:core-models`, `:settings`, `:theme`, `:diagnostics`
 and `:presentation-engine` (as `api`: a caller passes `Deck`s) — and nothing of `:composeApp`'s.

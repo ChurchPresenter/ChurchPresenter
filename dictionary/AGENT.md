@@ -13,7 +13,7 @@ The **Strong's dictionary**:
 - the data both read: the Strong's dictionaries, in English and Russian, and the Greek and Hebrew
   interlinear files.
 
-A real Gradle module of this build: `include(":dictionary")`, `implementation(projects.dictionary)`.
+A real Gradle module of this build: `include(":dictionary")`, `implementation(project(":dictionary"))`.
 Its consumers are `:composeApp` and `:live-output`. Its companion server serves the same data
 through its own `StrongsDictionaryRepository`, and its stage monitor shows a `StrongsEntry`. That one
 entry is a model in `:core-models` (`core.models.dictionary`), since the output, the server and this

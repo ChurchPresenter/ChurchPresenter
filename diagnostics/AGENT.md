@@ -5,7 +5,7 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 ## What it is
 
 **Crash reporting**: the crash log written to disk, and the Sentry forwarding behind it. A real
-Gradle module of this build: `include(":diagnostics")`, `implementation(projects.diagnostics)`.
+Gradle module of this build: `include(":diagnostics")`, `implementation(project(":diagnostics"))`.
 
 **The package is `org.churchpresenter.diagnostics`.** It held
 `org.churchpresenter.app.churchpresenter.utils` — the app's own utils package, shared with

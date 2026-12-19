@@ -8,13 +8,13 @@ plugins {
 dependencies {
     // Bible reports a load failure it cannot recover from, so the reporter is a real dependency
     // rather than a callback the caller has to remember to wire.
-    implementation(projects.diagnostics)
+    implementation(project(":diagnostics"))
 
     testImplementation(kotlin("test"))
     // CrashReportSweep: these tests exercise paths that really do write a crash report, and the
     // reporter resolves its directory once per JVM, so each has to put the developer's own
     // ~/.churchpresenter/crash-reports back afterwards.
-    testImplementation(testFixtures(projects.diagnostics))
+    testImplementation(testFixtures(project(":diagnostics")))
 }
 
 // main + test only: this module's test fixtures are not scanned.

@@ -14,7 +14,7 @@ cue actions, macros, keys, the remote API and MIDI/OSC all speak.
   place (at most `MAX_MACRO_DEPTH` deep), a failing action is reported and passed over, and a run
   under a key replaces the one still going under it.
 
-A real Gradle module of this build: `include(":show-control")`, `implementation(projects.showControl)`.
+A real Gradle module of this build: `include(":show-control")`, `implementation(project(":show-control"))`.
 `:composeApp` and `:calendar` use it. It takes `:core-models` (an action can carry a schedule
 item), kotlinx-serialization and coroutines, and nothing of `:composeApp`'s.
 

@@ -13,14 +13,14 @@ compose.resources {
 dependencies {
     // A run of show is a List<ScheduleItem> and nothing else, so the planner and the Schedule tab
     // speak one model; SongLibrary is how the add-item picker reads the song folder.
-    implementation(projects.coreModels)
+    implementation(project(":core-models"))
     // The model the window draws: in this module's API, since its public functions take it.
-    api(projects.calendarCore)
+    api(project(":calendar-core"))
     // What an obsScene or atemKey cue does is an action, run by the app.
-    api(projects.showControl)
-    implementation(projects.theme)
-    implementation(projects.composables)
-    implementation(projects.icons)
+    api(project(":show-control"))
+    implementation(project(":theme"))
+    implementation(project(":composables"))
+    implementation(project(":icons"))
 
     implementation(libs.kotlinx.coroutines.core)
     // The run-of-show PDF export. Already on the build for :presentation-engine and :converter, so
@@ -34,10 +34,10 @@ dependencies {
     implementation(libs.compose.material.icons.extended)
 
     testImplementation(kotlin("test"))
-    testImplementation(testFixtures(projects.calendarCore))
+    testImplementation(testFixtures(project(":calendar-core")))
     testImplementation(libs.compose.uiTestJunit4)
     testImplementation(libs.kotlinx.coroutines.test)
-    testImplementation(testFixtures(projects.sharedUi))
+    testImplementation(testFixtures(project(":shared-ui")))
     testImplementation(libs.compose.uiTest)
     testImplementation(libs.roborazzi.composeDesktop)
 }

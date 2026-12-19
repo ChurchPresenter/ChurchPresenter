@@ -11,7 +11,7 @@ with Companion, receives the button bitmaps Companion streams for it, and forwar
 so a Stream Deck page can be mirrored inside ChurchPresenter.
 
 A real Gradle module of this build: `include(":companion-satellite")`, consumed as
-`implementation(projects.companionSatellite)`. It was the first module promoted out of the mounted
+`implementation(project(":companion-satellite"))`. It was the first module promoted out of the mounted
 sub-builds, because it was the smallest — there is only one build to satisfy here, which is the
 point.
 

@@ -10,8 +10,8 @@ plugins {
 extra["coverageExcludes"] = listOf("**/ui/**", "**/MainKt*", "**/ComposableSingletons*")
 
 dependencies {
-    implementation(projects.theme)
-    implementation(projects.composables)
+    implementation(project(":theme"))
+    implementation(project(":composables"))
     implementation(compose.desktop.currentOs)
     implementation(libs.compose.material3)
     implementation(libs.compose.material.icons.extended)

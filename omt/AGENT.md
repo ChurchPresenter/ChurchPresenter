@@ -7,7 +7,7 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 **OMT** — Open Media Transport, the open-source IP video protocol — as a plain Kotlin library, both
 directions: load `libomt`, create a named source, push frames at it, count who is connected, tear it
 down; and coming the other way, discover who else is sending and pull one of those sources back in
-as packed ARGB. A real Gradle module of this build: `include(":omt")`, `implementation(projects.omt)`.
+as packed ARGB. A real Gradle module of this build: `include(":omt")`, `implementation(project(":omt"))`.
 
 The package is `org.churchpresenter.omt`. It is `:ndi`'s sibling and deliberately the same shape —
 read `ndi/AGENT.md` for the reasoning behind the seam, the reused buffers and the single-driver

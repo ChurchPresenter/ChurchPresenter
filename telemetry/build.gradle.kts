@@ -5,23 +5,23 @@ plugins {
 }
 
 dependencies {
-    implementation(projects.sharedUi)
-    implementation(projects.settings)
-    implementation(projects.coreModels)
-    implementation(projects.diagnostics)
-    implementation(projects.profiles)
+    implementation(project(":shared-ui"))
+    implementation(project(":settings"))
+    implementation(project(":core-models"))
+    implementation(project(":diagnostics"))
+    implementation(project(":profiles"))
     // What a ping counts and the device report lists: chord charts, calendar and Song Library use,
     // conversions, and the cameras, DeckLink, VLC, NDI/OMT and Chromium the machine has.
-    implementation(projects.songChords)
-    implementation(projects.calendar)
-    implementation(projects.converter)
-    implementation(projects.songlibrary)
-    implementation(projects.canvasEngine)
-    implementation(projects.mediaEngine)
-    implementation(projects.webEngine)
-    implementation(projects.liveOutput)
-    implementation(projects.ndi)
-    implementation(projects.omt)
+    implementation(project(":song-chords"))
+    implementation(project(":calendar"))
+    implementation(project(":converter"))
+    implementation(project(":songlibrary"))
+    implementation(project(":canvas-engine"))
+    implementation(project(":media-engine"))
+    implementation(project(":web-engine"))
+    implementation(project(":live-output"))
+    implementation(project(":ndi"))
+    implementation(project(":omt"))
     // GpuInfo's Windows display-adapter enumeration.
     implementation(libs.jna)
 
@@ -32,6 +32,6 @@ dependencies {
 
     testImplementation(kotlin("test"))
     testImplementation(libs.kotlinx.coroutines.test)
-    testImplementation(testFixtures(projects.diagnostics))
+    testImplementation(testFixtures(project(":diagnostics")))
 }
 

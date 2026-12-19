@@ -18,14 +18,14 @@ dependencies {
     // output, a deck and the embedded browser: all of it is in their signatures.
     api(libs.compose.runtime)
     api(libs.compose.ui)
-    api(projects.sharedUi)
-    api(projects.coreModels)
-    api(projects.presentationEngine)
+    api(project(":shared-ui"))
+    api(project(":core-models"))
+    api(project(":presentation-engine"))
     api(libs.jcefmaven)
     // The live off-screen page crosses WebOutput for the tab to draw and control.
-    api(projects.webEngine)
+    api(project(":web-engine"))
 
     testImplementation(kotlin("test"))
     // pdfDeck(): a Deck without parsing one, for the deck port's default arguments.
-    testImplementation(testFixtures(projects.presentationEngine))
+    testImplementation(testFixtures(project(":presentation-engine")))
 }

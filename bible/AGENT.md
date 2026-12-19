@@ -17,7 +17,7 @@ It is **not** the other three Bible modules, and the names are easy to confuse:
 | `:bible-formats` | the download catalogues, and converting USFX/Zefania **into** `.spb` |
 | `:core-models` | `SelectedVerse` — what the app has selected, not what the file holds |
 
-A real Gradle module of this build: `include(":bible")`, `implementation(projects.bible)`.
+A real Gradle module of this build: `include(":bible")`, `implementation(project(":bible"))`.
 
 ## What `:composeApp` uses from it
 
@@ -52,7 +52,7 @@ that trap before this module existed.
 
 `SpbFixture` (in `src/testFixtures`) writes real `.spb` files. It lives here because this module
 owns that format, and **thirty-three suites in `:composeApp` build their fixtures with it** —
-`testFixtures(projects.bible)`. Do not copy it into a suite; take it from here.
+`testFixtures(project(":bible"))`. Do not copy it into a suite; take it from here.
 
 ## Gates
 

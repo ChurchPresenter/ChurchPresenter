@@ -11,17 +11,17 @@ plugins {
 
 dependencies {
     // The port to the live output this tab declares against.
-    api(projects.outputApi)
-    implementation(projects.sharedUi)
-    implementation(projects.strings)
-    implementation(projects.icons)
-    implementation(projects.composables)
-    implementation(projects.coreModels)
-    implementation(projects.settings)
-    implementation(projects.theme)
-    implementation(projects.diagnostics)
+    api(project(":output-api"))
+    implementation(project(":shared-ui"))
+    implementation(project(":strings"))
+    implementation(project(":icons"))
+    implementation(project(":composables"))
+    implementation(project(":core-models"))
+    implementation(project(":settings"))
+    implementation(project(":theme"))
+    implementation(project(":diagnostics"))
     // The players, MediaViewModel and subtitles the tab drives; its API names them.
-    api(projects.mediaEngine)
+    api(project(":media-engine"))
 
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.swing)
@@ -36,9 +36,9 @@ dependencies {
     implementation(libs.compose.material.icons.extended)
 
     testImplementation(kotlin("test"))
-    testImplementation(testFixtures(projects.coreModels))
-    testImplementation(testFixtures(projects.sharedUi))
-    testImplementation(testFixtures(projects.diagnostics))
+    testImplementation(testFixtures(project(":core-models")))
+    testImplementation(testFixtures(project(":shared-ui")))
+    testImplementation(testFixtures(project(":diagnostics")))
     testImplementation(libs.compose.uiTestJunit4)
     testImplementation(libs.compose.uiTest)
     testImplementation(libs.kotlinx.coroutines.test)

@@ -12,14 +12,14 @@ plugins {
 }
 
 dependencies {
-    implementation(projects.sharedUi)
-    implementation(projects.coreModels)
-    implementation(projects.strings)
-    implementation(projects.icons)
-    implementation(projects.settings)
-    implementation(projects.theme)
-    implementation(projects.composables)
-    implementation(projects.bible)
+    implementation(project(":shared-ui"))
+    implementation(project(":core-models"))
+    implementation(project(":strings"))
+    implementation(project(":icons"))
+    implementation(project(":settings"))
+    implementation(project(":theme"))
+    implementation(project(":composables"))
+    implementation(project(":bible"))
 
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.swing)
@@ -32,11 +32,11 @@ dependencies {
 
     // The tab-driving helpers and the miniature dictionary, shared with :composeApp's dictionary
     // screenshot suite and its server tests.
-    testFixturesImplementation(projects.theme)
-    testFixturesImplementation(projects.settings)
+    testFixturesImplementation(project(":theme"))
+    testFixturesImplementation(project(":settings"))
     testFixturesImplementation(libs.kotlinx.coroutines.core)
-    testFixturesImplementation(projects.sharedUi)
-    testFixturesImplementation(testFixtures(projects.sharedUi))
+    testFixturesImplementation(project(":shared-ui"))
+    testFixturesImplementation(testFixtures(project(":shared-ui")))
     testFixturesImplementation(libs.kotlinx.serialization.json)
     testFixturesImplementation(libs.mockk)
     testFixturesImplementation(compose.desktop.currentOs)
@@ -44,8 +44,8 @@ dependencies {
     testFixturesImplementation(libs.compose.uiTest)
 
     testImplementation(kotlin("test"))
-    testImplementation(testFixtures(projects.sharedUi))
-    testImplementation(testFixtures(projects.bible))
+    testImplementation(testFixtures(project(":shared-ui")))
+    testImplementation(testFixtures(project(":bible")))
     testImplementation(libs.compose.uiTestJunit4)
     testImplementation(libs.compose.uiTest)
     testImplementation(libs.kotlinx.coroutines.test)

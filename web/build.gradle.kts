@@ -8,16 +8,16 @@ plugins {
 
 dependencies {
     // The port to the live output this tab declares against.
-    api(projects.outputApi)
+    api(project(":output-api"))
     // JCEF and the embedded web view the tab browses with; its API names them.
-    api(projects.webEngine)
-    implementation(projects.sharedUi)
-    implementation(projects.strings)
-    implementation(projects.icons)
-    implementation(projects.coreModels)
-    implementation(projects.settings)
-    implementation(projects.theme)
-    implementation(projects.composables)
+    api(project(":web-engine"))
+    implementation(project(":shared-ui"))
+    implementation(project(":strings"))
+    implementation(project(":icons"))
+    implementation(project(":core-models"))
+    implementation(project(":settings"))
+    implementation(project(":theme"))
+    implementation(project(":composables"))
 
     implementation(libs.kotlinx.coroutines.core)
 
@@ -26,10 +26,10 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.compose.material.icons.extended)
 
-    testImplementation(testFixtures(projects.webEngine))
+    testImplementation(testFixtures(project(":web-engine")))
 
     testImplementation(kotlin("test"))
-    testImplementation(testFixtures(projects.sharedUi))
+    testImplementation(testFixtures(project(":shared-ui")))
     testImplementation(libs.compose.uiTestJunit4)
     testImplementation(libs.compose.uiTest)
     testImplementation(libs.mockk)

@@ -18,7 +18,7 @@ Macros (`docs/SHOW_CONTROL.md`, Macros) as the operator sees them:
 The macro itself — `Macro`, its key slot (`forKeySlot`) and the macros file — is `:settings`'; what
 a step does and runs is `:show-control`'s; the step editors are `:schedule`'s (`RowActionFields`).
 
-A real Gradle module of this build: `include(":macros")`, `implementation(projects.macros)`. Its
+A real Gradle module of this build: `include(":macros")`, `implementation(project(":macros"))`. Its
 only consumer is `:composeApp`. An integration-layer module: it takes `:composables` (the Macro Builder's
 controls), `:shared-ui`, `:strings`, `:icons` (the right-click menu's icons), `:core-models`, `:settings`, `:theme`, `:show-control`,
 `:schedule` and `:dialogs` (for `DialogFrame`).

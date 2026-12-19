@@ -10,7 +10,7 @@ Pexels/Pixabay stock search. The playback under it -- `MediaViewModel`, the VLC 
 `EmbeddedVideoDecoder` a presentation's video layers play through, `MediaPresenter`, the subtitle
 overlay and parser -- is `:media-engine`'s, in this module's packages, which this module takes with
 `api`. A real Gradle module of this build — `include(":media")`,
-`implementation(projects.media)`. Its consumers are `:composeApp` and `:profiles` (the stock
+`implementation(project(":media"))`. Its consumers are `:composeApp` and `:profiles` (the stock
 browser).
 
 It takes `:media-engine`, `:shared-ui`, `:strings`, `:icons`, `:core-models`, `:settings`, `:theme`

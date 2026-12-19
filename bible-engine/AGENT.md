@@ -12,7 +12,7 @@ speech-to-text feed, decides which Bible verse is being spoken — stated outrig
 passage being read, or matched by verse text — and emits `scripture.*` events over a Ktor
 WebSocket. It is what drives the app's auto-follow.
 
-A real Gradle module of this build: `include(":bible-engine")`, `implementation(projects.bibleEngine)`.
+A real Gradle module of this build: `include(":bible-engine")`, `implementation(project(":bible-engine"))`.
 Package `engine`, unchanged from when it was a separate build, so no import in the app changed.
 
 ## How the app uses it
