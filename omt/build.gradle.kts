@@ -9,7 +9,7 @@ dependencies {
     implementation(libs.jna)
 
     // CrashReporter only. Not `api`: no OMT signature mentions a diagnostics type.
-    implementation(projects.diagnostics)
+    implementation(project(":diagnostics"))
 
     testImplementation(kotlin("test"))
     // FakeOmtLibrary is a fixture rather than a test class because :composeApp's own OMT tests need

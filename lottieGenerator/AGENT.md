@@ -16,7 +16,7 @@ its own installable app, and as a window the running app opens — from the Lowe
 (where it knows the presenter resolution and the configured output folder) and from the Help menu.
 
 A real Gradle module of this build: `include(":lottieGenerator")`,
-`implementation(projects.lottieGenerator)`. It is **not** mounted through `kotlin.srcDir` any more;
+`implementation(project(":lottieGenerator"))`. It is **not** mounted through `kotlin.srcDir` any more;
 `:composeApp` depends on the project like any other.
 
 ## What `:composeApp` uses from it
@@ -157,5 +157,5 @@ Both CI steps are gated on this directory or the shared build files changing.
 `kotlinx-coroutines-swing`, and `compottie` + `compottie-dot` for previewing the Lottie it writes.
 All from `gradle/libs.versions.toml`.
 
-Plus **`projects.theme`** — the shared Material layer (see **Theme** above). It is the only module
+Plus **`project(":theme")`** — the shared Material layer (see **Theme** above). It is the only module
 dependency here, and it brings nothing but Compose.

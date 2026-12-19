@@ -6,7 +6,7 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 
 The **Bible editor**: a window for restoring the verses a translation is missing and fixing clear
 typing mistakes, opened from the **Tools** menu. A real Gradle module of this
-build — `include(":bible-editor")`, `implementation(projects.bibleEditor)`.
+build — `include(":bible-editor")`, `implementation(project(":bible-editor"))`.
 
 It **never rewrites a `.spb` file.** Every change is an entry in one history file,
 `bible-edits.json`, in the folder the app hands it (the app's data folder). What a verse reads as

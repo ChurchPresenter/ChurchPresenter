@@ -6,7 +6,7 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 
 **Everything the app persists**: the settings data classes, the `SettingsManager` that loads,
 migrates and saves `settings.json`, and the `Constants` those defaults are spelled with. A real
-Gradle module of this build: `include(":settings")`, `implementation(projects.settings)`.
+Gradle module of this build: `include(":settings")`, `implementation(project(":settings"))`.
 
 **The packages are `org.churchpresenter.settings` and `org.churchpresenter.settings.utils`.** The
 module held three of the app's own packages — `…churchpresenter.data.settings`,

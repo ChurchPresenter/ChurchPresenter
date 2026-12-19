@@ -15,7 +15,7 @@ tablets, Bitfocus Companion and other ChurchPresenter instances talk to. Also he
 - the Instance Link client, its view model and its log (`InstanceLinkLogger`);
 - the remote-event types the approval dialog shows.
 
-A real Gradle module of this build: `include(":server")`, `implementation(projects.server)`. A plain
+A real Gradle module of this build: `include(":server")`, `implementation(project(":server"))`. A plain
 Kotlin module with no Compose. Its consumers are `:composeApp`, `:server-ui`, `:app-settings` and
 `:dialogs`.
 

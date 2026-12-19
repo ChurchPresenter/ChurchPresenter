@@ -9,7 +9,7 @@ import java.io.File
  * [Deck]'s constructor and [DeckSource] are `internal` on purpose — only the loaders in this module
  * build a deck, and how it reproduces pixels is not part of the public contract. This fixture is
  * the sanctioned way past that for consumers' tests, which is why it lives in `testFixtures` and
- * not in `main`: take `testFixtures(projects.presentationEngine)` to reach it.
+ * not in `main`: take `testFixtures(project(":presentation-engine"))` to reach it.
  */
 fun pdfDeck(
     sourceFile: File,

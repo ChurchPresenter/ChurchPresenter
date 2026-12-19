@@ -5,7 +5,7 @@ plugins {
 
 dependencies {
     // An action can carry a schedule item, and names its layer the way the live show spells it.
-    api(projects.coreModels)
+    api(project(":core-models"))
     api(libs.kotlinx.serialization.json)
     api(libs.kotlinx.coroutines.core)
 

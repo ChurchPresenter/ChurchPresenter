@@ -6,7 +6,7 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 
 The app's user-facing strings: `values/strings.xml` (English) and every `values-<code>/strings.xml`
 locale, and nothing else — no Kotlin source. A real Gradle module of this build —
-`include(":strings")`, `implementation(projects.strings)`.
+`include(":strings")`, `implementation(project(":strings"))`.
 
 `:composeApp` is its only consumer. `:calendar` and `:songlibrary` keep their own `composeResources`.
 

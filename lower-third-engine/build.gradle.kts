@@ -9,12 +9,12 @@ plugins {
 }
 
 dependencies {
-    implementation(projects.sharedUi)
-    implementation(projects.settings)
-    implementation(projects.diagnostics)
-    implementation(projects.atem)
-    implementation(projects.lottieGenerator)
-    implementation(projects.presentationEngine)
+    implementation(project(":shared-ui"))
+    implementation(project(":settings"))
+    implementation(project(":diagnostics"))
+    implementation(project(":atem"))
+    implementation(project(":lottieGenerator"))
+    implementation(project(":presentation-engine"))
 
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.swing)
@@ -26,8 +26,8 @@ dependencies {
     implementation(libs.compose.material3)
 
     testImplementation(kotlin("test"))
-    testImplementation(testFixtures(projects.atem))
-    testImplementation(testFixtures(projects.sharedUi))
+    testImplementation(testFixtures(project(":atem")))
+    testImplementation(testFixtures(project(":shared-ui")))
     testImplementation(libs.compose.uiTestJunit4)
     testImplementation(libs.compose.uiTest)
     testImplementation(libs.kotlinx.coroutines.test)

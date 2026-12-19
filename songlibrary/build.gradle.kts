@@ -12,12 +12,12 @@ compose.resources {
 }
 
 dependencies {
-    implementation(projects.coreModels)
-    implementation(projects.songChords)
-    implementation(projects.theme)
-    implementation(projects.sharedUi)
-    implementation(projects.composables)
-    implementation(projects.icons)
+    implementation(project(":core-models"))
+    implementation(project(":song-chords"))
+    implementation(project(":theme"))
+    implementation(project(":shared-ui"))
+    implementation(project(":composables"))
+    implementation(project(":icons"))
 
     implementation(libs.kotlinx.coroutines.core)
 
@@ -29,7 +29,7 @@ dependencies {
     testImplementation(kotlin("test"))
     testImplementation(libs.compose.uiTestJunit4)
     testImplementation(libs.kotlinx.coroutines.test)
-    testImplementation(testFixtures(projects.sharedUi))
+    testImplementation(testFixtures(project(":shared-ui")))
     testImplementation(libs.compose.uiTest)
     testImplementation(libs.roborazzi.composeDesktop)
 }

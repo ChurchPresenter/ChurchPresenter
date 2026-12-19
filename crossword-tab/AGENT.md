@@ -7,7 +7,7 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 The hidden **Crossword** tab (unlocked by a key sequence in `MainDesktopKeys.kt`): the tab itself
 (`CrosswordTab`, with its pieces in `CrosswordTabParts.kt`) and the decoder and layout engine for
 the puzzles it plays (`data/CrosswordData.kt`). A real Gradle module of this build —
-`include(":crossword-tab")`, `implementation(projects.crosswordTab)`. `:composeApp` is its only
+`include(":crossword-tab")`, `implementation(project(":crossword-tab"))`. `:composeApp` is its only
 consumer.
 
 It takes `:strings`, `:theme` and `:settings` — and nothing of `:composeApp`'s, and **never

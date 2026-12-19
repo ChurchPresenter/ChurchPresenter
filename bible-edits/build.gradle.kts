@@ -5,10 +5,10 @@ plugins {
 
 dependencies {
     // The loaded module the saved corrections are laid over.
-    implementation(projects.bible)
-    implementation(projects.diagnostics)
+    implementation(project(":bible"))
+    implementation(project(":diagnostics"))
     implementation(libs.kotlinx.serialization.json)
 
     testImplementation(kotlin("test"))
-    testImplementation(testFixtures(projects.bible))
+    testImplementation(testFixtures(project(":bible")))
 }

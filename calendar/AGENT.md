@@ -6,7 +6,7 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 
 The **Calendar Manager**: every planned service, on a month grid, each with a run of show — opened
 from the Tools menu beside the Song Library Manager. A real Gradle module of this build —
-`include(":calendar")`, `implementation(projects.calendar)`.
+`include(":calendar")`, `implementation(project(":calendar"))`.
 
 It takes `:calendar-core` (its model), `:core-models`, `:theme`, `:composables` (its controls), `:icons` and `:show-control` (what an `obsScene` or `atemKey` cue comes to,
 `cueAsAction`, run by the app through `CalendarHost.runAction`), and nothing else of the app's.

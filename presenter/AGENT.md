@@ -20,7 +20,7 @@ What the song and Bible outputs draw:
   (`stt.presenter`), `AnnouncementsPresenter` (`announcements.presenter`) and `DictionaryPresenter`
   (`dictionary.presenter`). An output draws them, so they live where the output may reach.
 
-A real Gradle module of this build: `include(":presenter")`, `implementation(projects.presenter)`.
+A real Gradle module of this build: `include(":presenter")`, `implementation(project(":presenter"))`.
 Its consumers are `:composeApp` and `:live-output`. `:live-output` keeps the output windows
 (`PresenterScreen`, `PresenterOutputContent`), `PresenterManager` and the transitions that drive the
 bands, and the off-screen outputs (NDI, OMT, Browser Source, DeckLink, the scene pump); the app keeps
@@ -39,7 +39,7 @@ It takes `:shared-ui`, `:strings`, `:icons`, `:core-models`, `:settings`, `:diag
 
 `src/testFixtures` holds `LottieBandTestSupport`, the generated band template the Lottie suites point
 the settings at. `:composeApp`'s band and transition suites use it too
-(`testFixtures(projects.presenter)`).
+(`testFixtures(project(":presenter"))`).
 
 ## Rules
 

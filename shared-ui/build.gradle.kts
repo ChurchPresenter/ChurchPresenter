@@ -14,15 +14,15 @@ plugins {
 }
 
 dependencies {
-    api(projects.strings)
-    api(projects.icons)
-    implementation(projects.composables)
-    implementation(projects.coreModels)
-    implementation(projects.settings)
-    implementation(projects.theme)
-    implementation(projects.songChords)
-    implementation(projects.bible)
-    implementation(projects.diagnostics)
+    api(project(":strings"))
+    api(project(":icons"))
+    implementation(project(":composables"))
+    implementation(project(":core-models"))
+    implementation(project(":settings"))
+    implementation(project(":theme"))
+    implementation(project(":song-chords"))
+    implementation(project(":bible"))
+    implementation(project(":diagnostics"))
 
     // The file chooser: DBus for the Linux portal, FileKit for the native Windows and macOS
     // dialogs. FileKit's own native UNIX transport conflicts with the junixsocket one, so it is
@@ -44,8 +44,8 @@ dependencies {
     implementation(libs.compose.material.icons.extended)
 
     testImplementation(kotlin("test"))
-    testImplementation(testFixtures(projects.coreModels))
-    testImplementation(testFixtures(projects.bible))
+    testImplementation(testFixtures(project(":core-models")))
+    testImplementation(testFixtures(project(":bible")))
     testImplementation(libs.mockk)
 
     // The screenshot harness both this module's and :composeApp's `…ScreenshotTest` suites shoot through.
@@ -53,8 +53,8 @@ dependencies {
     testFixturesImplementation(libs.compose.material3)
     testFixturesImplementation(libs.compose.uiTest)
     testFixturesImplementation(libs.roborazzi.composeDesktop)
-    testFixturesImplementation(projects.theme)
-    testFixturesImplementation(projects.settings)
+    testFixturesImplementation(project(":theme"))
+    testFixturesImplementation(project(":settings"))
     testFixturesImplementation(kotlin("test"))
     testImplementation(libs.roborazzi.composeDesktop)
     testImplementation(libs.compose.uiTest)

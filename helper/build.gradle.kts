@@ -8,16 +8,16 @@ plugins {
 }
 
 dependencies {
-    implementation(projects.sharedUi)
-    implementation(projects.strings)
-    implementation(projects.icons)
-    implementation(projects.coreModels)
+    implementation(project(":shared-ui"))
+    implementation(project(":strings"))
+    implementation(project(":icons"))
+    implementation(project(":core-models"))
     // parseReference, for "show John 3:16" -- the light reference parser, not :bible-engine's.
-    implementation(projects.calendarCore)
-    implementation(projects.diagnostics)
-    implementation(projects.settings)
-    implementation(projects.theme)
-    implementation(projects.composables)
+    implementation(project(":calendar-core"))
+    implementation(project(":diagnostics"))
+    implementation(project(":settings"))
+    implementation(project(":theme"))
+    implementation(project(":composables"))
 
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.swing)
@@ -29,7 +29,7 @@ dependencies {
     implementation(libs.compose.material.icons.extended)
 
     testImplementation(kotlin("test"))
-    testImplementation(testFixtures(projects.sharedUi))
+    testImplementation(testFixtures(project(":shared-ui")))
     testImplementation(libs.compose.uiTestJunit4)
     testImplementation(libs.compose.uiTest)
     testImplementation(libs.kotlinx.coroutines.test)

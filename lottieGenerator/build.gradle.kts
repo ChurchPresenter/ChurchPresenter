@@ -15,8 +15,8 @@ dependencies {
     implementation(libs.compose.material3)
     // The app's colour schemes, typography and semantic colours — this tool no longer
     // builds its own Material layer, only its hand-drawn panel palette.
-    implementation(projects.theme)
-    implementation(projects.composables)
+    implementation(project(":theme"))
+    implementation(project(":composables"))
     implementation(libs.compose.material.icons.extended)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.swing)
@@ -26,11 +26,11 @@ dependencies {
     testImplementation(kotlin("test"))
     testImplementation(libs.compose.uiTest)
     testImplementation(libs.compose.uiTestJunit4)
-    testImplementation(testFixtures(projects.sharedUi))
+    testImplementation(testFixtures(project(":shared-ui")))
     testImplementation(libs.roborazzi.composeDesktop)
     // The screenshot suite reports a hung capture with the shared thread dump.
-    testImplementation(projects.diagnostics)
-    testImplementation(testFixtures(projects.diagnostics))
+    testImplementation(project(":diagnostics"))
+    testImplementation(testFixtures(project(":diagnostics")))
 }
 
 tasks.register<JavaExec>("dumpStyleReview") {

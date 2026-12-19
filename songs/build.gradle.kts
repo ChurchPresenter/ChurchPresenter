@@ -8,21 +8,21 @@ plugins {
 }
 
 dependencies {
-    implementation(projects.sharedUi)
-    implementation(projects.strings)
-    implementation(projects.icons)
-    implementation(projects.composables)
-    implementation(projects.coreModels)
-    implementation(projects.settings)
+    implementation(project(":shared-ui"))
+    implementation(project(":strings"))
+    implementation(project(":icons"))
+    implementation(project(":composables"))
+    implementation(project(":core-models"))
+    implementation(project(":settings"))
     // A song that could not be saved is logged, as well as shown in the editor.
-    implementation(projects.diagnostics)
-    implementation(projects.theme)
-    implementation(projects.songChords)
+    implementation(project(":diagnostics"))
+    implementation(project(":theme"))
+    implementation(project(":song-chords"))
     // The song editor: its chord preview draws `ChordLine`, and its footer formats the typical
     // live time the way the calendar does. The Background button is the app's, passed in as a slot,
     // so `:profiles` is only on the test classpath below.
-    implementation(projects.presenter)
-    implementation(projects.calendarCore)
+    implementation(project(":presenter"))
+    implementation(project(":calendar-core"))
 
     // Mac SongPresenter `.sps` libraries are SQLite files.
     implementation(libs.sqlite.jdbc)
@@ -36,12 +36,12 @@ dependencies {
     implementation(libs.compose.material.icons.extended)
 
     // The tab-driving harness and its fixtures, shared with :composeApp's suites.
-    testFixturesImplementation(projects.theme)
-    testFixturesImplementation(projects.settings)
-    testFixturesImplementation(projects.coreModels)
-    testFixturesImplementation(projects.sharedUi)
+    testFixturesImplementation(project(":theme"))
+    testFixturesImplementation(project(":settings"))
+    testFixturesImplementation(project(":core-models"))
+    testFixturesImplementation(project(":shared-ui"))
     // PinnedFonts, which every screenshot of the tab is taken inside.
-    testFixturesImplementation(testFixtures(projects.sharedUi))
+    testFixturesImplementation(testFixtures(project(":shared-ui")))
     testFixturesImplementation(compose.desktop.currentOs)
     testFixturesImplementation(libs.compose.material3)
     testFixturesImplementation(libs.compose.uiTest)
@@ -50,9 +50,9 @@ dependencies {
     testImplementation(kotlin("test"))
     // A stand-in AWT window for the editors' keyboard focus, which no headless run can open.
     testImplementation(libs.mockk)
-    testImplementation(testFixtures(projects.sharedUi))
+    testImplementation(testFixtures(project(":shared-ui")))
     // The editor's suites draw the real Background button in its slot, as the app does.
-    testImplementation(projects.profiles)
+    testImplementation(project(":profiles"))
     testImplementation(libs.compose.uiTestJunit4)
     testImplementation(libs.compose.uiTest)
     testImplementation(libs.kotlinx.coroutines.test)

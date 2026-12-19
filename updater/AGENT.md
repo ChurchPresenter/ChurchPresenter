@@ -15,7 +15,7 @@ The in-app updater. It holds:
 - `deleteLeftoverUpdateInstallers`, which clears the previous update's installer at launch;
 - `StorePackage`, whether this is a Microsoft Store install (the Store updates those itself).
 
-A real Gradle module of this build: `include(":updater")`, `implementation(projects.updater)`.
+A real Gradle module of this build: `include(":updater")`, `implementation(project(":updater"))`.
 `:composeApp` is its only consumer: `Main.kt` initialises it and clears old installers,
 `MainWindow` runs the launch check, the menu's Check for Updates (`MainWindowChrome`) runs a manual
 one, `MainWindowDialogs` opens the window, and `AutoStartManager` reads `StorePackage`.

@@ -12,7 +12,7 @@ abbreviations, the long-verse split, the Bible Engine client (`BibleEngineClient
 catalogue browser (`catalog/`: `BibleCatalogBrowserDialog`, `BibleCatalogViewModel`), which Settings → System
 opens.
 
-A real Gradle module of this build: `include(":bible-tab")`, `implementation(projects.bibleTab)`.
+A real Gradle module of this build: `include(":bible-tab")`, `implementation(project(":bible-tab"))`.
 Its consumers are `:composeApp` and `:live-output`. Besides the tab the app uses `BibleViewModel`
 (presenter wiring, remote commands, Instance Link), `VerseSequenceLog`, `BibleBookAbbreviations`
 (Planning Center scripture detection, the calendar) and the long-verse constants (Profiles → Bible).

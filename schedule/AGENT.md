@@ -8,7 +8,7 @@ The **Schedule** tab: the running order in the side panel, with its rows, notes,
 reorder, files dropped in from outside the app, the toolbar, and the calendar notices under Add
 Files. `ScheduleViewModel` lives here, along with the `.cps` files it opens, saves and autosaves.
 
-A real Gradle module of this build: `include(":schedule")`, `implementation(projects.schedule)`.
+A real Gradle module of this build: `include(":schedule")`, `implementation(project(":schedule"))`.
 `:composeApp` is its only consumer. Besides the tab it uses `ScheduleViewModel` (the menu, remote
 commands, the calendar, Instance Link) and `LocalOpenCalendar`.
 

@@ -13,7 +13,7 @@ Rules, structure and commands for this module only. The repo-wide rules are in t
 - `CompanionSatelliteSettingsTab`, the Settings page that edits the connections and their placements.
 
 A real Gradle module of this build: `include(":companion-surface")`,
-`implementation(projects.companionSurface)`. `:composeApp` is its only consumer: the tab area and
+`implementation(project(":companion-surface"))`. `:composeApp` is its only consumer: the tab area and
 the two sidebars draw the panel, `CompanionSatelliteWiring` reconciles connections with settings,
 and the Settings tab connects and disconnects through the view model.
 

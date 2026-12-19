@@ -9,7 +9,7 @@ specific time or clock). The tab and `AnnouncementsViewModel` live here; `Announ
 the announcement on an output, is `:presenter`'s, in this module's `presenter` package.
 
 A real Gradle module of this build: `include(":announcements")`,
-`implementation(projects.announcements)`. Its consumer is `:composeApp`.
+`implementation(project(":announcements"))`. Its consumer is `:composeApp`.
 `:live-output`'s `PresenterManager` uses `AnnouncementsViewModel.formatTimer`.
 
 It takes `:shared-ui`, `:strings`, `:icons`, `:core-models`, `:settings` and `:theme`, and nothing of
