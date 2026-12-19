@@ -313,8 +313,8 @@ class SimpleSongEditorTest {
         editor(song = aSong(lyrics = listOf("[Verse 1]", "one", "[---]", "two", "[---]", "three"))) { _ ->
             onNodeWithText("Slides").performClick()
             waitForIdle()
-            onNodeWithText("1  Verse 1 (1/3)").assertExists()
-            onNodeWithText("3  Verse 1 (3/3)").assertExists()
+            onNodeWithText("Verse 1 (1/3)").assertExists()
+            onNodeWithText("Verse 1 (3/3)").assertExists()
             onNodeWithText("3 slides").assertExists()
         }
 

@@ -134,6 +134,29 @@ class FontStylingButtonsTest {
     }
 
     @Test
+    fun `outline is drawn only when asked for`() = runComposeUiTest {
+        val toggled = mutableListOf<TextStyleToggle>()
+        var shown by mutableStateOf<Set<TextStyleToggle>?>(null)
+        setContent {
+            HosannaSurface {
+                val styles = shown
+                if (styles == null) {
+                    TextStyleToggles(emptyMap(), { toggled += it }, { it.name })
+                } else {
+                    TextStyleToggles(emptyMap(), { toggled += it }, { it.name }, shown = styles)
+                }
+            }
+        }
+        onNodeWithContentDescription("Shadow").assertExists()
+        onNodeWithContentDescription("Outline").assertDoesNotExist()
+        shown = TextStyleToggle.entries.toSet()
+        waitForIdle()
+        onNodeWithContentDescription("Outline").assert(checkbox).performClick()
+        waitForIdle()
+        assertEquals(listOf(TextStyleToggle.Outline), toggled)
+    }
+
+    @Test
     fun `a style's name shows as its tooltip when the keyboard reaches it`() = runComposeUiTest {
         mainClock.autoAdvance = false
         setContent { HosannaSurface { TextStyleToggles(emptyMap(), {}, { it.name }) } }

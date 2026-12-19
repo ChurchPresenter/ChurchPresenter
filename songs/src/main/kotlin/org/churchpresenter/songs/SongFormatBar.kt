@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FormatClear
 import androidx.compose.material.icons.filled.TextDecrease
@@ -22,26 +21,31 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.SongTextOverrides
+import org.churchpresenter.hosanna.composables.button.TextAlignmentButtons
+import org.churchpresenter.hosanna.composables.button.TextStyleToggles
+import org.churchpresenter.hosanna.composables.model.TextAlignment
+import org.churchpresenter.hosanna.composables.model.TextStyleToggle
+import org.churchpresenter.hosanna.composables.selection.Checkbox
 import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.sharedui.composables.ColorPickerField
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
-import org.churchpresenter.sharedui.composables.HorizontalAlignmentButtons
-import org.churchpresenter.sharedui.composables.TextStyleButtons
 import org.churchpresenter.sharedui.composables.TooltipIconButton
 import org.churchpresenter.sharedui.utils.rememberSystemFonts
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.align_center
+import org.churchpresenter.strings.generated.resources.align_left
+import org.churchpresenter.strings.generated.resources.align_right
 import org.churchpresenter.strings.generated.resources.song_format_auto_size
 import org.churchpresenter.strings.generated.resources.song_format_reset
 import org.churchpresenter.strings.generated.resources.song_look_size_down
 import org.churchpresenter.strings.generated.resources.song_look_size_up
 import org.churchpresenter.strings.generated.resources.text_outline
-import org.churchpresenter.strings.generated.resources.text_style_outline
-import org.churchpresenter.theme.components.RaisedCheckbox
-import org.churchpresenter.theme.components.TextStyleToggleButton
+import org.churchpresenter.strings.generated.resources.tooltip_bold
+import org.churchpresenter.strings.generated.resources.tooltip_italic
+import org.churchpresenter.strings.generated.resources.tooltip_shadow
+import org.churchpresenter.strings.generated.resources.tooltip_underline
 import org.jetbrains.compose.resources.stringResource
 
 /** Test handles for the formatting bar. */
@@ -51,7 +55,6 @@ internal const val FORMAT_SIZE_TAG = "song_format_size"
 private const val SIZE_STEP = 10
 private val BAR_HEIGHT = 44.dp
 private val FONT_WIDTH = 190.dp
-private val COLOR_WIDTH = 120.dp
 private val FIELD_HEIGHT = 30.dp
 private val SIZE_LABEL_WIDTH = 44.dp
 
@@ -89,21 +92,16 @@ internal fun SongFormatBar(
             fillWidth = true,
         )
         SizeControls(look.sizePercent) { v -> edit { copy(sizePercent = v) } }
-        ColorPickerField(
+        SongColorField(
             color = look.color.ifBlank { theme.lyricsColor },
             onColorChange = { v -> edit { copy(color = v) } },
-            modifier = Modifier.width(COLOR_WIDTH).height(FIELD_HEIGHT),
         )
         BarDivider()
         StyleToggles(look, theme, ::edit)
         BarDivider()
-        HorizontalAlignmentButtons(
-            selectedAlignment = look.alignment.ifBlank { theme.lyricsHorizontalAlignment },
-            onAlignmentChange = { v -> edit { copy(alignment = v) } },
-            leftValue = SongTextOverrides.ALIGN_LEFT,
-            centerValue = SongTextOverrides.ALIGN_CENTER,
-            rightValue = SongTextOverrides.ALIGN_RIGHT,
-        )
+        AlignmentButtons(look.alignment.ifBlank { theme.lyricsHorizontalAlignment }) { v ->
+            edit { copy(alignment = v) }
+        }
         BarDivider()
         AutoSizeToggle(look.autoSize ?: theme.lyricsFontSizeAutoFit) { on -> edit { copy(autoSize = on) } }
         Spacer(Modifier.weight(1f))
@@ -122,26 +120,61 @@ private fun StyleToggles(
     theme: SongSettings,
     edit: (SongTextOverrides.() -> SongTextOverrides) -> Unit,
 ) {
+    val bold = look.bold ?: theme.lyricsBold
+    val italic = look.italic ?: theme.lyricsItalic
+    val underline = look.underline ?: theme.lyricsUnderline
+    val shadow = look.shadow ?: theme.lyricsShadow
     val outline = look.outline ?: theme.outlines.lyrics.enabled
-    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-        TextStyleButtons(
-            bold = look.bold ?: theme.lyricsBold,
-            italic = look.italic ?: theme.lyricsItalic,
-            underline = look.underline ?: theme.lyricsUnderline,
-            shadow = look.shadow ?: theme.lyricsShadow,
-            onBoldChange = { on -> edit { copy(bold = on) } },
-            onItalicChange = { on -> edit { copy(italic = on) } },
-            onUnderlineChange = { on -> edit { copy(underline = on) } },
-            onShadowChange = { on -> edit { copy(shadow = on) } },
-        )
-        TextStyleToggleButton(
-            label = stringResource(Res.string.text_style_outline),
-            tooltip = stringResource(Res.string.text_outline),
-            isActive = outline,
-            fontWeight = FontWeight.Bold,
-            onClick = { edit { copy(outline = !outline) } },
-        )
-    }
+    val names = mapOf(
+        TextStyleToggle.Bold to stringResource(Res.string.tooltip_bold),
+        TextStyleToggle.Italic to stringResource(Res.string.tooltip_italic),
+        TextStyleToggle.Underline to stringResource(Res.string.tooltip_underline),
+        TextStyleToggle.Shadow to stringResource(Res.string.tooltip_shadow),
+        TextStyleToggle.Outline to stringResource(Res.string.text_outline),
+    )
+    TextStyleToggles(
+        states = mapOf(
+            TextStyleToggle.Bold to ToggleableState(bold),
+            TextStyleToggle.Italic to ToggleableState(italic),
+            TextStyleToggle.Underline to ToggleableState(underline),
+            TextStyleToggle.Shadow to ToggleableState(shadow),
+            TextStyleToggle.Outline to ToggleableState(outline),
+        ),
+        onToggle = { style ->
+            when (style) {
+                TextStyleToggle.Bold -> edit { copy(bold = !bold) }
+                TextStyleToggle.Italic -> edit { copy(italic = !italic) }
+                TextStyleToggle.Underline -> edit { copy(underline = !underline) }
+                TextStyleToggle.Shadow -> edit { copy(shadow = !shadow) }
+                TextStyleToggle.Outline -> edit { copy(outline = !outline) }
+                TextStyleToggle.Strikethrough -> Unit
+            }
+        },
+        contentDescription = { names[it].orEmpty() },
+        shown = names.keys,
+    )
+}
+
+private val ALIGNMENTS = mapOf(
+    TextAlignment.Left to SongTextOverrides.ALIGN_LEFT,
+    TextAlignment.Center to SongTextOverrides.ALIGN_CENTER,
+    TextAlignment.Right to SongTextOverrides.ALIGN_RIGHT,
+)
+
+@Composable
+private fun AlignmentButtons(selected: String, onChange: (String) -> Unit) {
+    val names = mapOf(
+        TextAlignment.Left to stringResource(Res.string.align_left),
+        TextAlignment.Center to stringResource(Res.string.align_center),
+        TextAlignment.Right to stringResource(Res.string.align_right),
+    )
+    TextAlignmentButtons(
+        horizontal = ALIGNMENTS.entries.firstOrNull { it.value == selected }?.key,
+        vertical = null,
+        onAlignmentChange = { picked -> ALIGNMENTS[picked]?.let(onChange) },
+        contentDescription = { names[it].orEmpty() },
+        shown = ALIGNMENTS.keys,
+    )
 }
 
 /** The size as a percentage of the profile's, a step down and a step up, as EasyWorship's A▼ A▲. */
@@ -170,14 +203,12 @@ private fun SizeControls(percent: Int, onChange: (Int) -> Unit) {
 /** Auto resize: on, the lyrics shrink to fit the screen; off, they keep the size set. */
 @Composable
 private fun AutoSizeToggle(on: Boolean, onChange: (Boolean) -> Unit) {
-    Row(
-        modifier = Modifier.toggleable(value = on, role = Role.Checkbox, onValueChange = onChange),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        RaisedCheckbox(checked = on, onCheckedChange = null)
-        Text(stringResource(Res.string.song_format_auto_size), style = AppTheme.typography.label)
-    }
+    Checkbox(
+        checked = on,
+        onCheckedChange = onChange,
+        label = stringResource(Res.string.song_format_auto_size),
+        compact = true,
+    )
 }
 
 @Composable

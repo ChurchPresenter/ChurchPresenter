@@ -182,7 +182,7 @@ private fun SlideCards(slides: List<LyricSection>, selected: Int, onSelect: (Int
             modifier = Modifier.padding(end = 14.dp),
         ) {
             itemsIndexed(slides) { index, slide ->
-                SlideCard(index + 1, slideLabel(slide, untitled), slide.lines, index == selected) { onSelect(index) }
+                SlideCard(index, slideLabel(slide, untitled), slide.lines, index == selected) { onSelect(index) }
             }
         }
         VerticalScrollbar(
@@ -198,7 +198,7 @@ private fun slideLabel(slide: LyricSection, untitled: String): String {
 }
 
 @Composable
-private fun SlideCard(position: Int, label: String, lines: List<String>, selected: Boolean, onClick: () -> Unit) {
+private fun SlideCard(index: Int, label: String, lines: List<String>, selected: Boolean, onClick: () -> Unit) {
     val accent = if (selected) AppTheme.colors.primary else AppTheme.colors.outlineVariant
     Column(
         modifier = Modifier
@@ -206,10 +206,10 @@ private fun SlideCard(position: Int, label: String, lines: List<String>, selecte
             .background(AppTheme.colors.surface, AppTheme.shapes.s)
             .border(if (selected) 2.dp else 1.dp, accent, AppTheme.shapes.s)
             .clickable(onClickLabel = label, onClick = onClick)
-            .testTag(SLIDE_CARD_TAG + (position - 1)),
+            .testTag(SLIDE_CARD_TAG + index),
     ) {
         Text(
-            "$position  $label",
+            label,
             style = AppTheme.typography.label,
             fontWeight = FontWeight.SemiBold,
             color = if (selected) AppTheme.colors.onPrimary else AppTheme.colors.primary,

@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.surface.Panel
 import org.churchpresenter.hosanna.composables.text.Text
@@ -35,8 +37,6 @@ import org.churchpresenter.strings.generated.resources.simple_editor_slide_count
 import org.churchpresenter.strings.generated.resources.song_number
 import org.churchpresenter.strings.generated.resources.song_title
 import org.churchpresenter.theme.ThemeMode
-import org.churchpresenter.theme.components.GhostButton
-import org.churchpresenter.theme.components.RaisedButton
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -195,20 +195,22 @@ private fun SimpleSongFooter(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        GhostButton(shape = AppTheme.shapes.row, onClick = onUseFullEditor) {
-            Text(stringResource(Res.string.simple_editor_full_editor))
-        }
+        StandardButton(
+            text = stringResource(Res.string.simple_editor_full_editor),
+            onClick = onUseFullEditor,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
         FooterMessage(stringResource(Res.string.simple_editor_slide_count, slideCount), saveError)
-        GhostButton(shape = AppTheme.shapes.row, onClick = onDismiss) {
-            Text(stringResource(Res.string.cancel))
-        }
-        RaisedButton(
-            shape = AppTheme.shapes.row,
-            enabled = saveEnabled,
+        StandardButton(
+            text = stringResource(Res.string.cancel),
+            onClick = onDismiss,
+            hierarchy = ButtonHierarchy.Tertiary,
+        )
+        StandardButton(
+            text = stringResource(Res.string.song_editor_ok),
             onClick = onSave,
-        ) {
-            Text(stringResource(Res.string.song_editor_ok))
-        }
+            enabled = saveEnabled,
+        )
     }
 }
 
