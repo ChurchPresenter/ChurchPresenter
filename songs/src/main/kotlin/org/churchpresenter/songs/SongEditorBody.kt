@@ -1,6 +1,7 @@
 package org.churchpresenter.songs
 
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.keyboardFocusRing
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -33,6 +34,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -203,7 +205,9 @@ private fun SlideCard(index: Int, label: String, lines: List<String>, selected: 
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(AppTheme.colors.surface, AppTheme.shapes.s)
+            .keyboardFocusRing(AppTheme.shapes.s)
+            .clip(AppTheme.shapes.s)
+            .background(AppTheme.colors.surface)
             .border(if (selected) 2.dp else 1.dp, accent, AppTheme.shapes.s)
             .clickable(onClickLabel = label, onClick = onClick)
             .testTag(SLIDE_CARD_TAG + index),
