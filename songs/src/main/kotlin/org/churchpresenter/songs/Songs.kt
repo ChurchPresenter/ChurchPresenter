@@ -98,8 +98,8 @@ class Songs {
                             tune = key,
                             author = author,
                             composer = composer,
-                            lyrics = lyrics
-                        )
+                            lyrics = lyrics,
+                        ),
                     )
                 }
             }

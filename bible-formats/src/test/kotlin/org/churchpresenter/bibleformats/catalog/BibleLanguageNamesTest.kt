@@ -45,7 +45,7 @@ class BibleLanguageNamesTest {
     @Test
     fun `the catalogue's own names are merged in alongside the curated ones`() {
         val names = BibleLanguageNames.resolve(
-            mapOf("ENG" to LanguageNaming("English"), "RUS" to LanguageNaming("Russian", "русский"))
+            mapOf("ENG" to LanguageNaming("English"), "RUS" to LanguageNaming("Russian", "русский")),
         )
 
         assertEquals("русский", names["RUS"]?.native)
@@ -58,7 +58,7 @@ class BibleLanguageNamesTest {
 
         assertEquals(
             LanguageNaming("Standard German", "Hochdeutsch"), names["GER"],
-            "published data replaces the snapshot entry whole, which is what lets a fix take effect"
+            "published data replaces the snapshot entry whole, which is what lets a fix take effect",
         )
     }
 
@@ -76,7 +76,7 @@ class BibleLanguageNamesTest {
             // An autonym that merely repeats the English name would render the word twice.
             assertFalse(
                 naming.native.equals(naming.english, ignoreCase = true),
-                "code '$code' repeats '${naming.english}' as its autonym; leave it blank instead"
+                "code '$code' repeats '${naming.english}' as its autonym; leave it blank instead",
             )
         }
     }

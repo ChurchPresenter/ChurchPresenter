@@ -293,10 +293,10 @@ internal fun migrateProjectionSettings(raw: String): String {
     if ("screenAssignments" in proj) return raw // already new format
 
     val oldKeys = setOf("screen1Assignment", "screen2Assignment",
-        "screen3Assignment", "screen4Assignment", "numberOfWindows")
+        "screen3Assignment", "screen4Assignment", "numberOfWindows",)
     val assignments = buildJsonArray {
         for (key in listOf("screen1Assignment", "screen2Assignment",
-                           "screen3Assignment", "screen4Assignment")) {
+                           "screen3Assignment", "screen4Assignment",)) {
             val value = proj[key]
             if (value != null) add(value)
         }

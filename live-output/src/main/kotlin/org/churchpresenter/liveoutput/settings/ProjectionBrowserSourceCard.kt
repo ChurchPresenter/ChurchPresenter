@@ -91,7 +91,7 @@ SettingsSection(title = stringResource(Res.string.browser_source_outputs)) {
     Text(
         text = stringResource(Res.string.browser_source_outputs_help),
         style = AppTheme.typography.caption,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     Spacer(modifier = Modifier.height(8.dp))
 
@@ -106,7 +106,7 @@ SettingsSection(title = stringResource(Res.string.browser_source_outputs)) {
                 .fillMaxWidth()
                 .background(AppTheme.colors.surfaceVariant.copy(alpha = 0.5f), AppTheme.shapes.tag)
                 .padding(10.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             var showRemoveConfirm by remember { mutableStateOf(false) }
             val defaultLabel = stringResource(Res.string.browser_source_output_label, i + 1)
@@ -187,12 +187,12 @@ private fun BrowserSourceHeaderRow(
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(
             modifier = Modifier.weight(1f),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             LabeledSwitch(
                 checked = output.browserSourceEnabled,
@@ -217,7 +217,7 @@ private fun BrowserSourceHeaderRow(
                     fontFamily = AppTheme.typography.code.fontFamily,
                     color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
@@ -278,7 +278,7 @@ private fun RemoveBrowserSourceDialog(outputLabel: String, onRemove: () -> Unit,
                 onClick = onDismiss,
                 hierarchy = ButtonHierarchy.Tertiary,
             )
-        }
+        },
     )
 }
 
@@ -296,18 +296,18 @@ private fun BrowserSourceOptions(
         Row(modifier = Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Column(
                 modifier = Modifier.width(OUTPUT_PROFILE_PICKER_WIDTH),
-                horizontalAlignment = Alignment.CenterHorizontally
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Box(
                     modifier = Modifier.fillMaxWidth().height(contentLabelHeight),
-                    contentAlignment = Alignment.BottomCenter
+                    contentAlignment = Alignment.BottomCenter,
                 ) {
                     Text(
                         text = stringResource(Res.string.output_profile_picker_tooltip),
                         style = AppTheme.typography.caption,
                         color = AppTheme.colors.primary,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
                     )
                 }
                 OutputProfilePicker(
@@ -345,14 +345,14 @@ private fun FpsCell(output: ScreenAssignment, update: (ScreenAssignment) -> Unit
     Column(modifier = Modifier.width(cellWidth), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             modifier = Modifier.fillMaxWidth().height(contentLabelHeight),
-            contentAlignment = Alignment.BottomCenter
+            contentAlignment = Alignment.BottomCenter,
         ) {
             Text(
                 text = stringResource(Res.string.browser_source_fps),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.primary,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
         var fpsExpanded by remember { mutableStateOf(false) }
@@ -387,11 +387,11 @@ private fun ApiKeyRequiredCell(output: ScreenAssignment, update: (ScreenAssignme
     val contentLabelHeight = OPTION_LABEL_HEIGHT
     Column(
         modifier = Modifier.width(langDropdownWidth),
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
             modifier = Modifier.fillMaxWidth().height(contentLabelHeight),
-            contentAlignment = Alignment.BottomCenter
+            contentAlignment = Alignment.BottomCenter,
         ) {
             Text(
                 text = stringResource(Res.string.browser_source_require_api_key),
@@ -399,20 +399,20 @@ private fun ApiKeyRequiredCell(output: ScreenAssignment, update: (ScreenAssignme
                 color = AppTheme.colors.primary,
                 textAlign = TextAlign.Center,
                 maxLines = 2,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
         // As tall as the buttons beside it, so the checkbox sits on their center line.
         Box(
             modifier = Modifier.fillMaxWidth().height(OPTION_CONTROL_HEIGHT),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Tooltip(text = stringResource(Res.string.browser_source_uses_server_api_key)) {
                 CheckboxControl(
                     checked = output.browserSourceApiKeyRequired,
                     onCheckedChange = { checked ->
                         update(output.copy(browserSourceApiKeyRequired = checked))
-                    }
+                    },
                 )
             }
         }

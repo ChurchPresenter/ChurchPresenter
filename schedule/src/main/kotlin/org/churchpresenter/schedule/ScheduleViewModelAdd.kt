@@ -14,8 +14,8 @@ fun ScheduleViewModel.addSong(songNumber: Int, title: String, songbook: String, 
             songNumber = songNumber,
             title = title,
             songbook = songbook,
-            songId = songId
-        )
+            songId = songId,
+        ),
     )
 }
 
@@ -34,7 +34,7 @@ fun ScheduleViewModel.addBibleVerse(
         verseNumber = verseNumber,
         verseText = verseText,
         verseRange = verseRange,
-        bookId = bookId
+        bookId = bookId,
     ))
 }
 
@@ -44,8 +44,8 @@ fun ScheduleViewModel.addLabel(text: String, textColor: String, backgroundColor:
             id = UUID.randomUUID().toString(),
             text = text,
             textColor = textColor,
-            backgroundColor = backgroundColor
-        )
+            backgroundColor = backgroundColor,
+        ),
     )
 }
 
@@ -63,7 +63,7 @@ fun ScheduleViewModel.addPicture(
             folderName = folderName,
             imageCount = imageCount,
             soundtrack = soundtrack,
-        )
+        ),
     )
 }
 
@@ -77,7 +77,7 @@ fun ScheduleViewModel.addSinglePicture(image: File, folderImageCount: Int) {
             imageCount = folderImageCount,
             displayText = image.name,
             imagePath = image.absolutePath,
-        )
+        ),
     )
 }
 
@@ -88,8 +88,8 @@ fun ScheduleViewModel.addPresentation(filePath: String, fileName: String, slideC
             filePath = filePath,
             fileName = fileName,
             slideCount = slideCount,
-            fileType = fileType
-        )
+            fileType = fileType,
+        ),
     )
 }
 
@@ -100,8 +100,8 @@ fun ScheduleViewModel.addMedia(mediaUrl: String, mediaTitle: String, mediaType: 
             mediaUrl = mediaUrl,
             mediaTitle = mediaTitle,
             mediaType = mediaType,
-            subtitleUrl = subtitleUrl
-        )
+            subtitleUrl = subtitleUrl,
+        ),
     )
 }
 
@@ -117,8 +117,8 @@ fun ScheduleViewModel.addLowerThird(
             presetId = presetId,
             presetLabel = presetLabel,
             pauseAtFrame = pauseAtFrame,
-            pauseDurationMs = pauseDurationMs
-        )
+            pauseDurationMs = pauseDurationMs,
+        ),
     )
 }
 
@@ -189,7 +189,7 @@ fun ScheduleViewModel.addAnnouncement(
             backdrop = backdrop,
             outline = outline,
             showForSeconds = showForSeconds,
-        )
+        ),
     )
 }
 
@@ -200,7 +200,7 @@ fun ScheduleViewModel.addDictionary(number: String, word: String, transliteratio
             number = number,
             word = word,
             transliteration = transliteration,
-            definition = definition
-        )
+            definition = definition,
+        ),
     )
 }

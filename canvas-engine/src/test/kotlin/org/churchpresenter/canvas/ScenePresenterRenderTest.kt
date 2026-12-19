@@ -27,8 +27,8 @@ class ScenePresenterRenderTest {
     fun `a scene's sources are put on screen`() = runComposeUiTest {
         val scene = Scene(
             sources = listOf(
-                SceneSource.TextSource(id = "t1", name = "Text 1", text = "Welcome Home")
-            )
+                SceneSource.TextSource(id = "t1", name = "Text 1", text = "Welcome Home"),
+            ),
         )
         setContent {
             Box(screen) { ScenePresenter(scene = scene) }

@@ -31,7 +31,7 @@ fun HiddenFieldWarning(tooltip: String) {
                 Icons.Default.Warning,
                 contentDescription = null,
                 tint = AppTheme.colors.warning,
-                modifier = Modifier.size(16.dp)
+                modifier = Modifier.size(16.dp),
             )
         }
     }

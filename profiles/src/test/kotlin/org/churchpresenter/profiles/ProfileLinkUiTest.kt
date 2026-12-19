@@ -115,7 +115,7 @@ class ProfileLinkUiTest {
             assertShown("Sanctuary: 70")
             // The section list counts them per page.
             assertTrue(onAllNodes(hasTextExactly("2") and hasAnyAncestor(hasTestTag(CHANGES_CHIP_TAG)),
-                    useUnmergedTree = true)
+                    useUnmergedTree = true,)
                 .fetchSemanticsNodes().isNotEmpty())
         }
 
@@ -194,11 +194,11 @@ class ProfileLinkUiTest {
     ) { _ ->
         select("youth")
         assertEquals(6, onAllNodes(hasTestTag(REVERT_LINK_TAG) and hasAnyAncestor(hasTestTag(CONTEXT_CARD_TAG)),
-                useUnmergedTree = true)
+                useUnmergedTree = true,)
             .fetchSemanticsNodes().size)
         tap(linkTag("Show 2 more"))
         assertEquals(8, onAllNodes(hasTestTag(REVERT_LINK_TAG) and hasAnyAncestor(hasTestTag(CONTEXT_CARD_TAG)),
-                useUnmergedTree = true)
+                useUnmergedTree = true,)
             .fetchSemanticsNodes().size)
     }
 
@@ -256,6 +256,6 @@ class ProfileLinkUiTest {
             waitForIdle()
             assertEquals(Constants.DISPLAY_MODE_FULLSCREEN, made.last().displayMode)
             assertEquals(Constants.DISPLAY_MODE_FULLSCREEN,
-                    get().projectionSettings.outputProfiles.last { it.parentId == "main" }.displayMode)
+                    get().projectionSettings.outputProfiles.last { it.parentId == "main" }.displayMode,)
         }
 }

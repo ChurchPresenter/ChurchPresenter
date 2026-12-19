@@ -41,7 +41,7 @@ internal fun Route.webSocketRoute(
                             InstanceLinkLogger.log(
                                 InstanceLinkLogSide.PRIMARY,
                                 "follower_unauthorized",
-                                mapOf("reason" to "bad_api_key")
+                                mapOf("reason" to "bad_api_key"),
                             )
                             send(Frame.Text("{\"error\":\"Unauthorized\"}"))
                             return@webSocket
@@ -56,7 +56,7 @@ internal fun Route.webSocketRoute(
                     if (server.isClientBlocked(wsClientId)) {
                         InstanceLinkLogger.log(
                             InstanceLinkLogSide.PRIMARY, "follower_unauthorized",
-                            mapOf("reason" to "blocked", "deviceId" to wsClientId)
+                            mapOf("reason" to "blocked", "deviceId" to wsClientId),
                         )
                         send(Frame.Text("{\"error\":\"Blocked\"}"))
                         return@webSocket
@@ -71,7 +71,7 @@ internal fun Route.webSocketRoute(
                         InstanceLinkLogger.log(
                             InstanceLinkLogSide.PRIMARY,
                             "follower_connected",
-                            mapOf("deviceId" to wsClientId)
+                            mapOf("deviceId" to wsClientId),
                         )
                     }
 
@@ -120,14 +120,14 @@ internal fun Route.webSocketRoute(
                                 val msg = json.decodeFromString(WebSocketMessage.serializer(), frame.readText())
                                 InstanceLinkLogger.log(
                                     InstanceLinkLogSide.PRIMARY, "ws_command_received",
-                                    mapOf("type" to msg.type, "deviceId" to wsClientId)
+                                    mapOf("type" to msg.type, "deviceId" to wsClientId),
                                 )
                                 // Blocked *during* this session — the handshake check above cannot
                                 // see a decision the operator makes while the socket is already open.
                                 if (server.isClientBlocked(wsClientId)) {
                                     InstanceLinkLogger.log(
                                         InstanceLinkLogSide.PRIMARY, "ws_command_refused",
-                                        mapOf("type" to msg.type, "deviceId" to wsClientId, "reason" to "blocked")
+                                        mapOf("type" to msg.type, "deviceId" to wsClientId, "reason" to "blocked"),
                                     )
                                     sendCommandAck(msg.commandId, ok = false, reason = "blocked", json = json)
                                     return@guardFrame
@@ -143,7 +143,7 @@ internal fun Route.webSocketRoute(
                             InstanceLinkLogger.log(
                                 InstanceLinkLogSide.PRIMARY,
                                 "follower_disconnected",
-                                mapOf("deviceId" to wsClientId)
+                                mapOf("deviceId" to wsClientId),
                             )
                         }
                     }
@@ -169,16 +169,16 @@ internal suspend fun DefaultWebSocketServerSession.sendCommandAck(
                             type = Constants.WS_EVENT_COMMAND_ACK,
                             payload = json.encodeToString(
                                 CommandAckPayload.serializer(),
-                                CommandAckPayload(commandId, ok, reason)
-                            )
-                        )
+                                CommandAckPayload(commandId, ok, reason),
+                            ),
+                        ),
                     )))
                 } catch (_: Exception) {
                     // session already closing — the follower's timeout covers this
                 }
                 InstanceLinkLogger.log(
                     InstanceLinkLogSide.PRIMARY, "command_ack",
-                    mapOf("commandId" to commandId, "ok" to ok, "reason" to reason)
+                    mapOf("commandId" to commandId, "ok" to ok, "reason" to reason),
                 )
 }
 
@@ -196,25 +196,25 @@ private suspend fun DefaultWebSocketServerSession.sendConnectSnapshot(
     // A phone gets the bare signal and fetches /api/songs itself; see phoneFrame.
     val songs = if (toPhone) "" else json.encodeToString(SongCatalogResponse.serializer(), catalog)
     send(Frame.Text(json.encodeToString(WebSocketMessage.serializer(),
-        WebSocketMessage(Constants.WS_EVENT_SONGS_UPDATED, songs))))
+        WebSocketMessage(Constants.WS_EVENT_SONGS_UPDATED, songs),)))
     server._bibleCatalog.value?.let { bibleCatalog ->
         send(Frame.Text(json.encodeToString(WebSocketMessage.serializer(),
             WebSocketMessage(Constants.WS_EVENT_BIBLE_UPDATED,
-                json.encodeToString(BibleCatalogResponse.serializer(), bibleCatalog)))))
+                json.encodeToString(BibleCatalogResponse.serializer(), bibleCatalog),),)))
     }
     send(Frame.Text(json.encodeToString(WebSocketMessage.serializer(),
         WebSocketMessage(Constants.WS_EVENT_SCHEDULE_UPDATED,
-            json.encodeToString(ScheduleResponse.serializer(), ScheduleResponse(schedule, schedule.size))))))
+            json.encodeToString(ScheduleResponse.serializer(), ScheduleResponse(schedule, schedule.size)),),)))
     val presentationCatalog = server.presentations._presentationCatalog.value
     if (presentationCatalog.presentations.isNotEmpty()) {
         send(Frame.Text(json.encodeToString(WebSocketMessage.serializer(),
             WebSocketMessage(Constants.WS_EVENT_PRESENTATION_UPDATED,
-                json.encodeToString(PresentationCatalogResponse.serializer(), presentationCatalog)))))
+                json.encodeToString(PresentationCatalogResponse.serializer(), presentationCatalog),),)))
     }
     server.pictures.catalog.value?.let { pictureCatalog ->
         send(Frame.Text(json.encodeToString(WebSocketMessage.serializer(),
             WebSocketMessage(Constants.WS_EVENT_PICTURES_UPDATED,
-                json.encodeToString(PictureFolderResponse.serializer(), pictureCatalog)))))
+                json.encodeToString(PictureFolderResponse.serializer(), pictureCatalog),),)))
     }
     // Resent on every (re)connect so a follower mirroring backgrounds
     // (InstanceLinkSettings.mirrorBackgrounds) always invalidates its local asset
@@ -223,25 +223,25 @@ private suspend fun DefaultWebSocketServerSession.sendConnectSnapshot(
     // backoff reconnect) keeps serving whatever it cached last session even if the
     // primary's background changed while it was disconnected.
     send(Frame.Text(json.encodeToString(WebSocketMessage.serializer(),
-        WebSocketMessage(Constants.WS_EVENT_BACKGROUNDS_UPDATED, payload = ""))))
+        WebSocketMessage(Constants.WS_EVENT_BACKGROUNDS_UPDATED, payload = ""),)))
     // The secondary bible needs exactly the same treatment, and for exactly the same
     // reason: it is an invalidation signal with an empty payload, so a follower that
     // reconnects without it keeps serving the .spb it cached last session even if the
     // primary changed translation while it was away.
     send(Frame.Text(json.encodeToString(WebSocketMessage.serializer(),
-        WebSocketMessage(Constants.WS_EVENT_SECONDARY_BIBLE_UPDATED, payload = ""))))
+        WebSocketMessage(Constants.WS_EVENT_SECONDARY_BIBLE_UPDATED, payload = ""),)))
     send(Frame.Text(json.encodeToString(WebSocketMessage.serializer(),
         WebSocketMessage(
             type = Constants.WS_EVENT_PRESENTATION_SLIDE_CHANGED,
             payload =
                 """{"id":"${server._currentPresentationId}","index":${server._currentSlideIndex},"total":""" +
                     """${server._currentSlideTotalCount},"isPlaying":${server._presentationIsPlaying},"isLive":""" +
-                        """${server._presentationIsLive}}"""
-        ))))
+                        """${server._presentationIsLive}}""",
+        ),)))
     server._liveState.value?.let { state ->
         send(Frame.Text(json.encodeToString(WebSocketMessage.serializer(),
             WebSocketMessage(Constants.WS_EVENT_LIVE_STATE_CHANGED,
-                json.encodeToString(LiveStateDto.serializer(), state)))))
+                json.encodeToString(LiveStateDto.serializer(), state),),)))
     }
 }
 
@@ -263,7 +263,7 @@ private suspend fun guardFrame(wsClientId: String, handle: suspend () -> Unit) {
 private fun frameRefused(wsClientId: String, e: Exception) {
     InstanceLinkLogger.log(
         InstanceLinkLogSide.PRIMARY, "ws_frame_malformed",
-        mapOf("deviceId" to wsClientId, "reason" to e.message)
+        mapOf("deviceId" to wsClientId, "reason" to e.message),
     )
 }
 

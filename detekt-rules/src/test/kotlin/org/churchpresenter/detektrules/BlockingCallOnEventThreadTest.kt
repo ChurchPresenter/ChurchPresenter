@@ -23,7 +23,7 @@ class BlockingCallOnEventThreadTest {
             fun Background(path: String) {
                 if (File(path).exists()) Text(path)
             }
-            """
+            """,
         )
 
         assertEquals(1, found.size)
@@ -40,7 +40,7 @@ class BlockingCallOnEventThreadTest {
                 val image = remember(file) { ImageIO.read(file) }
                 LaunchedEffect(file) { Thread.sleep(10) }
             }
-            """
+            """,
         )
 
         assertEquals(3, found.size)
@@ -60,7 +60,7 @@ class BlockingCallOnEventThreadTest {
                 val name = Thread.currentThread().name
                 val ok = exists()
             }
-            """
+            """,
         )
 
         assertEquals(listOf("`runBlocking`", "`Files.readAllBytes`"), found.map { it.substringBefore(" in ") })
@@ -75,7 +75,7 @@ class BlockingCallOnEventThreadTest {
                 val marked = file.canonicalPath in marks
                 Button(onClick = { file.walkTopDown().toList() })
             }
-            """
+            """,
         )
 
         assertEquals(listOf("`canonicalPath`", "`walkTopDown`"), found.map { it.substringBefore(" in ") })
@@ -91,7 +91,7 @@ class BlockingCallOnEventThreadTest {
                 val inner = file.name.canonicalPath.length
                 LaunchedEffect(file) { withContext(Dispatchers.IO) { file.canonicalPath } }
             }
-            """
+            """,
         )
 
         assertEquals(1, found.size, found.toString())
@@ -106,7 +106,7 @@ class BlockingCallOnEventThreadTest {
                 val folder = File(path).takeIf { it.isDirectory }
                 val picked = File(path).isFile
             }
-            """
+            """,
         )
 
         assertEquals(listOf("`isDirectory`", "`isFile`"), found.map { it.substringBefore(" in ") })
@@ -126,7 +126,7 @@ class BlockingCallOnEventThreadTest {
                     executor.execute { file.lastModified() }
                 }
             }
-            """
+            """,
         )
 
         assertTrue(found.isEmpty(), found.toString())
@@ -145,7 +145,7 @@ class BlockingCallOnEventThreadTest {
                     launch(start = CoroutineStart.LAZY) { file.mkdirs() }
                 }
             }
-            """
+            """,
         )
 
         assertEquals(4, found.size, found.toString())
@@ -161,7 +161,7 @@ class BlockingCallOnEventThreadTest {
             fun Outer(file: File) {
                 fun helper() = file.exists()
             }
-            """
+            """,
         )
 
         assertTrue(found.isEmpty(), found.toString())
@@ -205,7 +205,7 @@ class BlockingCallOnEventThreadTest {
                     run({ file.readText() })
                 }
             }
-            """
+            """,
         )
 
         assertEquals(listOf("`readText`"), found.map { it.substringBefore(" in ") })
@@ -225,7 +225,7 @@ class BlockingCallOnEventThreadTest {
                 val check = { file.exists() }
                 val first = listOf(file)[0].exists()
             }
-            """
+            """,
         )
 
         assertEquals(2, found.size, found.toString())
@@ -241,7 +241,7 @@ class BlockingCallOnEventThreadTest {
                 make()()
                 runner()({ File("a").exists() })
             }
-            """
+            """,
         )
 
         assertEquals(listOf("`exists`"), found.map { it.substringBefore(" in ") })
@@ -268,7 +268,7 @@ class BlockingCallOnEventThreadTest {
             """
             @Composable
             fun Background(file: File) = file.exists()
-            """
+            """,
         )
 
         assertEquals(1, found.size)

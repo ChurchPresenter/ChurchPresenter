@@ -58,7 +58,7 @@ internal fun MainWindowScope.AppMenuBar() {
             onConnectToInstance = { showInstanceLinkDialog = true },
             onDisconnectInstance = { instanceLinkViewModel.disconnect() },
             isInstanceLinkConnected = isInstanceLinkActive(
-                instanceLinkViewModel.connectionStatus.collectAsState().value
+                instanceLinkViewModel.connectionStatus.collectAsState().value,
             ),
             onConverter = {
                 converterInitialTab = ConverterTab.BIBLES
@@ -74,11 +74,11 @@ internal fun MainWindowScope.AppMenuBar() {
             onCheckForUpdates = {
                 coroutineScope.launch {
                     pendingUpdateResult = UpdateChecker.checkForUpdate(
-                        includePrereleases = appSettings.participateInPrereleases
+                        includePrereleases = appSettings.participateInPrereleases,
                     )
                     pendingUpdateCheckWasManual = true
                     appSettings = appSettings.copy(
-                        lastUpdateCheckTimestamp = System.currentTimeMillis()
+                        lastUpdateCheckTimestamp = System.currentTimeMillis(),
                     )
                     settingsManager.saveSettings(appSettings)
                 }
@@ -121,7 +121,7 @@ internal fun MainWindowScope.AppMenuBar() {
             isSimulatingMissingOutputs = appSettings.projectionSettings.simulateMissingOutputs,
             onSetSimulatingMissingOutputs = { on ->
                 appSettings = appSettings.copy(
-                    projectionSettings = appSettings.projectionSettings.copy(simulateMissingOutputs = on)
+                    projectionSettings = appSettings.projectionSettings.copy(simulateMissingOutputs = on),
                 )
                 settingsManager.saveSettings(appSettings)
             },
@@ -188,7 +188,7 @@ internal fun MainWindowScope.MainDesktopHost() {
                             null,
                             "Please set a Lower Third folder in Settings first.",
                             "No Folder Configured",
-                            javax.swing.JOptionPane.WARNING_MESSAGE
+                            javax.swing.JOptionPane.WARNING_MESSAGE,
                         )
                     }
                 },
@@ -271,7 +271,7 @@ private fun MainWindowScope.servicePlanLink(
                     title = song.title,
                     songbook = song.songbook,
                     songId = song.songId,
-                )
+                ),
             )
         },
     )
@@ -297,8 +297,8 @@ private fun MainWindowScope.mainDesktopPublishers(): MainDesktopPublishers = wit
                 translation,
                 filePath = bibleFilePath(
                     appSettings.bibleSettings.storageDirectory,
-                    translation
-                )
+                    translation,
+                ),
             )
         },
         onScheduleChanged = { items ->
@@ -393,7 +393,7 @@ private fun MainWindowScope.instanceLinkBridge(
             setInstanceLinkEnabled(true)
             instanceLinkViewModel.connect(
                 link.primaryHost, link.primaryPort, link.apiKey, link.deviceId,
-                link.reconnectDelayMs.toLong()
+                link.reconnectDelayMs.toLong(),
             )
         },
         onDisconnect = {

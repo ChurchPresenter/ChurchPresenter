@@ -745,7 +745,7 @@ class PresenterFullScreenScreenshotTest {
                     gradientTopOpacity = 0.8f,
                     gradientBottomColor = "#000000",
                     gradientBottomOpacity = 0.9f,
-                )
+                ),
             ),
         )
     }
@@ -755,7 +755,7 @@ class PresenterFullScreenScreenshotTest {
         SongPresenter(
             lyricSection = song(),
             appSettings = songBackground(
-                BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath)
+                BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath),
             ),
         )
     }
@@ -1014,7 +1014,7 @@ class PresenterFullScreenScreenshotTest {
                     gradientTopOpacity = 0.9f,
                     gradientBottomColor = "#000000",
                     gradientBottomOpacity = 0.9f,
-                )
+                ),
             ),
         )
     }
@@ -1024,7 +1024,7 @@ class PresenterFullScreenScreenshotTest {
         BiblePresenter(
             selectedVerses = listOf(verse()),
             appSettings = bibleBackground(
-                BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath)
+                BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath),
             ),
         )
     }

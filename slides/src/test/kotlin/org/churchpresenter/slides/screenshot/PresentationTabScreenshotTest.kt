@@ -98,7 +98,7 @@ class PresentationTabScreenshotTest {
                         shapeIndex = 0,
                         contentRectPt = RectPt(0.0, 0.0, 100.0, 100.0),
                         mediaFile = null,
-                    )
+                    ),
                 )
                 } else {
                     emptyList()
@@ -288,7 +288,7 @@ class PresentationTabScreenshotTest {
                     autoScrollInterval = 15f,
                     transitionDuration = 900f,
                     animationType = Constants.ANIMATION_SLIDE_RIGHT,
-                )
+                ),
             )
         },
     )

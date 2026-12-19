@@ -130,7 +130,7 @@ class KeynoteSlideCompositionTest {
                 ),
                 Triple(200L, F.TYPE_KN_SLIDE, slidePayload),
             ) + extra,
-        )
+        ),
     )
 
     // ── Masters ───────────────────────────────────────────────────────────────
@@ -151,7 +151,7 @@ class KeynoteSlideCompositionTest {
                     Triple(300L, F.TYPE_TSD_SHAPE, shape(null, 0f, 0f, 50f, 50f)),
                     Triple(301L, F.TYPE_TSD_SHAPE, shape(null, 500f, 500f, 50f, 50f)),
                 ),
-            )
+            ),
         )
         val ids = scene.slides.single().drawables.map { it.id }
         assertEquals(listOf(301L, 300L), ids, "the master's shape is first, so it renders underneath")
@@ -175,7 +175,7 @@ class KeynoteSlideCompositionTest {
                     Triple(301L, F.TYPE_TSD_SHAPE, shape(null)),
                     Triple(302L, F.TYPE_TSD_SHAPE, shape(null)),
                 ),
-            )
+            ),
         )
         assertEquals(
             listOf(302L, 301L),
@@ -199,7 +199,7 @@ class KeynoteSlideCompositionTest {
                     Triple(500L, F.TYPE_KN_SLIDE, cyclic),
                     Triple(301L, F.TYPE_TSD_SHAPE, shape(null)),
                 ),
-            )
+            ),
         )
         assertTrue(scene.slides.single().drawables.isNotEmpty(), "the guard stops the walk, it does not empty it")
     }
@@ -222,7 +222,7 @@ class KeynoteSlideCompositionTest {
                     Triple(400L, F.TYPE_TSWP_STORAGE, storage("Click to add title")),
                     Triple(301L, F.TYPE_TSD_SHAPE, shape(null)),
                 ),
-            )
+            ),
         )
         assertEquals(
             listOf(301L),
@@ -242,7 +242,7 @@ class KeynoteSlideCompositionTest {
                     Triple(310L, F.TYPE_KN_PLACEHOLDER, placeholder(400L)),
                     Triple(400L, F.TYPE_TSWP_STORAGE, storage("Real title")),
                 ),
-            )
+            ),
         )
         val drawable = assertIs<KnDrawable.Text>(scene.slides.single().drawables.single().drawable)
         assertEquals("Real title", drawable.paragraphs.single().text)
@@ -261,7 +261,7 @@ class KeynoteSlideCompositionTest {
                     Triple(310L, F.TYPE_KN_PLACEHOLDER_ALT, placeholder(400L)),
                     Triple(400L, F.TYPE_TSWP_STORAGE, storage("Click to add text")),
                 ),
-            )
+            ),
         )
         assertTrue(
             scene.slides.single().drawables.isEmpty(),
@@ -287,7 +287,7 @@ class KeynoteSlideCompositionTest {
                     Triple(300L, F.TYPE_TSD_SHAPE, shape(null)),
                     Triple(301L, F.TYPE_TSD_SHAPE, shape(null)),
                 ),
-            )
+            ),
         )
         assertEquals(
             listOf(301L, 300L),
@@ -312,7 +312,7 @@ class KeynoteSlideCompositionTest {
                     Triple(400L, F.TYPE_TSWP_STORAGE, storage("Title")),
                     Triple(300L, F.TYPE_TSD_SHAPE, shape(null)),
                 ),
-            )
+            ),
         )
         assertEquals(
             listOf(310L, 300L),
@@ -335,7 +335,7 @@ class KeynoteSlideCompositionTest {
                     Triple(310L, F.TYPE_KN_PLACEHOLDER, placeholder(400L)),
                     Triple(400L, F.TYPE_TSWP_STORAGE, storage("Title")),
                 ),
-            )
+            ),
         )
         assertEquals(1, scene.slides.single().drawables.size)
     }
@@ -354,7 +354,7 @@ class KeynoteSlideCompositionTest {
                     Triple(500L, F.TYPE_KN_SLIDE, master),
                     Triple(600L, F.TYPE_KN_SLIDE_STYLE, slideStyle(color(0f, 0f, 1f))),
                 ),
-            )
+            ),
         )
         assertEquals(Color.BLUE, assertNotNull(scene.slides.single().background?.color))
     }
@@ -375,7 +375,7 @@ class KeynoteSlideCompositionTest {
                     Triple(600L, F.TYPE_KN_SLIDE_STYLE, slideStyle(color(0f, 0f, 1f))),
                     Triple(601L, F.TYPE_KN_SLIDE_STYLE, slideStyle(color(1f, 0f, 0f))),
                 ),
-            )
+            ),
         )
         assertEquals(Color.RED, assertNotNull(scene.slides.single().background?.color))
     }
@@ -390,7 +390,7 @@ class KeynoteSlideCompositionTest {
     fun `a background fill is painted across the whole rendered frame`() {
         val slide = ProtoWriter().apply { bytesField(F.SLIDE_STYLE, reference(600L)) }.toByteArray()
         val scene = assertNotNull(
-            parse(slide, listOf(Triple(600L, F.TYPE_KN_SLIDE_STYLE, slideStyle(color(0f, 1f, 0f)))))
+            parse(slide, listOf(Triple(600L, F.TYPE_KN_SLIDE_STYLE, slideStyle(color(0f, 1f, 0f))))),
         )
         val frame = KeynoteSceneRasterizer(scene).use { it.renderFinalFrame(0, 100) }
         assertEquals(Color.GREEN.rgb and 0xFFFFFF, frame.getRGB(0, 0) and 0xFFFFFF, "the corner is background")
@@ -421,7 +421,7 @@ class KeynoteSlideCompositionTest {
                     Triple(700L, F.TYPE_KN_SLIDE, note(701L)),
                     Triple(701L, F.TYPE_TSWP_STORAGE, storage("Pause here\rthen continue")),
                 ),
-            )
+            ),
         )
         val notes = scene.slides.single().notes
         assertTrue(notes.contains("Pause here"), "got '$notes'")

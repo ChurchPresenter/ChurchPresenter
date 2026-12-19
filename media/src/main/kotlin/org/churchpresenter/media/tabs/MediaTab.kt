@@ -163,7 +163,7 @@ fun MediaTab(
     val sourceTypeItems = remember(localFileLabel, networkUrlLabel) {
         listOf(
             SegmentedButtonItem(Constants.MEDIA_TYPE_LOCAL, localFileLabel),
-            SegmentedButtonItem(Constants.MEDIA_TYPE_URL, networkUrlLabel)
+            SegmentedButtonItem(Constants.MEDIA_TYPE_URL, networkUrlLabel),
         )
     }
     val state = remember { MediaTabState() }
@@ -228,7 +228,7 @@ fun MediaTab(
                 tab.shortcuts.handleGoLiveKey(keyEvent, rootFocused, canGoLive) {
                     presenterManager?.let { tab.goLive(viewModel, it) }
                 } || tab.handleKey(viewModel, keyEvent)
-            }
+            },
     ) {
         tab.MediaTopCard(viewModel)
         // Seek bar and preview share one card.
@@ -249,7 +249,7 @@ private fun MediaVlcUnavailable(modifier: Modifier, vlcArchMismatch: Boolean, vl
                     AppTheme.colors.error
                 } else {
                     AppTheme.colors.onSurface.copy(alpha = 0.4f)
-                }
+                },
             )
             Text(stringResource(Res.string.media_vlc_required), style = AppTheme.typography.title)
             Text(
@@ -259,7 +259,7 @@ private fun MediaVlcUnavailable(modifier: Modifier, vlcArchMismatch: Boolean, vl
                     else -> stringResource(Res.string.media_vlc_install)
                 },
                 style = AppTheme.typography.body,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
     }
@@ -274,7 +274,7 @@ private fun MediaTabScope.MediaPreviewCard(
     Column(
         modifier = modifier.fillMaxWidth()
             .padding(start = 4.dp, end = 4.dp, bottom = 4.dp)
-            .bibleListCard()
+            .bibleListCard(),
     ) {
         // ── Seek bar ──────────────────────────────────────────────────
         if (viewModel.duration > 0) {
@@ -336,7 +336,7 @@ private fun MediaTabScope.MediaOutputPreview(
                 .aspectRatio(previewOutput.size.aspectRatio)
                 .background(AppTheme.colors.projector, AppTheme.shapes.control)
                 .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.control),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             when {
                 isPresenting -> Column(

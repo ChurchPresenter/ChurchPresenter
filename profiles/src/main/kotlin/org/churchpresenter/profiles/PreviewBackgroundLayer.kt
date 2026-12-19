@@ -63,7 +63,7 @@ private val PREVIEW_CHECKER_SQUARE = 14.dp
 @Composable
 internal fun PreviewCheckerboard(modifier: Modifier) {
     CheckerboardFill(modifier, square = PREVIEW_CHECKER_SQUARE,
-        colors = AppTheme.colors.checkerLight to AppTheme.colors.checkerDark)
+        colors = AppTheme.colors.checkerLight to AppTheme.colors.checkerDark,)
 }
 
 /**

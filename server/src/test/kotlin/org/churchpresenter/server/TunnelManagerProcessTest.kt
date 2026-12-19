@@ -110,7 +110,7 @@ class TunnelManagerProcessTest {
             echo "${'$'}@" > ${argsFile.absolutePath}
             ${banner(URL)}
             sleep 30
-            """.trimIndent()
+            """.trimIndent(),
         )
         val tunnel = manager()
 
@@ -122,7 +122,7 @@ class TunnelManagerProcessTest {
         assertEquals(
             "tunnel --url http://localhost:8765",
             argsFile.readText().trim(),
-            "cloudflared has to be pointed at the companion server's own port"
+            "cloudflared has to be pointed at the companion server's own port",
         )
     }
 
@@ -136,7 +136,7 @@ class TunnelManagerProcessTest {
             ${banner(URL)}
             ${banner(OTHER_URL)}
             sleep 30
-            """.trimIndent()
+            """.trimIndent(),
         )
         val tunnel = manager()
 
@@ -156,7 +156,7 @@ class TunnelManagerProcessTest {
             echo 'INF Requesting new quick Tunnel on trycloudflare.com...'
             ${banner(URL)}
             sleep 30
-            """.trimIndent()
+            """.trimIndent(),
         )
         val tunnel = manager()
 

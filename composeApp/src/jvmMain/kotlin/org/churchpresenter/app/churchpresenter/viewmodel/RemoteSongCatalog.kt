@@ -13,7 +13,7 @@ internal fun SongCatalogResponse.toSongItems(): List<SongItem> = songBook.flatMa
             title = dto.title,
             songbook = entry.bookName,
             tune = dto.tune,
-            author = dto.author
+            author = dto.author,
         )
     }
 }

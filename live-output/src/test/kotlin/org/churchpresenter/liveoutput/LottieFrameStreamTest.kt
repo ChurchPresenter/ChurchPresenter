@@ -230,7 +230,7 @@ class LottieFrameStreamTest {
                 encodeLiteral(solidFrame(2, 2, opaqueRed)),
                 encodeLiteral(solidFrame(2, 2, opaqueRed)),
                 encodeLiteral(solidFrame(2, 2, opaqueRed)),
-            )
+            ),
         )
         val received = mutableListOf<LottieFrame>()
         val stream = LottieFrameStream(file, newScope()) { it?.let(received::add) }

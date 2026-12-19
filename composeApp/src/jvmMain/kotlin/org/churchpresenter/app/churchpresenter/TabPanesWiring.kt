@@ -75,18 +75,18 @@ internal fun MainDesktopScope.TabContentPane(tab: Tabs) {
                 presenterManager = presenterManager,
                 presenting = live.presenting,
                 appSettings = appSettings,
-                onSettingsChange = onSettingsChange
+                onSettingsChange = onSettingsChange,
             )
         }
         Tabs.CROSSWORD -> CrosswordTab(
             modifier = Modifier.fillMaxSize(),
             appSettings = appSettings,
-            onSettingsChange = onSettingsChange
+            onSettingsChange = onSettingsChange,
         )
         Tabs.COMPANION_SURFACE -> CompanionSurfaceTab(
             modifier = Modifier.fillMaxSize(),
             appSettings = appSettings,
-            viewModel = companionSatelliteViewModel
+            viewModel = companionSatelliteViewModel,
         )
         Tabs.DICTIONARY -> DictionaryTabPane()
         Tabs.SIGNAGE -> signage?.let { input ->
@@ -134,7 +134,7 @@ internal fun MainDesktopScope.PicturesTabPane() {
         selectedPictureItemVersion = state.selectedPictureItemVersion,
         presenterManager = presenterManager.slidesOutput,
         onSettingsChange = onSettingsChange,
-        viewModel = picturesViewModel
+        viewModel = picturesViewModel,
     )
 }
 
@@ -284,7 +284,7 @@ internal fun MainDesktopScope.AnnouncementsTabPane() {
                 settings.showForSeconds,
             )
         },
-        onSavePreset = { settings -> state.presetToSave = announcementPresetItem(settings) }
+        onSavePreset = { settings -> state.presetToSave = announcementPresetItem(settings) },
     )
 }
 
@@ -302,7 +302,7 @@ internal fun MainDesktopScope.WebTabPane() {
         },
         onUpdateScheduleTitle = { url, title ->
             currentScheduleActions.updateWebsiteTitle(url, title)
-        }
+        },
     )
 }
 
@@ -329,7 +329,7 @@ internal fun MainDesktopScope.CanvasTabPane() {
                 sceneName = sceneName,
             )
         },
-        dialogDismissSignal = dialogDismissSignal
+        dialogDismissSignal = dialogDismissSignal,
     )
 }
 

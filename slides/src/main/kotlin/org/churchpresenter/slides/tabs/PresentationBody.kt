@@ -100,7 +100,7 @@ internal fun PresentationTabScope.PresentationBody(viewModel: PresentationViewMo
                         .padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 4.dp)
                         .bibleListCard()
                         .padding(horizontal = 12.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     viewModel.presentations.forEach { f ->
                         InputChip(
@@ -141,7 +141,7 @@ private fun PresentationTabScope.PresentationSlideGrid(viewModel: PresentationVi
                 vlcLoadFailed -> stringResource(Res.string.media_vlc_load_failed)
                 else -> stringResource(Res.string.media_vlc_install)
             },
-            onDismiss = { vlcBannerDismissed = true }
+            onDismiss = { vlcBannerDismissed = true },
         )
     }
     // Focus-lost rescue: arrow keys and clicker keys only reach this tab's
@@ -163,7 +163,7 @@ private fun PresentationTabScope.PresentationSlideGrid(viewModel: PresentationVi
             .padding(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
-        contentPadding = PaddingValues(vertical = 18.dp)
+        contentPadding = PaddingValues(vertical = 18.dp),
     ) {
         itemsIndexed(viewModel.slideFiles) { index, slideFile ->
             PresentationSlideCell(viewModel, index, slideFile)
@@ -205,7 +205,7 @@ private fun PresentationTabScope.PresentationSlideCell(viewModel: PresentationVi
             if (presenterManager != null) {
                 goLiveAtSlide(viewModel, presenterManager, index)
             }
-        }
+        },
     )
 }
 
@@ -254,8 +254,8 @@ private fun PresentationTabScope.goLiveAtSlide(
                 filePath = f.absolutePath,
                 fileName = f.nameWithoutExtension,
                 slideCount = viewModel.slideFiles.size,
-                fileType = f.extension.lowercase()
-            )
+                fileType = f.extension.lowercase(),
+            ),
         )
     }
 }
@@ -276,12 +276,12 @@ private fun PresentationTabScope.PresentationLoadingOrError(viewModel: Presentat
                             PresentationLoadError.EMPTY_DOCUMENT -> Res.string.presentation_error_empty_document
                             PresentationLoadError.LIBRARY_MISSING -> Res.string.presentation_error_library_missing
                             PresentationLoadError.RENDER_FAILED -> Res.string.presentation_error_render_failed
-                        }
+                        },
                     ),
                     style = AppTheme.typography.reading,
                     color = AppTheme.colors.error,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(horizontal = 32.dp)
+                    modifier = Modifier.padding(horizontal = 32.dp),
                 )
             }
         } else {

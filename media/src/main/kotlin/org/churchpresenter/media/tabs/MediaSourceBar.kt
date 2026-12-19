@@ -115,7 +115,7 @@ private fun MediaTabScope.MediaSourceBar(viewModel: MediaViewModel) {
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         // The centre alignment matters: a bare spacedBy anchors the lines to the top of the
         // heightIn box, so the controls sat high in the bar instead of centred in it.
-        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
     ) {
         val sourceOptions = remember(sourceTypeItems) { sourceTypeItems.map { SegmentedOption(it.label) } }
         SegmentedButton(
@@ -171,7 +171,7 @@ private fun MediaTabScope.MediaLocalSource(viewModel: MediaViewModel, modifier: 
                         "aiff",
                         "opus",
                     )),
-                    selectDirectory = false
+                    selectDirectory = false,
                 )
                 if (f != null) {
                     val ext = f.extension.lowercase()
@@ -203,7 +203,7 @@ private fun MediaTabScope.MediaLocalSource(viewModel: MediaViewModel, modifier: 
         },
         modifier = modifier,
         maxLines = 1,
-        overflow = TextOverflow.Ellipsis
+        overflow = TextOverflow.Ellipsis,
     )
 }
 
@@ -238,7 +238,7 @@ private fun MediaTabScope.MediaSourceActions(viewModel: MediaViewModel) {
             Text(
                 text = stringResource(Res.string.media_now_playing),
                 style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.SemiBold),
-                color = AppTheme.colors.primary
+                color = AppTheme.colors.primary,
             )
         }
         if (onSavePreset != null) {
@@ -263,7 +263,7 @@ private fun MediaTabScope.MediaSourceActions(viewModel: MediaViewModel) {
                     contentDescription = stringResource(Res.string.add_to_schedule),
                     onClick = {
                         onAddToSchedule(
-                            viewModel.mediaUrl, viewModel.mediaTitle, viewModel.mediaType, viewModel.subtitleUrl
+                            viewModel.mediaUrl, viewModel.mediaTitle, viewModel.mediaType, viewModel.subtitleUrl,
                         )
                     },
                     modifier = Modifier.guideTarget(GuideTargets.MEDIA_ADD_TO_SCHEDULE),
@@ -344,7 +344,7 @@ private fun MediaTabScope.MediaRecentBar(viewModel: MediaViewModel) {
                 .height(40.dp)
                 .padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
                 stringResource(Res.string.recent),
@@ -414,7 +414,7 @@ internal fun MediaTabScope.goLive(viewModel: MediaViewModel, output: MediaOutput
             mediaTitle = viewModel.mediaTitle,
             mediaType = viewModel.mediaType,
             subtitleUrl = viewModel.subtitleUrl,
-        )
+        ),
     )
     onInstanceLinkSendProject?.invoke(
         ScheduleItem.MediaItem(
@@ -422,7 +422,7 @@ internal fun MediaTabScope.goLive(viewModel: MediaViewModel, output: MediaOutput
             mediaUrl = viewModel.mediaUrl,
             mediaTitle = viewModel.mediaTitle,
             mediaType = viewModel.mediaType,
-            subtitleUrl = viewModel.subtitleUrl
-        )
+            subtitleUrl = viewModel.subtitleUrl,
+        ),
     )
 }

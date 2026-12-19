@@ -248,7 +248,7 @@ class StageMonitorScreenshotTest {
             zones = mapOf(
                 StageMonitorContentType.PRESENTATION to StageMonitorZone.A,
                 StageMonitorContentType.PRESENTATION_NOTES to StageMonitorZone.D,
-            )
+            ),
         ),
         presenting = Presenting.PRESENTATION,
         section = LyricSection(),
@@ -322,7 +322,7 @@ class StageMonitorScreenshotTest {
             zones = mapOf(
                 StageMonitorContentType.SONGS to StageMonitorZone.FULL_SCREEN,
                 StageMonitorContentType.NEXT to StageMonitorZone.NONE,
-            )
+            ),
         ),
         sections = SONG_SECTIONS,
     )
@@ -337,7 +337,7 @@ class StageMonitorScreenshotTest {
                 StageMonitorContentType.NEXT to StageMonitorZone.B,
                 StageMonitorContentType.ANNOUNCEMENT_TEXT to StageMonitorZone.C,
                 StageMonitorContentType.PRESENTATION_NOTES to StageMonitorZone.E,
-            )
+            ),
         ),
         announcementActive = true,
         announcementText = "Offering after the second song",
@@ -352,7 +352,7 @@ class StageMonitorScreenshotTest {
             zones = mapOf(
                 StageMonitorContentType.SONGS to StageMonitorZone.D,
                 StageMonitorContentType.NEXT to StageMonitorZone.A,
-            )
+            ),
         ),
         sections = SONG_SECTIONS,
     )
@@ -375,7 +375,7 @@ class StageMonitorScreenshotTest {
             zones = mapOf(
                 StageMonitorContentType.PICTURES to StageMonitorZone.E,
                 StageMonitorContentType.SONGS to StageMonitorZone.A,
-            )
+            ),
         ),
         presenting = Presenting.PICTURES,
         imagePath = photo().absolutePath,
@@ -428,7 +428,7 @@ class StageMonitorScreenshotTest {
             zones = mapOf(
                 StageMonitorContentType.SONGS to StageMonitorZone.NONE,
                 StageMonitorContentType.NEXT to StageMonitorZone.B,
-            )
+            ),
         ),
         sections = SONG_SECTIONS,
     )
@@ -498,7 +498,7 @@ class StageMonitorScreenshotTest {
             zones = mapOf(
                 StageMonitorContentType.PRESENTATION to StageMonitorZone.A,
                 StageMonitorContentType.PRESENTATION_NOTES to StageMonitorZone.D,
-            )
+            ),
         ),
         presenting = Presenting.PRESENTATION,
         section = LyricSection(),
@@ -551,7 +551,7 @@ class StageMonitorScreenshotTest {
                     fontSize = 28, color = "#8FB3F5", bgColor = "#10131A", italic = true,
                     verticalAlignment = Constants.MIDDLE, horizontalAlignment = Constants.CENTER,
                 ),
-            )
+            ),
         ),
         sections = SONG_SECTIONS,
     )
@@ -581,7 +581,7 @@ class StageMonitorScreenshotTest {
                     horizontalAlignment = Constants.LEFT,
                     backdrop = BORDER_BOX,
                 ),
-            )
+            ),
         ),
         sections = SONG_SECTIONS,
     )
@@ -599,7 +599,7 @@ class StageMonitorScreenshotTest {
                     fontType = "Courier New", fontSize = 32, color = "#8FB3F5", bgColor = "#000000",
                     verticalAlignment = Constants.MIDDLE, horizontalAlignment = Constants.CENTER,
                 ),
-            )
+            ),
         ),
         sections = SONG_SECTIONS,
     )
@@ -614,7 +614,7 @@ class StageMonitorScreenshotTest {
                     fontSize = 44, color = "#FFFFFF", bgColor = "#1B2A5B",
                     bold = true, italic = true, underline = true, shadow = true,
                 ),
-            )
+            ),
         ),
         sections = SONG_SECTIONS,
     )
@@ -633,7 +633,7 @@ class StageMonitorScreenshotTest {
                     fontSize = 40, color = "#FFFFFF", bgColor = "#000000",
                     verticalAlignment = Constants.TOP, horizontalAlignment = Constants.LEFT,
                 ),
-            )
+            ),
         ),
         sections = SONG_SECTIONS,
     )
@@ -697,7 +697,7 @@ class StageMonitorScreenshotTest {
                     color = "#FFFFFF",
                     bgColor = "#000000",
                 ),
-            )
+            ),
         ),
         sections = SONG_SECTIONS,
     )

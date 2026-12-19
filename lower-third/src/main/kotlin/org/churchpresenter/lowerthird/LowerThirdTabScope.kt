@@ -286,7 +286,7 @@ internal class LowerThirdTabScope(inputs: LowerThirdTabInputs, state: LowerThird
             val segDur = (durMs * (1f - start)).toInt().coerceAtLeast(1)
             animatedProgress.animateTo(
                 targetValue = 1f,
-                animationSpec = tween(durationMillis = segDur, easing = LinearEasing)
+                animationSpec = tween(durationMillis = segDur, easing = LinearEasing),
             )
             isPlaying = false
         }

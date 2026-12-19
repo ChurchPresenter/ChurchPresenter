@@ -60,7 +60,7 @@ private data class ConfettiParticle(
 private val confettiColors = listOf(
     Color(0xFFE53935), Color(0xFF8E24AA), Color(0xFF1E88E5),
     Color(0xFF00ACC1), Color(0xFF43A047), Color(0xFFFDD835),
-    Color(0xFFFB8C00), Color(0xFFFFB300)
+    Color(0xFFFB8C00), Color(0xFFFFB300),
 )
 
 @Composable
@@ -75,12 +75,12 @@ fun KonamiEasterEggDialog(
         onCloseRequest = onDismiss,
         state = rememberCenteredDialogState(mainWindowState, KONAMI_DIALOG_WIDTH, KONAMI_DIALOG_HEIGHT),
         title = stringResource(Res.string.konami_dialog_title),
-        resizable = false
+        resizable = false,
     ) {
         ProvideUiScale {
             Panel(
                 modifier = Modifier.fillMaxSize(),
-                color = AppTheme.colors.background
+                color = AppTheme.colors.background,
             ) {
                 Box(modifier = Modifier.fillMaxSize()) {
                     ConfettiOverlay()
@@ -96,27 +96,27 @@ internal fun KonamiEasterEggDialogContent(onDismiss: () -> Unit) {
     Column(
         modifier = Modifier.fillMaxSize().padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.Center,
     ) {
         Text(
             text = stringResource(Res.string.konami_dialog_headline),
             style = AppTheme.typography.headline,
             fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = stringResource(Res.string.konami_dialog_blessings),
             style = AppTheme.typography.title,
             color = AppTheme.colors.primary,
-            fontWeight = FontWeight.SemiBold
+            fontWeight = FontWeight.SemiBold,
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = stringResource(Res.string.konami_dialog_message),
             style = AppTheme.typography.body,
             color = AppTheme.colors.onSurfaceVariant,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
         )
         Spacer(modifier = Modifier.height(24.dp))
         StandardButton(
@@ -141,9 +141,9 @@ internal fun ConfettiOverlay() {
                     size = 6f + rng.nextFloat() * 6f,
                     rotation = rng.nextFloat() * 360f,
                     rotationSpeed = (rng.nextFloat() - 0.5f) * 4f,
-                    wobble = rng.nextFloat() * 10f
+                    wobble = rng.nextFloat() * 10f,
                 )
-            }
+            },
         )
     }
 
@@ -164,7 +164,7 @@ internal fun ConfettiOverlay() {
                         size = p.size,
                         rotation = p.rotation + p.rotationSpeed * dt,
                         rotationSpeed = p.rotationSpeed,
-                        wobble = p.wobble
+                        wobble = p.wobble,
                     )
                 }
             }
@@ -179,7 +179,7 @@ internal fun ConfettiOverlay() {
                 drawRect(
                     color = p.color.copy(alpha = 0.85f),
                     topLeft = Offset(px - p.size / 2, py - p.size / CONFETTI_HEIGHT_DIVISOR),
-                    size = Size(p.size, p.size / 2)
+                    size = Size(p.size, p.size / 2),
                 )
             }
         }

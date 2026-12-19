@@ -260,7 +260,7 @@ internal class LiveAnnouncementsState(private val context: PresenterContext) : L
                 Constants.TIMER_MODE_CLOCK_DISPLAY -> startAnnouncementClockDisplay(liveClockFormat)
                 else -> startAnnouncementCountdown(
                     item.timerHours * SECONDS_PER_HOUR + item.timerMinutes * SECONDS_PER_MINUTE + item.timerSeconds,
-                    timerExpiredText
+                    timerExpiredText,
                 )
             }
         }

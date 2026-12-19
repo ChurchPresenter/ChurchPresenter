@@ -119,5 +119,5 @@ internal fun DiffText(spans: List<DiffSpan>, modifier: Modifier = Modifier) {
         }
     }
     Text(text, modifier, color = colors.dim, fontFamily = ScriptureFamily,
-        fontSize = AppTheme.typography.body.fontSize, lineHeight = 21.sp)
+        fontSize = AppTheme.typography.body.fontSize, lineHeight = 21.sp,)
 }

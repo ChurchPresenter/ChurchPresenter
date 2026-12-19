@@ -162,7 +162,7 @@ class StrongsDictionaryRepository(private val files: DictionaryFiles = Dictionar
             }.sortedWith(
                 // Exact number / word matches first, then by Strong's number order.
                 compareByDescending<StrongsEntry> { it.number.lowercase() == q || it.word.lowercase() == q }
-                    .thenBy { it.numericValue }
+                    .thenBy { it.numericValue },
             )
         }
         return matched.take(limit.coerceIn(1, MAX_SEARCH_RESULTS)).map { it.toDto() }

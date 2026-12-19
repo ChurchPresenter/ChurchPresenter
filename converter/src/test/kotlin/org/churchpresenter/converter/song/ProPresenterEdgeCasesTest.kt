@@ -224,7 +224,7 @@ class ProPresenterEdgeCasesTest {
     @Test
     fun `converting into a folder that does not exist yet creates it`() {
         val file = pro5("write.pro5", attributes = """CCLISongTitle="Amazing Grace"""",
-            groups = group("Verse 1", slide(rtf("Amazing grace"))))
+            groups = group("Verse 1", slide(rtf("Amazing grace"))),)
         val out = File(temp, "nested/deeper/Amazing Grace.song")
 
         ProPresenterConverter.convert(file, out)

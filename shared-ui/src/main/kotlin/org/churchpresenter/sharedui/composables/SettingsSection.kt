@@ -60,7 +60,7 @@ fun SettingsSection(
         modifier = modifier
             .fillMaxWidth()
             .clip(AppTheme.shapes.control)
-            .background(AppTheme.colors.surfaceContainer)
+            .background(AppTheme.colors.surfaceContainer),
     ) {
         Row(
             modifier = Modifier
@@ -68,20 +68,20 @@ fun SettingsSection(
                 .height(32.dp)
                 .background(AppTheme.colors.surfaceContainerHigh)
                 .then(
-                    if (collapsible) Modifier.clickable { onExpandedChange(!expanded) } else Modifier
+                    if (collapsible) Modifier.clickable { onExpandedChange(!expanded) } else Modifier,
                 ),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
                 modifier = Modifier
                     .width(3.dp)
                     .fillMaxHeight()
-                    .background(AppTheme.colors.primary)
+                    .background(AppTheme.colors.primary),
             )
             if (collapsible) {
                 Icon(
                     painter = painterResource(
-                        if (expanded) Res.drawable.ic_arrow_down else Res.drawable.ic_arrow_right
+                        if (expanded) Res.drawable.ic_arrow_down else Res.drawable.ic_arrow_right,
                     ),
                     contentDescription = null,
                     modifier = Modifier.padding(start = 6.dp).size(14.dp),
@@ -93,7 +93,7 @@ fun SettingsSection(
                 style = AppTheme.typography.subtitle,
                 fontWeight = FontWeight.SemiBold,
                 color = AppTheme.colors.onSurface,
-                modifier = Modifier.padding(start = 9.dp)
+                modifier = Modifier.padding(start = 9.dp),
             )
             if (headerTrailing != null) {
                 Spacer(Modifier.weight(1f))
@@ -105,7 +105,7 @@ fun SettingsSection(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 12.dp, vertical = 10.dp),
-                content = content
+                content = content,
             )
         }
     }
@@ -165,14 +165,14 @@ private fun SettingRowBody(
             .fillMaxWidth()
             .padding(vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = verticalAlignment
+        verticalAlignment = verticalAlignment,
     ) {
         Text(
             text = label,
             style = AppTheme.typography.body,
             color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
-            modifier = Modifier.width(width).padding(top = labelTopPadding)
+            modifier = Modifier.width(width).padding(top = labelTopPadding),
         )
         Box(modifier = Modifier.weight(1f)) {
             content()
@@ -223,19 +223,19 @@ private fun SettingSwitchRowBody(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(
             modifier = Modifier.toggleRow(checked, onCheckedChange, interaction),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = label,
                 style = AppTheme.typography.body,
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
-                modifier = Modifier.width(width)
+                modifier = Modifier.width(width),
             )
             SwitchControl(
                 checked = checked,

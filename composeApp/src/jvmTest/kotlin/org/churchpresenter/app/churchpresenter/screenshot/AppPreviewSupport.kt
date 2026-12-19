@@ -372,7 +372,7 @@ private fun serviceSchedule(actions: ScheduleActions) {
         ScheduleItem.AnnouncementItem(
             id = "ann-1",
             text = "Fellowship lunch in the hall after the service",
-        )
+        ),
     )
     actions.addAnnouncement(
         ScheduleItem.AnnouncementItem(
@@ -381,7 +381,7 @@ private fun serviceSchedule(actions: ScheduleActions) {
             isTimer = true,
             timerMinutes = 5,
             timerExpiredText = "The service is beginning",
-        )
+        ),
     )
     actions.addAnnouncement(
         ScheduleItem.AnnouncementItem(
@@ -391,7 +391,7 @@ private fun serviceSchedule(actions: ScheduleActions) {
             timerMode = Constants.TIMER_MODE_CLOCK,
             targetHour = 10,
             targetMinute = 30,
-        )
+        ),
     )
     actions.addAnnouncement(
         ScheduleItem.AnnouncementItem(
@@ -399,7 +399,7 @@ private fun serviceSchedule(actions: ScheduleActions) {
             text = "",
             isTimer = true,
             timerMode = Constants.TIMER_MODE_COUNT_UP,
-        )
+        ),
     )
     actions.addAnnouncement(
         ScheduleItem.AnnouncementItem(
@@ -407,7 +407,7 @@ private fun serviceSchedule(actions: ScheduleActions) {
             text = "",
             isTimer = true,
             timerMode = Constants.TIMER_MODE_CLOCK_DISPLAY,
-        )
+        ),
     )
     actions.addWebsite("https://churchpresenter.org/give", "Giving page")
 }
@@ -506,7 +506,7 @@ internal fun writeQuestions() {
         """{"questions":[],"votedIps":{},"sessions":[""" +
             session(PREVIEW_LIVE_SESSION, "Sunday service", 1_769_999_900_000, 1_770_000_400_000, asked) + "," +
             session("preview-earlier", "Last Sunday", 1_769_395_000_000, 1_769_399_400_000, answered) +
-            "]}"
+            "]}",
     )
 }
 

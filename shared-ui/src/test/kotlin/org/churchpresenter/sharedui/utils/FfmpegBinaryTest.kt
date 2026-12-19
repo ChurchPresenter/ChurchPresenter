@@ -227,7 +227,7 @@ class FfmpegBinaryTest {
         // The Homebrew install a Finder-launched app cannot see on its PATH, but can still run.
         assertEquals(
             "/opt/homebrew/bin/ffmpeg",
-            resolveFfmpegPath(candidates, isExecutable = { true }) { it != "ffmpeg" }
+            resolveFfmpegPath(candidates, isExecutable = { true }) { it != "ffmpeg" },
         )
     }
 }

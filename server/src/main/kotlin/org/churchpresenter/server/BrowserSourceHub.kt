@@ -43,7 +43,7 @@ internal class BrowserSourceHub(
         InstanceLinkLogger.log(
             InstanceLinkLogSide.PRIMARY,
             "state_updated",
-            mapOf("type" to "browser_source_outputs", "count" to outputs.size)
+            mapOf("type" to "browser_source_outputs", "count" to outputs.size),
         )
     }
 

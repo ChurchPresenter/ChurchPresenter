@@ -126,7 +126,7 @@ private fun CueBadge(action: String, ink: Float) {
     Text(
         text = badge.uppercase(),
         style = AppTheme.typography.captionSmall.copy(fontSize = AppTheme.typography.micro.fontSize,
-            letterSpacing = 0.4.sp),
+            letterSpacing = 0.4.sp,),
         fontWeight = FontWeight.ExtraBold,
         color = scheme.tertiary.copy(alpha = ink),
         modifier = Modifier

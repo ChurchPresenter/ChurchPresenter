@@ -429,7 +429,7 @@ open class DeckLinkBridge internal constructor(
             val parts = encoded.split("|", limit = 2)
             InputMode(
                 name = parts.getOrElse(0) { encoded },
-                encodedValue = parts.getOrElse(1) { "" }
+                encodedValue = parts.getOrElse(1) { "" },
             )
         }
 
@@ -438,7 +438,7 @@ open class DeckLinkBridge internal constructor(
             val parts = encoded.split("|", limit = 2)
             VideoConnection(
                 name = parts.getOrElse(0) { encoded },
-                value = parts.getOrElse(1) { "0" }.toIntOrNull() ?: 0
+                value = parts.getOrElse(1) { "0" }.toIntOrNull() ?: 0,
             )
         }
 
@@ -454,7 +454,7 @@ open class DeckLinkBridge internal constructor(
             DeviceStatus(
                 signalLocked = rawArray[0] != 0,
                 busy = rawArray[1],
-                detectedModeCode = rawArray[2]
+                detectedModeCode = rawArray[2],
             )
         } else {
             null

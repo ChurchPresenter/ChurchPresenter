@@ -165,7 +165,7 @@ class ChordSheetImporterTest {
             G       C
             Amazing grace
                 D   G
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         // The trailing chord row has nothing under it, so it becomes bare markers rather than
@@ -180,7 +180,7 @@ class ChordSheetImporterTest {
             G       C
 
             Amazing grace
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertTrue("[G] [C]" in converted, converted)
@@ -195,7 +195,7 @@ class ChordSheetImporterTest {
             G       C
             Chorus
             Amazing grace
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertTrue("[G] [C]" in converted, converted)
@@ -208,7 +208,7 @@ class ChordSheetImporterTest {
             """
             Verse 1
             Amazing grace
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertTrue(converted.startsWith("[Verse 1]"), "leading blank line: ${converted.take(20)}")
@@ -225,7 +225,7 @@ class ChordSheetImporterTest {
 
             Chorus
             How sweet the sound
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         assertFalse("\n\n\n" in converted, "blank runs were not collapsed: ${converted.replace("\n", "|")}")

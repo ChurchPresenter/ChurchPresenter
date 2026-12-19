@@ -36,7 +36,7 @@ internal class CurveSynthesizer(
         val frames = behavior.keyframes.ifEmpty {
             listOfNotNull(
                 behavior.from?.let { 0.0 to it },
-                behavior.to?.let { 1.0 to it }
+                behavior.to?.let { 1.0 to it },
             )
         }
         // Every keyframe must evaluate: one that cannot leaves no curve at all.
@@ -82,7 +82,7 @@ internal class CurveSynthesizer(
         x = (boundsPt.x + boundsPt.w / 2) / slideWidthPt,
         y = (boundsPt.y + boundsPt.h / 2) / slideHeightPt,
         w = boundsPt.w / slideWidthPt,
-        h = boundsPt.h / slideHeightPt
+        h = boundsPt.h / slideHeightPt,
     )
 }
 
@@ -194,7 +194,7 @@ internal class BehaviorTally(
             ?: EffectSpec.Fade(role).also {
                 warnings.add(
                     "Preset ${effectNode.presetClass}/${effectNode.presetId}/" +
-                        "${effectNode.presetSubtype} degraded to fade"
+                        "${effectNode.presetSubtype} degraded to fade",
                 )
             }
 }

@@ -78,7 +78,7 @@ class KeynoteLayerPlanTest {
     private fun timelineFor(vararg layerIds: String) = Timeline(
         layerIds.map { id ->
             Step(listOf(EffectInterval(id, EffectSpec.Fade(EffectSpec.Role.ENTRANCE), 0, 500)))
-        }
+        },
     )
 
     private fun plan(slide: KnSlide) = KeynoteLayerPlanner.plan(slide, slideW, slideH)

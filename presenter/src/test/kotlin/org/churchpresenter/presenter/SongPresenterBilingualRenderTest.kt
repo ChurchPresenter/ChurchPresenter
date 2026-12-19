@@ -74,7 +74,7 @@ class SongPresenterBilingualRenderTest {
             fullscreenLanguageDisplay = fullscreenLanguage,
             lowerThirdLanguageDisplay = lowerThirdLanguage,
             lookAheadLanguageDisplay = lookAheadLanguage,
-        )
+        ),
     )
 
     private fun present(

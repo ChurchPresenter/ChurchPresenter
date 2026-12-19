@@ -63,14 +63,14 @@ class CrosswordEngineTest {
     fun `two answers sharing a letter are placed crossing at that letter`() {
         // PEACE and JOY share nothing; PEACE and PATIENCE share several letters.
         val puzzle = assertNotNull(
-            CrosswordEngine.build(listOf(clue(1, "PEACE"), clue(2, "PATIENCE", Direction.DOWN)))
+            CrosswordEngine.build(listOf(clue(1, "PEACE"), clue(2, "PATIENCE", Direction.DOWN))),
         )
         assertEquals(setOf(1, 2), puzzle.placedNumbers, "both words fit")
         assertEquals("PEACE", readBack(puzzle, 1))
         assertEquals("PATIENCE", readBack(puzzle, 2))
         assertTrue(
             puzzle.placedDirections.getValue(1) != puzzle.placedDirections.getValue(2),
-            "crossing words run in opposite directions"
+            "crossing words run in opposite directions",
         )
     }
 
@@ -79,7 +79,7 @@ class CrosswordEngineTest {
         // ZZZZ crosses nothing, so a valid grid cannot include it — the puzzle still builds
         // from the rest rather than failing outright.
         val puzzle = assertNotNull(
-            CrosswordEngine.build(listOf(clue(1, "PEACE"), clue(2, "ZZZZ", Direction.DOWN)))
+            CrosswordEngine.build(listOf(clue(1, "PEACE"), clue(2, "ZZZZ", Direction.DOWN))),
         )
         assertTrue(1 in puzzle.placedNumbers)
         assertTrue(2 !in puzzle.placedNumbers, "an unplaceable word is reported as not placed")
@@ -92,8 +92,8 @@ class CrosswordEngineTest {
         // negative coordinates before normalisation.
         val puzzle = assertNotNull(
             CrosswordEngine.build(
-                listOf(clue(1, "PATIENCE"), clue(2, "PEACE", Direction.DOWN), clue(3, "GENTLENESS"))
-            )
+                listOf(clue(1, "PATIENCE"), clue(2, "PEACE", Direction.DOWN), clue(3, "GENTLENESS")),
+            ),
         )
         assertTrue(puzzle.grid.keys.all { it.first >= 0 && it.second >= 0 }, "no negative coordinates")
         assertEquals(0, puzzle.grid.keys.minOf { it.first }, "the grid touches row 0")
@@ -103,7 +103,7 @@ class CrosswordEngineTest {
     @Test
     fun `the reported size bounds every occupied cell exactly`() {
         val puzzle = assertNotNull(
-            CrosswordEngine.build(listOf(clue(1, "PATIENCE"), clue(2, "PEACE", Direction.DOWN)))
+            CrosswordEngine.build(listOf(clue(1, "PATIENCE"), clue(2, "PEACE", Direction.DOWN))),
         )
         assertEquals(puzzle.grid.keys.maxOf { it.first } + 1, puzzle.rows)
         assertEquals(puzzle.grid.keys.maxOf { it.second } + 1, puzzle.cols)
@@ -116,8 +116,8 @@ class CrosswordEngineTest {
                 listOf(
                     clue(1, "PATIENCE"), clue(2, "PEACE", Direction.DOWN),
                     clue(3, "GENTLENESS"), clue(4, "JOY", Direction.DOWN), clue(5, "LOVE"),
-                )
-            )
+                ),
+            ),
         )
         // Reading each placed word back off the shared grid reproduces it exactly — which can only
         // hold if every intersection agreed.
@@ -130,7 +130,7 @@ class CrosswordEngineTest {
     @Test
     fun `clue numbers are assigned to starting cells in reading order`() {
         val puzzle = assertNotNull(
-            CrosswordEngine.build(listOf(clue(1, "PATIENCE"), clue(2, "PEACE", Direction.DOWN)))
+            CrosswordEngine.build(listOf(clue(1, "PATIENCE"), clue(2, "PEACE", Direction.DOWN))),
         )
         val numbered = puzzle.grid.entries
             .filter { it.value.clueNumber != null }
@@ -139,12 +139,12 @@ class CrosswordEngineTest {
         assertEquals(
             positions.sortedWith(compareBy({ it.first }, { it.second })),
             positions,
-            "cell numbers increase left-to-right, top-to-bottom"
+            "cell numbers increase left-to-right, top-to-bottom",
         )
         assertEquals(
             (1..positions.size).toList(),
             numbered.map { it.value.clueNumber },
-            "numbering is sequential with no gaps"
+            "numbering is sequential with no gaps",
         )
     }
 
@@ -154,7 +154,7 @@ class CrosswordEngineTest {
         // giving that cell two numbers is what used to make the admin preview disagree with the
         // rendered puzzle.
         val puzzle = assertNotNull(
-            CrosswordEngine.build(listOf(clue(1, "PATIENCE"), clue(2, "PEACE", Direction.DOWN)))
+            CrosswordEngine.build(listOf(clue(1, "PATIENCE"), clue(2, "PEACE", Direction.DOWN))),
         )
         val starts = puzzle.placedNumbers.map { puzzle.placedPositions.getValue(it) }
         val numberedCells = puzzle.grid.count { it.value.clueNumber != null }
@@ -165,24 +165,24 @@ class CrosswordEngineTest {
     fun `a word is flipped to its opposite direction when that is the only way it fits`() {
         // Both are authored ACROSS, so the second can only cross the first by running DOWN.
         val puzzle = assertNotNull(
-            CrosswordEngine.build(listOf(clue(1, "PATIENCE"), clue(2, "PEACE")))
+            CrosswordEngine.build(listOf(clue(1, "PATIENCE"), clue(2, "PEACE"))),
         )
         assertEquals(setOf(1, 2), puzzle.placedNumbers)
         assertTrue(
             puzzle.placedDirections.getValue(1) != puzzle.placedDirections.getValue(2),
-            "one of them was flipped so they could cross"
+            "one of them was flipped so they could cross",
         )
     }
 
     @Test
     fun `the longest answer is placed first and anchors the grid`() {
         val puzzle = assertNotNull(
-            CrosswordEngine.build(listOf(clue(1, "JOY"), clue(2, "GENTLENESS", Direction.DOWN)))
+            CrosswordEngine.build(listOf(clue(1, "JOY"), clue(2, "GENTLENESS", Direction.DOWN))),
         )
         assertEquals(
             0 to 0,
             puzzle.placedPositions.getValue(2),
-            "the longest word anchors at the origin, so the grid grows around it"
+            "the longest word anchors at the origin, so the grid grows around it",
         )
     }
 
@@ -190,8 +190,8 @@ class CrosswordEngineTest {
     fun `every placed word is inside the reported grid bounds`() {
         val puzzle = assertNotNull(
             CrosswordEngine.build(
-                listOf(clue(1, "PATIENCE"), clue(2, "PEACE", Direction.DOWN), clue(3, "LOVE"), clue(4, "JOY"))
-            )
+                listOf(clue(1, "PATIENCE"), clue(2, "PEACE", Direction.DOWN), clue(3, "LOVE"), clue(4, "JOY")),
+            ),
         )
         for (number in puzzle.placedNumbers) {
             val (row, col) = puzzle.placedPositions.getValue(number)

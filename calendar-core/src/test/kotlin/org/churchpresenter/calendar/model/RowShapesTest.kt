@@ -123,8 +123,8 @@ class RowShapesTest {
                     items = listOf(song("dup"), song("dup"), song("other")),
                     plannedSeconds = mapOf("dup" to 300),
                     timing = mapOf("dup" to RowTiming(startAt = "10:00")),
-                )
-            )
+                ),
+            ),
         )
 
         val fixed = document.withUniqueRowIds().services.single()

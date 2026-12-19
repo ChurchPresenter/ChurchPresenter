@@ -212,7 +212,7 @@ internal fun ZoneContent(
                     audioEnabled = false, // audio is handled by the main output
                     // A mirror of the main output, so it must not report the end of the file
                     // as well -- with looping armed that would spend two repeats per play.
-                    reportsPlaybackEnd = false
+                    reportsPlaybackEnd = false,
                 )
             }
         }
@@ -222,7 +222,7 @@ internal fun ZoneContent(
         StageMonitorContentType.QA -> QAPresenter(question = data.displayedQuestion, qaSettings = data.qaSettings)
         StageMonitorContentType.DICTIONARY -> DictionaryPresenter(
             entry = data.displayedDictionaryEntry,
-            dictionarySettings = data.dictionarySettings
+            dictionarySettings = data.dictionarySettings,
         )
         StageMonitorContentType.NEXT ->
             ZoneTextTransition(sm, data.nextText) {
@@ -278,7 +278,7 @@ private fun TextContent(style: StageMonitorZoneStyle, text: String) {
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = resolveColumnVerticalArrangement(style.verticalAlignment),
-        horizontalAlignment = resolveColumnHorizontalAlignment(style.horizontalAlignment)
+        horizontalAlignment = resolveColumnHorizontalAlignment(style.horizontalAlignment),
     ) {
         val painter = rememberTextBackdropPainter(style.backdrop)
         OutlinedText(
@@ -297,13 +297,13 @@ private fun TextContent(style: StageMonitorZoneStyle, text: String) {
                 shadow = style.shadow,
                 shadowColor = parseHexColor(style.shadowColor),
                 shadowSize = style.shadowSize,
-                shadowOpacity = style.shadowOpacity
+                shadowOpacity = style.shadowOpacity,
             ),
             modifier = Modifier.fillMaxWidth()
                 .backdropRoom(style.backdrop)
                 .then(painter.modifier),
             onTextLayout = painter::onTextLayout,
-            textAlign = resolveTextAlign(style.horizontalAlignment)
+            textAlign = resolveTextAlign(style.horizontalAlignment),
         )
     }
 }
@@ -327,10 +327,10 @@ private fun ScrollingTextContent(style: StageMonitorZoneStyle, text: String) {
             shadow = style.shadow,
             shadowColor = parseHexColor(style.shadowColor),
             shadowSize = style.shadowSize,
-            shadowOpacity = style.shadowOpacity
+            shadowOpacity = style.shadowOpacity,
         ),
         modifier = Modifier.fillMaxSize().verticalScroll(scrollState),
-        textAlign = resolveTextAlign(style.horizontalAlignment)
+        textAlign = resolveTextAlign(style.horizontalAlignment),
     )
 }
 
@@ -343,7 +343,7 @@ private fun SlideContent(bitmap: ImageBitmap?) {
             contentScale = ContentScale.Fit,
             // Tagged rather than described: it is decorative to a screen reader, but a test has no
             // other handle on "the slide is on the monitor" than a semantics node.
-            modifier = Modifier.fillMaxSize().testTag("stage_slide")
+            modifier = Modifier.fillMaxSize().testTag("stage_slide"),
         )
     }
 }

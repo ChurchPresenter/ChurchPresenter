@@ -19,7 +19,7 @@ class BrowserSourceHubTest {
 
     private fun hub() = BrowserSourceHub(
         CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
-        MutableStateFlow("")
+        MutableStateFlow(""),
     )
 
     private fun frame(
@@ -95,7 +95,7 @@ class BrowserSourceHubTest {
     fun `a frame is encoded as six ints of geometry followed by its png`() {
         val png = byteArrayOf(9, 8, 7)
         val bytes = hub().encodeBrowserSourceFrameMessage(
-            frame(x = 1, y = 2, w = 3, h = 4, fullW = 5, fullH = 6, png = png)
+            frame(x = 1, y = 2, w = 3, h = 4, fullW = 5, fullH = 6, png = png),
         )
         assertEquals(24 + png.size, bytes.size)
         val buf = ByteBuffer.wrap(bytes)
@@ -122,7 +122,7 @@ class BrowserSourceHubTest {
     @Test
     fun `a full-frame update encodes the whole surface as its rectangle`() {
         val bytes = hub().encodeBrowserSourceFrameMessage(
-            frame(w = 1920, h = 1080, fullW = 1920, fullH = 1080, png = ByteArray(10))
+            frame(w = 1920, h = 1080, fullW = 1920, fullH = 1080, png = ByteArray(10)),
         )
         val buf = ByteBuffer.wrap(bytes)
         assertEquals(0, buf.int)

@@ -116,7 +116,7 @@ internal class FakeCompanion(
         send(
             "KEY-STATE DEVICEID=\"$deviceId\" CONTROLID=\"$controlId\" PRESSED=${if (pressed) 1 else 0} " +
                 "TYPE=\"BUTTON\" BITMAP=\"$bitmap\" COLOR=\"$color\" TEXTCOLOR=\"$textColor\" " +
-                "TEXT=\"$encodedText\" LOCATION=\"$page/$row/$column\" "
+                "TEXT=\"$encodedText\" LOCATION=\"$page/$row/$column\" ",
         )
     }
 

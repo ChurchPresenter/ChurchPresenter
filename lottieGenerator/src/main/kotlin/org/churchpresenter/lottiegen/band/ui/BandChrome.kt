@@ -90,7 +90,7 @@ internal fun ThinSlider(
             )
             if (unit.isNotEmpty()) {
                 Text(unit, fontSize = AppTheme.typography.micro.fontSize, color = Tokens.HintText,
-                maxLines = 1)
+                maxLines = 1,)
             }
         }
         LottieSlider(
@@ -139,7 +139,7 @@ internal fun InlineSlider(
         )
         if (unit.isNotEmpty()) {
             Text(unit, fontSize = AppTheme.typography.micro.fontSize, color = Tokens.HintText,
-            maxLines = 1)
+            maxLines = 1,)
         }
     }
 }

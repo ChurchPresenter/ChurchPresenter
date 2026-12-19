@@ -60,7 +60,7 @@ fun repeatLabel(repeat: ServiceRepeat): String = stringResource(
         ServiceRepeat.WEEKLY -> Res.string.calendar_repeat_weekly
         ServiceRepeat.BIWEEKLY -> Res.string.calendar_repeat_biweekly
         ServiceRepeat.MONTHLY -> Res.string.calendar_repeat_monthly
-    }
+    },
 )
 
 /**

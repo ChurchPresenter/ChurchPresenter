@@ -44,7 +44,7 @@ class TimelineCompilerCurveTest {
                 TimelineCompiler.LayerIdWithBounds(
                     layerId = if (paragraph == null) "shape-$shapeId" else "shape-$shapeId-p$paragraph",
                     boundsPt = bounds,
-                )
+                ),
             )
         },
         warnings = warnings,
@@ -92,9 +92,9 @@ class TimelineCompilerCurveTest {
                     TimeNodeKind.SEQ,
                     nodeType = "mainSeq",
                     children = listOf(
-                        node(TimeNodeKind.PAR, delayMs = TimeNode.INDEFINITE_MS, children = listOf(effect))
+                        node(TimeNodeKind.PAR, delayMs = TimeNode.INDEFINITE_MS, children = listOf(effect)),
                     ),
-                )
+                ),
             ),
         )
         val result = assertNotNull(compiler(warnings).compile(root))
@@ -145,7 +145,7 @@ class TimelineCompilerCurveTest {
                 from = null,
                 to = null,
                 keyframes = listOf(0.0 to "0.2083333", 0.5 to "0.5", 1.0 to "0.2083333"),
-            )
+            ),
         )
         val translate = curve(effect, LayerProperty.TRANSLATE_X)
         assertEquals(3, translate.keyframes.size, "every keyframe survives")

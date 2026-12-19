@@ -106,7 +106,7 @@ fun CanvasTab(
     // pieces new lambdas each time, and a click handler keyed on its lambda would restart.
     val scope = remember(
         appSettings, onPresentScene, onAddToSchedule, onSavePreset, cameraHost, density,
-        onSettingsChangeState, isMaximized, sourceNames, wentLive, state
+        onSettingsChangeState, isMaximized, sourceNames, wentLive, state,
     ) {
         CanvasTabScope(
             appSettings = appSettings,
@@ -160,7 +160,7 @@ fun CanvasTab(
                     val canGoLive = currentScene != null && renamingSceneId == null && currentScene.id != liveSceneId
                     shortcuts.handleGoLiveKey(event, rootFocused, canGoLive) { currentScene?.let { goLive(it) } } ||
                         deleteSelectedSource(event, shortcuts, sceneViewModel, renaming = renamingSceneId != null)
-                }
+                },
         ) {
             // Left panel: Scene selector + Source list
             CanvasLeftPanel(sceneViewModel)

@@ -27,7 +27,7 @@ fun main(args: Array<String>) {
     val handle = EngineServer.start(Config.sttServerUrl, Config.bibleRoot, Config.outputPort)
     if (handle == null) {
         System.err.println(
-            "  Set 'bible.root' in ${configFile.absolutePath} or pass --bible-root <path>"
+            "  Set 'bible.root' in ${configFile.absolutePath} or pass --bible-root <path>",
         )
         return
     }

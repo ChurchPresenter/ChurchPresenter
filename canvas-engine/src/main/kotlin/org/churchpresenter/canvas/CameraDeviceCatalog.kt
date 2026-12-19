@@ -80,8 +80,8 @@ object CameraDeviceCatalog {
                 cameraEnumerationTags(facts, deviceName = "", ffmpegAvailable = true),
             extras = mapOf(
                 "camera_enumeration" to
-                    cameraEnumerationExtra(facts, deviceName = "", ffmpegAvailable = true)
-            )
+                    cameraEnumerationExtra(facts, deviceName = "", ffmpegAvailable = true),
+            ),
         )
     }
 }

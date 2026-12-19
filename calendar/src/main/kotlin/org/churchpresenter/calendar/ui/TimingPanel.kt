@@ -164,7 +164,7 @@ private fun StartRows(
                             draft.copy(
                                 startText = clockText(start.minusMinutes(minutes.toLong()), use24Hour),
                                 followsPrevious = false,
-                            )
+                            ),
                         )
                     },
                     label = "",
@@ -277,14 +277,14 @@ private fun EndRow(draft: TimingDraft, onChange: (TimingDraft) -> Unit) {
                             RowEnd.NEXT -> Res.string.calendar_timing_next
                             RowEnd.BLANK -> Res.string.calendar_timing_blank
                             else -> Res.string.calendar_timing_hold
-                        }
+                        },
                     ),
                     hint = stringResource(
                         when (end) {
                             RowEnd.NEXT -> Res.string.calendar_timing_next_hint
                             RowEnd.BLANK -> Res.string.calendar_timing_blank_hint
                             else -> Res.string.calendar_timing_hold_hint
-                        }
+                        },
                     ),
                     selected = draft.atEnd == end,
                     onClick = { onChange(draft.copy(atEnd = end)) },

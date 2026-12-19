@@ -139,7 +139,7 @@ class PresentationViewModelDeckSwitchingTest {
         assertEquals(
             0,
             vm.selectedSlideIndex,
-            "position is not remembered per deck — the presenter starts from the top"
+            "position is not remembered per deck — the presenter starts from the top",
         )
     }
 
@@ -252,7 +252,7 @@ class PresentationViewModelDeckSwitchingTest {
 
         assertTrue(
             rendered.all { it.exists() },
-            "re-opening from recents should be instant, not a full re-render"
+            "re-opening from recents should be instant, not a full re-render",
         )
     }
 
@@ -267,7 +267,7 @@ class PresentationViewModelDeckSwitchingTest {
 
         assertTrue(
             rendered.none { it.exists() },
-            "a deck removed for good must not leave its rendered slides on disk forever"
+            "a deck removed for good must not leave its rendered slides on disk forever",
         )
     }
 

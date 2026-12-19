@@ -226,9 +226,9 @@ class KeynoteBuildEffectMappingTest {
                             KnFields.SLIDE_TRANSITION,
                             ProtoWriter().apply { bytesField(KnFields.TRANSITION_ATTRIBUTES, attrs) }.toByteArray(),
                         )
-                    }.toByteArray()
-                )
-            )
+                    }.toByteArray(),
+                ),
+            ),
         )
 
     @Test

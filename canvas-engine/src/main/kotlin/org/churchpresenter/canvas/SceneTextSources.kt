@@ -89,7 +89,7 @@ internal fun TextSourceContent(source: SceneSource.TextSource, modifier: Modifie
 
     Box(
         modifier = modifier.fillMaxSize().background(bgColor).clipToBounds(),
-        contentAlignment = verticalAlign
+        contentAlignment = verticalAlign,
     ) {
         if (source.curve != 0f) {
             CurvedText(
@@ -104,7 +104,7 @@ internal fun TextSourceContent(source: SceneSource.TextSource, modifier: Modifie
                     textDecoration = textDecorationOf(source.underline, source.strikethrough),
                     letterSpacing = trackingOf(source.letterSpacing),
                 ),
-                modifier = Modifier.fillMaxSize().padding(4.dp)
+                modifier = Modifier.fillMaxSize().padding(4.dp),
             )
         } else {
             val painter = rememberTextBackdropPainter(source.backdrop, fontScale)
@@ -238,7 +238,7 @@ private fun CurvedBibleText(
                     fontStyle = if (source.referenceItalic) FontStyle.Italic else FontStyle.Normal,
                     textDecoration = textDecorationOf(
                         source.referenceUnderline,
-                        source.referenceStrikethrough
+                        source.referenceStrikethrough,
                     ),
                     letterSpacing = trackingOf(source.letterSpacing),
                 ),
@@ -276,7 +276,7 @@ internal fun BibleSourceContent(source: SceneSource.BibleSource, modifier: Modif
 
     Box(
         modifier = modifier.fillMaxSize().background(bgColor).clipToBounds(),
-        contentAlignment = verticalAlign
+        contentAlignment = verticalAlign,
     ) {
         if (source.curve != 0f) {
             CurvedBibleText(source, textColor, refColor, fontFamily, fontScale)
@@ -288,7 +288,7 @@ internal fun BibleSourceContent(source: SceneSource.BibleSource, modifier: Modif
                 "left" -> Alignment.Start
                 "right" -> Alignment.End
                 else -> Alignment.CenterHorizontally
-            }
+            },
         ) {
             val versePainter = rememberTextBackdropPainter(source.backdrop, fontScale)
             val refPainter = rememberTextBackdropPainter(source.referenceBackdrop, fontScale)

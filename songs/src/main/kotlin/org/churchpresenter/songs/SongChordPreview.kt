@@ -124,7 +124,7 @@ fun buildPreviewSections(
                 kind = sectionKindOf(label),
                 lines = body.map { ChordTransposer.parseLine(it, steps, flats, showChords) },
                 slideIndex = slideOfSection++,
-            )
+            ),
         )
         body.clear()
     }

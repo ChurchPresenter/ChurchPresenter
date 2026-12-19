@@ -137,7 +137,7 @@ private fun ProjectDialogHost(state: EditorState, d: ProjectDialogState) {
             onRegistered = { result ->
                 d.showExportDialog = false
                 d.registered = result
-            }
+            },
         )
     }
 
@@ -150,8 +150,8 @@ private fun ProjectDialogHost(state: EditorState, d: ProjectDialogState) {
                     EditorStrings.registerDoneBody(
                         result.specFile.absolutePath,
                         result.registryFile.absolutePath,
-                        state.spec.id
-                    )
+                        state.spec.id,
+                    ),
                 )
             },
             confirmButton = {
@@ -159,7 +159,7 @@ private fun ProjectDialogHost(state: EditorState, d: ProjectDialogState) {
                     text = Strings.ok,
                     onClick = { d.registered = null },
                 )
-            }
+            },
         )
     }
 
@@ -173,7 +173,7 @@ private fun ProjectDialogHost(state: EditorState, d: ProjectDialogState) {
                     text = Strings.ok,
                     onClick = { d.exportedFileName = null },
                 )
-            }
+            },
         )
     }
 }
@@ -205,7 +205,7 @@ private fun DiscardConfirmDialog(d: ProjectDialogState) {
                     hierarchy = ButtonHierarchy.Secondary,
                     intent = ButtonIntent.Neutral,
                 )
-            }
+            },
         )
     }
 }
@@ -255,7 +255,7 @@ private fun NewProjectDialog(state: EditorState, d: ProjectDialogState) {
                     hierarchy = ButtonHierarchy.Secondary,
                     intent = ButtonIntent.Neutral,
                 )
-            }
+            },
         )
 }
 
@@ -273,7 +273,7 @@ private fun OpenProjectDialog(state: EditorState, onClose: () -> Unit) {
                     Text(
                         Strings.editorNoProjects,
                         style = AppTheme.typography.body,
-                        color = AppTheme.colors.onSurfaceVariant
+                        color = AppTheme.colors.onSurfaceVariant,
                     )
                 }
                 for (file in files) {
@@ -284,12 +284,12 @@ private fun OpenProjectDialog(state: EditorState, onClose: () -> Unit) {
                                 if (state.openProject(file)) onClose()
                             }
                             .padding(vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
                             file.nameWithoutExtension,
                             style = AppTheme.typography.body,
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier.weight(1f),
                         )
                         IconButton(
                             icon = rememberVectorPainter(Icons.Default.Delete),
@@ -314,7 +314,7 @@ private fun OpenProjectDialog(state: EditorState, onClose: () -> Unit) {
                 hierarchy = ButtonHierarchy.Secondary,
                 intent = ButtonIntent.Neutral,
             )
-        }
+        },
     )
 }
 
@@ -329,7 +329,7 @@ private fun SaveAsDialog(state: EditorState, onClose: () -> Unit) {
                 value = name,
                 onValueChange = { name = it },
                 label = Strings.editorProjectName,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         },
         confirmButton = {
@@ -348,7 +348,7 @@ private fun SaveAsDialog(state: EditorState, onClose: () -> Unit) {
                 hierarchy = ButtonHierarchy.Secondary,
                 intent = ButtonIntent.Neutral,
             )
-        }
+        },
     )
 }
 
@@ -371,39 +371,39 @@ private fun ExportDialog(
                     value = state.spec.id,
                     onValueChange = { new -> state.updateSpec { it.copy(id = new.trim()) } },
                     label = Strings.editorStyleId,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
                 LottieTextField(
                     value = state.spec.name,
                     onValueChange = { new -> state.updateSpec { it.copy(name = new) } },
                     label = Strings.editorStyleName,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
                 if (state.spec.id.isNotBlank() && state.spec.name.isNotBlank()) {
                     Text(
                         EditorStrings.exportLabelPreview(
-                            EditorStrings.styleLabelFormat(state.spec.id.trim(), state.spec.name.trim())
+                            EditorStrings.styleLabelFormat(state.spec.id.trim(), state.spec.name.trim()),
                         ),
                         style = AppTheme.typography.caption,
-                        color = AppTheme.colors.primary
+                        color = AppTheme.colors.primary,
                     )
                 }
                 StyleCatalog.entries.firstOrNull { it.id == state.spec.id.trim() }?.let { taken ->
                     Text(
                         EditorStrings.exportReplaces(taken.label),
                         style = AppTheme.typography.caption,
-                        color = AppTheme.colors.tertiary
+                        color = AppTheme.colors.tertiary,
                     )
                 }
                 Text(
                     Strings.editorExportRegistered,
                     style = AppTheme.typography.captionStrong,
-                    color = AppTheme.colors.onSurfaceVariant
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
                 Text(
                     StyleCatalog.entries.joinToString("\n") { it.label },
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.onSurfaceVariant
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
                 for (issue in issues) {
                     Text(
@@ -413,7 +413,7 @@ private fun ExportDialog(
                             ExportIssue.BAD_KEYFRAMES -> Strings.editorExportErrKeyframes
                         },
                         style = AppTheme.typography.caption,
-                        color = AppTheme.colors.error
+                        color = AppTheme.colors.error,
                     )
                 }
             }
@@ -450,6 +450,6 @@ private fun ExportDialog(
                 hierarchy = ButtonHierarchy.Secondary,
                 intent = ButtonIntent.Neutral,
             )
-        }
+        },
     )
 }

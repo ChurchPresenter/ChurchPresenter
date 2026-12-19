@@ -126,5 +126,5 @@ internal fun withAnnouncementFrom(settings: AppSettings, item: ScheduleItem.Anno
             backdrop = item.backdrop,
             outline = item.outline,
             showForSeconds = item.showForSeconds,
-        )
+        ),
     )

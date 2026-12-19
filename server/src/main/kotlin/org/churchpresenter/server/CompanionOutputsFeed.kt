@@ -24,7 +24,7 @@ fun CompanionServer.broadcastMediaState(state: MediaPlaybackState) = with(state)
         payload = """{"isLive":$isLive,"isLoaded":$isLoaded,"isPlaying":$isPlaying,""" +
             """"title":"${jsonEscape(title)}","positionMs":$positionMs,"durationMs":$durationMs,""" +
             """"volume":$volume,"muted":$muted,"mediaType":"${jsonEscape(mediaType)}",""" +
-            """"source":"${jsonEscape(source)}"}"""
+            """"source":"${jsonEscape(source)}"}""",
     ))
 }
 
@@ -49,7 +49,7 @@ fun CompanionServer.updateBrowserSourceOutputs(outputs: List<ScreenAssignment>) 
     browserSource.updateBrowserSourceOutputs(outputs)
     InstanceLinkLogger.log(
         InstanceLinkLogSide.PRIMARY, "state_updated",
-        mapOf("type" to "browser_source_outputs", "count" to outputs.size)
+        mapOf("type" to "browser_source_outputs", "count" to outputs.size),
     )
 }
 

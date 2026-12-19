@@ -74,7 +74,7 @@ class MediaShoutConverterTest {
                 "How Great Thou Art",
                 page("Verse 1", "O Lord my God", "When I in awesome wonder"),
                 page("Chorus", "Then sings my soul"),
-            )}]}"""
+            )}]}""",
         )
 
         val song = MediaShoutConverter.parse(file).single()
@@ -95,7 +95,7 @@ class MediaShoutConverterTest {
     @Test
     fun `a page whose name says nothing about the section is numbered`() {
         val file = script(
-            """{"Cues":[${lyricCue("Hymn", page("Page 1", "first"), page("Page 2", "second"))}]}"""
+            """{"Cues":[${lyricCue("Hymn", page("Page 1", "first"), page("Page 2", "second"))}]}""",
         )
         assertEquals(listOf("Verse 1", "Verse 2"), MediaShoutConverter.parse(file).single().sections.map { it.label })
     }

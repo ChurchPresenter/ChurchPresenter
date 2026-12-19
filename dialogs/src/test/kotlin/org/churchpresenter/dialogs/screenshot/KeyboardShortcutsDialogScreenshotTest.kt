@@ -176,17 +176,17 @@ class KeyboardShortcutsDialogScreenshotTest {
                     ShortcutAction.UNDO.name to listOf(KeyChord.of(Key.U, ctrl = true)),
                     ShortcutAction.CLEAR_OUTPUT.name to emptyList(),
                     ShortcutAction.SWITCH_TO_BIBLE.name to listOf(KeyChord.of(Key.B, ctrl = true, alt = true)),
-                )
-            )
+                ),
+            ),
         )
 
         /** Mute moved onto Undo's chord, which is global and so competes with it. */
         val CLASHING = AppSettings(
             keyboardShortcutSettings = KeyboardShortcutSettings(
                 overrides = mapOf(
-                    ShortcutAction.MEDIA_MUTE.name to listOf(KeyChord.of(Key.Z, ctrl = true))
-                )
-            )
+                    ShortcutAction.MEDIA_MUTE.name to listOf(KeyChord.of(Key.Z, ctrl = true)),
+                ),
+            ),
         )
     }
 }

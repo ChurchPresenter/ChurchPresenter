@@ -93,13 +93,13 @@ internal fun SongBackgroundLibrary(
             horizontalArrangement = Arrangement.spacedBy(5.dp),
         ) {
             CategoryPill(stringResource(Res.string.song_background_category_colors),
-                category == SongBackgroundType.COLOR) { category = SongBackgroundType.COLOR }
+                category == SongBackgroundType.COLOR,) { category = SongBackgroundType.COLOR }
             CategoryPill(stringResource(Res.string.song_background_category_images),
-                category == SongBackgroundType.IMAGE) { category = SongBackgroundType.IMAGE }
+                category == SongBackgroundType.IMAGE,) { category = SongBackgroundType.IMAGE }
             CategoryPill(stringResource(Res.string.song_background_category_videos),
-                category == SongBackgroundType.VIDEO) { category = SongBackgroundType.VIDEO }
+                category == SongBackgroundType.VIDEO,) { category = SongBackgroundType.VIDEO }
             CategoryPill(stringResource(Res.string.song_background_category_cameras),
-                category == SongBackgroundType.CAMERA) { category = SongBackgroundType.CAMERA }
+                category == SongBackgroundType.CAMERA,) { category = SongBackgroundType.CAMERA }
             Spacer(Modifier.weight(1f))
             Text(
                 text = stringResource(Res.string.song_background_option_count, count),
@@ -219,9 +219,9 @@ private fun ColorTileFill(entry: ColorSwatchDef, background: SongBackground) {
         entry.gradient -> Box(
             modifier.background(
                 Brush.verticalGradient(
-                    listOf(parseHexColor(entry.color), parseHexColor(entry.colorEnd.orEmpty()))
-                )
-            )
+                    listOf(parseHexColor(entry.color), parseHexColor(entry.colorEnd.orEmpty())),
+                ),
+            ),
         )
         else -> Box(modifier.background(parseHexColor(entry.color)))
     }

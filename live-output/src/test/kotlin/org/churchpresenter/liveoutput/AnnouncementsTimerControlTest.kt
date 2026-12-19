@@ -60,7 +60,7 @@ class AnnouncementsTimerControlTest {
             // The ticker recomputes from the wall clock, so its first tick reads 299 if the epoch
             // second rolls over between the start call and that tick. Pinning 300 exactly would be
             // asserting on timing.
-            "expected roughly the configured 5 minutes, got ${pm.timerRemainingSeconds.value}"
+            "expected roughly the configured 5 minutes, got ${pm.timerRemainingSeconds.value}",
         )
     }
 
@@ -76,7 +76,7 @@ class AnnouncementsTimerControlTest {
         assertFalse(pm.announcementTickerActive.value)
         assertTrue(
             pm.timerRemainingSeconds.value in 299..300,
-            "pausing must keep the remaining time, not clear it; got ${pm.timerRemainingSeconds.value}"
+            "pausing must keep the remaining time, not clear it; got ${pm.timerRemainingSeconds.value}",
         )
     }
 
@@ -94,7 +94,7 @@ class AnnouncementsTimerControlTest {
 
         assertTrue(
             pm.timerRemainingSeconds.value in 41..42,
-            "resume must not restart the countdown from the top; got ${pm.timerRemainingSeconds.value}"
+            "resume must not restart the countdown from the top; got ${pm.timerRemainingSeconds.value}",
         )
         assertTrue(pm.timerRunning.value)
     }
@@ -124,7 +124,7 @@ class AnnouncementsTimerControlTest {
         assertTrue(pm.announcementTickerActive.value)
         assertTrue(
             pm.timerRemainingSeconds.value in 75..76,
-            "expected the stopwatch to resume near 1:15, got ${pm.timerRemainingSeconds.value}"
+            "expected the stopwatch to resume near 1:15, got ${pm.timerRemainingSeconds.value}",
         )
     }
 
@@ -149,7 +149,7 @@ class AnnouncementsTimerControlTest {
 
         assertTrue(
             pm.timerRemainingSeconds.value in 0..1,
-            "the H/M/S fields belong to the countdown, not the stopwatch; got ${pm.timerRemainingSeconds.value}"
+            "the H/M/S fields belong to the countdown, not the stopwatch; got ${pm.timerRemainingSeconds.value}",
         )
     }
 
@@ -165,7 +165,7 @@ class AnnouncementsTimerControlTest {
         assertTrue(pm.announcementTickerActive.value)
         assertFalse(
             pm.timerRunning.value,
-            "specific time recomputes from the wall clock, so timerRunning stays false — the button must not read it"
+            "specific time recomputes from the wall clock, so timerRunning stays false — the button must not read it",
         )
     }
 
@@ -226,7 +226,7 @@ class AnnouncementsTimerControlTest {
 
         assertFalse(
             pm.announcementTickerActive.value,
-            "a live clock left ticking would overwrite plain announcement text within a second"
+            "a live clock left ticking would overwrite plain announcement text within a second",
         )
     }
 
@@ -241,7 +241,7 @@ class AnnouncementsTimerControlTest {
 
         assertFalse(
             pm.announcementTickerLive.value,
-            "otherwise a later Resume click silently pushes the timer back over the text that took the slot"
+            "otherwise a later Resume click silently pushes the timer back over the text that took the slot",
         )
     }
 
@@ -281,7 +281,7 @@ class AnnouncementsTimerControlTest {
 
         assertTrue(
             pm.announcementTickerActive.value,
-            "a target time always tracks the wall clock — there is nothing to reset it back to"
+            "a target time always tracks the wall clock — there is nothing to reset it back to",
         )
     }
 

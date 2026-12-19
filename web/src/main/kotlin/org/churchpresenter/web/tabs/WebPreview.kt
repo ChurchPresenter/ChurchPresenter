@@ -54,14 +54,14 @@ internal fun WebTabScope.WebPreviewCard(modifier: Modifier) {
     Column(
         modifier = modifier.fillMaxWidth()
             .padding(start = 4.dp, end = 4.dp, bottom = 4.dp)
-            .bibleListCard()
+            .bibleListCard(),
     ) {
         // ── Preview WebView ────────────────────────────────────────────────
         outputPicker(Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
         // Fit preview to remaining space while keeping the output's aspect ratio
         BoxWithConstraints(
             modifier = Modifier.weight(1f).fillMaxWidth().padding(start = 10.dp, end = 10.dp, bottom = 10.dp),
-            contentAlignment = Alignment.TopCenter
+            contentAlignment = Alignment.TopCenter,
         ) {
             // Pick the largest size that fits both width and height constraints
             val maxW = maxWidth
@@ -83,8 +83,8 @@ internal fun WebTabScope.WebPreviewCard(modifier: Modifier) {
                     } else {
                         AppTheme.colors.outline
                     },
-                    shape = AppTheme.shapes.tag
-                )
+                    shape = AppTheme.shapes.tag,
+                ),
         ) {
             if (isLive && !useInteractivePreview) {
                 WebMirrorPreview()
@@ -95,19 +95,19 @@ internal fun WebTabScope.WebPreviewCard(modifier: Modifier) {
                     onUrlChanged = { newUrl -> onPreviewNavigated(newUrl) },
                     onTitleChanged = { title -> onTitleChanged(title) },
                     navController = navController,
-                    onBrowserCreated = { browser -> browser.setZoomLevel(zoomLevel) }
+                    onBrowserCreated = { browser -> browser.setZoomLevel(zoomLevel) },
                 )
             } else {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
                         .background(AppTheme.colors.surface),
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         text = stringResource(Res.string.web_preview_hint),
                         style = AppTheme.typography.body,
-                        color = AppTheme.colors.onSurfaceVariant
+                        color = AppTheme.colors.onSurfaceVariant,
                     )
                 }
             }
@@ -146,7 +146,7 @@ private fun WebSnapshotImage(webSnapshot: ImageBitmap, liveBrowser: CefBrowser?)
             .fillMaxSize()
             .onSizeChanged { imageSize = it }
             .forwardBrowserInput(input, imageSizeState),
-        contentScale = ContentScale.Fit
+        contentScale = ContentScale.Fit,
     )
 }
 
@@ -210,7 +210,7 @@ private fun WebSnapshotWaiting() {
     }
     Box(
         Modifier.fillMaxSize().background(AppTheme.colors.surface),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             ProgressSpinner(size = ProgressSpinnerSize.Inline)
@@ -221,13 +221,13 @@ private fun WebSnapshotWaiting() {
                         stringResource(Res.string.web_snapshot_screen_recording_hint),
                         style = AppTheme.typography.captionSmall,
                         color = AppTheme.colors.onSurface.copy(alpha = 0.6f),
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Center,
                     )
                 } else {
                     Text(
                         stringResource(Res.string.web_snapshot_waiting),
                         style = AppTheme.typography.captionSmall,
-                        color = AppTheme.colors.onSurface.copy(alpha = 0.6f)
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.6f),
                     )
                 }
             }

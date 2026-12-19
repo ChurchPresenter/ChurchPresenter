@@ -26,7 +26,7 @@ fun CompanionConnectionChipRow(
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         connections.forEach { connection ->
             val isSelected = connection.id == selectedId
@@ -34,21 +34,21 @@ fun CompanionConnectionChipRow(
                 modifier = Modifier
                     .background(
                         if (isSelected) AppTheme.colors.surfaceVariant else Color.Transparent,
-                        AppTheme.shapes.chip
+                        AppTheme.shapes.chip,
                     )
                     .border(
                         1.dp,
                         if (isSelected) AppTheme.colors.outline else AppTheme.colors.outlineVariant,
-                        AppTheme.shapes.chip
+                        AppTheme.shapes.chip,
                     )
                     .chipClick { onSelect(connection.id) }
-                    .padding(horizontal = 10.dp, vertical = 5.dp)
+                    .padding(horizontal = 10.dp, vertical = 5.dp),
             ) {
                 Text(
                     connection.name,
                     style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Medium),
                     color = AppTheme.colors.onSurface,
-                    maxLines = 1
+                    maxLines = 1,
                 )
             }
         }

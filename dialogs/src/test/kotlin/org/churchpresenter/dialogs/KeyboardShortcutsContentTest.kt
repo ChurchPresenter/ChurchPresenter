@@ -48,7 +48,7 @@ class KeyboardShortcutsContentTest {
     }
 
     private fun settingsWith(action: ShortcutAction, chords: List<KeyChord>) = AppSettings(
-        keyboardShortcutSettings = KeyboardShortcutSettings(overrides = mapOf(action.name to chords))
+        keyboardShortcutSettings = KeyboardShortcutSettings(overrides = mapOf(action.name to chords)),
     )
 
     private fun ComposeUiTest.show(action: ShortcutAction) {

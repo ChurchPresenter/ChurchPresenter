@@ -67,7 +67,7 @@ class PresentationTabScheduleItemTest {
         }
         throw AssertionError(
             "timed out waiting for the load to finish: loaded ${vm.slideFiles.size}, " +
-                "isLoading=${vm.isLoading}, loadError=${vm.loadError}"
+                "isLoading=${vm.isLoading}, loadError=${vm.loadError}",
         )
     }
 

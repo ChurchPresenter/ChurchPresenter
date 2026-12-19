@@ -496,7 +496,7 @@ class StockMediaClientTest {
             MockEngine {
                 delay(150)
                 respond("mp4-bytes", HttpStatusCode.OK)
-            }
+            },
         ) {
             install(HttpTimeout) { requestTimeoutMillis = 20 }
         }

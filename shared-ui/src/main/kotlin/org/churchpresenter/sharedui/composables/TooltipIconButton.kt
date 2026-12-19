@@ -40,16 +40,16 @@ fun TooltipIconButton(
             Panel(
                 color = AppTheme.colors.inverseSurface,
                 shape = AppTheme.shapes.xs,
-                tonalElevation = 4.dp
+                tonalElevation = 4.dp,
             ) {
                 Text(
                     text = text,
                     color = AppTheme.colors.inverseOnSurface,
                     style = AppTheme.typography.caption,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                 )
             }
-        }
+        },
     ) {
         FlatIconButton(
             icon = painter,

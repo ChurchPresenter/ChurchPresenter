@@ -94,7 +94,7 @@ internal fun NdiProperties(
     Text(
         stringResource(Res.string.canvas_source_ndi),
         style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
 
     // Collected rather than read once: an operator who installs the runtime and presses "check
@@ -105,7 +105,7 @@ internal fun NdiProperties(
             text = stringResource(Res.string.canvas_ndi_runtime_missing),
             color = AppTheme.colors.error,
             fontSize = AppTheme.typography.caption.fontSize,
-            modifier = Modifier.padding(vertical = 4.dp)
+            modifier = Modifier.padding(vertical = 4.dp),
         )
         return
     }
@@ -149,7 +149,7 @@ internal fun NdiProperties(
             },
             color = AppTheme.colors.onSurfaceVariant,
             fontSize = AppTheme.typography.caption.fontSize,
-            modifier = Modifier.padding(vertical = 4.dp)
+            modifier = Modifier.padding(vertical = 4.dp),
         )
     } else {
         Dropdown(
@@ -217,7 +217,7 @@ internal fun CameraProperties(
     Text(
         stringResource(Res.string.background_camera_option),
         style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
 
     val deckLinkDeviceFormat = stringResource(Res.string.canvas_decklink_device)
@@ -270,7 +270,7 @@ internal fun CameraProperties(
                 text = stringResource(Res.string.canvas_camera_is_screen_capture),
                 color = AppTheme.colors.error,
                 fontSize = AppTheme.typography.caption.fontSize,
-                modifier = Modifier.padding(vertical = 4.dp)
+                modifier = Modifier.padding(vertical = 4.dp),
             )
         }
 
@@ -314,7 +314,7 @@ private fun DeckLinkInputSettings(
             text = stringResource(Res.string.canvas_decklink_io_warning),
             color = AppTheme.colors.error,
             fontSize = AppTheme.typography.caption.fontSize,
-            modifier = Modifier.padding(vertical = 4.dp)
+            modifier = Modifier.padding(vertical = 4.dp),
         )
     }
 
@@ -416,7 +416,7 @@ private fun CameraToolHints(
         Text(
             stringResource(hint),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -431,7 +431,7 @@ internal fun ScreenCaptureProperties(
     Text(
         stringResource(Res.string.canvas_source_screen_capture),
         style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     val regionLabel = stringResource(Res.string.canvas_capture_mode_region)
     val windowLabel = stringResource(Res.string.canvas_capture_mode_window)
@@ -503,7 +503,7 @@ internal fun ScreenCaptureProperties(
         source.captureInterval.toFloat(),
         MIN_CAPTURE_INTERVAL_MS,
         MAX_CAPTURE_INTERVAL_MS,
-        "ms"
+        "ms",
     ) { v ->
         onUpdate(source.copy(captureInterval = v.toInt()))
     }

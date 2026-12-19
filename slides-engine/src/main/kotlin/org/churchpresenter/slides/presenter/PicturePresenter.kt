@@ -66,7 +66,7 @@ fun PicturePresenter(
             Box(
                 modifier = modifier.fillMaxSize()
                     .background(Color.White)
-                    .alpha(pictureKeyAlpha(animationType, transitionAlpha))
+                    .alpha(pictureKeyAlpha(animationType, transitionAlpha)),
             )
         }
 
@@ -74,7 +74,7 @@ fun PicturePresenter(
         animationType == AnimationType.CROSSFADE && previousImagePath != null -> {
             Box(
                 modifier = modifier.fillMaxSize().background(Color.Black).clipToBounds(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Box(modifier = Modifier.fillMaxSize().graphicsLayer { alpha = 1f - transitionAlpha }) {
                     ImageContent(previousImagePath, contentScale)
@@ -89,14 +89,14 @@ fun PicturePresenter(
         animationType == AnimationType.SLIDE_LEFT && previousImagePath != null -> {
             Box(
                 modifier = modifier.fillMaxSize().background(Color.Black).clipToBounds(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Box(modifier = Modifier.fillMaxSize().graphicsLayer { translationX = -slideOffset * screenWidthPx }) {
                     ImageContent(previousImagePath, contentScale)
                 }
                 Box(
                     modifier = Modifier.fillMaxSize()
-                        .graphicsLayer { translationX = (1f - slideOffset) * screenWidthPx }
+                        .graphicsLayer { translationX = (1f - slideOffset) * screenWidthPx },
                 ) {
                     ImageContent(imagePath, contentScale)
                 }
@@ -107,14 +107,14 @@ fun PicturePresenter(
         animationType == AnimationType.SLIDE_RIGHT && previousImagePath != null -> {
             Box(
                 modifier = modifier.fillMaxSize().background(Color.Black).clipToBounds(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Box(modifier = Modifier.fillMaxSize().graphicsLayer { translationX = slideOffset * screenWidthPx }) {
                     ImageContent(previousImagePath, contentScale)
                 }
                 Box(
                     modifier = Modifier.fillMaxSize()
-                        .graphicsLayer { translationX = -(1f - slideOffset) * screenWidthPx }
+                        .graphicsLayer { translationX = -(1f - slideOffset) * screenWidthPx },
                 ) {
                     ImageContent(imagePath, contentScale)
                 }
@@ -128,7 +128,7 @@ fun PicturePresenter(
                     .fillMaxSize()
                     .background(Color.Black)
                     .alpha(transitionAlpha),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 ImageContent(imagePath, contentScale)
             }
@@ -156,19 +156,19 @@ private fun ImageContent(currentImagePath: String?, contentScale: ContentScale) 
                 contentDescription = stringResource(Res.string.presented_image),
                 modifier = Modifier.fillMaxSize(),
                 contentScale = contentScale,
-                colorFilter = null
+                colorFilter = null,
             )
             LoadedPicture.Failed -> Text(
                 text = stringResource(Res.string.failed_to_load_image),
                 style = MaterialTheme.typography.headlineMedium,
-                color = Color.White
+                color = Color.White,
             )
         }
     } else {
         Text(
             text = stringResource(Res.string.no_images),
             style = MaterialTheme.typography.headlineMedium,
-            color = Color.White
+            color = Color.White,
         )
     }
 }
@@ -264,14 +264,14 @@ fun SlidePresenter(
             Box(
                 modifier = modifier.fillMaxSize()
                     .background(Color.White)
-                    .alpha(pictureKeyAlpha(animationType, transitionAlpha))
+                    .alpha(pictureKeyAlpha(animationType, transitionAlpha)),
             )
         }
 
         animationType == AnimationType.CROSSFADE && previousSlide != null -> {
             Box(
                 modifier = modifier.fillMaxSize().background(Color.Black).clipToBounds(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Box(modifier = Modifier.fillMaxSize().graphicsLayer { alpha = 1f - transitionAlpha }) {
                     SlideBitmapContent(previousSlide)
@@ -285,14 +285,14 @@ fun SlidePresenter(
         animationType == AnimationType.SLIDE_LEFT && previousSlide != null -> {
             Box(
                 modifier = modifier.fillMaxSize().background(Color.Black).clipToBounds(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Box(modifier = Modifier.fillMaxSize().graphicsLayer { translationX = -slideOffset * screenWidthPx }) {
                     SlideBitmapContent(previousSlide)
                 }
                 Box(
                     modifier = Modifier.fillMaxSize()
-                        .graphicsLayer { translationX = (1f - slideOffset) * screenWidthPx }
+                        .graphicsLayer { translationX = (1f - slideOffset) * screenWidthPx },
                 ) {
                     SlideBitmapContent(slide)
                 }
@@ -302,14 +302,14 @@ fun SlidePresenter(
         animationType == AnimationType.SLIDE_RIGHT && previousSlide != null -> {
             Box(
                 modifier = modifier.fillMaxSize().background(Color.Black).clipToBounds(),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Box(modifier = Modifier.fillMaxSize().graphicsLayer { translationX = slideOffset * screenWidthPx }) {
                     SlideBitmapContent(previousSlide)
                 }
                 Box(
                     modifier = Modifier.fillMaxSize()
-                        .graphicsLayer { translationX = -(1f - slideOffset) * screenWidthPx }
+                        .graphicsLayer { translationX = -(1f - slideOffset) * screenWidthPx },
                 ) {
                     SlideBitmapContent(slide)
                 }
@@ -322,7 +322,7 @@ fun SlidePresenter(
                     .fillMaxSize()
                     .background(Color.Black)
                     .alpha(transitionAlpha),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 SlideBitmapContent(slide)
             }
@@ -341,7 +341,7 @@ private fun SlideBitmapContent(slide: ImageBitmap?) {
             contentDescription = stringResource(Res.string.presented_slide),
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Fit,
-            filterQuality = FilterQuality.High
+            filterQuality = FilterQuality.High,
         )
     } else {
         Box(modifier = Modifier.fillMaxSize().background(Color.Black))

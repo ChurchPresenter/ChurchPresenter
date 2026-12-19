@@ -138,14 +138,14 @@ fun CompanionSatelliteSettingsTab(
         modifier = Modifier
             .fillMaxSize()
             .background(AppTheme.colors.surfaceVariant)
-            .padding(12.dp)
+            .padding(12.dp),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
                 .padding(end = SettingsScrollbarGutter),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             connections.forEach { connection ->
                 CompanionConnectionCard(
@@ -153,7 +153,7 @@ fun CompanionSatelliteSettingsTab(
                     viewModel = viewModel,
                     canRemove = connections.size > 1,
                     onUpdate = { block -> updateConnection(connection.id, block) },
-                    onRemove = { removeConnection(connection.id) }
+                    onRemove = { removeConnection(connection.id) },
                 )
             }
 
@@ -183,18 +183,18 @@ private fun CompanionConnectionCard(
 ) {
     SettingsSection(
         title = connection.name.ifBlank { stringResource(Res.string.companion_satellite_settings) },
-        modifier = Modifier.fillMaxWidth().widthIn(max = 1150.dp)
+        modifier = Modifier.fillMaxWidth().widthIn(max = 1150.dp),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(24.dp)
+            horizontalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             // Left column — connection details
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(Res.string.companion_satellite_description),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
+                    color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
                 )
                 Spacer(Modifier.height(12.dp))
 
@@ -257,7 +257,7 @@ private fun CompanionPlacement(
         Row(
             modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
             verticalAlignment = Alignment.Top,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             LabeledCheckbox(
                 checked = checked,
@@ -281,7 +281,7 @@ private fun CompanionPlacement(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
                     .padding(start = PLACEMENT_FIELD_INDENT),
                 verticalAlignment = Alignment.Top,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 CompanionNumberField(
                     stringResource(Res.string.companion_satellite_bitmap_size), shape.bitmapSize, BITMAP_RANGE,
@@ -341,11 +341,11 @@ private fun CompanionConnectRow(
     val primary = primaryPlacement(connection)
     val state = primary?.let { viewModel.connectionStates[CompanionSurfaceSlot(connection.id, it)] }
         ?: CompanionConnectionUiState(
-            CompanionSurfaceSlot(connection.id, CompanionSurfacePlacement.TAB)
+            CompanionSurfaceSlot(connection.id, CompanionSurfacePlacement.TAB),
         )
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (
             state.status == CompanionConnectionStatus.CONNECTED ||
@@ -421,7 +421,7 @@ private fun CompanionConnectionFields(
     SettingRow(label = Res.string.companion_satellite_host) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.widthIn(max = 350.dp)
+            modifier = Modifier.widthIn(max = 350.dp),
         ) {
             TextField(
                 value = hostText,
@@ -430,7 +430,7 @@ private fun CompanionConnectionFields(
                     onUpdate { copy(host = it) }
                 },
                 placeholder = stringResource(Res.string.companion_satellite_host_hint),
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
             CompanionNumberField(
                 label = "",
@@ -500,13 +500,13 @@ private fun CompanionPlacements(
 ) {
     Text(
         stringResource(Res.string.companion_satellite_show_in),
-        style = AppTheme.typography.body.copy(fontWeight = FontWeight.Medium)
+        style = AppTheme.typography.body.copy(fontWeight = FontWeight.Medium),
     )
     Spacer(Modifier.height(2.dp))
     Text(
         stringResource(Res.string.companion_satellite_companion_config_note),
         style = AppTheme.typography.caption,
-        color = AppTheme.colors.onSurface.copy(alpha = 0.6f)
+        color = AppTheme.colors.onSurface.copy(alpha = 0.6f),
     )
     Spacer(Modifier.height(12.dp))
 
@@ -516,11 +516,11 @@ private fun CompanionPlacements(
             connection.showInTab,
             { onUpdate { copy(showInTab = it) } },
             PlacementShape(connection.tabRows, connection.tabColumns, connection.tabBitmapSize,
-                connection.tabMaxButtonSizeDp),
+                connection.tabMaxButtonSizeDp,),
         ) { shape ->
             onUpdate {
                 copy(tabRows = shape.rows, tabColumns = shape.columns, tabBitmapSize = shape.bitmapSize,
-                    tabMaxButtonSizeDp = shape.maxButtonSizeDp)
+                    tabMaxButtonSizeDp = shape.maxButtonSizeDp,)
             }
         }
 
@@ -529,11 +529,11 @@ private fun CompanionPlacements(
             connection.showInLeftSidebar,
             { onUpdate { copy(showInLeftSidebar = it) } },
             PlacementShape(connection.leftSidebarRows, connection.leftSidebarColumns,
-                connection.leftSidebarBitmapSize, connection.leftSidebarMaxButtonSizeDp),
+                connection.leftSidebarBitmapSize, connection.leftSidebarMaxButtonSizeDp,),
         ) { shape ->
             onUpdate {
                 copy(leftSidebarRows = shape.rows, leftSidebarColumns = shape.columns,
-                    leftSidebarBitmapSize = shape.bitmapSize, leftSidebarMaxButtonSizeDp = shape.maxButtonSizeDp)
+                    leftSidebarBitmapSize = shape.bitmapSize, leftSidebarMaxButtonSizeDp = shape.maxButtonSizeDp,)
             }
         }
 
@@ -542,12 +542,12 @@ private fun CompanionPlacements(
             connection.showInRightSidebar,
             { onUpdate { copy(showInRightSidebar = it) } },
             PlacementShape(connection.rightSidebarRows, connection.rightSidebarColumns,
-                connection.rightSidebarBitmapSize, connection.rightSidebarMaxButtonSizeDp),
+                connection.rightSidebarBitmapSize, connection.rightSidebarMaxButtonSizeDp,),
         ) { shape ->
             onUpdate {
                 copy(rightSidebarRows = shape.rows, rightSidebarColumns = shape.columns,
                     rightSidebarBitmapSize = shape.bitmapSize,
-                    rightSidebarMaxButtonSizeDp = shape.maxButtonSizeDp)
+                    rightSidebarMaxButtonSizeDp = shape.maxButtonSizeDp,)
             }
         }
     }
@@ -572,7 +572,7 @@ private fun CompanionTextRow(
                 onChange(it)
             },
             placeholder = placeholder,
-            modifier = Modifier.widthIn(max = maxWidth)
+            modifier = Modifier.widthIn(max = maxWidth),
         )
     }
 }

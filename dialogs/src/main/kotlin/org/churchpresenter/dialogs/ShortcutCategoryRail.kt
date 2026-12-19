@@ -65,7 +65,7 @@ internal fun ShortcutCategoryRail(
         modifier = Modifier
             .width(RAIL_WIDTH)
             .fillMaxHeight()
-            .background(colors.surfaceVariant.copy(alpha = 0.25f))
+            .background(colors.surfaceVariant.copy(alpha = 0.25f)),
     ) {
         Column(
             modifier = Modifier
@@ -113,7 +113,7 @@ private fun ShortcutCategoryItem(
                 Box(
                     modifier = Modifier
                         .size(6.dp)
-                        .background(colors.error, AppTheme.shapes.badge)
+                        .background(colors.error, AppTheme.shapes.badge),
                 )
             }
             Text(

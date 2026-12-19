@@ -149,7 +149,7 @@ private fun SettingsTextFieldBody(
                     MaterialTheme.colorScheme.error
                 } else {
                     MaterialTheme.colorScheme.onSurfaceVariant
-                }
+                },
             ) {
                 Box(modifier = Modifier.padding(start = 4.dp, top = 3.dp)) {
                     supportingText()
@@ -208,7 +208,7 @@ private fun LabelledField(
             .then(if (o.singleLine) Modifier.height(42.dp) else Modifier.heightIn(min = 42.dp))
             .sunken(FieldShape, chrome.palette, chrome.containerColor, chrome.borderColor)
             .hoverTint(FieldShape)
-            .padding(horizontal = 9.dp, vertical = 4.dp)
+            .padding(horizontal = 9.dp, vertical = 4.dp),
     ) {
         Text(
             text = label.uppercase(),
@@ -218,12 +218,12 @@ private fun LabelledField(
             letterSpacing = 0.sp,
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (o.enabled) 0.5f else 0.3f),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
         )
         Spacer(Modifier.height(2.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             val minLines = if (o.singleLine) 1 else MULTI_LINE_MIN_LINES
             FieldText(value, Modifier.weight(1f), chrome, o, minLines) { innerTextField ->
@@ -252,7 +252,7 @@ private fun PlainField(value: FieldValue, chrome: FieldChrome, o: FieldOptions) 
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 9.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                 Placeholder(o.placeholder, value.text)
@@ -320,7 +320,7 @@ private fun FieldText(
 private fun Placeholder(placeholder: @Composable (() -> Unit)?, value: String) {
     if (placeholder != null && value.isEmpty()) {
         CompositionLocalProvider(
-            LocalContentColor provides MaterialTheme.colorScheme.onSurface.copy(alpha = PLACEHOLDER_ALPHA)
+            LocalContentColor provides MaterialTheme.colorScheme.onSurface.copy(alpha = PLACEHOLDER_ALPHA),
         ) {
             placeholder()
         }

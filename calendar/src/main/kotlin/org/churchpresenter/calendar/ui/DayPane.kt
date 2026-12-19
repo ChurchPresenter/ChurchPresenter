@@ -189,7 +189,7 @@ private fun ServiceChip(
                 Modifier
                     .size(width = CalendarMetrics.accentBarWidth, height = CalendarMetrics.chipAccentHeight)
                     .clip(AppTheme.shapes.mark)
-                    .background(kindColor(kind))
+                    .background(kindColor(kind)),
             )
             Column {
                 // The bold name, drawn clear underneath, holds the chip at its selected width, so

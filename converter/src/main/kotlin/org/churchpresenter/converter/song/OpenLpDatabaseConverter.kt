@@ -114,7 +114,7 @@ object OpenLpDatabaseConverter {
                     number = numbers[id].orEmpty(),
                     verseOrder = verseOrder.split(verseOrderSeparator).filter { token -> token.isNotBlank() },
                     sections = sectionsOf(it.getString(COLUMN_LYRICS).orEmpty(), verseOrder),
-                )
+                ),
             )
         }
         return songs

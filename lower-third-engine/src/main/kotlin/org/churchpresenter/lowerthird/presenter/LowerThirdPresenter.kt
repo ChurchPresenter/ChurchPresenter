@@ -45,7 +45,7 @@ fun LowerThirdPresenter(
 
     Box(
         modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.BottomCenter
+        contentAlignment = Alignment.BottomCenter,
     ) {
         if (composition != null) {
             // Keep the live Compottie painter mounted for the whole play once composition has
@@ -66,7 +66,7 @@ fun LowerThirdPresenter(
                     contentScale = ContentScale.Fit,
                     alignment = Alignment.BottomCenter,
                     colorFilter = if (isKey) keyColorFilter else null,
-                    modifier = contentModifier
+                    modifier = contentModifier,
                 )
             } else {
                 Image(
@@ -75,7 +75,7 @@ fun LowerThirdPresenter(
                     contentScale = ContentScale.Fit,
                     alignment = Alignment.BottomCenter,
                     colorFilter = if (isKey) keyColorFilter else null,
-                    modifier = contentModifier
+                    modifier = contentModifier,
                 )
             }
         } else if (frame != null) {
@@ -86,7 +86,7 @@ fun LowerThirdPresenter(
                 contentScale = ContentScale.Fit,
                 alignment = Alignment.BottomCenter,
                 colorFilter = if (isKey) keyColorFilter else null,
-                modifier = contentModifier
+                modifier = contentModifier,
             )
         }
     }

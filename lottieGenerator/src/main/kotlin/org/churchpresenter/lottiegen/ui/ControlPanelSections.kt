@@ -90,7 +90,7 @@ internal fun CanvasSection(viewModel: LottieGenState) {
         SliderWithLabel(
             Strings.scale, cfg.scaleFactor,
             { viewModel.updateConfig { c -> c.copy(scaleFactor = it) } },
-            0.5f..3f, unit = "×", format = { "%.2f".format(it) }
+            0.5f..3f, unit = "×", format = { "%.2f".format(it) },
         )
     }
 }
@@ -143,7 +143,7 @@ internal fun StyleLayoutSection(viewModel: LottieGenState) {
             val alignmentLabels = mapOf(
                 "left" to Strings.alignLeft,
                 "center" to Strings.alignCenter,
-                "right" to Strings.alignRight
+                "right" to Strings.alignRight,
             )
             OptionDropdown(
                 label = Strings.alignment,
@@ -188,12 +188,12 @@ internal fun ShapeSection(viewModel: LottieGenState) {
         SliderWithLabel(
             Strings.corners, cfg.corners,
             { viewModel.updateConfig { c -> c.copy(corners = it) } },
-            0f..2f, unit = "em", format = { "%.2f".format(it) }
+            0f..2f, unit = "em", format = { "%.2f".format(it) },
         )
         SliderWithLabel(
             Strings.borderThickness, cfg.borderThickness,
             { viewModel.updateConfig { c -> c.copy(borderThickness = it) } },
-            0f..5f, format = { "%.2f".format(it) }
+            0f..5f, format = { "%.2f".format(it) },
         )
         Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
             FieldRow {
@@ -249,7 +249,7 @@ internal fun LogoSection(viewModel: LottieGenState) {
     // ═══ Logo ═══
     CollapsibleSection(
         Strings.sectionLogo,
-        hint = if (cfg.logoEnabled) cfg.logoSelect.ifEmpty { Strings.logoNone } else Strings.logoNone
+        hint = if (cfg.logoEnabled) cfg.logoSelect.ifEmpty { Strings.logoNone } else Strings.logoNone,
     ) {
         Checkbox(
             checked = cfg.logoEnabled,
@@ -281,7 +281,7 @@ internal fun LogoSection(viewModel: LottieGenState) {
         SliderWithLabel(
             Strings.logoSize, cfg.logoSize,
             { viewModel.updateConfig { c -> c.copy(logoSize = it) } },
-            2f..6f, unit = "em"
+            2f..6f, unit = "em",
         )
     }
 }
@@ -292,7 +292,7 @@ internal fun TimingSection(viewModel: LottieGenState) {
     // ═══ Timing ═══
     CollapsibleSection(
         Strings.sectionTiming,
-        hint = "%.1fs".format(cfg.animDuration + cfg.holdDuration)
+        hint = "%.1fs".format(cfg.animDuration + cfg.holdDuration),
     ) {
         val timingIndex = TIMING_PRESETS.indexOfFirst {
             it.animDuration == cfg.animDuration && it.holdDuration == cfg.holdDuration
@@ -335,17 +335,17 @@ internal fun PositionSection(viewModel: LottieGenState) {
         SliderWithLabel(
             Strings.marginH, cfg.marginH,
             { viewModel.updateConfig { c -> c.copy(marginH = it) } },
-            0f..10f, unit = "rem"
+            0f..10f, unit = "rem",
         )
         SliderWithLabel(
             Strings.marginV, cfg.marginV,
             { viewModel.updateConfig { c -> c.copy(marginV = it) } },
-            0f..10f, unit = "rem"
+            0f..10f, unit = "rem",
         )
         SliderWithLabel(
             Strings.lineSpacing, cfg.lineSpacing,
             { viewModel.updateConfig { c -> c.copy(lineSpacing = it) } },
-            MIN_NUDGE_EM..MAX_NUDGE_EM, unit = "em", format = { "%.2f".format(it) }
+            MIN_NUDGE_EM..MAX_NUDGE_EM, unit = "em", format = { "%.2f".format(it) },
         )
     }
 }
@@ -358,7 +358,7 @@ internal fun ActionsSection(viewModel: LottieGenState, controlTag: ControlTag = 
     Spacer(Modifier.height(5.dp))
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (viewModel.hasOutputDir) {
             StandardButton(
@@ -372,7 +372,7 @@ internal fun ActionsSection(viewModel: LottieGenState, controlTag: ControlTag = 
                 {
                     SwingUtilities.invokeLater { pickers.openDirectory()?.let { viewModel.downloadJson(it) } }
                 },
-                Modifier.weight(1f)
+                Modifier.weight(1f),
             )
             StandardButton(
                 Strings.saveToLibrary,
@@ -400,7 +400,7 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
                 onBatchImport,
                 hierarchy = ButtonHierarchy.Tertiary,
             )
-        }
+        },
     ) {
         if (viewModel.presets.isNotEmpty()) {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -435,17 +435,17 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
                 Row(
                     modifier = Modifier.fillMaxWidth().rowClick { viewModel.loadPreset(i) },
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(preset.name, fontSize = AppTheme.typography.caption.fontSize, color = Tokens.PrimaryText,
-                            maxLines = 1)
+                            maxLines = 1,)
                         Text(
                             "${preset.config.canvasW}×${preset.config.canvasH} · " +
                                 StyleCatalog.labelFor(preset.config.style),
                             fontSize = AppTheme.typography.overline.fontSize,
                             color = Tokens.UnitText,
-                            maxLines = 1
+                            maxLines = 1,
                         )
                     }
                     IconButton(

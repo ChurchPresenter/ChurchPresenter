@@ -75,7 +75,7 @@ private suspend fun DefaultWebSocketServerSession.presentCommand(
                         val imageLabel = req.fileName?.let(RemoteLabel::Text) ?: RemoteLabel.Image(req.index)
                         scope.launch {
                             server.onInstantAction.emit(CompanionServer.RemoteInstantAction(
-                                "present", RemoteLabel.Text(folderName), imageLabel, wsClientId
+                                "present", RemoteLabel.Text(folderName), imageLabel, wsClientId,
                             ))
                         }
                         sendCommandAck(msg.commandId, ok = true, json = json)
@@ -85,7 +85,7 @@ private suspend fun DefaultWebSocketServerSession.presentCommand(
                         scope.launch { server.onSelectSongSection.emit(req) }
                         scope.launch {
                             server.onInstantAction.emit(CompanionServer.RemoteInstantAction(
-                                "present", RemoteLabel.Song(req.number), RemoteLabel.Section(req.section), wsClientId
+                                "present", RemoteLabel.Song(req.number), RemoteLabel.Section(req.section), wsClientId,
                             ))
                         }
                         sendCommandAck(msg.commandId, ok = true, json = json)
@@ -98,7 +98,7 @@ private suspend fun DefaultWebSocketServerSession.presentCommand(
                         val presName = presentations._presentationCatalogs[presentationId]?.fileName ?: req.id
                         scope.launch {
                             server.onInstantAction.emit(CompanionServer.RemoteInstantAction(
-                                "present", RemoteLabel.Text(presName), RemoteLabel.Slide(req.index + 1), wsClientId
+                                "present", RemoteLabel.Text(presName), RemoteLabel.Slide(req.index + 1), wsClientId,
                             ))
                         }
                         sendCommandAck(msg.commandId, ok = true, json = json)

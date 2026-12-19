@@ -108,7 +108,7 @@ internal fun BibleSearchRow(
                 )
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Dropdown(
                         entries = scopeOptions.map { MenuEntry.Item(key = it, label = it) },
@@ -136,7 +136,7 @@ internal fun BibleSearchRow(
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             ) {
                 BibleSearchField(
                     value = searchQuery,

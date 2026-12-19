@@ -48,5 +48,5 @@ fun themeDisplayName(mode: ThemeMode): String = stringResource(
         ThemeMode.SAND -> Res.string.sand_theme
         ThemeMode.PLUM -> Res.string.plum_theme
         ThemeMode.CUSTOM -> Res.string.custom_theme
-    }
+    },
 )

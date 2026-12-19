@@ -69,7 +69,7 @@ internal fun AnnouncementsTabScope.AnnouncementsTimerSection(viewModel: Announce
     // ── TIMER section ──────────────────────────────────────
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         val timerLabel = stringResource(Res.string.timer_title)
         val timerModeDurationLabel = stringResource(Res.string.timer_mode_duration)
@@ -117,7 +117,7 @@ internal fun AnnouncementsTabScope.AnnouncementsTimerSection(viewModel: Announce
                 AppTheme.colors.onSurfaceVariant
             },
             modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
         )
 
         // The target only means something in Specific Time; the other modes give it no space.
@@ -126,12 +126,12 @@ internal fun AnnouncementsTabScope.AnnouncementsTimerSection(viewModel: Announce
             val amPmSuffix = if (use24Hour) "" else " $amPm"
             Text(
                 text = "$timerTargetTimeLabel %02d:%02d:%02d%s".format(
-                    displayHour(viewModel.targetHour), viewModel.targetMinute, viewModel.targetSecond, amPmSuffix
+                    displayHour(viewModel.targetHour), viewModel.targetMinute, viewModel.targetSecond, amPmSuffix,
                 ),
                 style = AppTheme.typography.captionStrong,
                 color = AppTheme.colors.primary,
                 modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
 
@@ -144,7 +144,7 @@ internal fun AnnouncementsTabScope.AnnouncementsTimerSection(viewModel: Announce
                 modifier = Modifier
                     .padding(top = ANNOUNCEMENT_STEP_KEY_HEIGHT + ANNOUNCEMENT_STEP_GAP)
                     .height(ANNOUNCEMENT_WELL_HEIGHT),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 Text(":", style = sepStyle, color = sepColor)
             }
@@ -180,7 +180,7 @@ private fun AnnouncementsTabScope.DurationSteppers(viewModel: AnnouncementsViewM
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement =
             Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.Top
+        verticalAlignment = Alignment.Top,
     ) {
         TimerColumn(hrText, hrLabel,
             onIncrement = { viewModel.stepTimerHours(1); viewModel.saveToSettings(onSettingsChange) },
@@ -189,7 +189,7 @@ private fun AnnouncementsTabScope.DurationSteppers(viewModel: AnnouncementsViewM
                 val d = v.filter { it.isDigit() }.take(2)
                 hrText = d
                 d.toIntOrNull()?.let { viewModel.timerHours = it; viewModel.saveToSettings(onSettingsChange) }
-            }
+            },
         )
         sepBox()
         TimerColumn(minText, minLabel,
@@ -199,7 +199,7 @@ private fun AnnouncementsTabScope.DurationSteppers(viewModel: AnnouncementsViewM
                 val d = v.filter { it.isDigit() }.take(2)
                 minText = d
                 d.toIntOrNull()?.let { viewModel.timerMinutes = it; viewModel.saveToSettings(onSettingsChange) }
-            }
+            },
         )
         sepBox()
         TimerColumn(secText, secLabel,
@@ -212,7 +212,7 @@ private fun AnnouncementsTabScope.DurationSteppers(viewModel: AnnouncementsViewM
                     viewModel.timerSeconds = it.coerceIn(0, ANNOUNCEMENT_MAX_SECOND)
                     viewModel.saveToSettings(onSettingsChange)
                 }
-            }
+            },
         )
     }
 }
@@ -243,7 +243,7 @@ private fun AnnouncementsTabScope.ClockSteppers(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement =
             Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.Top
+        verticalAlignment = Alignment.Top,
     ) {
         TimerColumn(tHrText, hrLabel,
             onIncrement = { viewModel.stepTargetHour(1); viewModel.saveToSettings(onSettingsChange) },
@@ -255,7 +255,7 @@ private fun AnnouncementsTabScope.ClockSteppers(
                     viewModel.targetHour = enteredHour24(entered, use24Hour, targetIsPm)
                     viewModel.saveToSettings(onSettingsChange)
                 }
-            }
+            },
         )
         sepBox()
         TimerColumn(tMinText, minLabel,
@@ -265,7 +265,7 @@ private fun AnnouncementsTabScope.ClockSteppers(
                 val d = v.filter { it.isDigit() }.take(2)
                 tMinText = d
                 d.toIntOrNull()?.let { viewModel.targetMinute = it; viewModel.saveToSettings(onSettingsChange) }
-            }
+            },
         )
         sepBox()
         TimerColumn(tSecText, secLabel,
@@ -278,7 +278,7 @@ private fun AnnouncementsTabScope.ClockSteppers(
                     viewModel.targetSecond = it.coerceIn(0, ANNOUNCEMENT_MAX_SECOND)
                     viewModel.saveToSettings(onSettingsChange)
                 }
-            }
+            },
         )
         if (!use24Hour) {
             sepBox()
@@ -288,7 +288,7 @@ private fun AnnouncementsTabScope.ClockSteppers(
                     viewModel.targetHour =
                         (viewModel.targetHour + ANNOUNCEMENT_HOURS_PER_HALF_DAY) % ANNOUNCEMENT_HOURS_PER_DAY
                     viewModel.saveToSettings(onSettingsChange)
-                }
+                },
             )
         }
     }
@@ -300,7 +300,7 @@ private fun AnnouncementsTabScope.ClockFormatField(viewModel: AnnouncementsViewM
         "h:mm:ss a" to stringResource(Res.string.timer_clock_format_12h_sec),
         "h:mm a" to stringResource(Res.string.timer_clock_format_12h),
         "HH:mm:ss" to stringResource(Res.string.timer_clock_format_24h_sec),
-        "HH:mm" to stringResource(Res.string.timer_clock_format_24h)
+        "HH:mm" to stringResource(Res.string.timer_clock_format_24h),
     )
     val patternForLabel = clockFormatLabels.entries.associate { (pattern, label) -> label to pattern }
     DropdownSettingsField(
@@ -314,7 +314,7 @@ private fun AnnouncementsTabScope.ClockFormatField(viewModel: AnnouncementsViewM
             }
         },
         label = stringResource(Res.string.timer_clock_format),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
     )
 }
 
@@ -327,7 +327,7 @@ private fun AnnouncementsTabScope.TimerControls(viewModel: AnnouncementsViewMode
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
         verticalArrangement = Arrangement.spacedBy(8.dp),
-        itemVerticalAlignment = Alignment.CenterVertically
+        itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         val total = viewModel.timerHours * 3600 + viewModel.timerMinutes * 60 + viewModel.timerSeconds
         // All four modes now have a real play/pause concept — pressing it on one

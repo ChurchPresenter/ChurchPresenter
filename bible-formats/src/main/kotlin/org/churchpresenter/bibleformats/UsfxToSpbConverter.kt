@@ -35,7 +35,7 @@ object UsfxToSpbConverter {
         "HAG", "ZEC", "MAL",
         "MAT", "MRK", "LUK", "JHN", "ACT", "ROM", "1CO", "2CO", "GAL", "EPH", "PHP", "COL",
         "1TH", "2TH", "1TI", "2TI", "TIT", "PHM", "HEB", "JAS", "1PE", "2PE", "1JN", "2JN",
-        "3JN", "JUD", "REV"
+        "3JN", "JUD", "REV",
     ).withIndex().associate { (index, code) -> code to index + 1 }
 
     /**
@@ -49,7 +49,7 @@ object UsfxToSpbConverter {
         "f", "fe", "x", "ef", "ex", // footnotes and cross references
         "s", "r", "sp", "ms", "mr", // headings, parallel refs, speaker labels
         "toc", "h", "id", "ide", "rem", // front matter
-        "fig", "cl", "cp", "va", "vp" // figures and alternate numbering
+        "fig", "cl", "cp", "va", "vp", // figures and alternate numbering
     )
     // `d` — the descriptor marker — is deliberately absent: it carries Psalm superscriptions and
     // prophetic-oracle titles, which are scripture rather than editorial, and in some translations
@@ -80,7 +80,7 @@ object UsfxToSpbConverter {
             books = books,
             title = name,
             rights = rights,
-            source = source
+            source = source,
         )
     }
 
@@ -197,8 +197,8 @@ object UsfxToSpbConverter {
                     BibleBook(
                         number = number,
                         name = bookName,
-                        chapters = chapters.map { (chapter, verses) -> BibleChapter(chapter, verses) }
-                    )
+                        chapters = chapters.map { (chapter, verses) -> BibleChapter(chapter, verses) },
+                    ),
                 )
             }
             chapters.clear()

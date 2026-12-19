@@ -96,7 +96,7 @@ private fun PicturesTabScope.PicturesFolderBar(viewModel: PicturesViewModel) {
             .height(48.dp)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         StandardButton(
             text = stringResource(Res.string.select_folder),
@@ -110,7 +110,7 @@ private fun PicturesTabScope.PicturesFolderBar(viewModel: PicturesViewModel) {
             color = AppTheme.colors.onSurface.copy(alpha = 0.55f),
             modifier = Modifier.weight(1f),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
         )
         if (onSavePreset != null) {
             val savePresetStr = stringResource(Res.string.save_preset)
@@ -175,12 +175,12 @@ private fun PicturesTabScope.PicturesRecentBar(viewModel: PicturesViewModel) {
                 .height(PICTURES_RECENT_BAR_HEIGHT)
                 .padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
                 text = stringResource(Res.string.recent),
                 style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Medium),
-                color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f)
+                color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f),
             )
             Tooltip(text = stringResource(Res.string.clear_recents)) {
                 IconButton(
@@ -195,7 +195,7 @@ private fun PicturesTabScope.PicturesRecentBar(viewModel: PicturesViewModel) {
                 modifier = Modifier.weight(1f),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                contentPadding = PaddingValues(vertical = 5.dp, horizontal = 4.dp)
+                contentPadding = PaddingValues(vertical = 5.dp, horizontal = 4.dp),
             ) {
                 lazyItems(recentOrdered) { path ->
                     val isPinned = path in RecentPictureFolders.pinned
@@ -232,7 +232,7 @@ private fun PicturesTabScope.PicturesHintRow(withAudio: Boolean) {
             .fillMaxWidth()
             .padding(horizontal = 18.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp)
+        verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         // Drawn from the live bindings, so a rebind is reflected here rather than the hint
         // going on describing the arrow keys. Hidden entirely when the user has unbound
@@ -243,26 +243,26 @@ private fun PicturesTabScope.PicturesHintRow(withAudio: Boolean) {
             Text(
                 text = stringResource(Res.string.pictures_arrow_key_hint, navLabel, rowLabel),
                 style = AppTheme.typography.caption.copy(
-                    fontSize = AppTheme.typography.captionSmall.fontSize
+                    fontSize = AppTheme.typography.captionSmall.fontSize,
                 ),
                 color = AppTheme.colors.onSurface.copy(alpha = 0.38f),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = "·",
                 style = AppTheme.typography.caption,
-                color = AppTheme.colors.onSurface.copy(alpha = 0.25f)
+                color = AppTheme.colors.onSurface.copy(alpha = 0.25f),
             )
         }
         Text(
             text = stringResource(Res.string.pictures_reorder_hint),
             style = AppTheme.typography.caption.copy(
-                fontSize = AppTheme.typography.captionSmall.fontSize
+                fontSize = AppTheme.typography.captionSmall.fontSize,
             ),
             color = AppTheme.colors.onSurface.copy(alpha = 0.38f),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
         )
         if (withAudio) PicturesAudioKeyHints()
     }
@@ -280,16 +280,16 @@ private fun PicturesTabScope.PicturesAudioKeyHints() {
         Text(
             text = "·",
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurface.copy(alpha = 0.25f)
+            color = AppTheme.colors.onSurface.copy(alpha = 0.25f),
         )
         Text(
             text = stringResource(words, key),
             style = AppTheme.typography.caption.copy(
-                fontSize = AppTheme.typography.captionSmall.fontSize
+                fontSize = AppTheme.typography.captionSmall.fontSize,
             ),
             color = AppTheme.colors.onSurface.copy(alpha = 0.38f),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }

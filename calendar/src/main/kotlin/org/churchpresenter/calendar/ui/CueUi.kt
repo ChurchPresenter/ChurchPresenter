@@ -26,7 +26,7 @@ fun cueActionLabel(action: String): String = stringResource(
         CueAction.SCENE -> Res.string.calendar_cue_action_scene
         CueAction.BLANK -> Res.string.calendar_cue_action_blank
         else -> Res.string.calendar_cue_action_project
-    }
+    },
 )
 
 /** The small badge a cue row carries, or null for the actions that have none. */

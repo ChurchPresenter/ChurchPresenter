@@ -148,7 +148,7 @@ fun WebTab(
     // pieces new lambdas each time, and a click handler keyed on its lambda would restart.
     val tab = remember(
         output, appSettings, onSettingsChange, onAddToSchedule, onUpdateScheduleTitle, state, isLive,
-        navController, previewAspectRatio, outputPicker, canShowOutput, webCapable
+        navController, previewAspectRatio, outputPicker, canShowOutput, webCapable,
     ) {
         WebTabScope(
             output = output,
@@ -199,13 +199,13 @@ internal fun WebEngineUnavailable(
             .background(AppTheme.colors.surface)
             .padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.Center,
     ) {
         Icon(
             imageVector = Icons.Outlined.Warning,
             contentDescription = null,
             modifier = Modifier.size(48.dp),
-            tint = AppTheme.colors.onSurfaceVariant
+            tint = AppTheme.colors.onSurfaceVariant,
         )
         Spacer(modifier = Modifier.height(16.dp))
         Text(
@@ -216,11 +216,11 @@ internal fun WebEngineUnavailable(
                     blockedByPolicy -> Res.string.web_engine_unavailable_policy_title
                     missingLibrary != null -> Res.string.web_engine_unavailable_library_title
                     else -> Res.string.web_engine_unavailable_title
-                }
+                },
             ),
             style = AppTheme.typography.title,
             color = AppTheme.colors.onSurface,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
@@ -234,7 +234,7 @@ internal fun WebEngineUnavailable(
             style = AppTheme.typography.body,
             color = AppTheme.colors.onSurfaceVariant,
             textAlign = TextAlign.Center,
-            modifier = Modifier.widthIn(max = 420.dp)
+            modifier = Modifier.widthIn(max = 420.dp),
         )
     }
 }
@@ -253,7 +253,7 @@ internal fun WebTabScope.NavButtons() {
     Text(
         text = "${(Math.pow(ZOOM_FACTOR, zoomLevel) * PERCENT_SCALE).toInt()}%",
         style = AppTheme.typography.captionSmall,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     WebIconButton(IconRes.drawable.ic_arrow_up, stringResource(Res.string.web_zoom_in)) { stepZoom(zoomIn = true) }
     // Mobile / Desktop toggle

@@ -160,7 +160,7 @@ class AppPathsDeepTest {
                     .encodeToString(
                         org.churchpresenter.calendar.model.CalendarDocument.serializer(),
                         documentWith(service()),
-                    )
+                    ),
             )
 
             withCalendarFolder(folder) {
@@ -214,8 +214,8 @@ class AppPathsDeepTest {
             service(
                 items = listOf(song("a", "Amazing Grace"), song("b", "Be Thou My Vision")),
                 planned = mapOf("a" to 300, "b" to 240),
-            )
-        )
+            ),
+        ),
     ) { folder ->
         awaitText("Be Thou My Vision")
 

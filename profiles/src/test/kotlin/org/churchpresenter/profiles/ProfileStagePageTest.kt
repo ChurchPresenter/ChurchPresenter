@@ -151,11 +151,11 @@ class ProfileStagePageTest {
         onAllNodes(hasTextExactly("This row") and hasClickAction())[0].performScrollTo().performClick()
         waitForIdle()
         assertEquals(get().stage().zoneWidthPercent(StageMonitorStyleZone.A),
-                get().stage().zoneWidthPercent(StageMonitorStyleZone.B))
+                get().stage().zoneWidthPercent(StageMonitorStyleZone.B),)
         onAllNodes(hasTextExactly("Everything") and hasClickAction())[0].performScrollTo().performClick()
         waitForIdle()
         assertEquals(get().stage().zoneWidthPercent(StageMonitorStyleZone.C),
-                get().stage().zoneWidthPercent(StageMonitorStyleZone.D))
+                get().stage().zoneWidthPercent(StageMonitorStyleZone.D),)
         onAllNodes(hasTextExactly("Reset") and hasClickAction())[0].performScrollTo().performClick()
         waitForIdle()
         assertFalse(get().stage().hasCustomZoneSizes())
@@ -177,13 +177,13 @@ class ProfileStagePageTest {
         toggleCheckbox("Shadow")
         val after = get().stage().styleFor(StageMonitorStyleZone.B)
         assertEquals(before.fontSize + 4, after.fontSize,
-                StageMonitorStyleZone.entries.joinToString { z -> "$z=${get().stage().styleFor(z).fontSize}" })
+                StageMonitorStyleZone.entries.joinToString { z -> "$z=${get().stage().styleFor(z).fontSize}" },)
         assertEquals(Constants.RIGHT, after.horizontalAlignment)
         assertEquals(Constants.MIDDLE, after.verticalAlignment)
         assertEquals(!before.bold, after.bold)
         assertEquals(!before.shadow, after.shadow)
         assertEquals(get().stage().styleFor(StageMonitorStyleZone.A),
-                StageMonitorSettings().styleFor(StageMonitorStyleZone.A))
+                StageMonitorSettings().styleFor(StageMonitorStyleZone.A),)
     }
 
     @Test

@@ -96,7 +96,7 @@ internal fun LookPopover(
             verticalArrangement = Arrangement.spacedBy(11.dp),
         ) {
             Text(roleLabel(role), fontSize = AppTheme.typography.subtitle.fontSize, fontWeight = FontWeight.Bold,
-                color = Tokens.TitleText)
+                color = Tokens.TitleText,)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                 HexAlphaField(
                     Strings.bandLookWash, look.washColor, look.washAlpha,

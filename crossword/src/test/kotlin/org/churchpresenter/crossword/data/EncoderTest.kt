@@ -124,7 +124,7 @@ class EncoderTest {
             DOWN:
             2. two | BETA
             3. three | GAMMA
-            """.trimIndent()
+            """.trimIndent(),
         )!!
         assertEquals(Direction.ACROSS, parsed.single { it.number == 1 }.direction)
         assertEquals(Direction.DOWN, parsed.single { it.number == 2 }.direction)
@@ -157,7 +157,7 @@ class EncoderTest {
             1. fine | ALPHA
             this line has no number or pipe
             2. also fine | BETA
-            """.trimIndent()
+            """.trimIndent(),
         )!!
         assertEquals(listOf("ALPHA", "BETA"), parsed.map { it.answer })
     }
@@ -182,7 +182,7 @@ class EncoderTest {
             ACROSS:
             1. numbered | ALPHA
             bare clue | BETA
-            """.trimIndent()
+            """.trimIndent(),
         )!!
         assertEquals(listOf("BETA"), parsed.map { it.answer }, "only the bare line is taken")
     }

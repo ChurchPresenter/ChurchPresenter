@@ -104,7 +104,7 @@ class SongBackgroundCameraTest {
 
         assert(
             SharedCameraFrameCache.keyFor(auto.asCameraSource()) !=
-                SharedCameraFrameCache.keyFor(pinned.asCameraSource())
+                SharedCameraFrameCache.keyFor(pinned.asCameraSource()),
         ) { "auto and a pinned format must not be treated as one capture" }
     }
 }

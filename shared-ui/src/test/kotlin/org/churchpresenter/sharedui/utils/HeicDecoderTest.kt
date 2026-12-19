@@ -33,7 +33,7 @@ class HeicDecoderTest {
     fun `sips wins on macOS and nothing else runs`() {
         val out = HeicDecoder.toJpegBytes(
             File("photo.heic"), onMac = true,
-            sips = { stubBytes(1) }, imageIo = neverCalled, ffmpeg = neverCalled
+            sips = { stubBytes(1) }, imageIo = neverCalled, ffmpeg = neverCalled,
         )
 
         assertContentEquals(stubBytes(1), out)
@@ -43,7 +43,7 @@ class HeicDecoderTest {
     fun `sips is never asked off macOS`() {
         val out = HeicDecoder.toJpegBytes(
             File("photo.heic"), onMac = false,
-            sips = neverCalled, imageIo = { stubBytes(2) }, ffmpeg = neverCalled
+            sips = neverCalled, imageIo = { stubBytes(2) }, ffmpeg = neverCalled,
         )
 
         assertContentEquals(stubBytes(2), out)
@@ -55,7 +55,7 @@ class HeicDecoderTest {
         // ImageIO returns null — and before this there was nothing after it.
         val out = HeicDecoder.toJpegBytes(
             File("photo.heic"), onMac = false,
-            sips = neverCalled, imageIo = cannotDecode, ffmpeg = { stubBytes(3) }
+            sips = neverCalled, imageIo = cannotDecode, ffmpeg = { stubBytes(3) },
         )
 
         assertContentEquals(stubBytes(3), out)
@@ -65,7 +65,7 @@ class HeicDecoderTest {
     fun `a Mac whose sips failed still falls through to the rest`() {
         val out = HeicDecoder.toJpegBytes(
             File("photo.heic"), onMac = true,
-            sips = cannotDecode, imageIo = cannotDecode, ffmpeg = { stubBytes(4) }
+            sips = cannotDecode, imageIo = cannotDecode, ffmpeg = { stubBytes(4) },
         )
 
         assertContentEquals(stubBytes(4), out)
@@ -75,7 +75,7 @@ class HeicDecoderTest {
     fun `null when every converter available here failed`() {
         val out = HeicDecoder.toJpegBytes(
             File("photo.heic"), onMac = true,
-            sips = cannotDecode, imageIo = cannotDecode, ffmpeg = cannotDecode
+            sips = cannotDecode, imageIo = cannotDecode, ffmpeg = cannotDecode,
         )
 
         assertNull(out)

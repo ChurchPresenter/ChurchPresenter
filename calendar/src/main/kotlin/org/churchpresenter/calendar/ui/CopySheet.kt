@@ -227,7 +227,7 @@ private fun targetLabel(target: CopyTarget): String = stringResource(
         CopyTarget.IN_TWO_WEEKS -> Res.string.calendar_copy_in_two_weeks
         CopyTarget.NEXT_MONTH -> Res.string.calendar_copy_next_month
         CopyTarget.TOMORROW -> Res.string.calendar_copy_tomorrow
-    }
+    },
 )
 
 /** `How many times`, as a number field with its own up/down arrows. */

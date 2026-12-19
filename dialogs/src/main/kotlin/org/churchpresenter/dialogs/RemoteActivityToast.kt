@@ -105,7 +105,7 @@ fun RemoteActivityToastHost(
         AnimatedVisibility(
             visible = current != null,
             enter = fadeIn() + slideInVertically { it / 2 },
-            exit = fadeOut() + slideOutVertically { it / 2 }
+            exit = fadeOut() + slideOutVertically { it / 2 },
         ) {
             if (current != null) {
                 RemoteActivityToast(
@@ -115,7 +115,7 @@ fun RemoteActivityToastHost(
                         current.clientId in connectedInstanceLinkFollowers,
                     onDismiss = { onDismiss(current) },
                     onDismissAll = onDismissAll,
-                    onBlockForSession = { onBlockForSession(current) }
+                    onBlockForSession = { onBlockForSession(current) },
                 )
 
                 // Auto-dismiss after timeout
@@ -155,19 +155,19 @@ private fun RemoteActivityToast(
             .fillMaxWidth(),
         shape = AppTheme.shapes.panel,
         shadowElevation = 8.dp,
-        color = AppTheme.colors.surfaceContainerHigh
+        color = AppTheme.colors.surfaceContainerHigh,
     ) {
         // Single compact row: icon | labels | spacer | buttons
         Row(
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             // Icon
             Icon(
                 imageVector = icon,
                 contentDescription = null,
                 tint = AppTheme.colors.onSurfaceVariant,
-                modifier = Modifier.size(18.dp)
+                modifier = Modifier.size(18.dp),
             )
             Spacer(Modifier.width(8.dp))
 
@@ -178,7 +178,7 @@ private fun RemoteActivityToast(
                         text = actionLabel,
                         style = AppTheme.typography.captionSmall,
                         fontWeight = FontWeight.Bold,
-                        color = AppTheme.colors.onSurface.copy(alpha = 0.65f)
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.65f),
                     )
                     if (clientDisplay.isNotBlank()) {
                         Spacer(Modifier.width(4.dp))
@@ -187,7 +187,7 @@ private fun RemoteActivityToast(
                             style = AppTheme.typography.captionSmall,
                             color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                     if (isInstanceLinkFollower) {
@@ -198,7 +198,7 @@ private fun RemoteActivityToast(
                             fontWeight = FontWeight.Bold,
                             color = AppTheme.colors.primary,
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                     if (remaining > 0) {
@@ -207,7 +207,7 @@ private fun RemoteActivityToast(
                             text = "+$remaining more",
                             style = AppTheme.typography.captionSmall,
                             fontWeight = FontWeight.Bold,
-                            color = AppTheme.colors.primary
+                            color = AppTheme.colors.primary,
                         )
                     }
                 }
@@ -219,7 +219,7 @@ private fun RemoteActivityToast(
                         color = AppTheme.colors.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false)
+                        modifier = Modifier.weight(1f, fill = false),
                     )
                     if (notification.detail.isNotBlank()) {
                         Text(
@@ -228,7 +228,7 @@ private fun RemoteActivityToast(
                             color = AppTheme.colors.onSurface.copy(alpha = 0.55f),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f, fill = false)
+                            modifier = Modifier.weight(1f, fill = false),
                         )
                     }
                 }
@@ -302,7 +302,7 @@ private fun ToastButtons(
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         StandardButton(
             icon = rememberVectorPainter(Icons.Filled.RemoveCircle),

@@ -57,7 +57,7 @@ internal object PptxSlideRasterizer {
                 spec = spec,
                 image = renderBand(slide, spec, scale),
                 offsetXPx = 0,
-                offsetYPx = 0
+                offsetYPx = 0,
             )
             is LayerSpec.Shape -> renderCropped(slide, spec, spec.boundsPt, scale) { graphics ->
                 drawShape(graphics, slide.shapes[spec.shapeIndex])

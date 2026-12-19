@@ -219,7 +219,7 @@ internal fun SongBackgroundPanel(
                             current.copy(type = current.type.ifBlank { SongBackgroundType.COLOR })
                         } else {
                             current.copy(type = SongBackgroundType.INHERIT)
-                        }
+                        },
                     )
                 },
                 onDismiss = onDismiss,

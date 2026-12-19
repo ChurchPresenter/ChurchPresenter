@@ -211,7 +211,7 @@ private fun SummaryRow(label: String, value: String, satisfied: Boolean = true, 
                         Modifier.background(AppTheme.colors.success)
                     } else {
                         Modifier.border(1.5.dp, AppTheme.colors.outlineVariant, CircleShape)
-                    }
+                    },
                 ),
             contentAlignment = Alignment.Center,
         ) {
@@ -350,7 +350,7 @@ internal fun SettingsTabHint(highlightedTab: String) {
             .background(AppTheme.colors.surfaceContainer)
             .padding(horizontal = 8.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         tabs.forEach { tab ->
             val active = tab == highlightedTab
@@ -358,7 +358,7 @@ internal fun SettingsTabHint(highlightedTab: String) {
                 modifier = Modifier
                     .clip(AppTheme.shapes.chip)
                     .background(if (active) AppTheme.colors.primary else Color.Transparent)
-                    .padding(horizontal = 10.dp, vertical = 4.dp)
+                    .padding(horizontal = 10.dp, vertical = 4.dp),
             ) {
                 Text(
                     text = tab,
@@ -372,14 +372,14 @@ internal fun SettingsTabHint(highlightedTab: String) {
                         AppTheme.colors.onPrimary
                     } else {
                         AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f)
-                    }
+                    },
                 )
             }
         }
         Text(
             text = "…",
             style = AppTheme.typography.captionSmall,
-            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.4f)
+            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.4f),
         )
     }
 }
@@ -391,12 +391,12 @@ internal fun TipBox(text: String) {
             .fillMaxWidth()
             .clip(AppTheme.shapes.control)
             .background(AppTheme.colors.secondaryContainer)
-            .padding(horizontal = 14.dp, vertical = 10.dp)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
     ) {
         Text(
             text = text,
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSecondaryContainer
+            color = AppTheme.colors.onSecondaryContainer,
         )
     }
 }

@@ -106,7 +106,7 @@ fun makeTextRevealAnimator(
     val inKFs = listOf(
         KeyframeInput(0.0, jsonArrayOf(0.0)),
         KeyframeInput(startPct, jsonArrayOf(0.0)),
-        KeyframeInput(endPct, jsonArrayOf(100.0))
+        KeyframeInput(endPct, jsonArrayOf(100.0)),
     )
 
     // Build full keyframe sequence (in + hold + out with reverse)
@@ -127,7 +127,7 @@ fun makeTextRevealAnimator(
                 kf(frame, reversedIn[i].value)
             } else {
                 kf(frame, reversedIn[i].value, e)
-            }
+            },
         )
     }
 
@@ -171,7 +171,7 @@ fun makeRandomFadeAnimator(
     val inKFs = listOf(
         KeyframeInput(0.0, jsonArrayOf(0.0)),
         KeyframeInput(startPct, jsonArrayOf(0.0)),
-        KeyframeInput(endPct, jsonArrayOf(100.0))
+        KeyframeInput(endPct, jsonArrayOf(100.0)),
     )
 
     val kfs = mutableListOf<JsonObject>()
@@ -189,7 +189,7 @@ fun makeRandomFadeAnimator(
                 kf(frame, reversedIn[i].value)
             } else {
                 kf(frame, reversedIn[i].value, e)
-            }
+            },
         )
     }
 

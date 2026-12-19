@@ -180,8 +180,8 @@ internal fun reportCameraFfmpegMissing(
             "failure_cause" to CameraFailure.FFMPEG_MISSING.name.lowercase(),
         ) + cameraEnumerationTags(facts, source.deviceName, ffmpegAvailable),
         extras = mapOf(
-            "camera_enumeration" to cameraEnumerationExtra(facts, source.deviceName, ffmpegAvailable)
-        )
+            "camera_enumeration" to cameraEnumerationExtra(facts, source.deviceName, ffmpegAvailable),
+        ),
     )
 }
 
@@ -218,7 +218,7 @@ internal fun reportAvfIndexDrift(
             },
         ) + cameraEnumerationTags(facts, source.deviceName, ffmpegAvailable = true),
         extras = mapOf(
-            "camera_enumeration" to cameraEnumerationExtra(facts, source.deviceName, ffmpegAvailable = true)
-        )
+            "camera_enumeration" to cameraEnumerationExtra(facts, source.deviceName, ffmpegAvailable = true),
+        ),
     )
 }

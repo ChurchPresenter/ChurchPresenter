@@ -49,25 +49,25 @@ internal fun valueArity(property: AnimProperty): Int = when (property) {
 
 internal fun defaultKeyframes(property: AnimProperty): List<SpecKeyframe> = when (property) {
     AnimProperty.POSITION_OFFSET -> listOf(
-        SpecKeyframe(0.0, listOf(NEW_SLIDE_FROM_EM, 0.0)), SpecKeyframe(TRACK_END_PCT, listOf(0.0, 0.0))
+        SpecKeyframe(0.0, listOf(NEW_SLIDE_FROM_EM, 0.0)), SpecKeyframe(TRACK_END_PCT, listOf(0.0, 0.0)),
     )
     AnimProperty.OPACITY -> listOf(
-        SpecKeyframe(0.0, listOf(0.0)), SpecKeyframe(TRACK_END_PCT, listOf(TRACK_END_PCT))
+        SpecKeyframe(0.0, listOf(0.0)), SpecKeyframe(TRACK_END_PCT, listOf(TRACK_END_PCT)),
     )
     AnimProperty.SCALE -> listOf(
-        SpecKeyframe(0.0, listOf(0.0, 0.0)), SpecKeyframe(TRACK_END_PCT, listOf(TRACK_END_PCT, TRACK_END_PCT))
+        SpecKeyframe(0.0, listOf(0.0, 0.0)), SpecKeyframe(TRACK_END_PCT, listOf(TRACK_END_PCT, TRACK_END_PCT)),
     )
     AnimProperty.ROTATION -> listOf(
-        SpecKeyframe(0.0, listOf(NEW_ROTATE_FROM_DEG)), SpecKeyframe(TRACK_END_PCT, listOf(0.0))
+        SpecKeyframe(0.0, listOf(NEW_ROTATE_FROM_DEG)), SpecKeyframe(TRACK_END_PCT, listOf(0.0)),
     )
     AnimProperty.RECT_SIZE -> listOf(
-        SpecKeyframe(0.0, listOf(0.0, 1.0)), SpecKeyframe(TRACK_END_PCT, listOf(1.0, 1.0))
+        SpecKeyframe(0.0, listOf(0.0, 1.0)), SpecKeyframe(TRACK_END_PCT, listOf(1.0, 1.0)),
     )
     AnimProperty.STROKE_WIDTH -> listOf(
-        SpecKeyframe(0.0, listOf(0.0)), SpecKeyframe(TRACK_END_PCT, listOf(1.0))
+        SpecKeyframe(0.0, listOf(0.0)), SpecKeyframe(TRACK_END_PCT, listOf(1.0)),
     )
     AnimProperty.TRIM -> listOf(
-        SpecKeyframe(0.0, listOf(0.0, 0.0)), SpecKeyframe(TRACK_END_PCT, listOf(0.0, 1.0))
+        SpecKeyframe(0.0, listOf(0.0, 0.0)), SpecKeyframe(TRACK_END_PCT, listOf(0.0, 1.0)),
     )
 }
 
@@ -79,7 +79,7 @@ internal fun TracksEditor(element: ElementSpec, onChange: (List<AnimTrack>) -> U
             TrackEditor(
                 track = track,
                 onChange = { new -> onChange(tracks.replaceAt(trackIndex) { new }) },
-                onRemove = { onChange(tracks.filterIndexed { i, _ -> i != trackIndex }) }
+                onRemove = { onChange(tracks.filterIndexed { i, _ -> i != trackIndex }) },
             )
         }
         StandardButton(
@@ -98,7 +98,7 @@ internal fun TrackEditor(track: AnimTrack, onChange: (AnimTrack) -> Unit, onRemo
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             OptionDropdown(
                 label = Strings.editorProperty,
@@ -112,7 +112,7 @@ internal fun TrackEditor(track: AnimTrack, onChange: (AnimTrack) -> Unit, onRemo
                         )
                     }
                 },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
             StandardButton(
                 text = Strings.editorRemoveTrack,
@@ -128,7 +128,7 @@ internal fun TrackEditor(track: AnimTrack, onChange: (AnimTrack) -> Unit, onRemo
                 selected = track.easing,
                 display = { TrackLabels.easing(it) },
                 onSelect = { onChange(track.copy(easing = it)) },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
             if (track.property == AnimProperty.POSITION_OFFSET) {
                 OptionDropdown(
@@ -137,7 +137,7 @@ internal fun TrackEditor(track: AnimTrack, onChange: (AnimTrack) -> Unit, onRemo
                     selected = track.offsetUnit,
                     display = { TrackLabels.offsetUnit(it) },
                     onSelect = { onChange(track.copy(offsetUnit = it)) },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
             }
         }
@@ -146,7 +146,7 @@ internal fun TrackEditor(track: AnimTrack, onChange: (AnimTrack) -> Unit, onRemo
             label = Strings.editorKeyframes,
             keyframes = track.keyframes,
             arity = valueArity(track.property),
-            onChange = { onChange(track.copy(keyframes = it)) }
+            onChange = { onChange(track.copy(keyframes = it)) },
         )
 
         for (align in ALIGN_KEYS) {
@@ -163,12 +163,12 @@ internal fun TrackEditor(track: AnimTrack, onChange: (AnimTrack) -> Unit, onRemo
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text(
                         EditorLabels.align(align),
                         style = AppTheme.typography.captionStrong,
-                        color = AppTheme.colors.primary
+                        color = AppTheme.colors.primary,
                     )
                     StandardButton(
                         text = Strings.editorRemoveOverride,
@@ -185,7 +185,7 @@ internal fun TrackEditor(track: AnimTrack, onChange: (AnimTrack) -> Unit, onRemo
                     arity = valueArity(track.property),
                     onChange = { new ->
                         onChange(track.copy(alignOverrides = track.alignOverrides + (align to new)))
-                    }
+                    },
                 )
             }
         }
@@ -204,7 +204,7 @@ internal fun KeyframeTable(
             Text(
                 label,
                 style = AppTheme.typography.captionStrong,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         keyframes.forEachIndexed { index, keyframe ->
@@ -214,10 +214,10 @@ internal fun KeyframeTable(
                     onCommit = { newPct ->
                         onChange(
                             keyframes.replaceAt(index) { it.copy(pct = newPct) }
-                                .sortedBy { it.pct }
+                                .sortedBy { it.pct },
                         )
                     },
-                    modifier = Modifier.weight(NARROW_FIELD_WEIGHT)
+                    modifier = Modifier.weight(NARROW_FIELD_WEIGHT),
                 )
                 repeat(arity) { valueIndex ->
                     NumberField(
@@ -228,7 +228,7 @@ internal fun KeyframeTable(
                                 kf.copy(values = padded.mapIndexed { i, v -> if (i == valueIndex) newValue else v })
                             })
                         },
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f),
                     )
                 }
                 IconButton(

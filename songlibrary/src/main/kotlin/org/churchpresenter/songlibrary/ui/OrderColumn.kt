@@ -97,7 +97,7 @@ private fun OrderChips(order: List<String>) {
         }
         if (order.size > ORDER_CHIPS_SHOWN) {
             Text("+${order.size - ORDER_CHIPS_SHOWN}", fontSize = AppTheme.typography.captionSmall.fontSize,
-                color = muted, maxLines = 1, softWrap = false)
+                color = muted, maxLines = 1, softWrap = false,)
         }
     }
 }

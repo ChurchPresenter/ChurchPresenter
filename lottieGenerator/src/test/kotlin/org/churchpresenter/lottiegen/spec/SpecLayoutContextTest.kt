@@ -101,7 +101,7 @@ class SpecLayoutContextTest {
         val c = ctx()
         val path = PathElement(
             id = "p",
-            verticesEm = listOf(CurveVertex(0.0, 0.0), CurveVertex(3.0, 2.0))
+            verticesEm = listOf(CurveVertex(0.0, 0.0), CurveVertex(3.0, 2.0)),
         )
 
         assertEquals(c.em(3.0) to c.em(2.0), c.resolveSize(path))

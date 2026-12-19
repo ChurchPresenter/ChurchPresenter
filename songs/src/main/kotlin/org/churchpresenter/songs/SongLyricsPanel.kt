@@ -180,7 +180,7 @@ internal fun RowScope.SongLyricsPanel(
             .width(with(density) { lyricsPanelPx.toDp() })
             .fillMaxHeight()
             .padding(top = 4.dp, end = 4.dp, bottom = 4.dp)
-            .bibleListCard()
+            .bibleListCard(),
     ) {
         val currentSong = filteredSongs.getOrNull(selectedSongIndex)
         LyricsActionBar(
@@ -233,7 +233,7 @@ internal fun RowScope.SongLyricsPanel(
                 text = lineNavHintStr,
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
-                modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 4.dp)
+                modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 4.dp),
             )
         }
 
@@ -321,7 +321,7 @@ private fun LyricsActionBar(
             .heightIn(min = SongsTopBarMinHeight)
             .padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
-        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
     ) {
         // The install's song languages: their names and the order every output showing more than one
         // follows. Always here, so a language can be added and named before any song is written in
@@ -562,14 +562,14 @@ private fun LyricsList(
                     Text(
                         text = stringResource(Res.string.no_lyrics_available),
                         style = AppTheme.typography.body,
-                        color = AppTheme.colors.onSurfaceVariant
+                        color = AppTheme.colors.onSurfaceVariant,
                     )
                 }
             }
         }
         VerticalScrollbar(
             modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-            adapter = rememberScrollbarAdapter(scrollState = lyricsListState)
+            adapter = rememberScrollbarAdapter(scrollState = lyricsListState),
         )
     }
 }
@@ -615,9 +615,9 @@ private fun TitleSlideEntry(
                     sendTitleSlide(true)
                     onPresenting(Presenting.LYRICS)
                     tabFocusRequester.requestFocus()
-                }
+                },
             )
-            .padding(start = rowPad(14.dp), top = rowPad(10.dp), end = rowPad(14.dp), bottom = rowPad(12.dp))
+            .padding(start = rowPad(14.dp), top = rowPad(10.dp), end = rowPad(14.dp), bottom = rowPad(12.dp)),
     ) {
         // Same chip the lyric sections use, so the title slide reads as
         // one more entry in the list rather than a differently-styled one.
@@ -629,14 +629,14 @@ private fun TitleSlideEntry(
             text = titleLine,
             style = AppTheme.typography.body,
             fontWeight = FontWeight.Bold,
-            color = contentColor
+            color = contentColor,
         )
         if (creditLine.isNotBlank()) {
             Text(
                 text = creditLine,
                 style = AppTheme.typography.caption,
                 color = contentColor.copy(alpha = 0.7f),
-                modifier = Modifier.padding(top = 2.dp)
+                modifier = Modifier.padding(top = 2.dp),
             )
         }
     }
@@ -683,9 +683,9 @@ private fun LyricSectionEntry(
                     sendToPresenter(true)
                     onPresenting(Presenting.LYRICS)
                     tabFocusRequester.requestFocus()
-                }
+                },
             )
-            .padding(start = rowPad(14.dp), top = rowPad(10.dp), end = rowPad(14.dp), bottom = rowPad(12.dp))
+            .padding(start = rowPad(14.dp), top = rowPad(10.dp), end = rowPad(14.dp), bottom = rowPad(12.dp)),
     ) {
         // A section the song's order leaves out stays in the list, faded, so it can still be
         // clicked onto the screen when the pastor calls for it after all.

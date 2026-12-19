@@ -135,7 +135,7 @@ class ParadoxTableTest {
             listOf(
                 Triple("Amazing Grace", "John Newton", "Verse 1\n\nAmazing grace how sweet the sound"),
                 Triple("Be Thou My Vision", "Dallan Forgaill", "Verse 1\n\nBe Thou my vision"),
-            )
+            ),
         )
 
         val songs = ParadoxTable.parseSongs(File(folder, "Songs.DB"))

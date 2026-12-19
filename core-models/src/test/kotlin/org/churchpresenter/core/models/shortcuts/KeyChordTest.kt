@@ -82,7 +82,7 @@ class KeyChordTest {
         // KeyShortcut has no public getters, so compare against an independently built one.
         assertEquals(
             KeyShortcut(key = Key.N, ctrl = true, shift = true),
-            shortcut
+            shortcut,
         )
     }
 

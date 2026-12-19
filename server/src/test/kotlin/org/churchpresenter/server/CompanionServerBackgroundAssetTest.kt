@@ -132,7 +132,7 @@ class CompanionServerBackgroundAssetTest {
                 songLowerThirdBackground = BackgroundConfig(
                     backgroundImage = images.getValue(Constants.BACKGROUND_SLOT_SONG_LOWER_THIRD).absolutePath,
                 ),
-            )
+            ),
         )
 
         SLOTS.forEach { slot ->
@@ -162,7 +162,7 @@ class CompanionServerBackgroundAssetTest {
                 songLowerThirdBackground = BackgroundConfig(
                     backgroundVideo = videos.getValue(Constants.BACKGROUND_SLOT_SONG_LOWER_THIRD).absolutePath,
                 ),
-            )
+            ),
         )
 
         SLOTS.forEach { slot ->
@@ -180,7 +180,7 @@ class CompanionServerBackgroundAssetTest {
             BackgroundSettings(
                 defaultBackgroundImage = image.absolutePath,
                 defaultBackgroundVideo = video.absolutePath,
-            )
+            ),
         )
 
         assertEquals("contents of both-image.png", asset(Constants.BACKGROUND_SLOT_DEFAULT).text())

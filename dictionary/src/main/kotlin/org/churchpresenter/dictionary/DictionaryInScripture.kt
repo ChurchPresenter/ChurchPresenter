@@ -186,7 +186,7 @@ private fun InterlinearVerseRow(
     val verseText = getVerseText?.invoke(
         interlinearVerse.bookId,
         interlinearVerse.chapter,
-        interlinearVerse.verseNumber
+        interlinearVerse.verseNumber,
     )
     val bookName = getBookName?.invoke(interlinearVerse.bookId) ?: "Book ${interlinearVerse.bookId}"
     val refLabel = "$bookName ${interlinearVerse.chapter}:${interlinearVerse.verseNumber}"
@@ -311,7 +311,7 @@ private fun InterlinearWordChip(
             },
             tooltipPlacement = TooltipPlacement.ComponentRect(
                 anchor = Alignment.BottomCenter,
-                offset = DpOffset(0.dp, 4.dp)
+                offset = DpOffset(0.dp, 4.dp),
             ),
         ) { chip() }
     } else {

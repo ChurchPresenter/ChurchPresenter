@@ -144,15 +144,15 @@ private fun SelectPill(label: String, selected: Boolean, onClick: () -> Unit) {
                     AppTheme.colors.primary
                 } else {
                     AppTheme.colors.surfaceContainerHigh
-                }
+                },
             )
             .border(
                 width = 1.dp,
                 color = if (selected) Color.Transparent else AppTheme.colors.outlineVariant,
-                shape = shape
+                shape = shape,
             )
             .chipClick(onClick = onClick)
-            .padding(horizontal = 15.dp, vertical = 9.dp)
+            .padding(horizontal = 15.dp, vertical = 9.dp),
     ) {
         Text(
             text = label,
@@ -162,7 +162,7 @@ private fun SelectPill(label: String, selected: Boolean, onClick: () -> Unit) {
                 AppTheme.colors.onPrimary
             } else {
                 AppTheme.colors.onSurface
-            }
+            },
         )
     }
 }

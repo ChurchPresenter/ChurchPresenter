@@ -186,7 +186,7 @@ fun AnnouncementsTab(
                             with(density) { 150.dp.toPx() },
                             (twoColWidthPx - with(density) { ANNOUNCEMENT_RIGHT_COLUMN_MIN.toPx() }).coerceAtLeast(
                                 with(density) { 150.dp.toPx() },
-                            )
+                            ),
                         )
                     }
 
@@ -204,7 +204,7 @@ internal fun SectionLabel(text: String) {
         Text(
             text = text,
             style = AppTheme.typography.captionStrong,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -244,7 +244,7 @@ internal fun TimerColumn(
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(ANNOUNCEMENT_STEP_GAP)
+        verticalArrangement = Arrangement.spacedBy(ANNOUNCEMENT_STEP_GAP),
     ) {
         IconButton(
             icon = Icons.Default.Add,
@@ -273,7 +273,7 @@ internal fun TimerColumn(
             label.uppercase(),
             style = AppTheme.typography.captionSmall,
             fontWeight = FontWeight.Bold,
-            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f)
+            color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
         )
     }
 }
@@ -282,7 +282,7 @@ internal fun TimerColumn(
 internal fun AmPmToggle(isPm: Boolean, onToggle: () -> Unit) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(ANNOUNCEMENT_STEP_GAP)
+        verticalArrangement = Arrangement.spacedBy(ANNOUNCEMENT_STEP_GAP),
     ) {
         Spacer(Modifier.height(ANNOUNCEMENT_STEP_KEY_HEIGHT))
         StandardButton(

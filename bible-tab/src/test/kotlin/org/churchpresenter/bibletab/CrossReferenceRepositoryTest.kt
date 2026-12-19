@@ -145,7 +145,7 @@ class CrossReferenceRepositoryTest {
     @Test
     fun `a malformed key or target is skipped rather than taking the load down`() = runTest {
         val repository = repository(
-            """{"v":1,"r":{"43316":"045005008","043003016":"nonsense 045005008"}}"""
+            """{"v":1,"r":{"43316":"045005008","043003016":"nonsense 045005008"}}""",
         )
         repository.ensureLoaded()
 

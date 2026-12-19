@@ -40,36 +40,36 @@ private fun TestTextFields(state: EditorState) {
         options = listOf("left", "center", "right"),
         selected = cfg.align,
         display = { EditorLabels.align(it) },
-        onSelect = { new -> state.updateTestConfig { it.copy(align = new) } }
+        onSelect = { new -> state.updateTestConfig { it.copy(align = new) } },
     )
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         LottieTextField(
             value = cfg.nameText,
             onValueChange = { new -> state.updateTestConfig { it.copy(nameText = new) } },
             label = Strings.editorTestName,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         LottieTextField(
             value = cfg.infoText,
             onValueChange = { new -> state.updateTestConfig { it.copy(infoText = new) } },
             label = Strings.editorTestInfo,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
     }
     CheckboxRow(
         label = Strings.editorRuleName,
         checked = !cfg.hideName,
-        onCheckedChange = { new -> state.updateTestConfig { it.copy(hideName = !new) } }
+        onCheckedChange = { new -> state.updateTestConfig { it.copy(hideName = !new) } },
     )
     CheckboxRow(
         label = Strings.editorRuleInfo,
         checked = !cfg.hideInfo,
-        onCheckedChange = { new -> state.updateTestConfig { it.copy(hideInfo = !new) } }
+        onCheckedChange = { new -> state.updateTestConfig { it.copy(hideInfo = !new) } },
     )
     CheckboxRow(
         label = Strings.editorRuleBg,
         checked = cfg.bgEnabled,
-        onCheckedChange = { new -> state.updateTestConfig { it.copy(bgEnabled = new) } }
+        onCheckedChange = { new -> state.updateTestConfig { it.copy(bgEnabled = new) } },
     )
 }
 
@@ -93,19 +93,19 @@ private fun TestLogoFields(state: EditorState) {
                     state.updateTestConfig {
                         it.copy(
                             logoEnabled = true, logoData = data.dataUrl,
-                            logoW = data.width, logoH = data.height, logoSelect = name
+                            logoW = data.width, logoH = data.height, logoSelect = name,
                         )
                     }
                 }
             }
-        }
+        },
     )
 
     SliderWithLabel(
         label = Strings.editorTestBorder,
         value = cfg.borderThickness,
         onValueChange = { new -> state.updateTestConfig { it.copy(borderThickness = new) } },
-        valueRange = 0f..5f
+        valueRange = 0f..5f,
     )
 }
 
@@ -149,7 +149,7 @@ private fun TestColorFields(state: EditorState) {
                         ColorRole.BORDER -> it.copy(borderColorAlpha = new)
                     }
                 }
-            }
+            },
         )
     }
 
@@ -161,19 +161,19 @@ private fun TestColorFields(state: EditorState) {
         display = { "${it.label} (${it.width}×${it.height})" },
         onSelect = { preset ->
             state.updateTestConfig { it.copy(canvasW = preset.width, canvasH = preset.height) }
-        }
+        },
     )
 
     SliderWithLabel(
         label = Strings.editorTestAnimDuration,
         value = cfg.animDuration,
         onValueChange = { new -> state.updateTestConfig { it.copy(animDuration = new) } },
-        valueRange = 0.5f..10f
+        valueRange = 0.5f..10f,
     )
     SliderWithLabel(
         label = Strings.editorTestHoldDuration,
         value = cfg.holdDuration,
         onValueChange = { new -> state.updateTestConfig { it.copy(holdDuration = new) } },
-        valueRange = 0f..10f
+        valueRange = 0f..10f,
     )
 }

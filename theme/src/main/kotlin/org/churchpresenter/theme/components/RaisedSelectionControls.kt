@@ -132,7 +132,7 @@ fun RaisedCheckbox(
                         Modifier.raised(shape, fill, palette, hovered = hovered, lift = 2.dp, moves = false)
                     } else {
                         Modifier.sunken(shape, palette, rim = if (hovered) hoverRim else uncheckedRim)
-                    }
+                    },
                 ),
         ) {
             if (checked) CheckMark(fill.ink)
@@ -207,7 +207,7 @@ fun RaisedRadioButton(
                         Modifier.raised(CircleShape, fill, palette, hovered = hovered, lift = 2.dp, moves = false)
                     } else {
                         Modifier.sunken(CircleShape, palette, rim = if (hovered) hoverRim else Color.Unspecified)
-                    }
+                    },
                 ),
             contentAlignment = Alignment.Center,
         ) {
@@ -290,7 +290,7 @@ fun RaisedChip(
                     Modifier.raised(shape, fill, palette, pressed, hovered, lift = 2.dp)
                 } else {
                     Modifier.clip(shape)
-                }
+                },
             )
             .alpha(if (enabled) 1f else DISABLED_ALPHA)
             .clickable(
@@ -357,7 +357,7 @@ fun SegmentTrackItem(
                     hovered -> Modifier.drawShiftedY(-SEGMENT_HOVER_SHIFT)
                         .clip(shape).background(ink.copy(alpha = SEGMENT_HOVER_ALPHA))
                     else -> Modifier.clip(shape)
-                }
+                },
             )
             .hoverable(interaction)
             .selectable(

@@ -85,7 +85,7 @@ private fun AnnouncementsPresenterContent(
         Constants.ANIMATION_SLIDE_FROM_LEFT,
         Constants.ANIMATION_SLIDE_FROM_RIGHT,
         Constants.ANIMATION_SLIDE_FROM_TOP,
-        Constants.ANIMATION_SLIDE_FROM_BOTTOM
+        Constants.ANIMATION_SLIDE_FROM_BOTTOM,
     )
 
     val isHorizontal = settings.animationType == Constants.ANIMATION_SLIDE_FROM_LEFT ||
@@ -102,7 +102,7 @@ private fun AnnouncementsPresenterContent(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.Transparent)
-            .graphicsLayer { alpha = transitionAlpha }
+            .graphicsLayer { alpha = transitionAlpha },
     ) {
         // Measured in dp, not in pixels. `calculateAutoFitFontSize` measures at `Density(1f)` and
         // returns a size that is then drawn as `.sp`, which the platform scales by the output's
@@ -123,7 +123,7 @@ private fun AnnouncementsPresenterContent(
                     .wrapContentHeight()
                     .background(bgColor)
                     .padding(horizontal = ANNOUNCEMENT_TEXT_INSET, vertical = TEXT_PADDING_VERTICAL),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 OutlinedText(
                     modifier = painter.modifier,
@@ -157,7 +157,7 @@ private fun AnnouncementsPresenterContent(
             val boxAlignment = positionToAlignment(settings.position)
             Box(
                 modifier = Modifier.fillMaxSize(),
-                contentAlignment = boxAlignment
+                contentAlignment = boxAlignment,
             ) { textBlock(true) }
         }
     }
@@ -186,7 +186,7 @@ val shadowAlpha = (settings.shadowOpacity / 100f).coerceIn(0f, 1f)
 val announcementShadow = Shadow(
     color = shadowColorBase.copy(alpha = shadowAlpha),
     offset = Offset(6f * shadowSizeMul, 6f * shadowSizeMul),
-    blurRadius = 12f * shadowSizeMul
+    blurRadius = 12f * shadowSizeMul,
 )
 
 return TextStyle(
@@ -200,7 +200,7 @@ return TextStyle(
         Constants.RIGHT -> TextAlign.Right
         else -> TextAlign.Center
     },
-    color = textColor
+    color = textColor,
 )
 }
 
@@ -250,7 +250,7 @@ private fun rememberAnnouncementFontSize(
             availableWidth,
             availableHeight,
             textStyle.fontFamily,
-            textStyle.fontWeight
+            textStyle.fontWeight,
         ) {
             calculateAutoFitFontSize(rememberedMeasurer, text, textStyle, availableWidth, availableHeight)
                 .coerceAtMost(fontSize)

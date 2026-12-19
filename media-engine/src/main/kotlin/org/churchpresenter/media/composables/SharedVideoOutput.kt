@@ -46,6 +46,6 @@ fun SharedVideoOutputDisplay(modifier: Modifier = Modifier, contentScale: Conten
         bitmap = SharedVideoOutput.frame.value ?: emptyFramePlaceholder,
         contentDescription = null,
         contentScale = contentScale,
-        modifier = modifier
+        modifier = modifier,
     )
 }

@@ -92,9 +92,9 @@ internal fun PicturesTabScope.PicturesControlsBar(viewModel: PicturesViewModel) 
             .padding(horizontal = 16.dp, vertical = 5.dp),
         itemVerticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        PicturesTransport(viewModel,)
+        PicturesTransport(viewModel)
 
         PicturesImageCounter(viewModel)
 
@@ -206,7 +206,7 @@ private fun PicturesTabScope.PicturesImageCounter(viewModel: PicturesViewModel) 
             },
             style = AppTheme.typography.caption,
             color = AppTheme.colors.onSurface.copy(alpha = 0.55f),
-            modifier = Modifier.widthIn(min = 60.dp)
+            modifier = Modifier.widthIn(min = 60.dp),
         )
     }
 }

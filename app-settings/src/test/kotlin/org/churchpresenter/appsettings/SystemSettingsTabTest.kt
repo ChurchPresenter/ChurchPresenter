@@ -343,7 +343,7 @@ class SystemSettingsTabTest {
     fun `launch at login stays off when autostart is not supported`() = runComposeUiTest {
         assertFalse(
             AutoStartManager.isSupported,
-            "a Gradle run has no jpackage launcher path, so autostart cannot be registered"
+            "a Gradle run has no jpackage launcher path, so autostart cannot be registered",
         )
         setContent {
             MaterialTheme {
@@ -539,7 +539,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        bibleSettings = AppSettings().bibleSettings.copy(storageDirectory = dir.path)
+                        bibleSettings = AppSettings().bibleSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }
@@ -562,7 +562,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        bibleSettings = AppSettings().bibleSettings.copy(storageDirectory = dir.path)
+                        bibleSettings = AppSettings().bibleSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }
@@ -585,7 +585,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path)
+                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }
@@ -608,7 +608,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path)
+                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }
@@ -627,7 +627,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path)
+                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }
@@ -652,7 +652,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path)
+                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }
@@ -681,7 +681,7 @@ class SystemSettingsTabTest {
         // cannot succeed — the button must say so rather than claim it worked.
         assertEquals(
             "Could not send test event. Crash reporting is disabled or no DSN is configured.",
-            told.single()
+            told.single(),
         )
     }
 
@@ -707,7 +707,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path)
+                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }
@@ -738,7 +738,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        bibleSettings = AppSettings().bibleSettings.copy(storageDirectory = dir.path)
+                        bibleSettings = AppSettings().bibleSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }
@@ -747,7 +747,7 @@ class SystemSettingsTabTest {
         // The folder is scanned off the UI thread; the button appears once that scan is done.
         waitUntil(timeoutMillis = 5_000) { onAllNodesWithText("Download Bibles…").fetchSemanticsNodes().isNotEmpty() }
         onAllNodesWithText("Download Bibles…").onFirst().performScrollTo().assertExists(
-            "the Bible folder section is where someone with no Bibles goes, so the downloader lives there"
+            "the Bible folder section is where someone with no Bibles goes, so the downloader lives there",
         )
     }
 
@@ -776,7 +776,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path)
+                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }
@@ -791,7 +791,7 @@ class SystemSettingsTabTest {
         assertEquals(
             listOf(mine.name),
             samples.listFiles()?.map { it.name },
-            "declining copies nothing into the existing folder"
+            "declining copies nothing into the existing folder",
         )
         assertTrue(told.isEmpty(), "and reports no copy that never happened")
     }
@@ -816,7 +816,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path)
+                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }
@@ -878,7 +878,7 @@ class SystemSettingsTabTest {
         assertEquals(
             "keep",
             unrelated.readText(),
-            "confirming writes into the folder rather than clearing it — anything else in there survives"
+            "confirming writes into the folder rather than clearing it — anything else in there survives",
         )
     }
 
@@ -894,12 +894,12 @@ class SystemSettingsTabTest {
 
         assertTrue(
             "No songs found in file" in told.single(),
-            "a conversion that produced nothing says why instead of claiming success: ${told.single()}"
+            "a conversion that produced nothing says why instead of claiming success: ${told.single()}",
         )
         assertEquals(
             emptyList(),
             dir.listFiles { f -> f.isDirectory }?.map { it.name },
-            "and no songbook folder is left behind"
+            "and no songbook folder is left behind",
         )
     }
 
@@ -1100,7 +1100,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        bibleSettings = AppSettings().bibleSettings.copy(storageDirectory = path)
+                        bibleSettings = AppSettings().bibleSettings.copy(storageDirectory = path),
                     ),
                 )
             }
@@ -1142,7 +1142,7 @@ class SystemSettingsTabTest {
         hoverStatusDotBeside(dir.path)
 
         onAllNodesWithText(
-            "Cannot write to this directory. Choose a different location or change permissions."
+            "Cannot write to this directory. Choose a different location or change permissions.",
         ).onFirst().assertExists("an amber dot names the permission problem")
     }
 
@@ -1174,7 +1174,7 @@ class SystemSettingsTabTest {
         hoverStatusDotBeside(dir.path)
 
         onAllNodesWithText(
-            "Cannot write to this directory. Choose a different location or change permissions."
+            "Cannot write to this directory. Choose a different location or change permissions.",
         ).onFirst().assertExists()
         onAllNodesWithText("No files detected").onFirst()
             .assertExists("and the section reports nothing found rather than failing")
@@ -1261,7 +1261,7 @@ class SystemSettingsTabTest {
             MaterialTheme {
                 SystemSettingsTab(
                     settings = AppSettings(
-                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path)
+                        songSettings = AppSettings().songSettings.copy(storageDirectory = dir.path),
                     ),
                 )
             }

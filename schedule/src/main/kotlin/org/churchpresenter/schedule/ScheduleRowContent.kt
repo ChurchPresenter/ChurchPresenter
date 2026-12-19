@@ -70,7 +70,7 @@ internal fun ScheduleRowTitleLine(
                 text = item.songNumber.toString(),
                 style = AppTheme.typography.captionStrong,
                 fontWeight = FontWeight.Bold,
-                color = AppTheme.colors.primary
+                color = AppTheme.colors.primary,
             )
         }
         Text(
@@ -81,7 +81,7 @@ internal fun ScheduleRowTitleLine(
             color = titleColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f, fill = false)
+            modifier = Modifier.weight(1f, fill = false),
         )
         // The row's own length, where the plan knows it -- `5:00`.
         timing.runSeconds?.let { seconds ->
@@ -201,7 +201,7 @@ internal fun ScheduleRowDetailLine(item: ScheduleItem, density: ScheduleDensity)
                 color = detailColor,
                 maxLines = 1,
 
-                overflow = TextOverflow.StartEllipsis
+                overflow = TextOverflow.StartEllipsis,
             )
         }
         is ScheduleItem.BibleVerseItem -> Text(
@@ -239,7 +239,7 @@ internal fun ScheduleRowDetailLine(item: ScheduleItem, density: ScheduleDensity)
         is ScheduleItem.LowerThirdItem -> if (item.pauseAtFrame) {
             Text(
                 text = stringResource(Res.string.pause_duration_ms, item.pauseDurationMs),
-                style = AppTheme.typography.caption, color = detailColor, maxLines = 1
+                style = AppTheme.typography.caption, color = detailColor, maxLines = 1,
             )
         }
         is ScheduleItem.AnnouncementItem -> {
@@ -247,7 +247,7 @@ internal fun ScheduleRowDetailLine(item: ScheduleItem, density: ScheduleDensity)
             if (item.isTimer && timerSubtext != null) {
                 Text(
                     text = timerSubtext,
-                    style = AppTheme.typography.caption, color = detailColor, maxLines = 1
+                    style = AppTheme.typography.caption, color = detailColor, maxLines = 1,
                 )
             }
         }
@@ -303,7 +303,7 @@ private fun CueDetailLine(item: ScheduleItem.CueItem, detailColor: Color) {
             else -> AppTheme.colors.tertiary
         },
         maxLines = 1,
-        overflow = TextOverflow.Ellipsis
+        overflow = TextOverflow.Ellipsis,
     )
 }
 
@@ -321,19 +321,19 @@ internal fun ScheduleRowKindChips(item: ScheduleItem, density: ScheduleDensity) 
         Row(
             modifier = Modifier.padding(top = 3.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             val (chipBg, chipFg) = scheduleChipColors(scheduleItemPaletteIndex(item))
             Box(
                 modifier = Modifier
                     .background(chipBg, AppTheme.shapes.tag)
-                    .padding(horizontal = 6.dp, vertical = 1.dp)
+                    .padding(horizontal = 6.dp, vertical = 1.dp),
             ) {
                 Text(
                     text = stringResource(scheduleItemKindLabel(item)).uppercase(),
                     style = AppTheme.typography.micro,
                     fontWeight = FontWeight.Bold,
-                    color = chipFg
+                    color = chipFg,
                 )
             }
             if (path != null) {
@@ -342,7 +342,7 @@ internal fun ScheduleRowKindChips(item: ScheduleItem, density: ScheduleDensity) 
                     style = AppTheme.typography.captionSmall,
                     color = detailColor.copy(alpha = 0.7f),
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }

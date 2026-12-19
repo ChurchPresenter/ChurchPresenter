@@ -215,7 +215,7 @@ private fun WatchLowerThirdFolder(lottieFolder: String, ui: LowerThirdUiState) {
                     watchService,
                     StandardWatchEventKinds.ENTRY_CREATE,
                     StandardWatchEventKinds.ENTRY_DELETE,
-                    StandardWatchEventKinds.ENTRY_MODIFY
+                    StandardWatchEventKinds.ENTRY_MODIFY,
                 )
                 try {
                     while (isActive) {
@@ -266,7 +266,7 @@ internal fun confirmWithSwingDialog(message: String, title: String, onConfirmed:
         val result = JOptionPane.showConfirmDialog(
             Window.getWindows().firstOrNull { it.isActive },
             message, title,
-            JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE
+            JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE,
         )
         if (result == JOptionPane.YES_OPTION) onConfirmed()
     }

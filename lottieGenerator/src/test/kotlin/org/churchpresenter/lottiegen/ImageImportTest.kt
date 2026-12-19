@@ -92,8 +92,8 @@ class ImageImportTest {
         val result = ImageImport.import(file)!!
         val decoded = ImageIO.read(
             java.io.ByteArrayInputStream(
-                java.util.Base64.getDecoder().decode(result.dataUri.substringAfter("base64,"))
-            )
+                java.util.Base64.getDecoder().decode(result.dataUri.substringAfter("base64,")),
+            ),
         )
         assertEquals(0, decoded.getRGB(0, 0) ushr 24, "the transparent pixel is still transparent")
         assertEquals(255, decoded.getRGB(19, 19) ushr 24, "and the opaque one still opaque")

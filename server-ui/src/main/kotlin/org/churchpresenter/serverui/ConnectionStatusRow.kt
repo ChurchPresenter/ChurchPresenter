@@ -52,18 +52,18 @@ fun ConnectionStatusRow(
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Spacer(
             modifier = Modifier
                 .size(10.dp)
                 .clip(CircleShape)
-                .background(color)
+                .background(color),
         )
         Text(
             text = label,
             style = AppTheme.typography.body,
-            color = AppTheme.colors.onSurface
+            color = AppTheme.colors.onSurface,
         )
     }
 }

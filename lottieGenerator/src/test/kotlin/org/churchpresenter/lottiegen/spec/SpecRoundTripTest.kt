@@ -16,7 +16,7 @@ class SpecRoundTripTest {
     fun bundledStyle1PortDecodesAndRoundTrips() {
         val stream = assertNotNull(
             javaClass.getResourceAsStream("/styles/style1_bar_port.json"),
-            "bundled template resource missing"
+            "bundled template resource missing",
         )
         val spec = SpecJson.decode(stream.bufferedReader(Charsets.UTF_8).use { it.readText() })
 
@@ -38,7 +38,7 @@ class SpecRoundTripTest {
                     size = SizeSpec.TextWrap(TextFieldRef.NAME, 0.4, 0.2),
                     paint = PaintSpec(
                         fill = FillSpec(ColorRole.ACCENT, GradientSpec(0.0, 0.0, 5.0, 0.0)),
-                        stroke = StrokeSpec(ColorRole.BORDER, StrokeWidthSpec.Em(0.1))
+                        stroke = StrokeSpec(ColorRole.BORDER, StrokeWidthSpec.Em(0.1)),
                     ),
                     corner = CornerSpec.Em(0.5),
                     growFrom = GrowOrigin.ALIGN_EDGE,
@@ -51,16 +51,16 @@ class SpecRoundTripTest {
                                 "right" to listOf(
                                     SpecKeyframe(0.0, listOf(0.5, 1.0)),
                                     SpecKeyframe(100.0, listOf(1.0, 1.0)),
-                                )
-                            )
-                        )
-                    )
+                                ),
+                            ),
+                        ),
+                    ),
                 ),
                 EllipseElement(id = "e1", size = SizeSpec.Em(2.0, 2.0)),
                 PolygonElement(
                     id = "p1",
                     verticesEm = listOf(listOf(0.0, 0.0), listOf(1.0, 0.0), listOf(0.5, 1.0)),
-                    fitWidthTo = WidthBasis.INFO
+                    fitWidthTo = WidthBasis.INFO,
                 ),
                 TextElement(
                     id = "t1",
@@ -74,8 +74,8 @@ class SpecRoundTripTest {
                         line = LineAnchor.NAME_LINE,
                         alignOverrides = mapOf(
                             "center" to PlacementOverride(anchorIn = AnchorIn.CENTER, offsetXEm = -0.6),
-                        )
-                    )
+                        ),
+                    ),
                 ),
                 LogoElement(id = "l1"),
                 ImageElement(
@@ -86,7 +86,7 @@ class SpecRoundTripTest {
                     size = SizeSpec.ContentDerived(padXEm = 0.5, padYEm = 0.25),
                     scaleMode = ImageScaleMode.COVER,
                     corner = CornerSpec.Em(0.4),
-                    alphaFactor = 0.35
+                    alphaFactor = 0.35,
                 ),
                 BackgroundElement(id = "b1", size = SizeSpec.CanvasWidth(4.0)),
                 PathElement(
@@ -95,30 +95,30 @@ class SpecRoundTripTest {
                     placement = Placement(slot = "vine", pivotXEm = -0.35, pivotYEm = 0.1),
                     verticesEm = listOf(
                         CurveVertex(0.0, 2.0, outX = -0.5, outY = -0.8),
-                        CurveVertex(0.0, -2.0, inX = 0.5, inY = 0.8)
+                        CurveVertex(0.0, -2.0, inX = 0.5, inY = 0.8),
                     ),
                     closed = false,
                     paint = PaintSpec(
                         fill = null,
-                        stroke = StrokeSpec(ColorRole.ACCENT, StrokeWidthSpec.Em(0.12), dashEm = 0.2)
+                        stroke = StrokeSpec(ColorRole.ACCENT, StrokeWidthSpec.Em(0.12), dashEm = 0.2),
                     ),
                     repeat = RepeatSpec(
                         copies = 4, offsetXEm = 0.8, rotationDeg = 10.0, scalePct = 90.0,
-                        fadeOut = true, fitWidthTo = WidthBasis.NAME
+                        fadeOut = true, fitWidthTo = WidthBasis.NAME,
                     ),
                     fitWidthTo = WidthBasis.TEXT_BLOCK,
                     tracks = listOf(
                         AnimTrack(
                             AnimProperty.TRIM,
-                            listOf(SpecKeyframe(0.0, listOf(0.0, 0.0)), SpecKeyframe(100.0, listOf(0.0, 1.0)))
+                            listOf(SpecKeyframe(0.0, listOf(0.0, 0.0)), SpecKeyframe(100.0, listOf(0.0, 1.0))),
                         ),
                         AnimTrack(
                             AnimProperty.SCALE,
-                            listOf(SpecKeyframe(0.0, listOf(0.0, 50.0)), SpecKeyframe(100.0, listOf(100.0, 100.0)))
-                        )
-                    )
-                )
-            )
+                            listOf(SpecKeyframe(0.0, listOf(0.0, 50.0)), SpecKeyframe(100.0, listOf(100.0, 100.0))),
+                        ),
+                    ),
+                ),
+            ),
         )
 
         val decoded = SpecJson.decode(SpecJson.encode(spec))

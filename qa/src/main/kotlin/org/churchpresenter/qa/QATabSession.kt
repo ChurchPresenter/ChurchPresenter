@@ -126,7 +126,7 @@ internal fun QATabScope.NewSessionDialog() {
                 onClick = { showNewSessionDialog = false },
                 hierarchy = ButtonHierarchy.Tertiary,
             )
-        }
+        },
     )
     LaunchedEffect(Unit) { focus.requestFocus() }
 }
@@ -138,7 +138,7 @@ internal fun RunningSessionChip(name: String, modifier: Modifier = Modifier) {
         modifier = modifier
             .background(AppTheme.colors.successContainer, AppTheme.shapes.control)
             .padding(horizontal = 10.dp, vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(8.dp).background(AppTheme.colors.success, CircleShape))
         Spacer(Modifier.width(6.dp))
@@ -147,7 +147,7 @@ internal fun RunningSessionChip(name: String, modifier: Modifier = Modifier) {
             style = AppTheme.typography.subtitle,
             color = AppTheme.colors.onSuccessContainer,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }

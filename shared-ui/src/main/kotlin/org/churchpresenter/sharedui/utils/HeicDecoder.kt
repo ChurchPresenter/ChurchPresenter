@@ -56,7 +56,7 @@ object HeicDecoder {
             val process = ProcessBuilder(
                 "sips", "-s", "format", "jpeg",
                 heicFile.absolutePath,
-                "--out", tempFile.absolutePath
+                "--out", tempFile.absolutePath,
             )
                 .redirectErrorStream(true)
                 .start()
@@ -142,7 +142,7 @@ object HeicDecoder {
         executable, "-y", "-loglevel", "error",
         "-i", input.absolutePath,
         "-frames:v", "1",
-        output.absolutePath
+        output.absolutePath,
     )
 
     private fun heicFailed(e: Exception, context: String): ByteArray? {

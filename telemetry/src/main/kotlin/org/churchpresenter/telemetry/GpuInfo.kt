@@ -162,7 +162,7 @@ object GpuInfo {
                     adapterName = readCString(d.DeviceString),
                     deviceId = readCString(d.DeviceID),
                     active = (d.StateFlags and DISPLAY_DEVICE_ACTIVE) != 0,
-                )
+                ),
             )
         }
         return out

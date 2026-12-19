@@ -53,8 +53,8 @@ fun ProvideLottieGenPalette(palette: LottieGenPalette, content: @Composable () -
             shape = AppTheme.shapes.tag,
             hoverDurationMillis = 150,
             unhoverColor = palette.interaction.scrollbar.scrollThumb,
-            hoverColor = palette.interaction.scrollbar.scrollThumbHover
-        )
+            hoverColor = palette.interaction.scrollbar.scrollThumbHover,
+        ),
     ) {
         content()
     }

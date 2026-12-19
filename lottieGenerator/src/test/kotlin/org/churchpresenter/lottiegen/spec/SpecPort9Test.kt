@@ -97,8 +97,8 @@ class SpecPort9Test {
                             logoW = if (logo) 120 else 0,
                             logoH = if (logo) 80 else 0,
                             bgEnabled = bg,
-                            borderThickness = 4f
-                        )
+                            borderThickness = 4f,
+                        ),
                     )
                 }
             }
@@ -130,7 +130,7 @@ class SpecPort9Test {
 
             assertEquals(
                 expectedLayers.map { mappedName(it.name()) }, actualLayers.map { it.name() },
-                "layer names/order [$label]"
+                "layer names/order [$label]",
             )
 
             val inFrames = (cfg.animDuration * 60).roundToInt()
@@ -160,11 +160,11 @@ class SpecPort9Test {
                         val expectClear = exp.name().startsWith("Accent")
                         assertMaskRestState(
                             expectedLayers[i], expectedLayers[i + 1], cfg, inFrames, scaledBase,
-                            expectClear, "compiled $layerLabel"
+                            expectClear, "compiled $layerLabel",
                         )
                         assertMaskRestState(
                             actualLayers[i], actualLayers[i + 1], cfg, inFrames, scaledBase,
-                            expectClear, "port $layerLabel"
+                            expectClear, "port $layerLabel",
                         )
                     }
 
@@ -217,7 +217,7 @@ class SpecPort9Test {
             cfg.fontFamily,
             sizePx.toFloat(),
             if (isInfo) cfg.infoWeight else cfg.nameWeight,
-            if (isInfo) cfg.infoTransform else cfg.nameTransform
+            if (isInfo) cfg.infoTransform else cfg.nameTransform,
         )
         val textW = measured.width.toDouble()
         val textX = textLayer.restValues("p", inFrames)[0]
@@ -234,13 +234,13 @@ class SpecPort9Test {
             assertTrue(
                 maskMax < textMin || maskMin > textMax,
                 "$label: wipe mask must be clear of its text at rest " +
-                    "(mask [$maskMin, $maskMax] vs text [$textMin, $textMax])"
+                    "(mask [$maskMin, $maskMax] vs text [$textMin, $textMax])",
             )
         } else {
             assertTrue(
                 maskMin <= textMin + eps && maskMax >= textMax - eps,
                 "$label: reveal mask must cover its text at rest " +
-                    "(mask [$maskMin, $maskMax] vs text [$textMin, $textMax])"
+                    "(mask [$maskMin, $maskMax] vs text [$textMin, $textMax])",
             )
         }
     }

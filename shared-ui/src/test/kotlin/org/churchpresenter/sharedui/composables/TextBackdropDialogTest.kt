@@ -288,7 +288,7 @@ class TextBackdropDialogTest {
 
     @Test
     fun `the equal-width toggle turns sharing back off`() = dialog(
-        tuned("fill").copy(lineBackgroundUniformWidth = true)
+        tuned("fill").copy(lineBackgroundUniformWidth = true),
     ) { get, _ ->
         onNodeWithTag(BACKDROP_UNIFORM_WIDTH_TAG).performClick()
 

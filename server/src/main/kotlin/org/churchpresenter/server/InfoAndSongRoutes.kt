@@ -45,7 +45,7 @@ private fun Route.infoRoutes(
                     val bibleNames = server._bibleCatalog.value?.translation?.let { listOf(it) } ?: emptyList()
                     val songbookNames = server._catalog.value.songBook.map { it.bookName }
                     val exposedEndpoints = listOf(
-                        "songs", "bible", "schedule", "presentations", "pictures", "status"
+                        "songs", "bible", "schedule", "presentations", "pictures", "status",
                     )
                     call.response.headers.append(Constants.HEADER_SERVER_VERSION, server.appVersion)
                     val clientId = call.request.headers[Constants.HEADER_DEVICE_ID].orEmpty()
@@ -56,7 +56,7 @@ private fun Route.infoRoutes(
                             bibles = bibleNames,
                             songbooks = songbookNames,
                             permissions = server.permissionsDtoFor(clientId),
-                        )
+                        ),
                     )
                 }
 }
@@ -88,7 +88,7 @@ private fun Route.songRoutes(
                         call.respond(SongCatalogResponse(
                             songBook = filtered,
                             songBooks = filtered.size,
-                            total = filtered.sumOf { it.songTotal }
+                            total = filtered.sumOf { it.songTotal },
                         ))
                     }
                 }
@@ -172,7 +172,7 @@ private fun Route.songSelectRoutes(
                         actionType = "present",
                         title = RemoteLabel.Song(number),
                         detail = RemoteLabel.Section(sectionIndex),
-                        clientId = clientId
+                        clientId = clientId,
                     )) }
                     call.respondText("""{"ok":true}""", ContentType.Application.Json)
                 }

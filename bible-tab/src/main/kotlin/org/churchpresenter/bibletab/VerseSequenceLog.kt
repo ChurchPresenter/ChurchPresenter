@@ -181,7 +181,7 @@ class VerseSequenceLog(
             .sortedWith(
                 compareByDescending<Map.Entry<String, Int>> { seen[it.key] ?: 0L }
                     .thenByDescending { it.value }
-                    .thenBy { it.key }
+                    .thenBy { it.key },
             )
             .take(MAX_SUCCESSORS)
             .associate { it.key to it.value }

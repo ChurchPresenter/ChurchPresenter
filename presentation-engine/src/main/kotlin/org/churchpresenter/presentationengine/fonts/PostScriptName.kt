@@ -21,7 +21,7 @@ internal object PostScriptName {
     private val STYLE_WORDS = setOf(
         "regular", "roman", "book", "normal", "bold", "semibold", "demibold", "medium", "light",
         "extralight", "ultralight", "thin", "black", "heavy", "italic", "oblique", "condensed",
-        "narrow", "expanded", "ps", "mt", "std", "pro"
+        "narrow", "expanded", "ps", "mt", "std", "pro",
     )
 
     private val BOLD_WORDS = setOf("bold", "semibold", "demibold", "black", "heavy")
@@ -65,7 +65,7 @@ internal object PostScriptName {
      */
     private val FACE_ONLY_WORDS = setOf(
         "condensed", "narrow", "compressed", "expanded", "extended", "medium", "light", "thin",
-        "black", "heavy", "semibold", "demibold", "extralight", "ultralight", "book"
+        "black", "heavy", "semibold", "demibold", "extralight", "ultralight", "book",
     )
 
     /** The lower-cased words of a font name, however it is written: `HelveticaNeue-CondensedBold`. */

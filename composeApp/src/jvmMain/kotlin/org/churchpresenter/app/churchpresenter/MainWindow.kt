@@ -114,23 +114,23 @@ internal fun AppRootState.StartupEffect() {
             companionServer.preloadData(
                 songStorageDir = appSettings.songSettings.storageDirectory,
                 bibleStorageDir = appSettings.bibleSettings.storageDirectory,
-                primaryBibleFileName = appSettings.bibleSettings.primaryBible
+                primaryBibleFileName = appSettings.bibleSettings.primaryBible,
             )
             companionServer.updateApiKey(
                 enabled = appSettings.serverSettings.apiKeyEnabled,
-                key = appSettings.serverSettings.apiKey
+                key = appSettings.serverSettings.apiKey,
             )
             companionServer.updateFileUploadEnabled(appSettings.serverSettings.fileUploadEnabled)
             companionServer.scheduleViewEnabled = appSettings.serverSettings.scheduleViewEnabled
             companionServer.updateMaxMediaUploadMb(appSettings.serverSettings.maxMediaUploadMb)
             companionServer.updateAtemConfig(
                 appSettings.atemSettings,
-                appSettings.streamingSettings.lowerThirdFolder
+                appSettings.streamingSettings.lowerThirdFolder,
             )
             if (appSettings.serverSettings.enabled) {
                 companionServer.start(
                     port = appSettings.serverSettings.port,
-                    hostOverride = appSettings.serverSettings.serverHost
+                    hostOverride = appSettings.serverSettings.serverHost,
                 )
             }
         }
@@ -254,7 +254,7 @@ private fun AppRootState.MainWindow(
         onCloseRequest = requestClose,
         title = stringResource(Res.string.app_name),
         icon = painterResource(IconRes.drawable.ic_app_icon),
-        state = state
+        state = state,
     ) {
         mediaOnClose?.let { count -> MediaOnClose(count, closeApp) { mediaOnClose = null } }
         val uiScale = LocalThemeCustomization.current.uiScale
@@ -385,7 +385,7 @@ private fun AppRootState.MainWindowContent(
     // pieces new lambdas each time, and a click handler keyed on its lambda would restart.
     val scope = remember(
         root, win, frame, bannerModifier, calendarSync, effectiveAppSettings, tunnelStatus, tunnelUrl,
-        onThemeCustomizationChange, calendarFolder, cueHost, serviceAutoLoader
+        onThemeCustomizationChange, calendarFolder, cueHost, serviceAutoLoader,
     ) {
         MainWindowScope(
             root = root,
@@ -513,7 +513,7 @@ private fun AppRootState.FirstRunDialogs() {
             appSettings = updated
             eulaAccepted = true
         },
-        onDecline = { exitApplication() }
+        onDecline = { exitApplication() },
     )
 }
 

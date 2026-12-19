@@ -67,12 +67,12 @@ fun ElementListPanel(state: EditorState) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
                 Strings.editorElements,
                 style = AppTheme.typography.subtitle,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
             AddElementButton(state)
         }
@@ -124,11 +124,11 @@ private fun ElementRow(state: EditorState, element: ElementSpec) {
                 } else {
                     AppTheme.colors.surface
                 },
-                AppTheme.shapes.tag
+                AppTheme.shapes.tag,
             )
             .rowClick { state.selectElement(if (selected) null else element.id) }
             .padding(horizontal = 4.dp, vertical = 2.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             imageVector = elementIcon(element),
@@ -138,7 +138,7 @@ private fun ElementRow(state: EditorState, element: ElementSpec) {
             } else {
                 AppTheme.colors.onSurfaceVariant
             },
-            modifier = Modifier.size(16.dp)
+            modifier = Modifier.size(16.dp),
         )
         Text(
             element.name,
@@ -148,7 +148,7 @@ private fun ElementRow(state: EditorState, element: ElementSpec) {
             } else {
                 AppTheme.colors.onSurface
             },
-            modifier = Modifier.weight(1f).padding(start = 8.dp)
+            modifier = Modifier.weight(1f).padding(start = 8.dp),
         )
         EditorTooltip(Strings.editorTipMoveUp) {
             IconButton(

@@ -88,7 +88,7 @@ class ProfileTargetingTest {
             typeInRow("Size", 50)
             assertEquals(50, get().song().translations[0].lyrics.fontSize)
             assertTrue(onAllNodes(androidx.compose.ui.test.hasText("Only ",
-                    substring = true)).fetchSemanticsNodes().isNotEmpty())
+                    substring = true,)).fetchSemanticsNodes().isNotEmpty())
             tap(SONG_ALL_LANGUAGES_TAG)
             typeInRow("Size", 80)
             assertEquals(80, get().song().lyricsFontSize)

@@ -31,7 +31,7 @@ class SpecTrackAndPlacementTest {
 
     private fun track(property: AnimProperty, vararg values: List<Double>) = AnimTrack(
         property = property,
-        keyframes = values.mapIndexed { i, v -> SpecKeyframe(pct = i * 50.0, values = v) }
+        keyframes = values.mapIndexed { i, v -> SpecKeyframe(pct = i * 50.0, values = v) },
     )
 
     private fun rect(
@@ -41,7 +41,7 @@ class SpecTrackAndPlacementTest {
         growFrom: GrowOrigin = GrowOrigin.CENTER,
     ) = RectElement(
         id = "r", size = SizeSpec.Em(2.0, 1.0),
-        tracks = tracks, placement = placement, paint = paint, growFrom = growFrom
+        tracks = tracks, placement = placement, paint = paint, growFrom = growFrom,
     )
 
     @Test
@@ -89,7 +89,7 @@ class SpecTrackAndPlacementTest {
     fun `a rect size track produces an animated rect rather than a static one`() {
         val plain = generate(rect()).shapeLayer().toString()
         val sized = generate(
-            rect(tracks = listOf(track(AnimProperty.RECT_SIZE, listOf(0.0, 1.0), listOf(1.0, 1.0))))
+            rect(tracks = listOf(track(AnimProperty.RECT_SIZE, listOf(0.0, 1.0), listOf(1.0, 1.0)))),
         ).shapeLayer().toString()
 
         assertNotEquals(plain, sized)
@@ -128,7 +128,7 @@ class SpecTrackAndPlacementTest {
     fun `a stroke width track produces an animated stroke`() {
         val el = rect(
             tracks = listOf(track(AnimProperty.STROKE_WIDTH, listOf(0.0), listOf(1.0))),
-            paint = PaintSpec(stroke = StrokeSpec(width = StrokeWidthSpec.Em(0.2)))
+            paint = PaintSpec(stroke = StrokeSpec(width = StrokeWidthSpec.Em(0.2))),
         )
 
         assertTrue(generate(el).shapeLayer().toString().contains("\"st\""))
@@ -150,7 +150,7 @@ class SpecTrackAndPlacementTest {
 
         assertNotEquals(
             left.shapeLayer().channel("p").toString(),
-            right.shapeLayer().channel("p").toString()
+            right.shapeLayer().channel("p").toString(),
         )
     }
 
@@ -159,12 +159,12 @@ class SpecTrackAndPlacementTest {
         val plain = generate(rect(), LottieGenConfig(align = "left"))
         val overridden = generate(
             rect(placement = Placement(alignOverrides = mapOf("left" to PlacementOverride(offsetYEm = 3.0)))),
-            LottieGenConfig(align = "left")
+            LottieGenConfig(align = "left"),
         )
 
         assertNotEquals(
             plain.shapeLayer().channel("p").toString(),
-            overridden.shapeLayer().channel("p").toString()
+            overridden.shapeLayer().channel("p").toString(),
         )
     }
 
@@ -187,7 +187,7 @@ class SpecTrackAndPlacementTest {
 
         assertNotEquals(
             generate(mirrored, cfg).shapeLayer().channel("p").toString(),
-            generate(fixed, cfg).shapeLayer().channel("p").toString()
+            generate(fixed, cfg).shapeLayer().channel("p").toString(),
         )
     }
 

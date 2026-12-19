@@ -117,7 +117,7 @@ object AtemFrameEncoder {
                 if (differentCount > 0) {
                     System.arraycopy(
                         data, sourceOffset - BLOCK_BYTES * (differentCount + 1),
-                        result, resultOffset + BLOCK_BYTES, differentCount * BLOCK_BYTES
+                        result, resultOffset + BLOCK_BYTES, differentCount * BLOCK_BYTES,
                     )
                     resultOffset += differentCount * BLOCK_BYTES
                     differentCount = 0
@@ -153,7 +153,7 @@ object AtemFrameEncoder {
             ++differentCount
             System.arraycopy(
                 data, data.size - BLOCK_BYTES * differentCount,
-                result, resultOffset + BLOCK_BYTES, differentCount * BLOCK_BYTES
+                result, resultOffset + BLOCK_BYTES, differentCount * BLOCK_BYTES,
             )
             resultOffset += differentCount * BLOCK_BYTES
         }

@@ -190,13 +190,13 @@ class OutputLogicTest {
             isScreenCrossfadeActive(
                 BibleSettings(crossfade = true), SongSettings(crossfade = false),
                 Presenting.LYRICS, Presenting.BIBLE,
-            )
+            ),
         )
         assertTrue(
             isScreenCrossfadeActive(
                 BibleSettings(crossfade = false), SongSettings(crossfade = true),
                 Presenting.LYRICS, Presenting.BIBLE,
-            )
+            ),
         )
     }
 
@@ -211,7 +211,7 @@ class OutputLogicTest {
     @Test
     fun `crossfade switched off everywhere cuts`() {
         assertFalse(
-            isScreenCrossfadeActive(BibleSettings(), SongSettings(), Presenting.LYRICS, Presenting.BIBLE)
+            isScreenCrossfadeActive(BibleSettings(), SongSettings(), Presenting.LYRICS, Presenting.BIBLE),
         )
     }
 

@@ -31,5 +31,5 @@ fun defaultColorThemes(): List<ColorTheme> = listOf(
     ColorTheme(Strings.themePurpleHaze, ColorThemeColors("#F0E6FF", "#C9A8FF", "#8B5CF6", "#1A1033", "#7C3AED")),
     ColorTheme(Strings.themeMinimalLight, ColorThemeColors("#222222", "#555555", "#333333", "#F5F5F5", "#DDDDDD")),
     ColorTheme(Strings.themeGold, ColorThemeColors("#FFFFFF", "#F0D9A0", "#D4A934", "#1C1408", "#B8941E")),
-    ColorTheme(Strings.themeNeonPink, ColorThemeColors("#FFFFFF", "#FFB3D9", "#FF2D8A", "#1A0A12", "#E6196E"))
+    ColorTheme(Strings.themeNeonPink, ColorThemeColors("#FFFFFF", "#FFB3D9", "#FF2D8A", "#1A0A12", "#E6196E")),
 )

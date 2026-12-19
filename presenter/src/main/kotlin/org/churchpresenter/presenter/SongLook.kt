@@ -145,18 +145,18 @@ internal class SongLook(
         return Shadow(
             color = base.copy(alpha = alpha * alphaScale),
             offset = Offset(2f * mul, 2f * mul),
-            blurRadius = 4f * mul
+            blurRadius = 4f * mul,
         )
     }
     val titleBaseShadow = makeSongShadow(
         if (isLowerThird) ss.titleLowerThirdShadowColor else ss.titleShadowColor,
         if (isLowerThird) ss.titleLowerThirdShadowSize else ss.titleShadowSize,
-        if (isLowerThird) ss.titleLowerThirdShadowOpacity else ss.titleShadowOpacity
+        if (isLowerThird) ss.titleLowerThirdShadowOpacity else ss.titleShadowOpacity,
     )
     val lyricsBaseShadow = makeSongShadow(
         if (isLowerThird) ss.lyricsLowerThirdShadowColor else ss.lyricsShadowColor,
         if (isLowerThird) ss.lyricsLowerThirdShadowSize else ss.lyricsShadowSize,
-        if (isLowerThird) ss.lyricsLowerThirdShadowOpacity else ss.lyricsShadowOpacity
+        if (isLowerThird) ss.lyricsLowerThirdShadowOpacity else ss.lyricsShadowOpacity,
     )
 
     val songTarget = if (isLowerThird) SongStyleTarget.LOWER_THIRD else SongStyleTarget.FULL_SCREEN
@@ -172,7 +172,7 @@ internal class SongLook(
         fontStyle = if (effectiveTitleItalic) FontStyle.Italic else FontStyle.Normal,
         textDecoration = combinedTextDecoration(effectiveTitleUnderline, titleStyleProfile.strikethrough),
         letterSpacing = spacingEm(titleStyleProfile.letterSpacing, titleStyleProfile.fontSize).em,
-        shadow = if (effectiveTitleShadow) titleBaseShadow else null
+        shadow = if (effectiveTitleShadow) titleBaseShadow else null,
     )
 
     // The song number is drawn from its own profile now. It used to borrow the title's font, colour
@@ -207,7 +207,7 @@ internal class SongLook(
         fontStyle = if (effectiveLyricsItalic) FontStyle.Italic else FontStyle.Normal,
         textDecoration = combinedTextDecoration(effectiveLyricsUnderline, lyricsStyleProfile.strikethrough),
         letterSpacing = spacingEm(lyricsStyleProfile.letterSpacing, lyricsStyleProfile.fontSize).em,
-        shadow = if (effectiveLyricsShadow) lyricsBaseShadow else null
+        shadow = if (effectiveLyricsShadow) lyricsBaseShadow else null,
     )
     val chartHorizontalAlignment = when (
         if (isLowerThird) ss.lyricsLowerThirdHorizontalAlignment else ss.lyricsHorizontalAlignment
@@ -222,13 +222,13 @@ internal class SongLook(
         else -> Alignment.Center
     }
     val lyricsHorizontalAlignment = getTextAlign(
-        if (isLowerThird) ss.lyricsLowerThirdHorizontalAlignment else ss.lyricsHorizontalAlignment
+        if (isLowerThird) ss.lyricsLowerThirdHorizontalAlignment else ss.lyricsHorizontalAlignment,
     )
     val titleHorizontalAlignment = getTextAlign(
-        if (isLowerThird) ss.titleLowerThirdHorizontalAlignment else ss.titleHorizontalAlignment
+        if (isLowerThird) ss.titleLowerThirdHorizontalAlignment else ss.titleHorizontalAlignment,
     )
     val songNumberHorizontalAlignment = getTextAlign(
-        if (isLowerThird) ss.songNumberLowerThirdHorizontalAlignment else ss.songNumberHorizontalAlignment
+        if (isLowerThird) ss.songNumberLowerThirdHorizontalAlignment else ss.songNumberHorizontalAlignment,
     )
     val bgConfig = if (isLowerThird) {
         appSettings.backgroundSettings.songLowerThirdBackground

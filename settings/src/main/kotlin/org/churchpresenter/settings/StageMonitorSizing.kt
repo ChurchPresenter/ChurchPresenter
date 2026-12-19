@@ -57,7 +57,7 @@ fun StageMonitorSettings.withZoneHeight(zone: StageMonitorStyleZone, percent: Fl
     val (rowIndex, _) = layout.cellOf(zone) ?: return this
     val sizes = layoutSizes()
     return withSizes(
-        sizes.copy(rowHeights = tradeShares(sizes.rowHeights, rowIndex, percent, STAGE_ZONE_MIN_HEIGHT_PERCENT))
+        sizes.copy(rowHeights = tradeShares(sizes.rowHeights, rowIndex, percent, STAGE_ZONE_MIN_HEIGHT_PERCENT)),
     )
 }
 

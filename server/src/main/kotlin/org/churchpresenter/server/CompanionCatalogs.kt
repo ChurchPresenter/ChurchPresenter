@@ -94,7 +94,7 @@ internal fun buildCatalog(songs: List<SongItem>): SongCatalogResponse {
                         secondaryTitle = s.secondaryTitle,
                         order = s.sectionOrder,
                     )
-                }
+                },
             )
         }
     return SongCatalogResponse(songBook = entries, songBooks = entries.size, total = songs.size)
@@ -113,10 +113,10 @@ internal fun buildBibleCatalog(bible: Bible, translation: String): BibleCatalogR
             BibleChapterDto(chapter = chapterNum, verseTotal = verseCount)
         }
         bookDtos.add(BibleBookDto(bookId = bookId, bookName = bookName,
-            chapterTotal = chapterCount, chapters = chapterDtos))
+            chapterTotal = chapterCount, chapters = chapterDtos,))
     }
     return BibleCatalogResponse(translation = translation, books = bookDtos,
-        bookTotal = bookDtos.size, verseTotal = totalVerses)
+        bookTotal = bookDtos.size, verseTotal = totalVerses,)
 }
 
 internal fun buildPresentationCatalog(
@@ -127,9 +127,9 @@ internal fun buildPresentationCatalog(
 ): PresentationCatalogResponse {
     val slides = (0 until slideCount).map { index ->
         SlideDto(slideIndex = index,
-            thumbnailUrl = "${Constants.ENDPOINT_PRESENTATIONS}/$id/slides/$index")
+            thumbnailUrl = "${Constants.ENDPOINT_PRESENTATIONS}/$id/slides/$index",)
     }
     val dto = PresentationDto(id = id, fileName = fileName, fileType = fileType,
-        slideTotal = slideCount, slides = slides)
+        slideTotal = slideCount, slides = slides,)
     return PresentationCatalogResponse(presentations = listOf(dto), total = 1)
 }

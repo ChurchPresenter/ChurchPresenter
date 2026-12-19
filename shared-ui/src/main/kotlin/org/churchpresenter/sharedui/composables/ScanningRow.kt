@@ -37,13 +37,13 @@ fun ScanningRow(scanningText: String) {
     Row(
         modifier = Modifier.testTag(SCANNING_ROW_TAG).padding(top = 4.dp, start = 2.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         ProgressSpinner(size = ProgressSpinnerSize.Small)
         Text(
             text = scanningText,
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }

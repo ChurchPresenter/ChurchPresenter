@@ -251,7 +251,7 @@ private fun OutputTileCard(
             val description = listOfNotNull(follows?.let { displayModeLabel(it.displayMode) }, tile.size)
             if (description.isNotEmpty()) {
                 Text(description.joinToString(" · "), fontSize = AppTheme.typography.captionSmall.fontSize,
-                    color = palette.faintText, maxLines = 1)
+                    color = palette.faintText, maxLines = 1,)
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 when {

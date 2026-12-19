@@ -199,7 +199,7 @@ class KeynoteShapeDetailTest {
                         }.toByteArray(),
                     ),
                 ) + drawables + extra,
-            )
+            ),
         ),
         "the fixture scene did not parse",
     ).slides.single()
@@ -234,10 +234,10 @@ class KeynoteShapeDetailTest {
                                 pathElement(2, point(100f, 50f)),
                                 pathElement(2, point(200f, 100f)),
                             ),
-                        )
+                        ),
                     ),
-                )
-            )
+                ),
+            ),
         )
         val outline = assertNotNull(assertIs<KnDrawable.Shape>(slide.drawables.single().drawable).path)
         val points = segments(outline)
@@ -263,10 +263,10 @@ class KeynoteShapeDetailTest {
                                 pathElement(4, point(100f, 75f), point(50f, 100f), point(0f, 100f)),
                                 pathElement(5),
                             ),
-                        )
+                        ),
                     ),
-                )
-            )
+                ),
+            ),
         )
         val outline = assertNotNull(assertIs<KnDrawable.Shape>(slide.drawables.single().drawable).path)
         val kinds = segments(outline).map { it.first }
@@ -290,10 +290,10 @@ class KeynoteShapeDetailTest {
                                 pathElement(4, point(10f, 10f)),
                                 pathElement(2, point(100f, 100f)),
                             ),
-                        )
+                        ),
                     ),
-                )
-            )
+                ),
+            ),
         )
         val outline = assertNotNull(assertIs<KnDrawable.Shape>(slide.drawables.single().drawable).path)
         val kinds = segments(outline).map { it.first }
@@ -312,10 +312,10 @@ class KeynoteShapeDetailTest {
                         bezierPathSource(
                             100f, 100f,
                             listOf(pathElement(1, point(0f, 0f)), pathElement(99, point(50f, 50f))),
-                        )
+                        ),
                     ),
-                )
-            )
+                ),
+            ),
         )
         // No outline means "draw the shape as its rectangle" — the documented degrade.
         assertNull(assertIs<KnDrawable.Shape>(slide.drawables.single().drawable).path)
@@ -332,10 +332,10 @@ class KeynoteShapeDetailTest {
                         bezierPathSource(
                             0f, 0f,
                             listOf(pathElement(1, point(0f, 0f)), pathElement(2, point(1f, 1f))),
-                        )
+                        ),
                     ),
-                )
-            )
+                ),
+            ),
         )
         val outline = assertNotNull(assertIs<KnDrawable.Shape>(slide.drawables.single().drawable).path)
         assertTrue(

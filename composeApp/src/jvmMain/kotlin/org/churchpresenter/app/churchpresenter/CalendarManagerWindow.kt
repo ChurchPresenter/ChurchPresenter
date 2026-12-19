@@ -131,7 +131,7 @@ internal fun MainWindowScope.CalendarManagerWindow() {
                     }
                 },
                 newServiceFromSchedule = calendarNewServiceFromSchedule,
-                onClose = { showCalendarWindow = false }
+                onClose = { showCalendarWindow = false },
             )
         }
     }
@@ -182,9 +182,9 @@ private suspend fun chooseCalendarExportFile(suggested: String, folder: File?): 
         location = folder?.toPath(),
         suggestedName = suggested,
         filters = listOf(
-            FileNameExtensionFilter("PDF Document (*.pdf)", "pdf")
+            FileNameExtensionFilter("PDF Document (*.pdf)", "pdf"),
         ),
-        title = getString(Res.string.calendar_export_title)
+        title = getString(Res.string.calendar_export_title),
     )?.toFile()
 
 private suspend fun chooseCalendarLogoFile(): File? =
@@ -193,7 +193,7 @@ private suspend fun chooseCalendarLogoFile(): File? =
         filters = listOf(
             FileNameExtensionFilter(
                 "Images (*.png, *.jpg)", "png", "jpg", "jpeg",
-            )
+            ),
         ),
         title = getString(Res.string.calendar_choose_logo_title),
         selectDirectory = false,

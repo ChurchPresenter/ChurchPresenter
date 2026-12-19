@@ -153,8 +153,8 @@ internal fun SongsViewModel.sortedBy(column: String, items: List<SongItem>): Lis
     // Natural order, like the number: "Ch 9" before "Ch 10". Songs with no alias last either way.
     Constants.SORT_ALIAS -> items.sortedWith(
         compareBy<SongItem> { it.alias.isBlank() }.then(
-            if (sortAscendingState.value) aliasOrder else aliasOrder.reversed()
-        )
+            if (sortAscendingState.value) aliasOrder else aliasOrder.reversed(),
+        ),
     )
     Constants.SORT_TITLE -> if (sortAscendingState.value) {
         items.sortedBy { it.title.lowercase() }

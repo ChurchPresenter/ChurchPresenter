@@ -41,7 +41,7 @@ class ShortcutCaptureLogicTest {
     fun `modifiers held with the key are captured too`() {
         assertEquals(
             KeyChord.of(Key.J, ctrl = true, shift = true),
-            capturedChord(keyDown(Key.J, ctrl = true, shift = true))
+            capturedChord(keyDown(Key.J, ctrl = true, shift = true)),
         )
     }
 
@@ -70,7 +70,7 @@ class ShortcutCaptureLogicTest {
 
         assertEquals(
             ShortcutAction.UNDO,
-            ShortcutMap.DEFAULT.conflictFor(chord, ShortcutAction.CLEAR_OUTPUT)
+            ShortcutMap.DEFAULT.conflictFor(chord, ShortcutAction.CLEAR_OUTPUT),
         )
     }
 

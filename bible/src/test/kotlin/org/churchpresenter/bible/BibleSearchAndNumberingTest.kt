@@ -59,7 +59,7 @@ class BibleSearchAndNumberingTest {
                         SpbFixture.Verse(19, 22, 2, "Он покоит меня", codeChapter = 23, codeVerse = 2),
                     ),
                 ),
-            ).absolutePath
+            ).absolutePath,
         )
     }
 

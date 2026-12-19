@@ -155,7 +155,7 @@ class LiveMapReporterTest {
         // A settings file written before the translation list existed — translationList() falls
         // back to the pair, so the count must too.
         val legacy = AppSettings(
-            bibleSettings = BibleSettings(primaryBible = "kjv1769.spb", secondaryBible = "rst.spb")
+            bibleSettings = BibleSettings(primaryBible = "kjv1769.spb", secondaryBible = "rst.spb"),
         )
         assertEquals(2, LiveMapReporter.setupFacts(legacy, screenCount = 1).bibles)
     }
@@ -168,7 +168,7 @@ class LiveMapReporterTest {
                     output(Constants.DISPLAY_MODE_FULLSCREEN),
                     output(Constants.DISPLAY_MODE_STAGE_MONITOR),
                     output(Constants.DISPLAY_MODE_LOWER_THIRD_VERTICAL),
-                )
+                ),
             ),
             screenCount = 3,
         )
@@ -193,7 +193,7 @@ class LiveMapReporterTest {
                 outputs = listOf(
                     output(Constants.DISPLAY_MODE_STAGE_MONITOR, targetDisplay = Constants.KEY_TARGET_NONE),
                     output(Constants.DISPLAY_MODE_LOWER_THIRD_HORIZONTAL, targetDisplay = Constants.KEY_TARGET_NONE),
-                )
+                ),
             ),
             screenCount = 1,
         )

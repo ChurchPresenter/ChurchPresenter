@@ -67,7 +67,7 @@ object TimerStateManager {
             val next = current.remainingSeconds - 1
             _states[sourceId] = current.copy(
                 remainingSeconds = next,
-                isRunning = next > 0
+                isRunning = next > 0,
             )
         }
     }

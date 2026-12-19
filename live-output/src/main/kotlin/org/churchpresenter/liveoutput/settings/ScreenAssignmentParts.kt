@@ -60,7 +60,7 @@ internal fun rememberKeyOutputOptions(
     val noneLabel = stringResource(Res.string.key_output_none)
 return remember(screenDevicesAll, noneLabel, proj.screenNames, proj.unusedScreens) {
     val opts = mutableListOf(DisplayOption(label = noneLabel,
-        targetDisplay = Constants.KEY_TARGET_NONE, targetType = Constants.TARGET_TYPE_SCREEN))
+        targetDisplay = Constants.KEY_TARGET_NONE, targetType = Constants.TARGET_TYPE_SCREEN,))
     // Numbered among every non-primary display, so an unused one left out keeps its number.
     screenDevicesAll.filterNot { it.isPrimary }.forEachIndexed { position, screen ->
         if (proj.isScreenUnused(screen.key)) return@forEachIndexed
@@ -73,7 +73,7 @@ return remember(screenDevicesAll, noneLabel, proj.screenNames, proj.unusedScreen
             boundsX = screen.boundsX,
             boundsY = screen.boundsY,
             boundsW = screen.boundsW,
-            boundsH = screen.boundsH
+            boundsH = screen.boundsH,
         ))
     }
     if (DeckLinkManager.isAvailable()) {
@@ -81,7 +81,7 @@ return remember(screenDevicesAll, noneLabel, proj.screenNames, proj.unusedScreen
             opts.add(DisplayOption(
                 label = "DeckLink ${di + 1}: ${device.name}",
                 shortLabel = "DK${di + 1}: ${device.name}",
-                targetDisplay = device.index, targetType = Constants.TARGET_TYPE_DECKLINK
+                targetDisplay = device.index, targetType = Constants.TARGET_TYPE_DECKLINK,
             ))
         }
     }
@@ -147,18 +147,18 @@ internal fun ScreenAssignmentInfoRow(
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 text = stringResource(Res.string.detected_screens, detectedScreens),
                 style = AppTheme.typography.body,
-                color = AppTheme.colors.onSurface
+                color = AppTheme.colors.onSurface,
             )
             Text(
                 text = stringResource(Res.string.presenter_windows_count, presenterWindowCount),
                 style = AppTheme.typography.body,
-                color = AppTheme.colors.primary
+                color = AppTheme.colors.primary,
             )
         }
         // Dev-only: simulate several independent output windows on a single-monitor machine.
@@ -200,38 +200,38 @@ internal fun ScreenAssignmentColumnHeaders(
         Spacer(modifier = Modifier.width(screenLabelWidth))
         Box(
             modifier = Modifier.width(displayDropdownWidth).height(contentLabelHeight),
-            contentAlignment = Alignment.BottomCenter
+            contentAlignment = Alignment.BottomCenter,
         ) {
             Text(
                 text = stringResource(Res.string.projection_target_display),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.primary,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
         Box(
             modifier = Modifier.width(displayDropdownWidth).height(contentLabelHeight),
-            contentAlignment = Alignment.BottomCenter
+            contentAlignment = Alignment.BottomCenter,
         ) {
             Text(
                 text = stringResource(Res.string.key_output),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.primary,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
         Box(
             modifier = Modifier.width(langDropdownWidth).height(contentLabelHeight),
-            contentAlignment = Alignment.BottomCenter
+            contentAlignment = Alignment.BottomCenter,
         ) {
             Text(
                 text = stringResource(Res.string.output_profile_picker_tooltip),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.primary,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
         // Dev fallback only: a simulated window has no monitor to take its size from, so the
@@ -247,7 +247,7 @@ internal fun ScreenAssignmentColumnHeaders(
                     style = AppTheme.typography.caption,
                     color = AppTheme.colors.primary,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
         }

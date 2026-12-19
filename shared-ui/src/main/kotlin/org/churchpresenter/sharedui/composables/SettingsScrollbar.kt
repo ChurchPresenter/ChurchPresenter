@@ -37,7 +37,7 @@ val SettingsScrollbarGutter: Dp = 12.dp
 fun BoxScope.SettingsScrollbar(scrollState: ScrollState) {
     VerticalScrollbar(
         modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-        adapter = rememberScrollbarAdapter(scrollState)
+        adapter = rememberScrollbarAdapter(scrollState),
     )
 }
 

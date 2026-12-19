@@ -343,7 +343,7 @@ class CrosswordDataTest {
     @Test
     fun `a single word still makes a puzzle`() {
         val built = assertNotNull(
-            CrosswordLayoutEngine.build(1, "Auto", listOf(clue(1, "GRACE", CrosswordDirection.ACROSS)))
+            CrosswordLayoutEngine.build(1, "Auto", listOf(clue(1, "GRACE", CrosswordDirection.ACROSS))),
         )
 
         assertEquals(1, built.grid.size)
@@ -406,7 +406,7 @@ class CrosswordDataTest {
     @Test
     fun `the level and title are carried through`() {
         val built = assertNotNull(
-            CrosswordLayoutEngine.build(4, "Fruit of the Spirit", listOf(clue(1, "GRACE", CrosswordDirection.ACROSS)))
+            CrosswordLayoutEngine.build(4, "Fruit of the Spirit", listOf(clue(1, "GRACE", CrosswordDirection.ACROSS))),
         )
 
         assertEquals(4, built.level)

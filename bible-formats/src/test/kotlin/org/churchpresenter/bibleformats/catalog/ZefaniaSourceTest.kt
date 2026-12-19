@@ -189,7 +189,7 @@ class ZefaniaSourceTest {
             install(
                 httpStallingThenServing(bytes),
                 module(checksum = blobShaOf(bytes), sizeBytes = bytes.size.toLong()),
-            )
+            ),
         )
 
         // The hash and the size are checked against the tree listing, so a spliced or short file

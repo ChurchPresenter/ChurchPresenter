@@ -162,7 +162,7 @@ internal fun ProfileMergeCard(
             }
             if (note != null) {
                 Text(stringResource(note), fontSize = AppTheme.typography.captionSmall.fontSize,
-                    color = profilesPalette().faintText)
+                    color = profilesPalette().faintText,)
             }
         }
         candidates.forEach { member ->

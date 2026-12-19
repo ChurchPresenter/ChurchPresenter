@@ -71,7 +71,7 @@ internal fun openHeaderReader(resourcePath: String): java.io.BufferedReader {
     val path = Paths.get(resourcePath)
     if (!Files.exists(path)) {
         throw FileNotFoundException(
-            "loadBooksOnly: module not found on classpath or filesystem: $resourcePath"
+            "loadBooksOnly: module not found on classpath or filesystem: $resourcePath",
         )
     }
     return Files.newBufferedReader(path, StandardCharsets.UTF_8)

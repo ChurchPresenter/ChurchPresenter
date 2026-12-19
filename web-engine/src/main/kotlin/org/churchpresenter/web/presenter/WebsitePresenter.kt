@@ -386,13 +386,13 @@ object CefManager {
             @Suppress("DEPRECATION")
             val trustedLookup = unsafe.getObject(
                 unsafe.staticFieldBase(implLookupField),
-                unsafe.staticFieldOffset(implLookupField)
+                unsafe.staticFieldOffset(implLookupField),
             ) as MethodHandles.Lookup
 
             // IMPL_LOOKUP is fully trusted — findVirtual succeeds on package-private methods
             val mt = java.lang.invoke.MethodType.methodType(Void.TYPE, String::class.java)
             val mh = trustedLookup.findVirtual(
-                Module::class.java, "implAddExportsToAllUnnamed", mt
+                Module::class.java, "implAddExportsToAllUnnamed", mt,
             )
             packages.forEach { pkg -> mh.invokeWithArguments(javaDesktop, pkg) }
         }.onSuccess { return }
@@ -764,6 +764,6 @@ fun WebsitePresenter(
         onSnapshot = onSnapshot,
         onBrowserCreated = onBrowserCreated,
         onUrlChanged = onUrlChanged,
-        onTitleChanged = onTitleChanged
+        onTitleChanged = onTitleChanged,
     )
 }

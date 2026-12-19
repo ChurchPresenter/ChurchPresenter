@@ -26,7 +26,7 @@ private val PM_MARKERS = setOf("pm", "p.m.", "p")
  */
 fun localeUses24HourClock(locale: Locale = Locale.getDefault()): Boolean {
     val pattern = DateTimeFormatterBuilder.getLocalizedDateTimePattern(
-        null, FormatStyle.SHORT, Chronology.ofLocale(locale), locale
+        null, FormatStyle.SHORT, Chronology.ofLocale(locale), locale,
     )
     return !pattern.contains('h')
 }

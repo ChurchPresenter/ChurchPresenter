@@ -176,7 +176,7 @@ class PresenterPortraitLowerThirdScreenshotTest {
                 gradientTopOpacity = 0f,
                 gradientBottomColor = "#1B2A5B",
                 gradientBottomOpacity = 0.95f,
-            )
+            ),
         ),
     )
 
@@ -193,7 +193,7 @@ class PresenterPortraitLowerThirdScreenshotTest {
         "song_background_image",
         song(),
         songBackground(
-            BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath)
+            BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath),
         ),
     )
 
@@ -391,7 +391,7 @@ class PresenterPortraitLowerThirdScreenshotTest {
         "bible_background_image",
         listOf(verse()),
         bibleBackground(
-            BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath)
+            BackgroundConfig(backgroundType = Constants.BACKGROUND_IMAGE, backgroundImage = photo().absolutePath),
         ),
     )
 

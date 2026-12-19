@@ -228,7 +228,7 @@ class BibleEngineClientLinkTest {
         assertEquals(
             """{"type":"set_tuning","level":"aggressive","continuationSpeed":"fast"}""",
             nextFrame(),
-            "an engine that is never told the level would run at its own default"
+            "an engine that is never told the level would run at its own default",
         )
     }
 
@@ -252,7 +252,7 @@ class BibleEngineClientLinkTest {
 
         c.start(EngineStart(
             sttUrl = "http://127.0.0.1:1", bibleRoot = "", bibleFiles = emptyList(),
-            runLocal = false, host = "127.0.0.1", port = engine.port, level = "off"
+            runLocal = false, host = "127.0.0.1", port = engine.port, level = "off",
         ))
         awaitUntil("the second link to come up") {
             engine.connectionCount.get() > beforeCount && c.connected.value
@@ -285,7 +285,7 @@ class BibleEngineClientLinkTest {
         assertEquals(
             """{"type":"set_tuning","level":"aggressive","continuationSpeed":"fast"}""",
             nextFrame(),
-            "the two settings travel together; pushing one must not reset the other"
+            "the two settings travel together; pushing one must not reset the other",
         )
     }
 
@@ -300,7 +300,7 @@ class BibleEngineClientLinkTest {
         assertEquals(
             """{"type":"set_tuning","level":"cautious","continuationSpeed":"slow"}""",
             nextFrame(),
-            "start() carries the settings; a pre-connect push is dropped rather than replayed"
+            "start() carries the settings; a pre-connect push is dropped rather than replayed",
         )
     }
 
@@ -312,7 +312,7 @@ class BibleEngineClientLinkTest {
         c.connect()
         engine.push(
             """{"type":"scripture.detected","reference":{"bookId":43,"chapter":3,"verseStart":16},
-                "verseText":"For God so loved the world"}"""
+                "verseText":"For God so loved the world"}""",
         )
         val d = nextDetection()
         assertEquals(43, d.bookId)
@@ -385,7 +385,7 @@ class BibleEngineClientLinkTest {
         assertEquals(
             """{"type":"set_tuning","level":"balanced","continuationSpeed":"balanced"}""",
             nextFrame(),
-            "a reconnected client re-announces its tuning; an engine told nothing runs at its own default"
+            "a reconnected client re-announces its tuning; an engine told nothing runs at its own default",
         )
     }
 

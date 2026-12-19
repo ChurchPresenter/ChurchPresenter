@@ -204,7 +204,7 @@ private fun DetectionStatusRow(
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         // The chips wrap when the panel is too narrow for them, so the clear key keeps its room.
         FlowRow(
@@ -215,7 +215,7 @@ private fun DetectionStatusRow(
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(end = 4.dp)
+                modifier = Modifier.padding(end = 4.dp),
             ) {
                 Icon(
                     imageVector = Icons.Filled.Mic,
@@ -225,7 +225,7 @@ private fun DetectionStatusRow(
                     } else {
                         AppTheme.colors.onSurfaceVariant.copy(alpha = 0.45f)
                     },
-                    modifier = Modifier.size(12.dp)
+                    modifier = Modifier.size(12.dp),
                 )
                 Spacer(Modifier.width(5.dp))
                 Text(
@@ -235,7 +235,7 @@ private fun DetectionStatusRow(
                         AppTheme.colors.error
                     } else {
                         AppTheme.colors.onSurfaceVariant.copy(alpha = 0.45f)
-                    }
+                    },
                 )
             }
 
@@ -324,7 +324,7 @@ private fun DetectionFlagButtons(canFlagLive: Boolean, onFlag: (kind: String) ->
 
         enabled = canFlagLive,
         disabledTooltip = stringResource(Res.string.bible_stt_flag_needs_live),
-        onClick = { onFlag("wrong_passage") }
+        onClick = { onFlag("wrong_passage") },
     )
     FlagPillButton(
         icon = Icons.Filled.FastForward,
@@ -332,13 +332,13 @@ private fun DetectionFlagButtons(canFlagLive: Boolean, onFlag: (kind: String) ->
         tooltip = stringResource(Res.string.bible_stt_flag_premature_hint),
         enabled = canFlagLive,
         disabledTooltip = stringResource(Res.string.bible_stt_flag_needs_live),
-        onClick = { onFlag("premature") }
+        onClick = { onFlag("premature") },
     )
     FlagPillButton(
         icon = Icons.Filled.SearchOff,
         label = stringResource(Res.string.bible_stt_flag_missed),
         tooltip = stringResource(Res.string.bible_stt_flag_missed_hint),
-        onClick = { onFlag("missed_passage") }
+        onClick = { onFlag("missed_passage") },
     )
 }
 
@@ -355,12 +355,12 @@ private fun DetectionList(
     Box(
         modifier = Modifier.fillMaxWidth()
             .height(DETECTION_LIST_HEIGHT)
-            .testTag(DETECTION_LIST_TAG)
+            .testTag(DETECTION_LIST_TAG),
     ) {
         Column(
             modifier = Modifier.fillMaxWidth()
                 .verticalScroll(detScroll)
-                .padding(end = 10.dp)
+                .padding(end = 10.dp),
         ) {
             detections.forEachIndexed { idx, ref ->
                 // Keyed, so an open version popover stays with its detection as new ones arrive above.
@@ -372,7 +372,7 @@ private fun DetectionList(
         if (detections.size > DETECTION_VISIBLE_ROWS) {
             VerticalScrollbar(
                 modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-                adapter = rememberScrollbarAdapter(detScroll)
+                adapter = rememberScrollbarAdapter(detScroll),
             )
         }
     }
@@ -397,7 +397,7 @@ private fun DetectionRow(
                     AppTheme.colors.surfaceVariant
                 } else {
                     AppTheme.colors.surface
-                }
+                },
             )
             .drawBehind {
                 if (isSelected) drawRect(color = markerColor, size = Size(SELECTION_BAR_WIDTH, size.height))
@@ -405,15 +405,15 @@ private fun DetectionRow(
             // Final pass, so the version button inside the row keeps its own click.
             .finalPassCombinedClickable(
                 onClick = { onDetectionClick(idx) },
-                onDoubleClick = { onDetectionDoubleClick(idx) }
+                onDoubleClick = { onDetectionDoubleClick(idx) },
             )
-            .padding(start = 12.dp, top = 4.dp, end = 6.dp, bottom = 4.dp)
+            .padding(start = 12.dp, top = 4.dp, end = 6.dp, bottom = 4.dp),
     ) {
         DetectionBadges(ref)
         Text(
             text = buildAnnotatedString {
                 withStyle(
-                    SpanStyle(fontWeight = FontWeight.SemiBold, color = AppTheme.colors.primary)
+                    SpanStyle(fontWeight = FontWeight.SemiBold, color = AppTheme.colors.primary),
                 ) {
                     append(ref.label)
                 }
@@ -423,7 +423,7 @@ private fun DetectionRow(
             color = AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
 
         ref.detectedVersion?.let { DetectedVersion(it) }
@@ -441,23 +441,23 @@ private fun DetectionBadges(ref: DetectedReference) {
             val (icon, descRes, tint) = when (src) {
                 DetectionSource.EXPLICIT -> Triple(
                     Icons.Filled.RecordVoiceOver, Res.string.bible_stt_src_explicit,
-                    AppTheme.colors.primary
+                    AppTheme.colors.primary,
                 )
                 DetectionSource.REVERSE -> Triple(
                     Icons.Filled.FormatQuote, Res.string.bible_stt_src_reverse,
-                    AppTheme.colors.tertiary
+                    AppTheme.colors.tertiary,
                 )
                 DetectionSource.CONTINUATION -> Triple(
                     Icons.AutoMirrored.Filled.ArrowForward, Res.string.bible_stt_src_continuation,
-                    AppTheme.colors.secondary
+                    AppTheme.colors.secondary,
                 )
                 DetectionSource.CHAPTER_SCAN -> Triple(
                     Icons.AutoMirrored.Filled.ManageSearch, Res.string.bible_stt_src_chapter_scan,
-                    AppTheme.colors.tertiary
+                    AppTheme.colors.tertiary,
                 )
                 DetectionSource.CHAPTER_HISTORY -> Triple(
                     Icons.Filled.History, Res.string.bible_stt_src_chapter_history,
-                    AppTheme.colors.tertiary
+                    AppTheme.colors.tertiary,
                 )
             }
             Tooltip(text = stringResource(descRes)) {
@@ -465,7 +465,7 @@ private fun DetectionBadges(ref: DetectedReference) {
                     imageVector = icon,
                     contentDescription = stringResource(descRes),
                     tint = tint,
-                    modifier = Modifier.size(13.dp)
+                    modifier = Modifier.size(13.dp),
                 )
             }
             Spacer(Modifier.width(3.dp))
@@ -475,12 +475,12 @@ private fun DetectionBadges(ref: DetectedReference) {
             Triple(
                 DetectionTrack.TRANSCRIPTION,
                 Icons.Filled.Mic,
-                Res.string.bible_stt_track_transcription
+                Res.string.bible_stt_track_transcription,
             ),
             Triple(
                 DetectionTrack.TRANSLATION,
                 Icons.Filled.Public,
-                Res.string.bible_stt_track_translation
+                Res.string.bible_stt_track_translation,
             ),
         ).forEach { (track, icon, descRes) ->
             if (track in ref.tracks) {
@@ -489,7 +489,7 @@ private fun DetectionBadges(ref: DetectedReference) {
                         imageVector = icon,
                         contentDescription = stringResource(descRes),
                         tint = AppTheme.colors.primary,
-                        modifier = Modifier.size(13.dp)
+                        modifier = Modifier.size(13.dp),
                     )
                 }
                 Spacer(Modifier.width(3.dp))

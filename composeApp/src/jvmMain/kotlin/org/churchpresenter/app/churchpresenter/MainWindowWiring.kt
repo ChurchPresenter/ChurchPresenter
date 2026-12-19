@@ -205,7 +205,7 @@ internal fun MainWindowScope.ServerCommandWiring() {
         LaunchedEffect(Unit) {
             LowerThirdSequencer.onShow.collect { req ->
                 presenterManager.setLottieContent(
-                    req.json, req.pauseAtFrame, req.pauseFrame, req.pauseDurationMs, req.name
+                    req.json, req.pauseAtFrame, req.pauseFrame, req.pauseDurationMs, req.name,
                 )
                 presenterManager.setPresentingMode(Presenting.LOWER_THIRD)
                 presenterManager.setShowPresenterWindow(true)
@@ -288,7 +288,7 @@ internal fun MainWindowScope.ServerBroadcastWiring() {
         }
 
         val clearDisplayTitle by rememberUpdatedState(
-            stringResource(Res.string.tooltip_clear_display)
+            stringResource(Res.string.tooltip_clear_display),
         )
         LaunchedEffect(Unit) {
             companionServer.onInstantAction.collect { action ->
@@ -299,8 +299,8 @@ internal fun MainWindowScope.ServerBroadcastWiring() {
                         title = remoteActivityTitle(type, clearDisplayTitle, action.title.text()),
                         detail = action.detail.text(),
                         clientId = action.clientId,
-                        clientLabel = remoteClientManager.getLabel(action.clientId)
-                    )
+                        clientLabel = remoteClientManager.getLabel(action.clientId),
+                    ),
                 )
             }
         }

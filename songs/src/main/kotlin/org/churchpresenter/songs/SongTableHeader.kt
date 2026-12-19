@@ -95,21 +95,21 @@ internal fun SongListScope.SongTableHeader(
                         }
                     }
                 }
-            }
+            },
     ) {
     Row(modifier = Modifier.fillMaxWidth().fillMaxHeight()) {
     Box(
         modifier = Modifier
             .weight(1f)
             .fillMaxHeight()
-            .horizontalScroll(hScrollState)
+            .horizontalScroll(hScrollState),
     ) {
     Row(
         modifier = Modifier
             .width(contentMinWidthDp)
             .fillMaxHeight()
             .padding(start = 6.dp, end = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         visibleCols.forEach { colId ->
             SongHeaderCell(colId, allColLabels)
@@ -168,7 +168,7 @@ private fun SongListScope.columnReorderDrag(colId: String): Modifier = Modifier.
             columns.draggingId = null
             columns.dragAccumX = 0f
         },
-        onDragCancel = { columns.draggingId = null; columns.dragAccumX = 0f }
+        onDragCancel = { columns.draggingId = null; columns.dragAccumX = 0f },
     ) { _, amount ->
         if (columns.draggingId != colId) { columns.draggingId = colId; columns.dragAccumX = 0f }
         columns.dragAccumX += amount
@@ -206,7 +206,7 @@ private fun SongListScope.SongActionHeaderCell(
             .then(
                 if (colId == SongColumnId.FAVORITES) Modifier.guideTarget(GuideTargets.SONG_FAVORITES) else Modifier,
             ),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             // The cell carries the column's name; the icon only draws it.
@@ -216,11 +216,11 @@ private fun SongListScope.SongActionHeaderCell(
                         IconRes.drawable.ic_star
                     } else {
                         IconRes.drawable.ic_playlist_add
-                    }
+                    },
                 ),
                 contentDescription = null,
                 modifier = Modifier.size(13.dp),
-                tint = cellColor
+                tint = cellColor,
             )
             if (isSorted) {
                 Icon(
@@ -229,7 +229,7 @@ private fun SongListScope.SongActionHeaderCell(
                     ),
                     contentDescription = null,
                     modifier = Modifier.size(8.dp),
-                    tint = cellColor
+                    tint = cellColor,
                 )
             }
         }
@@ -262,11 +262,11 @@ private fun SongListScope.SongDataHeaderCell(
                 },
             )
             .then(reorderDragMod),
-        contentAlignment = Alignment.CenterStart
+        contentAlignment = Alignment.CenterStart,
     ) {
         Row(
             modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = colHeaderLabels[colId] ?: colId,
@@ -275,7 +275,7 @@ private fun SongListScope.SongDataHeaderCell(
                 color = cellColor,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
             if (isSorted) {
                 Icon(
@@ -284,7 +284,7 @@ private fun SongListScope.SongDataHeaderCell(
                     ),
                     contentDescription = null,
                     modifier = Modifier.size(10.dp),
-                    tint = cellColor
+                    tint = cellColor,
                 )
             }
         }
@@ -292,6 +292,6 @@ private fun SongListScope.SongDataHeaderCell(
     DragHandle(
         colId = colId,
         onDrag = { setColWidth(colId, colWidth(colId) + it) },
-        onDragEnd = onSaveColumnWidths
+        onDragEnd = onSaveColumnWidths,
     )
 }

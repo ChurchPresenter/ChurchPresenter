@@ -83,7 +83,7 @@ fun AddLabelDialog(
                 existingText = existingText,
                 existingTextColor = existingTextColor,
                 existingBackgroundColor = existingBackgroundColor,
-                isEdit = isEdit
+                isEdit = isEdit,
             )
         }
     }
@@ -119,18 +119,18 @@ fun AddLabelDialogContent(
 
     Panel(
         modifier = Modifier.fillMaxWidth(),
-        color = AppTheme.colors.surface
+        color = AppTheme.colors.surface,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(24.dp)
+                .padding(24.dp),
         ) {
             // Title
             Text(
                 text = stringResource(if (isEdit) Res.string.edit_label else Res.string.add_label),
                 style = AppTheme.typography.headline,
-                color = AppTheme.colors.onSurface
+                color = AppTheme.colors.onSurface,
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -140,7 +140,7 @@ fun AddLabelDialogContent(
             // Content
             Column(
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 // Label text input
                 LabelTextField(labelText) { labelText = it }
@@ -171,7 +171,7 @@ fun AddLabelDialogContent(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End,
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 StandardButton(
                     text = stringResource(Res.string.cancel),
@@ -207,7 +207,7 @@ private fun LabelTextField(value: String, onValueChange: (String) -> Unit) {
         Text(
             text = stringResource(Res.string.label_text),
             style = AppTheme.typography.body,
-            color = AppTheme.colors.onSurface
+            color = AppTheme.colors.onSurface,
         )
         Spacer(modifier = Modifier.height(8.dp))
         TextField(
@@ -225,12 +225,12 @@ private fun LabelColorRow(label: String, color: String, onColorChange: (String) 
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = label,
             style = AppTheme.typography.body,
-            color = AppTheme.colors.onSurface
+            color = AppTheme.colors.onSurface,
         )
         ColorPickerField(color = color, onColorChange = onColorChange)
     }

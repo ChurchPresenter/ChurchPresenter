@@ -107,7 +107,7 @@ class PlanningCenterImportViewModel(
             val outcome = PlanningCenterClient.refreshAccessToken(
                 services.clientId,
                 services.clientSecret,
-                refreshToken
+                refreshToken,
             )
         ) {
             is PlanningCenterClient.TokenOutcome.Success -> {
@@ -254,7 +254,7 @@ class PlanningCenterImportViewModel(
             ?.let {
                 PlanningCenterClient.ArrangementDetail(
                     chordChart = "",
-                    lyrics = PlanningCenterLyricsFormatter.htmlDetailsToPlainText(it)
+                    lyrics = PlanningCenterLyricsFormatter.htmlDetailsToPlainText(it),
                 )
             }
             ?.takeIf { it.lyrics.isNotBlank() }
@@ -313,7 +313,7 @@ class PlanningCenterImportViewModel(
 
         val cacheDir = File(
             System.getProperty("user.home"),
-            ".churchpresenter/planning_center_cache/$planId/$itemId"
+            ".churchpresenter/planning_center_cache/$planId/$itemId",
         )
         val destination = File(cacheDir, attachment.filename)
         val outcome = PlanningCenterClient.downloadFile(resolvedUrl, destination)
@@ -327,7 +327,7 @@ class PlanningCenterImportViewModel(
                     filePath = file.absolutePath,
                     fileName = file.nameWithoutExtension,
                     slideCount = slideCount,
-                    fileType = ext
+                    fileType = ext,
                 )
             }
             "jpg", "jpeg", "png", "gif", "bmp", "webp" ->

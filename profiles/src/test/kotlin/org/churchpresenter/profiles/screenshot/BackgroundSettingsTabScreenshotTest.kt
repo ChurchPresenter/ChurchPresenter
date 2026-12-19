@@ -117,7 +117,7 @@ class BackgroundSettingsTabScreenshotTest {
                 backgroundSettings = it.backgroundSettings.copy(
                     defaultBackgroundColor = "#1B2A5B",
                     defaultBackgroundOpacity = 0.8f,
-                )
+                ),
             )
         },
     )
@@ -130,7 +130,7 @@ class BackgroundSettingsTabScreenshotTest {
             it.copy(
                 backgroundSettings = it.backgroundSettings.copy(
                     defaultBackgroundImage = photo().absolutePath,
-                )
+                ),
             )
         },
     )
@@ -148,7 +148,7 @@ class BackgroundSettingsTabScreenshotTest {
             it.copy(
                 backgroundSettings = it.backgroundSettings.copy(
                     defaultBackgroundVideo = "/media/Welcome Loop.mp4",
-                )
+                ),
             )
         },
     )
@@ -177,7 +177,7 @@ class BackgroundSettingsTabScreenshotTest {
         settings = AppSettings(
             backgroundSettings = BackgroundSettings(
                 defaultLowerThirdBackgroundType = Constants.BACKGROUND_FOLLOW_DEFAULT,
-            )
+            ),
         ),
     ) { openRailRow(DEFAULT_LOWER_THIRD, nth = 0) }
 
@@ -196,7 +196,7 @@ class BackgroundSettingsTabScreenshotTest {
                     gradientBottomOpacity = 0.4f,
                     gradientPosition = 0.35f,
                 ),
-            )
+            ),
         ),
     ) { openRailRow(LOWER_THIRD, nth = 0) }
 
@@ -218,7 +218,7 @@ class BackgroundSettingsTabScreenshotTest {
                     defaultBackgroundImage = photo().absolutePath,
                     defaultBackgroundDim = 45,
                     defaultBackgroundBlur = 12,
-                )
+                ),
             )
         },
     )
@@ -366,7 +366,7 @@ class BackgroundSettingsTabScreenshotTest {
         backgroundSettings = BackgroundSettings(
             defaultBackgroundType = type,
             defaultLowerThirdBackgroundType = type,
-        )
+        ),
     )
 
     /** Bible and Songs each given a background of their own, so their slots are not all identical. */
@@ -386,7 +386,7 @@ class BackgroundSettingsTabScreenshotTest {
                 backgroundColor = "#3B1F5B",
             ),
             songLowerThirdBackground = BackgroundConfig(backgroundType = Constants.BACKGROUND_TRANSPARENT),
-        )
+        ),
     )
 
     /**
@@ -420,7 +420,7 @@ class BackgroundSettingsTabScreenshotTest {
             defaultLowerThirdAboveBandType = Constants.BACKGROUND_COLOR,
             defaultLowerThirdAboveBandColor = "#2E6B4F",
             defaultLowerThirdAboveBandOpacity = 0.75f,
-        )
+        ),
     )
 
     private fun withClipAboveBand() = withWash().let {

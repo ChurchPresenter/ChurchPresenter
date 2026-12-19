@@ -159,7 +159,7 @@ object LowerThirdSequencer {
                         pauseFrame = -1f,
                         pauseDurationMs = clip.pauseDurationMs,
                         name = name,
-                    )
+                    ),
                 )
                 if (autoEnd) {
                     delay(totalMs + atem.keyPostRollMs)
@@ -191,7 +191,7 @@ object LowerThirdSequencer {
         CrashReporter.reportWarning(
             "LowerThirdSequencer: ATEM key on failed",
             throwable = e,
-            tags = mapOf("subsystem" to "atem")
+            tags = mapOf("subsystem" to "atem"),
         )
         activeHost = null
         activeMixEffect = -1
@@ -233,7 +233,7 @@ object LowerThirdSequencer {
             CrashReporter.reportWarning(
                 "LowerThirdSequencer: ATEM key off failed",
                 throwable = it,
-                tags = mapOf("subsystem" to "atem")
+                tags = mapOf("subsystem" to "atem"),
             )
         }
     }

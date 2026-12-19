@@ -220,7 +220,7 @@ internal fun SoftwareVideo(
             bitmap = frame,
             contentDescription = null,
             contentScale = ContentScale.Fit,
-            modifier = modifier
+            modifier = modifier,
         )
     }
 }
@@ -253,7 +253,7 @@ internal fun SoftwarePlayback(
 
     DisposableEffect(Unit) {
         mp.events().addMediaPlayerEventListener(
-            softwarePlayerEvents(viewModel, firstFrameCaptured, gate, pauseTimer, reportsPlaybackEnd)
+            softwarePlayerEvents(viewModel, firstFrameCaptured, gate, pauseTimer, reportsPlaybackEnd),
         )
         onDispose { stopAndRelease(gate, pauseTimer, mp, release, stopOn) }
     }

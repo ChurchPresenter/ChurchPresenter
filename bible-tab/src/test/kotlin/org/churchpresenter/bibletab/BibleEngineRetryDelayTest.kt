@@ -25,7 +25,7 @@ class BibleEngineRetryDelayTest {
             val first = retryDelayMs(attempt = 0)
             assertTrue(
                 first in 2_000L..2_400L,
-                "the first retry waits the floor plus at most +20% jitter, was ${first}ms"
+                "the first retry waits the floor plus at most +20% jitter, was ${first}ms",
             )
         }
     }
@@ -52,7 +52,7 @@ class BibleEngineRetryDelayTest {
                 val target = expected[attempt]
                 assertTrue(
                     wait >= (target * 0.8).toLong() && wait <= (target * 1.2).toLong(),
-                    "attempt $attempt should sit within ±20% of ${target}ms, was ${wait}ms"
+                    "attempt $attempt should sit within ±20% of ${target}ms, was ${wait}ms",
                 )
             }
         }
@@ -65,11 +65,11 @@ class BibleEngineRetryDelayTest {
             val waits = schedule(floorMs = 2_000L, attempts = 40)
             assertTrue(
                 waits.all { it <= (MAX_RETRY_DELAY_MS * 1.2).toLong() },
-                "an engine down for an hour must still be retried; the wait cannot run away, got ${waits.max()}ms"
+                "an engine down for an hour must still be retried; the wait cannot run away, got ${waits.max()}ms",
             )
             assertTrue(
                 waits.any { it > 20_000L },
-                "and it must actually reach the cap rather than stalling low, got ${waits.max()}ms"
+                "and it must actually reach the cap rather than stalling low, got ${waits.max()}ms",
             )
         }
     }
@@ -102,7 +102,7 @@ class BibleEngineRetryDelayTest {
         }
         assertTrue(
             fast.sum() < 1_000L,
-            "three failed connects on an injected floor must fit a test budget, summed to ${fast.sum()}ms"
+            "three failed connects on an injected floor must fit a test budget, summed to ${fast.sum()}ms",
         )
     }
 }

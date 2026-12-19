@@ -44,7 +44,7 @@ internal fun problemText(problem: PreflightProblem): String = stringResource(
         PreflightProblem.BOOK_NOT_IN_BIBLE -> Res.string.calendar_problem_book_missing
         PreflightProblem.CHAPTER_OUT_OF_RANGE -> Res.string.calendar_problem_chapter
         PreflightProblem.VERSE_OUT_OF_RANGE -> Res.string.calendar_problem_verse
-    }
+    },
 )
 
 /** What is wrong and what a click does about it -- `File not found — click to find the file`. */
@@ -57,7 +57,7 @@ internal fun problemHint(problem: PreflightProblem, fixable: Boolean): String {
             ProblemFix.LOCATE_FILE -> Res.string.calendar_fix_locate_file
             ProblemFix.LOCATE_FOLDER -> Res.string.calendar_fix_locate_folder
             ProblemFix.PICK_AGAIN -> Res.string.calendar_fix_pick_again
-        }
+        },
     )
     return "$what — $how"
 }

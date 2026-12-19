@@ -145,7 +145,7 @@ class STTManagerTest {
         val s = stt()
         s.transcription(
             """{"segments":[{"id":7,"timestamp":"10:31:02","text":"For God so loved the world",
-               "start":12.5,"end":15.25,"completed":true}]}"""
+               "start":12.5,"end":15.25,"completed":true}]}""",
         )
         val seg = s.segments.single()
         assertEquals(7, seg.id)
@@ -263,7 +263,7 @@ class STTManagerTest {
         assertEquals(
             "For God so loved",
             s.translationSegments.single().text,
-            "a blank line under a spoken sentence looks like the feed died"
+            "a blank line under a spoken sentence looks like the feed died",
         )
     }
 
@@ -398,7 +398,7 @@ class STTManagerTest {
         val s = stt()
         s.highlighting(
             """{"words":[{"word":"grace","color":"#ff0000"},{"word":"mercy","color":"#00ff00"}],
-               "disabled_colors":["#ff0000"]}"""
+               "disabled_colors":["#ff0000"]}""",
         )
         assertEquals(listOf("mercy"), s.highlightedWords.map { it.word })
     }

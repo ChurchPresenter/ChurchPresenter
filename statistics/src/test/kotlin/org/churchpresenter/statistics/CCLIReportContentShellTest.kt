@@ -425,7 +425,7 @@ class CCLIReportContentShellTest {
             waitForIdle()
 
             onNodeWithText(
-                "Remove Amazing Grace from the statistics for Last 3 Months? This cannot be undone."
+                "Remove Amazing Grace from the statistics for Last 3 Months? This cannot be undone.",
             ).assertIsDisplayed()
         }
 
@@ -440,7 +440,7 @@ class CCLIReportContentShellTest {
             waitForIdle()
 
             onNodeWithText(
-                "Remove Amazing Grace from the statistics for All Time? This cannot be undone."
+                "Remove Amazing Grace from the statistics for All Time? This cannot be undone.",
             ).assertIsDisplayed()
         }
 
@@ -460,7 +460,7 @@ class CCLIReportContentShellTest {
             waitForIdle()
 
             onNodeWithText(
-                "Remove Amazing Grace from the statistics for $thisYear? This cannot be undone."
+                "Remove Amazing Grace from the statistics for $thisYear? This cannot be undone.",
             ).assertIsDisplayed()
         }
 
@@ -473,7 +473,7 @@ class CCLIReportContentShellTest {
             waitForIdle()
 
             onNodeWithText(
-                "Remove Amazing Grace from the statistics for the selected dates? This cannot be undone."
+                "Remove Amazing Grace from the statistics for the selected dates? This cannot be undone.",
             ).assertIsDisplayed()
         }
 

@@ -26,7 +26,7 @@ class LogbackSentryAppenderTest {
             .filter { it.javaClass.name.contains("Sentry", ignoreCase = true) }
         assertTrue(
             offenders.isEmpty(),
-            "logback-test.xml must not wire a Sentry appender — found: ${offenders.map { it.javaClass.name }}"
+            "logback-test.xml must not wire a Sentry appender — found: ${offenders.map { it.javaClass.name }}",
         )
     }
 }

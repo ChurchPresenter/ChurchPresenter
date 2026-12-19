@@ -35,7 +35,7 @@ class SharedCameraFrameCacheTest {
         deckLinkIndex: Int = -1,
     ) = SceneSource.CameraSource(
         id = "cam", name = "Camera", devicePath = devicePath, videoFormat = videoFormat,
-        videoConnection = videoConnection, isDeckLink = isDeckLink, deckLinkIndex = deckLinkIndex
+        videoConnection = videoConnection, isDeckLink = isDeckLink, deckLinkIndex = deckLinkIndex,
     )
 
     @Test
@@ -71,15 +71,15 @@ class SharedCameraFrameCacheTest {
     fun `each platform capture backend gets its own ffmpeg input flags`() {
         assertEquals(
             listOf("-f", "dshow"),
-            buildFfmpegCommand(camera(devicePath = "dshow://Logitech"))!!.subList(1, 3)
+            buildFfmpegCommand(camera(devicePath = "dshow://Logitech"))!!.subList(1, 3),
         )
         assertEquals(
             listOf("-f", "v4l2"),
-            buildFfmpegCommand(camera(devicePath = "v4l2:///dev/video0"))!!.subList(1, 3)
+            buildFfmpegCommand(camera(devicePath = "v4l2:///dev/video0"))!!.subList(1, 3),
         )
         assertEquals(
             listOf("-f", "avfoundation"),
-            buildFfmpegCommand(camera(devicePath = "avfoundation://0"))!!.subList(1, 3)
+            buildFfmpegCommand(camera(devicePath = "avfoundation://0"))!!.subList(1, 3),
         )
     }
 
@@ -126,7 +126,7 @@ class SharedCameraFrameCacheTest {
     fun `ffmpeg's stream announcement yields the negotiated dimensions`() {
         assertEquals(
             1280 to 720,
-            parseFfmpegVideoDimensions("Stream #0:0: Video: rawvideo (BGRA / 0x41524742), bgra, 1280x720, 30 fps")
+            parseFfmpegVideoDimensions("Stream #0:0: Video: rawvideo (BGRA / 0x41524742), bgra, 1280x720, 30 fps"),
         )
     }
 
@@ -143,7 +143,7 @@ class SharedCameraFrameCacheTest {
         // stream's geometry and must not be picked up.
         assertEquals(
             640 to 480,
-            parseFfmpegVideoDimensions("Video: rawvideo, 9999x9999 something, bgra, 640x480, 30 fps")
+            parseFfmpegVideoDimensions("Video: rawvideo, 9999x9999 something, bgra, 640x480, 30 fps"),
         )
     }
 
@@ -188,15 +188,15 @@ class SharedCameraFrameCacheTest {
         // will not launch ffmpeg from one whose webcam is already held by a video call.
         assertEquals(
             "ffmpeg_not_launchable",
-            cameraGiveUpReason(everStarted = false, sawImmediateExit = false)
+            cameraGiveUpReason(everStarted = false, sawImmediateExit = false),
         )
         assertEquals(
             "device_unavailable",
-            cameraGiveUpReason(everStarted = true, sawImmediateExit = true)
+            cameraGiveUpReason(everStarted = true, sawImmediateExit = true),
         )
         assertEquals(
             "no_frames",
-            cameraGiveUpReason(everStarted = true, sawImmediateExit = false)
+            cameraGiveUpReason(everStarted = true, sawImmediateExit = false),
         )
     }
 
@@ -206,7 +206,7 @@ class SharedCameraFrameCacheTest {
         // can be reported against a run that never had one.
         assertEquals(
             "ffmpeg_not_launchable",
-            cameraGiveUpReason(everStarted = false, sawImmediateExit = true)
+            cameraGiveUpReason(everStarted = false, sawImmediateExit = true),
         )
     }
 
@@ -256,7 +256,7 @@ class SharedCameraFrameCacheTest {
         // two -framerate flags in one argv is a command nobody can read in a bug report.
         val cmd = buildFfmpegCommand(
             camera(devicePath = "v4l2:///dev/video0", videoFormat = "1920x1080@60"),
-            CaptureOverride(framerate = "25")
+            CaptureOverride(framerate = "25"),
         )!!
         assertEquals(1, cmd.count { it == "-framerate" }, cmd.toString())
         assertEquals("25", cmd[cmd.indexOf("-framerate") + 1], cmd.toString())

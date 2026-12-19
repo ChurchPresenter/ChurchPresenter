@@ -135,7 +135,7 @@ class CompanionServerAtemUploadTest {
             // Same again for the clip variant. Every frame is the same size here, which is what lets
             // one expectedTransferBytes serve all of them; assert that rather than trust it.
             val clipVariant = LottieRenderCache.atemVariant(
-                LOTTIE, settings(host = "127.0.0.1", port = 1), clip = true, fps = CLIP_FPS
+                LOTTIE, settings(host = "127.0.0.1", port = 1), clip = true, fps = CLIP_FPS,
             )
             val cachedClip = runBlocking { LottieRenderCache.prepare(LOTTIE, clipVariant).await() }
             LottieRenderCache.Reader(cachedClip).use { reader ->
@@ -266,13 +266,13 @@ class CompanionServerAtemUploadTest {
         // in a single chunk, so the byte-count assertions below would hold trivially.
         assertTrue(
             payloadBytes > 1_000,
-            "the rendered frame is only $payloadBytes bytes — the fixture has stopped producing detail"
+            "the rendered frame is only $payloadBytes bytes — the fixture has stopped producing detail",
         )
         // And the clip has to be worth calling a clip: "one transfer per frame" says nothing if the
         // fixture renders to a single frame.
         assertTrue(
             clipFrames > 30,
-            "the clip is only $clipFrames frames — the per-frame transfer assertions would prove nothing"
+            "the clip is only $clipFrames frames — the per-frame transfer assertions would prove nothing",
         )
     }
 
@@ -321,9 +321,9 @@ class CompanionServerAtemUploadTest {
             configureWith = { fake ->
                 server.updateAtemConfig(
                     settings("127.0.0.1", fake.port).copy(defaultStillSlot = 7),
-                    lowerThirdFolder = lottieFolder.absolutePath
+                    lowerThirdFolder = lottieFolder.absolutePath,
                 )
-            }
+            },
         ) { fake ->
             val body = runBlocking { upload("").bodyAsText() }
 
@@ -360,7 +360,7 @@ class CompanionServerAtemUploadTest {
             fake.awaitCommandsNamed("SMPC", 1)
             assertEquals(
                 clipFrames, fake.commandsNamed("FTSD").size,
-                "one transfer per frame — a clip that stops early plays as a freeze on air"
+                "one transfer per frame — a clip that stops early plays as a freeze on air",
             )
             val sent = fake.commandsNamed("FTDa").sumOf {
                 ((it[2].toInt() and 0xFF) shl 8) or (it[3].toInt() and 0xFF)
@@ -390,9 +390,9 @@ class CompanionServerAtemUploadTest {
             configureWith = { fake ->
                 server.updateAtemConfig(
                     settings("127.0.0.1", fake.port).copy(detectedClipMaxFrames = listOf(5, 5)),
-                    lowerThirdFolder = lottieFolder.absolutePath
+                    lowerThirdFolder = lottieFolder.absolutePath,
                 )
-            }
+            },
         ) { fake ->
             val response = uploadClip("?slot=1")
 
@@ -422,7 +422,7 @@ class CompanionServerAtemUploadTest {
             assertTrue("FTDa" in order, "data was sent, saw $order")
             assertTrue(
                 order.indexOf("CKOn") > order.lastIndexOf("FTDa"),
-                "the key must be cut only once the whole frame is across, saw $order"
+                "the key must be cut only once the whole frame is across, saw $order",
             )
         }
     }
@@ -447,7 +447,7 @@ class CompanionServerAtemUploadTest {
 
             assertNull(
                 AtemUploadStatus.state.value,
-                "a cancelled upload is over and is not a failure — it must leave no status behind"
+                "a cancelled upload is over and is not a failure — it must leave no status behind",
             )
             AtemConnectionManager.invalidate()
         }

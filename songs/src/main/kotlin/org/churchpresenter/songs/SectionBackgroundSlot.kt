@@ -51,7 +51,7 @@ internal fun sectionBackgroundSlots(lines: List<String>): List<SectionBackground
                 headerIndex = headerIndex,
                 background = songBackgroundFrom(fields, SONG_BACKGROUND_PREFIX),
                 lowerThirdBackground = songBackgroundFrom(fields, SONG_LOWER_THIRD_BACKGROUND_PREFIX),
-            )
+            ),
         )
         fields.clear()
         hasBody = false

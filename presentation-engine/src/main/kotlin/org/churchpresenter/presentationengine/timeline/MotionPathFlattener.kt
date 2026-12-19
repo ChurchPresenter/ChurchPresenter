@@ -146,7 +146,7 @@ internal object MotionPathFlattener {
             val t = if (segLen <= 0.0) 0.0 else (target - cumulative[seg]) / segLen
             result.add(
                 (points[seg].first + (points[seg + 1].first - points[seg].first) * t) to
-                    (points[seg].second + (points[seg + 1].second - points[seg].second) * t)
+                    (points[seg].second + (points[seg + 1].second - points[seg].second) * t),
             )
         }
         return result

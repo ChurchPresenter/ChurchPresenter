@@ -166,7 +166,7 @@ fun FrameWindowScope.NavigationTopBar(
     MenuBar {
         FileMenu(fileLabel, fileMnemonic, ::accelerator, onNewSchedule, onOpenSchedule, onSaveSchedule,
             onSaveScheduleAs, onCloseSchedule, onAddToSchedule, onRemoveFromSchedule, onClearSchedule, onSettings,
-            onExit)
+            onExit,)
         ToolsMenu(
             toolsLabel, toolsMnemonic, ::accelerator,
             ToolsActions(
@@ -175,10 +175,10 @@ fun FrameWindowScope.NavigationTopBar(
             ),
         )
         ViewMenu(theme, currentTheme, hasCustomTheme, onCustomizeTheme,
-            ZoomActions(onZoomIn, onZoomOut, onActualSize), ::accelerator)
+            ZoomActions(onZoomIn, onZoomOut, onActualSize), ::accelerator,)
         LanguageMenu(onLanguageChange)
         HelpMenu(helpLabel, helpMnemonic, ::accelerator, onGettingStarted, onShowHelper, onKeyboardShortcuts,
-            onHowToBlog, onTutorialVideos, onAbout, onHelp, onContactUs, onCheckForUpdates)
+            onHowToBlog, onTutorialVideos, onAbout, onHelp, onContactUs, onCheckForUpdates,)
         if (showDeveloperMenu) {
             DeveloperMenu(
                 DeveloperDisplayToggles(
@@ -218,51 +218,51 @@ private fun MenuBarScope.FileMenu(
         Item(
             stringResource(Res.string.tooltip_new_schedule),
             onClick = onNewSchedule,
-            shortcut = accel(ShortcutAction.NEW_SCHEDULE)
+            shortcut = accel(ShortcutAction.NEW_SCHEDULE),
         )
         Item(
             stringResource(Res.string.tooltip_open_schedule),
             onClick = onOpenSchedule,
-            shortcut = accel(ShortcutAction.OPEN_SCHEDULE)
+            shortcut = accel(ShortcutAction.OPEN_SCHEDULE),
         )
         Item(
             stringResource(Res.string.tooltip_save_schedule),
             onClick = onSaveSchedule,
-            shortcut = accel(ShortcutAction.SAVE_SCHEDULE)
+            shortcut = accel(ShortcutAction.SAVE_SCHEDULE),
         )
         Item(
             stringResource(Res.string.menu_save_schedule_as),
             onClick = onSaveScheduleAs,
-            shortcut = accel(ShortcutAction.SAVE_SCHEDULE_AS)
+            shortcut = accel(ShortcutAction.SAVE_SCHEDULE_AS),
         )
         Item(
             stringResource(Res.string.menu_close_schedule),
             onClick = onCloseSchedule,
-            shortcut = accel(ShortcutAction.CLOSE_SCHEDULE)
+            shortcut = accel(ShortcutAction.CLOSE_SCHEDULE),
         )
         Separator()
         Item(
             stringResource(Res.string.add_to_schedule),
             onClick = onAddToSchedule,
-            shortcut = accel(ShortcutAction.ADD_TO_SCHEDULE)
+            shortcut = accel(ShortcutAction.ADD_TO_SCHEDULE),
         )
         Item(
             stringResource(Res.string.menu_remove_from_schedule),
             onClick = onRemoveFromSchedule,
-            shortcut = accel(ShortcutAction.REMOVE_FROM_SCHEDULE)
+            shortcut = accel(ShortcutAction.REMOVE_FROM_SCHEDULE),
         )
         Item(stringResource(Res.string.menu_clear_schedule), onClick = onClearSchedule)
         Separator()
         Item(
             stringResource(Res.string.menu_settings),
             onClick = onSettings,
-            shortcut = accel(ShortcutAction.OPEN_SETTINGS)
+            shortcut = accel(ShortcutAction.OPEN_SETTINGS),
         )
         Separator()
         Item(
             stringResource(Res.string.menu_exit),
             onClick = onExit,
-            shortcut = accel(ShortcutAction.EXIT)
+            shortcut = accel(ShortcutAction.EXIT),
         )
     }
 }
@@ -337,7 +337,7 @@ private fun MenuBarScope.ViewMenu(
             RadioButtonItem(
                 text = themeDisplayName(mode),
                 selected = currentTheme == mode,
-                onClick = { theme.invoke(mode) }
+                onClick = { theme.invoke(mode) },
             )
         }
         Separator()
@@ -346,7 +346,7 @@ private fun MenuBarScope.ViewMenu(
             RadioButtonItem(
                 text = themeDisplayName(ThemeMode.CUSTOM),
                 selected = currentTheme == ThemeMode.CUSTOM,
-                onClick = { theme.invoke(ThemeMode.CUSTOM) }
+                onClick = { theme.invoke(ThemeMode.CUSTOM) },
             )
         }
         Item(stringResource(Res.string.menu_customize_theme), onClick = onCustomizeTheme)
@@ -372,7 +372,7 @@ private fun MenuBarScope.LanguageMenu(onLanguageChange: (Language) -> Unit) {
         LANGUAGES.forEach { entry ->
             Item(
                 text = "${entry.flag} ${stringResource(entry.label)}",
-                onClick = { onLanguageChange(entry.language) }
+                onClick = { onLanguageChange(entry.language) },
             )
         }
     }
@@ -447,7 +447,7 @@ private fun MenuBarScope.HelpMenu(
         Item(
             stringResource(Res.string.menu_keyboard_shortcuts),
             onClick = onKeyboardShortcuts,
-            shortcut = accel(ShortcutAction.KEYBOARD_SHORTCUTS)
+            shortcut = accel(ShortcutAction.KEYBOARD_SHORTCUTS),
         )
         Item(stringResource(Res.string.menu_how_to_blog), onClick = onHowToBlog)
         Item(stringResource(Res.string.menu_tutorial_videos), onClick = onTutorialVideos)
@@ -482,17 +482,17 @@ private fun MenuBarScope.DeveloperMenu(
             CheckboxItem(
                 text = stringResource(Res.string.menu_developer_show_window),
                 checked = display.isPresenterWindowVisible,
-                onCheckedChange = display.onSetPresenterWindowVisible
+                onCheckedChange = display.onSetPresenterWindowVisible,
             )
             CheckboxItem(
                 text = stringResource(Res.string.menu_developer_always_on_top),
                 checked = display.isDevWindowAlwaysOnTop,
-                onCheckedChange = display.onSetDevWindowAlwaysOnTop
+                onCheckedChange = display.onSetDevWindowAlwaysOnTop,
             )
             CheckboxItem(
                 text = stringResource(Res.string.menu_developer_simulate_missing_outputs),
                 checked = display.isSimulatingMissingOutputs,
-                onCheckedChange = display.onSetSimulatingMissingOutputs
+                onCheckedChange = display.onSetSimulatingMissingOutputs,
             )
         }
         Item(stringResource(Res.string.menu_developer_style_editor), onClick = onOpenStyleEditor)

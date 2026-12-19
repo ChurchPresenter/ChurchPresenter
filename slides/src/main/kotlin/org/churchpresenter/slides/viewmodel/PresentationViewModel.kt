@@ -221,7 +221,7 @@ class PresentationViewModel private constructor(
             }
             val cacheDir = File(
                 File(System.getProperty("user.home"), ".churchpresenter/slides"),
-                "remote_$scheduleItemId"
+                "remote_$scheduleItemId",
             )
                 .also { it.mkdirs() }
             parts.loader.downloadSlides(cacheDir, slideCount, fetchBytes)

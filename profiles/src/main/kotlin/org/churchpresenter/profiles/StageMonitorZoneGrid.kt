@@ -148,7 +148,7 @@ internal fun ZoneGrid(
                                     "${sizes.rowHeights[rowIndex].roundToInt()}$percentSuffix",
                                 selected = cell.slot == selected,
                                 onClick = { onSelect(cell.slot) },
-                                modifier = Modifier.weight(width)
+                                modifier = Modifier.weight(width),
                             )
                         }
                     }
@@ -169,7 +169,7 @@ internal fun ZoneGrid(
                 bpm = 100,
                 active = true,
                 size = 24.dp,
-                modifier = Modifier.align(alignment).padding(6.dp)
+                modifier = Modifier.align(alignment).padding(6.dp),
             )
         }
     }
@@ -189,12 +189,12 @@ internal fun ZoneSizeControls(
     Row(
         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         SelectedZoneField(
             label = stringResource(Res.string.stage_monitor_size_selected),
             value = selectedLabel,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         NumberSettingsTextField(
             modifier = Modifier.width(SIZE_FIELD_WIDTH.dp),
@@ -214,7 +214,7 @@ internal fun ZoneSizeControls(
     Row(
         modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = stringResource(Res.string.stage_monitor_size_even),
@@ -264,11 +264,11 @@ private fun BoxScope.ZoneSizeDividers(
                 modifier = Modifier
                     .offset(
                         x = gridWidth * (cellRight / STAGE_ZONE_FULL_PERCENT) - SIZE_HANDLE_THICKNESS / 2,
-                        y = top + SIZE_HANDLE_INSET
+                        y = top + SIZE_HANDLE_INSET,
                     )
                     .size(SIZE_HANDLE_THICKNESS, (rowHeight - SIZE_HANDLE_INSET * 2).coerceAtLeast(0.dp))
                     // Nothing else identifies a divider: it draws no text and names no action.
-                    .testTag(zoneSizeDividerTag(cell.slot))
+                    .testTag(zoneSizeDividerTag(cell.slot)),
             )
         }
 
@@ -283,7 +283,7 @@ private fun BoxScope.ZoneSizeDividers(
                 modifier = Modifier
                     .offset(x = SIZE_HANDLE_INSET, y = top + rowHeight - SIZE_HANDLE_THICKNESS / 2)
                     .size((gridWidth - SIZE_HANDLE_INSET * 2).coerceAtLeast(0.dp), SIZE_HANDLE_THICKNESS)
-                    .testTag(zoneSizeDividerTag(layoutRow.cells.first().slot, horizontal = false))
+                    .testTag(zoneSizeDividerTag(layoutRow.cells.first().slot, horizontal = false)),
             )
         }
     }
@@ -324,7 +324,7 @@ private fun ResizeDivider(
     Box(
         modifier = modifier
             .pointerHoverIcon(
-                PointerIcon(Cursor(if (horizontal) Cursor.E_RESIZE_CURSOR else Cursor.N_RESIZE_CURSOR))
+                PointerIcon(Cursor(if (horizontal) Cursor.E_RESIZE_CURSOR else Cursor.N_RESIZE_CURSOR)),
             )
             .draggable(
                 orientation = orientation,
@@ -338,15 +338,15 @@ private fun ResizeDivider(
                     travel = 0f
                 },
             ),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Box(
             modifier = Modifier
                 .size(
                     width = if (horizontal) SIZE_GRIP_THICKNESS else SIZE_GRIP_LENGTH,
-                    height = if (horizontal) SIZE_GRIP_LENGTH else SIZE_GRIP_THICKNESS
+                    height = if (horizontal) SIZE_GRIP_LENGTH else SIZE_GRIP_THICKNESS,
                 )
-                .background(AppTheme.colors.shine.copy(alpha = SIZE_GRIP_ALPHA), AppTheme.shapes.mark)
+                .background(AppTheme.colors.shine.copy(alpha = SIZE_GRIP_ALPHA), AppTheme.shapes.mark),
         )
     }
 }
@@ -361,7 +361,7 @@ private fun SelectedZoneField(label: String, value: String, modifier: Modifier =
             // One item, caption and value together — the number fields beside it read that way too.
             .semantics(mergeDescendants = true) {}
             .padding(horizontal = 11.dp),
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.Center,
     ) {
         Text(
             text = label.uppercase(),
@@ -417,18 +417,18 @@ private fun ZoneLabelCell(
                 } else {
                     AppTheme.colors.shine.copy(alpha = ZONE_ALPHA)
                 },
-                shape
+                shape,
             )
             // Two pixels when selected: these cells sit on black whatever the theme, so a light
             // theme's primary is a dark blue there and the fill alone barely separates from grey.
             .border(
                 if (selected) 2.dp else 1.dp,
                 if (selected) accent else AppTheme.colors.shine.copy(alpha = ZONE_BORDER_ALPHA),
-                shape
+                shape,
             )
             .clickable(onClick = onClick)
             .padding(4.dp),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         val body = text.ifBlank { "\u2014" }
         BoxWithConstraints(contentAlignment = Alignment.Center) {
@@ -461,7 +461,7 @@ private fun ZoneLabelCell(
                     fontSize = fitted.sp,
                     lineHeight = (fitted * ZONE_LINE_HEIGHT).sp,
                     color = AppTheme.colors.shine.copy(alpha = if (text.isBlank()) ZONE_BORDER_ALPHA else 1f),
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
                 )
                 Text(
                     text = size,

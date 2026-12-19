@@ -162,11 +162,11 @@ fun SceneCanvas(
                                         onShapeDrawn?.invoke(shape)
                                         freehandPoints = emptyList()
                                     }
-                                }
+                                },
                             )
                         }
-                    } else { Modifier }
-                )
+                    } else { Modifier },
+                ),
         ) {
             val density = LocalDensity.current
             val cw = canvasSize.width.toFloat()
@@ -189,7 +189,7 @@ fun SceneCanvas(
             }
             // The selected layer's grip goes above them all, so a covered layer can still be moved.
             SelectedSourceGrip(drawn.sources, selectedSourceId.takeIf { isInteractive }, Size(cw, ch), activeTool,
-                onTransformChanged) { activeSnapLines = it }
+                onTransformChanged,) { activeSnapLines = it }
 
             // Draw snap guide lines
             if (activeSnapLines.isNotEmpty() && cw > 0 && ch > 0) SnapGuides(activeSnapLines)
@@ -233,7 +233,7 @@ internal fun drawnShape(
                 SourceTransform(
                     x = minX, y = minY,
                     width = (maxX - minX).coerceAtLeast(MIN_SHAPE_EXTENT),
-                    height = (maxY - minY).coerceAtLeast(MIN_SHAPE_EXTENT)
+                    height = (maxY - minY).coerceAtLeast(MIN_SHAPE_EXTENT),
                 )
             }
             "freehand" -> {
@@ -244,7 +244,7 @@ internal fun drawnShape(
                 SourceTransform(
                     x = minX, y = minY,
                     width = (maxX - minX).coerceAtLeast(MIN_SHAPE_EXTENT),
-                    height = (maxY - minY).coerceAtLeast(MIN_SHAPE_EXTENT)
+                    height = (maxY - minY).coerceAtLeast(MIN_SHAPE_EXTENT),
                 )
             }
             else -> SourceTransform(x = x, y = y, width = w, height = h)
@@ -267,12 +267,12 @@ internal fun drawnShape(
             listOf(
                 PathPoint(
                     (start.x - minX) / rangeX,
-                    (start.y - minY) / rangeY
+                    (start.y - minY) / rangeY,
                 ),
                 PathPoint(
                     (end.x - minX) / rangeX,
-                    (end.y - minY) / rangeY
-                )
+                    (end.y - minY) / rangeY,
+                ),
             )
         } else if (tool == "freehand") {
             // Normalize points relative to bounding box
@@ -283,7 +283,7 @@ internal fun drawnShape(
             freehand.map { p ->
                 PathPoint((p.x - minX) / rangeX, (p.y - minY) / rangeY)
             }
-        } else { emptyList() }
+        } else { emptyList() },
     )
 }
 
@@ -300,7 +300,7 @@ private fun SnapGuides(snapLines: List<SnapLine>) {
                         start = Offset(px, 0f),
                         end = Offset(px, size.height),
                         strokeWidth = 1f,
-                        pathEffect = dashEffect
+                        pathEffect = dashEffect,
                     )
                 }
                 SnapOrientation.HORIZONTAL -> {
@@ -310,7 +310,7 @@ private fun SnapGuides(snapLines: List<SnapLine>) {
                         start = Offset(0f, py),
                         end = Offset(size.width, py),
                         strokeWidth = 1f,
-                        pathEffect = dashEffect
+                        pathEffect = dashEffect,
                     )
                 }
             }
@@ -334,7 +334,7 @@ private fun DrawingPreview(tool: String, start: Offset, end: Offset, freehand: L
                     color = previewColor,
                     topLeft = Offset(left, top),
                     size = Size(right - left, bottom - top),
-                    style = previewStroke
+                    style = previewStroke,
                 )
             }
             "ellipse" -> {
@@ -346,7 +346,7 @@ private fun DrawingPreview(tool: String, start: Offset, end: Offset, freehand: L
                     color = previewColor,
                     topLeft = Offset(left, top),
                     size = Size(right - left, bottom - top),
-                    style = previewStroke
+                    style = previewStroke,
                 )
             }
             "line", "arrow" -> {
@@ -354,7 +354,7 @@ private fun DrawingPreview(tool: String, start: Offset, end: Offset, freehand: L
                     color = previewColor,
                     start = Offset(start.x * size.width, start.y * size.height),
                     end = Offset(end.x * size.width, end.y * size.height),
-                    strokeWidth = 2f
+                    strokeWidth = 2f,
                 )
             }
             "freehand" -> {
@@ -514,7 +514,7 @@ internal fun resizeHandles(canvasWidth: Float, canvasHeight: Float): List<Resize
     ResizeHandleDef(1f, 1f, Cursor.SE_RESIZE_CURSOR) { t, d ->
         val dx = d.x / canvasWidth; val dy = d.y / canvasHeight
         t.copy(width = t.width + dx, height = t.height + dy)
-    }
+    },
 )
 
 @Composable
@@ -532,7 +532,7 @@ internal fun ResizeHandles(
 
     val centerPx = Offset(
         (transform.x + transform.width / 2f) * canvasWidth,
-        (transform.y + transform.height / 2f) * canvasHeight
+        (transform.y + transform.height / 2f) * canvasHeight,
     )
     val angleRad = Math.toRadians(transform.rotation.toDouble())
     val cosA = cos(angleRad).toFloat()
@@ -565,11 +565,11 @@ internal fun ResizeHandles(
                         onTransformChanged(
                             newTransform.copy(
                                 width = newTransform.width.coerceAtLeast(minSize),
-                                height = newTransform.height.coerceAtLeast(minSize)
-                            )
+                                height = newTransform.height.coerceAtLeast(minSize),
+                            ),
                         )
                     }
-                }
+                },
         )
     }
 }
@@ -588,7 +588,7 @@ internal fun RotateHandle(
 
     val centerPx = Offset(
         (transform.x + transform.width / 2f) * canvasWidth,
-        (transform.y + transform.height / 2f) * canvasHeight
+        (transform.y + transform.height / 2f) * canvasHeight,
     )
     val angleRad = Math.toRadians(transform.rotation.toDouble())
     val cosA = cos(angleRad).toFloat()
@@ -631,7 +631,7 @@ internal fun RotateHandle(
                         val handleCenterX = cx + dxx * cA - dyy * sA
                         val handleCenterY = cy + dxx * sA + dyy * cA
                         startAngle = Math.toDegrees(
-                            atan2((handleCenterY - cy).toDouble(), (handleCenterX - cx).toDouble())
+                            atan2((handleCenterY - cy).toDouble(), (handleCenterX - cx).toDouble()),
                         ).toFloat()
                         startRotation = ct.rotation
                     },
@@ -646,13 +646,13 @@ internal fun RotateHandle(
                         val pointerX = hxPx + change.position.x + handleSizePx / 2f
                         val pointerY = hyPx + change.position.y + handleSizePx / 2f
                         val currentAngle = Math.toDegrees(
-                            atan2((pointerY - cy).toDouble(), (pointerX - cx).toDouble())
+                            atan2((pointerY - cy).toDouble(), (pointerX - cx).toDouble()),
                         ).toFloat()
                         val delta = currentAngle - startAngle
                         onTransformChanged(ct.copy(rotation = startRotation + delta))
-                    }
+                    },
                 )
-            }
+            },
     )
 }
 

@@ -688,7 +688,7 @@ object BibleInstallSupport {
                 source.toPath(),
                 destination.toPath(),
                 StandardCopyOption.REPLACE_EXISTING,
-                StandardCopyOption.ATOMIC_MOVE
+                StandardCopyOption.ATOMIC_MOVE,
             )
         } catch (_: Exception) {
             // Atomic moves aren't supported on every filesystem, notably some network shares.

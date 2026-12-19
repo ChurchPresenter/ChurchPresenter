@@ -232,7 +232,7 @@ class OBSWebSocketManager {
                     put("authentication", computeAuth(
                         password,
                         auth["salt"]!!.jsonPrimitive.content,
-                        auth["challenge"]!!.jsonPrimitive.content
+                        auth["challenge"]!!.jsonPrimitive.content,
                     ))
                 }
             })
@@ -242,11 +242,11 @@ class OBSWebSocketManager {
     private fun computeAuth(password: String, salt: String, challenge: String): String {
         val sha256 = MessageDigest.getInstance("SHA-256")
         val secret = Base64.getEncoder().encodeToString(
-            sha256.digest((password + salt).toByteArray(Charsets.UTF_8))
+            sha256.digest((password + salt).toByteArray(Charsets.UTF_8)),
         )
         sha256.reset()
         return Base64.getEncoder().encodeToString(
-            sha256.digest((secret + challenge).toByteArray(Charsets.UTF_8))
+            sha256.digest((secret + challenge).toByteArray(Charsets.UTF_8)),
         )
     }
 }

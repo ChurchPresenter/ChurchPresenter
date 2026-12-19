@@ -47,7 +47,7 @@ class SubtitleOverlayRenderTest {
     fun `a blank cue draws nothing over the background`() = runComposeUiTest {
         setContent {
             Box(
-                modifier = Modifier.testTag("overlay").size(200.dp).background(Color.Black)
+                modifier = Modifier.testTag("overlay").size(200.dp).background(Color.Black),
             ) {
                 SubtitleOverlay(cue = blank, mediaSettings = MediaSettings())
             }
@@ -109,7 +109,7 @@ class SubtitleOverlayRenderTest {
     fun `a real cue draws its card, more than just the background`() = runComposeUiTest {
         setContent {
             Box(
-                modifier = Modifier.testTag("overlay").size(200.dp).background(Color.Black)
+                modifier = Modifier.testTag("overlay").size(200.dp).background(Color.Black),
             ) {
                 SubtitleOverlay(
                     cue = cue,
@@ -127,7 +127,7 @@ class SubtitleOverlayRenderTest {
         runComposeUiTest {
             setContent {
                 Box(
-                    modifier = Modifier.testTag("overlay").size(200.dp).background(Color.Black)
+                    modifier = Modifier.testTag("overlay").size(200.dp).background(Color.Black),
                 ) {
                     SubtitleOverlay(
                         cue = cue,
@@ -151,7 +151,7 @@ class SubtitleOverlayRenderTest {
     fun `right-aligned position renders without error`() = runComposeUiTest {
         setContent {
             Box(
-                modifier = Modifier.testTag("overlay").size(200.dp).background(Color.Black)
+                modifier = Modifier.testTag("overlay").size(200.dp).background(Color.Black),
             ) {
                 SubtitleOverlay(
                     cue = cue,
@@ -168,7 +168,7 @@ class SubtitleOverlayRenderTest {
     fun `the key output role forces a white card regardless of the configured colour`() = runComposeUiTest {
         setContent {
             Box(
-                modifier = Modifier.testTag("overlay").size(200.dp).background(Color.Black)
+                modifier = Modifier.testTag("overlay").size(200.dp).background(Color.Black),
             ) {
                 SubtitleOverlay(
                     cue = cue,

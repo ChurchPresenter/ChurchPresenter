@@ -12,7 +12,7 @@ fun main() = application {
     Window(
         onCloseRequest = ::exitApplication,
         title = Strings.windowTitle,
-        state = rememberWindowState(width = 1100.dp, height = 800.dp)
+        state = rememberWindowState(width = 1100.dp, height = 800.dp),
     ) {
         ConverterTheme { App() }
     }

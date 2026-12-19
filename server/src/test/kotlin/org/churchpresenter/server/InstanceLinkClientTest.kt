@@ -419,7 +419,7 @@ class InstanceLinkClientTest {
                 songbook = "Hymnal",
                 author = "Newton",
                 lyrics = listOf("Amazing grace"),
-            )
+            ),
         ))
         val (client, _) = connectedClient()
         try {

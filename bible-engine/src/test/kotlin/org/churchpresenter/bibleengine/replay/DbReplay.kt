@@ -80,7 +80,7 @@ object DbReplay {
                 val translationTsCol = if (hasTranslationTs) ", translation_ts_ms" else ""
                 val rs = st.executeQuery(
                     "SELECT id, ts_ms, text, translated_text, speech_type, segment_id, session_id, " +
-                        "start_time, is_final, denied$translationTsCol FROM transcriptions ORDER BY ts_ms, id"
+                        "start_time, is_final, denied$translationTsCol FROM transcriptions ORDER BY ts_ms, id",
                 )
                 var lastTs = 0L
                 while (rs.next()) {
@@ -109,7 +109,7 @@ object DbReplay {
                             } else {
                                 null
                             },
-                        )
+                        ),
                     )
                 }
             }
@@ -167,7 +167,7 @@ object DbReplay {
                         windowedText(txWindow.toList(), text)
                     } ?: continue
                     emitted = engine.processTranscription(
-                        "live", windowed, row.speechType, row.segmentId, row.startTime, row.sessionId
+                        "live", windowed, row.speechType, row.segmentId, row.startTime, row.sessionId,
                     )
                 } else {
                     val text = row.translated ?: continue
@@ -178,7 +178,7 @@ object DbReplay {
                         windowedText(trWindow.toList(), text)
                     } ?: continue
                     emitted = engine.processTranslation(
-                        "live", windowed, row.speechType, row.segmentId, row.startTime, row.sessionId
+                        "live", windowed, row.speechType, row.segmentId, row.startTime, row.sessionId,
                     )
                 }
                 for (e in emitted) {

@@ -122,7 +122,7 @@ internal fun QuestionRow(
             .hoverable(hover)
             // The end stops 6dp short of the list's own 6dp, so the last action button's edge lines up
             // with the History button above it, 12dp from the panel's edge.
-            .padding(start = rowPad(12.dp), end = 6.dp, top = rowPad(8.dp), bottom = rowPad(8.dp))
+            .padding(start = rowPad(12.dp), end = 6.dp, top = rowPad(8.dp), bottom = rowPad(8.dp)),
     ) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(modifier = Modifier.size(8.dp).clip(AppTheme.shapes.tag).background(statusColor))
@@ -133,7 +133,7 @@ internal fun QuestionRow(
                 Text(
                     text = timeFormat.format(Date(question.timestamp)),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.onSurfaceVariant
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
                 if (question.submitterName.isNotBlank()) {
                     Text(
@@ -141,7 +141,7 @@ internal fun QuestionRow(
                         style = AppTheme.typography.captionSmall,
                         color = AppTheme.colors.onSurfaceVariant,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
@@ -177,7 +177,7 @@ private fun VoteBadges(question: Question) {
                     text = "▲ ${question.upvotes}",
                     style = AppTheme.typography.captionSmall,
                     color = AppTheme.colors.onSecondaryContainer,
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp),
                 )
             }
         }
@@ -187,7 +187,7 @@ private fun VoteBadges(question: Question) {
                     text = "▼ ${question.downvotes}",
                     style = AppTheme.typography.captionSmall,
                     color = AppTheme.colors.onErrorContainer,
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp)
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp),
                 )
             }
         }
@@ -206,7 +206,7 @@ private fun StatusLabel(status: QuestionStatus, color: Color) {
         text = label,
         style = AppTheme.typography.captionSmall,
         color = color,
-        modifier = Modifier.padding(end = 8.dp)
+        modifier = Modifier.padding(end = 8.dp),
     )
 }
 
@@ -218,9 +218,9 @@ private fun SubmitterText(question: Question, modifier: Modifier) {
         tooltip = { SubmitterTooltip(question) },
         tooltipPlacement = TooltipPlacement.ComponentRect(
             anchor = Alignment.BottomStart,
-            offset = DpOffset(0.dp, 4.dp)
+            offset = DpOffset(0.dp, 4.dp),
         ),
-        modifier = modifier
+        modifier = modifier,
     ) {
         ExpandableQuestionText(question, Modifier.fillMaxWidth().padding(horizontal = 4.dp))
     }
@@ -243,7 +243,7 @@ private fun ExpandableQuestionText(question: Question, modifier: Modifier) {
             overflow = TextOverflow.Ellipsis,
             onTextLayout = { layout ->
                 overflows = if (expanded) layout.lineCount > QUESTION_MAX_LINES else layout.hasVisualOverflow
-            }
+            },
         )
         if (overflows) {
             StandardButton(
@@ -264,21 +264,21 @@ private fun SubmitterTooltip(question: Question) {
     Panel(
         color = AppTheme.colors.inverseSurface,
         shape = AppTheme.shapes.xs,
-        tonalElevation = 4.dp
+        tonalElevation = 4.dp,
     ) {
         Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
             if (question.submitterName.isNotBlank()) {
                 Text(
                     text = question.submitterName,
                     color = AppTheme.colors.inverseOnSurface,
-                    style = AppTheme.typography.caption
+                    style = AppTheme.typography.caption,
                 )
             }
             if (question.submitterDeviceId.isNotBlank()) {
                 Text(
                     text = stringResource(Res.string.qa_submitter_device, question.submitterDeviceId),
                     color = AppTheme.colors.inverseOnSurface,
-                    style = AppTheme.typography.caption
+                    style = AppTheme.typography.caption,
                 )
             }
         }

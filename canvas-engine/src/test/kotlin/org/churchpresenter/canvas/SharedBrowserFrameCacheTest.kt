@@ -182,7 +182,7 @@ class SharedBrowserFrameCacheTest {
 
         assertTrue(result != null, "the fake server always answers with a result object")
         val sent = Json.parseToJsonElement(
-            fake.received.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("the fake server received nothing")
+            fake.received.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("the fake server received nothing"),
         ).jsonObject
         assertEquals("Page.navigate", sent["method"]?.jsonPrimitive?.content)
         assertEquals("https://example.com", sent["params"]?.jsonObject?.get("url")?.jsonPrimitive?.content)
@@ -197,7 +197,7 @@ class SharedBrowserFrameCacheTest {
         runBlocking { cdp.sendAsync("Page.enable", null) }
 
         val sent = Json.parseToJsonElement(
-            fake.received.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("the fake server received nothing")
+            fake.received.poll(5, TimeUnit.SECONDS) ?: throw AssertionError("the fake server received nothing"),
         ).jsonObject
         assertNull(sent["params"], "no params object must be sent when none were given")
     }
@@ -213,7 +213,8 @@ class SharedBrowserFrameCacheTest {
         cdp.connect("ws://127.0.0.1:${fake.port}/devtools/page/FAKE")
 
         fake.sendEvent(
-            """{"method":"Page.frameNavigated","params":{"frame":{"url":"https://example.com/page","parentId":null}}}"""
+            """{"method":"Page.frameNavigated",""" +
+                """"params":{"frame":{"url":"https://example.com/page","parentId":null}}}""",
         )
 
         awaitUntil("onUrlChanged to be invoked") { reportedUrl != null }
@@ -230,7 +231,7 @@ class SharedBrowserFrameCacheTest {
         cdp.connect("ws://127.0.0.1:${fake.port}/devtools/page/FAKE")
 
         fake.sendEvent(
-            """{"method":"Page.frameNavigated","params":{"frame":{"url":"https://ads.example/iframe","parentId":"main-frame-id"}}}"""
+            """{"method":"Page.frameNavigated","params":{"frame":{"url":"https://ads.example/iframe","parentId":"main-frame-id"}}}""",
         )
         // Prove the event was actually processed (not just "not yet arrived") by sending a real
         // command afterward and waiting for its round trip before asserting the negative.
@@ -259,7 +260,7 @@ class SharedBrowserFrameCacheTest {
 
         fake.sendEvent("""{"id":9999,"error":{"code":-32000,"message":"No target"}}""")
         fake.sendEvent(
-            """{"method":"Page.frameNavigated","params":{"frame":{"url":"https://example.com/x","parentId":null}}}"""
+            """{"method":"Page.frameNavigated","params":{"frame":{"url":"https://example.com/x","parentId":null}}}""",
         )
 
         val result = runBlocking { cdp.sendAsync("Page.enable", null) }

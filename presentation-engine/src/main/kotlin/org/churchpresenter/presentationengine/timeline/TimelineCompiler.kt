@@ -84,7 +84,7 @@ internal class TimelineCompiler(
         return Result(
             timeline = Timeline(nonEmpty),
             initiallyHiddenLayerIds = computeInitiallyHidden(nonEmpty),
-            warnings = warnings
+            warnings = warnings,
         )
     }
 
@@ -168,8 +168,8 @@ internal class TimelineCompiler(
                         durMs = duration,
                         repeat = repeat,
                         fill = fill,
-                        autoReverse = effectNode.autoReverse
-                    )
+                        autoReverse = effectNode.autoReverse,
+                    ),
                 )
             }
         }

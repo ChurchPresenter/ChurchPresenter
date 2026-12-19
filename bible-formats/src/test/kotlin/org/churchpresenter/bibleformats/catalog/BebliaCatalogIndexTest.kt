@@ -115,11 +115,11 @@ class BebliaCatalogIndexTest {
 
         assertEquals(
             "https://raw.githubusercontent.com/ChurchPresenter/Holy-Bible-XML-Format/master/catalog.json",
-            BebliaCatalogIndex.catalogUrl()
+            BebliaCatalogIndex.catalogUrl(),
         )
         assertEquals(
             "https://raw.githubusercontent.com/ChurchPresenter/Holy-Bible-XML-Format/abc/EnglishKJBible.xml",
-            BebliaCatalogIndex.rawUrlFor("abc", "EnglishKJBible.xml")
+            BebliaCatalogIndex.rawUrlFor("abc", "EnglishKJBible.xml"),
         )
     }
 
@@ -178,7 +178,7 @@ class BebliaCatalogIndexTest {
     @Test
     fun `a manifest naming no commit is refused, since downloads have nothing to pin to`() {
         assertIs<BebliaCatalogIndex.IndexOutcome.Failure>(
-            BebliaCatalogIndex.parseCatalog(manifest(entry(), commit = ""))
+            BebliaCatalogIndex.parseCatalog(manifest(entry(), commit = "")),
         )
     }
 
@@ -197,7 +197,7 @@ class BebliaCatalogIndexTest {
     @Test
     fun `an untitled entry falls back to its file name rather than arriving blank`() {
         val index = assertIs<BebliaCatalogIndex.IndexOutcome.Success>(
-            BebliaCatalogIndex.parseCatalog(manifest(entry(title = "")))
+            BebliaCatalogIndex.parseCatalog(manifest(entry(title = ""))),
         ).index
         assertEquals("EnglishKJBible", index.modules.single().displayName)
     }
@@ -205,7 +205,7 @@ class BebliaCatalogIndexTest {
     @Test
     fun `an entry with no language code becomes the unknown code rather than a blank`() {
         val index = assertIs<BebliaCatalogIndex.IndexOutcome.Success>(
-            BebliaCatalogIndex.parseCatalog(manifest(entry(lang = "", id = "")))
+            BebliaCatalogIndex.parseCatalog(manifest(entry(lang = "", id = ""))),
         ).index
         assertEquals("UND", index.modules.single().language)
         assertEquals("UND", index.modules.single().fileStem)
@@ -228,10 +228,10 @@ class BebliaCatalogIndexTest {
         val b = entry(file = "B.xml", lang = "ENG", id = "")
 
         val forwards = assertIs<BebliaCatalogIndex.IndexOutcome.Success>(
-            BebliaCatalogIndex.parseCatalog(manifest(a, b))
+            BebliaCatalogIndex.parseCatalog(manifest(a, b)),
         ).index.modules.associate { it.file to it.fileStem }
         val backwards = assertIs<BebliaCatalogIndex.IndexOutcome.Success>(
-            BebliaCatalogIndex.parseCatalog(manifest(b, a))
+            BebliaCatalogIndex.parseCatalog(manifest(b, a)),
         ).index.modules.associate { it.file to it.fileStem }
 
         assertEquals(forwards, backwards, "the same manifest must name the same files the same way")

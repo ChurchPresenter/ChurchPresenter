@@ -109,8 +109,8 @@ internal class PictureLibrary {
             PictureFileDto(
                 index = index,
                 fileName = file.name,
-                thumbnailUrl = "${Constants.ENDPOINT_PICTURES}/$folderId/images/$index"
+                thumbnailUrl = "${Constants.ENDPOINT_PICTURES}/$folderId/images/$index",
             )
-        }
+        },
     )
 }

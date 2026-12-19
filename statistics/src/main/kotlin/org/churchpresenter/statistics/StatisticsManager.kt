@@ -184,14 +184,14 @@ class StatisticsManager {
             statistics = statistics.copy(
                 songDisplayCounts = statistics.songDisplayCounts + (key to SongDisplayEntry(
                     songNumber = songNumber, title = title, songbook = songbook,
-                    count = (existing?.count ?: 0) + 1
-                ))
+                    count = (existing?.count ?: 0) + 1,
+                )),
             )
             eventLog = eventLog.copy(
                 songEvents = eventLog.songEvents + SongPlayEvent(
                     songNumber = songNumber, title = title, songbook = songbook,
-                    author = author, timestamp = System.currentTimeMillis()
-                )
+                    author = author, timestamp = System.currentTimeMillis(),
+                ),
             )
             files.save(statistics, eventLog)
         }
@@ -204,14 +204,14 @@ class StatisticsManager {
             statistics = statistics.copy(
                 verseDisplayCounts = statistics.verseDisplayCounts + (key to VerseDisplayEntry(
                     bibleName = bibleName, bookName = bookName, chapter = chapter,
-                    verseNumber = verseNumber, count = (existing?.count ?: 0) + 1
-                ))
+                    verseNumber = verseNumber, count = (existing?.count ?: 0) + 1,
+                )),
             )
             eventLog = eventLog.copy(
                 verseEvents = eventLog.verseEvents + VersePlayEvent(
                     bibleName = bibleName, bookName = bookName, chapter = chapter,
-                    verseNumber = verseNumber, timestamp = System.currentTimeMillis()
-                )
+                    verseNumber = verseNumber, timestamp = System.currentTimeMillis(),
+                ),
             )
             files.save(statistics, eventLog)
         }
@@ -238,7 +238,7 @@ class StatisticsManager {
                         ccliNumber = ccliLookup.resolve(e.songbook, e.songNumber, e.title),
                         count = events.size,
                         firstUsed = events.minOf { it.timestamp },
-                        lastUsed = events.maxOf { it.timestamp }
+                        lastUsed = events.maxOf { it.timestamp },
                     )
                 }
                 .sortedByDescending { it.count }
@@ -258,7 +258,7 @@ class StatisticsManager {
                     verseNumber = e.verseNumber,
                     count = events.size,
                     firstUsed = events.minOf { it.timestamp },
-                    lastUsed = events.maxOf { it.timestamp }
+                    lastUsed = events.maxOf { it.timestamp },
                 )
             }
             .sortedByDescending { it.count }
@@ -278,7 +278,7 @@ class StatisticsManager {
         val removed = eventLog.songEvents.size - kept.size
         eventLog = eventLog.copy(songEvents = kept)
         statistics = statistics.copy(
-            songDisplayCounts = statistics.songDisplayCounts.withSongCleared(key, removed, clearAll)
+            songDisplayCounts = statistics.songDisplayCounts.withSongCleared(key, removed, clearAll),
         )
         files.save(statistics, eventLog)
         removed
@@ -291,7 +291,7 @@ class StatisticsManager {
         val removed = eventLog.verseEvents.size - kept.size
         eventLog = eventLog.copy(verseEvents = kept)
         statistics = statistics.copy(
-            verseDisplayCounts = statistics.verseDisplayCounts.withVerseCleared(key, removed, clearAll)
+            verseDisplayCounts = statistics.verseDisplayCounts.withVerseCleared(key, removed, clearAll),
         )
         files.save(statistics, eventLog)
         removed

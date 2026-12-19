@@ -74,7 +74,7 @@ private fun Route.bibleReadRoutes(
                             bookName = bookName,
                             chapter = chapterFilter,
                             verseTotal = verseDtos.size,
-                            verses = verseDtos
+                            verses = verseDtos,
                         ))
                         return@get
                     }
@@ -94,7 +94,7 @@ private fun Route.bibleReadRoutes(
                         call.respond(catalog.copy(
                             books = filteredBooks,
                             bookTotal = filteredBooks.size,
-                            verseTotal = filteredBooks.sumOf { b -> b.chapters.sumOf { it.verseTotal } }
+                            verseTotal = filteredBooks.sumOf { b -> b.chapters.sumOf { it.verseTotal } },
                         ))
                     }
                 }
@@ -135,7 +135,7 @@ private fun Route.dictionaryRoutes(
                     }
                     call.respondText(
                         json.encodeToString(ListSerializer(StrongsEntryDto.serializer()), results),
-                        ContentType.Application.Json
+                        ContentType.Application.Json,
                     )
                 }
 
@@ -163,7 +163,7 @@ private fun Route.dictionaryRoutes(
                     }
                     call.respondText(
                         json.encodeToString(StrongsEntryDto.serializer(), entry),
-                        ContentType.Application.Json
+                        ContentType.Application.Json,
                     )
                 }
 
@@ -206,15 +206,15 @@ private fun Route.dictionaryRoutes(
                             .firstOrNull { it.verseNumber == vs }?.verseText ?: ""
                         DictionaryVerseDto(
                             bookName = bookName, chapter = ch, verse = vs,
-                            reference = "$bookName $ch:$vs", text = text
+                            reference = "$bookName $ch:$vs", text = text,
                         )
                     }
                     call.respondText(
                         json.encodeToString(
                             DictionaryVersesResponse.serializer(),
-                            DictionaryVersesResponse(number = number, total = total, verses = verses)
+                            DictionaryVersesResponse(number = number, total = total, verses = verses),
                         ),
-                        ContentType.Application.Json
+                        ContentType.Application.Json,
                     )
                 }
 
@@ -256,7 +256,7 @@ private fun Route.bibleSelectRoutes(
                         actionType = "present",
                         title = RemoteLabel.Text(verseRef),
                         detail = RemoteLabel.Text(req.verseText.take(SUMMARY_PREVIEW_CHARS)),
-                        clientId = clientId
+                        clientId = clientId,
                     )) }
                     call.respondText("""{"ok":true}""", ContentType.Application.Json)
                 }

@@ -123,14 +123,14 @@ fun SystemSettingsTab(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(AppTheme.colors.surfaceVariant)
+            .background(AppTheme.colors.surfaceVariant),
     ) {
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
                 .padding(start = 16.dp, top = 16.dp, bottom = 22.dp)
-                .padding(end = SettingsScrollbarGutter)
+                .padding(end = SettingsScrollbarGutter),
         ) {
             // Side by side once there is room for the storage rows at full width beside the
             // switches: a folder row is a path plus two buttons, and squeezing it to make space for
@@ -142,7 +142,7 @@ fun SystemSettingsTab(
                 SystemStorageCard(
                     settings = settings,
                     onSettingsChange = onSettingsChange,
-                    fileManager = fileManager
+                    fileManager = fileManager,
                 )
             }
             if (sideBySide) {
@@ -150,7 +150,7 @@ fun SystemSettingsTab(
                     Box(modifier = Modifier.weight(1f)) { storage() }
                     Column(
                         modifier = Modifier.width(SIDE_COLUMN_WIDTH),
-                        verticalArrangement = Arrangement.spacedBy(14.dp)
+                        verticalArrangement = Arrangement.spacedBy(14.dp),
                     ) {
                         GeneralCard(settings, onSettingsChange)
                         if (LocalSettingsDevMode.current) DevModeCard(settings, onSettingsChange)
@@ -185,13 +185,13 @@ private fun HelperCard(
             GeneralToggleRow(
                 label = Res.string.settings_helper_show,
                 checked = helper.enabled,
-                onCheckedChange = { update(helper.copy(enabled = it)) }
+                onCheckedChange = { update(helper.copy(enabled = it)) },
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             GeneralToggleRow(
                 label = Res.string.settings_helper_tips,
                 checked = helper.tipsEnabled,
-                onCheckedChange = { update(helper.copy(tipsEnabled = it)) }
+                onCheckedChange = { update(helper.copy(tipsEnabled = it)) },
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             StandardButton(
@@ -268,7 +268,7 @@ private fun GeneralCard(
                         if (change == AutoStartChange.DONE) autoStartEnabled = enabled
                         lastAutoStartChange = change
                     }
-                }
+                },
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             GeneralToggleRow(
@@ -279,7 +279,7 @@ private fun GeneralCard(
                     onSettingsChange { s ->
                         s.copy(projectionSettings = s.projectionSettings.copy(startOutputsHidden = hidden))
                     }
-                }
+                },
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             GeneralToggleRow(
@@ -290,7 +290,7 @@ private fun GeneralCard(
                     onSettingsChange { s ->
                         s.copy(projectionSettings = s.projectionSettings.copy(hideCursorOnOutputs = hide))
                     }
-                }
+                },
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             OffscreenWebRow(settings, onSettingsChange)
@@ -303,7 +303,7 @@ private fun GeneralCard(
                     onSettingsChange { s ->
                         s.copy(projectionSettings = s.projectionSettings.copy(overlayEndClearsDisplay = clears))
                     }
-                }
+                },
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             GeneralToggleRow(
@@ -314,7 +314,7 @@ private fun GeneralCard(
                     onSettingsChange { s ->
                         s.copy(keyboardShortcutSettings = s.keyboardShortcutSettings.copy(focusSearchOnTabOpen = on))
                     }
-                }
+                },
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             TabLabelsRow(
@@ -331,14 +331,14 @@ private fun GeneralCard(
                 onCheckedChange = { enabled ->
                     CrashReporter.setReportingEnabled(enabled)
                     onSettingsChange { s -> s.copy(analyticsReportingEnabled = enabled) }
-                }
+                },
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             GeneralToggleRow(
                 label = Res.string.macros_deck_show,
                 hint = stringResource(Res.string.macros_deck_show_hint),
                 checked = settings.showMacrosDeck,
-                onCheckedChange = { on -> onSettingsChange { s -> s.copy(showMacrosDeck = on) } }
+                onCheckedChange = { on -> onSettingsChange { s -> s.copy(showMacrosDeck = on) } },
             )
         }
     }
@@ -364,7 +364,7 @@ private fun DevModeCard(
                 label = Res.string.preview_mode,
                 hint = stringResource(Res.string.preview_mode_hint),
                 checked = settings.projectionSettings.previewModeEnabled,
-                onCheckedChange = { on -> onSettingsChange { s -> s.withPreviewMode(on) } }
+                onCheckedChange = { on -> onSettingsChange { s -> s.withPreviewMode(on) } },
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f))
             OutputGuardRows(settings.projectionSettings, onSettingsChange)
@@ -415,19 +415,19 @@ private fun TestEventRow(scope: CoroutineScope, enabled: Boolean) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(vertical = 11.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(Res.string.send_test_event),
                 style = AppTheme.typography.body,
-                color = AppTheme.colors.onSurface
+                color = AppTheme.colors.onSurface,
             )
             Text(
                 text = stringResource(Res.string.test_event_dev_only),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
-                modifier = Modifier.padding(top = 2.dp)
+                modifier = Modifier.padding(top = 2.dp),
             )
         }
         StandardButton(
@@ -439,7 +439,7 @@ private fun TestEventRow(scope: CoroutineScope, enabled: Boolean) {
                         activeWindow(),
                         if (ok) testEventSentMsg else testEventFailedMsg,
                         testEventTitle,
-                        if (ok) JOptionPane.INFORMATION_MESSAGE else JOptionPane.WARNING_MESSAGE
+                        if (ok) JOptionPane.INFORMATION_MESSAGE else JOptionPane.WARNING_MESSAGE,
                     )
                 }
             },

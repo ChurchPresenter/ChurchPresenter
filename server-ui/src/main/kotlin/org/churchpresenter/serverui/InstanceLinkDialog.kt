@@ -112,7 +112,7 @@ fun InstanceLinkDialog(
         onCloseRequest = onDismiss,
         state = dialogState,
         title = stringResource(Res.string.instance_link_title),
-        resizable = false
+        resizable = false,
     ) {
         ProvideUiScale {
             InstanceLinkDialogContent(
@@ -175,24 +175,24 @@ fun InstanceLinkDialogContent(
 
         Panel(
             modifier = Modifier.fillMaxWidth(),
-            color = AppTheme.colors.surface
+            color = AppTheme.colors.surface,
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(24.dp)
+                    .padding(24.dp),
             ) {
                 Text(
                     text = stringResource(Res.string.instance_link_title),
                     style = AppTheme.typography.headline,
-                    color = AppTheme.colors.onSurface
+                    color = AppTheme.colors.onSurface,
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = stringResource(Res.string.instance_link_description),
                     style = AppTheme.typography.caption,
-                    color = AppTheme.colors.onSurfaceVariant
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -201,13 +201,13 @@ fun InstanceLinkDialogContent(
 
                 Row(
                     modifier = Modifier.weight(1f),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     Column(
                         modifier = Modifier
                             .weight(1f)
                             .verticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         ConnectionStatusRow(connectionStatus)
                         if (connectionStatus == InstanceLinkStatus.CONNECTED) {
@@ -222,7 +222,7 @@ fun InstanceLinkDialogContent(
                         modifier = Modifier
                             .weight(1f)
                             .verticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         RoleOptions(form)
                     }
@@ -315,7 +315,7 @@ private fun LinkStatusLines(remoteScheduleCount: Int, lastMessageAtMs: Long?, re
     Text(
         text = stringResource(Res.string.instance_link_schedule_count, remoteScheduleCount),
         style = AppTheme.typography.caption,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     if (lastMessageAtMs != null) {
         // 1s ticker keeps the age readout current while the dialog is open
@@ -331,17 +331,17 @@ private fun LinkStatusLines(remoteScheduleCount: Int, lastMessageAtMs: Long?, re
         Text(
             text = stringResource(Res.string.instance_link_last_update_age, ageText),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
     remoteLiveState?.let { state ->
         Text(
             text = stringResource(
                 Res.string.instance_link_last_received,
-                liveStateSummary(state)
+                liveStateSummary(state),
             ),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -393,7 +393,7 @@ SettingRow(label = stringResource(Res.string.instance_link_reconnect_delay)) {
 Text(
     text = stringResource(Res.string.instance_link_reconnect_delay_hint),
     style = AppTheme.typography.caption,
-    color = AppTheme.colors.onSurfaceVariant
+    color = AppTheme.colors.onSurfaceVariant,
 )
 }
 
@@ -403,7 +403,7 @@ private fun RoleOptions(form: InstanceLinkForm) {
 Text(
     stringResource(Res.string.instance_link_role),
     style = AppTheme.typography.label,
-    color = AppTheme.colors.onSurfaceVariant
+    color = AppTheme.colors.onSurfaceVariant,
 )
 
 LabeledRadioButton(
@@ -435,7 +435,7 @@ if (form.role == InstanceLinkRole.CONTROLLED) {
     Text(
         stringResource(Res.string.instance_link_bible_sync_mode),
         style = AppTheme.typography.label,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
 
     LabeledRadioButton(
@@ -476,7 +476,7 @@ private fun InstanceLinkButtons(
 Row(
     modifier = Modifier.fillMaxWidth(),
     horizontalArrangement = Arrangement.End,
-    verticalAlignment = Alignment.CenterVertically
+    verticalAlignment = Alignment.CenterVertically,
 ) {
     if (connectionStatus != InstanceLinkStatus.DISCONNECTED) {
         StandardButton(

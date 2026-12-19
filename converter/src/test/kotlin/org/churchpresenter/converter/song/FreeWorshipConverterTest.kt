@@ -56,7 +56,7 @@ class FreeWorshipConverterTest {
     fun `reads a UTF-16 export`() {
         val file = utf16(
             "song.xml",
-            song("<titles><title>YOUR LOVE NEVER FAILS</title></titles>", verse("C", "YOUR LOVE NEVER FAILS"))
+            song("<titles><title>YOUR LOVE NEVER FAILS</title></titles>", verse("C", "YOUR LOVE NEVER FAILS")),
         )
         assertEquals("YOUR LOVE NEVER FAILS", FreeWorshipConverter.parse(file).title)
     }
@@ -74,8 +74,8 @@ class FreeWorshipConverterTest {
             song(
                 "<titles><title>T</title></titles><verseOrder>C V1</verseOrder>",
                 verse("Ca", "chorus one") + verse("Cb", "chorus two") +
-                    verse("V1a", "verse one") + verse("V1b", "verse two") + verse("V1c", "verse three")
-            )
+                    verse("V1a", "verse one") + verse("V1b", "verse two") + verse("V1c", "verse three"),
+            ),
         )
 
         val parsed = FreeWorshipConverter.parse(file)
@@ -91,8 +91,8 @@ class FreeWorshipConverterTest {
             "song.xml",
             song(
                 "<titles><title>T</title></titles><verseOrder>B C</verseOrder>",
-                verse("Ca", "c") + verse("Ba", "b") + verse("V1a", "v")
-            )
+                verse("Ca", "c") + verse("Ba", "b") + verse("V1a", "v"),
+            ),
         )
 
         assertEquals(listOf("Bridge", "Chorus", "Verse 1"), FreeWorshipConverter.parse(file).sections.map { it.label })
@@ -104,8 +104,8 @@ class FreeWorshipConverterTest {
             "song.xml",
             song(
                 "<titles><title>T</title></titles><verseOrder>C V1 C V2 C</verseOrder>",
-                verse("Ca", "c") + verse("V1a", "one") + verse("V2a", "two")
-            )
+                verse("Ca", "c") + verse("V1a", "one") + verse("V2a", "two"),
+            ),
         )
 
         assertEquals(listOf("Chorus", "Verse 1", "Verse 2"), FreeWorshipConverter.parse(file).sections.map { it.label })
@@ -117,7 +117,7 @@ class FreeWorshipConverterTest {
         // way FreeWorship's "V1a" does. Were the rule looser, "pre" would collapse into "pr".
         val file = utf16(
             "song.xml",
-            song("<titles><title>T</title></titles>", verse("v1", "a") + verse("c", "b") + verse("b", "c"))
+            song("<titles><title>T</title></titles>", verse("v1", "a") + verse("c", "b") + verse("b", "c")),
         )
 
         assertEquals(listOf("Verse 1", "Chorus", "Bridge"), FreeWorshipConverter.parse(file).sections.map { it.label })
@@ -127,7 +127,7 @@ class FreeWorshipConverterTest {
     fun `br elements split a verse into lines`() {
         val file = utf16(
             "song.xml",
-            song("<titles><title>T</title></titles>", """<verse name="v1"><lines>one<br/>two</lines></verse>""")
+            song("<titles><title>T</title></titles>", """<verse name="v1"><lines>one<br/>two</lines></verse>"""),
         )
 
         assertEquals("one\ntwo", FreeWorshipConverter.parse(file).sections.single().text)
@@ -137,7 +137,7 @@ class FreeWorshipConverterTest {
     fun `blank verses are dropped rather than becoming empty sections`() {
         val file = utf16(
             "song.xml",
-            song("<titles><title>T</title></titles>", verse("v1", "kept") + verse("v2", "   "))
+            song("<titles><title>T</title></titles>", verse("v1", "kept") + verse("v2", "   ")),
         )
 
         assertEquals(listOf("Verse 1"), FreeWorshipConverter.parse(file).sections.map { it.label })
@@ -150,8 +150,8 @@ class FreeWorshipConverterTest {
             song(
                 "<titles><title>T</title></titles><authors><author>A Writer</author></authors>" +
                     "<copyright>2026 Someone</copyright>",
-                verse("v1", "x")
-            )
+                verse("v1", "x"),
+            ),
         )
         val text = FreeWorshipConverter.buildSongContent(FreeWorshipConverter.parse(withCredits))
         assertTrue(text.contains("author: A Writer"), text)
@@ -168,7 +168,7 @@ class FreeWorshipConverterTest {
         // The real exports carry <author></author> when the field was never filled in.
         val file = utf16(
             "song.xml",
-            song("<titles><title>T</title></titles><authors><author></author></authors>", verse("v1", "x"))
+            song("<titles><title>T</title></titles><authors><author></author></authors>", verse("v1", "x")),
         )
 
         val text = FreeWorshipConverter.buildSongContent(FreeWorshipConverter.parse(file))
@@ -196,8 +196,8 @@ class FreeWorshipConverterTest {
             "song.xml",
             song(
                 "<titles><title>Amazing</title></titles><verseOrder>C V1</verseOrder>",
-                verse("Ca", "how sweet") + verse("V1a", "the sound")
-            )
+                verse("Ca", "how sweet") + verse("V1a", "the sound"),
+            ),
         )
         val out = File(temp, "out.song")
 

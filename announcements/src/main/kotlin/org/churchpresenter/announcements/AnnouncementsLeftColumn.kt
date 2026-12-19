@@ -122,7 +122,7 @@ private fun AnnouncementsTabScope.AnnouncementsTextCard(viewModel: Announcements
             .fillMaxWidth()
             .padding(top = 4.dp)
             .bibleListCard()
-            .onSizeChanged { textCardHeightPx = it.height }
+            .onSizeChanged { textCardHeightPx = it.height },
     ) {
         AnnouncementsTextActions(viewModel)
         AnnouncementsTextInput(viewModel)
@@ -187,7 +187,7 @@ private fun AnnouncementsTabScope.AnnouncementsTextActions(viewModel: Announceme
             .fillMaxWidth()
             .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         if (output != null) {
             if (canSendToStageMonitor) {
@@ -219,7 +219,7 @@ private fun AnnouncementsTabScope.AnnouncementsTextActions(viewModel: Announceme
                             timerTextColor = "#FFFFFF",
                             timerExpiredText = "",
                             timerMode = Constants.TIMER_MODE_DURATION,
-                        )
+                        ),
                     )
                 },
                 enabled = viewModel.text.isNotBlank(),
@@ -278,7 +278,7 @@ private fun AnnouncementsTabScope.AnnouncementsTextInput(viewModel: Announcement
                     Modifier.height(with(density) { shownTextHeightPx.toDp() })
                 } else {
                     Modifier
-                }
+                },
             )
             .tabMovesFocus(),
         placeholder = stringResource(Res.string.announcement_text_hint),
@@ -297,7 +297,7 @@ private fun AnnouncementsTabScope.AnnouncementsFormattingBar(viewModel: Announce
             .padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
-        itemVerticalAlignment = Alignment.CenterVertically
+        itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         HexColorField(
             label = stringResource(Res.string.text_color),
@@ -384,7 +384,7 @@ private fun AnnouncementsTabScope.AnnouncementsSettingsCard(viewModel: Announcem
                 .fillMaxWidth()
                 .verticalScroll(settingsScroll)
                 .padding(start = 16.dp, top = 16.dp, bottom = 16.dp, end = 16.dp + SettingsScrollbarGutter),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             AnnouncementsTimerSection(viewModel)
         } // end settings column

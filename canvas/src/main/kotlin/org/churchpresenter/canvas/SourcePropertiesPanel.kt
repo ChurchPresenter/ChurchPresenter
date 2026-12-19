@@ -83,12 +83,12 @@ fun SourcePropertiesPanel(
             .verticalScroll(scroll)
             // Room on the right for the scrollbar, so it never sits over a field.
             .padding(start = 8.dp, top = 8.dp, bottom = 8.dp, end = SCROLLBAR_GUTTER),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(
             text = stringResource(Res.string.canvas_properties),
             style = AppTheme.typography.subtitle,
-            color = AppTheme.colors.onSurface
+            color = AppTheme.colors.onSurface,
         )
 
         PropertyTextField(stringResource(Res.string.canvas_source_name), source.name) { newName ->
@@ -164,7 +164,7 @@ private fun TransformSection(
     Text(
         stringResource(Res.string.canvas_transform),
         style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     // The second layout, when that is the one being edited.
     val second = layouts?.takeIf { it.editingAlternate }
@@ -220,7 +220,7 @@ private fun TransformSection(
         t.rotation,
         -MAX_ROTATION_DEGREES,
         MAX_ROTATION_DEGREES,
-        "°"
+        "°",
     ) { v ->
         set(t.copy(rotation = v))
     }
@@ -265,7 +265,7 @@ private fun CropPosition(t: SourceTransform, set: (SourceTransform) -> Unit) {
     Text(
         stringResource(Res.string.canvas_crop_position),
         style = AppTheme.typography.captionSmall,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     PropertySlider(stringResource(Res.string.canvas_crop_horizontal), t.cropX, 0f, 1f) { v -> set(t.copy(cropX = v)) }
     PropertySlider(stringResource(Res.string.canvas_crop_vertical), t.cropY, 0f, 1f) { v -> set(t.copy(cropY = v)) }

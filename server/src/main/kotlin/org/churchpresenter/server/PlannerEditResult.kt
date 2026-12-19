@@ -54,7 +54,7 @@ internal fun plannerEditResult(document: CalendarDocument, edit: PlannerEdit, re
                 document.requireService(edit.serviceId),
                 cleanName(edit.name).ifEmpty { throw PlannerEditFailure.Invalid() },
                 TemplateParts(edit.includeSections, edit.includeItems, edit.includeCues),
-            )
+            ),
         )
         is PlannerEdit.DeleteTemplate -> {
             if (document.templates.none { it.id == edit.templateId }) throw PlannerEditFailure.Missing()

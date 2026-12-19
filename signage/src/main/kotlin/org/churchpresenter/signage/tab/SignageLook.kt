@@ -125,7 +125,7 @@ internal fun StatusPill(text: String, color: Color) {
         Spacer(Modifier.size(6.dp).background(color, CircleShape))
         Spacer(Modifier.size(5.dp))
         Text(text, fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold, color = color,
-            maxLines = 1)
+            maxLines = 1,)
     }
 }
 
@@ -145,7 +145,7 @@ internal fun HealthChip(name: String, value: String, warn: Color?) {
         Text(name, fontSize = AppTheme.typography.captionSmall.fontSize, color = warn ?: scheme.onSurfaceVariant)
         Spacer(Modifier.size(5.dp))
         Text(value, fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.SemiBold,
-            color = warn ?: scheme.onSurface)
+            color = warn ?: scheme.onSurface,)
     }
 }
 

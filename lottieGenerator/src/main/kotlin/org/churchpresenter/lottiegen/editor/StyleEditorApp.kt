@@ -93,7 +93,7 @@ private fun EditorContent(state: EditorState) {
                                 val deltaDp = with(density) { dragAmount.x.toDp().value }
                                 leftPaneWidth = (leftPaneWidth + deltaDp).coerceIn(MIN_LEFT_PANE_DP, MAX_LEFT_PANE_DP)
                             }
-                        }
+                        },
                 )
 
                 RightPane(state)
@@ -104,7 +104,7 @@ private fun EditorContent(state: EditorState) {
                     state.statusText,
                     style = AppTheme.typography.caption,
                     color = AppTheme.colors.error,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
                 )
             }
         }
@@ -116,11 +116,11 @@ private fun EditorToolbar(state: EditorState) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(
             text = state.projectName + if (state.dirty) " *" else "",
-            style = AppTheme.typography.title
+            style = AppTheme.typography.title,
         )
         ProjectToolbarActions(state)
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -150,7 +150,7 @@ private fun LeftPane(state: EditorState, widthDp: Float) {
             .width(widthDp.dp)
             .fillMaxHeight()
             .verticalScroll(rememberScrollState())
-            .padding(12.dp)
+            .padding(12.dp),
     ) {
         ElementListPanel(state)
         ElementInspector(state)
@@ -173,13 +173,13 @@ private fun RightPane(state: EditorState) {
                 seek = seek,
                 onPlayingChange = { isPlaying = it },
                 onSeekChange = { seek = it },
-                modifier = Modifier.weight(1f).fillMaxWidth()
+                modifier = Modifier.weight(1f).fillMaxWidth(),
             )
             TimelinePanel(
                 state = state,
                 seek = seek,
                 onSeekChange = { seek = it },
-                onPlayingChange = { isPlaying = it }
+                onPlayingChange = { isPlaying = it },
             )
         }
         Column(
@@ -187,7 +187,7 @@ private fun RightPane(state: EditorState) {
                 .fillMaxWidth()
                 .heightIn(max = 300.dp)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = 16.dp),
         ) {
             TestConfigPanel(state)
         }

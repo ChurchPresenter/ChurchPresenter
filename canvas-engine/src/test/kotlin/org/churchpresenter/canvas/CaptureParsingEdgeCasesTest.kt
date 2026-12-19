@@ -72,7 +72,7 @@ class CaptureParsingEdgeCasesTest {
                 listOf("Selected pixel format (yuv420p) is not supported by the input device."),
                 emptyList(),
                 emptySet(),
-            )
+            ),
         )
     }
 
@@ -84,7 +84,7 @@ class CaptureParsingEdgeCasesTest {
                 listOf("Selected framerate (29.970030) is not supported by the device."),
                 emptyList(),
                 emptySet(),
-            )
+            ),
         )
     }
 
@@ -97,7 +97,7 @@ class CaptureParsingEdgeCasesTest {
                 listOf("Supported framerates:", "  60.000000"),
                 listOf(CameraFormat(1920, 1080, 25)),
                 emptySet(),
-            )
+            ),
         )
     }
 

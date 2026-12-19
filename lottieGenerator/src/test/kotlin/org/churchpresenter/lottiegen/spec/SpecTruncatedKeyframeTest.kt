@@ -21,11 +21,11 @@ class SpecTruncatedKeyframeTest {
 
     private fun short(property: AnimProperty, vararg values: List<Double>) = AnimTrack(
         property = property,
-        keyframes = values.mapIndexed { i, v -> SpecKeyframe(pct = i * 100.0, values = v) }
+        keyframes = values.mapIndexed { i, v -> SpecKeyframe(pct = i * 100.0, values = v) },
     )
 
     private fun rect(vararg tracks: AnimTrack, paint: PaintSpec = PaintSpec()) = RectElement(
-        id = "r", size = SizeSpec.Em(2.0, 1.0), tracks = tracks.toList(), paint = paint
+        id = "r", size = SizeSpec.Em(2.0, 1.0), tracks = tracks.toList(), paint = paint,
     )
 
     @Test
@@ -88,7 +88,7 @@ class SpecTruncatedKeyframeTest {
     fun `a stroke width track with no values falls back to the static width`() {
         val el = rect(
             short(AnimProperty.STROKE_WIDTH, emptyList(), emptyList()),
-            paint = PaintSpec(stroke = StrokeSpec(width = StrokeWidthSpec.Em(0.2)))
+            paint = PaintSpec(stroke = StrokeSpec(width = StrokeWidthSpec.Em(0.2))),
         )
 
         assertTrue(generate(el).hasShapeLayer())
@@ -98,7 +98,7 @@ class SpecTruncatedKeyframeTest {
     fun `a polygon vertex missing its y coordinate falls back to zero`() {
         val poly = PolygonElement(
             id = "p",
-            verticesEm = listOf(listOf(0.0), listOf(2.0), emptyList())
+            verticesEm = listOf(listOf(0.0), listOf(2.0), emptyList()),
         )
 
         assertTrue(generate(poly).hasShapeLayer())
@@ -110,7 +110,7 @@ class SpecTruncatedKeyframeTest {
             id = "img", name = "Art",
             dataUri = "data:image/png;base64," +
                 "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
-            naturalW = 100, naturalH = 50, size = SizeSpec.Em(2.0, 0.0)
+            naturalW = 100, naturalH = 50, size = SizeSpec.Em(2.0, 0.0),
         )
 
         assertTrue(generate(flat).layers().none { it["ty"]?.jsonPrimitive?.int == 2 })
@@ -121,7 +121,7 @@ class SpecTruncatedKeyframeTest {
         val poly = PolygonElement(
             id = "p",
             verticesEm = listOf(listOf(0.0, 0.0), listOf(1.0, 0.0), listOf(1.0, 1.0)),
-            repeat = RepeatSpec(copies = 1, fitWidthTo = WidthBasis.NAME)
+            repeat = RepeatSpec(copies = 1, fitWidthTo = WidthBasis.NAME),
         )
 
         assertTrue(generate(poly).hasShapeLayer())
@@ -132,7 +132,7 @@ class SpecTruncatedKeyframeTest {
         val poly = PolygonElement(
             id = "p",
             verticesEm = listOf(listOf(0.0, 0.0), listOf(1.0, 0.0), listOf(1.0, 1.0)),
-            repeat = RepeatSpec(copies = 3, fitWidthTo = WidthBasis.TEXT_BLOCK)
+            repeat = RepeatSpec(copies = 3, fitWidthTo = WidthBasis.TEXT_BLOCK),
         )
 
         assertTrue(generate(poly).hasShapeLayer())

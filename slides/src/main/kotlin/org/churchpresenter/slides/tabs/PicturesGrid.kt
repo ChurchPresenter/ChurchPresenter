@@ -97,7 +97,7 @@ internal fun PicturesTabScope.PicturesGrid(viewModel: PicturesViewModel) {
     Box(
         modifier = Modifier.fillMaxSize()
             .padding(start = 4.dp, end = 4.dp, bottom = 4.dp)
-            .bibleListCard()
+            .bibleListCard(),
     ) {
         LazyVerticalGrid(
             columns = GridCells.Adaptive(200.dp),
@@ -105,7 +105,7 @@ internal fun PicturesTabScope.PicturesGrid(viewModel: PicturesViewModel) {
             modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
-            contentPadding = PaddingValues(vertical = 18.dp)
+            contentPadding = PaddingValues(vertical = 18.dp),
         ) {
             items(shownImages, key = { it.absolutePath }) { imageFile ->
                 PictureThumbnail(viewModel, shownImages, imageFile, drag, Modifier.animateItem())
@@ -183,8 +183,8 @@ private fun PicturesTabScope.PictureThumbnail(
                                 viewModel.goLive(presenterManager, onInstanceLinkSendProject, wentLive)
                             }
                         }
-                    }
-                )
+                    },
+                ),
         ) {
             PictureTileImage(viewModel, imageFile, isHidden)
             PictureNameplate(viewModel, imageFile, index, isSelected, isHidden)
@@ -300,7 +300,7 @@ private fun PicturesTabScope.reorderDrag(
                     dragCursorInGrid = if (itemInfo != null) {
                         Offset(
                             itemInfo.offset.x + startPos.x,
-                            itemInfo.offset.y + startPos.y
+                            itemInfo.offset.y + startPos.y,
                         )
                     } else {
                         startPos
@@ -361,7 +361,7 @@ private fun PicturesTabScope.PictureTileImage(viewModel: PicturesViewModel, imag
             .fillMaxWidth()
             .height(148.dp)
             .background(AppTheme.colors.surfaceVariant),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         val thumbnail = viewModel.thumbnails[imageFile]
         when {
@@ -370,7 +370,7 @@ private fun PicturesTabScope.PictureTileImage(viewModel: PicturesViewModel, imag
                 contentDescription = imageFile.name,
                 modifier = Modifier.fillMaxSize()
                     .alpha(if (isHidden) HIDDEN_TILE_ALPHA else 1f),
-                contentScale = ContentScale.Crop
+                contentScale = ContentScale.Crop,
             )
             // A decode that failed used to leave "Loading..." on the tile for
             // the rest of the session, so a corrupt file looked like a slow
@@ -378,12 +378,12 @@ private fun PicturesTabScope.PictureTileImage(viewModel: PicturesViewModel, imag
             imageFile in viewModel.thumbnailFailures -> Text(
                 text = stringResource(Res.string.picture_thumbnail_unreadable),
                 style = AppTheme.typography.caption,
-                color = AppTheme.colors.error
+                color = AppTheme.colors.error,
             )
             else -> Text(
                 text = stringResource(Res.string.loading),
                 style = AppTheme.typography.caption,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         if (isHidden) HiddenBadge(Modifier.align(Alignment.TopStart).padding(6.dp))
@@ -403,7 +403,7 @@ private fun PicturesTabScope.PictureNameplate(
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceVariant)
             .padding(start = 10.dp, end = 4.dp, top = 2.dp, bottom = 2.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             modifier = Modifier.weight(1f),
@@ -414,7 +414,7 @@ private fun PicturesTabScope.PictureNameplate(
                     FontWeight.SemiBold
                 } else {
                     FontWeight.Medium
-                }
+                },
             ),
             color = if (isSelected) {
                 AppTheme.colors.onSurface
@@ -422,7 +422,7 @@ private fun PicturesTabScope.PictureNameplate(
                 AppTheme.colors.onSurface.copy(alpha = 0.62f)
             },
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
         )
         SlideshowHideToggle(
             hidden = isHidden,
@@ -451,13 +451,13 @@ private fun PicturesTabScope.PictureDragPreview(viewModel: PicturesViewModel, dr
                                 shadowElevation = PICTURES_DRAGGED_ITEM_ELEVATION
                             }
                             .background(AppTheme.colors.surface, AppTheme.shapes.control)
-                            .border(2.dp, AppTheme.colors.primary, AppTheme.shapes.control)
+                            .border(2.dp, AppTheme.colors.primary, AppTheme.shapes.control),
                     ) {
                         Image(
                             bitmap = bitmap,
                             contentDescription = null,
                             modifier = Modifier.fillMaxSize(),
-                            contentScale = ContentScale.Crop
+                            contentScale = ContentScale.Crop,
                         )
                     }
                 }

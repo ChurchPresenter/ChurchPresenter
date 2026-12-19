@@ -86,7 +86,7 @@ class ShortcutMap internal constructor(
                 // Absent key → the default. Present-but-empty → deliberately unbound. An override
                 // naming an action this build no longer has simply never gets looked up.
                 settings.overrides[action.name] ?: action.defaults
-            }
+            },
         )
     }
 }

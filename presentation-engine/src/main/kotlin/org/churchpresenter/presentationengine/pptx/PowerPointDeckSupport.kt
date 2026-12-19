@@ -105,8 +105,8 @@ internal object PowerPointDeckSupport {
                         slides = slides.mapIndexed { index, slide ->
                             slideMeta(slide, index, pageSize.getWidth(), pageSize.getHeight(), warnings)
                         },
-                        warnings = warnings
-                    )
+                        warnings = warnings,
+                    ),
                 )
             }
         } catch (e: EncryptedDocumentException) {
@@ -140,7 +140,7 @@ internal object PowerPointDeckSupport {
             notes = notes,
             layers = layers,
             timeline = timeline,
-            transition = TransitionParser.parse(slide)
+            transition = TransitionParser.parse(slide),
         )
     }
 
@@ -159,7 +159,7 @@ internal object PowerPointDeckSupport {
         val compiled = TimelineCompiler(
             slideWidthPt = pageWidthPt,
             slideHeightPt = pageHeightPt,
-            resolveLayers = layerResolver(slide, layers)
+            resolveLayers = layerResolver(slide, layers),
         ).compile(TimingParser.parse(slide))
         if (compiled == null) {
             // Nothing usable compiled. A video layer still needs its own identity even

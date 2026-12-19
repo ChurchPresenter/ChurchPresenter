@@ -202,7 +202,7 @@ class PreflightAndMeasuredTest {
                 service(
                     items = listOf(ScheduleItem.BibleVerseItem("v", "Nowhere", 1, 1, "", bookId = 0)),
                     planned = emptyMap(),
-                )
+                ),
             ),
             host = CalendarHost(bibleBooks = { BIBLE_BOOKS }),
         ) {
@@ -225,7 +225,7 @@ class PreflightAndMeasuredTest {
                         ),
                     ),
                     planned = emptyMap(),
-                )
+                ),
             ),
         ) {
             awaitText("2 rows need attention")

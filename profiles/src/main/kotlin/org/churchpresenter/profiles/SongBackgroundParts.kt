@@ -117,7 +117,7 @@ internal fun CategoryPill(label: String, selected: Boolean, onClick: () -> Unit)
                     AppTheme.colors.secondaryContainer
                 } else {
                     AppTheme.colors.surfaceContainerLowest
-                }
+                },
             )
             .border(
                 1.dp,
@@ -154,7 +154,7 @@ internal fun PresetButton(label: String, selected: Boolean, modifier: Modifier =
                     AppTheme.colors.secondaryContainer
                 } else {
                     AppTheme.colors.surfaceContainerLowest
-                }
+                },
             )
             .border(
                 1.dp,
@@ -300,12 +300,12 @@ internal fun PanelSlider(label: String, readout: String, value: Int, max: Int, o
         ) {
             Box(
                 Modifier.fillMaxWidth().height(4.dp).clip(CircleShape)
-                    .background(AppTheme.colors.surfaceContainerHighest)
+                    .background(AppTheme.colors.surfaceContainerHighest),
             )
             val fraction = if (max == 0) 0f else value.toFloat() / max
             Box(
                 Modifier.fillMaxWidth(fraction).height(4.dp).clip(CircleShape)
-                    .background(AppTheme.colors.primary)
+                    .background(AppTheme.colors.primary),
             )
             Box(
                 Modifier.fillMaxWidth(fraction).fillMaxHeight(),

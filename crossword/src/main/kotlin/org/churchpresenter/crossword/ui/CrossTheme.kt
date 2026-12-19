@@ -161,8 +161,8 @@ fun CrossTheme(content: @Composable () -> Unit) {
             small = AppTheme.shapes.chip,
             medium = AppTheme.shapes.control,
             large = AppTheme.shapes.card,
-            extraLarge = AppTheme.shapes.panel
-        )
+            extraLarge = AppTheme.shapes.panel,
+        ),
     ) {
         CompositionLocalProvider(
             LocalScrollbarStyle provides ScrollbarStyle(
@@ -171,8 +171,8 @@ fun CrossTheme(content: @Composable () -> Unit) {
                 shape = AppTheme.shapes.tag,
                 hoverDurationMillis = 150,
                 unhoverColor = CrossColorScheme.onSurface.copy(alpha = 0.25f),
-                hoverColor = CrossColorScheme.onSurface.copy(alpha = 0.45f)
-            )
+                hoverColor = CrossColorScheme.onSurface.copy(alpha = 0.45f),
+            ),
         ) {
             content()
         }

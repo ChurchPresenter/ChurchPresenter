@@ -242,7 +242,7 @@ class BibleFolderListingTest {
             assertEquals(
                 "A Different Bible",
                 readBibleFolderListing(other.path).nameOf("bible.spb"),
-                "names must resolve against the folder in force now, not the one they were listed from"
+                "names must resolve against the folder in force now, not the one they were listed from",
             )
         } finally {
             other.deleteRecursively()

@@ -42,7 +42,7 @@ fun CompanionSurfaceTab(
             CompanionConnectionChipRow(
                 connections = connections,
                 selectedId = selectedId,
-                onSelect = { selectedId = it }
+                onSelect = { selectedId = it },
             )
             Spacer(modifier = Modifier.height(12.dp))
         }
@@ -53,7 +53,7 @@ fun CompanionSurfaceTab(
                     stringResource(Res.string.companion_satellite_no_host),
                     style = AppTheme.typography.reading,
                     color = AppTheme.colors.onSurface.copy(alpha = 0.6f),
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
                 )
             }
         } else {
@@ -61,7 +61,7 @@ fun CompanionSurfaceTab(
                 connection = current,
                 placement = CompanionSurfacePlacement.TAB,
                 viewModel = viewModel,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier.fillMaxSize(),
             )
         }
     }

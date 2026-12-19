@@ -291,7 +291,7 @@ private fun presetName(kind: OrderPresetKind): String = stringResource(
         OrderPresetKind.START_WITH_CHORUS -> Res.string.song_order_preset_start_chorus
         OrderPresetKind.END_WITH_DOUBLE_CHORUS -> Res.string.song_order_preset_double_chorus
         OrderPresetKind.BRIDGE_BEFORE_LAST_CHORUS -> Res.string.song_order_preset_bridge
-    }
+    },
 )
 
 /** Add section: every written section, with its first line and how often the order plays it. */

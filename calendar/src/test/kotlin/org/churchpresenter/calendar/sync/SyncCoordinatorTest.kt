@@ -100,7 +100,7 @@ class SyncCoordinatorTest {
 
     private fun phoneDeletion(id: String, version: Long = 2L) =
         RemoteService(id = id, date = "2026-09-20", startTime = "", name = "", deleted = true, version = version,
-            editedAt = "2026-09-20T09:00:00Z")
+            editedAt = "2026-09-20T09:00:00Z",)
 
     private fun registered(): String {
         relay.desktopToken = "desk-token"
@@ -195,7 +195,7 @@ class SyncCoordinatorTest {
                 services = listOf(localService("s1", "Restored", version = 3L)),
                 deletedServices = mapOf("s1" to "2026-09-18T00:00:00Z"),
                 deletedVersions = mapOf("s1" to 2L),
-            )
+            ),
         )
 
         coordinator().pushLocal(token, cursor = 0)

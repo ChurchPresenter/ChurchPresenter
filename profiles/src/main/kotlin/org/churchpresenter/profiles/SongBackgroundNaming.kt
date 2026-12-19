@@ -129,9 +129,9 @@ fun SongBackgroundFill(background: SongBackground, modifier: Modifier, stills: B
             background.type == SongBackgroundType.GRADIENT -> Box(
                 shaped.background(
                     Brush.verticalGradient(
-                        listOf(parseHexColor(background.color), parseHexColor(background.colorEnd))
-                    )
-                )
+                        listOf(parseHexColor(background.color), parseHexColor(background.colorEnd)),
+                    ),
+                ),
             )
             background.type == SongBackgroundType.IMAGE -> ImageFill(background.image, shaped)
             background.type == SongBackgroundType.VIDEO && stills -> {

@@ -48,7 +48,7 @@ internal fun AppRootState.SettingsDrivenEffects() {
                     appSettings = appSettings.copy(
                         companionSatelliteConnections = withGeneratedDeviceId(
                             appSettings.companionSatelliteConnections, connection.id, generated,
-                        )
+                        ),
                     )
                     settingsManager.saveSettings(appSettings)
                     connection.copy(deviceId = generated)
@@ -74,13 +74,13 @@ internal fun AppRootState.InstanceLinkFollowerWiring() {
         appSettings.instanceLink.primaryHost,
         appSettings.instanceLink.primaryPort,
         appSettings.instanceLink.apiKey,
-        appSettings.instanceLink.reconnectDelayMs
+        appSettings.instanceLink.reconnectDelayMs,
     ) {
         val link = appSettings.instanceLink
         if (shouldAutoConnectInstanceLink(link)) {
             instanceLinkViewModel.connect(
                 link.primaryHost, link.primaryPort, link.apiKey, link.deviceId,
-                link.reconnectDelayMs.toLong()
+                link.reconnectDelayMs.toLong(),
             )
         } else if (shouldDisconnectInstanceLink(link)) {
             instanceLinkViewModel.disconnect()
@@ -112,7 +112,7 @@ internal fun AppRootState.InstanceLinkFollowerWiring() {
             if (bytes == null) {
                 InstanceLinkLogger.log(
                     InstanceLinkLogSide.FOLLOWER, "apply_live_state",
-                    mapOf("contentType" to "PRESENTATION", "resolved" to false, "reason" to "fetch_failed")
+                    mapOf("contentType" to "PRESENTATION", "resolved" to false, "reason" to "fetch_failed"),
                 )
                 return@collectLatest
             }
@@ -123,7 +123,7 @@ internal fun AppRootState.InstanceLinkFollowerWiring() {
             if (bitmap == null) {
                 InstanceLinkLogger.log(
                     InstanceLinkLogSide.FOLLOWER, "apply_live_state",
-                    mapOf("contentType" to "PRESENTATION", "resolved" to false, "reason" to "decode_failed")
+                    mapOf("contentType" to "PRESENTATION", "resolved" to false, "reason" to "decode_failed"),
                 )
                 return@collectLatest
             }
@@ -134,7 +134,7 @@ internal fun AppRootState.InstanceLinkFollowerWiring() {
             }
             InstanceLinkLogger.log(
                 InstanceLinkLogSide.FOLLOWER, "apply_live_state",
-                mapOf("contentType" to "PRESENTATION", "resolved" to true, "isLive" to slide.isLive)
+                mapOf("contentType" to "PRESENTATION", "resolved" to true, "isLive" to slide.isLive),
             )
         }
     }
@@ -159,12 +159,12 @@ internal fun AppRootState.MirroredBackgroundsWiring() {
         instanceLinkConnectionStatusForBackgrounds,
         appSettings.instanceLink.mirrorBackgrounds,
         appSettings.instanceLink.role,
-        instanceLinkBackgroundsSignal
+        instanceLinkBackgroundsSignal,
     ) {
         if (!shouldMirrorRemoteBackgrounds(
                 status = instanceLinkConnectionStatusForBackgrounds,
                 role = appSettings.instanceLink.role,
-                mirrorBackgrounds = appSettings.instanceLink.mirrorBackgrounds
+                mirrorBackgrounds = appSettings.instanceLink.mirrorBackgrounds,
             )
         ) {
             mirroredBackgroundSettings = null
@@ -176,7 +176,7 @@ internal fun AppRootState.MirroredBackgroundsWiring() {
             }
             InstanceLinkLogger.log(
                 InstanceLinkLogSide.FOLLOWER, "cache_invalidated",
-                mapOf("kind" to "backgrounds", "trigger" to "backgrounds_updated")
+                mapOf("kind" to "backgrounds", "trigger" to "backgrounds_updated"),
             )
         }
         val remote = instanceLinkViewModel.fetchBackgroundSettings() ?: return@LaunchedEffect
@@ -245,7 +245,7 @@ internal fun AppRootState.CompanionServerWiring(tunnelStatus: TunnelStatus) {
     LaunchedEffect(
         appSettings.presentationRemoteSettings.remoteControlEnabled,
         appSettings.serverSettings.apiKeyEnabled,
-        appSettings.serverSettings.apiKey
+        appSettings.serverSettings.apiKey,
     ) {
         val activeApiKey = activeApiKey(appSettings.serverSettings)
         companionServer.updatePresentationRemoteSettings(appSettings.presentationRemoteSettings, activeApiKey)

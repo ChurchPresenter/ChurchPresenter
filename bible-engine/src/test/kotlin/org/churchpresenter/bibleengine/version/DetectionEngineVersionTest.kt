@@ -36,7 +36,7 @@ class DetectionEngineVersionTest {
         mapOf(
             MATT_18_13 to listOf(candidate("KJV", KJV_MATT_18_13), candidate("NASB", NASB_MATT_18_13)),
             "B040C018V014" to listOf(candidate("KJV", KJV_MATT_18_14), candidate("NASB", NASB_MATT_18_14)),
-        )
+        ),
     )
 
     private var saved: Map<String, Any> = emptyMap()

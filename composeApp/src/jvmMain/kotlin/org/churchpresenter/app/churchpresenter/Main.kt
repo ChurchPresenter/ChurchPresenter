@@ -146,7 +146,7 @@ private fun bundleDefaultBible(settings: AppSettings) {
         if (problem != null) {
             CrashReporter.reportWarning(
                 "Bundled KJV skipped: Bibles folder $problem",
-                tags = mapOf("subsystem" to "bible_bundle", "reason" to problem)
+                tags = mapOf("subsystem" to "bible_bundle", "reason" to problem),
             )
             return
         }
@@ -155,7 +155,7 @@ private fun bundleDefaultBible(settings: AppSettings) {
             targetFile.writeBytes(runBlocking { Res.readBytes("files/bible_samples/$BUNDLED_BIBLE_FILE") })
         }
         SettingsManager().saveSettings(
-            settings.withBundledBible(defaultBibleDir.absolutePath, BUNDLED_BIBLE_FILE)
+            settings.withBundledBible(defaultBibleDir.absolutePath, BUNDLED_BIBLE_FILE),
         )
     } catch (e: IOException) {
         // Writing the Bible or the settings.
@@ -347,7 +347,7 @@ fun main(args: Array<String>) {
             // primary's share (see eventsToReport), and that share must not pile up for later.
             UsageEvents.markReported(unreportedEvents)
             if (!previousRun.isEmpty) UsageEvents.clearLastRun()
-        }
+        },
     )
 
     // One camera enumeration at startup, so a capture that fails before any picker has been opened
@@ -391,7 +391,7 @@ fun main(args: Array<String>) {
 
     LottieRenderCache.ensureForFolder(
         startupSettings.streamingSettings.lowerThirdFolder,
-        startupSettings.atemSettings
+        startupSettings.atemSettings,
     )
 
     StartupTimeline.mark("lower-third render cache ready")

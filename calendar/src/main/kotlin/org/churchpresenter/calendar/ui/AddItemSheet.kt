@@ -357,7 +357,7 @@ private fun SongEditorHost(
             allSongs = songs,
             onSave = onSave,
             onDismiss = onDismiss,
-        )
+        ),
     )
 }
 
@@ -379,5 +379,5 @@ private fun pickKindLabel(kind: PickKind): String = stringResource(
         PickKind.SECTION -> Res.string.calendar_pick_section
         PickKind.MINISTRY -> Res.string.calendar_pick_ministry
         PickKind.PRESETS -> Res.string.calendar_pick_presets
-    }
+    },
 )

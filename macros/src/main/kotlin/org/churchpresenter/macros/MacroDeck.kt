@@ -190,7 +190,7 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
             )
             SmallKey(onClick = actions.onConfirm, height = 28.dp, fill = elevationPalette().accent) {
                 Text(stringResource(Res.string.macros_run), fontSize = AppTheme.typography.captionSmall.fontSize,
-                    fontWeight = FontWeight.Bold)
+                    fontWeight = FontWeight.Bold,)
             }
             SmallKey(onClick = actions.onCancelAsk, height = 28.dp) {
                 Text(stringResource(Res.string.cancel), fontSize = AppTheme.typography.captionSmall.fontSize)
@@ -211,7 +211,7 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
             )
             SmallKey(onClick = actions.onContinue, height = 28.dp, fill = elevationPalette().accent) {
                 Text(stringResource(Res.string.macros_deck_continue),
-                    fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold)
+                    fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold,)
             }
         }
         return

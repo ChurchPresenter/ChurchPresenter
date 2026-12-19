@@ -119,7 +119,7 @@ class SceneSourceRendererTest {
                             SceneSource.TextSource(
                                 id = "t4", name = "T", text = "Aligned",
                                 horizontalAlignment = h, verticalAlignment = v,
-                            )
+                            ),
                         )
                     }
                 }
@@ -398,7 +398,7 @@ class SceneSourceRendererTest {
         setContent {
             MaterialTheme {
                 SceneSourceRenderer(
-                    SceneSource.TextSource(id = "t-curved", name = "T", text = "Welcome", curve = 60f)
+                    SceneSource.TextSource(id = "t-curved", name = "T", text = "Welcome", curve = 60f),
                 )
             }
         }
@@ -416,7 +416,7 @@ class SceneSourceRendererTest {
                     SceneSource.TextSource(
                         id = "t-tracked", name = "T", text = "Welcome",
                         letterSpacing = 40f, underline = true, strikethrough = true,
-                    )
+                    ),
                 )
             }
         }
@@ -455,7 +455,7 @@ class SceneSourceRendererTest {
                         id = "clock-countdown-1", name = "Clock", mode = "countdown",
                         targetHour = 1, targetMinute = 2, targetSecond = 3,
                         showHours = true, showSeconds = true,
-                    )
+                    ),
                 )
             }
         }
@@ -472,7 +472,7 @@ class SceneSourceRendererTest {
                         id = "clock-countdown-2", name = "Clock", mode = "countdown",
                         targetHour = 0, targetMinute = 1, targetSecond = 30,
                         showHours = false, showSeconds = true,
-                    )
+                    ),
                 )
             }
         }
@@ -489,7 +489,7 @@ class SceneSourceRendererTest {
                         id = "clock-countdown-3", name = "Clock", mode = "countdown",
                         targetHour = 1, targetMinute = 2, targetSecond = 3,
                         showHours = true, showSeconds = false,
-                    )
+                    ),
                 )
             }
         }
@@ -507,7 +507,7 @@ class SceneSourceRendererTest {
                         id = id, name = "Clock", mode = "countdown",
                         targetHour = 0, targetMinute = 0, targetSecond = 5,
                         showHours = false, showSeconds = true,
-                    )
+                    ),
                 )
             }
         }
@@ -531,7 +531,7 @@ class SceneSourceRendererTest {
                         id = id, name = "Clock", mode = "countdown",
                         targetSecond = 1, showHours = false, showSeconds = true,
                         expiredText = "Time's up!",
-                    )
+                    ),
                 )
             }
         }
@@ -554,7 +554,7 @@ class SceneSourceRendererTest {
                     SceneSource.ClockSource(
                         id = id, name = "Clock", mode = "countdown",
                         targetSecond = 1, showHours = false, showSeconds = true,
-                    )
+                    ),
                 )
             }
         }
@@ -575,7 +575,7 @@ class SceneSourceRendererTest {
                     SceneSource.ClockSource(
                         id = id, name = "Clock", mode = ClockModes.COUNT_UP,
                         showHours = false, showSeconds = true,
-                    )
+                    ),
                 )
             }
         }
@@ -598,7 +598,7 @@ class SceneSourceRendererTest {
                     SceneSource.ClockSource(
                         id = id, name = "Clock", mode = ClockModes.COUNT_UP,
                         showHours = false, showSeconds = true,
-                    )
+                    ),
                 )
             }
         }
@@ -619,7 +619,7 @@ class SceneSourceRendererTest {
                     SceneSource.ClockSource(
                         id = "clock-target-1", name = "Clock", mode = ClockModes.TARGET_TIME,
                         targetTimeHour = 0, targetTimeMinute = 0, targetTimeSecond = 0,
-                    )
+                    ),
                 )
             }
         }
@@ -643,7 +643,7 @@ class SceneSourceRendererTest {
                     SceneSource.ClockSource(
                         id = "clock-live-2", name = "Clock", mode = "clock",
                         showHours = false, showSeconds = false, timeFormat = "12h",
-                    )
+                    ),
                 )
             }
         }
@@ -665,7 +665,7 @@ class SceneSourceRendererTest {
                     SceneSource.ClockSource(
                         id = "clock-live-3", name = "Clock", mode = "clock",
                         showHours = true, showSeconds = false, timeFormat = "12h",
-                    )
+                    ),
                 )
             }
         }
@@ -687,7 +687,7 @@ class SceneSourceRendererTest {
                     SceneSource.ClockSource(
                         id = "clock-countdown-4", name = "Clock", mode = "countdown",
                         targetSecond = 1, showHours = false, bold = false,
-                    )
+                    ),
                 )
             }
         }
@@ -712,7 +712,7 @@ class SceneSourceRendererTest {
         setContent {
             MaterialTheme {
                 SceneSourceRenderer(
-                    SceneSource.QRCodeSource(id = "q2", name = "Q", content = "x".repeat(5000), errorCorrection = "H")
+                    SceneSource.QRCodeSource(id = "q2", name = "Q", content = "x".repeat(5000), errorCorrection = "H"),
                 )
             }
         }
@@ -727,7 +727,7 @@ class SceneSourceRendererTest {
                     SceneSource.QRCodeSource(
                         id = "q3", name = "Q", contentType = "wifi",
                         wifiSsid = "MyNetwork", wifiPassword = "secret", wifiEncryption = "WPA2", wifiHidden = true,
-                    )
+                    ),
                 )
             }
         }
@@ -745,7 +745,7 @@ class SceneSourceRendererTest {
                         SceneSource.QRCodeSource(
                             id = "q3b", name = "Q", contentType = "wifi",
                             wifiSsid = "Net", wifiEncryption = encryption, wifiHidden = false,
-                        )
+                        ),
                     )
                 }
             }
@@ -821,7 +821,7 @@ class SceneSourceRendererTest {
                         name = "B",
                         verseText = "In the beginning...",
                         referenceText = "Genesis 1:1",
-                    )
+                    ),
                 )
             }
         }
@@ -854,7 +854,7 @@ class SceneSourceRendererTest {
                             SceneSource.BibleSource(
                                 id = "b4", name = "B", verseText = "Verse",
                                 horizontalAlignment = h, verticalAlignment = v,
-                            )
+                            ),
                         )
                     }
                 }
@@ -871,7 +871,7 @@ class SceneSourceRendererTest {
                     SceneSource.BibleSource(
                         id = "b5", name = "B", verseText = "Verse", referenceText = "Ref",
                         bold = true, italic = true, referenceBold = true, referenceItalic = true,
-                    )
+                    ),
                 )
             }
         }
@@ -965,7 +965,7 @@ class SceneSourceRendererTest {
                             name = "Cam",
                             devicePath = "",
                             deviceName = "Logitech C920",
-                        )
+                        ),
                     )
                 }
             }
@@ -1007,7 +1007,7 @@ class SceneSourceRendererTest {
                     SceneSource.ClockSource(
                         id = "clock-italic", name = "Clock", mode = ClockModes.COUNTDOWN,
                         targetMinute = 2, showHours = false, italic = true,
-                    )
+                    ),
                 )
             }
         }
@@ -1022,7 +1022,7 @@ class SceneSourceRendererTest {
                     SceneSource.ClockSource(
                         id = "clock-curved", name = "Clock", mode = ClockModes.COUNTDOWN,
                         targetMinute = 2, showHours = false, curve = 40f,
-                    )
+                    ),
                 )
             }
         }
@@ -1038,7 +1038,7 @@ class SceneSourceRendererTest {
                     SceneSource.ClockSource(
                         id = "clock-zero", name = "Clock", mode = ClockModes.COUNTDOWN,
                         showHours = false, expiredText = "Time's up!",
-                    )
+                    ),
                 )
             }
         }
@@ -1055,7 +1055,7 @@ class SceneSourceRendererTest {
                     SceneSource.ClockSource(
                         id = "clock-target-late", name = "Clock", mode = ClockModes.TARGET_TIME,
                         targetTimeHour = 23, targetTimeMinute = 59, targetTimeSecond = 59,
-                    )
+                    ),
                 )
             }
         }
@@ -1075,7 +1075,7 @@ class SceneSourceRendererTest {
                 SceneSourceRenderer(
                     SceneSource.TextSource(
                         id = "t-curved-styled", name = "T", text = "Welcome", curve = -30f, bold = true, italic = true,
-                    )
+                    ),
                 )
             }
         }

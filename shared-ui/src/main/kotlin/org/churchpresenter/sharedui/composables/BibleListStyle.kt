@@ -159,7 +159,7 @@ fun DragHandle(
                 .background(
                     if (dragging) scheme.primary else scheme.onSurface.copy(alpha = GRIP_ALPHA),
                     AppTheme.shapes.badge,
-                )
+                ),
         )
     }
 }

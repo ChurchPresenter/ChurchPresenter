@@ -56,7 +56,7 @@ internal fun Route.scheduleRoutes(
                         call.respondText("""{"ok":true}""", ContentType.Application.Json)
                     } else {
                         call.respond(HttpStatusCode.Forbidden,
-                            """{"ok":false,"reason":"${pending.decision.let { "denied" }}"}""")
+                            """{"ok":false,"reason":"${pending.decision.let { "denied" }}"}""",)
                     }
                 }
 
@@ -86,7 +86,7 @@ internal fun Route.scheduleRoutes(
                     } catch (_: Exception) { null }
                     if (items.isNullOrEmpty()) {
                         call.respond(HttpStatusCode.BadRequest,
-                            """{"error":"invalid request body or no recognisable items"}""")
+                            """{"error":"invalid request body or no recognisable items"}""",)
                         return@post
                     }
                     val clientId = call.request.headers[Constants.HEADER_DEVICE_ID] ?: ""
@@ -97,7 +97,7 @@ internal fun Route.scheduleRoutes(
                         call.respondText("""{"ok":true,"added":${items.size}}""", ContentType.Application.Json)
                     } else {
                         call.respond(HttpStatusCode.Forbidden,
-                            """{"ok":false,"reason":"denied"}""")
+                            """{"ok":false,"reason":"denied"}""",)
                     }
                 }
 
@@ -121,7 +121,7 @@ internal fun Route.scheduleRoutes(
                         call.respondText("""{"ok":true}""", ContentType.Application.Json)
                     } else {
                         call.respond(HttpStatusCode.Forbidden,
-                            """{"ok":false,"reason":"denied"}""")
+                            """{"ok":false,"reason":"denied"}""",)
                     }
                 }
 
@@ -164,7 +164,7 @@ private fun Route.liveControlRoutes(server: CompanionServer, scope: CoroutineSco
                         // Titled where it is shown: a string resource needs the UI, and this
                         // runs on the server's IO scope.
                         title = RemoteLabel.EMPTY,
-                        clientId = clientId
+                        clientId = clientId,
                     )) }
                     call.respondText("""{"ok":true}""", ContentType.Application.Json)
                 }

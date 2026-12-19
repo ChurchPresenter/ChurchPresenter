@@ -45,18 +45,18 @@ fun LayoutInspector(state: EditorState) {
             NumberField(
                 Strings.editorBlockHeight, layout.blockHeightEm,
                 onCommit = { new -> update { it.copy(blockHeightEm = new) } },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
             CheckboxRow(
                 label = Strings.editorCenterSingleLine,
                 checked = layout.centerSingleLine,
-                onCheckedChange = { new -> update { it.copy(centerSingleLine = new) } }
+                onCheckedChange = { new -> update { it.copy(centerSingleLine = new) } },
             )
 
             Text(
                 Strings.editorSlots,
                 style = AppTheme.typography.captionStrong,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
             layout.slots.forEachIndexed { index, slot ->
                 SlotEditor(
@@ -75,7 +75,7 @@ fun LayoutInspector(state: EditorState) {
                             }
                         }
                     },
-                    onRemove = { update { it.copy(slots = it.slots.filterIndexed { i, _ -> i != index }) } }
+                    onRemove = { update { it.copy(slots = it.slots.filterIndexed { i, _ -> i != index }) } },
                 )
             }
             StandardButton(
@@ -105,13 +105,13 @@ private fun SlotEditor(
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             LottieTextField(
                 value = slot.id,
                 onValueChange = { onChange(slot.copy(id = it)) },
                 label = Strings.editorSlotId,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
             IconButton(
                 icon = rememberVectorPainter(Icons.Default.KeyboardArrowUp),
@@ -143,25 +143,25 @@ private fun SlotEditor(
             options = SlotKind.entries,
             selected = slot.kind,
             display = { EditorLabels.slotKind(it) },
-            onSelect = { onChange(slot.copy(kind = it)) }
+            onSelect = { onChange(slot.copy(kind = it)) },
         )
         if (slot.kind == SlotKind.FIXED) {
             NumberField(
                 Strings.editorWidthEm, slot.widthEm,
                 onCommit = { onChange(slot.copy(widthEm = it)) },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             NumberField(
                 Strings.editorGapBefore, slot.gapBeforeEm,
                 onCommit = { onChange(slot.copy(gapBeforeEm = it)) },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
             NumberField(
                 Strings.editorGapAfter, slot.gapAfterEm,
                 onCommit = { onChange(slot.copy(gapAfterEm = it)) },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
             )
         }
         for (rule in VisibilityRule.entries.filter { it != VisibilityRule.ALWAYS }) {
@@ -171,10 +171,10 @@ private fun SlotEditor(
                 onCheckedChange = { checked ->
                     onChange(
                         slot.copy(
-                            visibleWhen = if (checked) slot.visibleWhen + rule else slot.visibleWhen - rule
-                        )
+                            visibleWhen = if (checked) slot.visibleWhen + rule else slot.visibleWhen - rule,
+                        ),
                     )
-                }
+                },
             )
         }
     }

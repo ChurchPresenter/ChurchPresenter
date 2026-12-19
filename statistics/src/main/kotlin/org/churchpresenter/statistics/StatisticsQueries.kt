@@ -64,7 +64,7 @@ fun StatisticsManager.getActivityByPeriod(fromMs: Long, toMs: Long): List<Activi
                 ActivityPoint(
                     label = labelFmt.format(Date(wStart)),
                     songCount = songEvents.count { it.timestamp in wStart until wEnd },
-                    verseCount = verseEvents.count { it.timestamp in wStart until wEnd }
+                    verseCount = verseEvents.count { it.timestamp in wStart until wEnd },
                 )
             }
         }
@@ -83,7 +83,7 @@ fun StatisticsManager.getActivityByPeriod(fromMs: Long, toMs: Long): List<Activi
                 points.add(ActivityPoint(
                     label = cur.format(labelFmt),
                     songCount = songEvents.count { it.timestamp in mStart until mEnd },
-                    verseCount = verseEvents.count { it.timestamp in mStart until mEnd }
+                    verseCount = verseEvents.count { it.timestamp in mStart until mEnd },
                 ))
                 cur = cur.plusMonths(1)
             }
@@ -100,7 +100,7 @@ fun StatisticsManager.getActivityByPeriod(fromMs: Long, toMs: Long): List<Activi
                 ActivityPoint(
                     label = "$year",
                     songCount = songEvents.count { it.timestamp in yStart until yEnd },
-                    verseCount = verseEvents.count { it.timestamp in yStart until yEnd }
+                    verseCount = verseEvents.count { it.timestamp in yStart until yEnd },
                 )
             }
         }
@@ -155,7 +155,7 @@ fun StatisticsManager.exportCcliCsv(file: File, fromMs: Long, toMs: Long): Boole
         sb.appendLine(
             "${esc(song.title)},${esc(song.author)},${esc(song.songbook)},${song.songNumber}," +
                 "${esc(song.ccliNumber)},${song.count}," +
-                "${dateFmt.format(Date(song.firstUsed))},${dateFmt.format(Date(song.lastUsed))}"
+                "${dateFmt.format(Date(song.firstUsed))},${dateFmt.format(Date(song.lastUsed))}",
         )
     }
     file.writeText(sb.toString())
@@ -183,7 +183,7 @@ fun StatisticsManager.exportFilteredXls(file: File, fromMs: Long, toMs: Long): B
         row.writeCells(
             (rank + 1).toDouble(), song.title, song.author, song.songbook,
             song.songNumber.toDouble(), song.ccliNumber, song.count.toDouble(),
-            dateFmt.format(Date(song.firstUsed)), dateFmt.format(Date(song.lastUsed))
+            dateFmt.format(Date(song.firstUsed)), dateFmt.format(Date(song.lastUsed)),
         )
     }
     for (column in 0..8) songsSheet.autoSizeColumn(column)
@@ -200,7 +200,7 @@ fun StatisticsManager.exportFilteredXls(file: File, fromMs: Long, toMs: Long): B
         row.writeCells(
             (rank + 1).toDouble(), verse.bibleName, verse.bookName, verse.chapter.toDouble(),
             verse.verseNumber.toDouble(), verse.count.toDouble(),
-            dateFmt.format(Date(verse.firstUsed)), dateFmt.format(Date(verse.lastUsed))
+            dateFmt.format(Date(verse.firstUsed)), dateFmt.format(Date(verse.lastUsed)),
         )
     }
     for (column in 0..7) versesSheet.autoSizeColumn(column)
@@ -216,7 +216,7 @@ fun StatisticsManager.exportFilteredXls(file: File, fromMs: Long, toMs: Long): B
         val row = actSheet.createRow(rowIndex++)
         row.writeCells(
             pt.label, pt.songCount.toDouble(), pt.verseCount.toDouble(),
-            (pt.songCount + pt.verseCount).toDouble()
+            (pt.songCount + pt.verseCount).toDouble(),
         )
     }
     for (column in 0..3) actSheet.autoSizeColumn(column)

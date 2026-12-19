@@ -109,7 +109,7 @@ class PicturesTabScreenshotTest {
         assertTrue(
             vm.thumbnailFailures.isEmpty(),
             "every fixture is a gradient this test just wrote, so none of them should fail to " +
-                "decode: ${vm.thumbnailFailures}"
+                "decode: ${vm.thumbnailFailures}",
         )
         waitForIdle()
     }
@@ -219,7 +219,7 @@ class PicturesTabScreenshotTest {
                     autoScrollInterval = 12f,
                     transitionDuration = 1200f,
                     animationType = Constants.ANIMATION_SLIDE_LEFT,
-                )
+                ),
             )
         },
     )

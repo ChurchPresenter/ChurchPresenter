@@ -108,7 +108,7 @@ fun CueToast(event: FiredCue, onDismiss: () -> Unit, modifier: Modifier = Modifi
                                 Res.string.calendar_cue_skipped_title
                             } else {
                                 Res.string.calendar_cue_fired_title
-                            }
+                            },
                         ).uppercase(),
                         style = overlineStyle().copy(fontSize = AppTheme.typography.micro.fontSize),
                         color = tone,

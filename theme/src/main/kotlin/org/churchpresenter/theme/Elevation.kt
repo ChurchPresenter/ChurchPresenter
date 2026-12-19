@@ -193,8 +193,8 @@ fun Modifier.sunken(
                 listOf(lerp(fill, Color.Black, FILL_WELL_SHADE), fill)
             } else {
                 listOf(palette.wellTop, palette.wellBottom)
-            }
-        )
+            },
+        ),
     )
     .drawBehind {
         val depth = INNER_SHADOW_DEPTH.toPx()
@@ -290,7 +290,7 @@ fun Modifier.raised(
             }
         }
         .then(
-            if (palette.keyEdge.alpha > 0f) Modifier.border(HAIRLINE, palette.keyEdge, shape) else Modifier
+            if (palette.keyEdge.alpha > 0f) Modifier.border(HAIRLINE, palette.keyEdge, shape) else Modifier,
         )
         .then(if (ring.isSpecified) Modifier.border(RING_WIDTH, ring, shape) else Modifier)
 }
@@ -351,7 +351,7 @@ fun Modifier.hoverTint(shape: Shape): Modifier = composed {
                 Modifier.drawBehind { drawOutline(shape.createOutline(size, layoutDirection, this), tint) }
             } else {
                 Modifier
-            }
+            },
         )
 }
 

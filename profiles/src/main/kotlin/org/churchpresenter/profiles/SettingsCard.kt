@@ -47,7 +47,7 @@ fun SettingsCard(
             .fillMaxWidth()
             .clip(SettingsCardShape)
             .background(AppTheme.colors.surfaceContainer)
-            .border(1.dp, AppTheme.colors.outlineVariant, SettingsCardShape)
+            .border(1.dp, AppTheme.colors.outlineVariant, SettingsCardShape),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 11.dp),

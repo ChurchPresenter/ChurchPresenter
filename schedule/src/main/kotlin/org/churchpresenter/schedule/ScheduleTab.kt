@@ -185,7 +185,7 @@ fun ScheduleTab(
             hiddenButtons = hiddenToolbarButtons,
             onToggleButton = onToggleToolbarButton,
             toolbarIconSize = toolbarIconSize,
-            onToolbarIconSizeChange = onToolbarIconSizeChange
+            onToolbarIconSizeChange = onToolbarIconSizeChange,
         )
 
         ScheduleRowList(
@@ -266,7 +266,7 @@ private fun ScheduleTabFooter(
         modifier = Modifier.fillMaxWidth()
             .padding(10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         ScheduleAddFilesButton(
             onClick = {
@@ -275,7 +275,7 @@ private fun ScheduleTabFooter(
                         path = null,
                         title = getString(Res.string.schedule_add_files_title),
                         filters = emptyList(),
-                        selectDirectory = false
+                        selectDirectory = false,
                     )
                     if (picked != null) {
                         // Picked by hand or dragged in, an unusable file gets the same answer.
@@ -337,7 +337,7 @@ private fun ScheduleAutoRestorePrompt(viewModel: ScheduleViewModel) {
                 hierarchy = ButtonHierarchy.Tertiary,
                 intent = ButtonIntent.Neutral,
             )
-        }
+        },
     )
 }
 

@@ -202,7 +202,7 @@ class ResolveMessageTest {
     @Test
     fun `the request's own text and duration win over the saved message's`() {
         val message = resolveMessage(MessageRequest(text = "Child {number}", template = "Nursery", durationSeconds = 5,
-            tokens = mapOf("number" to "3")), saved)
+            tokens = mapOf("number" to "3"),), saved)
         assertEquals(RemoteMessage("Child 3", "Nursery", 5), message)
     }
 

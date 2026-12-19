@@ -163,7 +163,7 @@ class LowerThirdFolderTest {
             assertFalse(File(folder, "Welcome.json").exists())
             assertTrue(File(folder, "Notices.json").exists(), "the other preset is left alone")
             assertTrue(onAllNodesWithText(LowerThirdLabel.SELECT_PRESET).fetchSemanticsNodes().isNotEmpty(),
-                "the open preset was the one removed, so nothing is open now")
+                "the open preset was the one removed, so nothing is open now",)
         }
     }
 

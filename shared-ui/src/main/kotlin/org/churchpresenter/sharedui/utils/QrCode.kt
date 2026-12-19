@@ -22,7 +22,7 @@ fun generateQRCodeBitmap(
     return try {
         val hints = mapOf(
             EncodeHintType.ERROR_CORRECTION to ErrorCorrectionLevel.M,
-            EncodeHintType.MARGIN to 1
+            EncodeHintType.MARGIN to 1,
         )
         val bitMatrix = QRCodeWriter().encode(content, BarcodeFormat.QR_CODE, size, size, hints)
         val image = BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB)

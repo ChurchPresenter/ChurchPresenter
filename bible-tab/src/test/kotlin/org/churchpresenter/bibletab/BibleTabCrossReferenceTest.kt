@@ -97,7 +97,7 @@ class BibleTabCrossReferenceTest {
     private fun ComposeUiTest.crossRefRow(reference: String) = onNode(
         SemanticsMatcher("cross-reference row for $reference") { node ->
             node.config.getOrNull(SemanticsProperties.Text)?.joinToString("") { it.text } == reference
-        }
+        },
     )
 
     private fun ComposeUiTest.showsCrossRef(reference: String, verseFragment: String): Boolean =

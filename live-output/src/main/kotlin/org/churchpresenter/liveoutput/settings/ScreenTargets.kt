@@ -78,7 +78,7 @@ fun withPrimaryTarget(
             targetBoundsX = option.boundsX,
             targetBoundsY = option.boundsY,
             targetBoundsW = option.boundsW,
-            targetBoundsH = option.boundsH
+            targetBoundsH = option.boundsH,
         ),
     )
     if (option.targetDisplay < 0) return newProj
@@ -112,7 +112,7 @@ internal fun withKeyTarget(
             keyTargetBoundsX = option.boundsX,
             keyTargetBoundsY = option.boundsY,
             keyTargetBoundsW = option.boundsW,
-            keyTargetBoundsH = option.boundsH
+            keyTargetBoundsH = option.boundsH,
         ),
     )
     if (option.targetDisplay < 0) return newProj
@@ -156,7 +156,7 @@ private fun ScreenAssignment.withoutPrimary(): ScreenAssignment = copy(
     targetBoundsX = Int.MIN_VALUE,
     targetBoundsY = Int.MIN_VALUE,
     targetBoundsW = 0,
-    targetBoundsH = 0
+    targetBoundsH = 0,
 )
 
 private fun ScreenAssignment.withoutKey(): ScreenAssignment = copy(
@@ -165,5 +165,5 @@ private fun ScreenAssignment.withoutKey(): ScreenAssignment = copy(
     keyTargetBoundsX = Int.MIN_VALUE,
     keyTargetBoundsY = Int.MIN_VALUE,
     keyTargetBoundsW = 0,
-    keyTargetBoundsH = 0
+    keyTargetBoundsH = 0,
 )

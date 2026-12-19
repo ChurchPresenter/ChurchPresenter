@@ -520,7 +520,7 @@ private fun StorageStatusDot(status: DirStatus) {
         Box(
             modifier = Modifier
                 .size(7.dp)
-                .background(AppTheme.colors.outline, CircleShape)
+                .background(AppTheme.colors.outline, CircleShape),
         )
         return
     }
@@ -544,7 +544,7 @@ private fun StorageStatusDot(status: DirStatus) {
                         DirStatus.NOT_FOUND, DirStatus.INVALID -> AppTheme.colors.error
                     },
                     shape = CircleShape,
-                )
+                ),
         )
     }
 }

@@ -175,7 +175,7 @@ class BibleEditorStateEdgeTest {
     @Test
     fun `the history for one verse leaves the others out`() {
         fixture.saveHistory(EditorFixture.savedFixes() + EditEntry(3, 0, "rst.spb", MATTHEW, 16, 2,
-            after = VerseChange(text = "x")))
+            after = VerseChange(text = "x"),))
         val state = started()
         state.goToChapter(17)
         state.historyVerse = 9

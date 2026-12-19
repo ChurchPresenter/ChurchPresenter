@@ -508,7 +508,7 @@ class CefManagerTest {
             "policy",
             JcefInstall.policyBlock(
                 "C:\\ProgramData\\ChurchPresenter\\jcef\\jcef.dll: " +
-                    "An Application Control policy has blocked this file"
+                    "An Application Control policy has blocked this file",
             ),
         )
 

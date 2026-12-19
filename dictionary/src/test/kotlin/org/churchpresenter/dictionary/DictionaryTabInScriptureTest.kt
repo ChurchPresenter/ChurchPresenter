@@ -204,8 +204,8 @@ class DictionaryTabInScriptureTest {
                             InterlinearWord(text = "ἀγάπη", strongsNumber = agape.number),
                             InterlinearWord(text = "λόγος", strongsNumber = NEIGHBOUR_NUMBER),
                         ),
-                    )
-                )
+                    ),
+                ),
             ),
             getBookName = { "John" },
         ) { _, reports ->

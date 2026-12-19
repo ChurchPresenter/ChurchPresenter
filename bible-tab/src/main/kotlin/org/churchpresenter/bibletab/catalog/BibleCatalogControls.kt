@@ -61,7 +61,7 @@ internal fun IconBadge(
         modifier = modifier.size(size),
         shape = AppTheme.shapes.m,
         color = container,
-        contentColor = content
+        contentColor = content,
     ) {
         Box(contentAlignment = Alignment.Center) {
             Icon(icon, contentDescription = null, modifier = Modifier.size(size / 2))
@@ -79,34 +79,34 @@ internal fun Header(installedCount: Int) {
                 text = stringResource(Res.string.bible_catalog_title),
                 style = AppTheme.typography.headline,
                 fontWeight = FontWeight.Bold,
-                color = AppTheme.colors.onSurface
+                color = AppTheme.colors.onSurface,
             )
             Text(
                 text = stringResource(Res.string.bible_catalog_subtitle),
                 style = AppTheme.typography.body,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
         Spacer(Modifier.width(12.dp))
         Panel(
             shape = AppTheme.shapes.m,
             color = AppTheme.colors.inverseSurface,
-            contentColor = AppTheme.colors.inverseOnSurface
+            contentColor = AppTheme.colors.inverseOnSurface,
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
             ) {
                 Box(
                     modifier = Modifier
                         .size(6.dp)
-                        .background(AppTheme.colors.inverseOnSurface, CircleShape)
+                        .background(AppTheme.colors.inverseOnSurface, CircleShape),
                 )
                 Spacer(Modifier.width(6.dp))
                 Text(
                     text = stringResource(Res.string.bible_catalog_installed_count, installedCount),
                     style = AppTheme.typography.captionStrong,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
                 )
             }
         }
@@ -168,7 +168,7 @@ internal fun LanguageDropdown(
         leadingIcon = rememberVectorPainter(Icons.Default.Language),
         menuWidth = 340.dp,
         onClear = { onLanguageChange(null) }.takeIf { selectedLanguage != null },
-        modifier = Modifier.width(220.dp)
+        modifier = Modifier.width(220.dp),
     )
 }
 
@@ -197,7 +197,7 @@ internal fun Messages(viewModel: BibleCatalogViewModel, onRetryInstall: () -> Un
         Text(
             text = stringResource(Res.string.bible_catalog_stale_notice),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
+            color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
         )
         Spacer(Modifier.height(8.dp))
     }
@@ -205,7 +205,7 @@ internal fun Messages(viewModel: BibleCatalogViewModel, onRetryInstall: () -> Un
         Text(
             text = stringResource(catalogErrorStringRes(error)),
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.error
+            color = AppTheme.colors.error,
         )
         Spacer(Modifier.height(8.dp))
     }
@@ -214,7 +214,7 @@ internal fun Messages(viewModel: BibleCatalogViewModel, onRetryInstall: () -> Un
             Text(
                 text = stringResource(installErrorStringRes(error)),
                 style = AppTheme.typography.caption,
-                color = AppTheme.colors.error
+                color = AppTheme.colors.error,
             )
 
             if (error == BibleDownloadError.DOWNLOAD_STALLED) {

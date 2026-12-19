@@ -16,7 +16,7 @@ import org.churchpresenter.theme.AppTheme
 internal fun TunnelBusyRow(text: String) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         ProgressSpinner(size = ProgressSpinnerSize.Small)
         Text(text, style = AppTheme.typography.caption)

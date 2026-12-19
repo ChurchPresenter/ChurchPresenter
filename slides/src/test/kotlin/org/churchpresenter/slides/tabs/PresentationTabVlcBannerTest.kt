@@ -97,14 +97,14 @@ class PresentationTabVlcBannerTest {
                         shapeIndex = 0,
                         contentRectPt = RectPt(0.0, 0.0, 100.0, 100.0),
                         mediaFile = null,
-                    )
+                    ),
                 )
                 } else {
                     emptyList()
                 },
                 timeline = null,
                 fidelity = Fidelity.NATIVE,
-            )
+            ),
         ),
     )
 

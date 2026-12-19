@@ -121,7 +121,7 @@ private fun DictionaryPresenterContent(
         modifier = modifier
             .fillMaxSize()
             .graphicsLayer { alpha = transitionAlpha },
-        contentAlignment = Alignment.BottomCenter
+        contentAlignment = Alignment.BottomCenter,
     ) {
         if (entry != null) {
             val isSmall = maxHeight < 500.dp
@@ -257,7 +257,7 @@ private fun DictionaryPresenterContent(
                     .padding(horizontal = innerPaddingH, vertical = innerPaddingV)
                     .verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(itemSpacing)
+                verticalArrangement = Arrangement.spacedBy(itemSpacing),
             ) {
                 // Strong's number badge (part of Reference section)
                 if (referenceInCard) NumberPart(1f)

@@ -102,7 +102,7 @@ fun SongBackgroundButton(
                         AppTheme.colors.primary.copy(alpha = CHIP_FILL_ALPHA)
                     } else {
                         AppTheme.colors.surfaceContainerHigh
-                    }
+                    },
                 )
                 .border(1.dp, tint, AppTheme.shapes.control)
                 .chipClick { onExpandedChange(!expanded) }
@@ -133,7 +133,7 @@ fun SongBackgroundButton(
             ) {
                 val panelHeight = songBackgroundPanelHeight(
                     SONG_BACKGROUND_PANEL_HEIGHT + SONG_BACKGROUND_FOOTER_HEIGHT +
-                        if (scopes.size > 1) SONG_BACKGROUND_SCOPE_ROW_HEIGHT else 0.dp
+                        if (scopes.size > 1) SONG_BACKGROUND_SCOPE_ROW_HEIGHT else 0.dp,
                 )
                 // What the panel was opened on, so Cancel can put it back.
                 //
@@ -228,7 +228,7 @@ private fun BackgroundChipSwatch(background: SongBackground) {
                         strokeWidth = 1.1.dp.toPx(),
                         cap = StrokeCap.Round,
                     )
-                }
+                },
             )
         }
     }

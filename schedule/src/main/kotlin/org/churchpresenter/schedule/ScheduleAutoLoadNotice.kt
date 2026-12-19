@@ -159,7 +159,7 @@ private fun NoticeRow(icon: Painter, text: String, action: String, onAction: () 
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Icon(painter = icon, contentDescription = null, tint = scheme.primary, modifier = Modifier.size(14.dp))
         Text(
@@ -168,7 +168,7 @@ private fun NoticeRow(icon: Painter, text: String, action: String, onAction: () 
             color = scheme.onSurfaceVariant,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         StandardButton(
             text = action,

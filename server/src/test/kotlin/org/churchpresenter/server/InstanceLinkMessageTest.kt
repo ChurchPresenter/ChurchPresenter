@@ -282,7 +282,7 @@ class InstanceLinkMessageTest {
 
         // The message ktor actually produces, from a report in the field.
         val redacted = ConnectFailures.redactedConnectFailure(
-            "Connect timeout has expired [url=ws://192.168.1.100:8765/ws, connect_timeout=5000 ms]"
+            "Connect timeout has expired [url=ws://192.168.1.100:8765/ws, connect_timeout=5000 ms]",
         )
 
         assertEquals(
@@ -434,8 +434,8 @@ class InstanceLinkMessageTest {
         assertEquals(
             "timeout",
             ConnectFailures.classifyConnectFailure(
-                ConnectTimeoutException("Connect timeout has expired [url=ws://host:8763/ws]")
-            )
+                ConnectTimeoutException("Connect timeout has expired [url=ws://host:8763/ws]"),
+            ),
         )
     }
 

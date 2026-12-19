@@ -103,7 +103,7 @@ internal fun PresentationTabScope.PresentationControlsBar(viewModel: Presentatio
             .padding(horizontal = 16.dp, vertical = 5.dp),
         itemVerticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         PresentationTransport(viewModel)
         PresentationSlideCounter(viewModel)
@@ -129,7 +129,7 @@ internal fun PresentationTabScope.PresentationControlsBar(viewModel: Presentatio
                 style = hintStyle,
                 softWrap = false,
                 maxLines = 1,
-                constraints = Constraints(maxWidth = hintSlotWidthPx)
+                constraints = Constraints(maxWidth = hintSlotWidthPx),
             ).didOverflowWidth
         }
         LaunchedEffect(fitsInline, hintSlotWidthPx) {
@@ -148,7 +148,7 @@ internal fun PresentationTabScope.PresentationControlsBar(viewModel: Presentatio
             color = hintColor,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 6.dp)
+            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 6.dp),
         )
     }
 }

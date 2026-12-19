@@ -18,7 +18,7 @@ class SlideFontRegistryTest {
     fun `bundled font registers and resolves by family`() {
         val stream = assertNotNull(
             javaClass.getResourceAsStream("/fonts/OpenSans-Regular.ttf"),
-            "test font resource missing"
+            "test font resource missing",
         )
         val family = assertNotNull(SlideFontRegistry.registerFontStream(stream))
         assertEquals("Open Sans", family)
@@ -34,7 +34,7 @@ class SlideFontRegistryTest {
         val resolved = SlideFontRegistry.resolveFamily("Definitely Not A Font 123")
         assertTrue(
             SlideFontRegistry.isFamilyAvailable(resolved) || resolved == Font.SANS_SERIF,
-            "resolveFamily must return a renderable family, got $resolved"
+            "resolveFamily must return a renderable family, got $resolved",
         )
     }
 
@@ -68,7 +68,7 @@ class SlideFontRegistryTest {
             val family = SlideFontRegistry.resolveFamily(postScript)
             assertTrue(
                 SlideFontRegistry.isFamilyAvailable(family) || family == Font.SANS_SERIF,
-                "$postScript must resolve to a renderable family, got $family"
+                "$postScript must resolve to a renderable family, got $family",
             )
             assertFalse(family.contains('-'), "$postScript kept its style suffix: $family")
         }

@@ -107,7 +107,7 @@ fun TextStyleButtons(
     Row(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         TextStyleToggleButton(
             label = stringResource(Res.string.text_style_bold),
@@ -115,7 +115,7 @@ fun TextStyleButtons(
             isActive = bold,
             fontWeight = FontWeight.Bold,
             buttonSize = buttonSize,
-            onClick = { onBoldChange(!bold) }
+            onClick = { onBoldChange(!bold) },
         )
         TextStyleToggleButton(
             label = stringResource(Res.string.text_style_italic),
@@ -123,7 +123,7 @@ fun TextStyleButtons(
             isActive = italic,
             fontStyle = FontStyle.Italic,
             buttonSize = buttonSize,
-            onClick = { onItalicChange(!italic) }
+            onClick = { onItalicChange(!italic) },
         )
         if (showUnderline) {
             TextStyleToggleButton(
@@ -132,7 +132,7 @@ fun TextStyleButtons(
                 isActive = underline,
                 textDecoration = TextDecoration.Underline,
                 buttonSize = buttonSize,
-                onClick = { onUnderlineChange(!underline) }
+                onClick = { onUnderlineChange(!underline) },
             )
         }
         if (onStrikethroughChange != null) {
@@ -142,7 +142,7 @@ fun TextStyleButtons(
                 isActive = strikethrough,
                 textDecoration = TextDecoration.LineThrough,
                 buttonSize = buttonSize,
-                onClick = { onStrikethroughChange(!strikethrough) }
+                onClick = { onStrikethroughChange(!strikethrough) },
             )
         }
         if (showShadow) {
@@ -151,7 +151,7 @@ fun TextStyleButtons(
                 tooltip = stringResource(Res.string.tooltip_shadow),
                 isActive = shadow,
                 buttonSize = buttonSize,
-                onClick = { onShadowChange(!shadow) }
+                onClick = { onShadowChange(!shadow) },
             )
         }
         if (outline != null && onOutlineChange != null) {
@@ -317,8 +317,8 @@ private fun StyleSegment(
         tooltip = { BackdropTooltip(tooltip) },
         tooltipPlacement = TooltipPlacement.ComponentRect(
             anchor = Alignment.BottomCenter,
-            offset = DpOffset(0.dp, 4.dp)
-        )
+            offset = DpOffset(0.dp, 4.dp),
+        ),
     ) {
         Box(
             modifier = modifier

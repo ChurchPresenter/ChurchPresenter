@@ -65,7 +65,7 @@ internal fun Pill(text: String, color: Color, dot: Boolean = false, round: Boole
     ) {
         if (dot) Box(Modifier.size(7.dp).background(color, CircleShape))
         Text(text, color = color, fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold,
-            maxLines = 1)
+            maxLines = 1,)
     }
 }
 

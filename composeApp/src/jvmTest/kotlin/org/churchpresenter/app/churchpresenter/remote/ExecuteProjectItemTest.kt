@@ -153,7 +153,7 @@ class ExecuteProjectItemTest {
         val other = scheduledSong.copy(id = "row-3", songbook = "Choruses")
         val unnumbered = ScheduleItem.SongItem(id = "row-4", songNumber = 0, title = "Ô Dieu", songbook = "")
         val rows = listOf(ScheduleItem.LabelItem(id = "l", text = "Welcome", textColor = "", backgroundColor = ""),
-            numbered, other, unnumbered)
+            numbered, other, unnumbered,)
 
         assertEquals(other, scheduledSongFor(ScheduleSongDto("row-3", 0, "", ""), rows))
         assertEquals(other, scheduledSongFor(ScheduleSongDto("", 42, "Amazing Grace", "Choruses"), rows))
@@ -172,7 +172,7 @@ class ExecuteProjectItemTest {
                 title = "Amazing Grace",
                 songbook = "Hymnal",
                 songId = "Hymnal::42",
-            )
+            ),
         )
 
         assertEquals(listOf("song:42:Amazing Grace:Hymnal:Hymnal::42"), recorder.added)
@@ -189,7 +189,7 @@ class ExecuteProjectItemTest {
             ScheduleItem.BibleVerseItem(
                 id = "1", bookName = "John", chapter = 3, verseNumber = 16,
                 verseText = "For God so loved the world.", verseRange = "16-18", bookId = 43,
-            )
+            ),
         )
 
         assertEquals(listOf("bible:John:3:16:For God so loved the world.:16-18:43"), recorder.added)
@@ -203,7 +203,7 @@ class ExecuteProjectItemTest {
             ScheduleItem.BibleVerseItem(
                 id = "1", bookName = "John", chapter = 3, verseNumber = 16,
                 verseText = "For God so loved the world.", verseRange = "16-18",
-            )
+            ),
         )
 
         val verse = presenter.selectedVerses.value.firstOrNull()
@@ -217,7 +217,7 @@ class ExecuteProjectItemTest {
     @Test
     fun `a website is added and put on the website renderer`() {
         val (recorder, presenter) = project(
-            ScheduleItem.WebsiteItem(id = "1", url = "https://example.org", title = "Notices")
+            ScheduleItem.WebsiteItem(id = "1", url = "https://example.org", title = "Notices"),
         )
 
         assertEquals(listOf("website:https://example.org:Notices"), recorder.added)
@@ -227,7 +227,7 @@ class ExecuteProjectItemTest {
     @Test
     fun `a picture folder is added with its count`() {
         val (recorder, _) = project(
-            ScheduleItem.PictureItem(id = "1", folderPath = "/photos/advent", folderName = "Advent", imageCount = 12)
+            ScheduleItem.PictureItem(id = "1", folderPath = "/photos/advent", folderName = "Advent", imageCount = 12),
         )
 
         assertEquals(listOf("picture:/photos/advent:Advent:12"), recorder.added)
@@ -239,7 +239,7 @@ class ExecuteProjectItemTest {
             ScheduleItem.PresentationItem(
                 id = "1", filePath = "/decks/sermon.pptx", fileName = "sermon.pptx",
                 slideCount = 24, fileType = "pptx",
-            )
+            ),
         )
 
         assertEquals(listOf("presentation:/decks/sermon.pptx:sermon.pptx:24:pptx"), recorder.added)
@@ -253,7 +253,7 @@ class ExecuteProjectItemTest {
                 mediaUrl = "https://example.org/clip.mp4",
                 mediaTitle = "Clip",
                 mediaType = "video",
-            )
+            ),
         )
 
         assertEquals(listOf("media:https://example.org/clip.mp4:Clip:video"), recorder.added)
@@ -326,7 +326,7 @@ class ExecuteProjectItemTest {
         val (recorder, presenter) = project(
             ScheduleItem.DictionaryItem(
                 id = "d", number = "G5485", word = "χάρις", transliteration = "charis", definition = "grace",
-            )
+            ),
         )
 
         assertTrue(
@@ -345,7 +345,7 @@ class ExecuteProjectItemTest {
     @Test
     fun `a plain announcement puts its text on screen without joining the schedule`() {
         val (recorder, presenter) = project(
-            ScheduleItem.AnnouncementItem(id = "a", text = "Service starts at 10")
+            ScheduleItem.AnnouncementItem(id = "a", text = "Service starts at 10"),
         )
 
         assertTrue(recorder.added.isEmpty(), "got ${recorder.added}")

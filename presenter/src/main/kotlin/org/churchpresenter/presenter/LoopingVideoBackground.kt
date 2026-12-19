@@ -62,7 +62,7 @@ fun LoopingVideoBackground(
             bitmap = it,
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            modifier = modifier
+            modifier = modifier,
         )
     }
 }

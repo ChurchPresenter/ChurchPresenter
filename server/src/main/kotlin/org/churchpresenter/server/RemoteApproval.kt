@@ -41,9 +41,9 @@ fun remoteApproval(
 ): RemoteApproval = when (access) {
     RemoteAccess.AUTO_REJECT -> RemoteApproval.Reject
     RemoteAccess.AUTO_APPROVE -> RemoteApproval.Approve(
-        RemoteActivityNotification(type, title, detail, clientId, clientLabel)
+        RemoteActivityNotification(type, title, detail, clientId, clientLabel),
     )
     RemoteAccess.PROMPT -> RemoteApproval.Ask(
-        RemoteEvent(type, title, detail, clientId, clientLabel)
+        RemoteEvent(type, title, detail, clientId, clientLabel),
     )
 }

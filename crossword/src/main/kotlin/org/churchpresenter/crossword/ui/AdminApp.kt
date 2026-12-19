@@ -103,7 +103,7 @@ private fun LevelHeader(state: AdminState) {
     val index = state.levels.indexOf(state.currentLevel)
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Tip("Go to previous level") {
             IconButton(
@@ -122,7 +122,7 @@ private fun LevelHeader(state: AdminState) {
                 "Level ${state.currentLevel}  (${index + 1} / ${state.levels.size})"
             },
             style = AppTheme.typography.title,
-            modifier = Modifier.padding(horizontal = 8.dp)
+            modifier = Modifier.padding(horizontal = 8.dp),
         )
 
         Tip("Go to next level") {
@@ -169,7 +169,7 @@ private fun UnexportedWarnings(state: AdminState) {
         Text(
             text = "⚠ Level ${templates.joinToString(", ")}: clues not yet entered",
             color = AppTheme.colors.tertiary,
-            style = AppTheme.typography.captionStrong
+            style = AppTheme.typography.captionStrong,
         )
     }
     if (unexported.isNotEmpty()) {
@@ -177,7 +177,7 @@ private fun UnexportedWarnings(state: AdminState) {
         Text(
             text = "⚠ Level ${unexported.joinToString(", ")} not exported",
             color = AppTheme.colors.error,
-            style = AppTheme.typography.captionStrong
+            style = AppTheme.typography.captionStrong,
         )
     }
 }
@@ -221,7 +221,7 @@ private fun BoxScope.ClueGutter(state: AdminState, editorStyle: TextStyle) {
                         text = if (placed) "●" else "⚠",
                         fontSize = AppTheme.typography.micro.fontSize,
                         color = if (placed) AppTheme.colors.success else AppTheme.colors.warning,
-                        modifier = Modifier.align(Alignment.Center)
+                        modifier = Modifier.align(Alignment.Center),
                     )
                 }
             }
@@ -234,7 +234,7 @@ private fun ActionBar(state: AdminState) {
     val scope = rememberCoroutineScope()
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Tip("Import a .txt plaintext puzzle file from disk into this level") {
             StandardButton(
@@ -276,7 +276,7 @@ private fun ActionBar(state: AdminState) {
         Tip(
             "Build the crossword grid and renumber clues in reading order " +
                 "(top→bottom, left→right). Also converts simplified formats to " +
-                "standard layout."
+                "standard layout.",
         ) {
             StandardButton(
                 text = Strings.fixReorder,
@@ -321,7 +321,7 @@ private fun ActionBar(state: AdminState) {
                 } else {
                     AppTheme.colors.primary
                 },
-                style = AppTheme.typography.caption
+                style = AppTheme.typography.caption,
             )
         }
     }

@@ -218,7 +218,7 @@ private fun DayCell(
                         .background(background)
                         .border(1.dp, border, CalendarMetrics.dayCellRadius)
                         .clickable(onClick = onClick)
-                }
+                },
             ),
         contentAlignment = Alignment.Center,
     ) {
@@ -244,7 +244,7 @@ private fun DayCell(
                         Modifier
                             .size(CalendarMetrics.dayDot)
                             .clip(CircleShape)
-                            .background(kindColor(ServiceKind.from(service.kind)))
+                            .background(kindColor(ServiceKind.from(service.kind))),
                     )
                 }
             }
@@ -258,7 +258,7 @@ private fun DayCell(
                     .padding(bottom = CELL_GAP)
                     .size(width = CalendarMetrics.todayBarWidth, height = CalendarMetrics.todayBarHeight)
                     .clip(AppTheme.shapes.hairline)
-                    .background(if (isSelected) scheme.onPrimaryContainer else scheme.primary)
+                    .background(if (isSelected) scheme.onPrimaryContainer else scheme.primary),
             )
         }
     }

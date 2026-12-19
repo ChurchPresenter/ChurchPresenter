@@ -91,7 +91,7 @@ class BibleCatalogNamingTest {
         // them is worse than one with a slightly ugly name.
         assertEquals(
             "ENG_ACV_4",
-            BibleCatalogNaming.deduplicate("ENG_ACV", setOf("ENG_ACV", "ENG_ACV_2", "ENG_ACV_3"))
+            BibleCatalogNaming.deduplicate("ENG_ACV", setOf("ENG_ACV", "ENG_ACV_2", "ENG_ACV_3")),
         )
     }
 }

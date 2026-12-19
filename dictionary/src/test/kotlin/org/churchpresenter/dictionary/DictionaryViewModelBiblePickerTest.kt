@@ -261,7 +261,7 @@ class DictionaryViewModelBiblePickerTest {
         val first = writeBible("first.spb", "First Bible")
         val second = writeBible(
             "second.spb",
-            "Second Bible"
+            "Second Bible",
         )
         val d = vm()
         d.setDictBible(first.absolutePath)

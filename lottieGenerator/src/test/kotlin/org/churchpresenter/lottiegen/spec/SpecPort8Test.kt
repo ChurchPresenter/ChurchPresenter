@@ -88,8 +88,8 @@ class SpecPort8Test {
                             logoW = if (logo) 120 else 0,
                             logoH = if (logo) 80 else 0,
                             bgEnabled = bg,
-                            borderThickness = 4f
-                        )
+                            borderThickness = 4f,
+                        ),
                     )
                 }
             }
@@ -114,7 +114,7 @@ class SpecPort8Test {
 
             assertEquals(
                 expectedLayers.map { it.name() }, actualLayers.map { it.name() },
-                "layer names/order [$label]"
+                "layer names/order [$label]",
             )
 
             // Hiding a line shrinks the compiled bar height, which shifts every layer's

@@ -176,7 +176,7 @@ private fun IconChoiceTrack(
                                     .clip(segmentShape)
                                     .background(tint.copy(alpha = SEGMENT_HOVER_ALPHA))
                                 else -> Modifier.clip(segmentShape)
-                            }
+                            },
                         )
                         .hoverable(interaction)
                         .tabSelect(

@@ -47,24 +47,24 @@ internal fun AnimatedEqualizer() {
             animationSpec = infiniteRepeatable(
                 animation = tween(
                     durationMillis = 300 + index * 100,
-                    easing = LinearEasing
+                    easing = LinearEasing,
                 ),
-                repeatMode = RepeatMode.Reverse
-            )
+                repeatMode = RepeatMode.Reverse,
+            ),
         )
     }
 
     Row(
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalAlignment = Alignment.Bottom,
-        modifier = Modifier.height(14.dp)
+        modifier = Modifier.height(14.dp),
     ) {
         barHeights.forEach { heightFraction ->
             Box(
                 modifier = Modifier
                     .width(3.dp)
                     .fillMaxHeight(heightFraction.value)
-                    .background(Color(AUDIO_LEVEL_COLOR), AppTheme.shapes.hairline)
+                    .background(Color(AUDIO_LEVEL_COLOR), AppTheme.shapes.hairline),
             )
         }
     }
@@ -82,14 +82,14 @@ internal fun MediaPreviewControls(
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         IconButton(
             icon = painterResource(
-                    if (isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play
+                    if (isPlaying) IconRes.drawable.ic_pause else IconRes.drawable.ic_play,
                 ),
             contentDescription = stringResource(
-                    if (isPlaying) Res.string.pause else Res.string.play
+                    if (isPlaying) Res.string.pause else Res.string.play,
                 ),
             onClick = onTogglePlayPause,
             hierarchy = ButtonHierarchy.Secondary,
@@ -101,7 +101,7 @@ internal fun MediaPreviewControls(
                 onValueChange = { onSeekTo(it.toLong()) },
                 valueRange = 0f..duration.toFloat(),
                 modifier = Modifier.weight(1f),
-                trailingLabel = formatTime(currentPosition)
+                trailingLabel = formatTime(currentPosition),
             )
         } else {
             Spacer(modifier = Modifier.weight(1f))

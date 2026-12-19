@@ -54,7 +54,7 @@ internal suspend fun handleAtemStillUpload(
                 call.respondText(
                     """{"status":"uploading","type":"still","name":${server.atem.jsonStr(name)},"slot":${slot + 1}""" +
                         """$keyInfo}""",
-                    ContentType.Application.Json
+                    ContentType.Application.Json,
                 )
 }
 
@@ -75,7 +75,7 @@ private suspend fun uploadStillFrame(
             LottieRenderCache.Reader(cached).use { reader ->
                 client.uploadStillEncoded(
                     slot, reader.nextAtemFrame(atem.renderWidth, atem.renderHeight),
-                    file.nameWithoutExtension
+                    file.nameWithoutExtension,
                 ) { p ->
                     AtemUploadStatus.progress(uploadId, p)
                 }
@@ -137,7 +137,7 @@ internal suspend fun uploadClipFrames(clip: AtemClip, atem: AtemSettings, slot: 
         AtemConnectionManager.use(atem.host, atem.port, needsState = true) { client ->
             LottieRenderCache.Reader(cached).use { reader ->
                 client.uploadClipEncoded(slot, reader.frameCount, clip.file.nameWithoutExtension,
-                    nextFrame = { reader.nextAtemFrame(atem.renderWidth, atem.renderHeight) }
+                    nextFrame = { reader.nextAtemFrame(atem.renderWidth, atem.renderHeight) },
                 ) { p -> AtemUploadStatus.progress(uploadId, p) }
             }
             // Wait for the ATEM to finish ingesting the clip before keying, so the key never fires
@@ -209,7 +209,7 @@ private fun atemUploadFailed(kind: String, name: String, uploadId: Long, e: Exce
     CrashReporter.reportWarning(
         "ATEM $kind upload failed: $name",
         throwable = e,
-        tags = mapOf("subsystem" to "atem")
+        tags = mapOf("subsystem" to "atem"),
     )
     AtemUploadStatus.fail(uploadId, e.message)
 }

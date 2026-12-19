@@ -89,7 +89,7 @@ class PresentationViewModelRemoteTest {
         assertEquals(
             remotePath,
             vm.selectedPresentationDisplayPath,
-            "the deck is shown by the PRIMARY's path, not by the cache file it was downloaded into"
+            "the deck is shown by the PRIMARY's path, not by the cache file it was downloaded into",
         )
         assertEquals("Sunday.pptx", vm.selectedPresentationDisplayName)
         assertEquals(1, vm.presentations.size)

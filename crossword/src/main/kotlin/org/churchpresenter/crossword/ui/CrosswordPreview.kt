@@ -29,7 +29,7 @@ fun CrosswordPreview(clues: List<ClueEntry>, modifier: Modifier = Modifier) {
     Column(modifier = modifier.padding(12.dp).verticalScroll(rememberScrollState())) {
         if (puzzle == null) {
             Text(Strings.previewEmpty, style = AppTheme.typography.caption,
-                color = AppTheme.colors.onSurfaceVariant)
+                color = AppTheme.colors.onSurfaceVariant,)
         } else {
             for (r in 0 until puzzle.rows) {
                 Row {
@@ -65,7 +65,7 @@ private fun PreviewCell(letter: Char?, clueNumber: Int?) {
         modifier = Modifier
             .size(cellSize)
             .background(if (letter != null) AppTheme.colors.paper else AppTheme.colors.onPaper)
-            .border(0.5.dp, AppTheme.colors.paperLine)
+            .border(0.5.dp, AppTheme.colors.paperLine),
     ) {
         if (letter != null) {
             if (clueNumber != null) {
@@ -73,7 +73,7 @@ private fun PreviewCell(letter: Char?, clueNumber: Int?) {
                     text = clueNumber.toString(),
                     fontSize = AppTheme.typography.gridNumber.fontSize,
                     color = AppTheme.colors.onPaper,
-                    modifier = Modifier.align(Alignment.TopStart).padding(1.dp)
+                    modifier = Modifier.align(Alignment.TopStart).padding(1.dp),
                 )
             }
             Text(
@@ -81,7 +81,7 @@ private fun PreviewCell(letter: Char?, clueNumber: Int?) {
                 fontSize = AppTheme.typography.caption.fontSize,
                 fontWeight = FontWeight.Bold,
                 color = AppTheme.colors.primary,
-                modifier = Modifier.align(Alignment.Center)
+                modifier = Modifier.align(Alignment.Center),
             )
         }
     }

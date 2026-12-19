@@ -75,7 +75,7 @@ class PicturesThumbnailFailureTest {
         }
         throw AssertionError(
             "thumbnails never resolved: ${images.size} images, ${thumbnails.size} decoded, " +
-                "${thumbnailFailures.size} failed — a file in none of them is the 'Loading… for ever' bug"
+                "${thumbnailFailures.size} failed — a file in none of them is the 'Loading… for ever' bug",
         )
     }
 
@@ -91,7 +91,7 @@ class PicturesThumbnailFailureTest {
         assertContains(vm.thumbnailFailures, broken, "and the failure must be recorded, not swallowed")
         assertTrue(
             vm.thumbnailFailures.getValue(broken).isNotEmpty(),
-            "with a reason, so the tile and the log can say what went wrong"
+            "with a reason, so the tile and the log can say what went wrong",
         )
     }
 
@@ -110,7 +110,7 @@ class PicturesThumbnailFailureTest {
         assertContains(
             reported,
             "imageio=none",
-            message = "no reader claimed it — that is what makes it broken"
+            message = "no reader claimed it — that is what makes it broken",
         )
         assertFalse("holiday" in reported, "picture names stay on the machine: $reported")
     }
@@ -129,7 +129,7 @@ class PicturesThumbnailFailureTest {
         assertContains(
             vm.thumbnailFailures,
             empty,
-            "the tile still has to say the picture is not there"
+            "the tile still has to say the picture is not there",
         )
     }
 
@@ -191,7 +191,7 @@ class PicturesThumbnailFailureTest {
 
         assertTrue(
             vm.thumbnailFailures.isEmpty(),
-            "a stale failure would mark the next folder's file unreadable: ${vm.thumbnailFailures}"
+            "a stale failure would mark the next folder's file unreadable: ${vm.thumbnailFailures}",
         )
     }
 }

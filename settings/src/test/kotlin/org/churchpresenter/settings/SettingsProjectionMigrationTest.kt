@@ -203,7 +203,7 @@ class SettingsProjectionMigrationTest {
     @Suppress("MaxLineLength")
     fun `migrating the screens keeps the rest of the projection block`() {
         val decoded = SettingsManager().migrateAndDecode(
-            """{"projectionSettings":{"vlcPath":"/opt/vlc","screenAssignments":[{"showBible":false}],"audioOutputDeviceId":"HDMI"}}"""
+            """{"projectionSettings":{"vlcPath":"/opt/vlc","screenAssignments":[{"showBible":false}],"audioOutputDeviceId":"HDMI"}}""",
         )
         val projection = decoded.projectionSettings
 
@@ -218,7 +218,7 @@ class SettingsProjectionMigrationTest {
     @Test
     fun `a settings file written before ffmpeg could be overridden still decodes`() {
         val decoded = SettingsManager().migrateAndDecode(
-            """{"projectionSettings":{"vlcPath":"/opt/vlc","ndiRuntimePath":"/opt/ndi"}}"""
+            """{"projectionSettings":{"vlcPath":"/opt/vlc","ndiRuntimePath":"/opt/ndi"}}""",
         ).projectionSettings
 
         assertEquals("", decoded.ffmpegPath, "no entry means the bundled ffmpeg, not a broken path")
@@ -229,7 +229,7 @@ class SettingsProjectionMigrationTest {
     @Test
     fun `migrating the screens keeps the rest of the settings file`() {
         val decoded = SettingsManager().migrateAndDecode(
-            """{"language":"ru","projectionSettings":{"screenAssignments":[{"showSongs":false}]}}"""
+            """{"language":"ru","projectionSettings":{"screenAssignments":[{"showSongs":false}]}}""",
         )
 
         assertEquals(
@@ -242,7 +242,7 @@ class SettingsProjectionMigrationTest {
     @Test
     fun `converting the numbered screens keeps the rest of the projection block`() {
         val decoded = SettingsManager().migrateAndDecode(
-            """{"projectionSettings":{"vlcPath":"/opt/vlc","screen1Assignment":{"targetDisplay":1}}}"""
+            """{"projectionSettings":{"vlcPath":"/opt/vlc","screen1Assignment":{"targetDisplay":1}}}""",
         ).projectionSettings
 
         assertEquals(1, decoded.screenAssignments.size)
@@ -252,7 +252,7 @@ class SettingsProjectionMigrationTest {
     @Test
     fun `converting the numbered screens keeps the rest of the settings file`() {
         val decoded = SettingsManager().migrateAndDecode(
-            """{"language":"pl","projectionSettings":{"screen1Assignment":{"targetDisplay":1}}}"""
+            """{"language":"pl","projectionSettings":{"screen1Assignment":{"targetDisplay":1}}}""",
         )
 
         assertEquals(1, decoded.projectionSettings.screenAssignments.size)

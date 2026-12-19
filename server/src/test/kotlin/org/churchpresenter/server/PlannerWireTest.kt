@@ -43,7 +43,7 @@ class PlannerWireTest {
             ),
         )
         assertEquals(listOf("s", "2026-10-04", "B", "11:00", "sunday", "e"),
-            listOf(update.serviceId, update.date, update.name, update.startTime, update.kind, update.expect))
+            listOf(update.serviceId, update.date, update.name, update.startTime, update.kind, update.expect),)
         assertTrue(update.wholeSeries)
 
         val delete = assertIs<PlannerEdit.DeleteService>(
@@ -111,7 +111,7 @@ class PlannerWireTest {
         val remove = assertIs<PlannerEdit.RemoveSection>(edit("""{"type":"removeSection","name":"X"}"""))
 
         assertEquals(listOf("W", "#111111", "W", "#222222", "W", "X", "X"),
-            listOf(add.name, add.color, colour.name, colour.color, rename.from, rename.to, remove.name))
+            listOf(add.name, add.color, colour.name, colour.color, rename.from, rename.to, remove.name),)
     }
 
     @Test

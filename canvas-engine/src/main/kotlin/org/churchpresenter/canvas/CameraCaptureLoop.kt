@@ -44,7 +44,7 @@ internal class CaptureLoop(
             lastCommand = command
             Log.info(
                 "Camera",
-                "Opening device (attempt ${consecutiveFailures + 1}): ${command.joinToString(" ")}"
+                "Opening device (attempt ${consecutiveFailures + 1}): ${command.joinToString(" ")}",
             )
 
             val attempt = steps.attempt(command, entry)
@@ -115,15 +115,15 @@ internal class CaptureLoop(
                 "give_up_reason" to reason,
                 "device_scheme" to deviceScheme(source.devicePath),
                 "failure_cause" to lastFailure.name.lowercase(),
-                "attempts" to consecutiveFailures.toString()
+                "attempts" to consecutiveFailures.toString(),
             ) + cameraEnumerationTags(facts, source.deviceName, ffmpegAvailable = true),
             extras = mapOf(
                 "ffmpeg_stderr_tail" to redactedFfmpegStderr(lastStderr, source.deviceName),
                 "ffmpeg_command" to redactedFfmpegCommand(lastCommand),
                 "exit_code" to lastExitCode.toString(),
                 "camera_enumeration" to
-                    cameraEnumerationExtra(facts, source.deviceName, ffmpegAvailable = true)
-            )
+                    cameraEnumerationExtra(facts, source.deviceName, ffmpegAvailable = true),
+            ),
         )
     }
 }

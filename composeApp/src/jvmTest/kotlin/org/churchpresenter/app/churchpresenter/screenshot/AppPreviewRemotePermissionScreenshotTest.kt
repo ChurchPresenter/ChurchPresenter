@@ -44,7 +44,7 @@ class AppPreviewRemotePermissionScreenshotTest {
                             // against the dark page and an obvious grey slab against the light one.
                             // Safe to sit flush because the content is an opaque Surface with no shape
                             // (RemoteEventDialog.kt), so there are no rounded corners to expose.
-                            Modifier.size(500.dp, 290.dp)
+                            Modifier.size(500.dp, 290.dp),
                         ) {
                             RemoteEventDialogContent(
                                 event = event,

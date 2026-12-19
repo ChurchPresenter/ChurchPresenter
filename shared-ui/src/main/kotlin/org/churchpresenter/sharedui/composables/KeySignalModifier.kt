@@ -23,6 +23,6 @@ val keyColorFilter: ColorFilter = ColorFilter.colorMatrix(
         0f, 0f, 0f, 0f, 255f, // R = 255
         0f, 0f, 0f, 0f, 255f, // G = 255
         0f, 0f, 0f, 0f, 255f, // B = 255
-        0f, 0f, 0f, 1f, 0f // A = unchanged (preserves transparency)
-    ))
+        0f, 0f, 0f, 1f, 0f, // A = unchanged (preserves transparency)
+    )),
 )

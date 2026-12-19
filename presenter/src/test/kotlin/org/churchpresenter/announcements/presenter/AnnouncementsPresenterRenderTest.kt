@@ -143,7 +143,7 @@ class AnnouncementsPresenterRenderTest {
                             animationType = Constants.ANIMATION_SLIDE_FROM_BOTTOM,
                             animationDuration = 1_000,
                             loopCount = 1,
-                        )
+                        ),
                     ),
                     onFinished = { finished = true },
                 )

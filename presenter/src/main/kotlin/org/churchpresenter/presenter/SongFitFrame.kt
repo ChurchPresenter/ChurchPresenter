@@ -291,7 +291,7 @@ private fun SongLook.fitSections(
         fontWeight = if (effectiveLyricsBold) FontWeight.Bold else FontWeight.Normal,
         fontStyle = if (effectiveLyricsItalic) FontStyle.Italic else FontStyle.Normal,
         letterSpacing = fitLetterEm.em,
-        fontFamily = lyricsFontFamily
+        fontFamily = lyricsFontFamily,
     )
 
     // Slide by slide, only the slide on screen is measured, so a short verse can grow up

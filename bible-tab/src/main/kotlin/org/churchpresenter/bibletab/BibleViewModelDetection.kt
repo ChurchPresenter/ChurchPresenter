@@ -46,7 +46,7 @@ fun BibleViewModel.onEngineScripture(scripture: EngineScripture) {
             tracks = trackSet,
             verseText = placed.verseText ?: verseText.ifBlank { null },
             detectedVersion = detectedVersion,
-        )
+        ),
     )
     if (added) usage.record(UsageEvent.BIBLE_REFERENCE_DETECTED)
     if (added && _autoFollowEnabled.value) {

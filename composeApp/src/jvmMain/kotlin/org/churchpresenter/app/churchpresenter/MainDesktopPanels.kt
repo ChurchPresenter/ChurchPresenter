@@ -133,7 +133,7 @@ internal fun MainDesktopPanels(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .onSizeChanged { availablePx = it.width.toFloat() }
+                .onSizeChanged { availablePx = it.width.toFloat() },
         ) {
             // Keep the resize handles on screen at any window size (e.g. when the
             // window is snapped to a half/quadrant): cap each side panel's width so
@@ -179,7 +179,7 @@ internal fun MainDesktopPanels(
                                 val fraction = scheduleVisibleFraction.value
                                 panelRenderWidthPx(schedulePanelPx, maxScheduleState.value, fraction)
                             }
-                            .fillMaxHeight()
+                            .fillMaxHeight(),
                     )
                 }
 
@@ -229,7 +229,7 @@ internal fun MainDesktopPanels(
                         visibleFraction = previewVisibleFraction.value,
                         previewPanelPx = previewPanelPx,
                         maxPreviewPx = maxPreviewState.value,
-                    )
+                    ),
                 )
             }
         }
@@ -305,7 +305,7 @@ private fun SidePanelHandle(
                 Res.string.tooltip_expand_schedule
             } else {
                 Res.string.tooltip_collapse_schedule
-            }
+            },
         ),
     )
 }

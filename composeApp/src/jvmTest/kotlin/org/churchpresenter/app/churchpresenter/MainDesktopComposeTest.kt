@@ -122,7 +122,7 @@ class MainDesktopComposeTest : MainDesktopComposeHarness() {
         settings().copy(
             maximizedLayout = WindowLayoutSettings(schedulePanelCollapsed = true, previewPanelCollapsed = true),
             windowedLayout = WindowLayoutSettings(schedulePanelCollapsed = true, previewPanelCollapsed = true),
-        )
+        ),
     )
 
     @Test
@@ -130,7 +130,7 @@ class MainDesktopComposeTest : MainDesktopComposeHarness() {
         settings().copy(
             maximizedLayout = WindowLayoutSettings(schedulePanelCollapsed = true),
             windowedLayout = WindowLayoutSettings(schedulePanelCollapsed = true),
-        )
+        ),
     )
 
     @Test
@@ -138,7 +138,7 @@ class MainDesktopComposeTest : MainDesktopComposeHarness() {
         settings().copy(
             maximizedLayout = WindowLayoutSettings(previewPanelCollapsed = true),
             windowedLayout = WindowLayoutSettings(previewPanelCollapsed = true),
-        )
+        ),
     )
 
     // ── Optional wiring the root only builds when it is configured ──────────────
@@ -149,8 +149,8 @@ class MainDesktopComposeTest : MainDesktopComposeHarness() {
             companionSatelliteConnections = listOf(
                 CompanionSatelliteSettings(host = "10.0.0.2", showInLeftSidebar = true),
                 CompanionSatelliteSettings(host = "10.0.0.3", showInRightSidebar = true),
-            )
-        )
+            ),
+        ),
     )
 
     @Test
@@ -161,8 +161,8 @@ class MainDesktopComposeTest : MainDesktopComposeHarness() {
                 CompanionSatelliteSettings(host = "10.0.0.4", showInLeftSidebar = true),
                 CompanionSatelliteSettings(host = "10.0.0.3", showInRightSidebar = true),
                 CompanionSatelliteSettings(host = "10.0.0.5", showInRightSidebar = true),
-            )
-        )
+            ),
+        ),
     )
 
     // ── The remote commands the root listens for ───────────────────────────────
@@ -451,7 +451,7 @@ class MainDesktopComposeTest : MainDesktopComposeHarness() {
                     ScreenAssignment(activeProfileId = "stage"),
                 ),
             ),
-        )
+        ),
     )
 
     // ── With pictures actually on disk ─────────────────────────────────────────

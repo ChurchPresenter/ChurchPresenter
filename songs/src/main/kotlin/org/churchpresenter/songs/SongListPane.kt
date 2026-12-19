@@ -205,7 +205,7 @@ internal fun RowScope.SongListPane(
         onSearchQueryChange, onSearchFocusChanged, onFilterTypeChange, onSongbookChange, onSortChange, onSelectSong,
         onSelectSongByDetails, onSelectSection, onToggleFavorite, onClearFavorites, onReloadSongs, onSaveColumnWidths,
         onSaveColumnOrder, onSaveHiddenColumns, onSaveFavPanelHeight, onFavoritesExpandedChange, onFavPanelHeightChange,
-        onAddToSchedule, onPresenting, sendToPresenter, density
+        onAddToSchedule, onPresenting, sendToPresenter, density,
     ) {
         SongListScope(
             columns = columns,
@@ -281,7 +281,7 @@ private fun SongListScope.SongListColumn(modifier: Modifier) {
         )
         val allColLabels = colHeaderLabels + mapOf(
             SongColumnId.FAVORITES to stringResource(Res.string.song_favorites),
-            SongColumnId.ADD_TO_SCHEDULE to stringResource(Res.string.add_to_schedule)
+            SongColumnId.ADD_TO_SCHEDULE to stringResource(Res.string.add_to_schedule),
         )
 
         SongSearchBar()
@@ -321,7 +321,7 @@ private fun SongListScope.SongSearchBar() {
             .heightIn(min = SongsTopBarMinHeight),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
-        itemVerticalAlignment = Alignment.CenterVertically
+        itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         // Styled search field matching the dropdown aesthetic
         SongSearchField(Modifier.weight(1f).guideTarget(GuideTargets.SONG_SEARCH))
@@ -446,20 +446,20 @@ private fun ColumnScope.SongFavoritesPanel(pane: SongListScope) {
                                         (favPanelHeightPx - delta).coerceIn(
                                             with(density) { 60.dp.toPx() },
                                             with(density) { 400.dp.toPx() },
-                                        )
+                                        ),
                                     )
                                 },
                                 onDragStopped = {
                                     onSaveFavPanelHeight()
-                                }
-                            )
+                                },
+                            ),
                     )
                     val favGridState = rememberLazyGridState()
                     Box(modifier = Modifier.fillMaxWidth().height(with(density) { favPanelHeightPx.toDp() })) {
                         LazyVerticalGrid(
                             columns = GridCells.Adaptive(minSize = 180.dp),
                             state = favGridState,
-                            modifier = Modifier.fillMaxSize().padding(end = 8.dp)
+                            modifier = Modifier.fillMaxSize().padding(end = 8.dp),
                         ) {
                             itemsIndexed(favoriteSongs) { _, song ->
                                 SongFavoriteItem(song)
@@ -467,7 +467,7 @@ private fun ColumnScope.SongFavoritesPanel(pane: SongListScope) {
                         }
                         VerticalScrollbar(
                             modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-                            adapter = rememberScrollbarAdapter(scrollState = favGridState)
+                            adapter = rememberScrollbarAdapter(scrollState = favGridState),
                         )
                     }
                 }
@@ -482,21 +482,21 @@ private fun SongListScope.SongFavoritesHeader() {
         modifier = Modifier.fillMaxWidth()
             .clickable { onFavoritesExpandedChange(!favoritesExpanded) }
             .padding(horizontal = 8.dp, vertical = 2.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             painter = painterResource(
-                if (favoritesExpanded) IconRes.drawable.ic_arrow_down else IconRes.drawable.ic_arrow_up
+                if (favoritesExpanded) IconRes.drawable.ic_arrow_down else IconRes.drawable.ic_arrow_up,
             ),
             contentDescription = null,
             modifier = Modifier.size(16.dp),
-            tint = AppTheme.colors.onSurfaceVariant
+            tint = AppTheme.colors.onSurfaceVariant,
         )
         Text(
             text = stringResource(Res.string.song_favorites),
             style = AppTheme.typography.captionStrong,
             color = AppTheme.colors.onSurface,
-            modifier = Modifier.padding(start = 4.dp)
+            modifier = Modifier.padding(start = 4.dp),
         )
         Spacer(modifier = Modifier.weight(1f))
         Tooltip(text = stringResource(Res.string.song_favorites_clear)) {
@@ -522,12 +522,12 @@ private fun SongListScope.SongFavoriteItem(song: SongItem) {
                     song.number.toIntOrNull() ?: 0,
                     song.title,
                     song.songbook,
-                    song.songId
+                    song.songId,
                 )
                 tabFocusRequester.requestFocus()
             }
             .padding(horizontal = 6.dp, vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = if (song.number.isNotBlank()) "${song.number}. ${song.title}" else song.title,
@@ -535,7 +535,7 @@ private fun SongListScope.SongFavoriteItem(song: SongItem) {
             color = AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f, fill = false)
+            modifier = Modifier.weight(1f, fill = false),
         )
         if (onAddToSchedule != null) {
             IconButton(

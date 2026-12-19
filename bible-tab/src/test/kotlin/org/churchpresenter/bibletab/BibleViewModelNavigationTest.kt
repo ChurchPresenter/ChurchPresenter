@@ -179,7 +179,7 @@ class BibleViewModelNavigationTest {
         assertTrue(
             vm.addCanonicalRefToSchedule(43, 3, 16) { name, ch, num, text, range, id ->
                 added += "$name $ch:$num|$text|$range|$id"
-            }
+            },
         )
 
         assertEquals(listOf("John 3:16|John three verse 16 text about light and truth.||43"), added)

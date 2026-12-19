@@ -75,7 +75,7 @@ internal class SpecShapes(
                 opacity = tracks.opacityProp(element, restOpacity = 100.0),
                 rotation = tracks.rotationProp(element),
                 position = LottieBuilder.animatedProp(posKFs),
-                scale = tracks.scaleProp(element, baseScale = 100.0)
+                scale = tracks.scaleProp(element, baseScale = 100.0),
             )
         } else {
             shapeTransform(element, rest, w, h)
@@ -105,7 +105,7 @@ internal class SpecShapes(
         builder.addShapeLayer(
             element.name,
             buildJsonArray { add(makeGroup(items)) },
-            shapeTransform(element, rest, w, h)
+            shapeTransform(element, rest, w, h),
         )
     }
 
@@ -132,7 +132,7 @@ internal class SpecShapes(
         builder.addShapeLayer(
             element.name,
             buildJsonArray { add(makeGroup(items)) },
-            shapeTransform(element, rest, w, h)
+            shapeTransform(element, rest, w, h),
         )
     }
 
@@ -158,7 +158,7 @@ internal class SpecShapes(
             rotation = tracks.rotationProp(element),
             position = tracks.positionProp(element, shiftedRest, w, h),
             anchor = if (hasPivot) LottieBuilder.staticPropArray(pivotX, pivotY, 0.0) else null,
-            scale = tracks.scaleProp(element, baseScale = 100.0)
+            scale = tracks.scaleProp(element, baseScale = 100.0),
         )
     }
 
@@ -189,7 +189,7 @@ internal class SpecShapes(
             offsetPx = listOf(offsetXPx * flow, layout.em(repeat.offsetYEm)),
             rotationDeg = repeat.rotationDeg,
             scalePct = repeat.scalePct,
-            endOpacity = if (repeat.fadeOut) 0.0 else 100.0
+            endOpacity = if (repeat.fadeOut) 0.0 else 100.0,
         )
     }
 

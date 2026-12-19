@@ -38,7 +38,7 @@ class StickyAuditTest {
                 "Почему? Теперь давайте задумаемся, собственно, о том, какой был отклик, наш " +
                     "отклик на то, что сделал для нас Господь. Во втором послании Коринфянам.",
                 newBook = 47,
-            )
+            ),
         )
         assertEquals(Category.CONFIDENT, v.category, v.detail)
     }
@@ -47,7 +47,7 @@ class StickyAuditTest {
         // sticky-log-S11.jsonl, — "в послании к Иоанну" → 1 John by the
         // John/Peter marker-alone convention.
         val v = classify(
-            row("Апостол Павел очень интересно говорит в послании к Иоанну.", newBook = 62)
+            row("Апостол Павел очень интересно говорит в послании к Иоанну.", newBook = 62),
         )
         assertEquals(Category.CONFIDENT, v.category, v.detail)
     }

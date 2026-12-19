@@ -177,13 +177,13 @@ private fun StoryIllustrationColumn() {
         modifier = Modifier
             .width(STORY_IMAGE_COLUMN_WIDTH)
             .fillMaxHeight()
-            .background(Brush.verticalGradient(listOf(palette.top, palette.bottom)))
+            .background(Brush.verticalGradient(listOf(palette.top, palette.bottom))),
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .fillMaxHeight(STORY_GLOW_HEIGHT_FRACTION)
-                .background(Brush.radialGradient(listOf(palette.glow, Color.Transparent)))
+                .background(Brush.radialGradient(listOf(palette.glow, Color.Transparent))),
         )
         Column(
             modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp, vertical = 20.dp),
@@ -197,7 +197,7 @@ private fun StoryIllustrationColumn() {
                 modifier = Modifier
                     .width(30.dp)
                     .height(2.dp)
-                    .background(palette.accent, AppTheme.shapes.mark)
+                    .background(palette.accent, AppTheme.shapes.mark),
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -227,7 +227,7 @@ private fun StoryMonitor(palette: StoryPanelPalette) {
                 .shadow(18.dp, AppTheme.shapes.card)
                 .background(palette.bezel, AppTheme.shapes.card)
                 .border(1.dp, palette.bezelBorder, AppTheme.shapes.card)
-                .padding(5.dp)
+                .padding(5.dp),
         ) {
             val screenshot = if (AppTheme.colors.isDark) {
                 IconRes.drawable.share_story_screenshot_dark
@@ -245,13 +245,13 @@ private fun StoryMonitor(palette: StoryPanelPalette) {
             modifier = Modifier
                 .fillMaxWidth(STORY_MONITOR_NECK_FRACTION)
                 .height(11.dp)
-                .background(Brush.verticalGradient(listOf(palette.standTop, palette.standBottom)))
+                .background(Brush.verticalGradient(listOf(palette.standTop, palette.standBottom))),
         )
         Box(
             modifier = Modifier
                 .fillMaxWidth(STORY_MONITOR_BASE_FRACTION)
                 .height(5.dp)
-                .background(palette.standTop, AppTheme.shapes.badge)
+                .background(palette.standTop, AppTheme.shapes.badge),
         )
     }
 }
@@ -319,7 +319,7 @@ private fun StoryBadge() {
         Box(
             modifier = Modifier
                 .size(6.dp)
-                .background(AppTheme.colors.success, AppTheme.shapes.full)
+                .background(AppTheme.colors.success, AppTheme.shapes.full),
         )
         Spacer(modifier = Modifier.width(8.dp))
         Text(

@@ -102,7 +102,7 @@ object WindowsWindowCapture {
                 printWindowToImage(
                 user32, gdi32, hwndPtr,
                 width = rect.right - rect.left,
-                height = rect.bottom - rect.top
+                height = rect.bottom - rect.top,
             )
             }
         }.getOrNull()

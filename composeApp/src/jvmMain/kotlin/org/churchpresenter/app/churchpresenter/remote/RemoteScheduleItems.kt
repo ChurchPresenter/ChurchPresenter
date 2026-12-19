@@ -111,7 +111,7 @@ internal fun AppSettings.withAnnouncement(item: ScheduleItem.AnnouncementItem): 
             targetSecond = item.targetSecond,
             liveClockFormat = item.liveClockFormat,
             showForSeconds = item.showForSeconds,
-        )
+        ),
     )
 
 /**
@@ -219,14 +219,14 @@ internal fun addScheduleItem(
             item.verseNumber,
             item.verseText,
             item.verseRange,
-            item.bookId
+            item.bookId,
         )
 
         is ScheduleItem.PresentationItem -> scheduleActions.addPresentation(
             item.filePath,
             item.fileName,
             item.slideCount,
-            item.fileType
+            item.fileType,
         )
 
         is ScheduleItem.PictureItem -> if (item.imagePath.isEmpty()) {
@@ -239,14 +239,14 @@ internal fun addScheduleItem(
             item.mediaUrl,
             item.mediaTitle,
             item.mediaType,
-            item.subtitleUrl
+            item.subtitleUrl,
         )
 
         is ScheduleItem.DictionaryItem -> scheduleActions.addDictionary(
             item.number,
             item.word,
             item.transliteration,
-            item.definition
+            item.definition,
         )
 
         is ScheduleItem.AnnouncementItem -> scheduleActions.addAnnouncement(item)

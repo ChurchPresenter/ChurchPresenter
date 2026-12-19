@@ -89,7 +89,7 @@ class TimingParserBehaviorTest {
                 <p:attrNameLst><p:attrName>ppt_x</p:attrName></p:attrNameLst>
               </p:cBhvr>
             </p:anim>
-            """.trimIndent()
+            """.trimIndent(),
         )
         val behavior = assertIs<TimingBehavior.AnimateValue>(behaviorOf(root))
         assertEquals("ppt_x", behavior.attribute)
@@ -113,7 +113,7 @@ class TimingParserBehaviorTest {
                 <p:tav tm="100000"><p:val><p:strVal val="0.9"/></p:val></p:tav>
               </p:tavLst>
             </p:anim>
-            """.trimIndent()
+            """.trimIndent(),
         )
         val behavior = assertIs<TimingBehavior.AnimateValue>(behaviorOf(root))
         assertEquals(3, behavior.keyframes.size)
@@ -136,7 +136,7 @@ class TimingParserBehaviorTest {
                 <p:tav tm="100000"><p:val><p:intVal val="1"/></p:val></p:tav>
               </p:tavLst>
             </p:anim>
-            """.trimIndent()
+            """.trimIndent(),
         )
         val behavior = assertIs<TimingBehavior.AnimateValue>(behaviorOf(root))
         assertEquals(listOf("0.25", "1"), behavior.keyframes.map { it.second })
@@ -157,7 +157,7 @@ class TimingParserBehaviorTest {
                 <p:tav tm="100000"><p:val><p:strVal val="1"/></p:val></p:tav>
               </p:tavLst>
             </p:anim>
-            """.trimIndent()
+            """.trimIndent(),
         )
         val behavior = assertIs<TimingBehavior.AnimateValue>(behaviorOf(root))
         assertTrue(behavior.keyframes.isEmpty(), "a formula poisons the list, got ${behavior.keyframes}")
@@ -174,7 +174,7 @@ class TimingParserBehaviorTest {
               <p:from x="25000" y="25000"/>
               <p:to x="150%" y="200%"/>
             </p:animScale>
-            """.trimIndent()
+            """.trimIndent(),
         )
         val behavior = assertIs<TimingBehavior.AnimateScale>(behaviorOf(root))
         assertEquals(0.25, behavior.fromX!!, 1e-9, "25000 thousandths of a percent is a quarter")
@@ -191,7 +191,7 @@ class TimingParserBehaviorTest {
               <p:cBhvr><p:cTn id="20" dur="500"/>$shapeTarget</p:cBhvr>
               <p:by x="200000" y="50000"/>
             </p:animScale>
-            """.trimIndent()
+            """.trimIndent(),
         )
         val behavior = assertIs<TimingBehavior.AnimateScale>(behaviorOf(root))
         assertNull(behavior.fromX)
@@ -206,7 +206,7 @@ class TimingParserBehaviorTest {
             <p:animRot from="0" to="5400000" by="900000">
               <p:cBhvr><p:cTn id="20" dur="500"/>$shapeTarget</p:cBhvr>
             </p:animRot>
-            """.trimIndent()
+            """.trimIndent(),
         )
         val behavior = assertIs<TimingBehavior.AnimateRotation>(behaviorOf(root))
         assertEquals(0.0, behavior.fromDeg!!, 1e-9)
@@ -221,7 +221,7 @@ class TimingParserBehaviorTest {
             <p:animMotion origin="layout" path="M 0 0 L 0.25 0.1 E" pathEditMode="relative">
               <p:cBhvr><p:cTn id="20" dur="750"/>$shapeTarget</p:cBhvr>
             </p:animMotion>
-            """.trimIndent()
+            """.trimIndent(),
         )
         val behavior = assertIs<TimingBehavior.AnimateMotion>(behaviorOf(root))
         assertEquals("M 0 0 L 0.25 0.1 E", behavior.path)
@@ -235,7 +235,7 @@ class TimingParserBehaviorTest {
             <p:cmd type="call" cmd="playFrom(0.0)">
               <p:cBhvr><p:cTn id="20" dur="1"/>$shapeTarget</p:cBhvr>
             </p:cmd>
-            """.trimIndent()
+            """.trimIndent(),
         )
         val behavior = assertIs<TimingBehavior.Command>(behaviorOf(root))
         assertEquals("playFrom(0.0)", behavior.verb)
@@ -251,7 +251,7 @@ class TimingParserBehaviorTest {
               </p:cBhvr>
               <p:to><p:strVal val="visible"/></p:to>
             </p:set>
-            """.trimIndent()
+            """.trimIndent(),
         )
         val behavior = assertIs<TimingBehavior.SetValue>(behaviorOf(root))
         assertEquals("style.visibility", behavior.attribute)
@@ -269,7 +269,7 @@ class TimingParserBehaviorTest {
                 <p:tgtEl><p:spTgt spid="7"><p:txEl><p:pRg st="2" end="2"/></p:txEl></p:spTgt></p:tgtEl>
               </p:cBhvr>
             </p:animEffect>
-            """.trimIndent()
+            """.trimIndent(),
         )
         val behavior = behaviorOf(root)
         assertEquals(7L, behavior.target?.shapeId)
@@ -286,7 +286,7 @@ class TimingParserBehaviorTest {
                 <p:tgtEl><p:spTgt spid="7"><p:txEl><p:pRg st="0" end="3"/></p:txEl></p:spTgt></p:tgtEl>
               </p:cBhvr>
             </p:animEffect>
-            """.trimIndent()
+            """.trimIndent(),
         )
         assertEquals(true, behaviorOf(root).target?.widensToShape)
     }
@@ -347,7 +347,7 @@ class TimingParserBehaviorTest {
                 </p:childTnLst>
               </p:cTn></p:par></p:childTnLst>
             </p:cTn></p:excl>
-            """.trimIndent()
+            """.trimIndent(),
         )
         val excl = assertNotNull(
             generateSequence(listOf(root)) { nodes -> nodes.flatMap { it.children }.takeIf { it.isNotEmpty() } }
@@ -378,7 +378,7 @@ class TimingParserBehaviorTest {
             <p:animRot><p:cBhvr><p:cTn id="23" dur="500"/>$shapeTarget</p:cBhvr></p:animRot>
             <p:cmd type="call"><p:cBhvr><p:cTn id="24" dur="1"/>$shapeTarget</p:cBhvr></p:cmd>
             <p:anim by="0.1"><p:cBhvr><p:cTn id="25" dur="500"/>$shapeTarget</p:cBhvr></p:anim>
-            """.trimIndent()
+            """.trimIndent(),
         )
         val behaviors = allNodes(root).mapNotNull { it.behavior }
         val set = behaviors.filterIsInstance<TimingBehavior.SetValue>().single()
@@ -416,7 +416,7 @@ class TimingParserBehaviorTest {
                 <p:tav tm="100000"><p:val><p:strVal val="end"/></p:val></p:tav>
               </p:tavLst>
             </p:anim>
-            """.trimIndent()
+            """.trimIndent(),
         )
         val behavior = assertIs<TimingBehavior.AnimateValue>(behaviorOf(root))
         assertEquals(listOf(0.0 to "true", 1.0 to "end"), behavior.keyframes)
@@ -435,7 +435,7 @@ class TimingParserBehaviorTest {
                 <p:seq><p:cTn><p:stCondLst><p:cond/></p:stCondLst></p:cTn></p:seq>
               </p:childTnLst>
             </p:cTn></p:par>
-            """.trimIndent()
+            """.trimIndent(),
         )
         val outer = assertNotNull(allNodes(root).firstOrNull { it.id == 10L })
         assertTrue(outer.autoReverse)
@@ -466,7 +466,7 @@ class TimingParserBehaviorTest {
             <p:animEffect transition="out" filter="fade">
               <p:cBhvr><p:cTn id="21" dur="500"/></p:cBhvr>
             </p:animEffect>
-            """.trimIndent()
+            """.trimIndent(),
         )
         val effects = allNodes(root).mapNotNull { it.behavior as? TimingBehavior.AnimEffect }
         val ranged = effects.first { it.transition == "in" }

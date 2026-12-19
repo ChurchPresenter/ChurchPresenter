@@ -290,7 +290,7 @@ internal class AnnouncementsTabScope(inputs: AnnouncementsTabInputs, environment
         Constants.ANIMATION_SLIDE_FROM_LEFT,
         Constants.ANIMATION_SLIDE_FROM_RIGHT,
         Constants.ANIMATION_SLIDE_FROM_TOP,
-        Constants.ANIMATION_SLIDE_FROM_BOTTOM
+        Constants.ANIMATION_SLIDE_FROM_BOTTOM,
     )
     val AnnouncementsViewModel.isHorizontal get() = animationType == Constants.ANIMATION_SLIDE_FROM_LEFT ||
                        animationType == Constants.ANIMATION_SLIDE_FROM_RIGHT
@@ -354,7 +354,7 @@ internal fun rememberAnnouncementsLabels(): AnnouncementsLabels {
         Constants.CENTER_RIGHT to stringResource(Res.string.center_right),
         Constants.BOTTOM_LEFT to stringResource(Res.string.bottom_left),
         Constants.BOTTOM_CENTER to stringResource(Res.string.bottom_center),
-        Constants.BOTTOM_RIGHT to stringResource(Res.string.bottom_right)
+        Constants.BOTTOM_RIGHT to stringResource(Res.string.bottom_right),
     )
     val slideFromLeftText = stringResource(Res.string.anim_slide_from_left)
     val slideFromRightText = stringResource(Res.string.anim_slide_from_right)
@@ -365,11 +365,11 @@ internal fun rememberAnnouncementsLabels(): AnnouncementsLabels {
     val animItems = listOf(
         slideFromBottomText, slideFromTopText,
         slideFromLeftText, slideFromRightText,
-        fadeText, noneText
+        fadeText, noneText,
     )
     return remember(
         timerExpiredLabel, startLabel, pauseLabel, resetLabel, hrLabel, minLabel, secLabel, slideFromLeftText,
-        slideFromRightText, slideFromTopText, slideFromBottomText, fadeText, noneText, positions, animItems
+        slideFromRightText, slideFromTopText, slideFromBottomText, fadeText, noneText, positions, animItems,
     ) {
         AnnouncementsLabels(
             timerExpiredLabel = timerExpiredLabel,

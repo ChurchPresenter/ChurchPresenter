@@ -50,7 +50,7 @@ class ScreenAssignmentReconcileTest {
     @Test
     fun `a slot is created for each non-primary display, carrying its bounds`() {
         val result = assertNotNull(
-            reconcile(emptyList(), listOf(display(1, x = 1920), display(2, x = 3840)), 0)
+            reconcile(emptyList(), listOf(display(1, x = 1920), display(2, x = 3840)), 0),
         )
 
         assertEquals(2, result.size)
@@ -84,7 +84,7 @@ class ScreenAssignmentReconcileTest {
     @Test
     fun `displays fill the first slots and DeckLinks take the rest`() {
         val result = assertNotNull(
-            reconcile(emptyList(), listOf(display(1)), deckLinkCount = 1)
+            reconcile(emptyList(), listOf(display(1)), deckLinkCount = 1),
         )
 
         assertEquals(listOf(1, Constants.KEY_TARGET_NONE), result.map { it.targetDisplay })
@@ -95,7 +95,7 @@ class ScreenAssignmentReconcileTest {
     @Test
     fun `auto takes the display in its own position`() {
         val result = assertNotNull(
-            reconcile(listOf(auto(), auto()), listOf(display(1, x = 100), display(3, x = 200)), 0)
+            reconcile(listOf(auto(), auto()), listOf(display(1, x = 100), display(3, x = 200)), 0),
         )
 
         assertEquals(listOf(1, 3), result.map { it.targetDisplay })

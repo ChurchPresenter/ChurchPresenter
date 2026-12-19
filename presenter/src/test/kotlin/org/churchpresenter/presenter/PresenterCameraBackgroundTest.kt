@@ -166,7 +166,7 @@ class PresenterCameraBackgroundTest {
             config = BackgroundConfig(),
             ownBackground = cameraSong(),
             knownCameras = listOf(
-                CameraDevice(name = "Logitech BRIO", path = "avfoundation://1", displayName = "Logitech BRIO")
+                CameraDevice(name = "Logitech BRIO", path = "avfoundation://1", displayName = "Logitech BRIO"),
             ),
         )
 

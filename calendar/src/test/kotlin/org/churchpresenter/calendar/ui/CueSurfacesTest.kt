@@ -79,8 +79,8 @@ class CueSurfacesTest {
                 service(
                     items = listOf(cue(CueAction.COUNTDOWN).copy(id = "c1"), cue(CueAction.BLANK).copy(id = "c2")),
                     planned = emptyMap(),
-                )
-            )
+                ),
+            ),
         ) {
             awaitText("Sunday Morning")
 
@@ -133,8 +133,8 @@ class CueSurfacesTest {
                     CueAction.PROJECT,
                     payload = ScheduleItem.PictureItem("p", "/pics", "Welcome", 12),
                     plays = LOOP_FOREVER,
-                )
-            )
+                ),
+            ),
         ) {
             assertTrue(shows("loops"))
         }
@@ -147,8 +147,8 @@ class CueSurfacesTest {
                     CueAction.PROJECT,
                     payload = ScheduleItem.MediaItem("m", "/clip.mp4", "Testimony", "local"),
                     plays = 3,
-                )
-            )
+                ),
+            ),
         ) {
             assertTrue(shows("3"), "×3, beside what it is playing")
         }

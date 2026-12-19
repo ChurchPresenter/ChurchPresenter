@@ -79,7 +79,7 @@ internal fun PcoImportHeader(
 ) {
 Row(
     modifier = Modifier.fillMaxWidth(),
-    verticalAlignment = Alignment.CenterVertically
+    verticalAlignment = Alignment.CenterVertically,
 ) {
     Dropdown(
         entries = viewModel.serviceTypes.map { it.id to it.name }.map {
@@ -104,16 +104,16 @@ Row(
     }
     Spacer(Modifier.width(12.dp))
     Box(
-        modifier = Modifier.size(8.dp).clip(CircleShape).background(AppTheme.colors.success)
+        modifier = Modifier.size(8.dp).clip(CircleShape).background(AppTheme.colors.success),
     )
     Spacer(Modifier.width(6.dp))
     Text(
         stringResource(
             Res.string.planning_center_status_connected,
-            settings.connectedPersonName.ifBlank { "?" }
+            settings.connectedPersonName.ifBlank { "?" },
         ),
         style = AppTheme.typography.caption,
-        color = AppTheme.colors.success
+        color = AppTheme.colors.success,
     )
     Spacer(Modifier.width(10.dp))
     StandardButton(
@@ -130,12 +130,12 @@ Row(
 internal fun PcoItemsHeader(viewModel: PlanningCenterImportViewModel) {
 Row(
     modifier = Modifier.fillMaxWidth(),
-    verticalAlignment = Alignment.CenterVertically
+    verticalAlignment = Alignment.CenterVertically,
 ) {
     Text(
         stringResource(Res.string.planning_center_import_items),
         style = AppTheme.typography.subtitle,
-        fontWeight = FontWeight.Bold
+        fontWeight = FontWeight.Bold,
     )
     Spacer(Modifier.width(12.dp))
     val selectAllInteraction = remember { MutableInteractionSource() }
@@ -148,7 +148,7 @@ Row(
             role = Role.Checkbox,
             enabled = canSelect,
         ),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         CheckboxControl(
             checked = viewModel.allSelected,
@@ -163,7 +163,7 @@ Row(
             } else {
                 stringResource(Res.string.planning_center_import_select_all)
             },
-            style = AppTheme.typography.caption
+            style = AppTheme.typography.caption,
         )
     }
 }
@@ -192,27 +192,27 @@ Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
     Row(
         modifier = Modifier.fillMaxWidth()
             .then(
-                if (isExpandable) Modifier.rowClick { expanded = !expanded } else Modifier
+                if (isExpandable) Modifier.rowClick { expanded = !expanded } else Modifier,
             ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         when (pco.itemType) {
             PcoItemType.SONG -> SongItemCells(entry, viewModel, isFetchingArrangement, onAddSong)
             PcoItemType.HEADER -> {
                 CheckboxControl(
                     checked = entry.selected,
-                    onCheckedChange = { viewModel.toggleItemSelected(pco.id) }
+                    onCheckedChange = { viewModel.toggleItemSelected(pco.id) },
                 )
                 PlanItemTypeIcon(
                     Icons.AutoMirrored.Filled.Label,
-                    tint = AppTheme.colors.warning
+                    tint = AppTheme.colors.warning,
                 )
                 Text(
                     pco.title,
                     style = AppTheme.typography.subtitle,
                     fontWeight = FontWeight.Bold,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
             }
             PcoItemType.MEDIA -> {
@@ -229,13 +229,13 @@ Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                 CheckboxControl(checked = false, enabled = false, onCheckedChange = {})
                 PlanItemTypeIcon(
                     Icons.Filled.PlayCircle,
-                    tint = AppTheme.colors.onSurface.copy(alpha = 0.4f)
+                    tint = AppTheme.colors.onSurface.copy(alpha = 0.4f),
                 )
                 Text(
                     pco.title,
                     modifier = Modifier.weight(1f),
                     color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
-                    textDecoration = TextDecoration.LineThrough
+                    textDecoration = TextDecoration.LineThrough,
                 )
             }
             else -> GenericItemCells(entry, viewModel, hasScripture)
@@ -260,7 +260,7 @@ private fun RowScope.SongItemCells(
     CheckboxControl(
         checked = entry.selected && entry.matchedSongId != null,
         enabled = entry.matchedSongId != null,
-        onCheckedChange = { viewModel.toggleItemSelected(pco.id) }
+        onCheckedChange = { viewModel.toggleItemSelected(pco.id) },
     )
     PlanItemTypeIcon(Icons.Filled.MusicNote)
     Text(pco.songTitle ?: pco.title, modifier = Modifier.weight(1f))
@@ -292,18 +292,18 @@ private fun RowScope.GenericItemCells(
     if (!hasScripture) {
         CheckboxControl(
             checked = entry.selected,
-            onCheckedChange = { viewModel.toggleItemSelected(pco.id) }
+            onCheckedChange = { viewModel.toggleItemSelected(pco.id) },
         )
     } else {
         Spacer(Modifier.width(40.dp))
     }
     PlanItemTypeIcon(
-        if (hasScripture) Icons.Filled.MenuBook else Icons.Filled.Campaign
+        if (hasScripture) Icons.Filled.MenuBook else Icons.Filled.Campaign,
     )
     Text(
         pco.title,
         modifier = Modifier.weight(1f),
-        color = AppTheme.colors.onSurface.copy(alpha = 0.7f)
+        color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
     )
     // Attachments are now loaded eagerly (see selectPlan),
     // so the button only appears once we actually know
@@ -319,22 +319,22 @@ private fun RowScope.GenericItemCells(
             modifier = Modifier
                 .clip(AppTheme.shapes.full)
                 .background(
-                    AppTheme.colors.surfaceVariant.copy(alpha = 0.7f)
+                    AppTheme.colors.surfaceVariant.copy(alpha = 0.7f),
                 )
                 .border(
                     1.dp,
                     AppTheme.colors.outline.copy(alpha = 0.4f),
-                    AppTheme.shapes.full
+                    AppTheme.shapes.full,
                 )
-                .padding(horizontal = 12.dp, vertical = 5.dp)
+                .padding(horizontal = 12.dp, vertical = 5.dp),
         ) {
             Text(
                 stringResource(
                     Res.string.planning_center_import_file_count,
-                    fileCount
+                    fileCount,
                 ),
                 style = AppTheme.typography.captionStrong,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
     }
@@ -368,12 +368,12 @@ attachments.forEach { att ->
     Row(
         modifier = Modifier.fillMaxWidth().padding(start = 40.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         CheckboxControl(
             checked = supported && att.id in selectedIds,
             enabled = supported,
-            onCheckedChange = { viewModel.toggleAttachmentSelected(pco.id, att.id) }
+            onCheckedChange = { viewModel.toggleAttachmentSelected(pco.id, att.id) },
         )
         val thumbUrl = att.thumbnailUrl
         if (thumbUrl != null && isImageExtension(ext)) {
@@ -389,7 +389,7 @@ attachments.forEach { att ->
             } else {
                 AppTheme.colors.onSurface.copy(alpha = 0.4f)
             },
-            textDecoration = if (supported) null else TextDecoration.LineThrough
+            textDecoration = if (supported) null else TextDecoration.LineThrough,
         )
     }
 }
@@ -402,13 +402,13 @@ private fun MatchedTag() {
         modifier = Modifier
             .clip(AppTheme.shapes.full)
             .background(AppTheme.colors.successContainer)
-            .padding(horizontal = 10.dp, vertical = 4.dp)
+            .padding(horizontal = 10.dp, vertical = 4.dp),
     ) {
         // The string already carries a leading "✓".
         Text(
             stringResource(Res.string.planning_center_import_matched),
             style = AppTheme.typography.captionStrong,
-            color = AppTheme.colors.onSuccessContainer
+            color = AppTheme.colors.onSuccessContainer,
         )
     }
 }
@@ -424,7 +424,7 @@ private fun PlanItemTypeIcon(
             .size(28.dp)
             .clip(AppTheme.shapes.tile)
             .background(tint.copy(alpha = 0.15f)),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
     }
@@ -441,7 +441,7 @@ internal fun PcoImportFooter(
     Row(
         modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
         horizontalArrangement = Arrangement.End,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         StandardButton(
             text = stringResource(Res.string.cancel),

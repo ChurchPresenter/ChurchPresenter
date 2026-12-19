@@ -71,7 +71,7 @@ internal object KeynoteBuildMapper {
                     layerId = layerIdFor(build.drawableId),
                     effect = mapEffect(build),
                     beginMs = 0,
-                    durMs = build.durationMs
+                    durMs = build.durationMs,
                 )
                 if (automatic && steps.isNotEmpty()) {
                     appendToCurrentStep(steps, interval, delayMs)
@@ -84,7 +84,7 @@ internal object KeynoteBuildMapper {
         return Result(
             timeline = Timeline(steps.map { Step(it.toList()) }),
             builtDrawableIds = orderedBuilds.map { it.first.drawableId }.toSet(),
-            paragraphBuiltDrawableIds = paragraphBuiltDrawableIds
+            paragraphBuiltDrawableIds = paragraphBuiltDrawableIds,
         )
     }
 
@@ -101,7 +101,7 @@ internal object KeynoteBuildMapper {
             effect = effect,
             durationMs = durationMs,
             direction = anim?.varint(F.ANIM_ATTRS_DIRECTION),
-            delivery = build.string(F.BUILD_DELIVERY)
+            delivery = build.string(F.BUILD_DELIVERY),
         )
     }
 
@@ -165,7 +165,7 @@ internal object KeynoteBuildMapper {
                 layerId = paragraphLayerIdFor(build.drawableId, paragraphIndex),
                 effect = mapEffect(build),
                 beginMs = 0,
-                durMs = build.durationMs
+                durMs = build.durationMs,
             )
             if (paragraphIndex == 0 && automatic && steps.isNotEmpty()) {
                 appendToCurrentStep(steps, interval, delayMs)

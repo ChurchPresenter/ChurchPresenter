@@ -34,20 +34,20 @@ fun SliderWithLabel(
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.Bottom,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
                 label,
                 modifier = Modifier.weight(1f),
                 fontSize = AppTheme.typography.caption.fontSize,
                 color = Tokens.LabelText,
-                maxLines = 1
+                maxLines = 1,
             )
             Text(
                 format(value),
                 fontSize = AppTheme.typography.caption.fontSize,
                 fontWeight = FontWeight.SemiBold,
-                color = Tokens.PrimaryText
+                color = Tokens.PrimaryText,
             )
             if (unit.isNotEmpty()) {
                 Text(unit, fontSize = AppTheme.typography.overline.fontSize, color = Tokens.UnitText)

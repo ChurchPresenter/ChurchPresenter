@@ -71,17 +71,17 @@ internal fun AddWebsiteDialogContent(
 
     Panel(
         modifier = Modifier.fillMaxWidth(),
-        color = AppTheme.colors.surface
+        color = AppTheme.colors.surface,
     ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(24.dp)
+                    .padding(24.dp),
             ) {
                 Text(
                     text = stringResource(Res.string.website_dialog_title),
                     style = AppTheme.typography.headline,
-                    color = AppTheme.colors.onSurface
+                    color = AppTheme.colors.onSurface,
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -90,7 +90,7 @@ internal fun AddWebsiteDialogContent(
 
                 Column(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     // Title field (first)
                     WebsiteField(
@@ -112,7 +112,7 @@ internal fun AddWebsiteDialogContent(
                     Text(
                         text = stringResource(Res.string.website_disclaimer),
                         style = AppTheme.typography.caption,
-                        color = AppTheme.colors.onSurfaceVariant
+                        color = AppTheme.colors.onSurfaceVariant,
                     )
                 }
 
@@ -123,7 +123,7 @@ internal fun AddWebsiteDialogContent(
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End,
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     StandardButton(
                         text = stringResource(Res.string.cancel),
@@ -153,7 +153,7 @@ private fun WebsiteField(label: String, hint: String, value: String, onValueChan
         Text(
             text = label,
             style = AppTheme.typography.body,
-            color = AppTheme.colors.onSurface
+            color = AppTheme.colors.onSurface,
         )
         Spacer(modifier = Modifier.height(6.dp))
         TextField(

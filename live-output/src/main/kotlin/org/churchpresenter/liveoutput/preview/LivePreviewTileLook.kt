@@ -80,7 +80,7 @@ internal fun previewCrossfadeMs(outputSettings: AppSettings): Int {
     if (!bible.crossfade && !songs.crossfade) return 0
     return maxOf(
         if (bible.crossfade) bible.transitionDuration.toInt() else 0,
-        if (songs.crossfade) songs.transitionDuration.toInt() else 0
+        if (songs.crossfade) songs.transitionDuration.toInt() else 0,
     ).coerceAtLeast(MIN_PREVIEW_CROSSFADE_MS)
 }
 
@@ -107,7 +107,7 @@ internal fun previewBorderColor(isLive: Boolean, role: BusRole? = null): Color {
             else -> AppTheme.colors.outlineVariant
         },
         animationSpec = tween(300),
-        label = "border_color"
+        label = "border_color",
     )
     return borderColor
 }

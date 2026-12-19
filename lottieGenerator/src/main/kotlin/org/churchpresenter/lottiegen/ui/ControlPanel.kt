@@ -62,7 +62,7 @@ internal const val MAX_NUDGE_EM = 1f
 internal fun FieldRow(content: @Composable RowScope.() -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(7.dp)
+        horizontalArrangement = Arrangement.spacedBy(7.dp),
     ) {
         content()
     }
@@ -77,28 +77,28 @@ private fun PanelHeader() {
             .height(Tokens.HeaderHeight)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Box(
             modifier = Modifier
                 .size(26.dp)
                 .clip(AppTheme.shapes.tile)
                 .background(Tokens.LogoChipBg),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             // A lower third in miniature: a frame with a caption bar across its lower edge.
             Box(
                 modifier = Modifier
                     .size(width = 14.dp, height = 11.dp)
                     .border(1.3.dp, Tokens.LogoIcon, AppTheme.shapes.mark),
-                contentAlignment = Alignment.BottomStart
+                contentAlignment = Alignment.BottomStart,
             ) {
                 Box(
                     modifier = Modifier
                         .padding(start = 2.dp, bottom = 1.5.dp)
                         .size(width = 8.dp, height = 2.6.dp)
                         .clip(AppTheme.shapes.hairline)
-                        .background(Tokens.LogoIcon)
+                        .background(Tokens.LogoIcon),
                 )
             }
         }
@@ -109,7 +109,7 @@ private fun PanelHeader() {
             fontWeight = FontWeight.Bold,
             letterSpacing = (-0.21).sp,
             color = Tokens.TitleText,
-            maxLines = 1
+            maxLines = 1,
         )
     }
 }
@@ -129,7 +129,7 @@ fun ControlPanel(
         modifier = Modifier
             .fillMaxHeight()
             .width(panelWidth)
-            .background(Tokens.PanelBg)
+            .background(Tokens.PanelBg),
     ) {
         PanelHeader()
         Box(Modifier.fillMaxWidth().height(1.dp).background(Tokens.CardBorder))
@@ -140,7 +140,7 @@ fun ControlPanel(
                     .fillMaxSize()
                     .verticalScroll(scrollState)
                     .padding(start = 13.dp, end = 13.dp + PANEL_SCROLLBAR_GUTTER, top = 10.dp, bottom = 18.dp),
-                verticalArrangement = Arrangement.spacedBy(7.dp)
+                verticalArrangement = Arrangement.spacedBy(7.dp),
             ) {
                 CanvasSection(viewModel)
                 StyleLayoutSection(viewModel)
@@ -173,14 +173,14 @@ fun ControlPanel(
             text = {
                 Column {
                     Text(Strings.batchImportHint, fontSize = AppTheme.typography.caption.fontSize,
-                        color = Tokens.LabelText)
+                        color = Tokens.LabelText,)
                     Spacer(Modifier.height(8.dp))
                     LottieTextField(
                         value = batchImportText,
                         onValueChange = { batchImportText = it },
                         modifier = Modifier.fillMaxWidth().height(200.dp),
                         singleLine = false,
-                        placeholder = Strings.batchImportPlaceholder
+                        placeholder = Strings.batchImportPlaceholder,
                     )
                 }
             },
@@ -199,7 +199,7 @@ fun ControlPanel(
                     hierarchy = ButtonHierarchy.Secondary,
                     intent = ButtonIntent.Neutral,
                 )
-            }
+            },
         )
     }
 }

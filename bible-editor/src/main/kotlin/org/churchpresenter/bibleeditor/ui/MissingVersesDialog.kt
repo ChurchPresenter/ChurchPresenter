@@ -105,7 +105,7 @@ internal fun MissingVersesDialog(state: BibleEditorState) {
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(Res.string.bible_editor_missing_title),
                         fontSize = AppTheme.typography.reading.fontSize,
-                        fontWeight = FontWeight.Bold, color = colors.ink)
+                        fontWeight = FontWeight.Bold, color = colors.ink,)
                     Text(
                         when {
                             all == null -> stringResource(Res.string.bible_editor_checking)
@@ -120,7 +120,7 @@ internal fun MissingVersesDialog(state: BibleEditorState) {
                     )
                 }
                 EditorIconButton(painterResource(IconRes.drawable.ic_close),
-                    stringResource(Res.string.bible_editor_close), close, iconSize = 11.dp)
+                    stringResource(Res.string.bible_editor_close), close, iconSize = 11.dp,)
             }
             MissingStats(open.size, restored.size, all.orEmpty().map { it.book to it.chapter }.toSet().size)
             SegmentTrack(
@@ -146,10 +146,10 @@ internal fun MissingVersesDialog(state: BibleEditorState) {
 private fun MissingStats(open: Int, restored: Int, chapters: Int) {
     val colors = editorColors()
     Row(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        horizontalArrangement = Arrangement.spacedBy(8.dp),) {
         listOf(
             Triple(open, stringResource(Res.string.bible_editor_stat_missing),
-                if (open > 0) colors.warn else colors.good),
+                if (open > 0) colors.warn else colors.good,),
             Triple(restored, stringResource(Res.string.bible_editor_stat_restored), colors.good),
             Triple(chapters, stringResource(Res.string.bible_editor_stat_chapters), colors.ink),
         ).forEachIndexed { index, (n, label, ink) ->
@@ -159,11 +159,11 @@ private fun MissingStats(open: Int, restored: Int, chapters: Int) {
                 else -> colors.raise
             }
             Column(Modifier.weight(1f).clip(AppTheme.shapes.l).background(bg).padding(horizontal = 12.dp,
-                vertical = 10.dp)) {
+                vertical = 10.dp,)) {
                 Text(n.toString(), fontSize = AppTheme.typography.headline.fontSize, fontWeight = FontWeight.Bold,
-                    color = ink)
+                    color = ink,)
                 Text(label, Modifier.padding(top = 1.dp), fontSize = AppTheme.typography.captionSmall.fontSize,
-                    color = colors.dim)
+                    color = colors.dim,)
             }
         }
     }
@@ -177,7 +177,7 @@ private fun MissingList(state: BibleEditorState, shown: List<MissingVerse>) {
         groups.forEach { (book, verses) ->
             val name = state.bookNameOf(book)
             item(key = "book-$book") { Caption(name, Modifier.padding(start = 2.dp, end = 2.dp, top = 12.dp,
-                bottom = 6.dp)) }
+                bottom = 6.dp,)) }
             items(verses, key = { "${it.book}-${it.chapter}-${it.verse}" }) { verse ->
                 val fixed = state.isRestored(verse)
                 Row(
@@ -190,7 +190,7 @@ private fun MissingList(state: BibleEditorState, shown: List<MissingVerse>) {
                     Dot(if (fixed) colors.good else colors.warn, size = 8.dp)
                     Text("$name ${verse.chapter}:${verse.verse}", Modifier.weight(1f),
                         fontSize = AppTheme.typography.body.fontSize,
-                        fontWeight = FontWeight.SemiBold, color = colors.ink)
+                        fontWeight = FontWeight.SemiBold, color = colors.ink,)
                     Text(
                         stringResource(
                             if (fixed) {
@@ -232,15 +232,15 @@ private fun MissingEmpty(nothingMissing: Boolean, tab: MissingTab) {
         else -> Res.string.bible_editor_empty_all_done to Res.string.bible_editor_empty_all_done_body
     }
     Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 34.dp),
-        horizontalAlignment = Alignment.CenterHorizontally) {
+        horizontalAlignment = Alignment.CenterHorizontally,) {
         Box(Modifier.size(40.dp).clip(AppTheme.shapes.l).background(colors.goodBg),
-            contentAlignment = Alignment.Center) {
+            contentAlignment = Alignment.Center,) {
             Icon(painterResource(IconRes.drawable.ic_check), null, Modifier.size(18.dp), tint = colors.good)
         }
         Text(stringResource(title), Modifier.padding(top = 10.dp), fontSize = AppTheme.typography.subtitle.fontSize,
-            fontWeight = FontWeight.SemiBold, color = colors.ink)
+            fontWeight = FontWeight.SemiBold, color = colors.ink,)
         Text(stringResource(body), Modifier.padding(top = 3.dp), fontSize = AppTheme.typography.caption.fontSize,
-            color = colors.dim)
+            color = colors.dim,)
     }
 }
 

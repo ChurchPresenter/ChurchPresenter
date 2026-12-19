@@ -66,7 +66,7 @@ class MediaTabRecentFilesTest {
             waitForIdle()
             assertFalse(
                 showsExactly(BAR_LABEL),
-                "an empty bar would take a strip of height from the player for nothing"
+                "an empty bar would take a strip of height from the player for nothing",
             )
         }
     }
@@ -118,7 +118,7 @@ class MediaTabRecentFilesTest {
             waitForIdle()
             assertEquals(
                 1, renderedText().count { it == "every-week.mp4" },
-                "the same file twice in the bar is two chips that do the same thing"
+                "the same file twice in the bar is two chips that do the same thing",
             )
         }
     }

@@ -200,11 +200,11 @@ class PlanningCenterDownloadTest {
         assertTrue(reported.contains("planning-center"), "nothing was reported at all: '$reported'")
         assertTrue(
             reported.contains(deadUrl),
-            "the URL that failed has to be in it, or it names no target: '$reported'"
+            "the URL that failed has to be in it, or it names no target: '$reported'",
         )
         assertTrue(
             reported.substringAfter("failed — ").trim().isNotEmpty(),
-            "and the exception, or it says no more than the outcome already did: '$reported'"
+            "and the exception, or it says no more than the outcome already did: '$reported'",
         )
     }
 

@@ -82,7 +82,7 @@ internal fun ConnectionBar(
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         TextField(
             value = urlInput,
@@ -100,8 +100,8 @@ internal fun ConnectionBar(
                     connected -> AppTheme.colors.success
                     connecting || reconnecting -> AppTheme.colors.warning
                     else -> AppTheme.colors.error
-                }
-            )
+                },
+            ),
         )
 
         if (connected) {
@@ -179,7 +179,7 @@ internal fun ConnectionStatus(sttManager: STTManager) {
     Text(
         text = connStatus,
         style = AppTheme.typography.captionSmall,
-        color = if (connectError) AppTheme.colors.error else AppTheme.colors.onSurfaceVariant
+        color = if (connectError) AppTheme.colors.error else AppTheme.colors.onSurfaceVariant,
     )
 }
 
@@ -198,7 +198,7 @@ internal fun LivePreview(sttManager: STTManager, view: STTTabView, urlInput: Str
         stringResource(Res.string.stt_live_preview),
         style = AppTheme.typography.subtitle,
         fontWeight = FontWeight.Bold,
-        color = AppTheme.colors.onSurface
+        color = AppTheme.colors.onSurface,
     )
 
     val maxSeg = view.maxSegments
@@ -287,7 +287,7 @@ private fun TranscriptColumn(
                 Text(
                     text = applyHighlighting(segment.text, highlighting.words, highlighting.enabled, color),
                     style = style,
-                    modifier = Modifier.padding(vertical = 1.dp)
+                    modifier = Modifier.padding(vertical = 1.dp),
                 )
             }
             if (inProgress.isNotBlank()) {
@@ -295,13 +295,13 @@ private fun TranscriptColumn(
                     text = inProgress,
                     style = style,
                     color = color.copy(alpha = IN_PROGRESS_ALPHA),
-                    modifier = Modifier.padding(vertical = 1.dp)
+                    modifier = Modifier.padding(vertical = 1.dp),
                 )
             }
         }
         VerticalScrollbar(
             modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-            adapter = rememberScrollbarAdapter(scrollState)
+            adapter = rememberScrollbarAdapter(scrollState),
         )
     }
 }

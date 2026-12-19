@@ -126,7 +126,7 @@ class OffscreenOutputContentRenderTest {
                         kind = kind,
                         qaDisplayUrlState = qaDisplayUrl?.let { mutableStateOf(it) },
                         serverUrlState = serverUrl?.let { mutableStateOf(it) },
-                    )
+                    ),
                 )
             }
         }
@@ -312,7 +312,7 @@ class OffscreenOutputContentRenderTest {
         mode = Presenting.QA,
         seed = {
             setDisplayedQuestion(
-                Question(id = "q1", text = "How do we know the canon is settled?", timestamp = 0L)
+                Question(id = "q1", text = "How do we know the canon is settled?", timestamp = 0L),
             )
         },
     ) {
@@ -401,7 +401,7 @@ class OffscreenOutputContentRenderTest {
                     pronunciation = "el-o-heem'",
                     definition = "gods in the ordinary sense; the supreme God",
                     kjvUsage = "God (2346x)",
-                )
+                ),
             )
         },
     ) {

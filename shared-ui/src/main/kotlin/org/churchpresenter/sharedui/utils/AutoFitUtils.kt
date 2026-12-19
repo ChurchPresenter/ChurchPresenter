@@ -57,7 +57,7 @@ fun calculateAutoFitFontSize(
                 text = line,
                 style = style,
                 constraints = widthConstraints,
-                density = referenceDensity
+                density = referenceDensity,
             ).size.height
         }
         if (totalHeight <= availableHeight) low = mid else high = mid

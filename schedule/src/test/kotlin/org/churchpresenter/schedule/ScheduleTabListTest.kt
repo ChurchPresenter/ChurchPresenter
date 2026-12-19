@@ -100,7 +100,7 @@ class ScheduleTabListTest {
                     animationType = "none", animationDuration = 0,
                     isTimer = true, timerHours = 0, timerMinutes = 5, timerSeconds = 30,
                 )
-            }
+            },
         ) { vm, _ ->
             // An announcement with no text would otherwise render as a blank row.
             assertEquals("Timer 05:30", vm.scheduleItems.single().displayText)

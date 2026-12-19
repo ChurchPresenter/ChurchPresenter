@@ -37,7 +37,7 @@ class ControlLookTest {
                     Column {
                         Box(
                             Modifier.size(30.dp).testTag("on")
-                                .raisedKey(RoundedCornerShape(6.dp), elevationPalette().key) { clicks++ }
+                                .raisedKey(RoundedCornerShape(6.dp), elevationPalette().key) { clicks++ },
                         )
                         Box(
                             Modifier.size(30.dp).testTag("off")
@@ -45,7 +45,7 @@ class ControlLookTest {
                                     RoundedCornerShape(6.dp),
                                     elevationPalette().key,
                                     enabled = false,
-                                ) { clicks++ }
+                                ) { clicks++ },
                         )
                     }
                 }

@@ -49,7 +49,7 @@ class RemoteClientManager {
         if (clientId.isBlank()) return
         _lists = _lists.copy(
             allowedClients = _lists.allowedClients + clientId,
-            blockedClients = _lists.blockedClients - clientId
+            blockedClients = _lists.blockedClients - clientId,
         )
         file.save(_lists)
     }
@@ -104,7 +104,7 @@ class RemoteClientManager {
                 _lists.clientLabels - clientId
             } else {
                 _lists.clientLabels + (clientId to trimmed)
-            }
+            },
         )
         file.save(_lists)
     }

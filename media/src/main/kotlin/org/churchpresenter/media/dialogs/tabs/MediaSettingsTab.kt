@@ -56,7 +56,7 @@ fun MediaSettingsTab(
         modifier = Modifier
             .fillMaxSize()
             .background(AppTheme.colors.surfaceVariant)
-            .padding(8.dp)
+            .padding(8.dp),
     ) {
     Column(
         modifier = Modifier
@@ -65,7 +65,7 @@ fun MediaSettingsTab(
             .background(AppTheme.colors.surface, AppTheme.shapes.card)
             .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.3f), AppTheme.shapes.card)
             .padding(horizontal = 16.dp, vertical = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         SlideshowSection(settings, onSettingsChange)
         TransitionSection(settings, onSettingsChange)
@@ -85,13 +85,13 @@ private fun ColumnScope.SlideshowSection(
     // Auto-scroll interval with Loop checkbox
     Row(
         modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = stringResource(Res.string.auto_scroll_interval),
             style = AppTheme.typography.body,
             color = AppTheme.colors.onSurface,
-            modifier = Modifier.width(140.dp)
+            modifier = Modifier.width(140.dp),
         )
         SlimSlider(
             value = settings.pictureSettings.autoScrollInterval,
@@ -103,7 +103,7 @@ private fun ColumnScope.SlideshowSection(
             valueRange = 1f..30f,
             modifier = Modifier.weight(1f),
             trailingLabel = "${settings.pictureSettings.autoScrollInterval.toInt()}" +
-                stringResource(Res.string.seconds_suffix)
+                stringResource(Res.string.seconds_suffix),
         )
     }
 
@@ -116,7 +116,7 @@ private fun ColumnScope.SlideshowSection(
                     s.copy(pictureSettings = s.pictureSettings.copy(isLooping = value))
                 }
             },
-            modifier = Modifier.size(24.dp)
+            modifier = Modifier.size(24.dp),
         )
     }
 
@@ -130,7 +130,7 @@ private fun ColumnScope.SlideshowSection(
                     s.copy(presentationSettings = s.presentationSettings.copy(animateKeynote = value))
                 }
             },
-            modifier = Modifier.size(24.dp)
+            modifier = Modifier.size(24.dp),
         )
     }
 }
@@ -149,13 +149,13 @@ private fun ColumnScope.TransitionSection(
     // Transition duration slider with 50ms snap
     Row(
         modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = stringResource(Res.string.transition_duration),
             style = AppTheme.typography.body,
             color = AppTheme.colors.onSurface,
-            modifier = Modifier.width(140.dp)
+            modifier = Modifier.width(140.dp),
         )
         SlimSlider(
             value = settings.pictureSettings.transitionDuration,
@@ -169,7 +169,7 @@ private fun ColumnScope.TransitionSection(
             valueRange = 100f..2000f,
             modifier = Modifier.weight(1f),
             trailingLabel = settings.pictureSettings.transitionDuration.toInt().toString() +
-                stringResource(Res.string.unit_ms)
+                stringResource(Res.string.unit_ms),
         )
     }
 
@@ -198,7 +198,7 @@ private fun ColumnScope.TransitionSection(
                 fadeText,
                 slideLeftText,
                 slideRightText,
-                noneText
+                noneText,
             ).map { MenuEntry.Item(key = it, label = it) },
             selectedKey = when (animationType) {
                 AnimationType.CROSSFADE -> crossfadeText
@@ -229,13 +229,13 @@ private fun SectionHeader(text: String) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Box(
                 modifier = Modifier
                     .width(3.dp)
                     .height(18.dp)
-                    .background(AppTheme.colors.primary, AppTheme.shapes.mark)
+                    .background(AppTheme.colors.primary, AppTheme.shapes.mark),
             )
             Text(
                 text = text,
@@ -246,7 +246,7 @@ private fun SectionHeader(text: String) {
         HorizontalDivider(
             color = AppTheme.colors.outlineVariant.copy(alpha = 0.5f),
             thickness = 1.dp,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }
@@ -259,13 +259,13 @@ private fun SettingRow(
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = label,
             style = AppTheme.typography.body,
             color = AppTheme.colors.onSurfaceVariant,
-            modifier = Modifier.width(140.dp)
+            modifier = Modifier.width(140.dp),
         )
         content()
     }

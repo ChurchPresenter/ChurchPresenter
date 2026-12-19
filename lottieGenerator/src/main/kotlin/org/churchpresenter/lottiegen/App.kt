@@ -92,7 +92,7 @@ fun App(
                                 val deltaDp = with(density) { dragAmount.x.toDp().value }
                                 controlPanelWidth = (controlPanelWidth + deltaDp).coerceIn(350f, 800f)
                             }
-                        }
+                        },
                 )
 
                 PreviewPanel(
@@ -101,7 +101,7 @@ fun App(
                     statusText = viewModel.statusText,
                     canvasW = viewModel.config.canvasW,
                     canvasH = viewModel.config.canvasH,
-                    durationSeconds = viewModel.config.animDuration + viewModel.config.holdDuration
+                    durationSeconds = viewModel.config.animDuration + viewModel.config.holdDuration,
                 )
             }
         }

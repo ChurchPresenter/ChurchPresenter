@@ -82,7 +82,7 @@ internal fun readMemorySnapshot(memoryBean: MemoryMXBean, gcBeans: List<GarbageC
         nonHeapUsed = nonHeap.used,
         nonHeapCommitted = nonHeap.committed,
         gcCount = gcBeans.sumOf { if (it.collectionCount >= 0) it.collectionCount else 0L },
-        gcTimeMs = gcBeans.sumOf { if (it.collectionTime >= 0) it.collectionTime else 0L }
+        gcTimeMs = gcBeans.sumOf { if (it.collectionTime >= 0) it.collectionTime else 0L },
     )
 }
 
@@ -194,7 +194,7 @@ internal fun MemoryMonitorDialogContent(
             Text(
                 text = stringResource(Res.string.memory_monitor_heap),
                 style = AppTheme.typography.title,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
             )
             Spacer(Modifier.height(6.dp))
             LinearProgress(progress = usedFraction, modifier = Modifier.fillMaxWidth())
@@ -203,7 +203,7 @@ internal fun MemoryMonitorDialogContent(
             StatRow(stringResource(Res.string.memory_monitor_committed), formatMb(heapCommitted))
             StatRow(
                 stringResource(Res.string.memory_monitor_max),
-                if (heapMax > 0) formatMb(heapMax) else "—"
+                if (heapMax > 0) formatMb(heapMax) else "—",
             )
 
             Spacer(Modifier.height(14.dp))
@@ -213,7 +213,7 @@ internal fun MemoryMonitorDialogContent(
             Text(
                 text = stringResource(Res.string.memory_monitor_non_heap),
                 style = AppTheme.typography.title,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
             )
             Spacer(Modifier.height(6.dp))
             StatRow(stringResource(Res.string.memory_monitor_used), formatMb(nonHeapUsed))
@@ -226,13 +226,13 @@ internal fun MemoryMonitorDialogContent(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     text = stringResource(Res.string.memory_monitor_native_note),
                     style = AppTheme.typography.caption,
                     color = AppTheme.colors.onSurfaceVariant,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
                 Spacer(Modifier.height(8.dp))
                 StandardButton(
@@ -248,13 +248,13 @@ internal fun MemoryMonitorDialogContent(
 private fun StatRow(label: String, value: String) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(label, style = AppTheme.typography.body)
         Text(
             value,
             style = AppTheme.typography.body,
-            fontFamily = AppTheme.typography.code.fontFamily
+            fontFamily = AppTheme.typography.code.fontFamily,
         )
     }
 }
@@ -275,7 +275,7 @@ private fun HeapSparkline(history: List<Long>) {
         drawPath(
             path = path,
             color = lineColor,
-            style = Stroke(width = 2f)
+            style = Stroke(width = 2f),
         )
         // End-point marker
         val lastX = (history.size - 1) * stepX

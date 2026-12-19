@@ -41,10 +41,10 @@ class LibraryDatabaseEdgeCasesTest {
         database(name) { statement ->
             statement.executeUpdate(
                 "CREATE TABLE songs (id INTEGER PRIMARY KEY, title TEXT, lyrics TEXT, " +
-                    "verse_order TEXT, copyright TEXT, ccli_number TEXT)"
+                    "verse_order TEXT, copyright TEXT, ccli_number TEXT)",
             )
             statement.executeUpdate(
-                "INSERT INTO songs VALUES (1, 'Amazing Grace', '$lyrics', '$verseOrder', '', '')"
+                "INSERT INTO songs VALUES (1, 'Amazing Grace', '$lyrics', '$verseOrder', '', '')",
             )
         }
 
@@ -89,14 +89,14 @@ class LibraryDatabaseEdgeCasesTest {
         val file = database("names.sqlite") { statement ->
             statement.executeUpdate(
                 "CREATE TABLE songs (id INTEGER PRIMARY KEY, title TEXT, lyrics TEXT, " +
-                    "verse_order TEXT, copyright TEXT, ccli_number TEXT)"
+                    "verse_order TEXT, copyright TEXT, ccli_number TEXT)",
             )
             statement.executeUpdate(
-                "CREATE TABLE authors (id INTEGER PRIMARY KEY, first_name TEXT, last_name TEXT, display_name TEXT)"
+                "CREATE TABLE authors (id INTEGER PRIMARY KEY, first_name TEXT, last_name TEXT, display_name TEXT)",
             )
             statement.executeUpdate("CREATE TABLE authors_songs (author_id INTEGER, song_id INTEGER)")
             statement.executeUpdate(
-                "INSERT INTO songs VALUES (1, 'Amazing Grace', '${lyricsXml(verse("v", "1", "line"))}', '', '', '')"
+                "INSERT INTO songs VALUES (1, 'Amazing Grace', '${lyricsXml(verse("v", "1", "line"))}', '', '', '')",
             )
             statement.executeUpdate("INSERT INTO authors VALUES (1, 'John', 'Newton', '')")
             statement.executeUpdate("INSERT INTO authors VALUES (2, '', '', '')")
@@ -112,11 +112,11 @@ class LibraryDatabaseEdgeCasesTest {
         val file = database("numbers.sqlite") { statement ->
             statement.executeUpdate(
                 "CREATE TABLE songs (id INTEGER PRIMARY KEY, title TEXT, lyrics TEXT, " +
-                    "verse_order TEXT, copyright TEXT, ccli_number TEXT)"
+                    "verse_order TEXT, copyright TEXT, ccli_number TEXT)",
             )
             statement.executeUpdate("CREATE TABLE songs_songbooks (songbook_id INTEGER, song_id INTEGER, entry TEXT)")
             statement.executeUpdate(
-                "INSERT INTO songs VALUES (1, 'Amazing Grace', '${lyricsXml(verse("v", "1", "line"))}', '', '', '')"
+                "INSERT INTO songs VALUES (1, 'Amazing Grace', '${lyricsXml(verse("v", "1", "line"))}', '', '', '')",
             )
             statement.executeUpdate("INSERT INTO songs_songbooks VALUES (1, 1, '   ')")
             statement.executeUpdate("INSERT INTO songs_songbooks VALUES (2, 1, '12')")
@@ -197,7 +197,7 @@ class LibraryDatabaseEdgeCasesTest {
         val file = database("empty.sqlite") { statement ->
             statement.executeUpdate(
                 "CREATE TABLE songs (id INTEGER PRIMARY KEY, title TEXT, lyrics TEXT, " +
-                    "verse_order TEXT, copyright TEXT, ccli_number TEXT)"
+                    "verse_order TEXT, copyright TEXT, ccli_number TEXT)",
             )
         }
         val result = OpenLpDatabaseConverter.convert(file, File(temp, "out"))

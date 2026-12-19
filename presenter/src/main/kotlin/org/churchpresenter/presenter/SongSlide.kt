@@ -272,7 +272,7 @@ internal class SongSlide(
     val laBaseShadow = Shadow(
         color = laShadowColor.copy(alpha = laShadowAlpha),
         offset = Offset(6f * scaleFactor * laShadowSizeMul, 6f * scaleFactor * laShadowSizeMul),
-        blurRadius = 12f * scaleFactor * laShadowSizeMul
+        blurRadius = 12f * scaleFactor * laShadowSizeMul,
     )
     private val laStyleProfile = ss.elementStyle(SongStyleElement.NEXT_SECTION, songTarget)
 
@@ -281,7 +281,7 @@ internal class SongSlide(
         fontStyle = if (laItalic) FontStyle.Italic else FontStyle.Normal,
         textDecoration = combinedTextDecoration(laUnderline, laStyleProfile.strikethrough),
         letterSpacing = spacingEm(laStyleProfile.letterSpacing, laStyleProfile.fontSize).em,
-        shadow = if (laShadowEnabled) laBaseShadow else null
+        shadow = if (laShadowEnabled) laBaseShadow else null,
     )
 
     // Look-ahead next uses auto-fit capped at its own configured max
@@ -421,7 +421,7 @@ internal fun SongFrame.TextContent(section: LyricSection, lineIndex: Int, innerM
         }
         BoxWithConstraints(
             modifier = innerModifier,
-            contentAlignment = if (isLowerThird) Alignment.BottomCenter else contentAlignment
+            contentAlignment = if (isLowerThird) Alignment.BottomCenter else contentAlignment,
         ) {
             // Two blocks per language, because two things divide the lines and each division
             // wants its own box. A lyric line and a look-ahead line are drawn by one

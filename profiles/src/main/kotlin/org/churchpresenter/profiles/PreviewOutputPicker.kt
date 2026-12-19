@@ -127,7 +127,7 @@ fun outputsShowing(
         outputs += PreviewOutput(
             key = Constants.previewOutputKey(Constants.PREVIEW_OUTPUT_BROWSER_SOURCE, index),
             label = output.browserSourceLabelOr(
-                stringResource(Res.string.browser_source_output_label, index + 1)
+                stringResource(Res.string.browser_source_output_label, index + 1),
             ),
             size = outputSizeOf(output, OutputKind.BROWSER_SOURCE),
             showsMode = mode == null || showsContentFor(mode, profile),
@@ -218,8 +218,8 @@ fun PreviewOutputPicker(
                 onSettingsChange { s ->
                     s.copy(
                         projectionSettings = s.projectionSettings.copy(
-                            previewOutputSelections = s.projectionSettings.previewOutputSelections + (tabId to key)
-                        )
+                            previewOutputSelections = s.projectionSettings.previewOutputSelections + (tabId to key),
+                        ),
                     )
                 }
             },

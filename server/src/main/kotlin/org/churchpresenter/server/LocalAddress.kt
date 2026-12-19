@@ -61,7 +61,7 @@ internal fun localIpAddress(): String =
 internal fun chooseLocalAddress(candidates: List<LocalAddress>, routed: String?): String? {
     val onDefaultRoute = candidates.firstOrNull { it.address == routed && !it.isTunnel }
     val best = onDefaultRoute ?: candidates.minWithOrNull(
-        compareBy<LocalAddress>({ it.isTunnel }, { it.isLinkLocal }, { interfaceRank(it.interfaceName) })
+        compareBy<LocalAddress>({ it.isTunnel }, { it.isLinkLocal }, { interfaceRank(it.interfaceName) }),
     )
     return best?.address
 }

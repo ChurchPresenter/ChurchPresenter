@@ -50,7 +50,7 @@ private object JfxInit {
                         CrashReporter.reportWarning(
                             "JavaFX toolkit unavailable (continuing without it)",
                             throwable = t,
-                            tags = mapOf("subsystem" to "javafx_init")
+                            tags = mapOf("subsystem" to "javafx_init"),
                         )
                         return
                     }

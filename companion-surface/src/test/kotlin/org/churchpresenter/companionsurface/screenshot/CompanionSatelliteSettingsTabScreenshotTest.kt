@@ -286,7 +286,7 @@ class CompanionSatelliteSettingsTabScreenshotTest {
                     "ADD-DEVICE OK DEVICEID=$DEVICE_ID\n"
                 } else {
                     "ADD-DEVICE DEVICEID=$DEVICE_ID MESSAGE=\"Surface not found in Companion\"\n"
-                }
+                },
             )
             writer.flush()
             reader.readLines() // hold the connection until the client hangs up

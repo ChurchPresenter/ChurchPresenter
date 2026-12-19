@@ -123,7 +123,7 @@ internal class SlideLoader(
 
     private suspend fun renderSlides(file: File, renderWidth: Int) = CrashReporter.trace(
         operation = "presentation.render",
-        name = "Render ${file.extension.lowercase()} slides"
+        name = "Render ${file.extension.lowercase()} slides",
     ) {
         withContext(Dispatchers.Main) {
             state.clearCurrentSlideState()
@@ -162,7 +162,7 @@ internal class SlideLoader(
                             image = frame,
                             note = slide.notes,
                             fidelity = slide.fidelity,
-                            hasTimeline = slide.timeline != null
+                            hasTimeline = slide.timeline != null,
                         )
                         withContext(Dispatchers.Main) {
                             state.slideFiles.add(slideFile)
@@ -204,8 +204,8 @@ internal class SlideLoader(
                     tags = mapOf(
                         "subsystem" to "presentation",
                         "file.type" to file.extension.lowercase(),
-                        "failure.reason" to (state.loadError.value?.name?.lowercase() ?: "unknown")
-                    )
+                        "failure.reason" to (state.loadError.value?.name?.lowercase() ?: "unknown"),
+                    ),
                 )
             }
         } catch (e: CancellationException) {
@@ -222,7 +222,7 @@ internal class SlideLoader(
             CrashReporter.reportWarning(
                 "Presentation: Failed to render ${file.extension.lowercase()} slides",
                 throwable = e,
-                tags = mapOf("subsystem" to "presentation", "file.type" to file.extension.lowercase())
+                tags = mapOf("subsystem" to "presentation", "file.type" to file.extension.lowercase()),
             )
         } finally {
             if (!success) writer?.abort()
@@ -237,8 +237,8 @@ internal class SlideLoader(
             tags = mapOf(
                 "subsystem" to "presentation",
                 "file.type" to file.extension.lowercase(),
-                "failure.reason" to failure.error.name.lowercase()
-            )
+                "failure.reason" to failure.error.name.lowercase(),
+            ),
         )
     }
 

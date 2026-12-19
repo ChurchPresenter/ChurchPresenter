@@ -274,11 +274,11 @@ fun RemoteEventDialogContent(
 ) {
         Panel(
             modifier = Modifier.fillMaxSize(),
-            color = AppTheme.colors.background
+            color = AppTheme.colors.background,
         ) {
             Column(
                 modifier = Modifier.fillMaxSize().padding(20.dp),
-                verticalArrangement = Arrangement.SpaceBetween
+                verticalArrangement = Arrangement.SpaceBetween,
             ) {
                 // ── Header ────────────────────────────────────────────────────
                 RemoteEventHeader(actionLabel, typeIcon, typeAccent, remaining, onAllow)
@@ -292,7 +292,7 @@ fun RemoteEventDialogContent(
                     if (event.detail.isNotBlank()) {
                         Spacer(Modifier.height(4.dp))
                         Text(event.detail, style = AppTheme.typography.body,
-                            color = AppTheme.colors.onSurface.copy(alpha = 0.7f))
+                            color = AppTheme.colors.onSurface.copy(alpha = 0.7f),)
                     }
                     // Show client identity if present
                     if (event.clientId.isNotBlank()) {
@@ -311,7 +311,7 @@ fun RemoteEventDialogContent(
                             stringResource(Res.string.remote_queue_waiting_many, remaining)
                         },
                         style = AppTheme.typography.captionSmall,
-                        color = AppTheme.colors.onSurface.copy(alpha = 0.5f)
+                        color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
                     )
                 }
 
@@ -321,7 +321,7 @@ fun RemoteEventDialogContent(
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     // Left: block actions
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -329,13 +329,13 @@ fun RemoteEventDialogContent(
                             tooltip = stringResource(Res.string.block_permanently),
                             onClick = onBlockPermanently,
                             icon = Icons.Filled.Block,
-                            style = ActionIconStyle.ErrorOutlined
+                            style = ActionIconStyle.ErrorOutlined,
                         )
                         ActionIconButton(
                             tooltip = stringResource(Res.string.block_for_session),
                             onClick = onBlockForSession,
                             icon = Icons.Filled.RemoveCircle,
-                            style = ActionIconStyle.ErrorFilled
+                            style = ActionIconStyle.ErrorFilled,
                         )
                     }
 
@@ -345,27 +345,27 @@ fun RemoteEventDialogContent(
                             tooltip = stringResource(Res.string.deny),
                             onClick = onDeny,
                             icon = Icons.Filled.Close,
-                            style = ActionIconStyle.Outlined
+                            style = ActionIconStyle.Outlined,
                         )
                         ActionIconButton(
                             tooltip = stringResource(Res.string.allow_for_session),
                             onClick = onAllowForSession,
                             icon = Icons.Filled.Schedule,
-                            style = ActionIconStyle.PrimaryOutlined
+                            style = ActionIconStyle.PrimaryOutlined,
                         )
                         if (showAllowPermanently) {
                             ActionIconButton(
                                 tooltip = stringResource(Res.string.allow_permanently),
                                 onClick = onAllowPermanently,
                                 icon = Icons.Filled.Star,
-                                style = ActionIconStyle.SuccessFilled
+                                style = ActionIconStyle.SuccessFilled,
                             )
                         }
                         ActionIconButton(
                             tooltip = stringResource(Res.string.allow),
                             onClick = onAllow,
                             icon = Icons.Filled.Check,
-                            style = ActionIconStyle.PrimaryFilled
+                            style = ActionIconStyle.PrimaryFilled,
                         )
                     }
                 }
@@ -451,7 +451,7 @@ private fun RemoteEventHeader(
                 .size(38.dp)
                 .clip(AppTheme.shapes.card)
                 .background(typeAccent.copy(alpha = 0.15f)),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Icon(typeIcon, contentDescription = null, tint = typeAccent, modifier = Modifier.size(20.dp))
         }
@@ -461,7 +461,7 @@ private fun RemoteEventHeader(
             style = AppTheme.typography.title,
             fontWeight = FontWeight.Bold,
             color = typeAccent,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         // Badge showing how many are queued behind this one
         if (remaining > 0) {
@@ -469,13 +469,13 @@ private fun RemoteEventHeader(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .size(28.dp)
-                    .background(AppTheme.colors.error, CircleShape)
+                    .background(AppTheme.colors.error, CircleShape),
             ) {
                 Text(
                     text = "+$remaining",
                     style = AppTheme.typography.captionSmall,
                     color = AppTheme.colors.onError,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
                 )
             }
             Spacer(Modifier.width(8.dp))
@@ -500,7 +500,7 @@ private fun RemoteClientIdentity(
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(stringResource(Res.string.remote_client_label),
             style = AppTheme.typography.captionSmall,
-            color = AppTheme.colors.onSurface.copy(alpha = 0.5f))
+            color = AppTheme.colors.onSurface.copy(alpha = 0.5f),)
         Spacer(Modifier.width(4.dp))
         Column {
             // Label (if set) shown as primary identifier
@@ -514,7 +514,7 @@ private fun RemoteClientIdentity(
                         isClientKnownBlocked -> AppTheme.colors.error
                         else -> AppTheme.colors.onSurface
                     },
-                    maxLines = 1, overflow = TextOverflow.Ellipsis
+                    maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
             }
             // Raw device ID always shown (smaller when label present)
@@ -527,25 +527,25 @@ private fun RemoteClientIdentity(
                     isClientKnownBlocked -> AppTheme.colors.error
                     else -> AppTheme.colors.onSurface.copy(alpha = 0.7f)
                 },
-                maxLines = 1, overflow = TextOverflow.Ellipsis
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
         if (isClientKnownAllowed) {
             Spacer(Modifier.width(4.dp))
             Text(stringResource(Res.string.remote_client_allowed_badge),
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.primary)
+                color = AppTheme.colors.primary,)
         } else if (isClientKnownBlocked) {
             Spacer(Modifier.width(4.dp))
             Text(stringResource(Res.string.remote_client_blocked_badge),
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.error)
+                color = AppTheme.colors.error,)
         }
         if (isInstanceLinkFollower) {
             Spacer(Modifier.width(4.dp))
             Text(stringResource(Res.string.instance_link_follower_badge),
                 style = AppTheme.typography.captionSmall, fontWeight = FontWeight.SemiBold,
-                color = AppTheme.colors.primary)
+                color = AppTheme.colors.primary,)
         }
     }
 }

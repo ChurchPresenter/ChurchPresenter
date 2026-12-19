@@ -34,7 +34,7 @@ internal fun PicturesParts.applyListing(listing: FolderListing?) {
     // Load thumbnails in background
     scope.launch {
         thumbnails.reportThumbnailFailures(
-            imageFiles.mapNotNull { file -> thumbnails.decodeThumbnail(file) }
+            imageFiles.mapNotNull { file -> thumbnails.decodeThumbnail(file) },
         )
     }
 }

@@ -243,7 +243,7 @@ class ContinuationEngineTest {
         try {
             Config.applyContinuationSpeed("balanced")
             assertNull(ContinuationEngine.check(state, listOf(t), now + 5_000),
-                "0.45 coverage must fail the balanced (0.5) floor")
+                "0.45 coverage must fail the balanced (0.5) floor",)
 
             Config.applyContinuationSpeed("fast")
             val result = ContinuationEngine.check(state, listOf(t), now + 5_000)
@@ -282,7 +282,7 @@ class ContinuationEngineTest {
     @Test fun `an expired sticky still resolves from history`() = withChapterHistory {
         val t = fixture(listOf(EngineVerse("9-10-1", 9, 10, 1, "alpha beta gamma delta epsilon zeta", false)))
         val state = stateWithSticky(9, 15, "alpha beta gamma delta epsilon zeta",
-            expiresAt = System.currentTimeMillis() - 1_000L)
+            expiresAt = System.currentTimeMillis() - 1_000L,)
         state.touchChapterHistory(9, 10)
         assertEquals(10, assertNotNull(ContinuationEngine.checkChapterScope(state, t)).verse.chapter)
     }

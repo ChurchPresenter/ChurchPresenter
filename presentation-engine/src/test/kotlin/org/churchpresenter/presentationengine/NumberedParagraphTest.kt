@@ -211,7 +211,7 @@ class NumberedParagraphTest {
 
         assertOneLineEach(drawn)
         assertFalse(differ(frame(file), frame(deck(decorated.let { Setup(it.paragraph, it.run) }))),
-            "and the settled slide is the one a deck with no builds draws")
+            "and the settled slide is the one a deck with no builds draws",)
     }
 
     /** Each of [drawn] is one line tall, below the one before: a leak makes a layer two or three tall. */

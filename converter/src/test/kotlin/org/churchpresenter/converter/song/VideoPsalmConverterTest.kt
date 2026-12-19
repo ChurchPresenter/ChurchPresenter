@@ -73,7 +73,7 @@ class VideoPsalmConverterTest {
     fun `a tag names the section and an id numbers it`() {
         val file = book(
             """{Verses:[${verse("one")},${verse("hook", tag = 1)},${verse("two", id = 2)},
-               |${verse("part", tag = 3)}],Text:"Song"}""".trimMargin()
+               |${verse("part", tag = 3)}],Text:"Song"}""".trimMargin(),
         )
         val labels = VideoPsalmConverter.parse(file).songs[0].sections.map { it.label }
 
@@ -91,7 +91,7 @@ class VideoPsalmConverterTest {
         val file = book(
             """{Verses:[${verse("one")},${verse("hook", tag = 1)},${verse("two", id = 2)},
                |${verse("hook", tag = 1)},${verse("three", id = 3)},
-               |${verse("hook", tag = 1, id = 2)}],Text:"Song"}""".trimMargin()
+               |${verse("hook", tag = 1, id = 2)}],Text:"Song"}""".trimMargin(),
         )
         val sections = VideoPsalmConverter.parse(file).songs[0].sections
 
@@ -218,7 +218,7 @@ class VideoPsalmConverterTest {
                |${lines(2, "I've a message from the Lord", "Halleluyah", "'Tis recorded in His word", "Halleluyah")},
                |${mark(tag = 1, id = 0)},${lines(8, "Look and live", "My brother, live")},
                |${mark(id = 2)},${lines(3, "A message full of love", "Halleluyah")}],
-               |Text:"LOOK AND LIVE"}""".trimMargin()
+               |Text:"LOOK AND LIVE"}""".trimMargin(),
         )
         val sections = VideoPsalmConverter.parse(file).songs[0].sections
 
@@ -237,7 +237,7 @@ class VideoPsalmConverterTest {
         val file = book(
             """{Verses:[${mark()},${lines(2, "first", "verse")},${mark(tag = 1)},${lines(4, "the", "chorus")},
                |${mark(id = 2)},${lines(3, "second", "verse")},${mark(tag = 1)},${lines(5, "the", "chorus")}],
-               |Text:"Song"}""".trimMargin()
+               |Text:"Song"}""".trimMargin(),
         )
         val sections = VideoPsalmConverter.parse(file).songs[0].sections
 
@@ -249,7 +249,7 @@ class VideoPsalmConverterTest {
     fun `a slide of several lines is continued by the line its count numbers on to`() {
         val file = book(
             """{Verses:[${mark()},${verse("one\ntwo\nthree", id = 2)},${lines(5, "four", "five")}],
-               |Text:"Song"}""".trimMargin()
+               |Text:"Song"}""".trimMargin(),
         )
         val sections = VideoPsalmConverter.parse(file).songs[0].sections
 
@@ -262,7 +262,7 @@ class VideoPsalmConverterTest {
         val file = book(
             """{Verses:[${mark(tag = 4)},${lines(2, "a", "b")},
                |${mark(tag = 4)},${verse("one\ntwo\nthree\nfour", id = 5)},${verse("next\nverse", id = 6)}],
-               |Text:"Song"}""".trimMargin()
+               |Text:"Song"}""".trimMargin(),
         )
         val sections = VideoPsalmConverter.parse(file).songs[0].sections
 
@@ -274,7 +274,7 @@ class VideoPsalmConverterTest {
     fun `a song VideoPsalm wrote itself keeps each verse after an empty slide`() {
         val file = book(
             """{Verses:[${mark(tag = 4, id = 0)},${verse("TITLE", tag = 9, id = 0)},${verse("one\nverse")},
-               |${verse("the\nchorus", tag = 1, id = 0)},${verse("two\nverse", id = 2)}],Text:"Song"}""".trimMargin()
+               |${verse("the\nchorus", tag = 1, id = 0)},${verse("two\nverse", id = 2)}],Text:"Song"}""".trimMargin(),
         )
         val labels = VideoPsalmConverter.parse(file).songs[0].sections.map { it.label }
 
@@ -291,7 +291,7 @@ class VideoPsalmConverterTest {
     fun `credits stored across several lines are flattened onto one`() {
         val file = book(
             """{Author:"И. Проханов,\nЕ. Gebhardt",Composer:"W. Doane",Copyright:"1905\nPublic domain",
-               |CCLI:"1234",Verses:[${verse("line")}],Text:"Song"}""".trimMargin()
+               |CCLI:"1234",Verses:[${verse("line")}],Text:"Song"}""".trimMargin(),
         )
         val song = VideoPsalmConverter.parse(file).songs[0]
 
@@ -306,7 +306,7 @@ class VideoPsalmConverterTest {
         val file = book("""{Sequence:"V1 C1 V2 C2 ",Verses:[${verse("line")}],Text:"Song"}""")
         assertEquals(
             listOf("Verse 1", "Chorus 1", "Verse 2", "Chorus 2"),
-            VideoPsalmConverter.parse(file).songs[0].sequence
+            VideoPsalmConverter.parse(file).songs[0].sequence,
         )
     }
 
@@ -314,11 +314,11 @@ class VideoPsalmConverterTest {
     fun `every letter the sequence names a section with is understood`() {
         assertEquals(
             listOf("Verse 1", "Chorus 1", "Chorus 2", "Pre-Chorus 1", "Bridge 1", "Tag 1"),
-            VideoPsalmConverter.sequenceLabels("V1 C1 R2 P1 B1 T1")
+            VideoPsalmConverter.sequenceLabels("V1 C1 R2 P1 B1 T1"),
         )
         assertEquals(
             listOf("Intro", "Outro", "Slide 2", "Instrumental", "Other"),
-            VideoPsalmConverter.sequenceLabels("E O S2 I N")
+            VideoPsalmConverter.sequenceLabels("E O S2 I N"),
         )
     }
 
@@ -331,7 +331,7 @@ class VideoPsalmConverterTest {
     fun `converting writes one file per song into a folder named after the book`() {
         val file = book(
             """{Alias:"1",Author:"И. Проханов",CCLI:"1234",Verses:[${verse("one")},${verse("hook", tag = 1)}],
-               |Text:"Слава Богу"},{Alias:"2",Verses:[${verse("two")}],Text:"Вторая"}""".trimMargin()
+               |Text:"Слава Богу"},{Alias:"2",Verses:[${verse("two")}],Text:"Вторая"}""".trimMargin(),
         )
         val result = VideoPsalmConverter.convert(file, temp)
 
@@ -339,7 +339,7 @@ class VideoPsalmConverterTest {
         val folder = File(temp, "Песнь Возрождения")
         assertEquals(
             listOf("0001 - Слава Богу.song", "0002 - Вторая.song"),
-            result.outputFiles.map { it.name }
+            result.outputFiles.map { it.name },
         )
         assertTrue(result.outputFiles.all { it.parentFile == folder }, folder.path)
 
@@ -355,11 +355,11 @@ class VideoPsalmConverterTest {
     fun `two songs sharing a title and a number both survive`() {
         val file = book(
             """{Alias:"1",Verses:[${verse("one")}],Text:"Осанна"},
-               |{Alias:"1",Verses:[${verse("two")}],Text:"Осанна"}""".trimMargin()
+               |{Alias:"1",Verses:[${verse("two")}],Text:"Осанна"}""".trimMargin(),
         )
         assertEquals(
             listOf("0001 - Осанна.song", "0001 - Осанна (2).song"),
-            VideoPsalmConverter.convert(file, temp).outputFiles.map { it.name }
+            VideoPsalmConverter.convert(file, temp).outputFiles.map { it.name },
         )
     }
 
@@ -422,7 +422,7 @@ class VideoPsalmConverterTest {
         val file = book(
             """{ID:1,Alias:"WP Scores 001",Verses:[${verse("one")}],Text:"First"},
                |{ID:2,Alias:"12a",Verses:[${verse("two")}],Text:"Second"},
-               |{ID:3,Alias:"104",Verses:[${verse("three")}],Text:"Third"}""".trimMargin()
+               |{ID:3,Alias:"104",Verses:[${verse("three")}],Text:"Third"}""".trimMargin(),
         )
         val parser = SongFileParser()
         val songs = VideoPsalmConverter.convert(file, temp).outputFiles
@@ -443,7 +443,7 @@ class VideoPsalmConverterTest {
     fun `the rail entry describes the book without converting it`() {
         val file = book(
             """{Alias:"1",Sequence:"V1 C1",Verses:[${verse("one")},${verse("hook", tag = 1)}],Text:"Слава"},
-               |{Alias:"2",Verses:[${verse("two")}],Text:"Вторая"}""".trimMargin()
+               |{Alias:"2",Verses:[${verse("two")}],Text:"Вторая"}""".trimMargin(),
         )
         val info = VideoPsalmFormat.describe(file)
 

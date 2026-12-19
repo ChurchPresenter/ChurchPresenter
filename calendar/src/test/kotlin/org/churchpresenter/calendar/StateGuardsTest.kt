@@ -194,7 +194,7 @@ class StateGuardsTest {
         state.updatePreferences(
             state.document.preferences.copy(
                 sections = listOf(SectionStyle("Baptism", "#111111"), SectionStyle("Word", "#222222")),
-            )
+            ),
         )
 
         state.renameSection("Baptism", "Word")
@@ -359,8 +359,8 @@ class StateGuardsTest {
                 presets = listOf(
                     ItemPreset(id = "p1", name = "Countdown", item = song("t")),
                     ItemPreset(id = "p2", name = "Clip", item = song("m")),
-                )
-            )
+                ),
+            ),
         )
         val state = state(presets = store)
         state.reloadPresets(io = Dispatchers.Unconfined)

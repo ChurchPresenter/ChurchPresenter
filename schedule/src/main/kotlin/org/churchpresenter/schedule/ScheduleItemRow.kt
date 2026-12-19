@@ -158,7 +158,7 @@ private fun RowScope.ScheduleRowActionButtons(
             text = stringResource(Res.string.tooltip_remove),
             onClick = onRemove,
             size = actionSize,
-            tooltipBelow = removeFirst
+            tooltipBelow = removeFirst,
         )
     }
 
@@ -173,7 +173,7 @@ private fun RowScope.ScheduleRowActionButtons(
             onClick = onMarkNotDone,
             modifier = Modifier.testTag(SCHEDULE_ROW_NOT_DONE_TAG),
             size = actionSize,
-            tooltipBelow = removeFirst
+            tooltipBelow = removeFirst,
         )
     }
     ScheduleRowActionButton(
@@ -181,21 +181,21 @@ private fun RowScope.ScheduleRowActionButtons(
         text = stringResource(Res.string.tooltip_move_up),
         onClick = onMoveUp,
         size = actionSize,
-        tooltipBelow = removeFirst
+        tooltipBelow = removeFirst,
     )
     ScheduleRowActionButton(
         painter = painterResource(IconRes.drawable.ic_arrow_down),
         text = stringResource(Res.string.tooltip_move_down),
         onClick = onMoveDown,
         size = actionSize,
-        tooltipBelow = removeFirst
+        tooltipBelow = removeFirst,
     )
     ScheduleRowActionButton(
         painter = painterResource(IconRes.drawable.ic_note),
         text = stringResource(Res.string.tooltip_note),
         onClick = onToggleNote,
         size = actionSize,
-        tooltipBelow = removeFirst
+        tooltipBelow = removeFirst,
     )
     if (!isSection && LocalShowControlEnabled.current) {
         ScheduleRowActionButton(
@@ -204,7 +204,7 @@ private fun RowScope.ScheduleRowActionButtons(
             onClick = onEditActions,
             modifier = Modifier.testTag(SCHEDULE_ROW_ACTIONS_BUTTON_TAG),
             size = actionSize,
-            tooltipBelow = removeFirst
+            tooltipBelow = removeFirst,
         )
     }
     if (!removeFirst) removeButton()
@@ -216,7 +216,7 @@ private fun RowScope.ScheduleRowActionButtons(
             onClick = onEditLabel,
             modifier = Modifier.padding(start = 2.dp),
             size = actionSize,
-            tooltipBelow = removeFirst
+            tooltipBelow = removeFirst,
         )
     } else {
         ScheduleRowActionButton(
@@ -225,7 +225,7 @@ private fun RowScope.ScheduleRowActionButtons(
             onClick = onPresent,
             modifier = Modifier.padding(start = 2.dp),
             size = actionSize,
-            tooltipBelow = removeFirst
+            tooltipBelow = removeFirst,
         )
     }
 }
@@ -299,7 +299,7 @@ internal fun ScheduleItemRow(
                     lift = if (isSelected) CARD_LIFT_SELECTED else CARD_LIFT,
                     moves = false,
                 )
-                .border(1.dp, colors.border, CARD_SHAPE)
+                .border(1.dp, colors.border, CARD_SHAPE),
         ) {
             Row(
                 modifier = Modifier
@@ -311,12 +311,12 @@ internal fun ScheduleItemRow(
                         end = 6.dp,
 
                         top = if (isSection) SECTION_ROW_PADDING else density.rowPadding(),
-                        bottom = if (isSection) SECTION_ROW_PADDING else density.rowPadding()
+                        bottom = if (isSection) SECTION_ROW_PADDING else density.rowPadding(),
                     )
                     .heightIn(min = if (isSection) 0.dp else density.rowMinHeight())
                     .height(IntrinsicSize.Min),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 val thumbnail by rememberScheduleThumbnail(item, showThumbnail && !isSection)
                 ScheduleRowDragHandle(item, isSection, dragHandleModifier, thumbnail, density, showThumbnail)
@@ -410,16 +410,16 @@ Row(
             Brush.horizontalGradient(
                 0f to Color.Transparent,
                 GRADIENT_MIDPOINT to cardBg.copy(alpha = 0.82f),
-                1f to cardBg.copy(alpha = 0.82f)
-            )
+                1f to cardBg.copy(alpha = 0.82f),
+            ),
         )
         .padding(start = 20.dp)
         .finalPassCombinedClickable(
             onClick = { onSelect() },
-            onDoubleClick = if (!isSection) { { onPresent() } } else null
+            onDoubleClick = if (!isSection) { { onPresent() } } else null,
         ),
     horizontalArrangement = Arrangement.spacedBy(1.dp),
-    verticalAlignment = Alignment.CenterVertically
+    verticalAlignment = Alignment.CenterVertically,
 ) {
     ScheduleRowActionButtons(
         isSection = isSection,
@@ -456,10 +456,10 @@ private fun ScheduleRowLegacyActions(
             .padding(start = 12.dp, end = 6.dp, bottom = 2.dp)
             .finalPassCombinedClickable(
                 onClick = { onSelect() },
-                onDoubleClick = if (!isSection) { { onPresent() } } else null
+                onDoubleClick = if (!isSection) { { onPresent() } } else null,
             ),
         horizontalArrangement = Arrangement.spacedBy(1.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         ScheduleRowActionButtons(
             isSection = isSection,

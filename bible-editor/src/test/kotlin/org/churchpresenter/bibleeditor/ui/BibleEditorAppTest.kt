@@ -43,7 +43,7 @@ class BibleEditorAppTest {
                 setContent {
                     ChurchPresenterTheme(themeMode = ThemeMode.LIGHT) {
                         BibleEditorApp(empty, File(empty, "data"), onClose = {}, io = Dispatchers.Unconfined,
-                            tickClock = false)
+                            tickClock = false,)
                     }
                 }
                 awaitText("No Bible files found in ${empty.path}")
@@ -63,7 +63,7 @@ class BibleEditorAppTest {
                 setContent {
                     ChurchPresenterTheme(themeMode = ThemeMode.LIGHT) {
                         BibleEditorApp(empty, File(empty, "data"), onClose = {}, io = Dispatchers.Unconfined,
-                            clock = { reads++; 0L })
+                            clock = { reads++; 0L },)
                     }
                 }
                 mainClock.advanceTimeByFrame()

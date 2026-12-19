@@ -105,7 +105,7 @@ internal fun MainTabArea(
                 fadeIn(tween(CONTENT_CROSSFADE_MS)) togetherWith fadeOut(tween(CONTENT_CROSSFADE_MS))
             },
             modifier = Modifier.fillMaxWidth().weight(1f),
-            label = "tab_content"
+            label = "tab_content",
         ) { tab ->
             tabContent(tab)
         }
@@ -119,7 +119,7 @@ private fun TabBar(tabBar: TabBarState, actions: TabBarActions) {
         modifier = Modifier.fillMaxWidth()
             .clip(TAB_BAR_SHAPE)
             .background(AppTheme.colors.surface),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         TabSection(
             modifier = Modifier.weight(1f),
@@ -127,7 +127,7 @@ private fun TabBar(tabBar: TabBarState, actions: TabBarActions) {
             selectedTabIndex = tabBar.selectedTabIndex,
             labelStyle = tabBar.labelStyle,
             labelMargin = tabBar.labelMargin,
-            onTabSelected = actions.onTabSelected
+            onTabSelected = actions.onTabSelected,
         )
         TabVisibilityMenu(tabBar.hiddenTabs, actions.onToggleTabHidden)
         Tooltip(text = stringResource(Res.string.background)) {

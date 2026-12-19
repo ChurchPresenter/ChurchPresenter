@@ -74,7 +74,7 @@ internal fun ActivityContent(activity: List<ActivityPoint>) {
             StatCard(
                 stringResource(Res.string.ccli_stat_busiest),
                 if (busiest != null) "${busiest.label} (${busiest.songCount + busiest.verseCount})" else "—",
-                AppTheme.colors.warning
+                AppTheme.colors.warning,
             )
         }
 
@@ -86,13 +86,13 @@ internal fun ActivityContent(activity: List<ActivityPoint>) {
                 stringResource(Res.string.ccli_activity_title),
                 style = AppTheme.typography.subtitle,
                 fontWeight = FontWeight.SemiBold,
-                color = AppTheme.colors.onSurface
+                color = AppTheme.colors.onSurface,
             )
             Spacer(Modifier.width(8.dp))
             Text(
                 "${activity.first().label} – ${activity.last().label}",
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
 
@@ -101,13 +101,13 @@ internal fun ActivityContent(activity: List<ActivityPoint>) {
             data = activity,
             songColor = primary,
             verseColor = verseColor,
-            modifier = Modifier.weight(1f).fillMaxWidth()
+            modifier = Modifier.weight(1f).fillMaxWidth(),
         )
 
         // Legend
         Row(
             horizontalArrangement = Arrangement.Center,
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
         ) {
             LegendDot(primary)
             Spacer(Modifier.width(4.dp))
@@ -122,7 +122,7 @@ internal fun ActivityContent(activity: List<ActivityPoint>) {
             Text(
                 stringResource(Res.string.ccli_legend_bible),
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.onSurfaceVariant
+                color = AppTheme.colors.onSurfaceVariant,
             )
         }
     }
@@ -137,13 +137,13 @@ internal fun ChartPanelHeader(title: String, subtitle: String) {
             title,
             style = AppTheme.typography.subtitle,
             fontWeight = FontWeight.SemiBold,
-            color = AppTheme.colors.onSurface
+            color = AppTheme.colors.onSurface,
         )
         Text(
             subtitle,
             style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurfaceVariant,
-            modifier = Modifier.padding(top = 2.dp)
+            modifier = Modifier.padding(top = 2.dp),
         )
     }
 }
@@ -168,7 +168,7 @@ internal fun TopItemsChart(
     Box(modifier = modifier) {
         Column(
             modifier = Modifier.fillMaxSize().verticalScroll(scrollState).padding(end = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(11.dp)
+            verticalArrangement = Arrangement.spacedBy(11.dp),
         ) {
             data.forEach { (label, value) ->
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.fillMaxWidth()) {
@@ -179,13 +179,13 @@ internal fun TopItemsChart(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             style = AppTheme.typography.caption,
-                            color = AppTheme.colors.onSurface
+                            color = AppTheme.colors.onSurface,
                         )
                         Spacer(Modifier.width(6.dp))
                         Text(
                             "$value",
                             style = AppTheme.typography.caption.copy(fontWeight = FontWeight.Bold),
-                            color = accent
+                            color = accent,
                         )
                     }
                     Box(
@@ -193,14 +193,14 @@ internal fun TopItemsChart(
                             .fillMaxWidth()
                             .height(6.dp)
                             .clip(AppTheme.shapes.badge)
-                            .background(trackColor)
+                            .background(trackColor),
                     ) {
                         Box(
                             modifier = Modifier
                                 .fillMaxHeight()
                                 .fillMaxWidth(fraction = value.toFloat() / maxValue)
                                 .clip(AppTheme.shapes.badge)
-                                .background(barBrush)
+                                .background(barBrush),
                         )
                     }
                 }
@@ -208,7 +208,7 @@ internal fun TopItemsChart(
         }
         VerticalScrollbar(
             modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-            adapter = rememberScrollbarAdapter(scrollState)
+            adapter = rememberScrollbarAdapter(scrollState),
         )
     }
 }
@@ -260,13 +260,13 @@ private fun ActivityBarChart(
                             tooltip = { ActivityTooltip(pt, songsLabel, versesLabel) },
                             tooltipPlacement = TooltipPlacement.ComponentRect(
                                 anchor = Alignment.TopCenter,
-                                offset = DpOffset(0.dp, (-TOOLTIP_VERTICAL_OFFSET_DP).dp)
-                            )
+                                offset = DpOffset(0.dp, (-TOOLTIP_VERTICAL_OFFSET_DP).dp),
+                            ),
                         ) {
                             Row(
                                 modifier = Modifier.fillMaxSize(),
                                 verticalAlignment = Alignment.Bottom,
-                                horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterHorizontally)
+                                horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterHorizontally),
                             ) {
                                 if (pt.songCount > 0) {
                                     Box(
@@ -274,7 +274,7 @@ private fun ActivityBarChart(
                                             .width(barWidth)
                                             .fillMaxHeight(songFrac.coerceIn(MIN_BAR_FRACTION, 1f))
                                             .clip(barCorner)
-                                            .background(songBrush)
+                                            .background(songBrush),
                                     )
                                 }
                                 if (pt.verseCount > 0) {
@@ -283,7 +283,7 @@ private fun ActivityBarChart(
                                             .width(barWidth)
                                             .fillMaxHeight(verseFrac.coerceIn(MIN_BAR_FRACTION, 1f))
                                             .clip(barCorner)
-                                            .background(verseBrush)
+                                            .background(verseBrush),
                                     )
                                 }
                             }
@@ -296,7 +296,7 @@ private fun ActivityBarChart(
         // X-axis labels (aligned under the plot area, past the 30dp y-axis gutter)
         Row(
             modifier = Modifier.fillMaxWidth().padding(start = 30.dp),
-            horizontalArrangement = Arrangement.Start
+            horizontalArrangement = Arrangement.Start,
         ) {
             data.forEachIndexed { idx, pt ->
                 Box(modifier = Modifier.weight(1f)) {
@@ -307,7 +307,7 @@ private fun ActivityBarChart(
                             color = labelColor,
                             textAlign = TextAlign.Center,
                             maxLines = 2,
-                            modifier = Modifier.align(Alignment.Center)
+                            modifier = Modifier.align(Alignment.Center),
                         )
                     }
                 }
@@ -325,7 +325,7 @@ private fun RowScope.StatCard(label: String, value: String, color: Color) {
             .weight(1f)
             .background(color.copy(alpha = 0.10f), AppTheme.shapes.card)
             .border(1.dp, color.copy(alpha = 0.35f), AppTheme.shapes.card)
-            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
         Text(
             value,
@@ -333,13 +333,13 @@ private fun RowScope.StatCard(label: String, value: String, color: Color) {
             fontWeight = FontWeight.Bold,
             color = color,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
         )
         Text(
             label,
             style = AppTheme.typography.captionStrong,
             color = AppTheme.colors.onSurfaceVariant,
-            modifier = Modifier.padding(top = 2.dp)
+            modifier = Modifier.padding(top = 2.dp),
         )
     }
 }
@@ -361,24 +361,24 @@ private fun ActivityTooltip(point: ActivityPoint, songsLabel: String, versesLabe
     Panel(
         color = AppTheme.colors.inverseSurface,
         shape = AppTheme.shapes.xs,
-        tonalElevation = 4.dp
+        tonalElevation = 4.dp,
     ) {
         Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
             Text(
                 point.label,
                 color = AppTheme.colors.inverseOnSurface,
                 style = AppTheme.typography.captionStrong,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
             )
             Text(
                 "$songsLabel: ${point.songCount}",
                 color = AppTheme.colors.inverseOnSurface,
-                style = AppTheme.typography.caption
+                style = AppTheme.typography.caption,
             )
             Text(
                 "$versesLabel: ${point.verseCount}",
                 color = AppTheme.colors.inverseOnSurface,
-                style = AppTheme.typography.caption
+                style = AppTheme.typography.caption,
             )
         }
     }
@@ -389,7 +389,7 @@ private fun ActivityTooltip(point: ActivityPoint, songsLabel: String, versesLabe
 private fun ActivityYAxis(maxTotal: Int, labelColor: Color) {
     Column(
         modifier = Modifier.width(30.dp).fillMaxHeight().padding(bottom = 4.dp),
-        verticalArrangement = Arrangement.SpaceBetween
+        verticalArrangement = Arrangement.SpaceBetween,
     ) {
         for (i in AXIS_TICK_COUNT downTo 0) {
             Text(
@@ -397,7 +397,7 @@ private fun ActivityYAxis(maxTotal: Int, labelColor: Color) {
                 style = AppTheme.typography.micro,
                 color = labelColor,
                 textAlign = TextAlign.End,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
         }
     }

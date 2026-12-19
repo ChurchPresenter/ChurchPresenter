@@ -49,7 +49,7 @@ class SongFormatAdaptersTest {
     fun `SongBeamer describes and converts one file at a time`() {
         val input = sng("grace.sng")
         assertEquals(SongPreviewInfo("Amazing Grace", sectionCount = 1, verseOrder = listOf("Verse 1")),
-            SongBeamerFormat.describe(input))
+            SongBeamerFormat.describe(input),)
         assertEquals("grace.song", SongBeamerFormat.outputNameFor(input))
         assertTrue(SongBeamerFormat.convert(input, out("sb")).outputFiles.single().exists())
     }
@@ -124,12 +124,12 @@ class SongFormatAdaptersTest {
             connection.createStatement().use { statement ->
                 statement.executeUpdate(
                     "CREATE TABLE songs (id INTEGER PRIMARY KEY, title TEXT, lyrics TEXT, " +
-                        "verse_order TEXT, copyright TEXT, ccli_number TEXT)"
+                        "verse_order TEXT, copyright TEXT, ccli_number TEXT)",
                 )
                 statement.executeUpdate(
                     "INSERT INTO songs VALUES (1, 'Amazing Grace', " +
                         "'<song version=\"1.0\"><lyrics><verse type=\"v\" label=\"1\">" +
-                        "<![CDATA[Amazing grace]]></verse></lyrics></song>', '', 'Public Domain', '22025')"
+                        "<![CDATA[Amazing grace]]></verse></lyrics></song>', '', 'Public Domain', '22025')",
                 )
             }
         }
@@ -318,7 +318,7 @@ class SongFormatAdaptersTest {
         assertEquals(1, MediaShoutFormat.describe(input).songCount)
         assertEquals("service", MediaShoutFormat.outputNameFor(input))
         assertEquals(listOf("Amazing Grace.song"),
-            MediaShoutFormat.convert(input, out("ms-out")).outputFiles.map { it.name })
+            MediaShoutFormat.convert(input, out("ms-out")).outputFiles.map { it.name },)
     }
 
     @Test

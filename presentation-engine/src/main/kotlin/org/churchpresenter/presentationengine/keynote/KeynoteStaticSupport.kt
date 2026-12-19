@@ -52,7 +52,7 @@ internal object KeynoteStaticSupport {
                 apxlXml = scan.apxlXml,
                 exists = { it in scan.allEntryNames },
             ),
-            notes = resolveNotes(scan.apxlXml, scan.iwaNotes)
+            notes = resolveNotes(scan.apxlXml, scan.iwaNotes),
         )
     }
 
@@ -101,7 +101,7 @@ internal object KeynoteStaticSupport {
                 apxlXml = apxlXml,
                 exists = { File(dir, it).isFile },
             ).map { if (File(it).isAbsolute) it else File(dir, it).absolutePath },
-            notes = resolveNotes(apxlXml, iwaNotes)
+            notes = resolveNotes(apxlXml, iwaNotes),
         )
     }
 

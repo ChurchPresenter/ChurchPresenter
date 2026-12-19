@@ -190,7 +190,7 @@ fun CalendarDocument.savingTemplate(
             items = rows.items,
             plannedSeconds = rows.plannedSeconds,
             timing = rows.timing,
-        )
+        ),
     )
 }
 

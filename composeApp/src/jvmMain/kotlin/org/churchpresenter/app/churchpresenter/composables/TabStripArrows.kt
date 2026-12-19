@@ -52,7 +52,7 @@ fun TabStripBackArrow(scrollState: ScrollState) {
             Res.string.tab_strip_scroll_back,
             TAB_STRIP_ARROW_BACK_TAG,
             coroutineScope,
-            scrollState
+            scrollState,
         ) {
             (scrollState.value - TAB_SCROLL_STEP).coerceAtLeast(0)
         }
@@ -69,7 +69,7 @@ fun TabStripForwardArrow(scrollState: ScrollState) {
             Res.string.tab_strip_scroll_forward,
             TAB_STRIP_ARROW_FORWARD_TAG,
             coroutineScope,
-            scrollState
+            scrollState,
         ) {
             (scrollState.value + TAB_SCROLL_STEP).coerceAtMost(scrollState.maxValue)
         }

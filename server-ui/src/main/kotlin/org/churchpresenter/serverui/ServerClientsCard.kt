@@ -306,7 +306,7 @@ internal fun ConnectionQrDialog(serverUrl: String, apiKey: String?, onDismiss: (
         onCloseRequest = onDismiss,
         state = rememberCenteredDialogState(mainWindowState, 400.dp, 500.dp),
         title = stringResource(Res.string.connection_qr_title),
-        resizable = false
+        resizable = false,
     ) {
         AppWindowRoot(theme = if (isDark) ThemeMode.DARK else ThemeMode.LIGHT) {
             ConnectionQrDialogContent(serverUrl = serverUrl, apiKey = apiKey, onDismiss = onDismiss)
@@ -332,19 +332,19 @@ fun ConnectionQrDialogContent(serverUrl: String, apiKey: String?, onDismiss: () 
 
     Panel(
         modifier = Modifier.fillMaxSize(),
-        color = AppTheme.colors.background
+        color = AppTheme.colors.background,
     ) {
         Column(
             modifier = Modifier.fillMaxSize().padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             if (qrBitmap != null) {
                 Image(
                     bitmap = qrBitmap,
                     contentDescription = null,
                     modifier = Modifier.size(300.dp),
-                    contentScale = ContentScale.Fit
+                    contentScale = ContentScale.Fit,
                 )
             }
             Column(
@@ -352,13 +352,13 @@ fun ConnectionQrDialogContent(serverUrl: String, apiKey: String?, onDismiss: () 
                     .fillMaxWidth()
                     .background(AppTheme.colors.surfaceVariant, AppTheme.shapes.tag)
                     .padding(horizontal = 10.dp, vertical = 6.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 SelectionContainer {
                     Text(
                         text = qrContent,
                         style = AppTheme.typography.caption.copy(fontFamily = AppTheme.typography.code.fontFamily),
-                        color = AppTheme.colors.onSurface
+                        color = AppTheme.colors.onSurface,
                     )
                 }
             }

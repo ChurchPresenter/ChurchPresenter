@@ -96,7 +96,7 @@ internal fun ColumnDivider(height: Dp = LibraryMetrics.rowHeight) {
     Box(
         Modifier.width(1.dp)
             .height(height)
-            .background(AppTheme.colors.onSurface.copy(alpha = HAIRLINE_ALPHA))
+            .background(AppTheme.colors.onSurface.copy(alpha = HAIRLINE_ALPHA)),
     )
 }
 

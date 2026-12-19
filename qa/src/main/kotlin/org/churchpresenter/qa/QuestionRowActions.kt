@@ -106,7 +106,7 @@ private fun ConfirmGoLive(
         stringResource(Res.string.qa_confirm_go_live_prompt),
         style = AppTheme.typography.captionSmall,
         color = promptColor,
-        modifier = Modifier.padding(end = 4.dp)
+        modifier = Modifier.padding(end = 4.dp),
     )
     QAGoLiveButton(stringResource(Res.string.qa_confirm_go_live), {
         confirmGoLive = false
@@ -129,7 +129,7 @@ internal fun DeleteControl(state: QuestionRowState, onDelete: () -> Unit) = with
         stringResource(Res.string.qa_confirm_delete_prompt),
         style = AppTheme.typography.captionSmall,
         color = AppTheme.colors.error,
-        modifier = Modifier.padding(end = 4.dp)
+        modifier = Modifier.padding(end = 4.dp),
     )
     QAIconButton(
         tooltip = strDelete,

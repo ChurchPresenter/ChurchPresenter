@@ -143,7 +143,7 @@ fun OrderSelector(
                     style = AppTheme.typography.caption.copy(
                         fontSize = AppTheme.typography.caption.fontSize,
                         lineHeight = 13.sp,
-                        fontWeight = FontWeight.SemiBold
+                        fontWeight = FontWeight.SemiBold,
                     ),
                     color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
@@ -349,7 +349,7 @@ private fun OrderRow(
         Column(modifier = Modifier.weight(1f)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 val nameStyle = AppTheme.typography.body.copy(
                     fontSize = AppTheme.typography.label.fontSize,

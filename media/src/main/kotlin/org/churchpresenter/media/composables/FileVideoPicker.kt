@@ -46,10 +46,10 @@ fun FileVideoPicker(
                     val file = fileChooser.chooseSingle(
                         path = Path(videoPath),
                         filters = listOf(
-                            FileNameExtensionFilter(videoFilesFilterStr, "mp4", "mov", "avi", "mkv", "webm")
+                            FileNameExtensionFilter(videoFilesFilterStr, "mp4", "mov", "avi", "mkv", "webm"),
                         ),
                         title = "",
-                        selectDirectory = false
+                        selectDirectory = false,
                     )
                     if (file != null) {
                         onVideoPathChange(file.absolutePathString())
@@ -58,16 +58,16 @@ fun FileVideoPicker(
             }
             .background(
                 color = AppTheme.colors.surface,
-                shape = AppTheme.shapes.tag
+                shape = AppTheme.shapes.tag,
             )
             .border(
                 width = 1.dp,
                 color = AppTheme.colors.outline,
-                shape = AppTheme.shapes.tag
+                shape = AppTheme.shapes.tag,
             )
             .padding(horizontal = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = if (videoPath.isEmpty()) {
@@ -83,12 +83,12 @@ fun FileVideoPicker(
             },
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         Icon(
             imageVector = Icons.Default.Videocam,
             contentDescription = null,
-            tint = AppTheme.colors.primary
+            tint = AppTheme.colors.primary,
         )
     }
 }

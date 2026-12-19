@@ -62,7 +62,7 @@ object XmlToSpbConverter {
         "GRE", "GRC", "ELL", // Greek
         "AMH", "ETH", // Ethiopian
         "COP", // Coptic
-        "SYR", "ARC" // Syriac/Aramaic
+        "SYR", "ARC", // Syriac/Aramaic
     )
 
     /**
@@ -110,7 +110,7 @@ object XmlToSpbConverter {
             "Давида", "Асафа", "Кореевых", "Соломона", "Моисея", "Ефама", "Емана",
             "Psalm", "Prayer", "Song", "Maskil", "Miktam", "Shiggaion",
             "For the director", "Of David", "Of Asaph", "Of Solomon",
-            "Псалом", "Пісня", "Молитва" // Ukrainian
+            "Псалом", "Пісня", "Молитва", // Ukrainian
         )
         val hasTitle = titlePatterns.any { trimmed.contains(it, ignoreCase = true) }
         // If it contains a title pattern and has no substantial content after removal, it's a superscription

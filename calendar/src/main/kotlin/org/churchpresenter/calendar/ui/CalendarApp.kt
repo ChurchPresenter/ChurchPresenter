@@ -684,7 +684,7 @@ private fun RecoveryBanner(source: CalendarSource, onDismiss: () -> Unit) {
                         Res.string.calendar_recovered_title
                     } else {
                         Res.string.calendar_lost_title
-                    }
+                    },
                 ),
                 style = AppTheme.typography.body,
                 fontWeight = FontWeight.SemiBold,
@@ -696,7 +696,7 @@ private fun RecoveryBanner(source: CalendarSource, onDismiss: () -> Unit) {
                         Res.string.calendar_recovered_body
                     } else {
                         Res.string.calendar_lost_body
-                    }
+                    },
                 ),
                 style = AppTheme.typography.caption,
                 color = scheme.onErrorContainer,

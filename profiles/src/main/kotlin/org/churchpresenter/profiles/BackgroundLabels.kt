@@ -45,7 +45,7 @@ internal fun backgroundScopeTitle(scope: BackgroundScope): String =
         stringResource(
         Res.string.background_scope_title,
         stringResource(backgroundGroupLabel(scope.group)),
-        stringResource(backgroundScopeName(scope))
+        stringResource(backgroundScopeName(scope)),
     )
     }
 

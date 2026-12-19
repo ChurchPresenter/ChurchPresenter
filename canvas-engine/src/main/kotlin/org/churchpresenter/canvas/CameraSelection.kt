@@ -22,7 +22,7 @@ fun cameraSourceOn(
     videoFormat = "",
     videoConnection = 0,
     isDeckLink = device.isDeckLink,
-    deckLinkIndex = device.deckLinkIndex
+    deckLinkIndex = device.deckLinkIndex,
 )
 
 fun selectedConnectionName(

@@ -100,7 +100,7 @@ internal fun AnnouncementsTabScope.AnnouncementsRightColumn(viewModel: Announcem
         Column(
             modifier = Modifier.weight(1f).fillMaxWidth().bibleListCard().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // Announcements can be routed to several differently-shaped outputs at once, so the
             // operator says which; the picker draws nothing until there is more than one.
@@ -111,7 +111,7 @@ internal fun AnnouncementsTabScope.AnnouncementsRightColumn(viewModel: Announcem
         // Shared by the text and the timer, so it lives here rather than in either of theirs.
         Column(
             modifier = Modifier.fillMaxWidth().bibleListCard().padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             AnnouncementsPositionCard(viewModel)
             AnnouncementsBackgroundCard(viewModel)
@@ -153,7 +153,7 @@ private fun AnnouncementsTabScope.AnnouncementsPreview(
     // portrait output fills the height instead of running off the bottom.
     Box(
         modifier = modifier,
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Box(
             modifier = Modifier
@@ -163,12 +163,12 @@ private fun AnnouncementsTabScope.AnnouncementsPreview(
                 .background(AppTheme.colors.projector)
                 .border(
                     BorderStroke(1.dp, AppTheme.colors.outline.copy(alpha = 0.5f)),
-                    AppTheme.shapes.tag
+                    AppTheme.shapes.tag,
                 )
                 .onSizeChanged { size ->
                     previewWidthPx = size.width
                     previewHeightPx = size.height
-                }
+                },
         ) {
             run {
                 val look = AnnouncementPreviewLook(
@@ -221,10 +221,10 @@ private fun AnnouncementsTabScope.DirectionalPreview(
                 .wrapContentHeight()
                 .background(
                     previewTextBackground(viewModel.backgroundColor),
-                    AppTheme.shapes.mark
+                    AppTheme.shapes.mark,
                 )
                 .padding(horizontal = scaledPadH, vertical = scaledPadV),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             // The preview draws the presenter's text at `scaleFactor` of
             // its output size, so the backdrop is drawn at that factor
@@ -296,21 +296,21 @@ private fun AnnouncementsTabScope.StaticPreview(
             }
         },
         modifier = Modifier.fillMaxSize(),
-        label = "AnnouncementPreview"
+        label = "AnnouncementPreview",
     ) { (text, _, _) ->
         Box(
             modifier = Modifier.fillMaxSize(),
-            contentAlignment = previewAlignment
+            contentAlignment = previewAlignment,
         ) {
             Box(
                 modifier = Modifier
                     .wrapContentHeight()
                     .background(
                         previewTextBackground(viewModel.backgroundColor),
-                        AppTheme.shapes.mark
+                        AppTheme.shapes.mark,
                     )
                     .padding(horizontal = scaledPadH, vertical = scaledPadV),
-                contentAlignment = Alignment.Center
+                contentAlignment = Alignment.Center,
             ) {
                 val previewBackdrop =
                     rememberTextBackdropPainter(viewModel.backdrop, scaleFactor)
@@ -335,7 +335,7 @@ private fun AnnouncementsTabScope.StaticPreview(
 private fun AnnouncementsTabScope.AnnouncementsPositionCard(viewModel: AnnouncementsViewModel) {
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         // Position on screen; the kit's nine spots are in the same order as [positions].
         val index = positions.indexOfFirst { it.first == viewModel.position }.coerceAtLeast(0)
@@ -355,7 +355,7 @@ private fun AnnouncementsTabScope.AnnouncementsPositionCard(viewModel: Announcem
 private fun AnnouncementsTabScope.AnnouncementsBackgroundCard(viewModel: AnnouncementsViewModel) {
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         // Background color; at no opacity the text sits on nothing.
         HexColorField(
@@ -376,12 +376,12 @@ private fun AnnouncementsTabScope.AnnouncementsBackgroundCard(viewModel: Announc
 private fun AnnouncementsTabScope.AnnouncementsAnimationCard(viewModel: AnnouncementsViewModel) {
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         // Animation and loop count, with the speed slider under them
         Column(
             modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             // Wraps the loop count under the animation when the card is too narrow
             // for both, rather than squeezing it until its label is cut off.
@@ -389,7 +389,7 @@ private fun AnnouncementsTabScope.AnnouncementsAnimationCard(viewModel: Announce
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
-                itemVerticalAlignment = Alignment.CenterVertically
+                itemVerticalAlignment = Alignment.CenterVertically,
             ) {
             Dropdown(
                 entries = animItems.map { MenuEntry.Item(key = it, label = it) },
@@ -447,7 +447,7 @@ private fun AnnouncementsTabScope.AnnouncementsAnimationCard(viewModel: Announce
                 contentDescription = speedLabel,
                 range = ANNOUNCEMENT_SPEED_RANGE,
                 valueText = "${"%.1f".format(seconds / ANNOUNCEMENT_MILLIS_PER_SECOND_F)}s",
-                modifier = Modifier.fillMaxWidth().testTag(ANNOUNCEMENT_SPEED_TAG)
+                modifier = Modifier.fillMaxWidth().testTag(ANNOUNCEMENT_SPEED_TAG),
             )
         }
     }

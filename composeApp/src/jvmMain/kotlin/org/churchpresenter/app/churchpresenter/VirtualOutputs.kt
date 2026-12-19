@@ -103,7 +103,7 @@ private fun AppRootState.BrowserSourceOutput(
 ) {
     val appSettingsState = rememberUpdatedState(effectiveAppSettings)
     val screenAssignmentState = rememberUpdatedState(
-        appSettings.projectionSettings.getBrowserSourceOutput(i)
+        appSettings.projectionSettings.getBrowserSourceOutput(i),
     )
     val effectiveModeState = remember {
         derivedStateOf {
@@ -121,7 +121,7 @@ private fun AppRootState.BrowserSourceOutput(
         i,
         bsOutput.browserSourceWidth,
         bsOutput.browserSourceHeight,
-        bsOutput.browserSourceFps
+        bsOutput.browserSourceFps,
     ) {
         BrowserSourceVideoRenderer(
             OffscreenOutputContext(
@@ -156,7 +156,7 @@ private fun AppRootState.NdiOutput(
 ) {
     val appSettingsState = rememberUpdatedState(effectiveAppSettings)
     val screenAssignmentState = rememberUpdatedState(
-        appSettings.projectionSettings.getNdiOutput(i)
+        appSettings.projectionSettings.getNdiOutput(i),
     )
     val effectiveModeState = remember {
         derivedStateOf {
@@ -224,7 +224,7 @@ private fun AppRootState.OmtOutput(
 ) {
     val appSettingsState = rememberUpdatedState(effectiveAppSettings)
     val screenAssignmentState = rememberUpdatedState(
-        appSettings.projectionSettings.getOmtOutput(i)
+        appSettings.projectionSettings.getOmtOutput(i),
     )
     val effectiveModeState = remember {
         derivedStateOf {

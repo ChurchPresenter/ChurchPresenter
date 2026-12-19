@@ -115,8 +115,8 @@ class SongEditsTest {
                 listOf(
                     SongTranslation(lyrics = listOf("Чудна благодать")),
                     SongTranslation(lyrics = listOf("Дивна благодать")),
-                )
-            )
+                ),
+            ),
         )
 
         assertTrue(edits.isDirty)

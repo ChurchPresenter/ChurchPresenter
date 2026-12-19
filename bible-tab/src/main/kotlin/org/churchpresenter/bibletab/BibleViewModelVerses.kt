@@ -31,7 +31,7 @@ suspend fun BibleViewModel.getVersesForDisplay(bookName: String, chapter: Int, v
                     verseText = primaryVerseText,
 
                     bookId = bookId,
-                )
+                ),
             )
         }
         verseList += parallelVerses(codeIdsOf(primaryBible, bookId, chapter, listOf(verseNum)))

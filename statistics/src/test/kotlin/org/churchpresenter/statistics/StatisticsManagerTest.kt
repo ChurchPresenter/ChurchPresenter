@@ -580,10 +580,10 @@ class StatisticsManagerTest {
                         "KJV::Psalms::23::1" to VerseDisplayEntry("KJV", "Psalms", 23, 1, 1),
                     ),
                 ),
-            )
+            ),
         )
         logFile.writeText(
-            json.encodeToString(PlayEventLog.serializer(), PlayEventLog(songEvents, verseEvents))
+            json.encodeToString(PlayEventLog.serializer(), PlayEventLog(songEvents, verseEvents)),
         )
     }
 
@@ -695,7 +695,7 @@ class StatisticsManagerTest {
             Json.encodeToString(
                 DisplayStatistics.serializer(),
                 DisplayStatistics(songDisplayCounts = mapOf("id" to SongDisplayEntry(1, "Undated", "Hymnal", 7))),
-            )
+            ),
         )
         val stats = StatisticsManager()
         val range = yearRange(THIS_YEAR)

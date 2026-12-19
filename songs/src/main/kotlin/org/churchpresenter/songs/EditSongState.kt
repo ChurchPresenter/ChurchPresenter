@@ -100,7 +100,7 @@ internal class EditSongState(private val song: SongItem) {
                 title = translation?.title.orEmpty(),
                 lyrics = TextFieldValue(translation?.lyrics?.joinToString("\n").orEmpty()),
             )
-        }
+        },
     )
         private set
 

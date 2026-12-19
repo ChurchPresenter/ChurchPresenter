@@ -67,7 +67,7 @@ class StyleSpecStorageProjectDirTest {
 
         assertEquals(
             listOf("banner-1.json", "banner-2.json", "banner.json"),
-            StyleSpecStorage.list().map { it.name }.sorted()
+            StyleSpecStorage.list().map { it.name }.sorted(),
         )
     }
 

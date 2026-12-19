@@ -165,7 +165,7 @@ fun BibleTab(
         onInstanceLinkSendVerse,
         onInstanceLinkSendBibleHold, onPresenting, bibleOutput, verseStatistics, verseSequenceLog, sttManager,
         engineStatus, focusRequester, crossRefs, live, ui, widths, displayedVersesState, currentIsPresentingState,
-        scope, shortcuts
+        scope, shortcuts,
     ) {
         BibleTabScope(
             states = states,
@@ -219,7 +219,7 @@ fun BibleTab(
             // The whole tab takes the arrow keys; Tab landing on it is shown by a ring just inside it.
             .keyboardFocusRing(RectangleShape, inset = true)
             .focusable()
-            .onPreviewKeyEvent { tab.handleKeyEvent(viewModel, it) }
+            .onPreviewKeyEvent { tab.handleKeyEvent(viewModel, it) },
     ) {
         BibleTabContent(viewModel, tab, focusRescue, showBibleList)
     }

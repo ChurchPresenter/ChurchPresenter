@@ -107,7 +107,7 @@ internal fun ScheduleRowList(
             // window by hand instead, which is not reliably the one holding this composable and
             // never received an event; the Compose target is attached to the node, so it cannot
             // be aimed at the wrong window.
-            .dragAndDropTarget(shouldStartDragAndDrop = fileDrop::accepts, target = fileDrop)
+            .dragAndDropTarget(shouldStartDragAndDrop = fileDrop::accepts, target = fileDrop),
     ) {
         val listState = rememberLazyListState()
         val drag = remember { ScheduleDragState() }
@@ -137,7 +137,7 @@ internal fun ScheduleRowList(
             state = listState,
             modifier = Modifier.fillMaxSize()
                 .padding(start = 4.dp, top = LIST_TOP_PADDING, bottom = 10.dp)
-                .onGloballyPositioned { viewportOrigin.value = it.positionInRoot() }
+                .onGloballyPositioned { viewportOrigin.value = it.positionInRoot() },
         ) {
             itemsIndexed(rows, key = { index, _ -> rowKeys[index] }) { index, item ->
                 val isDraggingThis = drag.isActive && drag.fromIndex == index
@@ -149,7 +149,7 @@ internal fun ScheduleRowList(
                         .alpha(if (isDraggingThis) DRAGGED_ITEM_ALPHA else 1f)
                         .reorderGesture(index, requireShift = true, drag, geometry)
                         // The first row is the one the helper's schedule tours point at.
-                        .then(if (index == 0) Modifier.guideTarget(GuideTargets.SCHEDULE_FIRST_ROW) else Modifier)
+                        .then(if (index == 0) Modifier.guideTarget(GuideTargets.SCHEDULE_FIRST_ROW) else Modifier),
                 ) {
                     val drift = look.drift.takeIf { item.id == viewModel.liveRowId }
                     CompositionLocalProvider(LocalLiveDrift provides drift) {
@@ -189,7 +189,7 @@ internal fun ScheduleRowList(
 
         VerticalScrollbar(
             modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight(),
-            adapter = rememberScrollbarAdapter(scrollState = listState)
+            adapter = rememberScrollbarAdapter(scrollState = listState),
         )
 
         if (drag.isActive) ScheduleDeleteZone(drag.overDeleteZone)
@@ -360,21 +360,21 @@ private fun BoxScope.ScheduleDeleteZone(isOverDeleteZone: Boolean) {
             .zIndex(DRAG_TARGET_Z_INDEX)
             .background(
                 AppTheme.colors.error.copy(alpha = if (isOverDeleteZone) 0.9f else 0.25f),
-                AppTheme.shapes.tag
+                AppTheme.shapes.tag,
             ),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             painter = painterResource(IconRes.drawable.ic_delete),
             contentDescription = null,
-            tint = AppTheme.colors.onError
+            tint = AppTheme.colors.onError,
         )
         Text(
             text = stringResource(Res.string.schedule_drop_to_remove),
             style = AppTheme.typography.body,
             fontWeight = FontWeight.Medium,
-            color = AppTheme.colors.onError
+            color = AppTheme.colors.onError,
         )
     }
 }
@@ -443,7 +443,7 @@ private fun ScheduleDropMark(lineY: Float) {
             .fillMaxWidth()
             .height(DROP_MARK_HEIGHT)
             .background(AppTheme.colors.primary, AppTheme.shapes.hairline)
-            .testTag(SCHEDULE_DROP_MARK_TAG)
+            .testTag(SCHEDULE_DROP_MARK_TAG),
     )
 }
 
@@ -490,20 +490,20 @@ private fun ScheduleDragGhost(item: ScheduleItem, drag: ScheduleDragState) {
             .background(AppTheme.colors.surfaceContainerHigh, CARD_SHAPE)
             .padding(horizontal = 12.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             imageVector = scheduleItemIcon(item),
             contentDescription = null,
             tint = AppTheme.colors.primary,
-            modifier = Modifier.size(20.dp)
+            modifier = Modifier.size(20.dp),
         )
         Text(
             text = item.displayText,
             style = AppTheme.typography.body,
             fontWeight = FontWeight.Medium,
             color = AppTheme.colors.onSurfaceVariant,
-            maxLines = 1
+            maxLines = 1,
         )
     }
 }

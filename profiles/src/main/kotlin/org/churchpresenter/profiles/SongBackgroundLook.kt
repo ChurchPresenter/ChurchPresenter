@@ -190,7 +190,7 @@ private fun YourColor(background: SongBackground, onChange: (SongBackground) -> 
             Box(
                 Modifier.size(14.dp).clip(AppTheme.shapes.tag)
                     .background(parseHexColor(background.color))
-                    .border(1.dp, AppTheme.colors.outline, AppTheme.shapes.tag)
+                    .border(1.dp, AppTheme.colors.outline, AppTheme.shapes.tag),
             )
             TextField(
                 value = background.color,
@@ -220,7 +220,7 @@ private fun YourColor(background: SongBackground, onChange: (SongBackground) -> 
                         )
                         .clickable {
                             onChange(background.copy(type = SongBackgroundType.COLOR, color = hex))
-                        }
+                        },
                 )
             }
         }

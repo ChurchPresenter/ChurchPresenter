@@ -221,7 +221,7 @@ class BibleTabWiringTest {
             app.copy(
                 bibleSettings = app.bibleSettings.copy(
                     translations = fileNames.map { BibleTranslationSettings(fileName = it) },
-                )
+                ),
             )
         }
 

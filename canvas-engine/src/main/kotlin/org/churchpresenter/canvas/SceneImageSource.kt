@@ -55,12 +55,12 @@ internal fun ImageSourceContent(
                 contentDescription = source.name,
                 contentScale = scale,
                 alignment = if (source.contentScale == "FILL") crop else Alignment.Center,
-                modifier = modifier.fillMaxSize()
+                modifier = modifier.fillMaxSize(),
             )
         }
         ScenePicture.Missing -> Box(
             modifier = modifier.fillMaxSize().background(Color.DarkGray),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Text(stringResource(Res.string.canvas_image_not_found), color = Color.White, fontSize = 12.sp)
         }

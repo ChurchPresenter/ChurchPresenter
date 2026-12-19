@@ -70,7 +70,7 @@ class UsfxConversionTest {
         // what this asserts is what comes out of the conversion the app actually runs.
         val bible = parse(
             """<book id="GEN"><c id="1"/><v id="1"/>In the beginning<ve/></book>""" +
-                """<book id="TOB"><c id="1"/><v id="1"/>Tobit text<ve/></book>"""
+                """<book id="TOB"><c id="1"/><v id="1"/>Tobit text<ve/></book>""",
         )
 
         assertEquals(listOf(1), bible.books.map { it.number })
@@ -81,7 +81,7 @@ class UsfxConversionTest {
     @Test
     fun `verse text runs from its marker to the end marker`() {
         val bible = parse(
-            """<book id="GEN"><c id="1"/><v id="1"/>First verse<ve/><v id="2"/>Second verse<ve/></book>"""
+            """<book id="GEN"><c id="1"/><v id="1"/>First verse<ve/><v id="2"/>Second verse<ve/></book>""",
         )
         val verses = bible.books.first().chapters.first().verses
 
@@ -92,7 +92,8 @@ class UsfxConversionTest {
     fun `a footnote inside a verse is not spliced into the text`() {
         val text = firstVerseText(
             """<book id="GEN"><c id="1"/><v id="1"/>And God said, “Let there be light,”""" +
-                """<f caller="+"><fr>1:3</fr><ft>Cited in 2 Corinthians 4:6</ft></f> and there was light.<ve/></book>"""
+                """<f caller="+"><fr>1:3</fr><ft>Cited in 2 Corinthians 4:6</ft></f>""" +
+                """ and there was light.<ve/></book>""",
         )
 
         assertEquals("And God said, “Let there be light,” and there was light.", text)
@@ -103,7 +104,7 @@ class UsfxConversionTest {
     fun `a section heading between verses belongs to neither`() {
         val bible = parse(
             """<book id="GEN"><c id="1"/><v id="1"/>First<ve/>""" +
-                """<s style="s1">The Creation</s><v id="2"/>Second<ve/></book>"""
+                """<s style="s1">The Creation</s><v id="2"/>Second<ve/></book>""",
         )
         val verses = bible.books.first().chapters.first().verses
 
@@ -113,7 +114,7 @@ class UsfxConversionTest {
     @Test
     fun `word level tags keep their text`() {
         val text = firstVerseText(
-            """<book id="GEN"><c id="1"/><v id="1"/><w s="H8064">In</w> <w s="H1254">the</w> beginning.<ve/></book>"""
+            """<book id="GEN"><c id="1"/><v id="1"/><w s="H8064">In</w> <w s="H1254">the</w> beginning.<ve/></book>""",
         )
 
         assertEquals("In the beginning.", text)
@@ -130,7 +131,7 @@ class UsfxConversionTest {
     @Test
     fun `a verse ends at the next marker even without an end marker`() {
         val verses = parse(
-            """<book id="GEN"><c id="1"/><v id="1"/>First<v id="2"/>Second<c id="2"/><v id="1"/>Third</book>"""
+            """<book id="GEN"><c id="1"/><v id="1"/>First<v id="2"/>Second<c id="2"/><v id="1"/>Third</book>""",
         ).books.first().chapters
 
         assertEquals(listOf("First", "Second"), verses.first { it.number == 1 }.verses.map { it.text })
@@ -140,7 +141,7 @@ class UsfxConversionTest {
     @Test
     fun `a verse range is stored under its first number`() {
         val verses = parse(
-            """<book id="GEN"><c id="1"/><v id="17-18"/>Joined verses<ve/></book>"""
+            """<book id="GEN"><c id="1"/><v id="17-18"/>Joined verses<ve/></book>""",
         ).books.first().chapters.first().verses
 
         assertEquals(17, verses.single().number)
@@ -155,7 +156,7 @@ class UsfxConversionTest {
         val verses = parse(
             """<book id="ZEC"><c id="12"/><s style="s1">The Coming Deliverance</s>""" +
                 """<d style="d"><v id="1"/>This is the burden of the word of the LORD.</d>""" +
-                """<v id="2"/>Behold, I will make Jerusalem a cup.<ve/></book>"""
+                """<v id="2"/>Behold, I will make Jerusalem a cup.<ve/></book>""",
         ).books.first().chapters.first().verses
 
         assertEquals(listOf(1, 2), verses.map { it.number }, "the descriptor carries verse 1")
@@ -168,7 +169,7 @@ class UsfxConversionTest {
         val verses = parse(
             """<book id="MAT"><c id="17"/><v id="20"/>Because of your little faith.<ve/>""" +
                 """<v id="21"/><f caller="+"><fr>17:21</fr><ft>[[EMPTY]]</ft></f><ve/>""" +
-                """<v id="22"/>When they gathered in Galilee.<ve/></book>"""
+                """<v id="22"/>When they gathered in Galilee.<ve/></book>""",
         ).books.first().chapters.first().verses
 
         assertEquals(listOf(20, 22), verses.map { it.number }, "an empty verse would project as a blank slide")
@@ -180,7 +181,7 @@ class UsfxConversionTest {
     fun `book names come from the translation's own list`() {
         val bible = parse(
             """<book id="GEN"><c id="1"/><v id="1"/>text<ve/></book>""",
-            names = bookNames("GEN" to "Бытие")
+            names = bookNames("GEN" to "Бытие"),
         )
 
         assertEquals("Бытие", bible.books.single().name, "eBible ships names in the translation's language")
@@ -191,7 +192,7 @@ class UsfxConversionTest {
         val bible = parse(
             """<book id="GEN"><c id="1"/><v id="1"/>text<ve/></book>""",
             names = null,
-            language = "RUS"
+            language = "RUS",
         )
 
         assertEquals("Бытие", bible.books.single().name)
@@ -204,7 +205,7 @@ class UsfxConversionTest {
         val bible = parse(
             """<book id="GEN"><c id="1"/><v id="1"/>text<ve/></book>""",
             names = null,
-            language = "VIE"
+            language = "VIE",
         )
 
         assertEquals("Genesis", bible.books.single().name)
@@ -215,7 +216,7 @@ class UsfxConversionTest {
         val bible = parse(
             """<book id="GEN"><c id="1"/><v id="1"/>text<ve/></book>""",
             names = null,
-            language = "SWA"
+            language = "SWA",
         )
 
         assertEquals("Mwanzo", bible.books.single().name, "Swahili has a table, so English is not the answer")

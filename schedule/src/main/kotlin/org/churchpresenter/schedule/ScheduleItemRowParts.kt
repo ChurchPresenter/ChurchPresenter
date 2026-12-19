@@ -61,7 +61,7 @@ internal fun ScheduleRowDragHandle(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .pointerHoverIcon(PointerIcon.Hand)
-                .then(dragHandleModifier)
+                .then(dragHandleModifier),
         ) {
             Icon(
                 painter = painterResource(IconRes.drawable.ic_drag_dots),
@@ -69,7 +69,7 @@ internal fun ScheduleRowDragHandle(
                 tint = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.45f),
                 modifier = Modifier
                     .width(4.dp)
-                    .height(16.dp)
+                    .height(16.dp),
             )
             if (!isSection) {
                 val (chipBg, chipFg) = scheduleChipColors(scheduleItemPaletteIndex(item))
@@ -85,13 +85,13 @@ internal fun ScheduleRowDragHandle(
                             .testTag(SCHEDULE_ROW_TYPE_CHIP_TAG)
                             .size(26.dp)
                             .background(chipBg, AppTheme.shapes.tile),
-                        contentAlignment = Alignment.Center
+                        contentAlignment = Alignment.Center,
                     ) {
                         Icon(
                             imageVector = scheduleItemIcon(item),
                             contentDescription = null,
                             tint = chipFg,
-                            modifier = Modifier.size(SCHEDULE_TYPE_ICON_SIZE)
+                            modifier = Modifier.size(SCHEDULE_TYPE_ICON_SIZE),
                         )
                     }
                 }
@@ -135,13 +135,13 @@ private fun ScheduleRowThumbnail(
             .size(width, width / THUMBNAIL_ASPECT)
             .clip(AppTheme.shapes.swatch)
             .background(AppTheme.colors.projector)
-            .border(1.dp, AppTheme.colors.outlineVariant.copy(alpha = 0.6f), AppTheme.shapes.swatch)
+            .border(1.dp, AppTheme.colors.outlineVariant.copy(alpha = 0.6f), AppTheme.shapes.swatch),
     ) {
         Image(
             bitmap = thumbnail,
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
         )
         Box(
             modifier = Modifier
@@ -149,13 +149,13 @@ private fun ScheduleRowThumbnail(
                 .padding(2.dp)
                 .size(THUMBNAIL_BADGE_SIZE)
                 .background(chipBg, AppTheme.shapes.tag),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = scheduleItemIcon(item),
                 contentDescription = null,
                 tint = chipFg,
-                modifier = Modifier.size(THUMBNAIL_BADGE_ICON_SIZE)
+                modifier = Modifier.size(THUMBNAIL_BADGE_ICON_SIZE),
             )
         }
     }
@@ -199,10 +199,10 @@ internal fun ScheduleRowTitle(
                     .fillMaxSize()
                     .initialPassCombinedClickable(
                         onClick = { onSelect() },
-                        onDoubleClick = if (!isSection) { { onPresent() } } else null
+                        onDoubleClick = if (!isSection) { { onPresent() } } else null,
                     ),
 
-                verticalArrangement = Arrangement.Center
+                verticalArrangement = Arrangement.Center,
             ) {
                 if (isSection) {
                     Text(
@@ -212,7 +212,7 @@ internal fun ScheduleRowTitle(
                         letterSpacing = 1.sp,
                         color = look.sectionText,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
                     )
                 } else {
                     ScheduleItemContent(
@@ -258,14 +258,14 @@ internal fun BoxScope.ScheduleRowAccent(leftAccent: Color) {
     Box(
         modifier = Modifier
             .matchParentSize()
-            .padding(start = ACCENT_START, top = ACCENT_INSET, bottom = ACCENT_INSET)
+            .padding(start = ACCENT_START, top = ACCENT_INSET, bottom = ACCENT_INSET),
     ) {
         Box(
             modifier = Modifier
                 .width(ACCENT_WIDTH)
                 .fillMaxHeight()
                 .testTag(SCHEDULE_ROW_ACCENT_TAG)
-                .background(leftAccent, AppTheme.shapes.mark)
+                .background(leftAccent, AppTheme.shapes.mark),
         )
     }
 }

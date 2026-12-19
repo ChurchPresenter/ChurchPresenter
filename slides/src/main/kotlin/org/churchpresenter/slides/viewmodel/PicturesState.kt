@@ -89,7 +89,7 @@ internal class PicturesState(appSettings: AppSettings?) {
             Constants.ANIMATION_SLIDE_RIGHT -> AnimationType.SLIDE_RIGHT
             Constants.ANIMATION_NONE -> AnimationType.NONE
             else -> AnimationType.CROSSFADE
-        }
+        },
     )
     val imageOrderVersion = mutableStateOf(0)
 

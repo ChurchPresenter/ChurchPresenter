@@ -37,7 +37,7 @@ object BebliaSource : BibleSource {
                 val languageNames = BibleLanguageNames.table()
                 BibleCatalogOutcome.Success(
                     outcome.index.modules.map { it.toBibleModule(outcome.index.commit, languageNames) },
-                    outcome.stale
+                    outcome.stale,
                 )
             }
             BebliaCatalogIndex.IndexOutcome.NetworkError -> BibleCatalogOutcome.NetworkError
@@ -70,7 +70,7 @@ object BebliaSource : BibleSource {
         copyright = copyright,
         otBookCount = otBookCount,
         ntBookCount = ntBookCount,
-        fileStem = fileStem
+        fileStem = fileStem,
     )
 
     /**
@@ -154,7 +154,7 @@ object BebliaSource : BibleSource {
             if (result.status !in 200..299) {
                 CrashReporter.reportWarning(
                     "Holy Bible XML download returned HTTP ${result.status} (${module.fileStem})",
-                    tags = mapOf("subsystem" to "bible_install", "module" to module.fileStem)
+                    tags = mapOf("subsystem" to "bible_install", "module" to module.fileStem),
                 )
                 return@withContext BibleInstallOutcome.HttpError(result.status)
             }
@@ -183,8 +183,8 @@ object BebliaSource : BibleSource {
                         InstallProgress(
                             InstallPhase.CONVERTING,
                             BibleInstallSupport.DOWNLOAD_END +
-                                (BibleInstallSupport.PARSE_END - BibleInstallSupport.DOWNLOAD_END) * fraction
-                        )
+                                (BibleInstallSupport.PARSE_END - BibleInstallSupport.DOWNLOAD_END) * fraction,
+                        ),
                     )
                 }
             } catch (e: XMLStreamException) {
@@ -193,7 +193,7 @@ object BebliaSource : BibleSource {
                 CrashReporter.reportWarning(
                     "Holy Bible XML module was not well-formed (${module.fileStem})",
                     throwable = e,
-                    tags = mapOf("subsystem" to "bible_install", "module" to module.fileStem)
+                    tags = mapOf("subsystem" to "bible_install", "module" to module.fileStem),
                 )
                 return@withContext BibleInstallOutcome.CorruptArchive
             } catch (e: IOException) {
@@ -227,8 +227,8 @@ object BebliaSource : BibleSource {
                     InstallProgress(
                         InstallPhase.CONVERTING,
                         BibleInstallSupport.PARSE_END +
-                            (BibleInstallSupport.CONVERT_END - BibleInstallSupport.PARSE_END) * fraction
-                    )
+                            (BibleInstallSupport.CONVERT_END - BibleInstallSupport.PARSE_END) * fraction,
+                    ),
                 )
             }
             if (!BibleInstallSupport.looksLikeModule(spbPart)) return@withContext BibleInstallOutcome.ConversionFailed

@@ -25,7 +25,7 @@ fun LanguageProvider(
 ) {
     CompositionLocalProvider(
         LocalLanguage provides language,
-        LocalLayoutDirection provides layoutDirectionFor(language)
+        LocalLayoutDirection provides layoutDirectionFor(language),
     ) {
         content()
     }

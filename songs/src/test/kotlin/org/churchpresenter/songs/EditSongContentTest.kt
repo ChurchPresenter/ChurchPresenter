@@ -403,7 +403,7 @@ class EditSongContentTest {
 
         assertEquals(
             listOf("[Verse 1]", "first verse", "{Chorus}", "[background: color]", "[background-color: #000000]",
-                "the chorus"),
+                "the chorus",),
             saved.song?.lyrics,
         )
         assertEquals(false, saved.song?.background?.isCustom, "the song itself still inherits")

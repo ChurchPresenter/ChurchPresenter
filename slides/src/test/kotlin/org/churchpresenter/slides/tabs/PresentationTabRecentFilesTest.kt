@@ -76,7 +76,7 @@ class PresentationTabRecentFilesTest {
             waitForIdle()
             assertFalse(
                 showsExactly(BAR_LABEL),
-                "an empty bar would take a strip of height from the slide grid for nothing"
+                "an empty bar would take a strip of height from the slide grid for nothing",
             )
         }
     }
@@ -121,7 +121,7 @@ class PresentationTabRecentFilesTest {
             waitForIdle()
             assertEquals(
                 1, renderedText().count { it == "Every Week.pdf" },
-                "the same deck twice in the bar is two chips that do the same thing"
+                "the same deck twice in the bar is two chips that do the same thing",
             )
         }
     }

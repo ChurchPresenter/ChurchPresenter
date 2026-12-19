@@ -183,7 +183,7 @@ fun PresentationTab(
         onInstanceLinkSendPreviousSlide, instanceLinkFetchPresentationSlideBytes, selectedPresentationItem,
         selectedPresentationItemVersion, presenterManager, onSlidesLoaded, onSettingsChange,
         presentationFrozen, onFreezeToggle, onClearPresentation, vlcAvailable, vlcArchMismatch, vlcLoadFailed, scope,
-        focusRequester, focusRescue, shortcuts, wentLive, presentationFileDialogTitle, showRemoteDialogState
+        focusRequester, focusRescue, shortcuts, wentLive, presentationFileDialogTitle, showRemoteDialogState,
     ) {
         PresentationTabScope(
             appSettings = appSettings,
@@ -239,7 +239,7 @@ fun PresentationTab(
                     shortcuts.handleGoLiveKey(keyEvent, rootFocused, canGoLive) {
                         presenterManager?.let { goLive(viewModel, it) }
                     } || handleKey(viewModel, keyEvent)
-                }
+                },
         ) {
             PresentationTopBar(viewModel)
             PresentationBody(viewModel)
@@ -260,12 +260,12 @@ internal fun VlcMissingBanner(detail: String, onDismiss: () -> Unit, modifier: M
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
         color = AppTheme.colors.tertiaryContainer,
         contentColor = AppTheme.colors.onTertiaryContainer,
-        shape = AppTheme.shapes.m
+        shape = AppTheme.shapes.m,
     ) {
         Row(
             modifier = Modifier.padding(start = 16.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Icon(Icons.Default.Warning, contentDescription = null)
             Column(modifier = Modifier.weight(1f)) {
@@ -300,21 +300,21 @@ internal fun SlideThumbnail(
             .hoverLift(AppTheme.shapes.control)
             .clip(AppTheme.shapes.control)
             .border(2.dp, borderColor, AppTheme.shapes.control)
-            .combinedClickable(onClick = onClick, onDoubleClick = onDoubleClick)
+            .combinedClickable(onClick = onClick, onDoubleClick = onDoubleClick),
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(148.dp)
                 .background(AppTheme.colors.projector),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             if (slide != null) {
                 Image(
                 bitmap = slide,
                 contentDescription = stringResource(Res.string.slide_number, slideNumber),
                 modifier = Modifier.fillMaxSize().alpha(if (isHidden) HIDDEN_TILE_ALPHA else 1f),
-                contentScale = ContentScale.Fit
+                contentScale = ContentScale.Fit,
             )
             }
             if (isHidden) HiddenBadge(Modifier.align(Alignment.TopStart).padding(6.dp))
@@ -328,7 +328,7 @@ internal fun SlideThumbnail(
                         .align(Alignment.TopEnd)
                         .padding(4.dp)
                         .background(AppTheme.colors.primary.copy(alpha = 0.85f), AppTheme.shapes.tag)
-                        .padding(horizontal = 5.dp, vertical = 1.dp)
+                        .padding(horizontal = 5.dp, vertical = 1.dp),
                 )
             }
         }
@@ -337,21 +337,21 @@ internal fun SlideThumbnail(
                 .fillMaxWidth()
                 .background(AppTheme.colors.surfaceVariant)
                 .padding(start = 10.dp, end = 4.dp, top = 2.dp, bottom = 2.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 modifier = Modifier.weight(1f),
                 text = stringResource(Res.string.slide_number, slideNumber),
                 style = AppTheme.typography.captionSmall.copy(
                     fontSize = AppTheme.typography.captionSmall.fontSize,
-                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium
+                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
                 ),
                 color = if (isSelected) {
                     AppTheme.colors.onSurface
                 } else {
                     AppTheme.colors.onSurface.copy(alpha = 0.62f)
                 },
-                maxLines = 1
+                maxLines = 1,
             )
             SlideshowHideToggle(hidden = isHidden, position = slideNumber - 1, onToggle = onToggleHidden)
         }

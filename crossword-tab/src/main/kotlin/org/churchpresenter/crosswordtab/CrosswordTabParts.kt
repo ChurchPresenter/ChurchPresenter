@@ -57,7 +57,7 @@ internal fun NoPuzzlesNotice() {
         Text(
             text = stringResource(Res.string.crossword_no_puzzles),
             style = AppTheme.typography.reading,
-            color = AppTheme.colors.onSurfaceVariant
+            color = AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -74,7 +74,7 @@ internal fun LevelHeader(
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         IconButton(
             icon = painterResource(IconRes.drawable.ic_arrow_left),
@@ -88,7 +88,7 @@ internal fun LevelHeader(
             text = stringResource(Res.string.crossword_level_label, level),
             style = AppTheme.typography.title,
             fontWeight = FontWeight.Bold,
-            color = AppTheme.colors.onSurface
+            color = AppTheme.colors.onSurface,
         )
 
         IconButton(
@@ -131,7 +131,7 @@ internal fun ClueList(puzzle: RenderedCrossword) {
     Column(
         modifier = Modifier
             .width(220.dp)
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberScrollState()),
     ) {
         if (puzzle.acrossClues.isNotEmpty()) {
             ClueSection(stringResource(Res.string.crossword_across), puzzle.acrossClues)
@@ -149,14 +149,14 @@ internal fun ClueSection(title: String, clues: List<Pair<Int, String>>) {
         text = title,
         fontWeight = FontWeight.Bold,
         style = AppTheme.typography.label,
-        color = AppTheme.colors.onSurface
+        color = AppTheme.colors.onSurface,
     )
     Spacer(Modifier.height(4.dp))
     clues.forEach { (num, clue) ->
         Text(
             text = "$num. $clue",
             style = AppTheme.typography.caption,
-            color = AppTheme.colors.onSurface
+            color = AppTheme.colors.onSurface,
         )
         Spacer(Modifier.height(2.dp))
     }
@@ -199,7 +199,7 @@ internal fun CheckBar(
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(
             text = feedback ?: "",
@@ -209,7 +209,7 @@ internal fun CheckBar(
                 AppTheme.colors.error
             },
             style = AppTheme.typography.body,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
 
         if (canCheck) {
@@ -220,12 +220,12 @@ internal fun CheckBar(
                     text = allDoneText,
                     color = AppTheme.colors.primary,
                     style = AppTheme.typography.body,
-                    fontWeight = FontWeight.SemiBold
+                    fontWeight = FontWeight.SemiBold,
                 )
                 Text(
                     text = askMoreText,
                     color = AppTheme.colors.onSurfaceVariant,
-                    style = AppTheme.typography.caption
+                    style = AppTheme.typography.caption,
                 )
             }
         }

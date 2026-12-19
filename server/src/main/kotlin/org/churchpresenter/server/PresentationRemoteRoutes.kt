@@ -40,7 +40,7 @@ internal fun Route.presentationRemoteRoutes(
                             """"looping":${server._presentationIsLooping},""" +
                             """"passwordRequired":${server.presentationRemotePassword.isNotEmpty()},""" +
                             """"notes":"${jsonEscape(note)}"}""",
-                        ContentType.Application.Json
+                        ContentType.Application.Json,
                     )
                 }
 

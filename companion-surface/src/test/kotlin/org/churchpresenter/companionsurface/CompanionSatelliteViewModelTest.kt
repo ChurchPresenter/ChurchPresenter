@@ -171,7 +171,7 @@ class CompanionSatelliteViewModelTest {
         assertEquals(
             "device-1-left_sidebar",
             vm.deviceIdFor(settings(leftId = "   "), CompanionSurfacePlacement.LEFT_SIDEBAR),
-            "an empty box in settings means 'derive it', not 'register with no id'"
+            "an empty box in settings means 'derive it', not 'register with no id'",
         )
     }
 
@@ -302,7 +302,7 @@ class CompanionSatelliteViewModelTest {
         verify(atLeast = 1) { anyConstructed<CompanionSatelliteClient>().dispose() }
         assertTrue(
             vm.buttonsFor(slot(CompanionSurfacePlacement.LEFT_SIDEBAR)).isEmpty(),
-            "a hidden placement must not keep a stale grid around"
+            "a hidden placement must not keep a stale grid around",
         )
     }
 
@@ -518,7 +518,7 @@ class CompanionSatelliteViewModelTest {
         assertEquals(
             "",
             vm.connectionStates.getValue(slot(CompanionSurfacePlacement.TAB)).errorMessage,
-            "a stale error beside a connected chip reads as still broken"
+            "a stale error beside a connected chip reads as still broken",
         )
     }
 
@@ -659,7 +659,7 @@ class CompanionSatelliteViewModelTest {
         assertEquals(
             CompanionConnectionStatus.CONNECTED,
             vm.connectionStates.getValue(slot(CompanionSurfacePlacement.TAB, "connection-2")).status,
-            "two Companion instances are configured independently"
+            "two Companion instances are configured independently",
         )
     }
 

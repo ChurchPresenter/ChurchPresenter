@@ -155,7 +155,7 @@ private fun PositionCell(
                         isSelected -> Modifier.raised(shape, palette.accent, palette, lift = 2.dp)
                         hovered -> Modifier.clip(shape).background(palette.key.ink.copy(alpha = HOVER_ALPHA))
                         else -> Modifier.clip(shape)
-                    }
+                    },
                 )
                 .hoverable(interaction)
                 .tabSelect(
@@ -172,7 +172,7 @@ private fun PositionCell(
                 Modifier
                     .size(width = dotWidth, height = DOT_HEIGHT)
                     .clip(CircleShape)
-                    .background(if (isSelected) palette.accent.ink else dotColor)
+                    .background(if (isSelected) palette.accent.ink else dotColor),
             )
         }
     }

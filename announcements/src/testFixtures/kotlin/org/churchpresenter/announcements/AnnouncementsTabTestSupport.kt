@@ -96,7 +96,7 @@ fun announcementsTab(
             PinnedFonts {
                 var appSettings by remember {
                     mutableStateOf(
-                        settings(AppSettings(announcementsSettings = initial, projectionSettings = projectionSettings))
+                        settings(AppSettings(announcementsSettings = initial, projectionSettings = projectionSettings)),
                     )
                 }
                 val windowState = if (floatingWindow) WindowState(placement = WindowPlacement.Floating) else null

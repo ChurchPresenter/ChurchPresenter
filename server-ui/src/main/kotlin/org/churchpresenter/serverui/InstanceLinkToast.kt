@@ -51,7 +51,7 @@ fun InstanceLinkToastHost(
         AnimatedVisibility(
             visible = current != null,
             enter = fadeIn() + slideInVertically { it / 2 },
-            exit = fadeOut() + slideOutVertically { it / 2 }
+            exit = fadeOut() + slideOutVertically { it / 2 },
         ) {
             if (current != null) {
                 Panel(
@@ -60,11 +60,11 @@ fun InstanceLinkToastHost(
                         .widthIn(max = 560.dp),
                     shape = AppTheme.shapes.panel,
                     shadowElevation = 8.dp,
-                    color = AppTheme.colors.surfaceContainerHigh
+                    color = AppTheme.colors.surfaceContainerHigh,
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
                             Icons.Filled.Warning,
@@ -73,7 +73,7 @@ fun InstanceLinkToastHost(
                                 AppTheme.colors.tertiary
                             } else {
                                 AppTheme.colors.error
-                            }
+                            },
                         )
                         Spacer(Modifier.width(10.dp))
                         Text(
@@ -83,14 +83,14 @@ fun InstanceLinkToastHost(
                                 stringResource(
                                     Res.string.instance_link_command_failed,
                                     current.commandType,
-                                    current.reason ?: "unknown"
+                                    current.reason ?: "unknown",
                                 )
                             },
                             style = AppTheme.typography.caption,
                             color = AppTheme.colors.onSurface,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f, fill = false)
+                            modifier = Modifier.weight(1f, fill = false),
                         )
                         Spacer(Modifier.width(8.dp))
                         StandardButton(

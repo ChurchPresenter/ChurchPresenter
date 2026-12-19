@@ -43,7 +43,7 @@ object LottieFonts : LottieFontManager {
         "Noto Sans Devanagari" to ("NotoSansDevanagari-Regular.ttf" to "NotoSansDevanagari-Bold.ttf"),
         "Noto Sans Thai" to ("NotoSansThai-Regular.ttf" to "NotoSansThai-Bold.ttf"),
         "Noto Sans Lao" to ("NotoSansLao-Regular.ttf" to "NotoSansLao-Bold.ttf"),
-        "Noto Sans Tamil" to ("NotoSansTamil-Regular.ttf" to "NotoSansTamil-Bold.ttf")
+        "Noto Sans Tamil" to ("NotoSansTamil-Regular.ttf" to "NotoSansTamil-Bold.ttf"),
     )
 
     private val cache = mutableMapOf<String, Font?>()

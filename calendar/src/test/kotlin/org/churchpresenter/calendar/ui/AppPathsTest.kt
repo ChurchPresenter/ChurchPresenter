@@ -201,7 +201,7 @@ class AppPathsTest {
             FiredCue(
                 row = ScheduleItem.CueItem(id = "c", action = "blank", label = "Blank the screen"),
                 at = LocalTime.of(10, 5),
-            )
+            ),
         )
         waitForIdle()
 
@@ -229,7 +229,7 @@ class AppPathsTest {
 
     @Test
     fun `a row pinned against the service start reads as an offset`() = withCalendar(
-        documentWith(service(timing = mapOf("a" to RowTiming(startAt = "09:40"))))
+        documentWith(service(timing = mapOf("a" to RowTiming(startAt = "09:40")))),
     ) {
         awaitText("Amazing Grace")
 

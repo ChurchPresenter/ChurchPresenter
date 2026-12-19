@@ -97,7 +97,7 @@ class SceneViewModelEdgeCasesTest {
             it.copy(
                 alternate = SceneAlternateLayout(
                     it.alternate!!.transforms + ("gone" to SourceTransform(x = 0.75f)),
-                )
+                ),
             )
         }
 

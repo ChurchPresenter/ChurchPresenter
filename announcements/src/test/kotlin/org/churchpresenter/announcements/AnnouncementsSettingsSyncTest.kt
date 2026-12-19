@@ -112,7 +112,7 @@ class AnnouncementsSettingsSyncTest {
         vm.syncFromSettings(fullSettings().copy(timerMode = Constants.TIMER_MODE_CLOCK))
         assertTrue(
             vm.timerRemaining in 1..86_400,
-            "a target time is always somewhere in the next 24h, got ${vm.timerRemaining}"
+            "a target time is always somewhere in the next 24h, got ${vm.timerRemaining}",
         )
     }
 
@@ -137,7 +137,7 @@ class AnnouncementsSettingsSyncTest {
         val target = vm.targetHour * 3600 + vm.targetMinute * 60 + vm.targetSecond
         assertTrue(
             target in before..after || (after < before && target >= before), // tolerate a midnight roll
-            "expected the target to default to now ($before..$after), got $target"
+            "expected the target to default to now ($before..$after), got $target",
         )
     }
 
@@ -226,7 +226,7 @@ class AnnouncementsSettingsSyncTest {
         assertEquals("HH:mm", vm.liveClockFormat)
         assertTrue(
             Regex("""\d{1,2}:\d{2}(:\d{2})?(\s+\S+)?""").matches(vm.liveClockText),
-            "expected a formatted wall clock, got \"${vm.liveClockText}\""
+            "expected a formatted wall clock, got \"${vm.liveClockText}\"",
         )
     }
 
@@ -241,7 +241,7 @@ class AnnouncementsSettingsSyncTest {
         assertEquals("HH:mm:ss", vm.liveClockFormat, "the ticker formats from this on its next tick")
         assertTrue(
             Regex("""\d{1,2}:\d{2}(:\d{2})?(\s+\S+)?""").matches(vm.liveClockText),
-            "expected a formatted wall clock, got \"${vm.liveClockText}\""
+            "expected a formatted wall clock, got \"${vm.liveClockText}\"",
         )
     }
 
@@ -260,7 +260,7 @@ class AnnouncementsSettingsSyncTest {
     fun `the clock format defaults to the system's 12 or 24 hour preference`() {
         assertTrue(
             vm().liveClockFormat in listOf("HH:mm:ss", "h:mm:ss a"),
-            "an unexpected default would render as a literal pattern on screen"
+            "an unexpected default would render as a literal pattern on screen",
         )
     }
 

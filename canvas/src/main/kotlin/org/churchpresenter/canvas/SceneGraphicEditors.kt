@@ -113,7 +113,7 @@ internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSo
     Text(
         stringResource(Res.string.canvas_source_shape),
         style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     val isStrokeOnly = source.shapeType in listOf("line", "arrow", "freehand")
 
@@ -149,7 +149,7 @@ internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSo
     if (isStrokeOnly || source.showStroke) {
         PropertySliderWithInput(
             stringResource(Res.string.canvas_shape_stroke_width),
-            source.strokeWidth, 1f, MAX_STROKE_WIDTH, "px"
+            source.strokeWidth, 1f, MAX_STROKE_WIDTH, "px",
         ) { v ->
             onUpdate(source.copy(strokeWidth = v))
         }
@@ -176,7 +176,7 @@ internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSo
                 source.gradientAngle,
                 0f,
                 MAX_ANGLE_DEGREES,
-                "\u00B0"
+                "\u00B0",
             ) { v ->
                 onUpdate(source.copy(gradientAngle = v))
             }
@@ -185,7 +185,7 @@ internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSo
                 source.gradientPosition * PERCENT_SCALE,
                 0f,
                 PERCENT_SCALE,
-                "%"
+                "%",
             ) { v ->
                 onUpdate(source.copy(gradientPosition = (v / 100f).coerceIn(0f, 1f)))
             }
@@ -199,7 +199,7 @@ internal fun ClockProperties(source: SceneSource.ClockSource, onUpdate: (SceneSo
     Text(
         stringResource(Res.string.canvas_source_timer),
         style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     val format24hLabel = stringResource(Res.string.canvas_clock_format_24h)
     val format12hLabel = stringResource(Res.string.canvas_clock_format_12h)
@@ -247,35 +247,35 @@ internal fun ClockProperties(source: SceneSource.ClockSource, onUpdate: (SceneSo
                 underline = it.underline,
                 strikethrough = it.strikethrough,
                 outline = it.outline,
-            )
+            ),
         )
     }
     PropertySliderWithInput(
         stringResource(Res.string.canvas_letter_spacing),
-        source.letterSpacing, MIN_LETTER_SPACING, MAX_LETTER_SPACING, "%"
+        source.letterSpacing, MIN_LETTER_SPACING, MAX_LETTER_SPACING, "%",
     ) { v -> onUpdate(source.copy(letterSpacing = v)) }
     PropertySliderWithInput(
         stringResource(Res.string.canvas_text_curve),
-        source.curve, -MAX_TEXT_CURVE, MAX_TEXT_CURVE, "%"
+        source.curve, -MAX_TEXT_CURVE, MAX_TEXT_CURVE, "%",
     ) { v -> onUpdate(source.copy(curve = v)) }
     PropertyIntField(
         stringResource(Res.string.canvas_clock_font_size),
         source.fontSize,
         MIN_FONT_SIZE..MAX_FONT_SIZE,
-        Modifier.fillMaxWidth()
+        Modifier.fillMaxWidth(),
     ) { onUpdate(source.copy(fontSize = it)) }
     CanvasColorField(
         color = source.fontColor,
         onColorChange = { onUpdate(source.copy(fontColor = it)) },
         modifier = Modifier.fillMaxWidth(),
-        label = stringResource(Res.string.canvas_source_text)
+        label = stringResource(Res.string.canvas_source_text),
     )
     CanvasColorField(
         color = source.backgroundColor,
         onColorChange = { onUpdate(source.copy(backgroundColor = it)) },
         modifier = Modifier.fillMaxWidth(),
         label = stringResource(Res.string.background),
-        allowNone = true
+        allowNone = true,
     )
     when (source.mode) {
         ClockModes.COUNTDOWN -> ClockCountdownControls(source, onUpdate)
@@ -324,7 +324,7 @@ private fun ClockCountdownControls(source: SceneSource.ClockSource, onUpdate: (S
             TimeField(stringResource(Res.string.timer_seconds), source.targetSecond, MAX_MINUTE_OR_SECOND) {
                 onUpdate(source.copy(targetSecond = it))
             },
-        )
+        ),
     )
     PropertyTextField(stringResource(Res.string.timer_expired_text_label), source.expiredText) { v ->
         onUpdate(source.copy(expiredText = v))
@@ -334,7 +334,7 @@ private fun ClockCountdownControls(source: SceneSource.ClockSource, onUpdate: (S
     ClockTimerTransport(
         sourceId = source.id,
         seedSeconds = totalSeconds,
-        canStart = totalSeconds > 0
+        canStart = totalSeconds > 0,
     )
 }
 
@@ -358,18 +358,18 @@ private fun ClockTargetTimeFields(source: SceneSource.ClockSource, onUpdate: (Sc
             TimeField(stringResource(Res.string.timer_seconds), source.targetTimeSecond, MAX_MINUTE_OR_SECOND) {
                 onUpdate(source.copy(targetTimeSecond = it))
             },
-        )
+        ),
     )
     Spacer(Modifier.height(8.dp))
     Text(
         "%s %02d:%02d:%02d".format(
             stringResource(Res.string.timer_target_time),
-            source.targetTimeHour, source.targetTimeMinute, source.targetTimeSecond
+            source.targetTimeHour, source.targetTimeMinute, source.targetTimeSecond,
         ),
         style = AppTheme.typography.captionStrong,
         color = AppTheme.colors.primary,
         modifier = Modifier.fillMaxWidth(),
-        textAlign = TextAlign.Center
+        textAlign = TextAlign.Center,
     )
 }
 
@@ -385,14 +385,14 @@ private fun TimeFieldRow(fields: List<TimeField>) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         fields.forEachIndexed { index, field ->
             if (index > 0) {
                 Text(
                     ":",
                     style = AppTheme.typography.title,
-                    color = AppTheme.colors.onSurfaceVariant
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
             PropertyIntField(field.label, field.value, 0..field.max, Modifier.weight(1f)) { field.onChange(it) }
@@ -420,17 +420,17 @@ private fun ClockTimerTransport(
         "%02d:%02d:%02d".format(
             seconds / SECONDS_PER_HOUR,
             (seconds % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE,
-            seconds % SECONDS_PER_MINUTE
+            seconds % SECONDS_PER_MINUTE,
         ),
         style = AppTheme.typography.headline,
         color = AppTheme.colors.onSurface,
         modifier = Modifier.fillMaxWidth(),
-        textAlign = TextAlign.Center
+        textAlign = TextAlign.Center,
     )
     Spacer(Modifier.height(4.dp))
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         StandardButton(
             text = if (isRunning) stringResource(Res.string.pause) else stringResource(Res.string.timer_start),
@@ -457,7 +457,7 @@ internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (Scene
     Text(
         stringResource(Res.string.canvas_source_qrcode),
         style = AppTheme.typography.captionStrong,
-        color = AppTheme.colors.onSurfaceVariant
+        color = AppTheme.colors.onSurfaceVariant,
     )
     val urlLabel = stringResource(Res.string.canvas_qr_type_url)
     val textLabel = stringResource(Res.string.canvas_qr_type_text)
@@ -470,11 +470,11 @@ internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (Scene
     val typeOptions = listOf(urlLabel, textLabel, emailLabel, phoneLabel, smsLabel, wifiLabel, vcardLabel)
     val typeMap = mapOf(
         "url" to urlLabel, "text" to textLabel, "email" to emailLabel, "phone" to phoneLabel,
-        "sms" to smsLabel, "wifi" to wifiLabel, "vcard" to vcardLabel
+        "sms" to smsLabel, "wifi" to wifiLabel, "vcard" to vcardLabel,
     )
     val reverseTypeMap = mapOf(
         urlLabel to "url", textLabel to "text", emailLabel to "email", phoneLabel to "phone",
-        smsLabel to "sms", wifiLabel to "wifi", vcardLabel to "vcard"
+        smsLabel to "sms", wifiLabel to "wifi", vcardLabel to "vcard",
     )
     Dropdown(
         entries = typeOptions.map { MenuEntry.Item(key = it, label = it) },
@@ -523,7 +523,7 @@ internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (Scene
     CanvasColorField(
         color = source.foregroundColor,
         onColorChange = { onUpdate(source.copy(foregroundColor = it)) },
-        label = stringResource(Res.string.canvas_qr_foreground)
+        label = stringResource(Res.string.canvas_qr_foreground),
     )
     // One field for the background: None is the transparent background, and a color may be see-through.
     CanvasColorField(
@@ -535,7 +535,7 @@ internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (Scene
                     source.copy(transparentBackground = true)
                 } else {
                     source.copy(transparentBackground = false, backgroundColor = hex)
-                }
+                },
             )
         },
         label = stringResource(Res.string.canvas_qr_background),

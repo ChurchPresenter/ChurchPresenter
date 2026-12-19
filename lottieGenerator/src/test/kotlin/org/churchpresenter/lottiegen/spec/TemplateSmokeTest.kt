@@ -20,7 +20,7 @@ class TemplateSmokeTest {
         for (template in EditorViewModel.BUNDLED_TEMPLATES) {
             val stream = assertNotNull(
                 javaClass.getResourceAsStream(template.resource),
-                "missing template resource ${template.resource}"
+                "missing template resource ${template.resource}",
             )
             val spec = SpecJson.decode(stream.bufferedReader(Charsets.UTF_8).use { it.readText() })
             assertTrue(spec.elements.isNotEmpty(), "${template.resource} has no elements")
@@ -30,11 +30,11 @@ class TemplateSmokeTest {
                 val json = LottieGenerator.generate(LottieGenConfig(align = align), generator)
                 assertTrue(
                     json["layers"]!!.jsonArray.isNotEmpty(),
-                    "${template.resource} produced no layers at $align"
+                    "${template.resource} produced no layers at $align",
                 )
                 assertTrue(
                     generator.lastWarnings.isEmpty(),
-                    "${template.resource} warned at $align: ${generator.lastWarnings}"
+                    "${template.resource} warned at $align: ${generator.lastWarnings}",
                 )
             }
         }

@@ -273,7 +273,7 @@ private fun RecentColorSwatches(onPick: (Color) -> Unit) {
                         .background(recentColor, AppTheme.shapes.tag)
                         .border(1.dp, AppTheme.colors.outline.copy(alpha = 0.4f), AppTheme.shapes.tag)
                         .testTag("recentColor_$recentHex")
-                        .clickable { onPick(recentColor) }
+                        .clickable { onPick(recentColor) },
                 )
             }
         }
@@ -328,7 +328,7 @@ internal fun SvPanel(
                 Color.Black.copy(alpha = 0.4f),
                 radius = 9.dp.toPx(),
                 center = Offset(cx, cy),
-                style = Stroke(1.dp.toPx())
+                style = Stroke(1.dp.toPx()),
             )
         }
     }
@@ -348,7 +348,7 @@ internal fun HueBar(
             listOf(
                 Color(0xFFFF0000), Color(0xFFFFFF00), Color(0xFF00FF00),
                 Color(0xFF00FFFF), Color(0xFF0000FF), Color(0xFFFF00FF), Color(0xFFFF0000),
-            )
+            ),
         )
     }
 
@@ -376,7 +376,7 @@ internal fun HueBar(
                 Color.Black.copy(alpha = 0.35f),
                 Offset(x - 1.dp.toPx(), 0f),
                 Offset(x - 1.dp.toPx(), size.height),
-                strokeWidth = 1.dp.toPx()
+                strokeWidth = 1.dp.toPx(),
             )
         }
     }
@@ -439,7 +439,7 @@ fun cpTryParseHex(hex: String): Color? = try {
         HEX_RGB_LENGTH -> Color(
             clean.substring(0, 2).toInt(HEX_RADIX),
             clean.substring(HEX_PAIR, HEX_PAIR * 2).toInt(HEX_RADIX),
-            clean.substring(HEX_PAIR * 2, HEX_RGB_LENGTH).toInt(HEX_RADIX)
+            clean.substring(HEX_PAIR * 2, HEX_RGB_LENGTH).toInt(HEX_RADIX),
         )
         else -> null
     }

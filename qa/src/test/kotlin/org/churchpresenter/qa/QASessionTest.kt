@@ -209,7 +209,7 @@ class QASessionTest {
             """{"questions":[],"history":[""" +
                 """{"id":"h1","text":"Old one","timestamp":100,"status":"DONE"},""" +
                 """{"id":"h2","text":"Old two","timestamp":200,"status":"DENIED"}""" +
-                """],"votedIps":{}}"""
+                """],"votedIps":{}}""",
         )
 
         val qa = manager()

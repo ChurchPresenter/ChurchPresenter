@@ -144,12 +144,12 @@ internal fun SplashWindow(over: Rectangle?) {
         state = rememberWindowState(
             width = (SPLASH_WIDTH / scale).dp,
             height = (SPLASH_HEIGHT / scale).dp,
-            position = splashPosition(over, scale)
+            position = splashPosition(over, scale),
         ),
         undecorated = true,
         transparent = true,
         resizable = false,
-        alwaysOnTop = true
+        alwaysOnTop = true,
     ) {
         // Drawn at the launcher picture's size too: the card is laid out in dp, so undo the scale.
         val density = LocalDensity.current
@@ -200,12 +200,12 @@ internal fun SplashCard(message: String, dotsAtMs: (() -> Long)? = null) {
                 .size(420.dp, 116.dp)
                 .clip(CARD_SHAPE)
                 .background(Brush.linearGradient(listOf(CARD_TOP_LEFT, CARD_BOTTOM_RIGHT), Offset.Zero))
-                .border(1.dp, CARD_EDGE, CARD_SHAPE)
+                .border(1.dp, CARD_EDGE, CARD_SHAPE),
         ) {
             Image(
                 painter = painterResource(IconRes.drawable.ic_app_icon),
                 contentDescription = null,
-                modifier = Modifier.offset(24.dp, 18.dp).size(80.dp)
+                modifier = Modifier.offset(24.dp, 18.dp).size(80.dp),
             )
             Text(
                 text = stringResource(Res.string.app_name),
@@ -214,7 +214,7 @@ internal fun SplashCard(message: String, dotsAtMs: (() -> Long)? = null) {
                 lineHeight = 30.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
-                modifier = Modifier.offset(124.dp, 26.dp)
+                modifier = Modifier.offset(124.dp, 26.dp),
             )
             Text(
                 text = message,
@@ -223,7 +223,7 @@ internal fun SplashCard(message: String, dotsAtMs: (() -> Long)? = null) {
                 lineHeight = 18.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.offset(124.dp, 63.dp).width(280.dp)
+                modifier = Modifier.offset(124.dp, 63.dp).width(280.dp),
             )
         }
         // Placed from the splash's corner, as the launcher's are, so they do not move at the handover.

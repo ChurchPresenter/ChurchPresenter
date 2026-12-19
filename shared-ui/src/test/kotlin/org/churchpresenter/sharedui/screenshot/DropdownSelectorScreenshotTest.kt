@@ -97,7 +97,7 @@ class DropdownSelectorScreenshotTest {
                                     MaterialTheme.colorScheme.outlineVariant
                                 },
                                 CircleShape,
-                            )
+                            ),
                     )
                 }
             },

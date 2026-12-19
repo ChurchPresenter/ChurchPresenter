@@ -132,7 +132,7 @@ private fun ColorSourceContent(source: SceneSource.ColorSource, modifier: Modifi
             val brush = Brush.linearGradient(
                 colors = listOf(color1, color2),
                 start = Offset(cx - dx + shift * dx, cy - dy + shift * dy),
-                end = Offset(cx + dx + shift * dx, cy + dy + shift * dy)
+                end = Offset(cx + dx + shift * dx, cy + dy + shift * dy),
             )
             drawRect(brush = brush, size = size)
         })
@@ -159,7 +159,7 @@ private fun VideoSourceContent(
     if (file == null || fileExists != true || !isVlcAvailable) {
         Box(
             modifier = modifier.fillMaxSize().background(Color.DarkGray),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = if (isVlcLoadFailed) {
@@ -172,7 +172,7 @@ private fun VideoSourceContent(
                     stringResource(Res.string.canvas_video_file_not_found, source.filePath)
                 },
                 color = Color.White,
-                fontSize = 14.sp
+                fontSize = 14.sp,
             )
         }
         return
@@ -203,7 +203,7 @@ private fun VideoSourceContent(
             bitmap = shown,
             contentDescription = source.name,
             contentScale = ContentScale.Fit,
-            modifier = modifier.fillMaxSize()
+            modifier = modifier.fillMaxSize(),
         )
     } else {
         VideoLoading(modifier)
@@ -214,7 +214,7 @@ private fun VideoSourceContent(
 private fun VideoLoading(modifier: Modifier) {
     Box(
         modifier = modifier.fillMaxSize().background(Color.DarkGray),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Text(stringResource(Res.string.canvas_video_loading), color = Color.White, fontSize = 14.sp)
     }
@@ -228,7 +228,7 @@ private fun BrowserSourceContent(
     if (source.url.isBlank()) {
         Box(
             modifier = modifier.fillMaxSize().background(Color.DarkGray),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Text(text = stringResource(Res.string.canvas_browser_no_url), color = Color.White, fontSize = 14.sp)
         }
@@ -283,18 +283,18 @@ private fun BrowserSourceContent(
             bitmap = frame!!,
             contentDescription = source.name,
             contentScale = ContentScale.Fit,
-            modifier = modifier.fillMaxSize()
+            modifier = modifier.fillMaxSize(),
         )
     } else {
         Box(
             modifier = modifier.fillMaxSize().background(Color.DarkGray),
-            contentAlignment = Alignment.Center
+            contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = error ?: "Loading: ${source.url}",
                 color = if (error != null) Color(SOURCE_ERROR_TEXT_COLOR) else Color.White,
                 fontSize = 14.sp,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
     }
@@ -310,7 +310,7 @@ private fun ShapeSourceContent(source: SceneSource.ShapeSource, modifier: Modifi
     val stroke = Stroke(
         width = strokeWidth,
         cap = StrokeCap.Round,
-        join = StrokeJoin.Round
+        join = StrokeJoin.Round,
     )
 
     // Pre-compute gradient parameters outside Canvas (composable context)
@@ -337,7 +337,7 @@ private fun ShapeSourceContent(source: SceneSource.ShapeSource, modifier: Modifi
             Brush.linearGradient(
                 colors = listOf(fillColor, gradientColor2),
                 start = Offset(cx - dx + shift * dx, cy - dy + shift * dy),
-                end = Offset(cx + dx + shift * dx, cy + dy + shift * dy)
+                end = Offset(cx + dx + shift * dx, cy + dy + shift * dy),
             )
         } else if (fillColor.alpha > 0f) {
             Brush.linearGradient(listOf(fillColor, fillColor))
@@ -369,7 +369,7 @@ private fun ShapeSourceContent(source: SceneSource.ShapeSource, modifier: Modifi
                     start = startPt,
                     end = endPt,
                     strokeWidth = strokeWidth,
-                    cap = StrokeCap.Round
+                    cap = StrokeCap.Round,
                 )
             }
             "arrow" -> {
@@ -407,7 +407,7 @@ private fun DrawScope.drawArrow(startPt: Offset, endPt: Offset, color: Color, st
         start = startPt,
         end = endPt,
         strokeWidth = strokeWidth,
-        cap = StrokeCap.Round
+        cap = StrokeCap.Round,
     )
     val arrowSize = (strokeWidth * ARROWHEAD_STROKES).coerceAtLeast(arrowMinPx)
     val angle = kotlin.math.atan2(endPt.y - startPt.y, endPt.x - startPt.x)
@@ -441,7 +441,7 @@ private fun QRCodeSourceContent(source: SceneSource.QRCodeSource, modifier: Modi
         source.wifiSsid,
         source.wifiPassword,
         source.wifiEncryption,
-        source.wifiHidden
+        source.wifiHidden,
     ) {
         if (source.contentType == "wifi") {
             val encType = when (source.wifiEncryption) {
@@ -465,7 +465,7 @@ private fun QRCodeSourceContent(source: SceneSource.QRCodeSource, modifier: Modi
         source.foregroundColor,
         source.backgroundColor,
         source.transparentBackground,
-        source.errorCorrection
+        source.errorCorrection,
     ) {
         try {
             val ecLevel = when (source.errorCorrection) {
@@ -476,7 +476,7 @@ private fun QRCodeSourceContent(source: SceneSource.QRCodeSource, modifier: Modi
             }
             val hints = mapOf(
                 EncodeHintType.ERROR_CORRECTION to ecLevel,
-                EncodeHintType.MARGIN to 1
+                EncodeHintType.MARGIN to 1,
             )
             val matrix = QRCodeWriter().encode(qrContent, BarcodeFormat.QR_CODE, 256, 256, hints)
             val w = matrix.width
@@ -509,14 +509,14 @@ private fun QRCodeSourceContent(source: SceneSource.QRCodeSource, modifier: Modi
 
     Box(
         modifier = modifier.fillMaxSize().background(if (source.transparentBackground) Color.Transparent else bgColor),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         if (bitmap != null) {
             Image(
                 painter = BitmapPainter(bitmap),
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Fit
+                contentScale = ContentScale.Fit,
             )
         } else {
             Text(stringResource(Res.string.show_qr_code), color = Color.White, fontSize = 14.sp)

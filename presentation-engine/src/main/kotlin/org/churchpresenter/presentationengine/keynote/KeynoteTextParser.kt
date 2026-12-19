@@ -52,8 +52,8 @@ internal object KeynoteTextParser {
                     bold = charProps?.bold ?: paraProps?.bold ?: false,
                     italic = charProps?.italic ?: paraProps?.italic ?: false,
                     color = charProps?.color ?: paraProps?.color ?: Color.BLACK,
-                    alignment = alignment
-                )
+                    alignment = alignment,
+                ),
             )
             start += line.length + 1
         }
