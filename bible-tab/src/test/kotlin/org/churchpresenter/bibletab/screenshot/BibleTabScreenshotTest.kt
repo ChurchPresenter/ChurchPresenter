@@ -438,6 +438,11 @@ class BibleTabScreenshotTest {
     @Test
     fun `damaged verses warning`() = shoot("damaged_verses_warning", content = damagedContent, offerFix = true)
 
+    /** The same warning on a narrow tab, where its buttons have the least room. */
+    @Test
+    fun `damaged verses warning on a narrow tab`() =
+        shoot("damaged_verses_warning_narrow", content = damagedContent, offerFix = true, width = 420.dp)
+
     /** Show verses opened: the affected verses are listed under the file's line. */
     @Test
     fun `damaged verses listed`() = shoot("damaged_verses_listed", content = damagedContent, offerFix = true) {

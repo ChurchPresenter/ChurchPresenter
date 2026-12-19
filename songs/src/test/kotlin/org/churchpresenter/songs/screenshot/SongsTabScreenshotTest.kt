@@ -388,6 +388,23 @@ class SongsTabScreenshotTest {
         }
     }
 
+    /** A language just added from the Display order, waiting to be named. */
+    @Test
+    fun `adding a language from the display order`() = bothThemes(SECTION, "language_order_adding") { mode, file ->
+        songsTab(
+            songs = bilingual,
+            songSettings = SongSettings(languageNames = listOf("English", "Español")),
+            themeMode = mode,
+        ) { _, _ ->
+            clickSong("Amazing Grace")
+            onAllNodes(hasText("Languages", substring = true, ignoreCase = true))[0].performClick()
+            waitForIdle()
+            onNodeWithText("Add a language").performClick()
+            waitForIdle()
+            captureTo(file, rootIndex = 1)
+        }
+    }
+
     /** A two-language song with its second language hidden from the lyrics list (#1024). */
     @Test
     fun `a language hidden from the lyrics list`() =
