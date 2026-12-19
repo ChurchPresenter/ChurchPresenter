@@ -116,10 +116,19 @@ internal fun activeStageTypes(
     announcementActive: Boolean,
 ): Set<StageMonitorContentType> = buildSet {
     when (slideContent) {
-        Presenting.BIBLE -> { add(StageMonitorContentType.BIBLE); add(StageMonitorContentType.NEXT) }
-        Presenting.LYRICS -> { add(StageMonitorContentType.SONGS); add(StageMonitorContentType.NEXT) }
+        Presenting.BIBLE -> {
+            add(StageMonitorContentType.BIBLE)
+        add(StageMonitorContentType.NEXT)
+        }
+        Presenting.LYRICS -> {
+            add(StageMonitorContentType.SONGS)
+        add(StageMonitorContentType.NEXT)
+        }
         Presenting.PRESENTATION ->
-            { add(StageMonitorContentType.PRESENTATION); add(StageMonitorContentType.PRESENTATION_NOTES) }
+            {
+                add(StageMonitorContentType.PRESENTATION)
+            add(StageMonitorContentType.PRESENTATION_NOTES)
+        }
         Presenting.PICTURES -> add(StageMonitorContentType.PICTURES)
         Presenting.MEDIA -> add(StageMonitorContentType.MEDIA)
         Presenting.LOWER_THIRD -> add(StageMonitorContentType.LOWER_THIRD)

@@ -69,7 +69,10 @@ class ProjectionFfmpegCardTest {
                             current = state
                         },
                         onProbe = { status },
-                        onApply = { applied += it; status },
+                        onApply = {
+                            applied += it
+                        status
+                        },
                         openUrl = openUrl,
                         copyText = copyText,
                     )
@@ -130,10 +133,13 @@ class ProjectionFfmpegCardTest {
         val applied = mutableListOf<String>()
         var answer: Path? = null
         try {
-            card(applied = applied, chooser = PathChooser { _, title, directory ->
+            card(
+                applied = applied,
+                chooser = PathChooser { _, title, directory ->
                 asked += title to directory
                 answer
-            }) { read ->
+            },
+            ) { read ->
                 onNodeWithText("Choose ffmpeg").performClick()
                 waitUntil { asked.size == 1 }
                 waitForIdle()

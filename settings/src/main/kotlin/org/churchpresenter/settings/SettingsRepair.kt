@@ -68,16 +68,20 @@ internal fun migrateRepairedSongAndBible(raw: String): String {
     var updated = root
     if (song != null) {
         updated = JsonObject(
-            updated + ("songSettings" to repairedSection(song, SongSettings.serializer()) {
+            updated + (
+                "songSettings" to repairedSection(song, SongSettings.serializer()) {
                 it.migrateSongNumberStyle().migrateElementPositions()
-            }),
+            }
+            ),
         )
     }
     if (bible != null) {
         updated = JsonObject(
-            updated + ("bibleSettings" to repairedSection(bible, BibleSettings.serializer()) {
+            updated + (
+                "bibleSettings" to repairedSection(bible, BibleSettings.serializer()) {
                 it.migrateTranslations()
-            }),
+            }
+            ),
         )
     }
     return updated.toString()

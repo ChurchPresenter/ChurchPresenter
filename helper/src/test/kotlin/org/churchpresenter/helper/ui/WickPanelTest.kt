@@ -55,7 +55,10 @@ class WickPanelTest {
 
     private val done = mutableListOf<HelperAction>()
     private var outcome: (HelperAction) -> ActionOutcome = { ActionOutcome.Done() }
-    private val executor = HelperActionExecutor { done += it; outcome(it) }
+    private val executor = HelperActionExecutor {
+        done += it
+    outcome(it)
+    }
     private var settings by mutableStateOf(HelperSettings(tipsEnabled = false))
 
     private fun ComposeUiTest.wick(
@@ -119,7 +122,14 @@ class WickPanelTest {
     @Test
     fun `a change is asked about, done, undone and closed`() = runComposeUiTest {
         var reverted = false
-        outcome = { ActionOutcome.Done(undo = UndoEntry(HelperText.Plain("blue")) { reverted = true; true }) }
+        outcome = {
+            ActionOutcome.Done(
+                undo = UndoEntry(HelperText.Plain("blue")) {
+            reverted = true
+        true
+        },
+            )
+        }
         val state = HelperState().apply { isOpen = true }
         wick(state)
         type("make the song background blue for now")

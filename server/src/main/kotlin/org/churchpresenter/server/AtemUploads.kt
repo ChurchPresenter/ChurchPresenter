@@ -136,7 +136,8 @@ internal suspend fun uploadClipFrames(clip: AtemClip, atem: AtemSettings, slot: 
         val cached = LottieRenderCache.prepare(clip.lottieJson, variant).await()
         AtemConnectionManager.use(atem.host, atem.port, needsState = true) { client ->
             LottieRenderCache.Reader(cached).use { reader ->
-                client.uploadClipEncoded(slot, reader.frameCount, clip.file.nameWithoutExtension,
+                client.uploadClipEncoded(
+                    slot, reader.frameCount, clip.file.nameWithoutExtension,
                     nextFrame = { reader.nextAtemFrame(atem.renderWidth, atem.renderHeight) },
                 ) { p -> AtemUploadStatus.progress(uploadId, p) }
             }

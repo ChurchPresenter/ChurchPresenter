@@ -90,8 +90,10 @@ class TextEffectsRenderTest {
 
         assertTrue(changed.isNotEmpty(), "the glow drew nothing")
         assertTrue(
-            changed.all { (x, y) -> Color(glowing.getRGB(x, y)).let { it.red + it.green + it.blue } <
-                Color(plain.getRGB(x, y)).let { it.red + it.green + it.blue } },
+            changed.all { (x, y) ->
+                Color(glowing.getRGB(x, y)).let { it.red + it.green + it.blue } <
+                Color(plain.getRGB(x, y)).let { it.red + it.green + it.blue }
+            },
             "a black glow only darkens",
         )
         assertEquals(textBounds(plain), textBounds(glowing), "the text itself is still drawn white over it")

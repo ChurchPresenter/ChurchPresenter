@@ -137,7 +137,10 @@ internal fun serverTab(
                 var state by remember { mutableStateOf(current) }
                 ServerSettingsTab(
                     settings = state,
-                    onSettingsChange = { transform -> state = transform(state); current = state },
+                    onSettingsChange = { transform ->
+                        state = transform(state)
+                    current = state
+                    },
                     companionServer = companion,
                     remoteClientManager = clients,
                     calendarSync = calendarSync,

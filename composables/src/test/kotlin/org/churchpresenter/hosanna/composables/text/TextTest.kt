@@ -30,8 +30,10 @@ class TextTest {
         setContent {
             HosannaSurface {
                 CompositionLocalProvider(LocalContentColor provides Color.Green) {
-                    Text("given", color = Color.Red, style = TextStyle(color = Color.Blue),
-                        onTextLayout = { layouts["given"] = it },)
+                    Text(
+                        "given", color = Color.Red, style = TextStyle(color = Color.Blue),
+                        onTextLayout = { layouts["given"] = it },
+                    )
                     Text("styled", style = TextStyle(color = Color.Blue), onTextLayout = { layouts["styled"] = it })
                     Text("inherited", onTextLayout = { layouts["inherited"] = it })
                     Text(AnnotatedString("spans"), onTextLayout = { layouts["spans"] = it })

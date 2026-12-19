@@ -57,8 +57,10 @@ class SttPayloadTest {
 
     @Test fun `real ids are read`() {
         val u = assertNotNull(
-            payload("""{"segment_id":"42","session_id":"S14","speech_type":"Speaking",
-                        "in_progress":{"text":"for god so loved"}}"""),
+            payload(
+                """{"segment_id":"42","session_id":"S14","speech_type":"Speaking",
+                        "in_progress":{"text":"for god so loved"}}""",
+            ),
         )
         assertEquals("42", u.segmentId)
         assertEquals("S14", u.sessionId)

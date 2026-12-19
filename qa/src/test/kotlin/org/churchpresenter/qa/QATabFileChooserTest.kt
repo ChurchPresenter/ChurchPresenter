@@ -102,7 +102,10 @@ class QATabFileChooserTest {
         val question = "Exported question"
         givenChooserReturns(dest.absolutePath)
 
-        qaTab(seed = { askAll(question); toggleSession() }) { _, _, _ ->
+        qaTab(seed = {
+            askAll(question)
+        toggleSession()
+        }) { _, _, _ ->
             openHistory()
             clickQaLabel(QALabel.EXPORT_TO_FILE)
             waitForIdle()
@@ -123,7 +126,10 @@ class QATabFileChooserTest {
     fun `cancelling the export dialog leaves history untouched`() {
         val chooser = givenChooserReturns(null)
 
-        qaTab(seed = { askAll("stays in history"); toggleSession() }) { qa, _, _ ->
+        qaTab(seed = {
+            askAll("stays in history")
+        toggleSession()
+        }) { qa, _, _ ->
             openHistory()
             clickQaLabel(QALabel.EXPORT_TO_FILE)
             awaitDialogAnswered(chooser)
@@ -140,7 +146,10 @@ class QATabFileChooserTest {
         src.writeText("[2024-01-01 10:00] [Pending] Imported one\n[2024-01-01 10:01] [Approved] Imported two\n")
         givenChooserReturns(src.absolutePath)
 
-        qaTab(seed = { askAll("prior session question"); toggleSession() }) { qa, _, _ ->
+        qaTab(seed = {
+            askAll("prior session question")
+        toggleSession()
+        }) { qa, _, _ ->
             openHistory()
             clickQaLabel(QALabel.IMPORT_FROM_FILE)
             waitForIdle()
@@ -157,7 +166,10 @@ class QATabFileChooserTest {
         src.writeText("[2024-01-01 10:00] [Pending] Kept line\n\n   \n")
         givenChooserReturns(src.absolutePath)
 
-        qaTab(seed = { askAll("prior session question"); toggleSession() }) { qa, _, _ ->
+        qaTab(seed = {
+            askAll("prior session question")
+        toggleSession()
+        }) { qa, _, _ ->
             openHistory()
             clickQaLabel(QALabel.IMPORT_FROM_FILE)
             waitForIdle()
@@ -171,7 +183,10 @@ class QATabFileChooserTest {
     fun `cancelling the import dialog adds nothing`() {
         val chooser = givenChooserReturns(null)
 
-        qaTab(seed = { askAll("prior session question"); toggleSession() }) { qa, _, _ ->
+        qaTab(seed = {
+            askAll("prior session question")
+        toggleSession()
+        }) { qa, _, _ ->
             openHistory()
             clickQaLabel(QALabel.IMPORT_FROM_FILE)
             awaitDialogAnswered(chooser)
@@ -185,7 +200,10 @@ class QATabFileChooserTest {
         val missing = File(Files.createTempDirectory("cp-qa-import-missing").toFile(), "gone.txt")
         val chooser = givenChooserReturns(missing.absolutePath)
 
-        qaTab(seed = { askAll("prior session question"); toggleSession() }) { qa, _, _ ->
+        qaTab(seed = {
+            askAll("prior session question")
+        toggleSession()
+        }) { qa, _, _ ->
             openHistory()
             clickQaLabel(QALabel.IMPORT_FROM_FILE)
             awaitDialogAnswered(chooser)
@@ -199,7 +217,10 @@ class QATabFileChooserTest {
         val dest = File(Files.createTempDirectory("cp-qa-export-bad").toFile(), "no/such/folder/questions.txt")
         val chooser = givenChooserReturns(dest.absolutePath)
 
-        qaTab(seed = { askAll("Exported question"); toggleSession() }) { qa, _, _ ->
+        qaTab(seed = {
+            askAll("Exported question")
+        toggleSession()
+        }) { qa, _, _ ->
             openHistory()
             clickQaLabel(QALabel.EXPORT_TO_FILE)
             awaitDialogAnswered(chooser)

@@ -8,7 +8,10 @@ import java.io.IOException
 
 object PresetStorage {
 
-    private val json = Json { prettyPrint = true; ignoreUnknownKeys = true }
+    private val json = Json {
+        prettyPrint = true
+    ignoreUnknownKeys = true
+    }
 
     private fun presetsFile(): File {
         val dir = File(System.getProperty("user.home"), ".churchpresenter/churchpresenter-lottiegen")

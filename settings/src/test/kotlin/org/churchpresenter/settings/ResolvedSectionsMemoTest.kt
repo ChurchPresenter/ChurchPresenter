@@ -76,7 +76,10 @@ class ResolvedSectionsMemoTest {
     fun `recent merges keep the newest pairs up to their capacity`() {
         val merges = RecentMerges<String>(capacity = 2)
         var calls = 0
-        val merge = { a: String, b: String -> calls++; a + b }
+        val merge = { a: String, b: String ->
+            calls++
+        a + b
+        }
         val (a, b, c) = listOf(String(charArrayOf('a')), String(charArrayOf('b')), String(charArrayOf('c')))
 
         merges.of(a, b, merge)

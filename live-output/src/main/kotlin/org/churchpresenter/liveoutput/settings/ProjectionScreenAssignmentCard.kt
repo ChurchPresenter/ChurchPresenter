@@ -158,7 +158,9 @@ SettingsSection(title = stringResource(Res.string.screen_assignment)) {
                 },
                 // Only a row driving a monitor has one to mark unused.
                 onDontUse = assignment.targetScreenKey.takeIf { it.isNotEmpty() }?.let { key ->
-                    { updateProjection { it.withScreenUnused(key) } }
+                    {
+                        updateProjection { it.withScreenUnused(key) }
+                    }
                 },
             )
 

@@ -124,7 +124,10 @@ private class RemoteClientsFile {
     private val appDataDir = File(System.getProperty("user.home"), ".churchpresenter")
     private val clientsFile = File(appDataDir, "remote_clients.json")
 
-    private val jsonFormat = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val jsonFormat = Json {
+        ignoreUnknownKeys = true
+    encodeDefaults = true
+    }
 
     fun load(): RemoteClientLists {
         // What was queued for the file is what it holds, as far as a reader is concerned.

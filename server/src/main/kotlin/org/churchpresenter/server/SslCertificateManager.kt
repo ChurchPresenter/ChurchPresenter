@@ -189,8 +189,10 @@ object SslCertificateManager {
             ).apply {
                 addExtension(Extension.basicConstraints, true, BasicConstraints(0))
                 addExtension(Extension.keyUsage, true, KeyUsage(KeyUsage.keyCertSign or KeyUsage.cRLSign))
-                addExtension(Extension.subjectKeyIdentifier, false,
-                    JcaX509ExtensionUtils().createSubjectKeyIdentifier(caKeyPair.public),)
+                addExtension(
+                    Extension.subjectKeyIdentifier, false,
+                    JcaX509ExtensionUtils().createSubjectKeyIdentifier(caKeyPair.public),
+                )
             },
             caKeyPair.private,
         )
@@ -248,16 +250,26 @@ object SslCertificateManager {
                 addExtension(Extension.basicConstraints, false, BasicConstraints(false))
                 // ECDSA uses digitalSignature only; keyEncipherment is only for RSA key-exchange
                 // which is non-forward-secret and disabled on modern TLS stacks.
-                addExtension(Extension.keyUsage, true,
-                    KeyUsage(KeyUsage.digitalSignature),)
-                addExtension(Extension.extendedKeyUsage, false,
-                    ExtendedKeyUsage(arrayOf(KeyPurposeId.id_kp_serverAuth)),)
-                addExtension(Extension.subjectAlternativeName, false,
-                    GeneralNames(sanList.toTypedArray()),)
-                addExtension(Extension.authorityKeyIdentifier, false,
-                    JcaX509ExtensionUtils().createAuthorityKeyIdentifier(caCert),)
-                addExtension(Extension.subjectKeyIdentifier, false,
-                    JcaX509ExtensionUtils().createSubjectKeyIdentifier(serverKeyPair.public),)
+                addExtension(
+                    Extension.keyUsage, true,
+                    KeyUsage(KeyUsage.digitalSignature),
+                )
+                addExtension(
+                    Extension.extendedKeyUsage, false,
+                    ExtendedKeyUsage(arrayOf(KeyPurposeId.id_kp_serverAuth)),
+                )
+                addExtension(
+                    Extension.subjectAlternativeName, false,
+                    GeneralNames(sanList.toTypedArray()),
+                )
+                addExtension(
+                    Extension.authorityKeyIdentifier, false,
+                    JcaX509ExtensionUtils().createAuthorityKeyIdentifier(caCert),
+                )
+                addExtension(
+                    Extension.subjectKeyIdentifier, false,
+                    JcaX509ExtensionUtils().createSubjectKeyIdentifier(serverKeyPair.public),
+                )
             },
             caKey,
         )

@@ -144,12 +144,16 @@ internal suspend fun CompanionServer.handlePresentationFileUpload(call: Applicat
         presentations._lastDeviceUploadedPresentationId = id
         val uploadClientId = call.request.headers[Constants.HEADER_DEVICE_ID] ?: ""
         scope.launch { onPresentationUploaded.emit(file) }
-        scope.launch { onInstantAction.emit(CompanionServer.RemoteInstantAction(
+        scope.launch {
+            onInstantAction.emit(
+                CompanionServer.RemoteInstantAction(
             actionType = "upload",
             title = RemoteLabel.Text(file.name),
             detail = RemoteLabel.Size(fileBytes.size.toLong()),
             clientId = uploadClientId,
-        )) }
+        ),
+            )
+        }
         call.respondText(
             """{"ok":true,"id":"$id","name":"${file.nameWithoutExtension.replace("\"", "\\\"")}"}""",
             ContentType.Application.Json,

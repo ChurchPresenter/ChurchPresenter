@@ -219,15 +219,19 @@ internal fun ModuleAvatar(module: BibleModule) {
         ) {
             Text(
                 text = module.identifier.take(BADGE_CHARS).uppercase(),
-                style = AppTheme.typography.captionSmall.copy(fontSize = AppTheme.typography.overline.fontSize,
-                    fontWeight = FontWeight.Bold,),
+                style = AppTheme.typography.captionSmall.copy(
+                    fontSize = AppTheme.typography.overline.fontSize,
+                    fontWeight = FontWeight.Bold,
+                ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = testamentLabel,
-                style = AppTheme.typography.captionSmall.copy(fontSize = AppTheme.typography.micro.fontSize,
-                    fontWeight = FontWeight.Bold,),
+                style = AppTheme.typography.captionSmall.copy(
+                    fontSize = AppTheme.typography.micro.fontSize,
+                    fontWeight = FontWeight.Bold,
+                ),
                 maxLines = 1,
             )
         }

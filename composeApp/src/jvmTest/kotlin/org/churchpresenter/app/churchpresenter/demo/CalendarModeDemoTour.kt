@@ -57,7 +57,10 @@ class CalendarModeDemoTour {
     fun calendarMode() {
         assumeTrue("ChurchPresenter-Mobile is not checked out beside this repo", MOBILE_ROOT.isDirectory)
         TestSingletons.latchToTestHome()
-        val folder = File(LIBRARY, "CalendarMode").apply { deleteRecursively(); mkdirs() }
+        val folder = File(LIBRARY, "CalendarMode").apply {
+            deleteRecursively()
+        mkdirs()
+        }
         File(folder, "calendar.json").writeText(
             Json { encodeDefaults = true }.encodeToString(CalendarDocument.serializer(), plan()),
         )

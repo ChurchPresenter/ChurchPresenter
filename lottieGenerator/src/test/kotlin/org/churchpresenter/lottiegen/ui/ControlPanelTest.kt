@@ -48,7 +48,10 @@ class ControlPanelTest {
     @Test
     fun `canvas, timing and text fields write the config`() = runDesktopComposeUiTest(1400, 2600) {
         val state = FakeLottieGenState()
-        showDark { val tick = rebindTick(); ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } }) }
+        showDark {
+            val tick = rebindTick()
+        ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } })
+        }
         openAll(this)
         click(CANVAS_PRESETS[4].label)
         assertEquals(1080 to 1080, state.config.canvasW to state.config.canvasH)
@@ -123,8 +126,10 @@ class ControlPanelTest {
         choose(Strings.nameTransform, Strings.none)
         choose(Strings.infoTransform, Strings.uppercase)
         choose(Strings.detailTransform, Strings.uppercase)
-        assertEquals(listOf("none", "uppercase", "uppercase"),
-            listOf(state.config.nameTransform, state.config.infoTransform, state.config.detailTransform),)
+        assertEquals(
+            listOf("none", "uppercase", "uppercase"),
+            listOf(state.config.nameTransform, state.config.infoTransform, state.config.detailTransform),
+        )
         choose(Strings.nameTransform, Strings.uppercase)
         choose(Strings.infoTransform, Strings.none)
         choose(Strings.detailTransform, Strings.none)
@@ -154,11 +159,16 @@ class ControlPanelTest {
     @Test
     fun `sliders under their labels move their values`() = runDesktopComposeUiTest(1400, 2600) {
         val state = FakeLottieGenState()
-        showDark { val tick = rebindTick(); ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } }) }
+        showDark {
+            val tick = rebindTick()
+        ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } })
+        }
         openAll(this)
         val before = state.config
-        listOf(Strings.scale, Strings.corners, Strings.borderThickness, Strings.logoSize,
-            Strings.marginH, Strings.marginV, Strings.lineSpacing,).forEach { tapBelow(it, 17.dp, 0.9f) }
+        listOf(
+            Strings.scale, Strings.corners, Strings.borderThickness, Strings.logoSize,
+            Strings.marginH, Strings.marginV, Strings.lineSpacing,
+        ).forEach { tapBelow(it, 17.dp, 0.9f) }
         val after = state.config
         assertTrue(after.scaleFactor > before.scaleFactor)
         assertTrue(after.corners > before.corners)
@@ -174,7 +184,10 @@ class ControlPanelTest {
             hasOutputDir = true, colorThemes = listOf(theme), presets = listOf(preset),
             styleThumbnails = mapOf("1" to ImageBitmap(4, 2)),
         )
-        showDark { val tick = rebindTick(); ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } }) }
+        showDark {
+            val tick = rebindTick()
+        ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } })
+        }
         click(Strings.saveColors)
         click("Mine")
         clickDescription("Delete")
@@ -199,7 +212,10 @@ class ControlPanelTest {
         val state = FakeLottieGenState(
             initial = LottieGenConfig(hideName = true, hideInfo = true, hideDetail = true, detailText = "x"),
         )
-        showDark { val tick = rebindTick(); ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } }) }
+        showDark {
+            val tick = rebindTick()
+        ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } })
+        }
         assertTrue(hasNode(Strings.noPresets))
         assertFalse(hasNode(Strings.saveLowerThird))
         click(Strings.saveToLibrary)
@@ -239,7 +255,10 @@ class ControlPanelTest {
     @Test
     fun `batch import reads the pasted text and reports the count`() = runDesktopComposeUiTest(1400, 2600) {
         val state = FakeLottieGenState()
-        showDark { val tick = rebindTick(); ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } }) }
+        showDark {
+            val tick = rebindTick()
+        ControlPanel(state, 600.dp, controlTag = remember(tick) { { Modifier } })
+        }
         click(Strings.batchImport)
         assertTrue(hasNode(Strings.batchImportTitle))
         typeLast("", "Ann | Elder")

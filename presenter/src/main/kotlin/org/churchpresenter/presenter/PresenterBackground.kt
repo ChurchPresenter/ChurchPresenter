@@ -490,7 +490,10 @@ internal fun BoxScope.PresenterBackgroundLayers(
                 .matchParentSize()
                 // Overscanned so the blur's own faded edge falls outside the screen instead of
                 // showing as a light border down each side.
-                .graphicsLayer { scaleX = BACKGROUND_BLUR_OVERSCAN; scaleY = BACKGROUND_BLUR_OVERSCAN }
+                .graphicsLayer {
+                    scaleX = BACKGROUND_BLUR_OVERSCAN
+                scaleY = BACKGROUND_BLUR_OVERSCAN
+                }
                 .blur(blurRadius)
                 .then(backgroundModifier),
         )

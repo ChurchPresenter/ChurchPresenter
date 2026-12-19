@@ -223,10 +223,12 @@ internal fun KeyframeTable(
                     NumberField(
                         Strings.editorValue, keyframe.values.getOrElse(valueIndex) { 0.0 },
                         onCommit = { newValue ->
-                            onChange(keyframes.replaceAt(index) { kf ->
+                            onChange(
+                                keyframes.replaceAt(index) { kf ->
                                 val padded = List(arity) { i -> kf.values.getOrElse(i) { 0.0 } }
                                 kf.copy(values = padded.mapIndexed { i, v -> if (i == valueIndex) newValue else v })
-                            })
+                            },
+                            )
                         },
                         modifier = Modifier.weight(1f),
                     )

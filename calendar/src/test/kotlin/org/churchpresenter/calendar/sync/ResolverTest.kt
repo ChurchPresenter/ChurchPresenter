@@ -39,10 +39,13 @@ class ResolverTest {
 
     @Test
     fun `a song resolves by id, then by exact title, and keeps its row id`() {
-        val service = resolver.resolve(remote(
+        val service = resolver.resolve(
+            remote(
             RemoteRow.Song("a", "whatever", songId = "Hymnal::42"),
             RemoteRow.Song("b", "42 - Here I Am to Worship"),
-        ), local = null)!!.service
+        ),
+            local = null,
+        )!!.service
 
         val a = assertIs<ScheduleItem.SongItem>(service.items[0])
         assertEquals("a", a.id)
@@ -54,10 +57,13 @@ class ResolverTest {
 
     @Test
     fun `an ambiguous or unknown song is kept and flagged, never guessed`() {
-        val resolved = resolver.resolve(remote(
+        val resolved = resolver.resolve(
+            remote(
             RemoteRow.Song("a", "Be Thou My Vision"),
             RemoteRow.Song("b", "Not In Library"),
-        ), local = null)!!
+        ),
+            local = null,
+        )!!
 
         assertEquals(setOf("a", "b"), resolved.unresolved.keys)
         assertEquals(Resolver.UNRESOLVED_SONG, resolved.unresolved["a"])
@@ -96,10 +102,13 @@ class ResolverTest {
 
     @Test
     fun `a reference becomes a verse row, an unreadable one a flagged placeholder`() {
-        val resolved = resolver.resolve(remote(
+        val resolved = resolver.resolve(
+            remote(
             RemoteRow.Bible("a", "Psalms 100:1-5"),
             RemoteRow.Bible("b", "not a reference"),
-        ), local = null)!!
+        ),
+            local = null,
+        )!!
 
         val verse = assertIs<ScheduleItem.BibleVerseItem>(resolved.service.items[0])
         assertEquals("a", verse.id)
@@ -111,11 +120,14 @@ class ResolverTest {
 
     @Test
     fun `a book number from the phone makes the reference language-proof, a bad one is ignored`() {
-        val resolved = resolver.resolve(remote(
+        val resolved = resolver.resolve(
+            remote(
             RemoteRow.Bible("a", "Иоанна 3:16", bookId = 43),
             RemoteRow.Bible("b", "John 3:16", bookId = 0),
             RemoteRow.Bible("c", "John 3:16", bookId = 999),
-        ), local = null)!!
+        ),
+            local = null,
+        )!!
 
         val russian = assertIs<ScheduleItem.BibleVerseItem>(resolved.service.items[0])
         assertEquals(43, russian.bookId)
@@ -127,10 +139,13 @@ class ResolverTest {
 
     @Test
     fun `a preset reference is expanded from the local preset, never from the wire`() {
-        val resolved = resolver.resolve(remote(
+        val resolved = resolver.resolve(
+            remote(
             RemoteRow.Preset("a", "Anything", presetId = "p1"),
             RemoteRow.Preset("b", "Gone", presetId = "missing"),
-        ), local = null)!!
+        ),
+            local = null,
+        )!!
 
         val picture = assertIs<ScheduleItem.PictureItem>(resolved.service.items[0])
         assertEquals("a", picture.id)
@@ -157,10 +172,13 @@ class ResolverTest {
 
     @Test
     fun `sections take the color when valid and the default otherwise`() {
-        val service = resolver.resolve(remote(
+        val service = resolver.resolve(
+            remote(
             RemoteRow.Section("a", "Worship", "#5B9DF5"),
             RemoteRow.Section("b", "Word", "javascript:alert(1)"),
-        ), local = null)!!.service
+        ),
+            local = null,
+        )!!.service
 
         assertEquals("#5B9DF5", (service.items[0] as ScheduleItem.LabelItem).backgroundColor)
         assertTrue((service.items[1] as ScheduleItem.LabelItem).backgroundColor.matches(Regex("#[0-9A-Fa-f]{6}")))
@@ -181,13 +199,16 @@ class ResolverTest {
 
     @Test
     fun `lengths and timing are clamped and only kept for surviving rows`() {
-        val service = resolver.resolve(remote(RemoteRow.Ministry("a", "Violin")).copy(
+        val service = resolver.resolve(
+            remote(RemoteRow.Ministry("a", "Violin")).copy(
             plannedSeconds = mapOf("a" to 999_999, "ghost" to 5),
             timing = mapOf(
                 "a" to RowTiming(startAt = "9am", repeats = 500, atEnd = "explode", runSeconds = -3),
                 "ghost" to RowTiming(repeats = 0),
             ),
-        ), null)!!.service
+        ),
+            null,
+        )!!.service
 
         assertEquals(mapOf("a" to WireLimits.MAX_PLANNED_SECONDS), service.plannedSeconds)
         val timing = service.timing.getValue("a")

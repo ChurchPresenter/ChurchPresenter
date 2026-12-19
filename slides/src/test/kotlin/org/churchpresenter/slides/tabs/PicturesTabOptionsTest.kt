@@ -41,7 +41,10 @@ class PicturesTabOptionsTest {
     private val dir = tempDir("cp-pictures-options")
     private val swap = RecentFilesSwap(
         readPaths = { RecentPictureFolders.file to RecentPictureFolders.pinnedFile },
-        writePaths = { f, p -> RecentPictureFolders.file = f; RecentPictureFolders.pinnedFile = p },
+        writePaths = { f, p ->
+            RecentPictureFolders.file = f
+        RecentPictureFolders.pinnedFile = p
+        },
         entries = RecentPictureFolders.folders,
         pinned = RecentPictureFolders.pinned,
         prefix = "cp-pictures-options-recent",
@@ -107,7 +110,10 @@ class PicturesTabOptionsTest {
                             selectedPictureItem = harness.item,
                             selectedPictureItemVersion = harness.version,
                             presenterManager = output,
-                            onSettingsChange = { calls.settingsChanges++; calls.lastSettings = it(settings) },
+                            onSettingsChange = {
+                                calls.settingsChanges++
+                            calls.lastSettings = it(settings)
+                            },
                             viewModel = vm,
                         )
                     }

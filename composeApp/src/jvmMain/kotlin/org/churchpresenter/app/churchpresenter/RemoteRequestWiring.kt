@@ -70,22 +70,26 @@ internal fun MainWindowScope.RemoteAddRequests() {
                     pending.decision.complete(true)
                 }
                 val (eTitle, eDetail) = remoteEventLabel(item)
-                when (val outcome = remoteApproval(
+                when (
+                    val outcome = remoteApproval(
                     access,
                     type = RemoteEventType.ADD_TO_SCHEDULE,
                     title = eTitle,
                     detail = eDetail,
                     clientId = clientId,
                     clientLabel = remoteClientManager.getLabel(clientId),
-                )) {
+                )
+                ) {
                     RemoteApproval.Reject -> pending.decision.complete(false)
                     is RemoteApproval.Approve -> {
                         add()
                         notifyRemoteActivity(outcome.notification)
                     }
-                    is RemoteApproval.Ask -> remoteEventQueue.add(Triple(
+                    is RemoteApproval.Ask -> remoteEventQueue.add(
+                        Triple(
                         outcome.event, add, { pending.decision.complete(false) },
-                    ))
+                    ),
+                    )
                 }
             }
         }
@@ -129,7 +133,8 @@ internal fun MainWindowScope.RemoteEnrollRequests() {
                         )
                     }
                 }
-                remoteEventQueue.add(Triple(
+                remoteEventQueue.add(
+                    Triple(
                     RemoteEvent(
                         type = RemoteEventType.CALENDAR_ENROLL,
                         title = pending.deviceName,
@@ -139,7 +144,8 @@ internal fun MainWindowScope.RemoteEnrollRequests() {
                     ),
                     enroll,
                     { pending.decision.complete(CalendarEnrollDecision.Denied) },
-                ))
+                ),
+                )
             }
         }
     }
@@ -161,21 +167,25 @@ internal fun MainWindowScope.RemoteRemoveRequests() {
                     currentScheduleActions.removeById(pending.id)
                     pending.decision.complete(true)
                 }
-                when (val outcome = remoteApproval(
+                when (
+                    val outcome = remoteApproval(
                     access,
                     type = RemoteEventType.REMOVE_FROM_SCHEDULE,
                     title = pending.label,
                     clientId = clientId,
                     clientLabel = remoteClientManager.getLabel(clientId),
-                )) {
+                )
+                ) {
                     RemoteApproval.Reject -> pending.decision.complete(false)
                     is RemoteApproval.Approve -> {
                         remove()
                         notifyRemoteActivity(outcome.notification)
                     }
-                    is RemoteApproval.Ask -> remoteEventQueue.add(Triple(
+                    is RemoteApproval.Ask -> remoteEventQueue.add(
+                        Triple(
                         outcome.event, remove, { pending.decision.complete(false) },
-                    ))
+                    ),
+                    )
                 }
             }
         }
@@ -198,22 +208,26 @@ internal fun MainWindowScope.RemoteRemoveRequests() {
                     pending.decision.complete(true)
                 }
                 val (batchTitle, batchDetail) = batchEventSummary(pending.items)
-                when (val outcome = remoteApproval(
+                when (
+                    val outcome = remoteApproval(
                     access,
                     type = RemoteEventType.ADD_TO_SCHEDULE,
                     title = batchTitle,
                     detail = batchDetail,
                     clientId = clientId,
                     clientLabel = remoteClientManager.getLabel(clientId),
-                )) {
+                )
+                ) {
                     RemoteApproval.Reject -> pending.decision.complete(false)
                     is RemoteApproval.Approve -> {
                         addAll()
                         notifyRemoteActivity(outcome.notification)
                     }
-                    is RemoteApproval.Ask -> remoteEventQueue.add(Triple(
+                    is RemoteApproval.Ask -> remoteEventQueue.add(
+                        Triple(
                         outcome.event, addAll, { pending.decision.complete(false) },
-                    ))
+                    ),
+                    )
                 }
             }
         }
@@ -260,22 +274,26 @@ internal fun MainWindowScope.RemoteProjectRequests() {
                     pending.decision.complete(true)
                 }
                 val (pTitle, pDetail) = remoteEventLabel(item)
-                when (val outcome = remoteApproval(
+                when (
+                    val outcome = remoteApproval(
                     access,
                     type = RemoteEventType.PROJECT,
                     title = pTitle,
                     detail = pDetail,
                     clientId = clientId,
                     clientLabel = remoteClientManager.getLabel(clientId),
-                )) {
+                )
+                ) {
                     RemoteApproval.Reject -> pending.decision.complete(false)
                     is RemoteApproval.Approve -> {
                         project()
                         notifyRemoteActivity(outcome.notification)
                     }
-                    is RemoteApproval.Ask -> remoteEventQueue.add(Triple(
+                    is RemoteApproval.Ask -> remoteEventQueue.add(
+                        Triple(
                         outcome.event, project, { pending.decision.complete(false) },
-                    ))
+                    ),
+                    )
                 }
             }
         }
@@ -294,23 +312,27 @@ internal fun MainWindowScope.QaAndPresentationConnectRequests() {
                     remoteClientManager.allowedClients, remoteClientManager.blockedClients,
                     sessionAllowedClients, sessionBlockedClients,
                 )
-                when (val outcome = remoteApproval(
+                when (
+                    val outcome = remoteApproval(
                     access,
                     type = qaActionType(pending.action),
                     title = remoteEventTitle(pending.text),
                     clientId = clientId,
                     clientLabel = remoteClientManager.getLabel(clientId),
-                )) {
+                )
+                ) {
                     RemoteApproval.Reject -> pending.decision.complete(false)
                     is RemoteApproval.Approve -> {
                         pending.decision.complete(true)
                         notifyRemoteActivity(outcome.notification)
                     }
-                    is RemoteApproval.Ask -> remoteEventQueue.add(Triple(
+                    is RemoteApproval.Ask -> remoteEventQueue.add(
+                        Triple(
                         outcome.event,
                         { pending.decision.complete(true) },
                         { pending.decision.complete(false) },
-                    ))
+                    ),
+                    )
                 }
             }
         }
@@ -323,23 +345,27 @@ internal fun MainWindowScope.QaAndPresentationConnectRequests() {
                     remoteClientManager.allowedClients, remoteClientManager.blockedClients,
                     sessionAllowedClients, sessionBlockedClients,
                 )
-                when (val outcome = remoteApproval(
+                when (
+                    val outcome = remoteApproval(
                     access,
                     type = RemoteEventType.PRESENTATION_CONNECT,
                     title = "",
                     clientId = clientId,
                     clientLabel = remoteClientManager.getLabel(clientId),
-                )) {
+                )
+                ) {
                     RemoteApproval.Reject -> pending.decision.complete(false)
                     is RemoteApproval.Approve -> {
                         pending.decision.complete(true)
                         notifyRemoteActivity(outcome.notification)
                     }
-                    is RemoteApproval.Ask -> remoteEventQueue.add(Triple(
+                    is RemoteApproval.Ask -> remoteEventQueue.add(
+                        Triple(
                         outcome.event,
                         { pending.decision.complete(true) },
                         { pending.decision.complete(false) },
-                    ))
+                    ),
+                    )
                 }
             }
         }
@@ -358,23 +384,27 @@ internal fun MainWindowScope.AdminAndMusicianConnectRequests() {
                     remoteClientManager.allowedClients, remoteClientManager.blockedClients,
                     sessionAllowedClients, sessionBlockedClients,
                 )
-                when (val outcome = remoteApproval(
+                when (
+                    val outcome = remoteApproval(
                     access,
                     type = RemoteEventType.QA_ADMIN_CONNECT,
                     title = "",
                     clientId = clientId,
                     clientLabel = remoteClientManager.getLabel(clientId),
-                )) {
+                )
+                ) {
                     RemoteApproval.Reject -> pending.decision.complete(false)
                     is RemoteApproval.Approve -> {
                         pending.decision.complete(true)
                         notifyRemoteActivity(outcome.notification)
                     }
-                    is RemoteApproval.Ask -> remoteEventQueue.add(Triple(
+                    is RemoteApproval.Ask -> remoteEventQueue.add(
+                        Triple(
                         outcome.event,
                         { pending.decision.complete(true) },
                         { pending.decision.complete(false) },
-                    ))
+                    ),
+                    )
                 }
             }
         }
@@ -387,23 +417,27 @@ internal fun MainWindowScope.AdminAndMusicianConnectRequests() {
                     remoteClientManager.allowedClients, remoteClientManager.blockedClients,
                     sessionAllowedClients, sessionBlockedClients,
                 )
-                when (val outcome = remoteApproval(
+                when (
+                    val outcome = remoteApproval(
                     access,
                     type = RemoteEventType.MUSICIAN_CONNECT,
                     title = "",
                     clientId = clientId,
                     clientLabel = remoteClientManager.getLabel(clientId),
-                )) {
+                )
+                ) {
                     RemoteApproval.Reject -> pending.decision.complete(false)
                     is RemoteApproval.Approve -> {
                         pending.decision.complete(true)
                         notifyRemoteActivity(outcome.notification)
                     }
-                    is RemoteApproval.Ask -> remoteEventQueue.add(Triple(
+                    is RemoteApproval.Ask -> remoteEventQueue.add(
+                        Triple(
                         outcome.event,
                         { pending.decision.complete(true) },
                         { pending.decision.complete(false) },
-                    ))
+                    ),
+                    )
                 }
             }
         }

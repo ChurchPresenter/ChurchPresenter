@@ -36,7 +36,10 @@ class OBSSettingsTabTest {
                     var state by remember { mutableStateOf(current) }
                     OBSSettingsTab(
                         settings = state,
-                        onSettingsChange = { transform -> state = transform(state); current = state },
+                        onSettingsChange = { transform ->
+                            state = transform(state)
+                        current = state
+                        },
                         obsManager = obsManager,
                     )
                 }

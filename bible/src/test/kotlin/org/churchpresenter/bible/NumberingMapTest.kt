@@ -193,8 +193,10 @@ class NumberingMapTest {
         )
 
         val acts = assertNotNull(rules[VersePlace(44, 19, 40)])
-        assertEquals(listOf(listOf(VersePlace(44, 19, 40)), listOf(VersePlace(44, 19, 40), VersePlace(44, 19, 41))),
-            acts.map { it.targets },)
+        assertEquals(
+            listOf(listOf(VersePlace(44, 19, 40)), listOf(VersePlace(44, 19, 40), VersePlace(44, 19, 41))),
+            acts.map { it.targets },
+        )
         assertNull(rules[VersePlace(44, 19, 41)])
         assertEquals(listOf(VersePlace(2, 1, 1)), rules[VersePlace(44, 19, 42)]?.single()?.targets)
     }

@@ -113,7 +113,11 @@ class CanvasTabSceneActionsTest {
 
     @Test
     fun `clicking a layer's name in the list selects it`() =
-        canvasTab(seed = { addScene("Welcome"); seedSources("Title", "Logo"); selectSource(null) }) { vm, _ ->
+        canvasTab(seed = {
+            addScene("Welcome")
+        seedSources("Title", "Logo")
+        selectSource(null)
+        }) { vm, _ ->
             onAllNodesWithText("Logo")[0].performClick()
             waitForIdle()
 
@@ -122,7 +126,10 @@ class CanvasTabSceneActionsTest {
 
     @Test
     fun `editing the selected layer in the properties panel changes it in the scene`() =
-        canvasTab(seed = { addScene("Welcome"); seedSources("Title") }) { vm, _ ->
+        canvasTab(seed = {
+            addScene("Welcome")
+        seedSources("Title")
+        }) { vm, _ ->
             fieldShowing("Title").performTextReplacement("Headline")
             waitForIdle()
 

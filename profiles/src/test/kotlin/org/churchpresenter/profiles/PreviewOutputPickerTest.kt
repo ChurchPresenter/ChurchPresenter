@@ -104,7 +104,10 @@ class PreviewOutputPickerTest {
                     settings = state,
                     tabId = tab,
                     mode = Presenting.BIBLE,
-                    onSettingsChange = { transform -> state = transform(state); current = state },
+                    onSettingsChange = { transform ->
+                        state = transform(state)
+                    current = state
+                    },
                     realWindowCount = realWindowCount,
                 )
             }

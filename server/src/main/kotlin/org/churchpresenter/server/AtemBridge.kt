@@ -137,7 +137,8 @@ internal class AtemBridge(private val json: Json) {
         val mixEffect: Int?
         val keyer: Int?
         if (keyParam == 0) {
-            mixEffect = null; keyer = null
+            mixEffect = null
+            keyer = null
         } else {
             mixEffect = if (useDsk) 0 else (if (meParam != null) meParam - 1 else atem.keyMixEffect)
             keyer = if (keyParam != null) {

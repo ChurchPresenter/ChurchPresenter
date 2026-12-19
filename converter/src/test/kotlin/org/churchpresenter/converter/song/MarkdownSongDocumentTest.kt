@@ -273,8 +273,10 @@ class MarkdownSongDocumentTest {
             "songbook.docx",
             out,
         )
-        assertEquals(listOf("0001 - Amazing Grace.song", "0002 - Be Thou My Vision.song"),
-            result.outputFiles.map { it.name },)
+        assertEquals(
+            listOf("0001 - Amazing Grace.song", "0002 - Be Thou My Vision.song"),
+            result.outputFiles.map { it.name },
+        )
     }
 
     @Test

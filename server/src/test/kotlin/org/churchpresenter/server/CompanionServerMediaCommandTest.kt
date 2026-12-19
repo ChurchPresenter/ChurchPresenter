@@ -96,7 +96,10 @@ class CompanionServerMediaCommandTest {
                     var found: String? = null
                     for (frame in incoming) {
                         val text = (frame as? Frame.Text)?.readText()
-                        if (text != null && text.contains("cmd-1")) { found = text; break }
+                        if (text != null && text.contains("cmd-1")) {
+                            found = text
+                        break
+                        }
                     }
                     found
                 }

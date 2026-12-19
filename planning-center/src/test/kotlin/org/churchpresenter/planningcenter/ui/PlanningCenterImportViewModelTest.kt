@@ -596,7 +596,10 @@ class PlanningCenterImportViewModelTest {
         coEvery { PlanningCenterClient.resolveAttachmentDownloadUrl(any(), any(), any()) } returns
             PlanningCenterClient.AttachmentUrlOutcome.Success("https://files.example/x")
         coEvery { PlanningCenterClient.downloadFile(any(), any(), any()) } answers {
-            val destination = secondArg<File>().apply { parentFile.mkdirs(); writeBytes(byteArrayOf(1)) }
+            val destination = secondArg<File>().apply {
+                parentFile.mkdirs()
+            writeBytes(byteArrayOf(1))
+            }
             PlanningCenterClient.FileDownloadOutcome.Success(destination)
         }
         vm.selectPlan("plan-1")

@@ -133,10 +133,13 @@ class SongsTest {
     @Test
     fun `verses are separated by a blank line`() {
         val songs = load(
-            row("1", "Two verses", lyrics = lyrics(
+            row(
+                "1", "Two verses",
+                lyrics = lyrics(
                 listOf("Verse 1", "First line"),
                 listOf("Verse 2", "Second line"),
-            )),
+            ),
+            ),
         )
 
         assertEquals(
@@ -148,11 +151,14 @@ class SongsTest {
     @Test
     fun `the chorus is repeated after every verse`() {
         val songs = load(
-            row("1", "With chorus", lyrics = lyrics(
+            row(
+                "1", "With chorus",
+                lyrics = lyrics(
                 listOf("Verse 1", "First verse line"),
                 listOf("Chorus", "Chorus line"),
                 listOf("Verse 2", "Second verse line"),
-            )),
+            ),
+            ),
         )
 
         assertEquals(
@@ -170,10 +176,13 @@ class SongsTest {
     @Test
     fun `the chorus is not left where it was written`() {
         val songs = load(
-            row("1", "With chorus", lyrics = lyrics(
+            row(
+                "1", "With chorus",
+                lyrics = lyrics(
                 listOf("Chorus", "Chorus line"),
                 listOf("Verse 1", "Verse line"),
-            )),
+            ),
+            ),
         )
 
         assertEquals(
@@ -240,12 +249,15 @@ class SongsTest {
     @Test
     fun `a song with two choruses keeps only the last -- known gap`() {
         val songs = load(
-            row("1", "Two choruses", lyrics = lyrics(
+            row(
+                "1", "Two choruses",
+                lyrics = lyrics(
                 listOf("Verse 1", "a"),
                 listOf("Chorus", "first chorus"),
                 listOf("Verse 2", "b"),
                 listOf("Refrain", "second chorus"),
-            )),
+            ),
+            ),
         )
 
         val text = songs.getSongs().single().lyrics
@@ -256,10 +268,13 @@ class SongsTest {
     @Test
     fun `russian section headers are recognised`() {
         val songs = load(
-            row("1", "Russian", lyrics = lyrics(
+            row(
+                "1", "Russian",
+                lyrics = lyrics(
                 listOf("Куплет 1", "первая строка"),
                 listOf("Припев", "припев строка"),
-            )),
+            ),
+            ),
         )
 
         assertEquals(

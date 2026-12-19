@@ -25,7 +25,12 @@ class OutputGuardLinkTest {
     private val guard = FakeProcess()
     private val links = mutableListOf<OutputGuardLink>()
 
-    private fun link(startGuard: (GuardFiles) -> Process? = { starts.incrementAndGet(); guard }) =
+    private fun link(
+        startGuard: (GuardFiles) -> Process? = {
+        starts.incrementAndGet()
+    guard
+    },
+        ) =
         OutputGuardLink(
             files,
             startGuard = startGuard,

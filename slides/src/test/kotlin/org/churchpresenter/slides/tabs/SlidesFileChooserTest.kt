@@ -61,7 +61,10 @@ class SlidesFileChooserTest {
 
     private val folders = RecentFilesSwap(
         readPaths = { RecentPictureFolders.file to RecentPictureFolders.pinnedFile },
-        writePaths = { f, p -> RecentPictureFolders.file = f; RecentPictureFolders.pinnedFile = p },
+        writePaths = { f, p ->
+            RecentPictureFolders.file = f
+        RecentPictureFolders.pinnedFile = p
+        },
         entries = RecentPictureFolders.folders,
         pinned = RecentPictureFolders.pinned,
         prefix = "cp-slides-chooser-folders",
@@ -69,7 +72,10 @@ class SlidesFileChooserTest {
 
     private val decks = RecentFilesSwap(
         readPaths = { RecentPresentationFiles.file to RecentPresentationFiles.pinnedFile },
-        writePaths = { f, p -> RecentPresentationFiles.file = f; RecentPresentationFiles.pinnedFile = p },
+        writePaths = { f, p ->
+            RecentPresentationFiles.file = f
+        RecentPresentationFiles.pinnedFile = p
+        },
         entries = RecentPresentationFiles.files,
         pinned = RecentPresentationFiles.pinned,
         prefix = "cp-slides-chooser-decks",

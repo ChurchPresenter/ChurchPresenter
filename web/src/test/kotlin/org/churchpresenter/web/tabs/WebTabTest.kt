@@ -93,10 +93,22 @@ class WebTabTest {
     @Test
     fun `Back Forward Refresh and Clear Cache are all present and clickable with no browser attached`() =
         webTab { _, _ ->
-        webButton(WebLabel.BACK).apply { assertIsEnabled(); performClick() }
-        webButton(WebLabel.FORWARD).apply { assertIsEnabled(); performClick() }
-        webButton(WebLabel.REFRESH).apply { assertIsEnabled(); performClick() }
-        webButton(WebLabel.CLEAR_CACHE).apply { assertIsEnabled(); performClick() }
+        webButton(WebLabel.BACK).apply {
+            assertIsEnabled()
+        performClick()
+        }
+        webButton(WebLabel.FORWARD).apply {
+            assertIsEnabled()
+        performClick()
+        }
+        webButton(WebLabel.REFRESH).apply {
+            assertIsEnabled()
+        performClick()
+        }
+        webButton(WebLabel.CLEAR_CACHE).apply {
+            assertIsEnabled()
+        performClick()
+        }
     }
 
     @Test

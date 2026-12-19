@@ -298,6 +298,9 @@ class SyncFollowerTest {
 
     private companion object {
         const val TOKEN = "desk-token"
-        val RELAY_JSON = Json { encodeDefaults = true; classDiscriminator = "type" }
+        val RELAY_JSON = Json {
+            encodeDefaults = true
+        classDiscriminator = "type"
+        }
     }
 }

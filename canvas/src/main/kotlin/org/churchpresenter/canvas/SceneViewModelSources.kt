@@ -29,9 +29,11 @@ fun SceneViewModel.selectSource(sourceId: String?) {
 fun SceneViewModel.updateSource(sourceId: String, updater: (SceneSource) -> SceneSource) {
     val scene = currentScene ?: return
     updateScene(scene.id) {
-        it.copy(sources = it.sources.map { s ->
+        it.copy(
+            sources = it.sources.map { s ->
             if (s.id == sourceId) updater(s) else s
-        })
+        },
+        )
     }
 }
 

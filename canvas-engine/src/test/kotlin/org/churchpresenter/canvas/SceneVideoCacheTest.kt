@@ -49,7 +49,10 @@ class SceneVideoCacheTest {
     @Test
     fun `two layers of one file share a single decode`() {
         val opened = AtomicInteger()
-        val cache = SceneVideoCache { opened.incrementAndGet(); FakePlayer() }
+        val cache = SceneVideoCache {
+            opened.incrementAndGet()
+        FakePlayer()
+        }
 
         val editor = cache.acquire(spec(), volume = 1f)
         val output = cache.acquire(spec(), volume = 1f)
@@ -73,7 +76,10 @@ class SceneVideoCacheTest {
     @Test
     fun `volume is not part of the key, so two volumes are still one decode`() {
         val opened = AtomicInteger()
-        val cache = SceneVideoCache { opened.incrementAndGet(); FakePlayer() }
+        val cache = SceneVideoCache {
+            opened.incrementAndGet()
+        FakePlayer()
+        }
 
         cache.acquire(spec(), volume = 1f)
         cache.acquire(spec(), volume = 0.2f)
@@ -100,7 +106,10 @@ class SceneVideoCacheTest {
     fun `a volume change reaches the running player without restarting it`() {
         val opened = AtomicInteger()
         val player = FakePlayer()
-        val cache = SceneVideoCache { opened.incrementAndGet(); player }
+        val cache = SceneVideoCache {
+            opened.incrementAndGet()
+        player
+        }
 
         cache.acquire(spec(), volume = 1f)
         waitFor("the decode to open") { player.volumes.isNotEmpty() }

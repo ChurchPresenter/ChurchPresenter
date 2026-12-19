@@ -12,10 +12,17 @@ fun makeTextData(run: TextRun, wrapBox: TextWrapBox? = null): JsonObject {
     val color = run.color
     val justify = run.justify
     return buildJsonObject {
-        put("d", buildJsonObject {
-            put("k", buildJsonArray {
-                add(buildJsonObject {
-                    put("s", buildJsonObject {
+        put(
+            "d",
+            buildJsonObject {
+            put(
+                "k",
+                buildJsonArray {
+                add(
+                    buildJsonObject {
+                    put(
+                        "s",
+                        buildJsonObject {
                         put("s", JsonPrimitive(fontSizePx))
                         put("f", JsonPrimitive(fName))
                         put("t", JsonPrimitive(displayText))
@@ -29,19 +36,29 @@ fun makeTextData(run: TextRun, wrapBox: TextWrapBox? = null): JsonObject {
                             put("sz", jsonArrayOf(wrapBox.w, wrapBox.h))
                             put("ps", jsonArrayOf(wrapBox.x, wrapBox.y))
                         }
-                    })
+                    },
+                    )
                     put("t", JsonPrimitive(0))
-                })
-            })
-        })
+                },
+                )
+            },
+            )
+        },
+        )
         put("p", buildJsonObject { })
-        put("m", buildJsonObject {
+        put(
+            "m",
+            buildJsonObject {
             put("g", JsonPrimitive(1))
-            put("a", buildJsonObject {
+            put(
+                "a",
+                buildJsonObject {
                 put("a", JsonPrimitive(0))
                 put("k", jsonArrayOf(0.0, 0.0))
-            })
-        })
+            },
+            )
+        },
+        )
         put("a", buildJsonArray { })
     }
 }
@@ -57,10 +74,17 @@ fun makeTextDataWithAnimators(run: TextRun, animators: List<JsonObject>): JsonOb
     val color = run.color
     val justify = run.justify
     return buildJsonObject {
-        put("d", buildJsonObject {
-            put("k", buildJsonArray {
-                add(buildJsonObject {
-                    put("s", buildJsonObject {
+        put(
+            "d",
+            buildJsonObject {
+            put(
+                "k",
+                buildJsonArray {
+                add(
+                    buildJsonObject {
+                    put(
+                        "s",
+                        buildJsonObject {
                         put("s", JsonPrimitive(fontSizePx))
                         put("f", JsonPrimitive(fName))
                         put("t", JsonPrimitive(displayText))
@@ -70,19 +94,29 @@ fun makeTextDataWithAnimators(run: TextRun, animators: List<JsonObject>): JsonOb
                         put("lh", JsonPrimitive(fontSizePx * LINE_HEIGHT_FACTOR))
                         put("ls", JsonPrimitive(0))
                         put("fc", jsonArrayOf(color))
-                    })
+                    },
+                    )
                     put("t", JsonPrimitive(0))
-                })
-            })
-        })
+                },
+                )
+            },
+            )
+        },
+        )
         put("p", buildJsonObject { })
-        put("m", buildJsonObject {
+        put(
+            "m",
+            buildJsonObject {
             put("g", JsonPrimitive(1))
-            put("a", buildJsonObject {
+            put(
+                "a",
+                buildJsonObject {
                 put("a", JsonPrimitive(0))
                 put("k", jsonArrayOf(0.0, 0.0))
-            })
-        })
+            },
+            )
+        },
+        )
         put("a", buildJsonArray { animators.forEach { add(it) } })
     }
 }
@@ -97,6 +131,85 @@ fun makeTextRevealAnimator(
     posOffset: Double,
     builder: LottieBuilder,
 ): JsonObject {
+    val kfs = revealKeyframes(startPct, endPct, builder)
+
+    return buildJsonObject {
+        put("nm", JsonPrimitive("Reveal"))
+        put(
+            "s",
+            buildJsonObject {
+            put("t", JsonPrimitive(0))
+            put("b", JsonPrimitive(1))
+            put("sh", JsonPrimitive(1))
+            put("r", JsonPrimitive(1))
+            put(
+                "o",
+                buildJsonObject {
+                put("a", JsonPrimitive(0))
+            put("k", JsonPrimitive(0))
+            },
+            )
+            put(
+                "s",
+                buildJsonObject {
+                put("a", JsonPrimitive(1))
+                put("k", buildJsonArray { kfs.forEach { add(it) } })
+            },
+            )
+            put(
+                "e",
+                buildJsonObject {
+                put("a", JsonPrimitive(0))
+            put("k", JsonPrimitive(FULL_PERCENT))
+            },
+            )
+            put(
+                "ne",
+                buildJsonObject {
+                put("a", JsonPrimitive(0))
+            put("k", JsonPrimitive(0))
+            },
+            )
+            put(
+                "xe",
+                buildJsonObject {
+                put("a", JsonPrimitive(0))
+            put("k", JsonPrimitive(0))
+            },
+            )
+            put(
+                "a",
+                buildJsonObject {
+                put("a", JsonPrimitive(0))
+            put("k", JsonPrimitive(FULL_PERCENT))
+            },
+            )
+        },
+        )
+        put(
+            "a",
+            buildJsonObject {
+            put(
+                "o",
+                buildJsonObject {
+                put("a", JsonPrimitive(0))
+            put("k", JsonPrimitive(0))
+            },
+            )
+            put(
+                "p",
+                buildJsonObject {
+                put("a", JsonPrimitive(0))
+            put("k", jsonArrayOf(0.0, posOffset, 0.0))
+            },
+            )
+        },
+        )
+    }
+}
+
+/** The reveal's range selector over the whole timeline: swept in, held, then swept out in reverse. */
+private fun revealKeyframes(startPct: Double, endPct: Double, builder: LottieBuilder): List<JsonObject> {
     val inFrames = builder.inFrames
     val holdFrames = builder.holdFrames
     val outFrames = builder.outFrames
@@ -130,29 +243,7 @@ fun makeTextRevealAnimator(
             },
         )
     }
-
-    return buildJsonObject {
-        put("nm", JsonPrimitive("Reveal"))
-        put("s", buildJsonObject {
-            put("t", JsonPrimitive(0))
-            put("b", JsonPrimitive(1))
-            put("sh", JsonPrimitive(1))
-            put("r", JsonPrimitive(1))
-            put("o", buildJsonObject { put("a", JsonPrimitive(0)); put("k", JsonPrimitive(0)) })
-            put("s", buildJsonObject {
-                put("a", JsonPrimitive(1))
-                put("k", buildJsonArray { kfs.forEach { add(it) } })
-            })
-            put("e", buildJsonObject { put("a", JsonPrimitive(0)); put("k", JsonPrimitive(FULL_PERCENT)) })
-            put("ne", buildJsonObject { put("a", JsonPrimitive(0)); put("k", JsonPrimitive(0)) })
-            put("xe", buildJsonObject { put("a", JsonPrimitive(0)); put("k", JsonPrimitive(0)) })
-            put("a", buildJsonObject { put("a", JsonPrimitive(0)); put("k", JsonPrimitive(FULL_PERCENT)) })
-        })
-        put("a", buildJsonObject {
-            put("o", buildJsonObject { put("a", JsonPrimitive(0)); put("k", JsonPrimitive(0)) })
-            put("p", buildJsonObject { put("a", JsonPrimitive(0)); put("k", jsonArrayOf(0.0, posOffset, 0.0)) })
-        })
-    }
+    return kfs
 }
 
 /**
@@ -195,24 +286,69 @@ fun makeRandomFadeAnimator(
 
     return buildJsonObject {
         put("nm", JsonPrimitive("Random Fade"))
-        put("s", buildJsonObject {
+        put(
+            "s",
+            buildJsonObject {
             put("t", JsonPrimitive(0))
             put("b", JsonPrimitive(1))
             put("sh", JsonPrimitive(1))
             put("rn", JsonPrimitive(1))
             put("r", JsonPrimitive(1))
-            put("o", buildJsonObject { put("a", JsonPrimitive(0)); put("k", JsonPrimitive(0)) })
-            put("s", buildJsonObject {
+            put(
+                "o",
+                buildJsonObject {
+                put("a", JsonPrimitive(0))
+            put("k", JsonPrimitive(0))
+            },
+            )
+            put(
+                "s",
+                buildJsonObject {
                 put("a", JsonPrimitive(1))
                 put("k", buildJsonArray { kfs.forEach { add(it) } })
-            })
-            put("e", buildJsonObject { put("a", JsonPrimitive(0)); put("k", JsonPrimitive(FULL_PERCENT)) })
-            put("ne", buildJsonObject { put("a", JsonPrimitive(0)); put("k", JsonPrimitive(0)) })
-            put("xe", buildJsonObject { put("a", JsonPrimitive(0)); put("k", JsonPrimitive(0)) })
-            put("a", buildJsonObject { put("a", JsonPrimitive(0)); put("k", JsonPrimitive(FULL_PERCENT)) })
-        })
-        put("a", buildJsonObject {
-            put("o", buildJsonObject { put("a", JsonPrimitive(0)); put("k", JsonPrimitive(0)) })
-        })
+            },
+            )
+            put(
+                "e",
+                buildJsonObject {
+                put("a", JsonPrimitive(0))
+            put("k", JsonPrimitive(FULL_PERCENT))
+            },
+            )
+            put(
+                "ne",
+                buildJsonObject {
+                put("a", JsonPrimitive(0))
+            put("k", JsonPrimitive(0))
+            },
+            )
+            put(
+                "xe",
+                buildJsonObject {
+                put("a", JsonPrimitive(0))
+            put("k", JsonPrimitive(0))
+            },
+            )
+            put(
+                "a",
+                buildJsonObject {
+                put("a", JsonPrimitive(0))
+            put("k", JsonPrimitive(FULL_PERCENT))
+            },
+            )
+        },
+        )
+        put(
+            "a",
+            buildJsonObject {
+            put(
+                "o",
+                buildJsonObject {
+                put("a", JsonPrimitive(0))
+            put("k", JsonPrimitive(0))
+            },
+            )
+        },
+        )
     }
 }

@@ -52,7 +52,10 @@ class BibleDefaultHandlersTest {
         val selected = mutableListOf<Int>()
         column(selected)
 
-        onNodeWithText("In the beginning", substring = true).performMouseInput { click(); click() }
+        onNodeWithText("In the beginning", substring = true).performMouseInput {
+            click()
+        click()
+        }
         waitForIdle()
 
         assertEquals(listOf(0), selected, "the second click is a double, which nothing here handles")
@@ -119,7 +122,10 @@ class BibleDefaultHandlersTest {
                     onAllNodesWithText("In the beginning", substring = true).fetchSemanticsNodes().isNotEmpty()
                 }
                 actionButton(BibleLabel.CROSS_REFS_TOGGLE).performClick()
-                onNode(hasText("In the beginning", substring = true)).performMouseInput { click(); click() }
+                onNode(hasText("In the beginning", substring = true)).performMouseInput {
+                    click()
+                click()
+                }
                 waitForIdle()
 
                 assertEquals("Genesis 1:1", vm.history.first().displayText)

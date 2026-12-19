@@ -114,7 +114,10 @@ internal fun mediaTab(
                         onSavePreset = onSavePreset,
                         backgroundTargets = backgroundTargets.orEmpty(),
                         onSetAsBackground = backgroundTargets?.let {
-                            { file, id, content -> reports.backgrounds += Triple(file, id, content) }
+                            {
+                                file, id, content ->
+                                    reports.backgrounds += Triple(file, id, content)
+                                }
                         },
                         isBackground = isBackground,
                     )

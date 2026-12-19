@@ -30,8 +30,13 @@ class BibleEditorScreenshotTest {
         shootEditor(SECTION, name, shot, drive)
 
     @Test
-    fun `reading the Bible folder`() = shoot("loading_shelf", Shot(io = { GateDispatcher(allowed = 0) },
-        openMatthew17 = false,))
+    fun `reading the Bible folder`() = shoot(
+        "loading_shelf",
+        Shot(
+            io = { GateDispatcher(allowed = 0) },
+        openMatthew17 = false,
+        ),
+    )
 
     @Test
     fun `an empty Bible folder`() = shoot("no_bibles", Shot(emptyShelf = true, openMatthew17 = false)) {
@@ -39,8 +44,13 @@ class BibleEditorScreenshotTest {
     }
 
     @Test
-    fun `a Bible still being read`() = shoot("loading_bible", Shot(io = { GateDispatcher(allowed = 1) },
-        openMatthew17 = false,)) {
+    fun `a Bible still being read`() = shoot(
+        "loading_bible",
+        Shot(
+            io = { GateDispatcher(allowed = 1) },
+        openMatthew17 = false,
+        ),
+    ) {
         awaitText("Russian Synodal")
     }
 
@@ -67,8 +77,13 @@ class BibleEditorScreenshotTest {
 
     @Test
     fun `a chapter while the Bible's numbering is still being matched`() =
-        shoot("chapter_checking", Shot(history = emptyList(), io = { GateDispatcher(allowed = 2) },
-            openMatthew17 = false,)) {
+        shoot(
+            "chapter_checking",
+            Shot(
+                history = emptyList(), io = { GateDispatcher(allowed = 2) },
+            openMatthew17 = false,
+            ),
+        ) {
             awaitText("Checking…")
         }
 
@@ -88,8 +103,13 @@ class BibleEditorScreenshotTest {
 
     @Test
     fun `a verse missing after the chapter's last one`() =
-        shoot("gap_at_chapter_end", Shot(history = emptyList(), rst = EditorFixture.rstShortMark(),
-            openMatthew17 = false,)) {
+        shoot(
+            "gap_at_chapter_end",
+            Shot(
+                history = emptyList(), rst = EditorFixture.rstShortMark(),
+            openMatthew17 = false,
+            ),
+        ) {
             click("Matthew")
             click("Mark")
             // The title and the care note come before the verses: verse 45 is the list's 47th item.

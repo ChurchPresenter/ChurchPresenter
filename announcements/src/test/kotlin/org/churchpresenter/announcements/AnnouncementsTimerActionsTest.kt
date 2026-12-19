@@ -20,7 +20,10 @@ class AnnouncementsTimerActionsTest {
     fun cleanUp() = created.forEach { it.dispose() }
 
     private fun viewModel(settings: AnnouncementsSettings) =
-        AnnouncementsViewModel().also { created += it; it.syncFromSettings(settings) }
+        AnnouncementsViewModel().also {
+            created += it
+        it.syncFromSettings(settings)
+        }
 
     @Test
     fun `a countdown starts from its configured length`() {

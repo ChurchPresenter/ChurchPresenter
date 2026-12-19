@@ -178,7 +178,10 @@ class ArchiveTrustTest {
         val real = File(root, "real").apply { mkdirs() }
         val link = File(root, "link")
         val made = ProcessBuilder("cmd.exe", "/d", "/c", "mklink", "/J", link.path, real.path)
-            .redirectErrorStream(true).start().apply { outputStream.close(); inputStream.readBytes() }.waitFor()
+            .redirectErrorStream(true).start().apply {
+                outputStream.close()
+            inputStream.readBytes()
+            }.waitFor()
         assumeTrue(made == 0)
 
         assertEquals("not a plain folder (link or junction)", subject.problem(link))

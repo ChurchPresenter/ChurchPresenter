@@ -47,8 +47,10 @@ internal fun backgroundTargets(appSettings: AppSettings): List<BackgroundTarget>
             }
         }
         proj.browserSourceOutputs.forEachIndexed { i, output ->
-            add(output.browserSourceLabelOr(stringResource(Res.string.browser_source_output_label, i + 1)) to
-                output.activeProfileId)
+            add(
+                output.browserSourceLabelOr(stringResource(Res.string.browser_source_output_label, i + 1)) to
+                output.activeProfileId,
+            )
         }
         proj.ndiOutputs.forEachIndexed { i, output ->
             if (output.ndiEnabled) {

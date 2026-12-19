@@ -61,7 +61,9 @@ class BibleFolderListingTest {
 
     @Test
     fun `modules are listed in name order`() {
-        file("synodal.spb"); file("kjv.spb"); file("asv.spb")
+        file("synodal.spb")
+        file("kjv.spb")
+        file("asv.spb")
         assertEquals(listOf("asv.spb", "kjv.spb", "synodal.spb"), files())
     }
 
@@ -73,7 +75,9 @@ class BibleFolderListingTest {
      */
     @Test
     fun `capitalised names sort ahead of lowercase ones -- known quirk`() {
-        file("asv.spb"); file("Synodal.spb"); file("KJV.spb")
+        file("asv.spb")
+        file("Synodal.spb")
+        file("KJV.spb")
         assertEquals(listOf("KJV.spb", "Synodal.spb", "asv.spb"), files())
     }
 
@@ -134,7 +138,8 @@ class BibleFolderListingTest {
     fun `two modules of the same name in different folders are both offered`() {
         // The reason the listing carries paths rather than bare names: a collection can easily hold
         // two files called the same thing, and bare names would collapse them to one row.
-        File(dir, "A").mkdirs(); File(dir, "B").mkdirs()
+        File(dir, "A").mkdirs()
+        File(dir, "B").mkdirs()
         File(dir, "A/kjv.spb").writeText("##Title: KJV A")
         File(dir, "B/kjv.spb").writeText("##Title: KJV B")
         assertEquals(listOf("A/kjv.spb", "B/kjv.spb"), files())
@@ -198,7 +203,8 @@ class BibleFolderListingTest {
         // The picker reverse-maps the chosen display name back to a file, so duplicate display names
         // would make one of the two unselectable. Collections nest a folder per translation and
         // routinely carry several editions with the same ##Title:.
-        File(dir, "ENG").mkdirs(); File(dir, "RUS").mkdirs()
+        File(dir, "ENG").mkdirs()
+        File(dir, "RUS").mkdirs()
         File(dir, "ENG/a.spb").writeText("##Title:Holy Bible")
         File(dir, "RUS/b.spb").writeText("##Title:Holy Bible")
         File(dir, "unique.spb").writeText("##Title:Only One")

@@ -71,7 +71,10 @@ internal fun Route.presentationRemoteRoutes(
                 post("/api/presentation-remote/goto/{index}") {
                     if (!server.checkPresentationRemoteAuth(call)) return@post
                     val index = call.parameters["index"]?.toIntOrNull()
-                        ?: run { call.respond(HttpStatusCode.BadRequest, """{"error":"missing index"}"""); return@post }
+                        ?: run {
+                            call.respond(HttpStatusCode.BadRequest, """{"error":"missing index"}""")
+                        return@post
+                        }
                     val clamped = index.coerceIn(0, (server._currentSlideTotalCount - 1).coerceAtLeast(0))
                     scope.launch { server.onPresentationGoto.emit(clamped) }
                     call.respondText("""{"ok":true}""", ContentType.Application.Json)

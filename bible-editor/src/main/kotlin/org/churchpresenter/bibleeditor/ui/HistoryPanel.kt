@@ -132,8 +132,15 @@ private fun HistoryList(state: BibleEditorState, shown: List<EditEntry>, now: Lo
     val groups = shown.groupBy { dayLabel(it.time, now) }
     LazyColumn(Modifier.fillMaxWidth(), contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = 16.dp)) {
         groups.forEach { (day, entries) ->
-            item(key = "day-$day") { Caption(day, Modifier.padding(start = 4.dp, end = 4.dp, top = 12.dp,
-                bottom = 7.dp,)) }
+            item(key = "day-$day") {
+                Caption(
+                    day,
+                    Modifier.padding(
+                        start = 4.dp, end = 4.dp, top = 12.dp,
+                bottom = 7.dp,
+                    ),
+                )
+            }
             items(entries, key = { it.id }) { entry ->
                 Box(Modifier.padding(bottom = 7.dp)) { HistoryItem(state, entry, now) }
             }
@@ -177,8 +184,10 @@ private fun HistoryItem(state: BibleEditorState, entry: EditEntry, now: Long) {
                 fontSize = AppTheme.typography.label.fontSize, fontWeight = FontWeight.SemiBold, color = colors.ink,
             )
             Spacer(Modifier.weight(1f))
-            Text(relativeTime(entry.time, now), fontSize = AppTheme.typography.captionSmall.fontSize,
-                color = colors.faint, maxLines = 1,)
+            Text(
+                relativeTime(entry.time, now), fontSize = AppTheme.typography.captionSmall.fontSize,
+                color = colors.faint, maxLines = 1,
+            )
         }
         DiffText(wordDiff(before, textOf(entry.after, entry.original)))
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -204,16 +213,26 @@ private fun HistoryNote(state: BibleEditorState, entry: EditEntry, unsaved: Bool
     val colors = editorColors()
     val reverted = entry.revertOf?.let { id -> state.history.entries.firstOrNull { it.id == id } }
     when {
-        unsaved -> Row(verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(5.dp),) {
+        unsaved -> Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
+        ) {
             Dot(colors.warn)
-            Text(stringResource(Res.string.bible_editor_not_saved),
+            Text(
+                stringResource(Res.string.bible_editor_not_saved),
                 fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold,
-                color = colors.warn,)
+                color = colors.warn,
+            )
         }
         reverted != null -> Text(
-            stringResource(Res.string.bible_editor_undid, stamp(reverted.time,
-                now,)), fontSize = AppTheme.typography.captionSmall.fontSize, color = colors.faint,
+            stringResource(
+                Res.string.bible_editor_undid,
+                stamp(
+                    reverted.time,
+                now,
+                ),
+            ),
+                    fontSize = AppTheme.typography.captionSmall.fontSize, color = colors.faint,
         )
     }
 }

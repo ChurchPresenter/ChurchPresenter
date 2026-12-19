@@ -269,8 +269,14 @@ object MarkdownToSongConverter {
                 tune?.let { composer = it.groupValues[1].trim() }
                 metaLineIndices.add(i)
             }
-            copyrightRegex.find(line)?.let { copyright = it.groupValues[1].trim(); metaLineIndices.add(i) }
-            composerRegex.find(line)?.let { composer = it.groupValues[1].trim(); metaLineIndices.add(i) }
+            copyrightRegex.find(line)?.let {
+                copyright = it.groupValues[1].trim()
+            metaLineIndices.add(i)
+            }
+            composerRegex.find(line)?.let {
+                composer = it.groupValues[1].trim()
+            metaLineIndices.add(i)
+            }
         }
 
         // Extract title from first heading or first non-empty line

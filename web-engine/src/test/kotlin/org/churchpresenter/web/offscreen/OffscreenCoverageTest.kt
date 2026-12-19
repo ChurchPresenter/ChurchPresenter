@@ -148,7 +148,10 @@ class OffscreenCoverageTest {
         setContent {
             OwnOffscreenPage(
                 "https://example.org/", Modifier.size(100.dp), { urls += it }, { titles += it }, nav, null,
-                open = { request = it; testPage() },
+                open = {
+                    request = it
+                testPage()
+                },
             )
         }
         waitForIdle()

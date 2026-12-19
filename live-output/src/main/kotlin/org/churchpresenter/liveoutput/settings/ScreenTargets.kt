@@ -48,8 +48,10 @@ private fun matchOption(options: List<DisplayOption>, wanted: DisplayOption): Di
 /** Whether [option] is a DeckLink port already used, or configured, as an input. */
 internal fun hasDeckLinkInputConflict(option: DisplayOption, scenes: List<Scene>): Boolean =
     option.targetType == Constants.TARGET_TYPE_DECKLINK && option.targetDisplay >= 0 &&
-        (DeckLinkManager.isInputActive(option.targetDisplay) ||
-            DeckLinkManager.isInputConfigured(option.targetDisplay, scenes))
+        (
+            DeckLinkManager.isInputActive(option.targetDisplay) ||
+            DeckLinkManager.isInputConfigured(option.targetDisplay, scenes)
+        )
 
 /**
  * Points slot [i]'s picture at [option], taking it off any other slot's picture, and off any key

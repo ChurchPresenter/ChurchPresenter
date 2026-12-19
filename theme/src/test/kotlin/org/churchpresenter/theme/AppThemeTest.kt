@@ -126,10 +126,13 @@ class AppThemeTest {
     @Test
     fun `radii nest and the shapes use them`() {
         assertEquals(AppRadius.M + 4.dp, AppRadius.nested(AppRadius.M, 4.dp))
-        assertEquals(6, listOf(
+        assertEquals(
+            6,
+            listOf(
             DefaultAppShapes.xs, DefaultAppShapes.s, DefaultAppShapes.m,
             DefaultAppShapes.l, DefaultAppShapes.xl, DefaultAppShapes.full,
-        ).toSet().size)
+        ).toSet().size,
+        )
         assertTrue(StateAlpha.HOVER < StateAlpha.DISABLED_CONTENT)
     }
 

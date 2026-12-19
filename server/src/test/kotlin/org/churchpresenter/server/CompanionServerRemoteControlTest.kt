@@ -167,9 +167,18 @@ class CompanionServerRemoteControlTest {
      */
     private fun playOperator(allow: Boolean = true): MutableList<ScheduleItem> {
         val asked = mutableListOf<ScheduleItem>()
-        collecting(server.onAddToSchedule) { asked.add(it.item); it.decision.complete(allow) }
-        collecting(server.onProject) { asked.add(it.item); it.decision.complete(allow) }
-        collecting(server.onAddBatchToSchedule) { asked.addAll(it.items); it.decision.complete(allow) }
+        collecting(server.onAddToSchedule) {
+            asked.add(it.item)
+        it.decision.complete(allow)
+        }
+        collecting(server.onProject) {
+            asked.add(it.item)
+        it.decision.complete(allow)
+        }
+        collecting(server.onAddBatchToSchedule) {
+            asked.addAll(it.items)
+        it.decision.complete(allow)
+        }
         return asked
     }
 
@@ -677,10 +686,14 @@ class CompanionServerRemoteControlTest {
     private fun List<String>.ackFor(commandId: String): CommandAckPayload? =
         mapNotNull { runCatching { json.decodeFromString(WebSocketMessage.serializer(), it) }.getOrNull() }
             .filter { it.type == Constants.WS_EVENT_COMMAND_ACK }
-            .mapNotNull { runCatching { json.decodeFromString(
+            .mapNotNull {
+                runCatching {
+                    json.decodeFromString(
                 CommandAckPayload.serializer(),
                 it.payload,
-            ) }.getOrNull() }
+            )
+                }.getOrNull()
+            }
             .firstOrNull { it.commandId == commandId }
 
     @Test
@@ -780,7 +793,10 @@ class CompanionServerRemoteControlTest {
     @Test
     fun `an approved command answers the phone as well`() {
         val asked = mutableListOf<ScheduleItem>()
-        collecting(server.onAddToSchedule) { asked.add(it.item); it.decision.complete(true) }
+        collecting(server.onAddToSchedule) {
+            asked.add(it.item)
+        it.decision.complete(true)
+        }
 
         val replies = sendOverWebSocket(
             command(Constants.WS_CMD_ADD_TO_SCHEDULE, """{"item":{"songNumber":42,"title":"Amazing Grace"}}"""),
@@ -889,7 +905,10 @@ class CompanionServerRemoteControlTest {
             listOf(ScheduleItem.SongItem(id = "row-1", songNumber = 42, title = "Amazing Grace", songbook = "Hymnal")),
         )
         val asked = CompletableDeferred<PendingRemoveRequest>()
-        collecting(server.onRemoveFromSchedule) { asked.complete(it); it.decision.complete(true) }
+        collecting(server.onRemoveFromSchedule) {
+            asked.complete(it)
+        it.decision.complete(true)
+        }
 
         sendOverWebSocket(command(Constants.WS_CMD_REMOVE_FROM_SCHEDULE, """{"id":"row-1"}"""))
 
@@ -905,7 +924,10 @@ class CompanionServerRemoteControlTest {
     @Test
     fun `removing a row that is no longer there still names something`() {
         val asked = CompletableDeferred<PendingRemoveRequest>()
-        collecting(server.onRemoveFromSchedule) { asked.complete(it); it.decision.complete(false) }
+        collecting(server.onRemoveFromSchedule) {
+            asked.complete(it)
+        it.decision.complete(false)
+        }
 
         sendOverWebSocket(command(Constants.WS_CMD_REMOVE_FROM_SCHEDULE, """{"id":"already-gone"}"""))
 
@@ -936,7 +958,12 @@ class CompanionServerRemoteControlTest {
 
         assertEquals(
             setOf("next_slide", "previous_slide", "next_picture", "previous_picture"),
-            runBlocking { withTimeoutOrNull(2_000) { while (fired.size < 4) delay(10); fired.toSet() } },
+            runBlocking {
+                withTimeoutOrNull(2_000) {
+                while (fired.size < 4) delay(10)
+            fired.toSet()
+            }
+            },
             "these are the buttons under the operator's thumb during a service",
         )
     }
@@ -1355,7 +1382,10 @@ class CompanionServerRemoteControlTest {
     fun `a first connection asks the operator to approve the device`() {
         server.presentationRemoteEnabled = true
         val prompts = mutableListOf<PendingConnectionRequest>()
-        collecting(server.onPresentationRemoteConnect) { prompts.add(it); it.decision.complete(true) }
+        collecting(server.onPresentationRemoteConnect) {
+            prompts.add(it)
+        it.decision.complete(true)
+        }
 
         val response = runBlocking {
             client.post(url("/api/presentation-remote/auth")) { header(Constants.HEADER_DEVICE_ID, "speaker-phone") }
@@ -1456,7 +1486,12 @@ class CompanionServerRemoteControlTest {
 
         assertEquals(
             setOf("freeze", "play-pause", "loop", "go-live"),
-            runBlocking { withTimeoutOrNull(2_000) { while (fired.size < 4) delay(10); fired.toSet() } },
+            runBlocking {
+                withTimeoutOrNull(2_000) {
+                while (fired.size < 4) delay(10)
+            fired.toSet()
+            }
+            },
         )
     }
 

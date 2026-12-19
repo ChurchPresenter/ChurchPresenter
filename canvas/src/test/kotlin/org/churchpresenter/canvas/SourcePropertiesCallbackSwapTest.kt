@@ -41,12 +41,20 @@ class SourcePropertiesCallbackSwapTest {
                         source = state,
                         appSettings = AppSettings(),
                         cameraHost = cameraHost,
-                        onSourceUpdate = { updated -> received += gen to updated; state = updated },
+                        onSourceUpdate = { updated ->
+                            received += gen to updated
+                        state = updated
+                        },
                     )
                 }
             }
             waitForIdle()
-            block(Swap({ generation++; waitForIdle() }, { received.toList() }))
+            block(
+                Swap({
+                generation++
+            waitForIdle()
+            }, { received.toList() }),
+            )
         }
     }
 

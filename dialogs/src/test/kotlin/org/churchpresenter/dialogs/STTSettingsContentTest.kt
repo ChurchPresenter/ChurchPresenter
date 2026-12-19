@@ -70,11 +70,13 @@ class STTSettingsContentTest {
         // tiles (which are Top/Center/Bottom crossed with Left/Center/Right) — a real, if minor,
         // gap between the stored default and what the grid can express.
         dialog {
-            assertTrue(Constants.BOTTOM !in listOf(
+            assertTrue(
+                Constants.BOTTOM !in listOf(
                 Constants.TOP_LEFT, Constants.TOP_CENTER, Constants.TOP_RIGHT,
                 Constants.CENTER_LEFT, Constants.CENTER, Constants.CENTER_RIGHT,
                 Constants.BOTTOM_LEFT, Constants.BOTTOM_CENTER, Constants.BOTTOM_RIGHT,
-            ))
+            ),
+            )
         }
     }
 

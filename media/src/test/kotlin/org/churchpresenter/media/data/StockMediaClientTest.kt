@@ -455,11 +455,13 @@ class StockMediaClientTest {
     fun `a downloaded video is named as one`() {
         respondWithBytes("mp4-bytes".toByteArray())
 
-        val outcome = runBlocking { StockMediaClient.download(
+        val outcome = runBlocking {
+            StockMediaClient.download(
             item(id = "77", source = pixabay, isVideo = true, url = "https://v/hd.mp4"),
             http = http,
             downloadDir = downloadDir,
-        ) }
+        )
+        }
 
         assertEquals(
             "pixabay_77.mp4",

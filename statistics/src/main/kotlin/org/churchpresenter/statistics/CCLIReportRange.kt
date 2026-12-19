@@ -96,16 +96,26 @@ internal class ReportRange(today: LocalDate, private val zone: ZoneId) {
     fun apply(period: StatisticsPeriod, today: LocalDate, earliestEvent: Long?) {
         val (from, to) = period.resolveDates(today, earliestEvent)
         activePeriod = period
-        fromYear = from.year; fromMonth = from.monthValue; fromDay = from.dayOfMonth
-        toYear = to.year; toMonth = to.monthValue; toDay = to.dayOfMonth
+        fromYear = from.year
+        fromMonth = from.monthValue
+        fromDay = from.dayOfMonth
+        toYear = to.year
+        toMonth = to.monthValue
+        toDay = to.dayOfMonth
     }
 
     fun setFrom(year: Int, month: Int, day: Int) {
-        activePeriod = null; fromYear = year; fromMonth = month; fromDay = day
+        activePeriod = null
+        fromYear = year
+        fromMonth = month
+        fromDay = day
     }
 
     fun setTo(year: Int, month: Int, day: Int) {
-        activePeriod = null; toYear = year; toMonth = month; toDay = day
+        activePeriod = null
+        toYear = year
+        toMonth = month
+        toDay = day
     }
 }
 

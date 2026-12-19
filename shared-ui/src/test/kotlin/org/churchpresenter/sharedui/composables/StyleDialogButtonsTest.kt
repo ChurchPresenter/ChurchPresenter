@@ -39,7 +39,10 @@ class StyleDialogButtonsTest {
                 var state by remember { mutableStateOf(TextOutline()) }
                 TextOutlineDialog(
                     outline = state,
-                    onChange = { state = it; outcome.writes += it },
+                    onChange = {
+                        state = it
+                    outcome.writes += it
+                    },
                     onDismiss = { outcome.dismissed++ },
                 )
             }

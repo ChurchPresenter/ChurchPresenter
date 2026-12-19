@@ -58,7 +58,10 @@ class WallFrameDelayTest {
     @Test
     fun `the delay is read again only every so often`() {
         var asks = 0
-        val d = line { asks++; 0 }
+        val d = line {
+            asks++
+        0
+        }
         repeat(5) { d.push(it) }
         assertEquals(1, asks)
         clock = WallFrameDelay.ASK_EVERY_MS

@@ -30,7 +30,10 @@ class CrashFeedbackDialogTest {
             MaterialTheme {
                 CrashFeedbackDialog(
                     onDismiss = {},
-                    onSend = { comment, email -> sentComment = comment; sentEmail = email },
+                    onSend = { comment, email ->
+                        sentComment = comment
+                    sentEmail = email
+                    },
                 )
             }
         }

@@ -123,38 +123,46 @@ internal class BibleFrame(
         )
     }
     val primaryBibleTextStyleScaled = if (pShadow) {
-        primaryBibleTextStyle.copy(shadow = scaleElementShadow(
+        primaryBibleTextStyle.copy(
+            shadow = scaleElementShadow(
             if (isLowerThird) t0.lowerThirdTextShadowColor else t0.textShadowColor,
             if (isLowerThird) t0.lowerThirdTextShadowSize else t0.textShadowSize,
             if (isLowerThird) t0.lowerThirdTextShadowOpacity else t0.textShadowOpacity,
-        ))
+        ),
+        )
     } else {
         primaryBibleTextStyle
     }
     val primaryReferenceTextStyleScaled = if (prShadow) {
-        primaryReferenceTextStyle.copy(shadow = scaleElementShadow(
+        primaryReferenceTextStyle.copy(
+            shadow = scaleElementShadow(
             if (isLowerThird) t0.lowerThirdReferenceShadowColor else t0.referenceShadowColor,
             if (isLowerThird) t0.lowerThirdReferenceShadowSize else t0.referenceShadowSize,
             if (isLowerThird) t0.lowerThirdReferenceShadowOpacity else t0.referenceShadowOpacity,
-        ))
+        ),
+        )
     } else {
         primaryReferenceTextStyle
     }
     val secondaryBibleTextStyleScaled = if (sShadow) {
-        secondaryBibleTextStyle.copy(shadow = scaleElementShadow(
+        secondaryBibleTextStyle.copy(
+            shadow = scaleElementShadow(
             if (isLowerThird) t1.lowerThirdTextShadowColor else t1.textShadowColor,
             if (isLowerThird) t1.lowerThirdTextShadowSize else t1.textShadowSize,
             if (isLowerThird) t1.lowerThirdTextShadowOpacity else t1.textShadowOpacity,
-        ))
+        ),
+        )
     } else {
         secondaryBibleTextStyle
     }
     val secondaryReferenceTextStyleScaled = if (srShadow) {
-        secondaryReferenceTextStyle.copy(shadow = scaleElementShadow(
+        secondaryReferenceTextStyle.copy(
+            shadow = scaleElementShadow(
             if (isLowerThird) t1.lowerThirdReferenceShadowColor else t1.referenceShadowColor,
             if (isLowerThird) t1.lowerThirdReferenceShadowSize else t1.referenceShadowSize,
             if (isLowerThird) t1.lowerThirdReferenceShadowOpacity else t1.referenceShadowOpacity,
-        ))
+        ),
+        )
     } else {
         secondaryReferenceTextStyle
     }

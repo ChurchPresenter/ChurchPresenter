@@ -48,19 +48,34 @@ class OBSWebSocketManagerHandshakeTest {
 
     @Test
     fun `a binary greeting is refused`() {
-        val manager = failedAgainst(obs { send(Frame.Binary(true, byteArrayOf(1, 2, 3))); incoming.receive() })
+        val manager = failedAgainst(
+            obs {
+            send(Frame.Binary(true, byteArrayOf(1, 2, 3)))
+        incoming.receive()
+        },
+        )
         assertEquals("Expected Hello frame", manager.errorMessage.value)
     }
 
     @Test
     fun `a greeting that is not JSON is refused`() {
-        val manager = failedAgainst(obs { send(Frame.Text("HTTP/1.1 nonsense")); incoming.receive() })
+        val manager = failedAgainst(
+            obs {
+            send(Frame.Text("HTTP/1.1 nonsense"))
+        incoming.receive()
+        },
+        )
         assertTrue(manager.errorMessage.value.isNotBlank(), "the parse failure must say something")
     }
 
     @Test
     fun `a Hello with no data is refused`() {
-        val manager = failedAgainst(obs { send(Frame.Text("""{"op":0}""")); incoming.receive() })
+        val manager = failedAgainst(
+            obs {
+            send(Frame.Text("""{"op":0}"""))
+        incoming.receive()
+        },
+        )
         assertEquals("Hello frame has no data", manager.errorMessage.value)
     }
 

@@ -135,7 +135,9 @@ class KeynoteTextRenderTest {
         val centred = inkColumns(render(scene(paragraph("Grace", alignment = 2))))
         val right = inkColumns(render(scene(paragraph("Grace", alignment = 1))))
 
-        checkNotNull(left); checkNotNull(centred); checkNotNull(right)
+        checkNotNull(left)
+        checkNotNull(centred)
+        checkNotNull(right)
         assertTrue(left.first < centred.first, "centred text starts further in than left-aligned")
         assertTrue(centred.first < right.first, "right-aligned starts further in still")
         assertTrue(

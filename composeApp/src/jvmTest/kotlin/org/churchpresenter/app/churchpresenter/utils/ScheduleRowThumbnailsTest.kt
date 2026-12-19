@@ -100,7 +100,10 @@ class ScheduleRowThumbnailsTest {
         val clip = File(dir, "loop.mp4").also { it.writeText("video") }
         val frame = png("frame.png", 64, 36)
         val asked = mutableListOf<File>()
-        val provider = thumbnails { video -> asked += video; frame }
+        val provider = thumbnails { video ->
+            asked += video
+        frame
+        }
         assertNotNull(runBlocking { provider.thumbnail(media(clip.absolutePath, type = "video")) })
         assertEquals(listOf(clip), asked)
     }

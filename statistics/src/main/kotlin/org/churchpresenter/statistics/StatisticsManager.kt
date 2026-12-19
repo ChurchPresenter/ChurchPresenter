@@ -182,10 +182,12 @@ class StatisticsManager {
             val key = songId.ifBlank { "$songbook::$songNumber" }
             val existing = statistics.songDisplayCounts[key]
             statistics = statistics.copy(
-                songDisplayCounts = statistics.songDisplayCounts + (key to SongDisplayEntry(
+                songDisplayCounts = statistics.songDisplayCounts + (
+                    key to SongDisplayEntry(
                     songNumber = songNumber, title = title, songbook = songbook,
                     count = (existing?.count ?: 0) + 1,
-                )),
+                )
+                ),
             )
             eventLog = eventLog.copy(
                 songEvents = eventLog.songEvents + SongPlayEvent(
@@ -202,10 +204,12 @@ class StatisticsManager {
             val key = "$bibleName::$bookName::$chapter::$verseNumber"
             val existing = statistics.verseDisplayCounts[key]
             statistics = statistics.copy(
-                verseDisplayCounts = statistics.verseDisplayCounts + (key to VerseDisplayEntry(
+                verseDisplayCounts = statistics.verseDisplayCounts + (
+                    key to VerseDisplayEntry(
                     bibleName = bibleName, bookName = bookName, chapter = chapter,
                     verseNumber = verseNumber, count = (existing?.count ?: 0) + 1,
-                )),
+                )
+                ),
             )
             eventLog = eventLog.copy(
                 verseEvents = eventLog.verseEvents + VersePlayEvent(
@@ -313,7 +317,10 @@ private class StatisticsFiles(private val writer: LatestWriteQueue = LatestWrite
     private val statsFile = File(appDataDir, "statistics.json")
     private val logFile = File(appDataDir, "play_log.json")
 
-    private val jsonFormat = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+    private val jsonFormat = Json {
+        ignoreUnknownKeys = true
+    encodeDefaults = true
+    }
 
     // Each load waits for a write to the same file still on its way -- this manager's or another's.
     fun loadStatistics(): DisplayStatistics = try {

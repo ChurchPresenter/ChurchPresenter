@@ -26,7 +26,10 @@ class OmtRuntimeHostTest {
         var loads = 0
         val host = OmtRuntimeHost(
             locate = { _, _ -> BUNDLED_LIB },
-            loader = { loads++; FakeOmtLibrary() },
+            loader = {
+                loads++
+            FakeOmtLibrary()
+            },
             discoveryServiceAvailable = { false },
         )
         assertEquals(OmtRuntimeStatus.DiscoveryServiceMissing, host.start())
@@ -92,7 +95,10 @@ class OmtRuntimeHostTest {
         val lib = FakeOmtLibrary()
         val host = OmtRuntimeHost(
             locate = { _, _ -> BUNDLED_LIB },
-            loader = { loads++; lib },
+            loader = {
+                loads++
+            lib
+            },
             discoveryServiceAvailable = { true },
         )
         val first = host.start()

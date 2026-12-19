@@ -77,7 +77,10 @@ class AppShowHostMoreStepsTest {
         mediaVolume = { 50 },
         obsOutput = { stream, on -> done += "obs:$stream:$on" },
         controlOut = { message -> (message.kind != TriggerKinds.MIDI_CC).also { done += message } },
-        http = { request -> done += "http:${request.method} ${request.url}"; if ("fail" in request.url) 500 else 200 },
+        http = { request ->
+            done += "http:${request.method} ${request.url}"
+        if ("fail" in request.url) 500 else 200
+        },
         more = MoreSteps(
             bibleStep = { done += it },
             transpose = { steps -> (steps != 0).also { done += "transpose:$steps" } },

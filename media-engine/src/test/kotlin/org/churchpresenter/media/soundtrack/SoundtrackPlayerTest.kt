@@ -408,7 +408,10 @@ class VlcAudioDeckTest {
         every { mp.status().time() } returns 4_000
         every { mp.status().length() } returns -1
         var made = 0
-        val deck = VlcAudioDeck { made++; mp }
+        val deck = VlcAudioDeck {
+            made++
+        mp
+        }
         deck.setOutputDevice("hdmi")
         var ended = 0
         deck.onFinished = { ended++ }

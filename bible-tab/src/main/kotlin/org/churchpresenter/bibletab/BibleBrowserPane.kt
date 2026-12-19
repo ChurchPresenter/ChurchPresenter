@@ -274,7 +274,8 @@ private fun VerseCard(
         var verseContextMenuOffset by remember { mutableStateOf(DpOffset.Zero) }
         var verseContextMenuIndex by remember { mutableStateOf(-1) }
 
-        Box(modifier = Modifier.fillMaxSize()
+        Box(
+            modifier = Modifier.fillMaxSize()
             .pointerInput(Unit) {
                 awaitPointerEventScope {
                     while (true) {
@@ -382,27 +383,39 @@ private fun VerseContextMenu(
             accent = AppTheme.colors.primary,
             shortcut = contextMenuShortcut(ShortcutAction.GO_LIVE),
             emphasized = true,
-            onClick = { onGoLive(); onDismissRequest() },
+            onClick = {
+                onGoLive()
+            onDismissRequest()
+            },
         )
         ContextMenuItem(
             label = stringResource(Res.string.add_to_schedule),
             icon = painterResource(IconRes.drawable.ic_playlist_add),
             accent = AppTheme.colors.success,
             shortcut = contextMenuShortcut(ShortcutAction.ADD_TO_SCHEDULE),
-            onClick = { onAddToSchedule(); onDismissRequest() },
+            onClick = {
+                onAddToSchedule()
+            onDismissRequest()
+            },
         )
         ContextMenuItem(
             label = stringResource(Res.string.copy_verse),
             icon = painterResource(IconRes.drawable.ic_copy),
             accent = AppTheme.colors.info,
-            onClick = { onCopyVerse(); onDismissRequest() },
+            onClick = {
+                onCopyVerse()
+            onDismissRequest()
+            },
         )
         if (showCrossRefs && menuVerse != null && refCountFor(menuVerse) > 0) {
             ContextMenuItem(
                 label = stringResource(Res.string.bible_cross_references),
                 icon = painterResource(IconRes.drawable.ic_link),
                 accent = AppTheme.colors.warning,
-                onClick = { onCrossRefs(index); onDismissRequest() },
+                onClick = {
+                    onCrossRefs(index)
+                onDismissRequest()
+                },
             )
         }
     }

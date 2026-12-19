@@ -182,12 +182,14 @@ class Bible {
         // that is the books it got to, not nothing.
         for (b in headerOrder) {
             val name = parsedBookNames[b] ?: "Book $b"
-            books.add(BibleBook(
+            books.add(
+                BibleBook(
                 book = name,
                 bookId = b.toString(),
                 chapterCount = parsedChapterCounts[b] ?: 0,
                 abbreviation = generateAbbreviation(name),
-            ))
+            ),
+            )
         }
     }
 
@@ -377,12 +379,14 @@ class Bible {
                 ?: bookNames.getOrNull(b - 1)
                 ?: fromHeader
                 ?: "Book $b"
-            books.add(BibleBook(
+            books.add(
+                BibleBook(
                 book = name,
                 bookId = b.toString(),
                 chapterCount = state.bookChapterMap[b]?.maxOrNull() ?: 0,
                 abbreviation = generateAbbreviation(name),
-            ))
+            ),
+            )
         }
     }
 
@@ -510,7 +514,8 @@ class Bible {
         val chapter = bv.chapter.toString()
         val verse = bv.verseNumber.toString()
 
-        bsl.add(BibleSearch(
+        bsl.add(
+            BibleSearch(
             book = bookName,
             chapter = chapter,
             verse = verse,
@@ -519,7 +524,8 @@ class Bible {
             chapterNumber = bv.chapter,
             verseNumber = bv.verseNumber,
             matchedText = bv.verseText,
-        ))
+        ),
+        )
     }
 
     fun getBookCount(): Int {

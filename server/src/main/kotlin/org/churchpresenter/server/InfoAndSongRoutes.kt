@@ -21,7 +21,10 @@ import org.churchpresenter.settings.utils.Constants
  * load-bearing. Private state arrives as identically-named parameters; [server] carries what must
  * be read per request.
  */
-private val catalogJson = Json { encodeDefaults = true; explicitNulls = false }
+private val catalogJson = Json {
+    encodeDefaults = true
+explicitNulls = false
+}
 
 internal fun Route.infoAndSongRoutes(
     server: CompanionServer,
@@ -85,11 +88,13 @@ private fun Route.songRoutes(
                         call.respond(catalog)
                     } else {
                         val filtered = catalog.songBook.filter { it.bookName == filter }
-                        call.respond(SongCatalogResponse(
+                        call.respond(
+                            SongCatalogResponse(
                             songBook = filtered,
                             songBooks = filtered.size,
                             total = filtered.sumOf { it.songTotal },
-                        ))
+                        ),
+                        )
                     }
                 }
 
@@ -168,12 +173,16 @@ private fun Route.songSelectRoutes(
                     }
                     val clientId = call.request.headers[Constants.HEADER_DEVICE_ID] ?: ""
                     scope.launch { server.onSelectSongSection.emit(SelectSongSectionRequest(number, sectionIndex)) }
-                    scope.launch { server.onInstantAction.emit(CompanionServer.RemoteInstantAction(
+                    scope.launch {
+                        server.onInstantAction.emit(
+                            CompanionServer.RemoteInstantAction(
                         actionType = "present",
                         title = RemoteLabel.Song(number),
                         detail = RemoteLabel.Section(sectionIndex),
                         clientId = clientId,
-                    )) }
+                    ),
+                        )
+                    }
                     call.respondText("""{"ok":true}""", ContentType.Application.Json)
                 }
 }

@@ -55,7 +55,8 @@ class PresentationDemoTour {
                     }
                     return@recordTour
                 }
-                Box(Modifier.size(400.dp, 720.dp)) { PresentationRemoteDialog(
+                Box(Modifier.size(400.dp, 720.dp)) {
+                    PresentationRemoteDialog(
                     settings = settings,
                     onSettingsChange = change,
                     serverUrl = "http://192.168.1.42:8080",
@@ -69,7 +70,8 @@ class PresentationDemoTour {
                     onStopTunnel = {},
                     onDismiss = {},
                     frame = { _, content -> content() },
-                ) }
+                )
+                }
             },
         ) { presentationTour() }
         companion.stop()

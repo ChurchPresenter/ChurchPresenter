@@ -109,7 +109,7 @@ performance:
 #
 # Deliberately OFF -- each would rewrite a large share of the tree (findings measured 2026-10-09):
 #   Indentation 6430 -- most of it the server's route files, whose bodies sit around raw-string
-#     HTML/JS where the indentation is load-bearing; ArgumentListWrapping 5084; Wrapping 3027;
+#     HTML/JS where the indentation is load-bearing; ArgumentListWrapping 5084;
 formatting:
   active: true
   autoCorrect: true
@@ -118,7 +118,7 @@ formatting:
   ArgumentListWrapping:
     active: false
   Wrapping:
-    active: false
+    active: true
   ImportOrdering:
     active: true
   MultiLineIfElse:

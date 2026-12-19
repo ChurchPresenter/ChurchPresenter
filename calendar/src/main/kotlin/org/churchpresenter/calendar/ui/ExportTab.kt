@@ -66,8 +66,10 @@ internal fun ExportTab(
 ) {
     Text(
         text = stringResource(Res.string.calendar_export_note),
-        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize,
-            lineHeight = 16.sp,),
+        style = AppTheme.typography.caption.copy(
+            fontSize = AppTheme.typography.captionSmall.fontSize,
+            lineHeight = 16.sp,
+        ),
         color = AppTheme.colors.onSurfaceVariant,
     )
     LogoRow(settings.logoPath, onChooseLogo, onRemove = { onChange(settings.copy(logoPath = "")) })
@@ -85,8 +87,10 @@ internal fun ExportTab(
     SheetOverline(stringResource(Res.string.calendar_export_public_heading), Modifier)
     Text(
         text = stringResource(Res.string.calendar_export_public_note),
-        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize,
-            lineHeight = 16.sp,),
+        style = AppTheme.typography.caption.copy(
+            fontSize = AppTheme.typography.captionSmall.fontSize,
+            lineHeight = 16.sp,
+        ),
         color = AppTheme.colors.onSurfaceVariant,
     )
     if (sections.isEmpty()) {

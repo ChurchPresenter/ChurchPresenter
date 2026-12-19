@@ -320,12 +320,16 @@ class SongsViewModelLibraryTest {
     @Test
     fun `a song with no number is filed under its title alone`() {
         val vm = viewModel()
-        assertTrue(vm.createSong(SongItem(
+        assertTrue(
+            vm.createSong(
+                SongItem(
             number = "",
             title = "Untitled Hymn",
             songbook = "Hymnal",
             lyrics = listOf("l"),
-        )))
+        ),
+            ),
+        )
         assertTrue(File(File(dir, "Hymnal"), "Untitled Hymn.song").exists())
     }
 
@@ -344,12 +348,16 @@ class SongsViewModelLibraryTest {
             ioDispatcher = Dispatchers.Unconfined,
             enableFolderWatcher = false,
         ).also { created.add(it) }
-        assertFalse(unconfigured.createSong(SongItem(
+        assertFalse(
+            unconfigured.createSong(
+                SongItem(
             number = "1",
             title = "T",
             songbook = "Hymnal",
             lyrics = listOf("l"),
-        )))
+        ),
+            ),
+        )
     }
 
     // ── Editing ─────────────────────────────────────────────────────────────────

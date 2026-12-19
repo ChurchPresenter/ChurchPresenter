@@ -415,12 +415,15 @@ class MainLogicTest {
     fun `dropping the override puts the configured backgrounds back`() {
         val own = AppSettings()
         val overridden = withQuickBackground(own, trayEntry("#abcdef"))
-        assertEquals(own, withQuickBackground(overridden, null).copy(
+        assertEquals(
+            own,
+            withQuickBackground(overridden, null).copy(
             backgroundSettings = overridden.backgroundSettings.copy(
                 quickBackground = null,
                 quickLowerThirdBackground = null,
             ),
-        ))
+        ),
+        )
     }
 
     // ── Update checks ───────────────────────────────────────────────────────────
@@ -1006,7 +1009,12 @@ class MainLogicTest {
     fun `an opted-out install is never given an id to mint`() {
         // Minting one writes it to disk, so the very id opted out of must not be computed at all.
         var minted = false
-        assertNull(analyticsInstallId(enabled = false) { minted = true; "install-abc" })
+        assertNull(
+            analyticsInstallId(enabled = false) {
+            minted = true
+        "install-abc"
+        },
+        )
         assertFalse(minted, "the id must not be created only to be thrown away")
     }
 

@@ -46,7 +46,10 @@ class TextOutlineDialogTest {
                 var state by remember { mutableStateOf(current) }
                 TextOutlineDialog(
                     outline = state,
-                    onChange = { state = it; current = it },
+                    onChange = {
+                        state = it
+                    current = it
+                    },
                     onDismiss = { dismissals++ },
                 )
             }

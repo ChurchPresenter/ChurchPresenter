@@ -43,7 +43,10 @@ class LyricsFieldClickTest {
     private fun ComposeUiTest.textTop(): Float = onNode(hasSetTextAction()).fetchSemanticsNode().positionInRoot.y
 
     private fun ComposeUiTest.wheel(by: Float) {
-        onRoot().performMouseInput { moveTo(Offset(100f, 150f)); scroll(by) }
+        onRoot().performMouseInput {
+            moveTo(Offset(100f, 150f))
+        scroll(by)
+        }
         waitForIdle()
     }
 

@@ -28,7 +28,12 @@ class BackgroundHostSupportTest {
     @Test
     fun `a camera can be opened with ffmpeg, or failing that a DeckLink card`() {
         var deckLinkAsked = 0
-        assertTrue(canCaptureCamera(ffmpegAvailable = { true }, deckLinkAvailable = { deckLinkAsked++; false }))
+        assertTrue(
+            canCaptureCamera(ffmpegAvailable = { true }, deckLinkAvailable = {
+            deckLinkAsked++
+        false
+        }),
+        )
         assertEquals(0, deckLinkAsked, "ffmpeg answers first")
         assertTrue(canCaptureCamera(ffmpegAvailable = { false }, deckLinkAvailable = { true }))
         assertFalse(canCaptureCamera(ffmpegAvailable = { false }, deckLinkAvailable = { false }))
@@ -66,7 +71,10 @@ class BackgroundHostSupportTest {
                     config = config,
                     onConfigChange = { config = it },
                     vlcAvailable = { machine.vlc },
-                    probeCapture = { machine.probes.incrementAndGet(); machine.capture },
+                    probeCapture = {
+                        machine.probes.incrementAndGet()
+                    machine.capture
+                    },
                 )
             }
         }

@@ -61,7 +61,10 @@ class TextBackdropDialogTest {
                 var state by remember { mutableStateOf(current) }
                 TextBackdropDialog(
                     backdrop = state,
-                    onChange = { state = it; current = it },
+                    onChange = {
+                        state = it
+                    current = it
+                    },
                     onDismiss = { dismissals++ },
                 )
             }

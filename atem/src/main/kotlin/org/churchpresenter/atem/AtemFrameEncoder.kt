@@ -126,12 +126,16 @@ object AtemFrameEncoder {
                 continue
             }
             if (identicalCount > MIN_RUN_LENGTH) {
-                resultOffset += BLOCK_BYTES; dst.putLong(resultOffset, RLE_HEADER)
-                resultOffset += BLOCK_BYTES; dst.putLong(resultOffset, (identicalCount + 1).toLong())
-                resultOffset += BLOCK_BYTES; dst.putLong(resultOffset, lastBlock)
+                resultOffset += BLOCK_BYTES
+                dst.putLong(resultOffset, RLE_HEADER)
+                resultOffset += BLOCK_BYTES
+                dst.putLong(resultOffset, (identicalCount + 1).toLong())
+                resultOffset += BLOCK_BYTES
+                dst.putLong(resultOffset, lastBlock)
             } else if (identicalCount > 0) {
                 repeat(identicalCount + 1) {
-                    resultOffset += BLOCK_BYTES; dst.putLong(resultOffset, lastBlock)
+                    resultOffset += BLOCK_BYTES
+                    dst.putLong(resultOffset, lastBlock)
                 }
             } else {
                 ++differentCount
@@ -142,12 +146,16 @@ object AtemFrameEncoder {
         }
 
         if (identicalCount > MIN_RUN_LENGTH) {
-            resultOffset += BLOCK_BYTES; dst.putLong(resultOffset, RLE_HEADER)
-            resultOffset += BLOCK_BYTES; dst.putLong(resultOffset, (identicalCount + 1).toLong())
-            resultOffset += BLOCK_BYTES; dst.putLong(resultOffset, lastBlock)
+            resultOffset += BLOCK_BYTES
+            dst.putLong(resultOffset, RLE_HEADER)
+            resultOffset += BLOCK_BYTES
+            dst.putLong(resultOffset, (identicalCount + 1).toLong())
+            resultOffset += BLOCK_BYTES
+            dst.putLong(resultOffset, lastBlock)
         } else if (identicalCount > 0) {
             repeat(identicalCount + 1) {
-                resultOffset += BLOCK_BYTES; dst.putLong(resultOffset, lastBlock)
+                resultOffset += BLOCK_BYTES
+                dst.putLong(resultOffset, lastBlock)
             }
         } else {
             ++differentCount

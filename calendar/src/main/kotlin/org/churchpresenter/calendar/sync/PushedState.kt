@@ -15,7 +15,11 @@ data class PushedState(val instanceId: String = "", val hash: String = "", val a
 
 /** `state-sync.json` beside `calendar.json`: the memory that keeps an idle round from rewriting the relay. */
 class PushedStateStore(private val folder: File) {
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true; prettyPrint = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+    encodeDefaults = true
+    prettyPrint = true
+    }
     internal val file: File = File(folder, STATE_SYNC_FILE)
 
     fun load(): PushedState {

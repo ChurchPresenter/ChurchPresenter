@@ -77,11 +77,13 @@ fun EditSongDialog(
      */
     typicalSeconds: Int? = null,
     onChordsVisibleChange: (Boolean) -> Unit = {},
-    onApplyBackgroundToSongbook: ((
+    onApplyBackgroundToSongbook: (
+        (
         songbook: String,
         background: SongBackground,
                                   lowerThirdBackground: SongBackground,
-    ) -> Unit)? = null,
+    ) -> Unit
+    )? = null,
     /**
      * What the operator calls each of the song's languages, `0` being the primary -- blank where
      * unnamed. Install-wide rather than this song's: it is the name the profiles' song languages
@@ -181,11 +183,13 @@ fun EditSongContent(
     typicalSeconds: Int? = null,
     onChordsVisibleChange: (Boolean) -> Unit = {},
     isVisible: Boolean = true,
-    onApplyBackgroundToSongbook: ((
+    onApplyBackgroundToSongbook: (
+        (
         songbook: String,
         background: SongBackground,
                                   lowerThirdBackground: SongBackground,
-    ) -> Unit)? = null,
+    ) -> Unit
+    )? = null,
     /** What each language is called install-wide -- see [EditSongDialog]. */
     languageNames: List<String> = emptyList(),
     /** What the outputs draw by -- see [EditSongDialog]. */

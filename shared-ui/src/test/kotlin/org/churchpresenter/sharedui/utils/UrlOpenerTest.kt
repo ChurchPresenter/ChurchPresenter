@@ -72,9 +72,15 @@ class UrlOpenerTest {
         var tried = false
         val opened = UrlOpener.open(
             url = "",
-            browseSupported = { tried = true; true },
+            browseSupported = {
+                tried = true
+            true
+            },
             browse = { tried = true },
-            exec = { tried = true; true },
+            exec = {
+                tried = true
+            true
+            },
         )
         assertFalse(opened)
         assertFalse(tried, "nothing may be launched for a blank url")
@@ -88,7 +94,10 @@ class UrlOpenerTest {
             url = url,
             browseSupported = { true },
             browse = { browsed = it },
-            exec = { execCalls++; true },
+            exec = {
+                execCalls++
+            true
+            },
         )
         assertTrue(opened)
         assertEquals(URI(url), browsed)
@@ -103,7 +112,10 @@ class UrlOpenerTest {
             osName = "Mac OS X",
             browseSupported = { false },
             browse = { error("must not be called") },
-            exec = { ran = it; true },
+            exec = {
+                ran = it
+            true
+            },
         )
         assertTrue(opened)
         assertEquals(listOf("open", url), ran)
@@ -117,7 +129,10 @@ class UrlOpenerTest {
             osName = "Windows 11",
             browseSupported = { true },
             browse = { throw UnsupportedOperationException("The BROWSE action is not supported") },
-            exec = { ran = it; true },
+            exec = {
+                ran = it
+            true
+            },
         )
         assertTrue(opened, "a throwing desktop is a reason to try the shell, not to give up")
         assertEquals(listOf("rundll32", "url.dll,FileProtocolHandler", url), ran)
@@ -143,7 +158,10 @@ class UrlOpenerTest {
             osName = "Linux",
             browseSupported = { false },
             browse = { error("must not be called") },
-            exec = { tried += it; false },
+            exec = {
+                tried += it
+            false
+            },
         )
         assertFalse(opened, "nothing accepted the url")
         assertEquals(
@@ -161,7 +179,10 @@ class UrlOpenerTest {
             osName = "Linux",
             browseSupported = { false },
             browse = { error("must not be called") },
-            exec = { tried += it; true },
+            exec = {
+                tried += it
+            true
+            },
         )
         assertEquals(1, tried.size, "the first command took it: $tried")
     }
@@ -175,7 +196,10 @@ class UrlOpenerTest {
             osName = "Mac OS X",
             browseSupported = { true },
             browse = { URI(bad) },
-            exec = { ran = it; true },
+            exec = {
+                ran = it
+            true
+            },
         )
         assertTrue(opened)
         assertEquals(listOf("open", bad), ran)
@@ -195,7 +219,10 @@ class UrlOpenerTest {
             osName = "Mac OS X",
             browseSupported = { true },
             browse = { error("a settings uri is not a browser link") },
-            exec = { execed += it; true },
+            exec = {
+                execed += it
+            true
+            },
         )
 
         assertTrue(opened)
@@ -211,7 +238,10 @@ class UrlOpenerTest {
             osName = "Windows 11",
             browseSupported = { true },
             browse = { error("a settings uri is not a browser link") },
-            exec = { execed += it; true },
+            exec = {
+                execed += it
+            true
+            },
         )
 
         assertTrue(opened)

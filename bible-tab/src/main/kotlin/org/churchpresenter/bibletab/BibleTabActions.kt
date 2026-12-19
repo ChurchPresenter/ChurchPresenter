@@ -87,12 +87,15 @@ internal fun BibleTabScope.liveVerseClicked(viewModel: BibleViewModel, verseNum:
                 primary.verseText,
                 primary.verseRange,
             )
-            bibleOutput?.let { if (it.bibleHold.value) {
+            bibleOutput?.let {
+                if (it.bibleHold.value) {
                 it.setBibleHold(false)
                 onInstanceLinkSendBibleHold?.invoke(false)
-            } }
+            }
+            }
             onPresenting(Presenting.BIBLE)
-            viewModel.logLiveReference(LiveReference(
+            viewModel.logLiveReference(
+                LiveReference(
                 displayBookIndex = viewModel.displayIndexForBookName(liveBookName)
                     .takeIf { it >= 0 } ?: viewModel.selectedBookIndex.value,
                 chapter = primary.chapter,
@@ -100,7 +103,8 @@ internal fun BibleTabScope.liveVerseClicked(viewModel: BibleViewModel, verseNum:
                 verseEnd = null,
                 source = "manual",
                 autoFollow = viewModel.autoFollowEnabled.value,
-            ))
+            ),
+            )
             viewModel.canonicalRefForBookName(
                 liveBookName, primary.chapter, primary.verseNumber,
             )?.let(crossRefs::anchorLiveVerse)

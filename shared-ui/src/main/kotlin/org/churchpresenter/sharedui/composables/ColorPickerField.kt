@@ -144,8 +144,10 @@ fun ColorPickerField(
             if (opacity != null) {
                 Text(
                     text = "$opacity%",
-                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.caption.fontSize,
-                        lineHeight = 14.sp,),
+                    style = AppTheme.typography.caption.copy(
+                        fontSize = AppTheme.typography.caption.fontSize,
+                        lineHeight = 14.sp,
+                    ),
                     color = AppTheme.colors.onSurfaceVariant.copy(alpha = OPACITY_TEXT_ALPHA),
                     maxLines = 1,
                 )

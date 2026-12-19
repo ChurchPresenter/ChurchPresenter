@@ -32,7 +32,10 @@ class X11WindowCaptureTest {
     private fun stubbedX11(width: Int, height: Int, pixel: Long = 0x00112233): X11WindowCapture.X11 {
         val lib = mockk<X11WindowCapture.X11>(relaxed = true)
         every { lib.XGetWindowAttributes(any(), any(), any()) } answers {
-            thirdArg<X11WindowCapture.XWindowAttributes>().apply { this.width = width; this.height = height }
+            thirdArg<X11WindowCapture.XWindowAttributes>().apply {
+                this.width = width
+            this.height = height
+            }
             1
         }
         every { lib.XCompositeNameWindowPixmap(any(), any()) } returns NativeLong(0x9999)

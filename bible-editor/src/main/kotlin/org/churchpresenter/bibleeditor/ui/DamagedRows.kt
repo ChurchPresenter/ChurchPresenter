@@ -62,18 +62,7 @@ internal fun DamagedRowCard(state: BibleEditorState, row: ChapterRow.Damaged) {
     val colors = editorColors()
     val type = AppTheme.typography
     if (row.dismissed) {
-        Row(Modifier.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-            VerseNumber(row.verse, colors.faint, top = 0)
-            Text(
-                stringResource(Res.string.bible_editor_damaged_removed, row.row.verseId),
-                Modifier.weight(1f), fontSize = type.caption.fontSize, color = colors.faint,
-            )
-            EditorButton(
-                stringResource(Res.string.bible_editor_damaged_bring_back),
-                @DontMemoize { state.bringBackDamaged(row.row) },
-                tone = ButtonTone.QUIET, height = 28.dp, fontSize = type.caption.fontSize,
-            )
-        }
+        DismissedDamagedRow(state, row)
         return
     }
     var target by remember(row.row.lineNumber) { mutableIntStateOf(row.verse) }
@@ -98,12 +87,18 @@ internal fun DamagedRowCard(state: BibleEditorState, row: ChapterRow.Damaged) {
                 color = colors.ink,
             )
             if (present != null) {
-                Column(Modifier.fillMaxWidth().clip(DefaultAppShapes.m).background(colors.well)
-                    .padding(horizontal = 10.dp, vertical = 8.dp)) {
-                    Caption(stringResource(Res.string.bible_editor_damaged_existing, target),
-                        Modifier.padding(bottom = 3.dp), fontSize = type.micro.fontSize,)
-                    Text(present, fontFamily = ScriptureFamily, fontSize = type.label.fontSize, lineHeight = 19.sp,
-                        color = colors.dim,)
+                Column(
+                    Modifier.fillMaxWidth().clip(DefaultAppShapes.m).background(colors.well)
+                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                ) {
+                    Caption(
+                        stringResource(Res.string.bible_editor_damaged_existing, target),
+                        Modifier.padding(bottom = 3.dp), fontSize = type.micro.fontSize,
+                    )
+                    Text(
+                        present, fontFamily = ScriptureFamily, fontSize = type.label.fontSize, lineHeight = 19.sp,
+                        color = colors.dim,
+                    )
                 }
             }
             Row(Modifier.heightIn(min = 34.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -154,5 +149,24 @@ internal fun DamagedRowCard(state: BibleEditorState, row: ChapterRow.Damaged) {
                 )
             }
         }
+    }
+}
+
+/** A damaged row that was taken out: one line, with the way to bring it back. */
+@Composable
+private fun DismissedDamagedRow(state: BibleEditorState, row: ChapterRow.Damaged) {
+    val colors = editorColors()
+    val type = AppTheme.typography
+    Row(Modifier.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+        VerseNumber(row.verse, colors.faint, top = 0)
+        Text(
+            stringResource(Res.string.bible_editor_damaged_removed, row.row.verseId),
+            Modifier.weight(1f), fontSize = type.caption.fontSize, color = colors.faint,
+        )
+        EditorButton(
+            stringResource(Res.string.bible_editor_damaged_bring_back),
+            @DontMemoize { state.bringBackDamaged(row.row) },
+            tone = ButtonTone.QUIET, height = 28.dp, fontSize = type.caption.fontSize,
+        )
     }
 }

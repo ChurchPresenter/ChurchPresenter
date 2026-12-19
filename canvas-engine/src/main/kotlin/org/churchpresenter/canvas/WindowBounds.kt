@@ -60,7 +60,10 @@ fun linuxWindowBoundsFrom(title: String, run: CommandRunner): Rectangle? {
  * empty rectangle.
  */
 fun parseXwininfoBounds(output: String): Rectangle? {
-    var x = 0; var y = 0; var w = 0; var h = 0
+    var x = 0
+    var y = 0
+    var w = 0
+    var h = 0
     for (line in output.lines()) {
         val trimmed = line.trim()
         when {

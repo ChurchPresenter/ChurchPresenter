@@ -236,9 +236,11 @@ private fun PicturesTabScope.PicturesLoopButton(
             size = IconButtonSize.Small,
             onCheckedChange = {
                 viewModel.isLooping = !viewModel.isLooping
-                onSettingsChange { s -> s.copy(
+                onSettingsChange { s ->
+                    s.copy(
                     pictureSettings = s.pictureSettings.copy(isLooping = viewModel.isLooping),
-                ) }
+                )
+                }
             },
         )
     }

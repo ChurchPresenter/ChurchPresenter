@@ -43,7 +43,10 @@ internal class QAStore(val usage: UsageEventStore) {
     val lock = Any()
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
-    private val json = Json { ignoreUnknownKeys = true; prettyPrint = false }
+    private val json = Json {
+        ignoreUnknownKeys = true
+    prettyPrint = false
+    }
     private val stateFile = File(System.getProperty("user.home"), ".churchpresenter/qa_state.json")
 
     val questions = mutableStateListOf<Question>()

@@ -48,7 +48,10 @@ class SharedRecomposeTest {
                 val gen = f.generation
                 Column {
                     GoLiveButton(
-                        onClick = { lives++; gen }, tooltipText = "Go Live", enabled = f.enabled, dimmed = f.on,
+                        onClick = {
+                            lives++
+                        gen
+                        }, tooltipText = "Go Live", enabled = f.enabled, dimmed = f.on,
                     )
                     AddToScheduleButton(
                         onClick = { gen }, tooltipText = "Add", enabled = f.enabled, modifier = Modifier,
@@ -57,7 +60,10 @@ class SharedRecomposeTest {
                 }
             }
         }
-        repeat(3) { f.flip(); waitForIdle() }
+        repeat(3) {
+            f.flip()
+        waitForIdle()
+        }
         onNodeWithContentDescription("Go Live").performClick()
         waitForIdle()
         assertEquals(1, lives)
@@ -76,7 +82,10 @@ class SharedRecomposeTest {
                 val gen = f.generation
                 Column {
                     LabeledCheckbox(
-                        checked = f.on, onCheckedChange = { f.on = it; gen }, label = "Box",
+                        checked = f.on, onCheckedChange = {
+                            f.on = it
+                        gen
+                        }, label = "Box",
                         enabled = f.enabled, supporting = if (f.atEnd) "help" else null,
                     )
                     LabeledRadioButton(
@@ -90,7 +99,10 @@ class SharedRecomposeTest {
                 }
             }
         }
-        repeat(3) { f.flip(); waitForIdle() }
+        repeat(3) {
+            f.flip()
+        waitForIdle()
+        }
         onNodeWithText("Box").performClick()
         waitForIdle()
         assertEquals(false, f.on)
@@ -116,7 +128,10 @@ class SharedRecomposeTest {
                 )
             }
         }
-        repeat(3) { f.flip(); waitForIdle() }
+        repeat(3) {
+            f.flip()
+        waitForIdle()
+        }
         onNodeWithContentDescription("Bold").assertExists()
     }
 
@@ -136,7 +151,10 @@ class SharedRecomposeTest {
                 }
             }
         }
-        repeat(3) { f.flip(); waitForIdle() }
+        repeat(3) {
+            f.flip()
+        waitForIdle()
+        }
         onNodeWithText("Section 3").assertExists()
     }
 }

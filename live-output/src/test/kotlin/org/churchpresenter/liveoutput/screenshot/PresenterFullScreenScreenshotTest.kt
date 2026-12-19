@@ -512,10 +512,12 @@ class PresenterFullScreenScreenshotTest {
 
     @Test
     fun `underlined lyrics`() =
-        shoot("song_underlined") { SongPresenter(
+        shoot("song_underlined") {
+            SongPresenter(
             lyricSection = song(),
             appSettings = songSettings(lyricsUnderline = true),
-        ) }
+        )
+        }
 
     @Test
     fun `aligned left`() = shoot("song_align_left") {
@@ -882,10 +884,12 @@ class PresenterFullScreenScreenshotTest {
 
     @Test
     fun `a long passage`() =
-        shoot("bible_long") { BiblePresenter(
+        shoot("bible_long") {
+            BiblePresenter(
             selectedVerses = listOf(verse(text = LONG_PASSAGE)),
             appSettings = bibleSettings(),
-        ) }
+        )
+        }
 
     @Test
     fun `two translations`() = shoot("bible_two_translations") {

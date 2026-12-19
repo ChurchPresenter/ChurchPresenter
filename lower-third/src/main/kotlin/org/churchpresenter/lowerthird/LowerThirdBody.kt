@@ -194,7 +194,10 @@ private fun LowerThirdTabScope.LowerThirdFileRow(file: File) {
             .clip(BibleListRowShape)
             .background(rowColors.background)
             .hoverable(rowHover)
-            .finalPassClickable { selectedFile = file; isPlaying = false }
+            .finalPassClickable {
+                selectedFile = file
+            isPlaying = false
+            }
             .padding(start = 10.dp, end = 6.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
@@ -311,11 +314,14 @@ private fun LowerThirdTabScope.LowerThirdPreviewCard(previewOutput: PreviewOutpu
                 contentAlignment = Alignment.Center,
             ) {
                 if (canPlay) {
-                    Image(painter = rememberLottiePainter(
+                    Image(
+                        painter = rememberLottiePainter(
                         composition = composition,
                         progress = { animatedProgress.value },
                         fontManager = LottieFonts,
-                    ), contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
+                    ),
+                        contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize(),
+                    )
                 } else if (selectedFile != null && isCompositionLoading) {
                     ProgressSpinner(size = ProgressSpinnerSize.Regular)
                 } else if (selectedFile != null) {

@@ -387,8 +387,10 @@ private fun SlotChip(slot: Int, modifier: Modifier = Modifier) {
             .background(AppTheme.colors.projector.copy(alpha = QUICK_SCRIM_ALPHA))
             .padding(horizontal = 4.dp, vertical = 1.dp),
     ) {
-        Text(text = slot.toString(), fontSize = AppTheme.typography.micro.fontSize, fontWeight = FontWeight.Bold,
-            color = AppTheme.colors.shine,)
+        Text(
+            text = slot.toString(), fontSize = AppTheme.typography.micro.fontSize, fontWeight = FontWeight.Bold,
+            color = AppTheme.colors.shine,
+        )
     }
 }
 

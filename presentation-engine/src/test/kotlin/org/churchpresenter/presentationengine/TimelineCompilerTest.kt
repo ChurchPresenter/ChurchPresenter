@@ -38,10 +38,12 @@ class TimelineCompilerTest {
         slideWidthPt = 960.0,
         slideHeightPt = 540.0,
         resolveLayers = { shapeId, paragraph ->
-            listOf(TimelineCompiler.LayerIdWithBounds(
+            listOf(
+                TimelineCompiler.LayerIdWithBounds(
                 layerId = if (paragraph == null) "shape-$shapeId" else "shape-$shapeId-p$paragraph",
                 boundsPt = bounds,
-            ))
+            ),
+            )
         },
         warnings = warnings,
     )

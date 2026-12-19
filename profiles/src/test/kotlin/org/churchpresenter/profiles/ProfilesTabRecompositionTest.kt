@@ -36,7 +36,10 @@ class ProfilesTabRecompositionTest {
         setContent {
             ProfilesSettingsTab(settings = state, onSettingsChange = { state = it(state) })
         }
-        block({ state }, { next -> state = next; waitForIdle() })
+        block({ state }, { next ->
+            state = next
+        waitForIdle()
+        })
     }
 
     private fun SkikoComposeUiTest.visitEveryPage(

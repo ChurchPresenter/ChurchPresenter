@@ -27,7 +27,8 @@ fun ScheduleViewModel.addBibleVerse(
     verseRange: String = "",
     bookId: Int = 0,
 ) {
-    addOrPush(ScheduleItem.BibleVerseItem(
+    addOrPush(
+        ScheduleItem.BibleVerseItem(
         id = UUID.randomUUID().toString(),
         bookName = bookName,
         chapter = chapter,
@@ -35,7 +36,8 @@ fun ScheduleViewModel.addBibleVerse(
         verseText = verseText,
         verseRange = verseRange,
         bookId = bookId,
-    ))
+    ),
+    )
 }
 
 fun ScheduleViewModel.addLabel(text: String, textColor: String, backgroundColor: String) {

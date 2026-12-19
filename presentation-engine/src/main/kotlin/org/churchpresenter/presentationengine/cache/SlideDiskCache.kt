@@ -140,7 +140,10 @@ class SlideDiskCache(
         val notes: List<String>,
     )
 
-    private val json = Json { ignoreUnknownKeys = true; prettyPrint = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+    prettyPrint = true
+    }
 
     fun dirFor(file: File): File = File(baseDir, idFor(file.absolutePath))
 

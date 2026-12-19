@@ -86,7 +86,11 @@ class PresentationTabDefaultsTest {
             MaterialTheme { SlideThumbnail(slide = null, slideNumber = 1, isSelected = false, onClick = { clicks++ }) }
         }
         onNodeWithText("Slide 1").performTouchInput {
-            down(center); up(); advanceEventTime(50); down(center); up()
+            down(center)
+            up()
+            advanceEventTime(50)
+            down(center)
+            up()
         }
         waitForIdle()
         onNodeWithTag(SLIDESHOW_HIDE_TOGGLE_TAG + 0).performClick()

@@ -97,9 +97,15 @@ class ScheduleViewModelRemoteTest {
     @Test
     fun `a song mirrors with its number, title and songbook`() {
         val vm = newViewModel()
-        vm.applyRemoteSchedule(listOf(dto("s1", "song") {
-            songNumber = 42; title = "Amazing Grace"; songbook = "Hymnal"
-        }))
+        vm.applyRemoteSchedule(
+            listOf(
+                dto("s1", "song") {
+            songNumber = 42
+            title = "Amazing Grace"
+            songbook = "Hymnal"
+        },
+            ),
+        )
         val song = vm.scheduleItems.single() as ScheduleItem.SongItem
         assertEquals("s1", song.id, "ids must survive so remove/reorder commands still address the same item")
         assertEquals(42, song.songNumber)
@@ -110,9 +116,17 @@ class ScheduleViewModelRemoteTest {
     @Test
     fun `a verse mirrors with its reference, text and range`() {
         val vm = newViewModel()
-        vm.applyRemoteSchedule(listOf(dto("b1", "bible") {
-            bookName = "John"; chapter = 3; verseNumber = 16; verseRange = "16-18"; text = "For God so loved…"
-        }))
+        vm.applyRemoteSchedule(
+            listOf(
+                dto("b1", "bible") {
+            bookName = "John"
+            chapter = 3
+            verseNumber = 16
+            verseRange = "16-18"
+            text = "For God so loved…"
+        },
+            ),
+        )
         val verse = vm.scheduleItems.single() as ScheduleItem.BibleVerseItem
         assertEquals("John", verse.bookName)
         assertEquals(3, verse.chapter)
@@ -155,10 +169,16 @@ class ScheduleViewModelRemoteTest {
         vm.applyRemoteSchedule(
             listOf(
                 dto("one", "picture") {
-                    folderPath = "/pics/Welcome"; folderName = "Welcome"; imageCount = 4
+                    folderPath = "/pics/Welcome"
+                    folderName = "Welcome"
+                    imageCount = 4
                     imagePath = "/pics/Welcome/sunrise.jpg"
                 },
-                dto("all", "picture") { folderPath = "/pics/Welcome"; folderName = "Welcome"; imageCount = 4 },
+                dto("all", "picture") {
+                    folderPath = "/pics/Welcome"
+                folderName = "Welcome"
+                imageCount = 4
+                },
             ),
         )
         val (one, all) = vm.scheduleItems.map { it as ScheduleItem.PictureItem }
@@ -170,11 +190,13 @@ class ScheduleViewModelRemoteTest {
     @Test
     fun `an unrecognised type is dropped instead of breaking the whole sync`() {
         val vm = newViewModel()
-        vm.applyRemoteSchedule(listOf(
+        vm.applyRemoteSchedule(
+            listOf(
             dto("s1", "song") { title = "Kept" },
             dto("x1", "some_future_type"),
             dto("s2", "song") { title = "Also Kept" },
-        ))
+        ),
+        )
         assertEquals(
             listOf("Kept", "Also Kept"),
             vm.scheduleItems.map { (it as ScheduleItem.SongItem).title },
@@ -209,9 +231,15 @@ class ScheduleViewModelRemoteTest {
     @Test
     fun `a label keeps its colours so the follower renders it the same`() {
         val vm = newViewModel()
-        vm.applyRemoteSchedule(listOf(dto("l1", "label") {
-            text = "Offering"; textColor = "#000000"; backgroundColor = "#FFEB3B"
-        }))
+        vm.applyRemoteSchedule(
+            listOf(
+                dto("l1", "label") {
+            text = "Offering"
+            textColor = "#000000"
+            backgroundColor = "#FFEB3B"
+        },
+            ),
+        )
         val label = vm.scheduleItems.single() as ScheduleItem.LabelItem
         assertEquals("Offering", label.text)
         assertEquals("#000000", label.textColor)

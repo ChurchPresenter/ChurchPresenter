@@ -31,20 +31,24 @@ class TunnelManagerTest {
 
     @Test
     fun `arm linux gets the linux arm64 binary`() {
-        assertTrue(cloudflaredAsset(
+        assertTrue(
+            cloudflaredAsset(
             isWin = false,
             isMac = false,
             isArm = true,
-        ).endsWith("cloudflared-linux-arm64"))
+        ).endsWith("cloudflared-linux-arm64"),
+        )
     }
 
     @Test
     fun `x64 linux is the fallback binary`() {
-        assertTrue(cloudflaredAsset(
+        assertTrue(
+            cloudflaredAsset(
             isWin = false,
             isMac = false,
             isArm = false,
-        ).endsWith("cloudflared-linux-amd64"))
+        ).endsWith("cloudflared-linux-amd64"),
+        )
     }
 
     @Test

@@ -128,7 +128,10 @@ class ScheduleActionsTest {
         assertTrue(ran, "the default still adds, at the end")
 
         val slots = mutableListOf<Int?>()
-        val tab = ScheduleTabActions(insertingAt = { index, block -> slots += index; block() })
+        val tab = ScheduleTabActions(insertingAt = { index, block ->
+            slots += index
+        block()
+        })
         val actions = scheduleActionsFrom(tab, presentScene = {}, playSlideshow = { _, _ -> })
         actions.insertingAt(1) {}
         assertEquals(listOf<Int?>(1), slots)

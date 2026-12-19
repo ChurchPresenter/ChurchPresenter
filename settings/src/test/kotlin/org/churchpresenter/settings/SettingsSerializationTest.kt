@@ -17,7 +17,10 @@ import kotlin.test.assertTrue
  */
 class SettingsSerializationTest {
 
-    private val json = Json { encodeDefaults = true; ignoreUnknownKeys = true }
+    private val json = Json {
+        encodeDefaults = true
+    ignoreUnknownKeys = true
+    }
 
     private inline fun <reified T : Any> assertRoundTrips(value: T) {
         val decoded = json.decodeFromString<T>(json.encodeToString(value))

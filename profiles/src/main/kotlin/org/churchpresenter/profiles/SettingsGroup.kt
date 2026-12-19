@@ -27,6 +27,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -157,16 +158,7 @@ internal fun SettingsGroup(
             },
             { footer?.let { Box(Modifier.fillMaxWidth().clip(AppTheme.shapes.card.bottom())) { it() } } },
         ),
-        modifier = modifier.fillMaxWidth().drawBehind {
-            if (card.height <= 0f) return@drawBehind
-            // The card's own outline, from the same card shape the clips above use, so the drawn
-            // corner and the clipped rows round off together.
-            val outline = DefaultAppShapes.card.createOutline(Size(size.width, card.height), layoutDirection, this)
-            translate(top = card.top) {
-                drawOutline(outline, palette.card)
-                drawOutline(outline, palette.cardBorder, style = Stroke(1.dp.toPx()))
-            }
-        },
+        modifier = modifier.fillMaxWidth().drawBehind { with(card) { drawCard(palette) } },
     ) { measurables, constraints ->
         val (captionM, headerM, rowsM) = measurables
         val footerM = measurables[FOOTER_SLOT]
@@ -196,7 +188,10 @@ internal fun SettingsGroup(
         layout(width, cardTop + cardHeight) {
             captionP?.place(0, gap)
             var y = cardTop
-            headerP?.let { it.place(0, y); y += it.height }
+            headerP?.let {
+                it.place(0, y)
+            y += it.height
+            }
             rows.place(0, y)
             y += rows.height
             footerP?.place(0, y)
@@ -261,6 +256,18 @@ private fun GroupSummary(text: String) {
 private class CardBounds {
     var top = 0f
     var height = 0f
+
+    /** Draws the group's card behind its rows, as tall and as far down as the last layout made it. */
+    fun DrawScope.drawCard(palette: ProfilesPalette) {
+        if (height <= 0f) return
+        // The card's own outline, from the same card shape the clips above use, so the drawn
+        // corner and the clipped rows round off together.
+        val outline = DefaultAppShapes.card.createOutline(Size(size.width, height), layoutDirection, this)
+        translate(top = top) {
+            drawOutline(outline, palette.card)
+            drawOutline(outline, palette.cardBorder, style = Stroke(1.dp.toPx()))
+        }
+    }
 }
 
 /** The group's caption: small, bold, tracked out, upper case. */
@@ -295,8 +302,10 @@ internal fun GroupCaptionAction(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Icon(icon, contentDescription = null, modifier = Modifier.size(13.dp), tint = profilesPalette().faintText)
-        Text(label, fontSize = AppTheme.typography.captionSmall.fontSize, color = AppTheme.colors.onSurfaceVariant,
-            maxLines = 1,)
+        Text(
+            label, fontSize = AppTheme.typography.captionSmall.fontSize, color = AppTheme.colors.onSurfaceVariant,
+            maxLines = 1,
+        )
     }
 }
 

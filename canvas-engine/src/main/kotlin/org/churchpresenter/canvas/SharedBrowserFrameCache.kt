@@ -132,27 +132,42 @@ object SharedBrowserFrameCache {
         scope.launch {
             try {
                 if (transparent) {
-                    cdp.sendAsync("Emulation.setDefaultBackgroundColorOverride", buildJsonObject {
-                        put("color", buildJsonObject {
-                            put("r", 0); put("g", 0); put("b", 0); put("a", 0)
-                        })
-                    })
-                    cdp.sendAsync("Runtime.evaluate", buildJsonObject {
+                    cdp.sendAsync(
+                        "Emulation.setDefaultBackgroundColorOverride",
+                        buildJsonObject {
+                        put(
+                            "color",
+                            buildJsonObject {
+                            put("r", 0)
+                            put("g", 0)
+                            put("b", 0)
+                            put("a", 0)
+                        },
+                        )
+                    },
+                    )
+                    cdp.sendAsync(
+                        "Runtime.evaluate",
+                        buildJsonObject {
                         put(
                             "expression",
                             "document.documentElement.style.background='transparent';" +
                                 "document.body.style.background='transparent';",
                         )
-                    })
+                    },
+                    )
                 } else {
                     // Reset to default (opaque white) background
                     cdp.sendAsync("Emulation.setDefaultBackgroundColorOverride", buildJsonObject {})
-                    cdp.sendAsync("Runtime.evaluate", buildJsonObject {
+                    cdp.sendAsync(
+                        "Runtime.evaluate",
+                        buildJsonObject {
                         put(
                             "expression",
                             "document.documentElement.style.background='';document.body.style.background='';",
                         )
-                    })
+                    },
+                    )
                 }
             } catch (_: Exception) {}
         }
@@ -183,22 +198,28 @@ object SharedBrowserFrameCache {
                 cdp.sendAsync("Page.navigate", buildJsonObject { put("url", url) })
                 delay(NAVIGATE_SETTLE_MS) // wait for page load
                 if (forceTransparent) {
-                    cdp.sendAsync("Runtime.evaluate", buildJsonObject {
+                    cdp.sendAsync(
+                        "Runtime.evaluate",
+                        buildJsonObject {
                         put(
                             "expression",
                             "document.documentElement.style.background='transparent';" +
                                 "document.body.style.background='transparent';",
                         )
-                    })
+                    },
+                    )
                 }
                 if (customCss.isNotBlank()) {
-                    cdp.sendAsync("Runtime.evaluate", buildJsonObject {
+                    cdp.sendAsync(
+                        "Runtime.evaluate",
+                        buildJsonObject {
                         put(
                             "expression",
                             "var s=document.createElement('style');" +
                                 "s.textContent='${escapeForJsStringLiteral(customCss)}';document.head.appendChild(s);",
                         )
-                    })
+                    },
+                    )
                 }
             } catch (_: Exception) {}
         }

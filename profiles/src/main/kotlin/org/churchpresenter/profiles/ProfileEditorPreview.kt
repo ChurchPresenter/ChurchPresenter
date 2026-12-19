@@ -72,29 +72,39 @@ internal fun adjustModelFor(
     )
     CustomizePane.SONGS -> songAdjustModel(draft, profile, songTargets, onSettingsChange)
     CustomizePane.CAPTIONS -> draft.sttSettings.let { stt ->
-        boxesOnlyAdjustModel(pageBoxTargets(stt.textBoxes, stt.textBoxOptions) { boxes ->
+        boxesOnlyAdjustModel(
+            pageBoxTargets(stt.textBoxes, stt.textBoxOptions) { boxes ->
             onSettingsChange { s -> s.copy(sttSettings = s.sttSettings.copy(textBoxes = boxes)) }
-        })
+        },
+        )
     }
     CustomizePane.SUBTITLES -> draft.mediaSettings.let { media ->
-        boxesOnlyAdjustModel(pageBoxTargets(media.textBoxes, media.textBoxOptions) { boxes ->
+        boxesOnlyAdjustModel(
+            pageBoxTargets(media.textBoxes, media.textBoxOptions) { boxes ->
             onSettingsChange { s -> s.copy(mediaSettings = s.mediaSettings.copy(textBoxes = boxes)) }
-        })
+        },
+        )
     }
     CustomizePane.QA -> draft.qaSettings.let { qa ->
-        boxesOnlyAdjustModel(pageBoxTargets(qa.textBoxes, qa.textBoxOptions) { boxes ->
+        boxesOnlyAdjustModel(
+            pageBoxTargets(qa.textBoxes, qa.textBoxOptions) { boxes ->
             onSettingsChange { s -> s.copy(qaSettings = s.qaSettings.copy(textBoxes = boxes)) }
-        })
+        },
+        )
     }
     CustomizePane.DICTIONARY -> draft.dictionarySettings.let { ds ->
-        boxesOnlyAdjustModel(pageBoxTargets(ds.textBoxes, ds.textBoxOptions) { boxes ->
+        boxesOnlyAdjustModel(
+            pageBoxTargets(ds.textBoxes, ds.textBoxOptions) { boxes ->
             onSettingsChange { s -> s.copy(dictionarySettings = s.dictionarySettings.copy(textBoxes = boxes)) }
-        })
+        },
+        )
     }
     CustomizePane.STAGE_MONITOR -> draft.stageMonitorSettings.let { sm ->
-        boxesOnlyAdjustModel(pageBoxTargets(sm.textBoxes, sm.textBoxOptions) { boxes ->
+        boxesOnlyAdjustModel(
+            pageBoxTargets(sm.textBoxes, sm.textBoxOptions) { boxes ->
             onSettingsChange { s -> s.copy(stageMonitorSettings = s.stageMonitorSettings.copy(textBoxes = boxes)) }
-        })
+        },
+        )
     }
     else -> null
 }
@@ -140,7 +150,8 @@ internal fun EditorPreview(
     // Where the presenter drew each block, for the handles to find them. The large preview keeps
     // its own: both are on screen at once, at different sizes.
     val blocks = remember { mutableStateMapOf<PresentedBlock, Rect>() }
-    CompositionLocalProvider(LocalPresentedBlocks provides blocks) { ProfilePreviewColumn(
+    CompositionLocalProvider(LocalPresentedBlocks provides blocks) {
+        ProfilePreviewColumn(
         pane = pane,
         pageLabel = pageLabel,
         element = element,
@@ -170,7 +181,8 @@ internal fun EditorPreview(
             adjustModel?.positions?.let { ResetPositionsKey(it) }
         },
         contextCard = contextCard,
-    ) }
+    )
+    }
     if (large && pane != null) {
         LargePreview(
             pane = pane,

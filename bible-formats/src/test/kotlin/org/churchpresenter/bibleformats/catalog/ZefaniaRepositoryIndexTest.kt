@@ -99,10 +99,12 @@ class ZefaniaRepositoryIndexTest {
     ) = HttpClient(
         MockEngine { request ->
             requests.add(request)
-            val built = headersOf(*buildList {
+            val built = headersOf(
+                *buildList {
                 add(HttpHeaders.ContentType to listOf("application/json"))
                 headers.forEach { (k, v) -> add(k to listOf(v)) }
-            }.toTypedArray())
+            }.toTypedArray(),
+            )
             respond(content = body, status = status, headers = built)
         },
     )

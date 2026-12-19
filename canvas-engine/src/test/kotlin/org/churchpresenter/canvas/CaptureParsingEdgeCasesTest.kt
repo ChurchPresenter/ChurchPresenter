@@ -239,7 +239,10 @@ class CaptureParsingEdgeCasesTest {
     @Test
     fun `open windows on Windows come from the window manager, never from a command`() {
         val asked = mutableListOf<List<String>>()
-        val windows = openWindowsFor("windows 11") { command, _ -> asked += command; CommandResult(0, "") }
+        val windows = openWindowsFor("windows 11") { command, _ ->
+            asked += command
+        CommandResult(0, "")
+        }
 
         assertTrue(asked.isEmpty(), "no xprop, wmctrl or osascript is run")
         assertTrue(windows.all { it.title.isNotBlank() })

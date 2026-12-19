@@ -21,19 +21,33 @@ class MalformedLottieInputTest {
 
     private fun textLayer(fName: String?, text: String?, type: String = "5") = buildJsonObject {
         put("ty", type)
-        put("t", buildJsonObject {
-            put("d", buildJsonObject {
-                put("k", buildJsonArray {
-                    add(buildJsonObject {
-                        put("s", buildJsonObject {
+        put(
+            "t",
+            buildJsonObject {
+            put(
+                "d",
+                buildJsonObject {
+                put(
+                    "k",
+                    buildJsonArray {
+                    add(
+                        buildJsonObject {
+                        put(
+                            "s",
+                            buildJsonObject {
                             fName?.let { put("f", it) }
                             text?.let { put("t", it) }
-                        })
-                    })
+                        },
+                        )
+                    },
+                    )
                     add(JsonPrimitive("not a keyframe"))
-                })
-            })
-        })
+                },
+                )
+            },
+            )
+        },
+        )
     }
 
     @Test
@@ -51,7 +65,10 @@ class MalformedLottieInputTest {
             textLayer("Sans", null),
             textLayer("Sans", "skipped", type = "4"),
             buildJsonObject { put("ty", "5") },
-            buildJsonObject { put("ty", "5"); put("t", buildJsonObject { put("d", JsonPrimitive(1)) }) },
+            buildJsonObject {
+                put("ty", "5")
+            put("t", buildJsonObject { put("d", JsonPrimitive(1)) })
+            },
         )
         val chars = assertNotNull(GlyphExtractor.buildCharsArray(layers, listOf(font("Sans", "Verdana"))))
         assertEquals(listOf("A", "b"), chars.map { ((it as JsonObject)["ch"] as JsonPrimitive).content })
@@ -61,8 +78,10 @@ class MalformedLottieInputTest {
     @Test
     fun `a font no text layer uses yields no chars`() {
         assertNull(
-            GlyphExtractor.buildCharsArray(listOf(textLayer("Other", "x")),
-            listOf(font("Sans", "Verdana", "Bold")),),
+            GlyphExtractor.buildCharsArray(
+                listOf(textLayer("Other", "x")),
+            listOf(font("Sans", "Verdana", "Bold")),
+            ),
         )
     }
 
@@ -70,11 +89,14 @@ class MalformedLottieInputTest {
     fun `static texts skip whatever is not a text document, in layers and assets alike`() {
         val lottie = buildJsonObject {
             put("layers", JsonArray(listOf(textLayer("Sans", "top"), JsonPrimitive(3), textLayer("Sans", null))))
-            put("assets", buildJsonArray {
+            put(
+                "assets",
+                buildJsonArray {
                 add(buildJsonObject { put("layers", JsonArray(listOf(textLayer("Sans", "inner")))) })
                 add(buildJsonObject { put("id", "image") })
                 add(JsonPrimitive("junk"))
-            })
+            },
+            )
         }
         assertEquals(listOf("top", "inner"), LottieTextShaping.staticTexts(lottie))
     }

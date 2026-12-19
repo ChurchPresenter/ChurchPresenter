@@ -369,8 +369,10 @@ internal class SongSlide(
     // Something held directly under the lyrics takes the marker's place there, and the
     // marker follows it -- otherwise the marker's row, kept on every slide, would sit
     // between the lyrics and what was meant to touch them.
-    val heldBelowLyrics = (sectionLabelPosition == Constants.BELOW_LYRICS &&
-        sectionLabelText(section, ss.layoutExtras.sectionLabel, isTitleSlide) != null) ||
+    val heldBelowLyrics = (
+        sectionLabelPosition == Constants.BELOW_LYRICS &&
+        sectionLabelText(section, ss.layoutExtras.sectionLabel, isTitleSlide) != null
+    ) ||
         (titleConfigured && effectiveTitlePosition == Constants.BELOW_LYRICS) ||
         (numberConfigured && !numberInCorner && effectiveSongNumberPosition == Constants.BELOW_LYRICS)
 
@@ -383,8 +385,10 @@ internal class SongSlide(
 
     // Determine which positions have content for balancing
     val hasBottomContent = (titleConfigured && effectiveTitlePosition == Constants.BELOW_VERSE) ||
-            (numberConfigured && !numberInCorner &&
-                    effectiveSongNumberPosition == Constants.BELOW_VERSE) ||
+            (
+                numberConfigured && !numberInCorner &&
+                    effectiveSongNumberPosition == Constants.BELOW_VERSE
+            ) ||
             sectionLabelPosition == Constants.BELOW_VERSE ||
             (lookAheadEnabled && nextSectionPosition == Constants.BELOW_VERSE)
 }

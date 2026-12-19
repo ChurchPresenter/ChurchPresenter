@@ -77,16 +77,20 @@ class BibleEditorDialogsScreenshotTest {
     fun `the chapter picker`() = shoot("chapter_picker", Shot(rootIndex = 1)) { openChapterPicker() }
 
     @Test
-    fun `the chapter picker in a book with nothing missing`() = shoot("chapter_picker_complete_book",
-        Shot(rootIndex = 1),) {
+    fun `the chapter picker in a book with nothing missing`() = shoot(
+        "chapter_picker_complete_book",
+        Shot(rootIndex = 1),
+    ) {
         click("Matthew")
         click("Mark")
         openChapterPicker()
     }
 
     @Test
-    fun `the chapter picker with nothing left missing`() = shoot("chapter_picker_nothing_missing",
-        Shot(rootIndex = 1),) {
+    fun `the chapter picker with nothing left missing`() = shoot(
+        "chapter_picker_nothing_missing",
+        Shot(rootIndex = 1),
+    ) {
         restoreVerse11()
         openChapterPicker()
     }

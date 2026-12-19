@@ -105,7 +105,10 @@ class VersionAsyncTest {
         val d = VersionDetector(
             { corpus },
             { 1_000L },
-            { scoringThread = Thread.currentThread().name; done.countDown() },
+            {
+                scoringThread = Thread.currentThread().name
+            done.countDown()
+            },
         )
         try {
             d.read(MATT_18_13, spoken13)

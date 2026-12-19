@@ -77,22 +77,33 @@ class KeynoteStyleResolverTest {
     @Test
     fun `an image fill names its data file only when it can be drawn`() {
         val metadata = proto {
-            bytesField(F.PACKAGE_METADATA_DATAS, proto {
+            bytesField(
+                F.PACKAGE_METADATA_DATAS,
+                proto {
                 varintField(F.DATA_INFO_IDENTIFIER, 7)
                 stringField(F.DATA_INFO_FILE_NAME, "bg.png")
-            })
-            bytesField(F.PACKAGE_METADATA_DATAS, proto {
+            },
+            )
+            bytesField(
+                F.PACKAGE_METADATA_DATAS,
+                proto {
                 varintField(F.DATA_INFO_IDENTIFIER, 8)
                 stringField(F.DATA_INFO_PREFERRED_FILE_NAME, "clip.mov")
-            })
+            },
+            )
         }
         val index = index(Triple(1L, F.TYPE_TSP_PACKAGE_METADATA, metadata))
 
-        fun imageFill(dataId: Long) = message(proto {
-            bytesField(F.FILL_IMAGE, proto {
+        fun imageFill(dataId: Long) = message(
+            proto {
+            bytesField(
+                F.FILL_IMAGE,
+                proto {
                 bytesField(F.IMAGE_FILL_DATA, proto { varintField(F.DATA_REFERENCE_IDENTIFIER, dataId) })
-            })
-        })
+            },
+            )
+        },
+        )
 
         assertEquals("bg.png", KeynoteStyleResolver.parseFill(index, imageFill(7))?.imageFile)
         assertNull(KeynoteStyleResolver.parseFill(index, imageFill(8)), "a movie is not an image fill")
@@ -102,7 +113,10 @@ class KeynoteStyleResolverTest {
     @Test
     fun `shape style values are inherited from the nearest style that sets them`() {
         val strokeNoColor = proto { floatField(F.STROKE_WIDTH, 4f) }
-        val strokeColored = proto { bytesField(F.STROKE_COLOR, color(1f, 0f, 0f)); floatField(F.STROKE_WIDTH, 2f) }
+        val strokeColored = proto {
+            bytesField(F.STROKE_COLOR, color(1f, 0f, 0f))
+        floatField(F.STROKE_WIDTH, 2f)
+        }
         val childProps = proto {
             floatField(F.SHAPE_PROPS_OPACITY, 0.5f)
             bytesField(F.SHAPE_PROPS_STROKE, strokeNoColor)
@@ -161,16 +175,22 @@ class KeynoteStyleResolverTest {
             bytesField(F.CHARACTER_STYLE_PROPERTIES, ProtoWriter().apply(props).toByteArray())
         }
         val index = index(
-            Triple(20L, F.TYPE_TSWP_CHARACTER_STYLE, charStyle(21L) {
+            Triple(
+                20L, F.TYPE_TSWP_CHARACTER_STYLE,
+                charStyle(21L) {
                 stringField(F.CHAR_PROPS_FONT_NAME, "Avenir")
                 varintField(F.CHAR_PROPS_ITALIC, 1)
-            }),
-            Triple(21L, F.TYPE_TSWP_CHARACTER_STYLE, charStyle(22L) {
+            },
+            ),
+            Triple(
+                21L, F.TYPE_TSWP_CHARACTER_STYLE,
+                charStyle(22L) {
                 stringField(F.CHAR_PROPS_FONT_NAME, "Ignored")
                 floatField(F.CHAR_PROPS_FONT_SIZE, 36f)
                 varintField(F.CHAR_PROPS_BOLD, 1)
                 bytesField(F.CHAR_PROPS_FONT_COLOR, color(1f, 1f, 1f))
-            }),
+            },
+            ),
             Triple(22L, F.TYPE_TSWP_CHARACTER_STYLE, charStyle(null) { varintField(F.CHAR_PROPS_BOLD, 0) }),
         )
 
@@ -191,9 +211,12 @@ class KeynoteStyleResolverTest {
      * style holding the parent — the parent sits one level deeper than in other styles.
      */
     private fun textBoxStyle(parent: Long?, props: ByteArray?) = proto {
-        bytesField(F.STYLE_SUPER, proto {
+        bytesField(
+            F.STYLE_SUPER,
+            proto {
             bytesField(F.STYLE_SUPER, proto { if (parent != null) bytesField(F.TSS_STYLE_PARENT, reference(parent)) })
-        })
+        },
+        )
         if (props != null) bytesField(F.TSWP_SHAPE_STYLE_PROPERTIES, props)
     }
 

@@ -47,7 +47,10 @@ internal fun ScheduleMediaOnCloseDialog(
             RaisedButton(
                 shape = AppTheme.shapes.s,
                 enabled = !copying,
-                onClick = { copying = true; onCopyAndClose() },
+                onClick = {
+                    copying = true
+                onCopyAndClose()
+                },
             ) {
                 if (copying) {
                     Row(verticalAlignment = Alignment.CenterVertically) {

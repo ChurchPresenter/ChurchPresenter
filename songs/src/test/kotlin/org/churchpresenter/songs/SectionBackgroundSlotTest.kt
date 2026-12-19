@@ -79,8 +79,10 @@ class SectionBackgroundSlotTest {
     @Test
     fun `the two outputs are held apart`() {
         val slots = sectionBackgroundSlots(
-            listOf("{Chorus}", "[lower-third-background: color]", "[lower-third-background-color: #2a1130]",
-                "[lower-third-background-dim: 65]", "b",),
+            listOf(
+                "{Chorus}", "[lower-third-background: color]", "[lower-third-background-color: #2a1130]",
+                "[lower-third-background-dim: 65]", "b",
+            ),
         )
 
         assertEquals(band, slots.single().lowerThirdBackground)
@@ -105,8 +107,10 @@ class SectionBackgroundSlotTest {
         val out = withSectionBackground(lines, 1, SONG_BACKGROUND_PREFIX, band)
 
         assertEquals(
-            listOf("[Verse 1]", "a", "{Chorus}", "[background: color]", "[background-color: #2a1130]",
-                "[background-dim: 65]", "b",),
+            listOf(
+                "[Verse 1]", "a", "{Chorus}", "[background: color]", "[background-color: #2a1130]",
+                "[background-dim: 65]", "b",
+            ),
             out,
         )
     }

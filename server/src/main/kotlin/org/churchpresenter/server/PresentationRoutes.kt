@@ -102,10 +102,12 @@ private fun Route.presentationSlideRoutes(
                 get("${Constants.ENDPOINT_PRESENTATIONS}/{id}/slides/{index}") {
                     if (!server.checkApiKey(call)) return@get
                     val id = call.parameters["id"] ?: run {
-                        call.respond(HttpStatusCode.BadRequest, "Missing id"); return@get
+                        call.respond(HttpStatusCode.BadRequest, "Missing id")
+                        return@get
                     }
                     val index = call.parameters["index"]?.toIntOrNull() ?: run {
-                        call.respond(HttpStatusCode.BadRequest, "Invalid index"); return@get
+                        call.respond(HttpStatusCode.BadRequest, "Invalid index")
+                        return@get
                     }
                     val resolvedId = server.presentations._scheduleItemToPresentationId[id] ?: id
                     val slides = server.presentations._slideBytes[resolvedId]
@@ -159,12 +161,16 @@ private fun Route.presentationSlideRoutes(
                     val presentations = server.presentations
                     val presentationId = presentations._scheduleItemToPresentationId[id] ?: id
                     val presentationName = presentations._presentationCatalogs[presentationId]?.fileName ?: id
-                    scope.launch { server.onInstantAction.emit(CompanionServer.RemoteInstantAction(
+                    scope.launch {
+                        server.onInstantAction.emit(
+                            CompanionServer.RemoteInstantAction(
                         actionType = "present",
                         title = RemoteLabel.Text(presentationName),
                         detail = RemoteLabel.Slide(index + 1),
                         clientId = clientId,
-                    )) }
+                    ),
+                        )
+                    }
                     call.respondText("""{"ok":true}""", ContentType.Application.Json)
                 }
 
@@ -269,12 +275,16 @@ private fun Route.mediaUploadRoutes(
                             Constants.MEDIA_TYPE_LOCAL
                         }
                         val uploadClientId = call.request.headers[Constants.HEADER_DEVICE_ID] ?: ""
-                        scope.launch { server.onInstantAction.emit(CompanionServer.RemoteInstantAction(
+                        scope.launch {
+                            server.onInstantAction.emit(
+                                CompanionServer.RemoteInstantAction(
                             actionType = "upload",
                             title = RemoteLabel.Text(file.name),
                             detail = RemoteLabel.Size(written),
                             clientId = uploadClientId,
-                        )) }
+                        ),
+                            )
+                        }
                         val escapedPath = file.absolutePath.replace("\\", "\\\\").replace("\"", "\\\"")
                         call.respondText(
                             """{"ok":true,"path":"$escapedPath","name":"""" +
@@ -322,12 +332,16 @@ private suspend fun storeUploadedPresentation(
         server.presentations._lastDeviceUploadedPresentationId = id
         val uploadClientId = call.request.headers[Constants.HEADER_DEVICE_ID] ?: ""
         scope.launch { server.onPresentationUploaded.emit(file) }
-        scope.launch { server.onInstantAction.emit(CompanionServer.RemoteInstantAction(
+        scope.launch {
+            server.onInstantAction.emit(
+                CompanionServer.RemoteInstantAction(
             actionType = "upload",
             title = RemoteLabel.Text(file.name),
             detail = RemoteLabel.Size(fileBytes.size.toLong()),
             clientId = uploadClientId,
-        )) }
+        ),
+            )
+        }
         call.respondText(
             """{"ok":true,"id":"$id","name":"${file.nameWithoutExtension.replace("\"", "\\\"")}"}""",
             ContentType.Application.Json,

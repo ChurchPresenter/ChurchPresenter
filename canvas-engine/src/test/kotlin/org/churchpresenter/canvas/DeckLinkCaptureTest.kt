@@ -75,7 +75,10 @@ class DeckLinkCaptureTest {
         entry
     }
 
-    private fun frame(w: Int, h: Int) = IntArray(2 + w * h) { 0xFF00FF00.toInt() }.also { it[0] = w; it[1] = h }
+    private fun frame(w: Int, h: Int) = IntArray(2 + w * h) { 0xFF00FF00.toInt() }.also {
+        it[0] = w
+    it[1] = h
+    }
 
     @Test
     fun `a card that is not there is never opened`() {

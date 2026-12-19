@@ -104,7 +104,10 @@ internal fun PanelResizeHandle(
                 if (!collapsed) {
                     detectHorizontalDragGestures(
                         onDragStart = { dragging = true },
-                        onDragEnd = { dragging = false; onResizeEnd() },
+                        onDragEnd = {
+                            dragging = false
+                        onResizeEnd()
+                        },
                         onDragCancel = { dragging = false },
                     ) { _, amount ->
                         onResize(amount)

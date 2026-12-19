@@ -38,7 +38,10 @@ class LiveDurationLog(
     @Serializable
     private data class Stored(val seconds: Map<String, List<Int>> = emptyMap())
 
-    private val json = Json { ignoreUnknownKeys = true; prettyPrint = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+    prettyPrint = true
+    }
     private val lock = Any()
     private val readings: MutableMap<String, MutableList<Int>> = load()
 

@@ -94,7 +94,10 @@ internal fun ComposeUiTest.typeAndEnter(current: String, value: String) {
 
 /** Taps [dy] below the bottom of the node showing [text], at [fraction] of its width -- a slider under a label. */
 internal fun ComposeUiTest.tapBelow(text: String, dy: Dp, fraction: Float = 0.5f) {
-    node(text).performTouchInput { val touch = this; touch.click(Offset(width * fraction, height + dy.toPx())) }
+    node(text).performTouchInput {
+        val touch = this
+    touch.click(Offset(width * fraction, height + dy.toPx()))
+    }
     settle()
 }
 

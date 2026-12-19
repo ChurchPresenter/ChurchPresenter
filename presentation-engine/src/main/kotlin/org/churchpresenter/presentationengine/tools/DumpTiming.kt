@@ -34,8 +34,10 @@ object DumpTiming {
             }
             is LoadResult.Success -> result.deck
         }
-        out.println("=== ${file.name} — ${deck.format}, ${deck.slideCount} slides, " +
-            "${deck.slideWidthPt}x${deck.slideHeightPt}pt ===")
+        out.println(
+            "=== ${file.name} — ${deck.format}, ${deck.slideCount} slides, " +
+            "${deck.slideWidthPt}x${deck.slideHeightPt}pt ===",
+        )
         for (slide in deck.slides) {
             out.println()
             val transition = slide.transition?.let {
@@ -50,8 +52,10 @@ object DumpTiming {
                     is LayerSpec.StaticComposite -> "static"
                     is LayerSpec.Media -> "media=${layer.mediaFile}"
                 }
-                out.println("  layer ${layer.id} z=${layer.zIndex} visible=${layer.initiallyVisible} " +
-                    "boundsPt=${layer.boundsPt} $detail")
+                out.println(
+                    "  layer ${layer.id} z=${layer.zIndex} visible=${layer.initiallyVisible} " +
+                    "boundsPt=${layer.boundsPt} $detail",
+                )
             }
             val timeline = slide.timeline
             if (timeline == null) {
@@ -60,9 +64,11 @@ object DumpTiming {
                 timeline.steps.forEachIndexed { stepIndex, step ->
                     out.println("  step ${stepIndex + 1}:")
                     for (interval in step.intervals) {
-                        out.println("    ${interval.layerId}  ${describe(interval.effect)}  " +
+                        out.println(
+                            "    ${interval.layerId}  ${describe(interval.effect)}  " +
                             "begin=${interval.beginMs} dur=${interval.durMs} " +
-                            "repeat=${interval.repeat} fill=${interval.fill}")
+                            "repeat=${interval.repeat} fill=${interval.fill}",
+                        )
                     }
                 }
             }
@@ -93,7 +99,8 @@ object DumpTiming {
     }
 
     private fun describe(effect: EffectSpec): String = when (effect) {
-        is EffectSpec.Custom -> "Custom(${effect.role}, curves=${
+        is EffectSpec.Custom ->
+            "Custom(${effect.role}, curves=${
             effect.curves.joinToString { c -> "${c.property}=${c.keyframes}" }
         })"
         else -> effect.toString()

@@ -81,7 +81,10 @@ internal fun backgroundTab(
             var state by remember { mutableStateOf(current) }
             BackgroundSettingsTab(
                 settings = state,
-                onSettingsChange = { transform -> state = transform(state); current = state },
+                onSettingsChange = { transform ->
+                    state = transform(state)
+                current = state
+                },
             )
         }
     }

@@ -182,29 +182,56 @@ private fun AnnouncementsTabScope.DurationSteppers(viewModel: AnnouncementsViewM
             Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.Top,
     ) {
-        TimerColumn(hrText, hrLabel,
-            onIncrement = { viewModel.stepTimerHours(1); viewModel.saveToSettings(onSettingsChange) },
-            onDecrement = { viewModel.stepTimerHours(-1); viewModel.saveToSettings(onSettingsChange) },
+        TimerColumn(
+            hrText, hrLabel,
+            onIncrement = {
+                viewModel.stepTimerHours(1)
+            viewModel.saveToSettings(onSettingsChange)
+            },
+            onDecrement = {
+                viewModel.stepTimerHours(-1)
+            viewModel.saveToSettings(onSettingsChange)
+            },
             onValueChange = { v ->
                 val d = v.filter { it.isDigit() }.take(2)
                 hrText = d
-                d.toIntOrNull()?.let { viewModel.timerHours = it; viewModel.saveToSettings(onSettingsChange) }
+                d.toIntOrNull()?.let {
+                    viewModel.timerHours = it
+                viewModel.saveToSettings(onSettingsChange)
+                }
             },
         )
         sepBox()
-        TimerColumn(minText, minLabel,
-            onIncrement = { viewModel.stepTimerMinutes(1); viewModel.saveToSettings(onSettingsChange) },
-            onDecrement = { viewModel.stepTimerMinutes(-1); viewModel.saveToSettings(onSettingsChange) },
+        TimerColumn(
+            minText, minLabel,
+            onIncrement = {
+                viewModel.stepTimerMinutes(1)
+            viewModel.saveToSettings(onSettingsChange)
+            },
+            onDecrement = {
+                viewModel.stepTimerMinutes(-1)
+            viewModel.saveToSettings(onSettingsChange)
+            },
             onValueChange = { v ->
                 val d = v.filter { it.isDigit() }.take(2)
                 minText = d
-                d.toIntOrNull()?.let { viewModel.timerMinutes = it; viewModel.saveToSettings(onSettingsChange) }
+                d.toIntOrNull()?.let {
+                    viewModel.timerMinutes = it
+                viewModel.saveToSettings(onSettingsChange)
+                }
             },
         )
         sepBox()
-        TimerColumn(secText, secLabel,
-            onIncrement = { viewModel.stepTimerSeconds(1); viewModel.saveToSettings(onSettingsChange) },
-            onDecrement = { viewModel.stepTimerSeconds(-1); viewModel.saveToSettings(onSettingsChange) },
+        TimerColumn(
+            secText, secLabel,
+            onIncrement = {
+                viewModel.stepTimerSeconds(1)
+            viewModel.saveToSettings(onSettingsChange)
+            },
+            onDecrement = {
+                viewModel.stepTimerSeconds(-1)
+            viewModel.saveToSettings(onSettingsChange)
+            },
             onValueChange = { v ->
                 val d = v.filter { it.isDigit() }.take(2)
                 secText = d
@@ -245,9 +272,16 @@ private fun AnnouncementsTabScope.ClockSteppers(
             Arrangement.spacedBy(2.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.Top,
     ) {
-        TimerColumn(tHrText, hrLabel,
-            onIncrement = { viewModel.stepTargetHour(1); viewModel.saveToSettings(onSettingsChange) },
-            onDecrement = { viewModel.stepTargetHour(-1); viewModel.saveToSettings(onSettingsChange) },
+        TimerColumn(
+            tHrText, hrLabel,
+            onIncrement = {
+                viewModel.stepTargetHour(1)
+            viewModel.saveToSettings(onSettingsChange)
+            },
+            onDecrement = {
+                viewModel.stepTargetHour(-1)
+            viewModel.saveToSettings(onSettingsChange)
+            },
             onValueChange = { v ->
                 val d = v.filter { it.isDigit() }.take(2)
                 tHrText = d
@@ -258,19 +292,36 @@ private fun AnnouncementsTabScope.ClockSteppers(
             },
         )
         sepBox()
-        TimerColumn(tMinText, minLabel,
-            onIncrement = { viewModel.stepTargetMinute(1); viewModel.saveToSettings(onSettingsChange) },
-            onDecrement = { viewModel.stepTargetMinute(-1); viewModel.saveToSettings(onSettingsChange) },
+        TimerColumn(
+            tMinText, minLabel,
+            onIncrement = {
+                viewModel.stepTargetMinute(1)
+            viewModel.saveToSettings(onSettingsChange)
+            },
+            onDecrement = {
+                viewModel.stepTargetMinute(-1)
+            viewModel.saveToSettings(onSettingsChange)
+            },
             onValueChange = { v ->
                 val d = v.filter { it.isDigit() }.take(2)
                 tMinText = d
-                d.toIntOrNull()?.let { viewModel.targetMinute = it; viewModel.saveToSettings(onSettingsChange) }
+                d.toIntOrNull()?.let {
+                    viewModel.targetMinute = it
+                viewModel.saveToSettings(onSettingsChange)
+                }
             },
         )
         sepBox()
-        TimerColumn(tSecText, secLabel,
-            onIncrement = { viewModel.stepTargetSecond(1); viewModel.saveToSettings(onSettingsChange) },
-            onDecrement = { viewModel.stepTargetSecond(-1); viewModel.saveToSettings(onSettingsChange) },
+        TimerColumn(
+            tSecText, secLabel,
+            onIncrement = {
+                viewModel.stepTargetSecond(1)
+            viewModel.saveToSettings(onSettingsChange)
+            },
+            onDecrement = {
+                viewModel.stepTargetSecond(-1)
+            viewModel.saveToSettings(onSettingsChange)
+            },
             onValueChange = { v ->
                 val d = v.filter { it.isDigit() }.take(2)
                 tSecText = d
@@ -372,7 +423,8 @@ private fun AnnouncementsTabScope.TimerControls(viewModel: AnnouncementsViewMode
 private fun AnnouncementsTabScope.TimerStageMonitorButton(viewModel: AnnouncementsViewModel) {
     if (output != null &&
         canSendToStageMonitor &&
-        viewModel.timerMode != Constants.TIMER_MODE_CLOCK_DISPLAY) {
+        viewModel.timerMode != Constants.TIMER_MODE_CLOCK_DISPLAY
+    ) {
         StageMonitorToggle(
             sent = isSentToStageMonitor,
             label = stringResource(

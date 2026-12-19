@@ -110,7 +110,10 @@ class CanvasEdgeCasesTest {
     private fun keepsSelectionThroughSettingsChange(vararg layers: SceneSource) {
         var tick by mutableStateOf(0)
         canvasTab(
-            seed = { addScene("Scene"); layers.forEach { addSource(it) } },
+            seed = {
+                addScene("Scene")
+            layers.forEach { addSource(it) }
+            },
             settings = { it.copy(windowedLayout = it.windowedLayout.copy(schedulePanelWidthDp = 280 + tick)) },
             liveSceneId = { vm -> vm.currentSceneId.value.takeIf { tick % 2 == 1 } },
         ) { vm, _ ->

@@ -96,14 +96,26 @@ internal class MainDesktopState(
                 selectedBibleVerseItemGoLive = verseGoLive
                 selectedBibleVerseItemVersion++
             }
-            is ScheduleItem.PictureItem -> { selectedPictureItem = item; selectedPictureItemVersion++ }
+            is ScheduleItem.PictureItem -> {
+                selectedPictureItem = item
+            selectedPictureItemVersion++
+            }
             is ScheduleItem.PresentationItem -> {
                 selectedPresentationItem = item
                 selectedPresentationItemVersion++
             }
-            is ScheduleItem.MediaItem -> { selectedMediaItem = item; selectedMediaItemVersion++ }
-            is ScheduleItem.LowerThirdItem -> { selectedLowerThirdItem = item; selectedLowerThirdItemVersion++ }
-            is ScheduleItem.WebsiteItem -> { selectedWebsiteItem = item; selectedWebsiteItemVersion++ }
+            is ScheduleItem.MediaItem -> {
+                selectedMediaItem = item
+            selectedMediaItemVersion++
+            }
+            is ScheduleItem.LowerThirdItem -> {
+                selectedLowerThirdItem = item
+            selectedLowerThirdItemVersion++
+            }
+            is ScheduleItem.WebsiteItem -> {
+                selectedWebsiteItem = item
+            selectedWebsiteItemVersion++
+            }
             else -> return false
         }
         return true

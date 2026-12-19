@@ -175,8 +175,12 @@ private fun ElementKindSections(
             CollapsibleSection(Strings.editorSectionSize, initiallyExpanded = true) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     PathVerticesEditor(element) { new -> update { new } }
-                    FitWidthDropdown(element.fitWidthTo) { new -> update { (it as PathElement)
-                        .copy(fitWidthTo = new) } }
+                    FitWidthDropdown(element.fitWidthTo) { new ->
+                        update {
+                            (it as PathElement)
+                        .copy(fitWidthTo = new)
+                        }
+                    }
                     RepeatEditor(element.repeat) { new -> update { (it as PathElement).copy(repeat = new) } }
                 }
             }
@@ -194,8 +198,12 @@ private fun ElementKindSections(
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     SizeEditor(element.size) { new -> update { (it as BackgroundElement).copy(size = new) } }
                     CornerEditor(element.corner) { new -> update { (it as BackgroundElement).copy(corner = new) } }
-                    GrowFromEditor(element.growFrom) { new -> update { (it as BackgroundElement)
-                        .copy(growFrom = new) } }
+                    GrowFromEditor(element.growFrom) { new ->
+                        update {
+                            (it as BackgroundElement)
+                        .copy(growFrom = new)
+                        }
+                    }
                     CheckboxRow(
                         label = Strings.editorBorderFromConfig,
                         checked = element.borderFromConfig,
@@ -301,12 +309,14 @@ private fun AlignOverrides(placement: Placement, onChange: (Placement) -> Unit) 
                 onChange(
                     placement.copy(
                         alignOverrides = placement.alignOverrides +
-                            (align to PlacementOverride(
+                            (
+                                align to PlacementOverride(
                                 anchorIn = placement.anchorIn,
                                 line = placement.line,
                                 offsetXEm = placement.offsetXEm,
                                 offsetYEm = placement.offsetYEm,
-                            )),
+                            )
+                            ),
                     ),
                 )
             },

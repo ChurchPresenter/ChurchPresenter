@@ -82,17 +82,21 @@ internal fun PreviewAdjustOverlay(model: AdjustModel, stageWidth: Dp, output: Ou
     val density = LocalDensity.current.density
     val reported = LocalPresentedBlocks.current.orEmpty()
     val targets = model.blocks
-    val blockFrames = targets?.keys?.map { reported.frameOf(
+    val blockFrames = targets?.keys?.map {
+        reported.frameOf(
         PresentedBlock(targets.kind, it),
         origin,
         density,
-    ) }.orEmpty()
+    )
+    }.orEmpty()
     val referenceKey = targets?.keys?.getOrNull(targets.selected ?: 0)
-    val referenceFrame = referenceKey?.let { reported.frameOf(
+    val referenceFrame = referenceKey?.let {
+        reported.frameOf(
         PresentedBlock(PresentedBlock.Kind.REFERENCE, it),
         origin,
         density,
-    ) }
+    )
+    }
     // What a dragged reference must stay inside: its translation's cell, which clips anything moved
     // out of it -- or the stage, where the layout has no cells.
     val referenceBounds = referenceKey

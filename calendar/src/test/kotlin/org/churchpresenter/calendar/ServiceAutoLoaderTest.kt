@@ -362,7 +362,10 @@ class ServiceAutoLoaderTest {
         assertEquals(16, schedule.rows.size)
 
         clock = at(10, 26)
-        repeat(5) { loader.tick(); clock = clock.plusMinutes(1) }
+        repeat(5) {
+            loader.tick()
+        clock = clock.plusMinutes(1)
+        }
 
         assertEquals(morning.items, schedule.rows, "an empty service has nothing to load")
         assertEquals(1, schedule.loads)

@@ -84,6 +84,35 @@ internal fun MainDesktopScope.LeadingEffects() {
     }
 }
 
+/** What is asked for from outside the tabs: a reference to show, a slide command, a Bible search. */
+@Composable
+private fun MainDesktopScope.AskedForEffects() {
+    // The helper's "show John 3:16": the Bible tab's own way in, so the verse is found in any language
+    // and shown with every Bible setting, as if typed in its search box and sent live.
+    // Only the Bible tab puts a verse up from it unless Bible is already live, so it is opened first and
+    // given its frames to come on screen before the reference reaches it.
+    LaunchedEffect(flows.showReferenceFlow) {
+        flows.showReferenceFlow?.collect { reference ->
+            selectTab(Tabs.BIBLE)
+            repeat(BIBLE_TAB_FRAMES) { withFrameNanos { } }
+            bibleViewModel.goLiveWithReference(reference)
+        }
+    }
+
+    // A Search Bible action: the tab is opened first and given its frames, as for the helper's verse.
+    LaunchedEffect(flows.slideCommandFlow) {
+        flows.slideCommandFlow?.collect { command -> runSlideCommand(command) }
+    }
+
+    LaunchedEffect(flows.bibleSearchFlow) {
+        flows.bibleSearchFlow?.collect { query ->
+            selectTab(Tabs.BIBLE)
+            repeat(BIBLE_TAB_FRAMES) { withFrameNanos { } }
+            bibleViewModel.searchFor(query)
+        }
+    }
+}
+
 /**
  * The effects that come last: the schedule and media hooks, the remote commands, and the focus and
  * diagnostics work that follows a tab change or a closed dialog.
@@ -150,30 +179,7 @@ internal fun MainDesktopScope.TrailingEffects() {
         flows.selectTabFlow?.collect { tab -> selectTab(tab) }
     }
 
-    // The helper's "show John 3:16": the Bible tab's own way in, so the verse is found in any language
-    // and shown with every Bible setting, as if typed in its search box and sent live.
-    // Only the Bible tab puts a verse up from it unless Bible is already live, so it is opened first and
-    // given its frames to come on screen before the reference reaches it.
-    LaunchedEffect(flows.showReferenceFlow) {
-        flows.showReferenceFlow?.collect { reference ->
-            selectTab(Tabs.BIBLE)
-            repeat(BIBLE_TAB_FRAMES) { withFrameNanos { } }
-            bibleViewModel.goLiveWithReference(reference)
-        }
-    }
-
-    // A Search Bible action: the tab is opened first and given its frames, as for the helper's verse.
-    LaunchedEffect(flows.slideCommandFlow) {
-        flows.slideCommandFlow?.collect { command -> runSlideCommand(command) }
-    }
-
-    LaunchedEffect(flows.bibleSearchFlow) {
-        flows.bibleSearchFlow?.collect { query ->
-            selectTab(Tabs.BIBLE)
-            repeat(BIBLE_TAB_FRAMES) { withFrameNanos { } }
-            bibleViewModel.searchFor(query)
-        }
-    }
+    AskedForEffects()
 
     LaunchedEffect(state.selectedTabIndex) {
         publish.onTabChange(state.selectedTabIndex)
@@ -199,14 +205,16 @@ internal fun MainDesktopScope.TrailingEffects() {
             val screenCount = try {
                 GraphicsEnvironment.getLocalGraphicsEnvironment().screenDevices.size
             } catch (_: Exception) { 0 }
-            CrashReporter.setConfigTags(mapOf(
+            CrashReporter.setConfigTags(
+                mapOf(
                 "vlc.available" to isVlcAvailable.toString(),
                 "screen.count" to screenCount.toString(),
                 "output.count" to appSettings.projectionSettings.screenAssignments.size.toString(),
                 "atem.enabled" to appSettings.atemSettings.host.isNotBlank().toString(),
                 "obs.enabled" to appSettings.obsSettings.enabled.toString(),
                 "server.enabled" to appSettings.serverSettings.enabled.toString(),
-            ))
+            ),
+            )
         }
     }
 }

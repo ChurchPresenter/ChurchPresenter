@@ -36,7 +36,10 @@ class UiStallInjectorTest {
         UiStallInjector.start(
             UiStallSpec(stallMs = 42, everyMs = 1),
             post = { it.run() },
-            stall = { ms -> synchronized(seen) { seen += ms }; stalls.countDown() },
+            stall = { ms ->
+                synchronized(seen) { seen += ms }
+            stalls.countDown()
+            },
         )
         assertTrue(stalls.await(5, TimeUnit.SECONDS), "two stalls posted")
         UiStallInjector.stop()

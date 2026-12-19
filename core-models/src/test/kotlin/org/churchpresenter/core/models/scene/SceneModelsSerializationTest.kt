@@ -511,7 +511,10 @@ class SceneModelsSerializationTest {
     fun `a source written by an encoder that omits defaults still reads back the same`() {
         // Not every path through the app encodes with `encodeDefaults` on — the companion API and
         // instance link both send scene payloads. Dropping a field at its default has to be lossless.
-        val terse = Json { ignoreUnknownKeys = true; encodeDefaults = false }
+        val terse = Json {
+            ignoreUnknownKeys = true
+        encodeDefaults = false
+        }
         val sources: List<SceneSource> = listOf(
             SceneSource.ImageSource(id = "1", name = "Image", filePath = "/f"),
             SceneSource.TextSource(id = "2", name = "Text", text = "Hi"),
@@ -612,7 +615,10 @@ class SceneModelsSerializationTest {
 
     @Test
     fun `a scene written by an encoder that omits defaults still reads back the same`() {
-        val terse = Json { ignoreUnknownKeys = true; encodeDefaults = false }
+        val terse = Json {
+            ignoreUnknownKeys = true
+        encodeDefaults = false
+        }
         val scene = Scene(
             id = "scene-1", name = "Welcome",
             sources = listOf(SceneSource.TextSource(id = "t", name = "Title", text = "Welcome")),

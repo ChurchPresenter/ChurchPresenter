@@ -152,8 +152,10 @@ class ExecuteProjectItemTest {
         val numbered = scheduledSong
         val other = scheduledSong.copy(id = "row-3", songbook = "Choruses")
         val unnumbered = ScheduleItem.SongItem(id = "row-4", songNumber = 0, title = "Ô Dieu", songbook = "")
-        val rows = listOf(ScheduleItem.LabelItem(id = "l", text = "Welcome", textColor = "", backgroundColor = ""),
-            numbered, other, unnumbered,)
+        val rows = listOf(
+            ScheduleItem.LabelItem(id = "l", text = "Welcome", textColor = "", backgroundColor = ""),
+            numbered, other, unnumbered,
+        )
 
         assertEquals(other, scheduledSongFor(ScheduleSongDto("row-3", 0, "", ""), rows))
         assertEquals(other, scheduledSongFor(ScheduleSongDto("", 42, "Amazing Grace", "Choruses"), rows))

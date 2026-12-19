@@ -67,7 +67,9 @@ internal class MediaTabScope(
                 // is paused before the display clears — the root handler pauses via a
                 // nullable ViewModel reference that this tab already holds directly.
                 shortcuts.matches(ShortcutAction.CLEAR_OUTPUT, keyEvent) && presenterManager != null -> {
-                    viewModel.pause(); presenterManager.requestClearDisplay(); true
+                    viewModel.pause()
+                    presenterManager.requestClearDisplay()
+                    true
                 }
                 viewModel.isLoaded && shortcuts.matches(ShortcutAction.MEDIA_PLAY_PAUSE, keyEvent) -> {
                     viewModel.togglePlayPause()
@@ -105,7 +107,10 @@ internal fun MediaTabScope.MediaTabEffects(
             val wasLive = presenterManager?.isLive(Presenting.MEDIA) == true
             if (wasLive) presenterManager.requestClearDisplay()
             when (it.mediaType) {
-                Constants.MEDIA_TYPE_URL -> { selectedSourceType = Constants.MEDIA_TYPE_URL; urlInput = it.mediaUrl }
+                Constants.MEDIA_TYPE_URL -> {
+                    selectedSourceType = Constants.MEDIA_TYPE_URL
+                urlInput = it.mediaUrl
+                }
                 else -> selectedSourceType = Constants.MEDIA_TYPE_LOCAL
             }
             // Local file when it resolves here, the primary's stream when it doesn't — see

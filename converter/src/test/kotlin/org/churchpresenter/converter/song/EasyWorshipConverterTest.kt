@@ -58,7 +58,9 @@ class EasyWorshipConverterTest {
             c.createStatement().use { it.executeUpdate("CREATE TABLE word (song_id INTEGER, words TEXT)") }
             c.prepareStatement("INSERT INTO word VALUES (?,?)").use { statement ->
                 words.forEachIndexed { index, text ->
-                    statement.setInt(1, index + 1); statement.setString(2, text); statement.executeUpdate()
+                    statement.setInt(1, index + 1)
+                    statement.setString(2, text)
+                    statement.executeUpdate()
                 }
             }
         }

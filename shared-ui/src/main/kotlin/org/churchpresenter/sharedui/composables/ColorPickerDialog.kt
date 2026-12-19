@@ -170,7 +170,9 @@ fun ColorPickerDialog(
                     val parsed = cpTryParseHex(text)
                     if (parsed != null) {
                         val (h, s, v) = cpColorToHsv(parsed)
-                        hue = h; saturation = s; brightness = v
+                        hue = h
+                        saturation = s
+                        brightness = v
                         hexError = false
                     } else {
                         hexError = text.isNotEmpty() && text != "#"
@@ -180,7 +182,9 @@ fun ColorPickerDialog(
                 // ── Recent colors ─────────────────────────────────────────
                 RecentColorSwatches { recentColor ->
                     val (h, s, v) = cpColorToHsv(recentColor)
-                    hue = h; saturation = s; brightness = v
+                    hue = h
+                    saturation = s
+                    brightness = v
                     syncHex()
                 }
                 }
@@ -404,7 +408,9 @@ internal fun cpHsvToColor(h: Float, s: Float, v: Float): Color {
 }
 
 internal fun cpColorToHsv(color: Color): Triple<Float, Float, Float> {
-    val r = color.red; val g = color.green; val b = color.blue
+    val r = color.red
+    val g = color.green
+    val b = color.blue
     val max = maxOf(r, g, b)
     val min = minOf(r, g, b)
     val delta = max - min

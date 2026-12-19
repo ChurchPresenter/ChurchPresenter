@@ -83,7 +83,10 @@ class AppPathsTest {
     @Test
     fun `the name offered to the save dialog is one Windows will save`() {
         var offered = ""
-        val host = CalendarHost(chooseExportFile = { name, _ -> offered = name; null })
+        val host = CalendarHost(chooseExportFile = { name, _ ->
+            offered = name
+        null
+        })
 
         withCalendar(documentWith(service().copy(name = "Revival: Night 1/2")), host = host) {
             awaitText("Amazing Grace")
@@ -125,7 +128,10 @@ class AppPathsTest {
     @Test
     fun `an export nobody chose a file for writes nothing`() {
         var asked = false
-        val host = CalendarHost(chooseExportFile = { _, _ -> asked = true; null })
+        val host = CalendarHost(chooseExportFile = { _, _ ->
+            asked = true
+        null
+        })
 
         withCalendar(documentWith(service()), host = host) {
             awaitText("Amazing Grace")

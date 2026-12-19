@@ -58,7 +58,10 @@ internal fun CanvasTabScope.AddSourceButton(sceneViewModel: SceneViewModel) {
             IconButton(
                 icon = painterResource(IconRes.drawable.ic_add),
                 contentDescription = stringResource(Res.string.canvas_add_source),
-                onClick = { showAddMenu = true; activeTool = "select" },
+                onClick = {
+                    showAddMenu = true
+                activeTool = "select"
+                },
                 size = IconButtonSize.Small,
                 hierarchy = ButtonHierarchy.Tertiary,
             )

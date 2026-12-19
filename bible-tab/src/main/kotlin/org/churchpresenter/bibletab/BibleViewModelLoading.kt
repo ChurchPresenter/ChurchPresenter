@@ -134,7 +134,8 @@ fun BibleViewModel.invalidateInstanceLinkBibleCache() {
     val dynamicDeleted = remoteTranslationCacheFiles.fold(false) { deleted, (_, file) -> file.delete() or deleted }
     val deleted = primary.delete() or secondary.delete() or dynamicDeleted
     remoteTranslationCacheFiles = emptyList()
-    remoteSyncLog("cache_invalidated",
+    remoteSyncLog(
+        "cache_invalidated",
         mapOf("kind" to "bible", "deleted" to deleted),
     )
 }
@@ -163,7 +164,8 @@ fun BibleViewModel.setInstanceLinkSource(
         remoteBibleCacheFile = null
         remoteSecondaryBibleCacheFile = null
         remoteTranslationCacheFiles = emptyList()
-        remoteSyncLog("bible_sync_result",
+        remoteSyncLog(
+            "bible_sync_result",
             mapOf("mode" to mode.name, "primaryDownloaded" to false, "secondaryDownloaded" to false),
         )
         loadBibles()
@@ -190,7 +192,8 @@ fun BibleViewModel.setInstanceLinkSource(
         if (!cacheFile.exists()) {
             val bytes = fetchBibleFile?.invoke()
             if (bytes == null) {
-                remoteSyncLog("bible_sync_result",
+                remoteSyncLog(
+                    "bible_sync_result",
                     mapOf(
                         "mode" to mode.name,
                         "primaryDownloaded" to false,
@@ -222,7 +225,8 @@ fun BibleViewModel.setInstanceLinkSource(
         }
         remoteSecondaryBibleCacheFile = secondaryCacheFile.takeIf { it.exists() }
 
-        remoteSyncLog("bible_sync_result",
+        remoteSyncLog(
+            "bible_sync_result",
             mapOf(
                 "mode" to mode.name,
                 "primaryDownloaded" to primaryDownloaded,
@@ -293,7 +297,8 @@ internal fun BibleViewModel.loadBibles() {
             _loadWarnings.value = if (remoteModeActive) emptyList() else rowWarningsFor(translationSources, loaded)
 
             if (remoteModeActive) {
-                remoteSyncLog("bible_load_result",
+                remoteSyncLog(
+                    "bible_load_result",
                     mapOf(
                         "primaryPath" to primaryPath?.absolutePath,
                         "secondaryPath" to secondaryPath?.absolutePath,

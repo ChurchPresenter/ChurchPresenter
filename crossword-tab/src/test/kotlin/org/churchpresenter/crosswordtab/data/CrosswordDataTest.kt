@@ -523,11 +523,13 @@ class CrosswordDataTest {
         val pen = placed(3, "PEN", 0, 5, CrosswordDirection.DOWN)
         val tin = clue(2, "TIN", CrosswordDirection.DOWN)
 
-        val result = assertNotNull(CrosswordLayoutEngine.findPlacement(
+        val result = assertNotNull(
+            CrosswordLayoutEngine.findPlacement(
             gridFor(cat, blocker, pen),
             listOf(cat, blocker, pen),
             tin,
-        ))
+        ),
+        )
 
         assertEquals(
             CrosswordDirection.ACROSS,

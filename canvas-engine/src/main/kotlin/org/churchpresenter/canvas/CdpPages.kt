@@ -72,23 +72,32 @@ internal object CdpPages {
         val customCss = page.customCss
         val forceTransparent = page.forceTransparent
         // Configure viewport and transparency
-        var resp = cdp.sendAsync("Emulation.setDeviceMetricsOverride", buildJsonObject {
+        var resp = cdp.sendAsync(
+            "Emulation.setDeviceMetricsOverride",
+            buildJsonObject {
             put("width", renderWidth)
             put("height", renderHeight)
             put("deviceScaleFactor", 1)
             put("mobile", false)
-        })
+        },
+        )
         Log.info("BrowserSource", "setDeviceMetricsOverride: $resp")
 
         if (forceTransparent) {
-            resp = cdp.sendAsync("Emulation.setDefaultBackgroundColorOverride", buildJsonObject {
-                put("color", buildJsonObject {
+            resp = cdp.sendAsync(
+                "Emulation.setDefaultBackgroundColorOverride",
+                buildJsonObject {
+                put(
+                    "color",
+                    buildJsonObject {
                     put("r", 0)
                     put("g", 0)
                     put("b", 0)
                     put("a", 0)
-                })
-            })
+                },
+                )
+            },
+            )
             Log.info("BrowserSource", "setDefaultBackgroundColorOverride: $resp")
         }
 
@@ -104,22 +113,28 @@ internal object CdpPages {
 
             // Inject transparency CSS
             if (forceTransparent) {
-                cdp.sendAsync("Runtime.evaluate", buildJsonObject {
+                cdp.sendAsync(
+                    "Runtime.evaluate",
+                    buildJsonObject {
                     put(
                         "expression",
                         "document.documentElement.style.background='transparent';" +
                             "document.body.style.background='transparent';",
                     )
-                })
+                },
+                )
             }
             if (customCss.isNotBlank()) {
-                cdp.sendAsync("Runtime.evaluate", buildJsonObject {
+                cdp.sendAsync(
+                    "Runtime.evaluate",
+                    buildJsonObject {
                     put(
                         "expression",
                         "var s=document.createElement('style');" +
                             "s.textContent='${escapeForJsStringLiteral(customCss)}';document.head.appendChild(s);",
                     )
-                })
+                },
+                )
             }
         }
     }

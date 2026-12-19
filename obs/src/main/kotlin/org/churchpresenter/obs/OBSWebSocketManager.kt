@@ -153,7 +153,8 @@ class OBSWebSocketManager {
                 activeSession = null
                 withContext(Dispatchers.Main) {
                     if (_status.value == ConnectionStatus.CONNECTED ||
-                        _status.value == ConnectionStatus.CONNECTING) {
+                        _status.value == ConnectionStatus.CONNECTING
+                    ) {
                         _status.value = ConnectionStatus.DISCONNECTED
                     }
                 }
@@ -210,14 +211,19 @@ class OBSWebSocketManager {
         val sess = activeSession ?: return
         scope.launch {
             try {
-                sess.send(buildJsonObject {
+                sess.send(
+                    buildJsonObject {
                     put("op", OP_REQUEST)
-                    put("d", buildJsonObject {
+                    put(
+                        "d",
+                        buildJsonObject {
                         put("requestType", type)
                         put("requestId", UUID.randomUUID().toString())
                         data?.let { put("requestData", it) }
-                    })
-                }.toString())
+                    },
+                    )
+                }.toString(),
+                )
             } catch (_: Exception) { }
         }
     }
@@ -225,17 +231,23 @@ class OBSWebSocketManager {
     private fun buildIdentify(helloData: JsonObject, password: String): String {
         return buildJsonObject {
             put("op", 1)
-            put("d", buildJsonObject {
+            put(
+                "d",
+                buildJsonObject {
                 put("rpcVersion", 1)
                 if (helloData["authentication"] != null && password.isNotEmpty()) {
                     val auth = helloData["authentication"]!!.jsonObject
-                    put("authentication", computeAuth(
+                    put(
+                        "authentication",
+                        computeAuth(
                         password,
                         auth["salt"]!!.jsonPrimitive.content,
                         auth["challenge"]!!.jsonPrimitive.content,
-                    ))
+                    ),
+                    )
                 }
-            })
+            },
+            )
         }.toString()
     }
 

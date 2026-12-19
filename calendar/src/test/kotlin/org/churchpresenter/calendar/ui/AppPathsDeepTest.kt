@@ -90,7 +90,10 @@ class AppPathsDeepTest {
         var rows: List<ScheduleItem>? = null
         var timing: Map<String, RowTiming>? = null
         val host = CalendarHost(
-            loadIntoSchedule = { items, rowTiming, _, _, _ -> rows = items; timing = rowTiming },
+            loadIntoSchedule = { items, rowTiming, _, _, _ ->
+                rows = items
+            timing = rowTiming
+            },
             currentSchedule = { emptyList() },
         )
         val plan = service(
@@ -137,7 +140,10 @@ class AppPathsDeepTest {
     @Test
     fun `an export nobody chose a file for writes nothing`() {
         var asked = false
-        val host = CalendarHost(chooseExportFile = { _, _ -> asked = true; null })
+        val host = CalendarHost(chooseExportFile = { _, _ ->
+            asked = true
+        null
+        })
 
         withCalendar(documentWith(service()), host = host) {
             awaitText("Amazing Grace")

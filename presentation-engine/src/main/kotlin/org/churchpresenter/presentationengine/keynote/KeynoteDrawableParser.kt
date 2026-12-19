@@ -178,8 +178,14 @@ internal object KeynoteDrawableParser {
                     ((p.float(F.POINT_Y)?.toDouble() ?: 0.0) / naturalH)
             }
             when (type) {
-                PATH_MOVE_TO -> points.getOrNull(0)?.let { result.moveTo(it.first, it.second); hasContent = true }
-                PATH_LINE_TO -> points.getOrNull(0)?.let { result.lineTo(it.first, it.second); hasContent = true }
+                PATH_MOVE_TO -> points.getOrNull(0)?.let {
+                    result.moveTo(it.first, it.second)
+                hasContent = true
+                }
+                PATH_LINE_TO -> points.getOrNull(0)?.let {
+                    result.lineTo(it.first, it.second)
+                hasContent = true
+                }
                 PATH_QUAD_TO -> if (points.size >= QUAD_POINTS) {
                     result.quadTo(points[0].first, points[0].second, points[1].first, points[1].second)
                     hasContent = true

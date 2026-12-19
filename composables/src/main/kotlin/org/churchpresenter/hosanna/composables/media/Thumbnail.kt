@@ -110,7 +110,10 @@ fun Thumbnail(
                 .onPreviewKeyEvent { event ->
                     val shiftEnter = event.key == Key.Enter && event.isShiftPressed &&
                         event.type == KeyEventType.KeyDown
-                    shiftEnter && currentGoLive?.let { it(); true } == true
+                    shiftEnter && currentGoLive?.let {
+                        it()
+                    true
+                    } == true
                 }
                 .semantics {
                     this.selected = selected

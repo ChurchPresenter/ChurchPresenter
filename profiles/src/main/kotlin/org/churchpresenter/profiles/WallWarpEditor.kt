@@ -62,7 +62,10 @@ internal fun WallWarpEditor(c: TileCorrection, edit: ((TileCorrection) -> TileCo
             WallPad(
                 points = points,
                 description = stringResource(padDescription(mode)),
-                onMove = { i, to -> picked = i; edit { movePoint(it, mode, i, to) } },
+                onMove = { i, to ->
+                    picked = i
+                edit { movePoint(it, mode, i, to) }
+                },
                 grid = if (mode == WarpMode.MESH) c.mesh.orFresh().columns else null,
                 polygon = mode == WarpMode.MASK,
                 onAdd = if (mode == WarpMode.MASK) { p -> edit { it.copy(mask = it.mask.withPoint(p)) } } else null,

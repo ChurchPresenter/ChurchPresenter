@@ -94,7 +94,10 @@ fun PresenterScreen(
                 // uses, so a background looks the same here as it does under a verse.
                 if (isBlurred) {
                     Modifier
-                    .graphicsLayer { scaleX = BACKGROUND_BLUR_OVERSCAN; scaleY = BACKGROUND_BLUR_OVERSCAN }
+                    .graphicsLayer {
+                        scaleX = BACKGROUND_BLUR_OVERSCAN
+                    scaleY = BACKGROUND_BLUR_OVERSCAN
+                    }
                     .blur(backgroundBlurRadius(bgBlur, outputWidth))
                 } else {
                     Modifier

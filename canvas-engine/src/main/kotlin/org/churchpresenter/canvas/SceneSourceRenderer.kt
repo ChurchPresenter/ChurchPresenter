@@ -121,7 +121,8 @@ private fun ColorSourceContent(source: SceneSource.ColorSource, modifier: Modifi
         val color2 = parseHexColor(source.gradientColor2).copy(alpha = source.gradientColor2Opacity)
         val angleRad = Math.toRadians(source.gradientAngle.toDouble())
         val pos = source.gradientPosition.coerceIn(0.001f, 0.999f)
-        Box(modifier = modifier.fillMaxSize().drawBehind {
+        Box(
+            modifier = modifier.fillMaxSize().drawBehind {
             val cx = 0.5f * size.width
             val cy = 0.5f * size.height
             val dx = 0.5f * cos(angleRad).toFloat() * size.width
@@ -133,7 +134,8 @@ private fun ColorSourceContent(source: SceneSource.ColorSource, modifier: Modifi
                 end = Offset(cx + dx + shift * dx, cy + dy + shift * dy),
             )
             drawRect(brush = brush, size = size)
-        })
+        },
+        )
     } else {
         Box(modifier = modifier.fillMaxSize().background(color1))
     }
@@ -479,17 +481,21 @@ private fun QRCodeSourceContent(source: SceneSource.QRCodeSource, modifier: Modi
             val matrix = QRCodeWriter().encode(qrContent, BarcodeFormat.QR_CODE, 256, 256, hints)
             val w = matrix.width
             val h = matrix.height
-            val fgArgb = (((fgColor.alpha * 255).toInt() shl 24) or
+            val fgArgb = (
+                ((fgColor.alpha * 255).toInt() shl 24) or
                     ((fgColor.red * 255).toInt() shl 16) or
                     ((fgColor.green * 255).toInt() shl 8) or
-                    (fgColor.blue * 255).toInt())
+                    (fgColor.blue * 255).toInt()
+            )
             val bgArgb = if (source.transparentBackground) {
                 0x00000000
             } else {
-                (((bgColor.alpha * 255).toInt() shl 24) or
+                (
+                    ((bgColor.alpha * 255).toInt() shl 24) or
                     ((bgColor.red * 255).toInt() shl 16) or
                     ((bgColor.green * 255).toInt() shl 8) or
-                    (bgColor.blue * 255).toInt())
+                    (bgColor.blue * 255).toInt()
+                )
             }
             val img = BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB)
             for (y in 0 until h) {

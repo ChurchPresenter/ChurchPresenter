@@ -79,7 +79,10 @@ class BackgroundTargetsTest {
             MaterialTheme {
                 SetBackgroundConfirmDialog(
                     pending = pending,
-                    onConfirm = { confirmed += it; pending = null },
+                    onConfirm = {
+                        confirmed += it
+                    pending = null
+                    },
                     onDismiss = { pending = null },
                 )
             }

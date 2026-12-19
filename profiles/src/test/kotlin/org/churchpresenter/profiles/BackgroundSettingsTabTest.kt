@@ -229,7 +229,10 @@ class BackgroundSettingsTabTest {
         val dim = dragSlider(SliderCaption.DIM, 0.5f)
         setSurfaceType(Surface.DEFAULT_LOWER_THIRD, TypeLabel.TRANSPARENT)
 
-        val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+        val json = Json {
+            ignoreUnknownKeys = true
+        encodeDefaults = true
+        }
         val restored = json.decodeFromString<AppSettings>(json.encodeToString(settings()))
         assertEquals("#654321", restored.backgroundSettings.defaultBackgroundColor)
         assertEquals(dim, restored.backgroundSettings.defaultBackgroundDim)
@@ -241,7 +244,10 @@ class BackgroundSettingsTabTest {
 
     @Test
     fun `the quick-tray override is not written to settings json`() = backgroundTab { settings ->
-        val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+        val json = Json {
+            ignoreUnknownKeys = true
+        encodeDefaults = true
+        }
         val encoded = json.encodeToString(settings())
         assertEquals(
             false,

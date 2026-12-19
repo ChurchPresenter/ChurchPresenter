@@ -54,9 +54,15 @@ class KeynoteDeckParserTest {
      * field 3 = KN.SlideTreeArchive whose field 2 is a repeated reference to slide nodes.
      */
     private fun show(width: Float, height: Float, nodeIds: List<Long>): ByteArray {
-        val size = Fixtures.ProtoWriter().apply { floatField(1, width); floatField(2, height) }.toByteArray()
+        val size = Fixtures.ProtoWriter().apply {
+            floatField(1, width)
+        floatField(2, height)
+        }.toByteArray()
         val tree = Fixtures.ProtoWriter().apply { nodeIds.forEach { bytesField(2, reference(it)) } }.toByteArray()
-        return Fixtures.ProtoWriter().apply { bytesField(3, tree); bytesField(4, size) }.toByteArray()
+        return Fixtures.ProtoWriter().apply {
+            bytesField(3, tree)
+        bytesField(4, size)
+        }.toByteArray()
     }
 
     /** KN.SlideNodeArchive: field 1 = children, field 2 = slide, field 4 = isSkipped. */
@@ -79,9 +85,18 @@ class KeynoteDeckParserTest {
 
     /** TSD.GeometryArchive: field 1 = TSP.Point, field 2 = TSP.Size. */
     private fun geometry(x: Float, y: Float, w: Float, h: Float): ByteArray {
-        val point = Fixtures.ProtoWriter().apply { floatField(1, x); floatField(2, y) }.toByteArray()
-        val size = Fixtures.ProtoWriter().apply { floatField(1, w); floatField(2, h) }.toByteArray()
-        return Fixtures.ProtoWriter().apply { bytesField(1, point); bytesField(2, size) }.toByteArray()
+        val point = Fixtures.ProtoWriter().apply {
+            floatField(1, x)
+        floatField(2, y)
+        }.toByteArray()
+        val size = Fixtures.ProtoWriter().apply {
+            floatField(1, w)
+        floatField(2, h)
+        }.toByteArray()
+        return Fixtures.ProtoWriter().apply {
+            bytesField(1, point)
+        bytesField(2, size)
+        }.toByteArray()
     }
 
     /**
@@ -415,7 +430,10 @@ class KeynoteDeckParserTest {
         assertNull(KeynoteDeckParser.parse(deck(Triple(1L, 1, document(2L)), *slideObjects)))
         val widthOnly = Fixtures.ProtoWriter().apply { floatField(1, 1920f) }.toByteArray()
         val heightOnly = Fixtures.ProtoWriter().apply { floatField(2, 1080f) }.toByteArray()
-        val zeroHeight = Fixtures.ProtoWriter().apply { floatField(1, 1920f); floatField(2, 0f) }.toByteArray()
+        val zeroHeight = Fixtures.ProtoWriter().apply {
+            floatField(1, 1920f)
+        floatField(2, 0f)
+        }.toByteArray()
         for (size in listOf(widthOnly, heightOnly, zeroHeight)) {
             val file = deck(Triple(1L, 1, document(2L)), Triple(2L, 2, sizedShow(size)), *slideObjects)
             assertNull(KeynoteDeckParser.parse(file))
@@ -424,7 +442,10 @@ class KeynoteDeckParserTest {
 
     @Test
     fun `a show with no slide tree yields nothing`() {
-        val size = Fixtures.ProtoWriter().apply { floatField(1, 1920f); floatField(2, 1080f) }.toByteArray()
+        val size = Fixtures.ProtoWriter().apply {
+            floatField(1, 1920f)
+        floatField(2, 1080f)
+        }.toByteArray()
         val noTree = Fixtures.ProtoWriter().apply { bytesField(4, size) }.toByteArray()
         assertNull(KeynoteDeckParser.parse(deck(Triple(1L, 1, document(2L)), Triple(2L, 2, noTree))))
     }
@@ -449,7 +470,11 @@ class KeynoteDeckParserTest {
     @Test
     fun `master content draws below the slide's own and master placeholders are skipped`() {
         val red = Fixtures.ProtoWriter().apply {
-            varintField(1, 1); floatField(3, 1f); floatField(4, 0f); floatField(5, 0f); floatField(6, 1f)
+            varintField(1, 1)
+            floatField(3, 1f)
+            floatField(4, 0f)
+            floatField(5, 0f)
+            floatField(6, 1f)
         }.toByteArray()
         val styleWithFill = Fixtures.ProtoWriter().apply {
             val fill = Fixtures.ProtoWriter().apply { bytesField(1, red) }.toByteArray()
@@ -458,7 +483,9 @@ class KeynoteDeckParserTest {
         val styleWithoutProps = Fixtures.ProtoWriter().apply { varintField(9, 1) }.toByteArray()
         val master = Fixtures.ProtoWriter().apply {
             bytesField(1, reference(280L))
-            bytesField(7, reference(260L)); bytesField(7, reference(265L)); bytesField(7, reference(270L))
+            bytesField(7, reference(260L))
+            bytesField(7, reference(265L))
+            bytesField(7, reference(270L))
         }.toByteArray()
         fun slideOn(styleId: Long) = Fixtures.ProtoWriter().apply {
             bytesField(1, reference(styleId))

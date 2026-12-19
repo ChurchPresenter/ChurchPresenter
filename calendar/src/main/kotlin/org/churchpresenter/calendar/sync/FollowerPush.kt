@@ -20,7 +20,11 @@ data class FollowerShadow(val instanceId: String = "", val services: Map<String,
 
 /** `follower-sync.json` beside `calendar.json`: the joined computer's memory of the relay's copies. */
 class FollowerShadowStore(private val folder: File) {
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true; classDiscriminator = "type" }
+    private val json = Json {
+        ignoreUnknownKeys = true
+    encodeDefaults = true
+    classDiscriminator = "type"
+    }
     internal val file: File = File(folder, FOLLOWER_SYNC_FILE)
 
     /** The copies for [instanceId]; none when the file is missing, unreadable, or for another instance. */

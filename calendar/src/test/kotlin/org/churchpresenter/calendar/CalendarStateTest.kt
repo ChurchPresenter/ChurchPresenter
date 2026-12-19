@@ -436,7 +436,10 @@ class CalendarStateTest {
 
         state.checkService(
             state.document.serviceById(service.id)!!,
-            resolveBook = { name -> resolved += name; if (name == "Psalm") 19 else null },
+            resolveBook = { name ->
+                resolved += name
+            if (name == "Psalm") 19 else null
+            },
             io = Dispatchers.Unconfined,
         )
 

@@ -240,7 +240,10 @@ class LottieGenViewModel(
                     }.ifEmpty { "lower-third" }
                     var num = 1
                     var file: File
-                    do { file = File(targetDir, "$baseName - %02d.json".format(num)); num++ } while (file.exists())
+                    do {
+                        file = File(targetDir, "$baseName - %02d.json".format(num))
+                    num++
+                    } while (file.exists())
                     file.writeText(jsonString)
                     count++
                 } catch (_: Exception) {}
@@ -256,7 +259,8 @@ class LottieGenViewModel(
         val baseName = "Custom"
         val name = uniqueName(baseName, colorThemes.map { it.name }.toSet())
         val theme = ColorTheme(
-            name, ColorThemeColors(
+            name,
+                ColorThemeColors(
                 nameColor = config.nameColor, infoColor = config.infoColor,
                 accentColor = config.accentColor, bgColor = config.bgColor,
                 borderColor = config.borderColor,

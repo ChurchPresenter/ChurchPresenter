@@ -17,23 +17,37 @@ fun makeTrimPath(
     endKFs: JsonArray? = null,
 ): JsonObject = buildJsonObject {
     put("ty", JsonPrimitive("tm"))
-    put("s", buildJsonObject {
+    put(
+        "s",
+        buildJsonObject {
         if (startKFs != null) {
-            put("a", JsonPrimitive(1)); put("k", startKFs)
+            put("a", JsonPrimitive(1))
+            put("k", startKFs)
         } else {
-            put("a", JsonPrimitive(0)); put("k", JsonPrimitive(start))
+            put("a", JsonPrimitive(0))
+            put("k", JsonPrimitive(start))
         }
-    })
-    put("e", buildJsonObject {
+    },
+    )
+    put(
+        "e",
+        buildJsonObject {
         if (endKFs != null) {
-            put("a", JsonPrimitive(1)); put("k", endKFs)
+            put("a", JsonPrimitive(1))
+            put("k", endKFs)
         } else {
-            put("a", JsonPrimitive(0)); put("k", JsonPrimitive(end))
+            put("a", JsonPrimitive(0))
+            put("k", JsonPrimitive(end))
         }
-    })
-    put("o", buildJsonObject {
-        put("a", JsonPrimitive(0)); put("k", JsonPrimitive(0))
-    })
+    },
+    )
+    put(
+        "o",
+        buildJsonObject {
+        put("a", JsonPrimitive(0))
+        put("k", JsonPrimitive(0))
+    },
+    )
     put("m", JsonPrimitive(1))
 }
 
@@ -54,32 +68,67 @@ fun makeRepeater(
     endOpacity: Double = 100.0,
 ): JsonObject = buildJsonObject {
     put("ty", JsonPrimitive("rp"))
-    put("c", buildJsonObject {
-        put("a", JsonPrimitive(0)); put("k", JsonPrimitive(copies))
-    })
-    put("o", buildJsonObject {
-        put("a", JsonPrimitive(0)); put("k", JsonPrimitive(0))
-    })
+    put(
+        "c",
+        buildJsonObject {
+        put("a", JsonPrimitive(0))
+        put("k", JsonPrimitive(copies))
+    },
+    )
+    put(
+        "o",
+        buildJsonObject {
+        put("a", JsonPrimitive(0))
+        put("k", JsonPrimitive(0))
+    },
+    )
     put("m", JsonPrimitive(1))
-    put("tr", buildJsonObject {
+    put(
+        "tr",
+        buildJsonObject {
         put("ty", JsonPrimitive("tr"))
-        put("p", buildJsonObject {
-            put("a", JsonPrimitive(0)); put("k", jsonArrayOf(offsetPx))
-        })
-        put("a", buildJsonObject {
-            put("a", JsonPrimitive(0)); put("k", jsonArrayOf(0.0, 0.0))
-        })
-        put("s", buildJsonObject {
-            put("a", JsonPrimitive(0)); put("k", jsonArrayOf(scalePct, scalePct))
-        })
-        put("r", buildJsonObject {
-            put("a", JsonPrimitive(0)); put("k", JsonPrimitive(rotationDeg))
-        })
-        put("so", buildJsonObject {
-            put("a", JsonPrimitive(0)); put("k", JsonPrimitive(FULL_PERCENT))
-        })
-        put("eo", buildJsonObject {
-            put("a", JsonPrimitive(0)); put("k", JsonPrimitive(endOpacity))
-        })
-    })
+        put(
+            "p",
+            buildJsonObject {
+            put("a", JsonPrimitive(0))
+            put("k", jsonArrayOf(offsetPx))
+        },
+        )
+        put(
+            "a",
+            buildJsonObject {
+            put("a", JsonPrimitive(0))
+            put("k", jsonArrayOf(0.0, 0.0))
+        },
+        )
+        put(
+            "s",
+            buildJsonObject {
+            put("a", JsonPrimitive(0))
+            put("k", jsonArrayOf(scalePct, scalePct))
+        },
+        )
+        put(
+            "r",
+            buildJsonObject {
+            put("a", JsonPrimitive(0))
+            put("k", JsonPrimitive(rotationDeg))
+        },
+        )
+        put(
+            "so",
+            buildJsonObject {
+            put("a", JsonPrimitive(0))
+            put("k", JsonPrimitive(FULL_PERCENT))
+        },
+        )
+        put(
+            "eo",
+            buildJsonObject {
+            put("a", JsonPrimitive(0))
+            put("k", JsonPrimitive(endOpacity))
+        },
+        )
+    },
+    )
 }

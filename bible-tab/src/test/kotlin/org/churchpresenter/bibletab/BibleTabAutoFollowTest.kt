@@ -56,14 +56,16 @@ class BibleTabAutoFollowTest {
      * John 3:16, mat 1, or a word", so an assertion looking for "John 3:16" anywhere on screen
      * passes whether the detection row is drawn or not.
      */
-    private fun BibleViewModel.detect(verseStart: Int = 17, verseEnd: Int? = null) = onEngineScripture(EngineScripture(
+    private fun BibleViewModel.detect(verseStart: Int = 17, verseEnd: Int? = null) = onEngineScripture(
+        EngineScripture(
         bookId = 43,
         chapter = 3,
         verseStart = verseStart,
         verseEnd = verseEnd,
         verseText = "For God so loved the world.",
         matchType = "explicit",
-    ))
+    ),
+    )
 
     private fun engine(
         enabled: Boolean = true,

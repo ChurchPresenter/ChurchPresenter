@@ -264,11 +264,15 @@ class PlanningCenterImportContentTest {
 
     private fun withPlan(items: List<PlanningCenterClient.PlanItem>) {
         coEvery { PlanningCenterClient.listUpcomingPlans(any(), any(), any()) } returns
-            PlanningCenterClient.PlansOutcome.Success(listOf(PlanningCenterClient.Plan(
+            PlanningCenterClient.PlansOutcome.Success(
+                listOf(
+                    PlanningCenterClient.Plan(
                 "plan-1",
                 "Sunday Service",
                 "Jul 27",
-            )))
+            ),
+                ),
+            )
         coEvery { PlanningCenterClient.getPlanItems(any(), any(), any(), any()) } returns
             PlanningCenterClient.PlanItemsOutcome.Success(items)
         coEvery { PlanningCenterClient.getItemAttachments(any(), any(), any(), any(), any()) } returns
@@ -470,11 +474,15 @@ class PlanningCenterImportContentTest {
             coEvery { PlanningCenterClient.listUpcomingPlans(any(), "st-1", any()) } returns
                 PlanningCenterClient.PlansOutcome.Success(emptyList())
             coEvery { PlanningCenterClient.listUpcomingPlans(any(), "st-2", any()) } returns
-                PlanningCenterClient.PlansOutcome.Success(listOf(PlanningCenterClient.Plan(
+                PlanningCenterClient.PlansOutcome.Success(
+                    listOf(
+                        PlanningCenterClient.Plan(
                     "plan-9",
                     "Wednesday Service",
                     "Jul 30",
-                )))
+                ),
+                    ),
+                )
         },
     ) { vm, _, _, _ ->
         assertTextEventually("Sunday Morning")
@@ -568,11 +576,15 @@ class PlanningCenterImportContentTest {
     fun `importing a selected item with a supported attachment calls onAddPicture`() = dialog { vm, _, _, recorder ->
         val attachment = PlanningCenterClient.PlanAttachment(id = "att-1", filename = "slide.jpg")
         coEvery { PlanningCenterClient.listUpcomingPlans(any(), any(), any()) } returns
-            PlanningCenterClient.PlansOutcome.Success(listOf(PlanningCenterClient.Plan(
+            PlanningCenterClient.PlansOutcome.Success(
+                listOf(
+                    PlanningCenterClient.Plan(
                 "plan-1",
                 "Sunday Service",
                 "Jul 27",
-            )))
+            ),
+                ),
+            )
         coEvery { PlanningCenterClient.getPlanItems(any(), any(), any(), any()) } returns
             PlanningCenterClient.PlanItemsOutcome.Success(listOf(planItem("i1", "Sermon Notes", itemType = "item")))
         coEvery { PlanningCenterClient.getItemAttachments(any(), any(), any(), any(), any()) } returns
@@ -701,11 +713,15 @@ class PlanningCenterImportContentTest {
         dialog { vm, _, _, recorder ->
         val attachment = PlanningCenterClient.PlanAttachment(id = "att-1", filename = "slides.pptx")
         coEvery { PlanningCenterClient.listUpcomingPlans(any(), any(), any()) } returns
-            PlanningCenterClient.PlansOutcome.Success(listOf(PlanningCenterClient.Plan(
+            PlanningCenterClient.PlansOutcome.Success(
+                listOf(
+                    PlanningCenterClient.Plan(
                 "plan-1",
                 "Sunday Service",
                 "Jul 27",
-            )))
+            ),
+                ),
+            )
         coEvery { PlanningCenterClient.getPlanItems(any(), any(), any(), any()) } returns
             PlanningCenterClient.PlanItemsOutcome.Success(listOf(planItem("i1", "Sermon Slides", itemType = "item")))
         coEvery { PlanningCenterClient.getItemAttachments(any(), any(), any(), any(), any()) } returns
@@ -733,11 +749,15 @@ class PlanningCenterImportContentTest {
         dialog { vm, _, _, recorder ->
         val attachment = PlanningCenterClient.PlanAttachment(id = "att-1", filename = "clip.mp4")
         coEvery { PlanningCenterClient.listUpcomingPlans(any(), any(), any()) } returns
-            PlanningCenterClient.PlansOutcome.Success(listOf(PlanningCenterClient.Plan(
+            PlanningCenterClient.PlansOutcome.Success(
+                listOf(
+                    PlanningCenterClient.Plan(
                 "plan-1",
                 "Sunday Service",
                 "Jul 27",
-            )))
+            ),
+                ),
+            )
         coEvery { PlanningCenterClient.getPlanItems(any(), any(), any(), any()) } returns
             PlanningCenterClient.PlanItemsOutcome.Success(listOf(planItem("i1", "Intro Clip", itemType = "item")))
         coEvery { PlanningCenterClient.getItemAttachments(any(), any(), any(), any(), any()) } returns
@@ -769,11 +789,13 @@ class PlanningCenterImportContentTest {
         withPlan(listOf(planItem("i1", "Sermon Notes", itemType = "item")))
         coEvery { PlanningCenterClient.getItemAttachments(any(), any(), any(), any(), any()) } returns
             PlanningCenterClient.AttachmentsOutcome.Success(
-                listOf(PlanningCenterClient.PlanAttachment(
+                listOf(
+                    PlanningCenterClient.PlanAttachment(
                     id = "att-1",
                     filename = "photo.jpg",
                     thumbnailUrl = "https://example.test/thumb.jpg",
-                )),
+                ),
+                ),
             )
 
         vm.selectServiceType("st-1")
@@ -793,11 +815,13 @@ class PlanningCenterImportContentTest {
         withPlan(listOf(planItem("i1", "Sermon Notes", itemType = "item")))
         coEvery { PlanningCenterClient.getItemAttachments(any(), any(), any(), any(), any()) } returns
             PlanningCenterClient.AttachmentsOutcome.Success(
-                listOf(PlanningCenterClient.PlanAttachment(
+                listOf(
+                    PlanningCenterClient.PlanAttachment(
                     id = "att-1",
                     filename = "photo.jpg",
                     thumbnailUrl = "https://example.test/thumb.jpg",
-                )),
+                ),
+                ),
             )
 
         vm.selectServiceType("st-1")
@@ -816,19 +840,23 @@ class PlanningCenterImportContentTest {
     fun `clicking Add Song with a linked arrangement fetches it before requesting the add-song dialog`() =
         dialog { vm, _, _, recorder ->
         coEvery { PlanningCenterClient.getArrangementDetail(any(), any(), any(), any()) } returns
-            PlanningCenterClient.ArrangementOutcome.Success(PlanningCenterClient.ArrangementDetail(
+            PlanningCenterClient.ArrangementOutcome.Success(
+                PlanningCenterClient.ArrangementDetail(
                 chordChart = "G C D",
                 lyrics = "la la la",
-            ))
+            ),
+            )
         withPlan(
-            listOf(planItem(
+            listOf(
+                planItem(
                 "s1",
                 "Amazing Grace",
                 itemType = "song",
                 songTitle = "Amazing Grace",
                 songId = "song-1",
                 arrangementId = "arr-1",
-            )),
+            ),
+            ),
         )
         vm.selectServiceType("st-1")
         awaitVm { vm.planItems.isNotEmpty() }
@@ -867,11 +895,15 @@ class PlanningCenterImportContentTest {
         dialog { vm, dismissed, _, recorder ->
         val attachment = PlanningCenterClient.PlanAttachment(id = "att-1", filename = "slide.jpg")
         coEvery { PlanningCenterClient.listUpcomingPlans(any(), any(), any()) } returns
-            PlanningCenterClient.PlansOutcome.Success(listOf(PlanningCenterClient.Plan(
+            PlanningCenterClient.PlansOutcome.Success(
+                listOf(
+                    PlanningCenterClient.Plan(
                 "plan-1",
                 "Sunday Service",
                 "Jul 27",
-            )))
+            ),
+                ),
+            )
         coEvery { PlanningCenterClient.getPlanItems(any(), any(), any(), any()) } returns
             PlanningCenterClient.PlanItemsOutcome.Success(listOf(planItem("i1", "Sermon Notes", itemType = "item")))
         coEvery { PlanningCenterClient.getItemAttachments(any(), any(), any(), any(), any()) } returns

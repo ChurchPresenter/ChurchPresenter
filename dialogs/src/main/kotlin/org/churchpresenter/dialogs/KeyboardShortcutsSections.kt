@@ -236,7 +236,10 @@ internal fun ShortcutsToolbar(filter: ShortcutFilter, conflictCount: Int, pressF
         } else {
             SearchField(
                 query = filter.query,
-                onQueryChange = { filter.query = it; filter.conflictsOnly = false },
+                onQueryChange = {
+                    filter.query = it
+                filter.conflictsOnly = false
+                },
                 placeholder = stringResource(Res.string.shortcut_search_placeholder),
                 clearContentDescription = stringResource(Res.string.search_clear),
                 modifier = Modifier.weight(1f),

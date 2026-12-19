@@ -130,14 +130,20 @@ private fun ChapterButton(state: BibleEditorState, open: Boolean, onClick: () ->
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp),
     ) {
-        Text(stringResource(Res.string.bible_editor_chapter), fontSize = AppTheme.typography.label.fontSize,
+        Text(
+            stringResource(Res.string.bible_editor_chapter), fontSize = AppTheme.typography.label.fontSize,
             fontWeight = FontWeight.SemiBold,
-            color = colors.dim,)
-        Text(state.chapter.toString(), fontSize = AppTheme.typography.label.fontSize, fontWeight = FontWeight.Bold,
-            color = colors.ink,)
-        Text(stringResource(Res.string.bible_editor_chapter_of, state.chapterCount),
+            color = colors.dim,
+        )
+        Text(
+            state.chapter.toString(), fontSize = AppTheme.typography.label.fontSize, fontWeight = FontWeight.Bold,
+            color = colors.ink,
+        )
+        Text(
+            stringResource(Res.string.bible_editor_chapter_of, state.chapterCount),
             fontSize = AppTheme.typography.caption.fontSize,
-            color = colors.faint,)
+            color = colors.faint,
+        )
         if (state.bookHasMissing) Box(Modifier.semantics { contentDescription = flag }) { Dot(colors.warn) }
         Icon(painterResource(IconRes.drawable.ic_arrow_down), null, Modifier.size(10.dp), tint = colors.faint)
     }
@@ -153,15 +159,19 @@ private fun ChapterPicker(state: BibleEditorState, onDone: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(state.bookName, fontSize = AppTheme.typography.label.fontSize, fontWeight = FontWeight.Bold,
-                color = colors.ink, maxLines = 1,)
+            Text(
+                state.bookName, fontSize = AppTheme.typography.label.fontSize, fontWeight = FontWeight.Bold,
+                color = colors.ink, maxLines = 1,
+            )
             Text(
                 "· " + stringResource(Res.string.bible_editor_chapter_count, state.chapterCount), Modifier.weight(1f),
                 fontSize = AppTheme.typography.label.fontSize, color = colors.faint, maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
             )
-            Text(stringResource(Res.string.bible_editor_go_to), fontSize = AppTheme.typography.caption.fontSize,
-                color = colors.dim,)
+            Text(
+                stringResource(Res.string.bible_editor_go_to), fontSize = AppTheme.typography.caption.fontSize,
+                color = colors.dim,
+            )
             GoToField(state, onDone)
         }
         if (state.bookHasMissing) Legend()
@@ -334,10 +344,25 @@ private fun GoToField(state: BibleEditorState, onDone: () -> Unit) {
             .onPreviewKeyEvent { event ->
                 if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                 when (event.key) {
-                    Key.Enter, Key.NumPadEnter -> { commit(); true }
-                    Key.Escape -> { draft = null; onDone(); true }
-                    Key.DirectionUp -> { draft = null; state.goToChapter(state.chapter + 1); true }
-                    Key.DirectionDown -> { draft = null; state.goToChapter(state.chapter - 1); true }
+                    Key.Enter, Key.NumPadEnter -> {
+                        commit()
+                    true
+                    }
+                    Key.Escape -> {
+                        draft = null
+                    onDone()
+                    true
+                    }
+                    Key.DirectionUp -> {
+                        draft = null
+                    state.goToChapter(state.chapter + 1)
+                    true
+                    }
+                    Key.DirectionDown -> {
+                        draft = null
+                    state.goToChapter(state.chapter - 1)
+                    true
+                    }
                     else -> false
                 }
             },

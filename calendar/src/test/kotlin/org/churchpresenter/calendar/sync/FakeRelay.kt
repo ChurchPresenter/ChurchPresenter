@@ -11,7 +11,11 @@ class FakeRelay(
     private val instanceId: String = "inst",
     private val clientKey: String = "",
 ) : RelayTransport {
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true; classDiscriminator = "type" }
+    private val json = Json {
+        ignoreUnknownKeys = true
+    encodeDefaults = true
+    classDiscriminator = "type"
+    }
 
     var desktopToken: String? = null
     var rev = 0L
@@ -108,7 +112,10 @@ class FakeRelay(
                     rev += 1
                     records[r.id] = r.copy(updatedAt = "2026-09-30T00:00:00Z", updatedBy = "desktop", rev = rev)
                 }
-                state.tombstones.forEach { t -> rev += 1; tombstones[t.id] = t }
+                state.tombstones.forEach { t ->
+                    rev += 1
+                tombstones[t.id] = t
+                }
                 rev += 1
                 presetsBox = state.presetsBox
                 lastDesktopInstall = headers["X-Install"].orEmpty()

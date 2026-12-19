@@ -146,7 +146,10 @@ class CalendarComputerDialogsTest {
             MaterialTheme {
                 JoinCalendarContent(
                     replacesOwn = false,
-                    onJoin = { joined += it; true },
+                    onJoin = {
+                        joined += it
+                    true
+                    },
                     onDismiss = { dismissed = true },
                 )
             }

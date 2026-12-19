@@ -41,10 +41,12 @@ class ProjectionPathPickersTest {
         val folder = Files.createTempDirectory("omt-library").toFile()
         val asked = mutableListOf<String>()
         try {
-            projectionTab(chooser = PathChooser { _, title, directory ->
+            projectionTab(
+                chooser = PathChooser { _, title, directory ->
                 asked += title
                 folder.toPath().takeIf { directory && title == "OMT library folder" }
-            }) { read ->
+            },
+            ) { read ->
                 onAllNodesWithText("Choose Folder").fetchSemanticsNodes().indices.forEach { i ->
                     onAllNodesWithText("Choose Folder")[i].performScrollTo().performClick()
                 }
@@ -61,10 +63,13 @@ class ProjectionPathPickersTest {
     @Test
     fun `a dismissed VLC chooser leaves the VLC path as it was`() {
         val asked = mutableListOf<Boolean>()
-        projectionTab(vlcInstalled = false, chooser = PathChooser { _, _, directory ->
+        projectionTab(
+            vlcInstalled = false,
+            chooser = PathChooser { _, _, directory ->
             asked += directory
             null
-        }) { read ->
+        },
+        ) { read ->
             onNodeWithText("Browse").performScrollTo().performClick()
             waitUntil { asked.isNotEmpty() }
             waitForIdle()

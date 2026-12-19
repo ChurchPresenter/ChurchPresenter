@@ -134,7 +134,9 @@ fun DropdownSelector(
                             expanded = false
                         },
                         trailingIcon = itemTrailingContent?.let { content ->
-                            { Row { content(key, index) } }
+                            {
+                                Row { content(key, index) }
+                            }
                         },
                     )
                 }

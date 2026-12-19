@@ -58,8 +58,14 @@ class QAQRCodeCardSizeTest {
     fun `the card scales with the output, keeping its proportions`() {
         var small = DpRect(0.dp, 0.dp, 0.dp, 0.dp)
         var large = small
-        runComposeUiTest { card(480.dp, 270.dp); small = code() }
-        runComposeUiTest { card(960.dp, 540.dp); large = code() }
+        runComposeUiTest {
+            card(480.dp, 270.dp)
+        small = code()
+        }
+        runComposeUiTest {
+            card(960.dp, 540.dp)
+        large = code()
+        }
 
         assertTrue(
             abs(large.width.value - 2 * small.width.value) <= 2f,

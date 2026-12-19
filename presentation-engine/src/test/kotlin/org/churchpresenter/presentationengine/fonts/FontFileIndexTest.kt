@@ -20,10 +20,16 @@ class FontFileIndexTest {
     lateinit var dir: File
 
     private fun font(name: String, under: File = dir): File =
-        File(under, name).apply { parentFile.mkdirs(); writeBytes(byteArrayOf(0)) }
+        File(under, name).apply {
+            parentFile.mkdirs()
+        writeBytes(byteArrayOf(0))
+        }
 
     private fun index(scans: AtomicInteger = AtomicInteger(), dirs: List<File> = listOf(dir)) =
-        FontFileIndex({ scans.incrementAndGet(); dirs }, maxDepth = 2) { it.nameWithoutExtension.lowercase() }
+        FontFileIndex({
+            scans.incrementAndGet()
+        dirs
+        }, maxDepth = 2) { it.nameWithoutExtension.lowercase() }
 
     /**
      * The startup scan adds files one at a time, so a lookup can arrive while the index holds some
@@ -76,7 +82,12 @@ class FontFileIndexTest {
         val start = CountDownLatch(1)
         val pool = Executors.newFixedThreadPool(LOOKUPS)
         try {
-            val answers = (1..LOOKUPS).map { pool.submit<File?> { start.await(); index.find("arial") } }
+            val answers = (1..LOOKUPS).map {
+                pool.submit<File?> {
+                start.await()
+            index.find("arial")
+            }
+            }
             start.countDown()
 
             answers.forEach { assertEquals(arial, it.get(TIMEOUT_SECONDS, TimeUnit.SECONDS)) }

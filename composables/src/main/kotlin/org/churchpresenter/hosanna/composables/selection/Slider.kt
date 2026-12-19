@@ -219,7 +219,10 @@ private fun SliderTrack(
             .then(
                 if (centered && enabled) {
                     Modifier.pointerInput(range) {
-                        detectTapGestures(onDoubleTap = { change(sliderOrigin(range)); finished() })
+                        detectTapGestures(onDoubleTap = {
+                            change(sliderOrigin(range))
+                        finished()
+                        })
                     }
                 } else {
                     Modifier

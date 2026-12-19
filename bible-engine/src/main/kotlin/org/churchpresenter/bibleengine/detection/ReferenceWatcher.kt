@@ -389,15 +389,25 @@ object ReferenceWatcher {
         var j = i - 1
         var back = 0
         // optional «к»/«ко» connector directly before the book ("послание к иоанну")
-        if (j >= 0 && tokens[j] in EPISTLE_CONNECTORS) { j--; back++ }
+        if (j >= 0 && tokens[j] in EPISTLE_CONNECTORS) {
+            j--
+        back++
+        }
         // optional marker/filler word («послание»/«письмо»/«книга»)
         var marker = false
-        if (j >= 0 && isEpistleMarker(tokens[j])) { marker = true; j--; back++ }
+        if (j >= 0 && isEpistleMarker(tokens[j])) {
+            marker = true
+        j--
+        back++
+        }
         // optional ordinal (digit or word) selecting which numbered variant
         var ord: Int? = null
         if (j >= 0) {
             val n = NumberWords.parseToken(tokens[j])
-            if (n != null && n in 1..spec.count) { ord = n; back++ }
+            if (n != null && n in 1..spec.count) {
+                ord = n
+            back++
+            }
         }
         // Require an explicit ordinal, unless the family conventionally defaults a bare marker to
         // the 1st (John/Peter only).
@@ -744,7 +754,10 @@ object ReferenceWatcher {
                         keywordSeen = true
                     }
                     is Atom.VerseKw -> onVerseKw()
-                    is Atom.Colon -> { assignChapterFromRecent(); colonSeen = true }
+                    is Atom.Colon -> {
+                        assignChapterFromRecent()
+                    colonSeen = true
+                    }
                     is Atom.Range -> rangeArmed = true
                     is Atom.From -> if (fromMark == null) fromMark = recent.size
                     is Atom.ListSep -> Unit // keep recent; lists don't form ranges
@@ -801,13 +814,22 @@ object ReferenceWatcher {
 
         private fun onNum(value: Int) {
             when {
-                pendingChapKw -> { chapter = value; pendingChapKw = false; rangeArmed = false }
+                pendingChapKw -> {
+                    chapter = value
+                pendingChapKw = false
+                rangeArmed = false
+                }
                 pendingVerseKw && verseStart == null -> {
                     loneBeforeVerseKw?.let { chapter = it }
                     loneBeforeVerseKw = null
-                    verseStart = value; pendingVerseKw = false; rangeArmed = false
+                    verseStart = value
+                    pendingVerseKw = false
+                    rangeArmed = false
                 }
-                else -> { recent.add(value to rangeArmed); rangeArmed = false }
+                else -> {
+                    recent.add(value to rangeArmed)
+                rangeArmed = false
+                }
             }
         }
 
@@ -864,10 +886,15 @@ object ReferenceWatcher {
             }
             val book = curBook
             if (book != null) emitNamedBook(book) else emitFromSticky()
-            chapter = null; verseStart = null; verseEnd = null
-            keywordSeen = false; colonSeen = false; rangeArmed = false
+            chapter = null
+            verseStart = null
+            verseEnd = null
+            keywordSeen = false
+            colonSeen = false
+            rangeArmed = false
             fromMark = null
-            pendingChapKw = false; pendingVerseKw = false
+            pendingChapKw = false
+            pendingVerseKw = false
         }
 
         private fun emitNamedBook(book: Int) {

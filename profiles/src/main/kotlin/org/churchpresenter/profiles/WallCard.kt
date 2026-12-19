@@ -148,7 +148,10 @@ private fun WallArrangements(merge: OutputMerge, onChange: (OutputMerge) -> Unit
                 )
                 StandardButton(
                     text = stringResource(Res.string.wall_arrangement_save),
-                    onClick = { onChange(merge.savedAs(name)); name = "" },
+                    onClick = {
+                        onChange(merge.savedAs(name))
+                    name = ""
+                    },
                     hierarchy = ButtonHierarchy.Secondary,
                     intent = ButtonIntent.Neutral,
                     enabled = name.isNotBlank(),

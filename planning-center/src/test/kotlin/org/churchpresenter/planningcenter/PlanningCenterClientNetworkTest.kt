@@ -86,13 +86,15 @@ class PlanningCenterClientNetworkTest {
     fun `an authorization code is exchanged for a token set`() {
         respondWith("""{"access_token":"tok-abc","refresh_token":"ref-abc","expires_in":7200}""")
 
-        val outcome = runBlocking { PlanningCenterClient.exchangeCodeForToken(
+        val outcome = runBlocking {
+            PlanningCenterClient.exchangeCodeForToken(
             "cid",
             "csecret",
             "the-code",
             VERIFIER,
             http = http,
-        ) }
+        )
+        }
 
         val tokens = assertIs<PlanningCenterClient.TokenOutcome.Success>(outcome, "got $outcome").tokens
         assertEquals("tok-abc", tokens.accessToken)
@@ -776,13 +778,15 @@ class PlanningCenterClientNetworkTest {
         respondWith("""{"meta":{"total_count":0}}""")
         assertTrue(
             assertIs<PlanningCenterClient.AttachmentsOutcome.Success>(
-                runBlocking { PlanningCenterClient.getItemAttachments(
+                runBlocking {
+                    PlanningCenterClient.getItemAttachments(
                     "tok",
                     "svc-1",
                     "plan-1",
                     "item-1",
                     http = http,
-                ) },
+                )
+                },
             ).attachments.isEmpty(),
         )
     }
@@ -867,13 +871,15 @@ class PlanningCenterClientNetworkTest {
 
         assertTrue(
             assertIs<PlanningCenterClient.AttachmentsOutcome.Success>(
-                runBlocking { PlanningCenterClient.getItemAttachments(
+                runBlocking {
+                    PlanningCenterClient.getItemAttachments(
                     "tok",
                     "svc-1",
                     "plan-1",
                     "item-1",
                     http = http,
-                ) },
+                )
+                },
             ).attachments.isEmpty(),
         )
     }

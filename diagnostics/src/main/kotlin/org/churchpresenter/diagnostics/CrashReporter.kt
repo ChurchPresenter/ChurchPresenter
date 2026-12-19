@@ -293,7 +293,10 @@ object CrashReporter {
         if (disable) videoBackgroundsDisabled = true
 
         // Create lock file for this run
-        try { runningFile.parentFile?.mkdirs(); runningFile.createNewFile() } catch (_: Exception) {}
+        try {
+            runningFile.parentFile?.mkdirs()
+        runningFile.createNewFile()
+        } catch (_: Exception) {}
 
         // Delete lock file on clean exit
         addShutdownHook { try { runningFile.delete() } catch (_: Exception) {} }
@@ -590,11 +593,13 @@ object CrashReporter {
     fun breadcrumb(message: String, category: String = "app", level: SentryLevel = SentryLevel.INFO) {
         try {
             if (!Sentry.isEnabled()) return
-            Sentry.addBreadcrumb(Breadcrumb().apply {
+            Sentry.addBreadcrumb(
+                Breadcrumb().apply {
                 this.message = message
                 this.category = category
                 this.level = level
-            })
+            },
+            )
         } catch (_: Exception) {}
     }
 
@@ -657,11 +662,13 @@ object CrashReporter {
                 message = Message().apply { message = "User feedback" }
             }
             val eventId = Sentry.captureEvent(event)
-            Sentry.feedback().capture(Feedback(comment).apply {
+            Sentry.feedback().capture(
+                Feedback(comment).apply {
                 setAssociatedEventId(eventId)
                 if (name.isNotBlank()) this.name = name
                 if (email.isNotBlank()) contactEmail = email
-            })
+            },
+            )
             Sentry.flush(FLUSH_TIMEOUT_MS)
         } catch (_: Exception) {}
     }

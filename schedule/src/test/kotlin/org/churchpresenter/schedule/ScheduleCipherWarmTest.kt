@@ -60,7 +60,13 @@ class ScheduleCipherWarmTest {
         val warmed = CountDownLatch(1)
         val calls = AtomicInteger()
 
-        vm(after = { parked.countDown(); open.await() }, warm = { calls.incrementAndGet(); warmed.countDown() })
+        vm(after = {
+            parked.countDown()
+        open.await()
+        }, warm = {
+            calls.incrementAndGet()
+        warmed.countDown()
+        })
 
         assertTrue(parked.await(WAIT_S, TimeUnit.SECONDS), "the warm-up reached its gate")
         // It is parked at the gate, and the derivation comes after the gate in the same coroutine.

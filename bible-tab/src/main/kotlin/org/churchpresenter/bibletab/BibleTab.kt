@@ -48,15 +48,19 @@ internal fun withBibleColumnWidths(
     chapterWidthDp: Int,
 ): AppSettings =
     if (isMaximized) {
-        settings.copy(maximizedLayout = settings.maximizedLayout.copy(
+        settings.copy(
+            maximizedLayout = settings.maximizedLayout.copy(
         bibleColWidthBook = bookWidthDp,
         bibleColWidthChapter = chapterWidthDp,
-    ))
+    ),
+        )
     } else {
-        settings.copy(windowedLayout = settings.windowedLayout.copy(
+        settings.copy(
+            windowedLayout = settings.windowedLayout.copy(
         bibleColWidthBook = bookWidthDp,
         bibleColWidthChapter = chapterWidthDp,
-    ))
+    ),
+        )
     }
 
 internal fun withBibleSplitPanelWidth(settings: AppSettings, isMaximized: Boolean, widthDp: Int): AppSettings =
@@ -92,14 +96,16 @@ fun BibleTab(
      * banner's Fix now; null leaves that button out.
      */
     onFixDamagedVerses: ((path: String) -> Unit)? = null,
-    onAddToSchedule: ((
+    onAddToSchedule: (
+        (
         bookName: String,
         chapter: Int,
         verseNumber: Int,
         verseText: String,
         verseRange: String,
         bookId: Int,
-    ) -> Unit)? = null,
+    ) -> Unit
+    )? = null,
     selectedVerseItem: ScheduleItem.BibleVerseItem? = null,
     /**
      * Bumped by the caller on every schedule click, so clicking the *same* item twice re-runs the
@@ -111,13 +117,15 @@ fun BibleTab(
     selectedVerseItemGoLive: Boolean = false,
     onVerseSelected: (List<SelectedVerse>) -> Unit = {},
 
-    onInstanceLinkSendVerse: ((
+    onInstanceLinkSendVerse: (
+        (
         bookName: String,
         chapter: Int,
         verseNumber: Int,
         verseText: String,
         verseRange: String,
-    ) -> Unit)? = null,
+    ) -> Unit
+    )? = null,
 
     onInstanceLinkSendBibleHold: ((hold: Boolean) -> Unit)? = null,
     onPresenting: (Presenting) -> Unit = { Presenting.NONE },

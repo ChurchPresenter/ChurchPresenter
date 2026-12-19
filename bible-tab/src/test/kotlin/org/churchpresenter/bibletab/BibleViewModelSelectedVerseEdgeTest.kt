@@ -28,7 +28,9 @@ class BibleViewModelSelectedVerseEdgeTest {
     fun loadBibles() {
         dir = Files.createTempDirectory("cp-bible-edge-test").toFile()
         // Primary John 3: verse 2 is present but blank.
-        SpbFixture.spbFile(dir, name = "p.spb", content = SpbFixture.buildContent(
+        SpbFixture.spbFile(
+            dir, name = "p.spb",
+            content = SpbFixture.buildContent(
             title = "Primary",
             books = listOf(SpbFixture.Book(43, "John", 3)),
             verses = listOf(
@@ -37,17 +39,23 @@ class BibleViewModelSelectedVerseEdgeTest {
                 SpbFixture.Verse(43, 3, 3, ""), // also blank, for an all-blank multi-selection
                 SpbFixture.Verse(43, 3, 4, "English 4"),
             ),
-        ))
+        ),
+        )
         // Secondary has all four verses.
-        SpbFixture.spbFile(dir, name = "s.spb", content = SpbFixture.buildContent(
+        SpbFixture.spbFile(
+            dir, name = "s.spb",
+            content = SpbFixture.buildContent(
             title = "Secondary",
             books = listOf(SpbFixture.Book(43, "Иоанна", 3)),
             verses = (1..4).map { SpbFixture.Verse(43, 3, it, "Русский $it") },
-        ))
+        ),
+        )
         vm = BibleViewModel(
-            AppSettings(bibleSettings = BibleSettings(
+            AppSettings(
+                bibleSettings = BibleSettings(
                 storageDirectory = dir.absolutePath, primaryBible = "p.spb", secondaryBible = "s.spb",
-            )),
+            ),
+            ),
         )
         awaitUntil("load") { vm.books.value.isNotEmpty() && vm.isFullyLoaded }
         val token = vm.verseSelectionToken.value

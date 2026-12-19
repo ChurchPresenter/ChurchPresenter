@@ -258,10 +258,12 @@ class BibleCatalogBrowserContentTest {
 
     @Test
     fun `searching filters the module list by name`() = dialog(
-        catalogOutcome = BibleCatalogOutcome.Success(listOf(
+        catalogOutcome = BibleCatalogOutcome.Success(
+            listOf(
             module(),
             module(identifier = "KJV", displayName = "King James Version", fileStem = "ENG_KJV"),
-        )),
+        ),
+        ),
     ) { _, _ ->
         onAllNodes(hasSetTextAction()).onLast().performTextInput("King James")
         waitForIdle()
@@ -341,12 +343,14 @@ class BibleCatalogBrowserContentTest {
             )
         val zefania = FakeSource(
             catalogOutcome = BibleCatalogOutcome.Success(
-                listOf(module(
+                listOf(
+                    module(
                     identifier = "ZEF",
                     displayName = "Zefania Sample",
                     fileStem = "ENG_ZEF",
                     sourceId = BibleSourceId.ZEFANIA,
-                )),
+                ),
+                ),
             ),
         )
         val vm1 = BibleCatalogViewModel(
@@ -422,10 +426,14 @@ class BibleCatalogBrowserContentTest {
 
     @Test
     fun `a module with copyright and file size shows both in the list`() = dialog(
-        catalogOutcome = BibleCatalogOutcome.Success(listOf(module(
+        catalogOutcome = BibleCatalogOutcome.Success(
+            listOf(
+                module(
             copyright = "Public Domain",
             sizeBytes = 2L * 1024 * 1024,
-        ))),
+        ),
+            ),
+        ),
     ) { _, _ ->
         onNodeWithText("Public Domain").assertExists()
         onNodeWithText("2.0 MB", substring = true).assertExists()
@@ -594,13 +602,15 @@ class BibleCatalogBrowserContentTest {
     @Test
     fun `a language with no published name falls back to its bare code`() = dialog(
         catalogOutcome = BibleCatalogOutcome.Success(
-            listOf(module(
+            listOf(
+                module(
                 identifier = "CSP",
                 displayName = "Cesky",
                 language = "CZE",
                 languageName = "",
                 fileStem = "CZE_CSP",
-            )),
+            ),
+            ),
         ),
     ) { _, _ ->
         onNodeWithText("All languages").performClick()

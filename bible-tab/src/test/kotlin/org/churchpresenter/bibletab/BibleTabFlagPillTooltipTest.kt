@@ -65,7 +65,10 @@ class BibleTabFlagPillTooltipTest {
      * pills themselves on `helpDevMode` inside it — three conditions, following
      * `BibleTabDetectionBadgesTest`.
      */
-    private fun connectedStt() = STTManager().also { managers.add(it); it.applyConnected() }
+    private fun connectedStt() = STTManager().also {
+        managers.add(it)
+    it.applyConnected()
+    }
 
     private fun engine(helpDev: Boolean = true) =
         BibleEngineSettings(enabled = true, helpDevMode = helpDev)

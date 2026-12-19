@@ -39,8 +39,10 @@ class ProfilesAdjustTest {
         ),
     )
 
-    private fun doc(mode: String = Constants.DISPLAY_MODE_FULLSCREEN) = profileDocument(mode = mode,
-            bible = twoTranslations,)
+    private fun doc(mode: String = Constants.DISPLAY_MODE_FULLSCREEN) = profileDocument(
+        mode = mode,
+            bible = twoTranslations,
+    )
 
     private fun SkikoComposeUiTest.bibleAdjusting() {
         openCustomizePane(CustomizePane.BIBLE)
@@ -134,8 +136,10 @@ class ProfilesAdjustTest {
         // The block itself is the handle that moves it.
         dragTagFrom(adjustBlockTag(1), Offset(160f, 4f), 10f, 10f)
         val (kjv, rst) = get().bible().translationList()
-        assertTrue(rst.shiftX > 0 && rst.shiftY > 0,
-                "rst ${rst.shiftX},${rst.shiftY} kjv ${kjv.shiftX},${kjv.shiftY}",)
+        assertTrue(
+            rst.shiftX > 0 && rst.shiftY > 0,
+                "rst ${rst.shiftX},${rst.shiftY} kjv ${kjv.shiftX},${kjv.shiftY}",
+        )
         assertEquals(0, kjv.shiftX)
         // The size corner now sizes RST alone.
         dragTag(ADJUST_SIZE_TAG, 20f, 20f)
@@ -173,8 +177,10 @@ class ProfilesAdjustTest {
             tap(LARGE_PREVIEW_DONE_TAG)
             assertEquals(0, countTag(LARGE_PREVIEW_TAG))
             tap(PREVIEW_LARGER_TAG)
-            onAllNodes(hasTestTag(LARGE_PREVIEW_TAG),
-                    useUnmergedTree = true,)[0].performKeyInput { pressKey(Key.Escape) }
+            onAllNodes(
+                hasTestTag(LARGE_PREVIEW_TAG),
+                    useUnmergedTree = true,
+            )[0].performKeyInput { pressKey(Key.Escape) }
             waitForIdle()
             assertEquals(0, countTag(LARGE_PREVIEW_TAG))
         }
@@ -189,8 +195,10 @@ class ProfilesAdjustTest {
         dragTag(ADJUST_SIZE_TAG, 20f, 20f)
         val after = get().song()
         assertTrue(after.marginTop > before.marginTop)
-        assertFalse(after.lyricsAlignment == before.lyricsAlignment,
-                "${before.lyricsAlignment} → ${after.lyricsAlignment}",)
+        assertFalse(
+            after.lyricsAlignment == before.lyricsAlignment,
+                "${before.lyricsAlignment} → ${after.lyricsAlignment}",
+        )
         assertTrue(after.lyricsFontSize > before.lyricsFontSize)
         // Blocks run number, title, section label, then each language's lyrics: the second
         // language's is the fifth.

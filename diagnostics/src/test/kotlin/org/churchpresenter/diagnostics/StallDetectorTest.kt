@@ -153,7 +153,10 @@ class StallDetectorTest {
         val stalls = mutableListOf<Stall>()
         val sampling = StallDetector(
             budgetMs = { 100 },
-            stack = { taken++; listOf(StackTraceElement("Compose", "step$taken", null, -1)) },
+            stack = {
+                taken++
+            listOf(StackTraceElement("Compose", "step$taken", null, -1))
+            },
             report = { },
             onStall = { stalls += it },
         )

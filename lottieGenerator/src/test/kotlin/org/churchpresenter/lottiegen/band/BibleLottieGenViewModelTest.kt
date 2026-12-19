@@ -67,7 +67,10 @@ class BibleLottieGenViewModelTest {
         val release = CompletableDeferred<File?>()
         var second = 0
         vm.chooseBandImage(BandColorRole.ACCENT) { release.await() }
-        vm.chooseBandImage(BandColorRole.ACCENT) { second++; null }
+        vm.chooseBandImage(BandColorRole.ACCENT) {
+            second++
+        null
+        }
         release.complete(null)
         waitFor("the chooser to close") { !vm.choosingImage }
         assertEquals(0, second)

@@ -69,7 +69,10 @@ internal fun BackgroundConfigFill(
     // The caller's modifier sizes and places the tile; the blur and the fade belong to what is
     // drawn inside it, so a blurred picture's overscan stays within the tile's own bounds.
     val blurred = if (blurRadius > 0.dp) {
-        Modifier.graphicsLayer { scaleX = BLUR_OVERSCAN; scaleY = BLUR_OVERSCAN }.blur(blurRadius)
+        Modifier.graphicsLayer {
+            scaleX = BLUR_OVERSCAN
+        scaleY = BLUR_OVERSCAN
+        }.blur(blurRadius)
     } else {
         Modifier
     }

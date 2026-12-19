@@ -355,8 +355,18 @@ internal fun JoinCalendarContent(
             CodeField(
                 text = text,
                 parsed = parsed,
-                onTextChange = { text = it; file = null; failed = false },
-                onPaste = { io.paste()?.let { text = it.trim(); file = null; failed = false } },
+                onTextChange = {
+                    text = it
+                file = null
+                failed = false
+                },
+                onPaste = {
+                    io.paste()?.let {
+                    text = it.trim()
+                file = null
+                failed = false
+                }
+                },
                 onOpenFile = {
                     scope.launch {
                         io.open(openTitle, filter)?.let { (read, opened) ->

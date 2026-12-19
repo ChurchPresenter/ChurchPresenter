@@ -266,7 +266,8 @@ class DialogFramesTest {
         val frames = Frames()
         setContent {
             MaterialTheme {
-                ContactUsDialog(true, frames.dismiss, identity = TEST_IDENTITY, frame = frames.frame,
+                ContactUsDialog(
+                    true, frames.dismiss, identity = TEST_IDENTITY, frame = frames.frame,
                     submit = { _, _, _, _, texts -> SendStatus.Error(texts.network) },
                 )
             }

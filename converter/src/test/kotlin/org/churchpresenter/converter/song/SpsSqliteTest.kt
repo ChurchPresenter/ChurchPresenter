@@ -46,7 +46,8 @@ class SpsSqliteTest {
             }
             if (songbookTitle != null) {
                 c.prepareStatement("INSERT INTO SongBook (title) VALUES (?)").use {
-                    it.setString(1, songbookTitle); it.executeUpdate()
+                    it.setString(1, songbookTitle)
+                    it.executeUpdate()
                 }
             }
             c.prepareStatement("INSERT INTO Songs VALUES (?,?,?,?,?,?,?)").use { st ->

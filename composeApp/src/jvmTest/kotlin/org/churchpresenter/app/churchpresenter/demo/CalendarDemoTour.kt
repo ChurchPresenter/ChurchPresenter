@@ -69,7 +69,10 @@ class CalendarDemoTour {
     fun calendar() {
         TestSingletons.latchToTestHome()
         // Beside the rest of the demo library, so the System page shows a shared path, not a home folder.
-        val folder = File(LIBRARY, "Calendar").apply { deleteRecursively(); mkdirs() }
+        val folder = File(LIBRARY, "Calendar").apply {
+            deleteRecursively()
+        mkdirs()
+        }
         seed(folder)
         val sync = CalendarSyncService(
             folder,
@@ -486,9 +489,13 @@ class CalendarDemoTour {
         File(folder, "calendar.json").writeText(
             Json { encodeDefaults = true }.encodeToString(CalendarDocument.serializer(), month()),
         )
-        PresetStore(folder).save(PresetDocument(presets = listOf(ANNOUNCEMENTS, COUNTDOWN, WELCOME).map {
+        PresetStore(folder).save(
+            PresetDocument(
+                presets = listOf(ANNOUNCEMENTS, COUNTDOWN, WELCOME).map {
             ItemPreset(id = "preset-${it.id}", name = it.displayText, item = it)
-        }))
+        },
+            ),
+        )
     }
 }
 

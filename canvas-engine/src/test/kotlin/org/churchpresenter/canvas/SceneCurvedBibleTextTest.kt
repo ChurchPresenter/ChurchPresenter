@@ -97,8 +97,14 @@ class SceneCurvedBibleTextTest {
     fun `a bend one way is not the same picture as a bend the other`() {
         var up = 0
         var down = 0
-        runComposeUiTest { render(bible(curve = 60f)); up = pixels().count { it.red > 0.5f } }
-        runComposeUiTest { render(bible(curve = -60f)); down = pixels().count { it.red > 0.5f } }
+        runComposeUiTest {
+            render(bible(curve = 60f))
+        up = pixels().count { it.red > 0.5f }
+        }
+        runComposeUiTest {
+            render(bible(curve = -60f))
+        down = pixels().count { it.red > 0.5f }
+        }
         assertTrue(up > 0 && down > 0)
     }
 
@@ -137,7 +143,10 @@ class SceneCurvedBibleTextTest {
     fun `a bold bent verse paints more than a plain one`() {
         var plain = 0
         var bold = 0
-        runComposeUiTest { render(bible(curve = 40f)); plain = pixels().count { it.red > 0.5f } }
+        runComposeUiTest {
+            render(bible(curve = 40f))
+        plain = pixels().count { it.red > 0.5f }
+        }
         runComposeUiTest {
             render(bible(curve = 40f).copy(bold = true))
             bold = pixels().count { it.red > 0.5f }
@@ -155,7 +164,10 @@ class SceneCurvedBibleTextTest {
     fun `an underlined bent verse paints more than a plain one`() {
         var plain = 0
         var underlined = 0
-        runComposeUiTest { render(bible(curve = 40f)); plain = pixels().count { it.red > 0.5f } }
+        runComposeUiTest {
+            render(bible(curve = 40f))
+        plain = pixels().count { it.red > 0.5f }
+        }
         runComposeUiTest {
             render(bible(curve = 40f).copy(underline = true))
             underlined = pixels().count { it.red > 0.5f }
@@ -167,7 +179,10 @@ class SceneCurvedBibleTextTest {
     fun `a struck-through bent verse paints more than a plain one`() {
         var plain = 0
         var struck = 0
-        runComposeUiTest { render(bible(curve = 40f)); plain = pixels().count { it.red > 0.5f } }
+        runComposeUiTest {
+            render(bible(curve = 40f))
+        plain = pixels().count { it.red > 0.5f }
+        }
         runComposeUiTest {
             render(bible(curve = 40f).copy(strikethrough = true))
             struck = pixels().count { it.red > 0.5f }
@@ -179,8 +194,14 @@ class SceneCurvedBibleTextTest {
     fun `a bigger bent verse paints more than a smaller one`() {
         var small = 0
         var large = 0
-        runComposeUiTest { render(bible(curve = 40f).copy(fontSize = 16)); small = pixels().count { it.red > 0.5f } }
-        runComposeUiTest { render(bible(curve = 40f).copy(fontSize = 44)); large = pixels().count { it.red > 0.5f } }
+        runComposeUiTest {
+            render(bible(curve = 40f).copy(fontSize = 16))
+        small = pixels().count { it.red > 0.5f }
+        }
+        runComposeUiTest {
+            render(bible(curve = 40f).copy(fontSize = 44))
+        large = pixels().count { it.red > 0.5f }
+        }
         assertTrue(large > small, "$large vs $small")
     }
 

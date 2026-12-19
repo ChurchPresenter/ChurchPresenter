@@ -31,16 +31,21 @@ class AnnouncementsViewModelSteppingTest {
     @Test
     fun `minutes and seconds are clamped to 0-59`() {
         val vm = vm()
-        vm.timerMinutes = 70; assertEquals(59, vm.timerMinutes)
-        vm.timerMinutes = -3; assertEquals(0, vm.timerMinutes)
-        vm.timerSeconds = 90; assertEquals(59, vm.timerSeconds)
+        vm.timerMinutes = 70
+        assertEquals(59, vm.timerMinutes)
+        vm.timerMinutes = -3
+        assertEquals(0, vm.timerMinutes)
+        vm.timerSeconds = 90
+        assertEquals(59, vm.timerSeconds)
     }
 
     @Test
     fun `a negative loop count is floored at zero`() {
         val vm = vm()
-        vm.loopCount = -5; assertEquals(0, vm.loopCount)
-        vm.loopCount = 4; assertEquals(4, vm.loopCount)
+        vm.loopCount = -5
+        assertEquals(0, vm.loopCount)
+        vm.loopCount = 4
+        assertEquals(4, vm.loopCount)
     }
 
     // ── stepTimerSeconds: rounds to fives and rolls into minutes ─────────────────
@@ -48,19 +53,26 @@ class AnnouncementsViewModelSteppingTest {
     @Test
     fun `stepping seconds up snaps to the next multiple of five`() {
         val vm = vm()
-        vm.timerSeconds = 0; vm.stepTimerSeconds(1); assertEquals(5, vm.timerSeconds)
-        vm.timerSeconds = 2; vm.stepTimerSeconds(1); assertEquals(
+        vm.timerSeconds = 0
+        vm.stepTimerSeconds(1)
+        assertEquals(5, vm.timerSeconds)
+        vm.timerSeconds = 2
+        vm.stepTimerSeconds(1)
+        assertEquals(
             5,
             vm.timerSeconds,
             "an off-grid value rounds up to 5",
         )
-        vm.timerSeconds = 5; vm.stepTimerSeconds(1); assertEquals(10, vm.timerSeconds)
+        vm.timerSeconds = 5
+        vm.stepTimerSeconds(1)
+        assertEquals(10, vm.timerSeconds)
     }
 
     @Test
     fun `stepping seconds up past 55 rolls the minute over`() {
         val vm = vm()
-        vm.timerMinutes = 3; vm.timerSeconds = 55
+        vm.timerMinutes = 3
+        vm.timerSeconds = 55
 
         vm.stepTimerSeconds(1)
 
@@ -71,14 +83,19 @@ class AnnouncementsViewModelSteppingTest {
     @Test
     fun `stepping seconds down snaps to the previous multiple of five`() {
         val vm = vm()
-        vm.timerSeconds = 7; vm.stepTimerSeconds(-1); assertEquals(5, vm.timerSeconds)
-        vm.timerSeconds = 5; vm.stepTimerSeconds(-1); assertEquals(0, vm.timerSeconds)
+        vm.timerSeconds = 7
+        vm.stepTimerSeconds(-1)
+        assertEquals(5, vm.timerSeconds)
+        vm.timerSeconds = 5
+        vm.stepTimerSeconds(-1)
+        assertEquals(0, vm.timerSeconds)
     }
 
     @Test
     fun `stepping seconds down from zero borrows a minute when there is one`() {
         val vm = vm()
-        vm.timerMinutes = 2; vm.timerSeconds = 0
+        vm.timerMinutes = 2
+        vm.timerSeconds = 0
 
         vm.stepTimerSeconds(-1)
 
@@ -113,7 +130,8 @@ class AnnouncementsViewModelSteppingTest {
     @Test
     fun `stepping minutes down from zero borrows an hour when there is one`() {
         val vm = vm()
-        vm.timerHours = 1; vm.timerMinutes = 0
+        vm.timerHours = 1
+        vm.timerMinutes = 0
 
         vm.stepTimerMinutes(-1)
 
@@ -170,8 +188,10 @@ class AnnouncementsViewModelSteppingTest {
     @Test
     fun `the target hour is clamped to 0-23 when set directly`() {
         val vm = vm()
-        vm.targetHour = 30; assertEquals(23, vm.targetHour)
-        vm.targetHour = -1; assertEquals(0, vm.targetHour)
+        vm.targetHour = 30
+        assertEquals(23, vm.targetHour)
+        vm.targetHour = -1
+        assertEquals(0, vm.targetHour)
     }
 
     // ── setTimerMode: switching to duration recomputes the remaining ────────────
@@ -265,7 +285,8 @@ class AnnouncementsViewModelSteppingTest {
     fun `stepping seconds up at the end of the last minute rolls the hour too`() {
         // 0:59:55 + 5s is 1:00:00 — the carry has to go all the way through, not stop at the minute.
         val vm = vm()
-        vm.timerMinutes = 59; vm.timerSeconds = 55
+        vm.timerMinutes = 59
+        vm.timerSeconds = 55
 
         vm.stepTimerSeconds(1)
 
@@ -278,7 +299,9 @@ class AnnouncementsViewModelSteppingTest {
     fun `stepping seconds down at the start of an hour borrows through the minute`() {
         // 1:00:00 - 5s is 0:59:55.
         val vm = vm()
-        vm.timerHours = 1; vm.timerMinutes = 0; vm.timerSeconds = 0
+        vm.timerHours = 1
+        vm.timerMinutes = 0
+        vm.timerSeconds = 0
 
         vm.stepTimerSeconds(-1)
 
@@ -292,8 +315,10 @@ class AnnouncementsViewModelSteppingTest {
         val vm = vm()
         vm.timerMinutes = 10
 
-        vm.stepTimerMinutes(1); assertEquals(11, vm.timerMinutes)
-        vm.stepTimerMinutes(-1); assertEquals(10, vm.timerMinutes)
+        vm.stepTimerMinutes(1)
+        assertEquals(11, vm.timerMinutes)
+        vm.stepTimerMinutes(-1)
+        assertEquals(10, vm.timerMinutes)
         assertEquals(0, vm.timerHours, "nothing carried into the hour")
     }
 
@@ -302,7 +327,8 @@ class AnnouncementsViewModelSteppingTest {
     @Test
     fun `the target minute wraps forward into the next hour`() {
         val vm = vm()
-        vm.targetHour = 9; vm.targetMinute = 59
+        vm.targetHour = 9
+        vm.targetMinute = 59
 
         vm.stepTargetMinute(1)
 
@@ -315,7 +341,8 @@ class AnnouncementsViewModelSteppingTest {
         // The carry goes through the wrapping hour step, so 00:00 goes back to 23:59 rather than
         // sticking at hour 0 — a countdown aimed at midnight was 23 hours out when it did.
         val vm = vm()
-        vm.targetHour = 0; vm.targetMinute = 0
+        vm.targetHour = 0
+        vm.targetMinute = 0
 
         vm.stepTargetMinute(-1)
 
@@ -326,7 +353,8 @@ class AnnouncementsViewModelSteppingTest {
     @Test
     fun `the target second steps in fives and wraps into the minute`() {
         val vm = vm()
-        vm.targetMinute = 10; vm.targetSecond = 55
+        vm.targetMinute = 10
+        vm.targetSecond = 55
 
         vm.stepTargetSecond(1)
 
@@ -337,7 +365,8 @@ class AnnouncementsViewModelSteppingTest {
     @Test
     fun `the target second wraps backward and borrows a minute`() {
         val vm = vm()
-        vm.targetMinute = 10; vm.targetSecond = 0
+        vm.targetMinute = 10
+        vm.targetSecond = 0
 
         vm.stepTargetSecond(-1)
 
@@ -350,7 +379,9 @@ class AnnouncementsViewModelSteppingTest {
         val vm = vm()
         vm.targetSecond = 7
 
-        vm.stepTargetSecond(-1); assertEquals(5, vm.targetSecond)
-        vm.stepTargetSecond(1); assertEquals(10, vm.targetSecond)
+        vm.stepTargetSecond(-1)
+        assertEquals(5, vm.targetSecond)
+        vm.stepTargetSecond(1)
+        assertEquals(10, vm.targetSecond)
     }
 }

@@ -125,10 +125,12 @@ class CompanionServer(
             if (value != null) {
                 _qaEventJob = scope.launch {
                     value.events.collect { _ ->
-                        broadcast(WebSocketMessage(
+                        broadcast(
+                            WebSocketMessage(
                             type = Constants.WS_EVENT_QUESTIONS_UPDATED,
                             payload = "",
-                        ))
+                        ),
+                        )
                     }
                 }
             }

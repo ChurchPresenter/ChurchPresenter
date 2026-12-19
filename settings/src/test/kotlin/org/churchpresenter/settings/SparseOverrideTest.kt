@@ -26,8 +26,14 @@ class SparseOverrideTest {
     @Test
     fun `a key with the same value on both sides is not stored`() {
         val diff = diffObjects(
-            buildJsonObject { put("marginTop", 54); put("fontSize", 40) },
-            buildJsonObject { put("marginTop", 54); put("fontSize", 72) },
+            buildJsonObject {
+                put("marginTop", 54)
+            put("fontSize", 40)
+            },
+            buildJsonObject {
+                put("marginTop", 54)
+            put("fontSize", 72)
+            },
         )
 
         assertEquals(setOf("fontSize"), diff.keys, "an untouched setting follows the document")
@@ -45,10 +51,22 @@ class SparseOverrideTest {
     fun `a nested object is descended into, so one corner is stored and not the record`() {
         val diff = diffObjects(
             buildJsonObject {
-                put("backdrop", buildJsonObject { put("color", "#000000"); put("dim", 0) })
+                put(
+                    "backdrop",
+                    buildJsonObject {
+                    put("color", "#000000")
+                put("dim", 0)
+                },
+                )
             },
             buildJsonObject {
-                put("backdrop", buildJsonObject { put("color", "#000000"); put("dim", 40) })
+                put(
+                    "backdrop",
+                    buildJsonObject {
+                    put("color", "#000000")
+                put("dim", 40)
+                },
+                )
             },
         )
 
@@ -67,8 +85,24 @@ class SparseOverrideTest {
 
     @Test
     fun `an atomic key is compared whole rather than descended into`() {
-        val global = buildJsonObject { put("zones", buildJsonObject { put("a", 1); put("b", 2) }) }
-        val mine = buildJsonObject { put("zones", buildJsonObject { put("a", 1); put("b", 9) }) }
+        val global = buildJsonObject {
+            put(
+                "zones",
+                buildJsonObject {
+            put("a", 1)
+        put("b", 2)
+        },
+            )
+        }
+        val mine = buildJsonObject {
+            put(
+                "zones",
+                buildJsonObject {
+            put("a", 1)
+        put("b", 9)
+        },
+            )
+        }
 
         val descended = diffObjects(global, mine).getValue("zones") as JsonObject
         val whole = diffObjects(global, mine, atomicKeys = setOf("zones")).getValue("zones") as JsonObject
@@ -92,7 +126,10 @@ class SparseOverrideTest {
     @Test
     fun `a key the override is silent about keeps the document's value`() {
         val merged = mergeObjects(
-            buildJsonObject { put("marginTop", 54); put("fontSize", 40) },
+            buildJsonObject {
+                put("marginTop", 54)
+            put("fontSize", 40)
+            },
             buildJsonObject { put("fontSize", 72) },
         )
 
@@ -104,7 +141,13 @@ class SparseOverrideTest {
     fun `an object on both sides is merged rather than replaced`() {
         val merged = mergeObjects(
             buildJsonObject {
-                put("backdrop", buildJsonObject { put("color", "#000000"); put("dim", 0) })
+                put(
+                    "backdrop",
+                    buildJsonObject {
+                    put("color", "#000000")
+                put("dim", 0)
+                },
+                )
             },
             buildJsonObject { put("backdrop", buildJsonObject { put("dim", 40) }) },
         )

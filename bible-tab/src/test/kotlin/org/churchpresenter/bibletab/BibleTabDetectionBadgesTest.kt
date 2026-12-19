@@ -60,7 +60,8 @@ class BibleTabDetectionBadgesTest {
         verseStart: Int = 17,
         tracks: List<String> = emptyList(),
         detectedVersion: String? = null,
-    ) = onEngineScripture(EngineScripture(
+    ) = onEngineScripture(
+        EngineScripture(
         bookId = 43,
         chapter = 3,
         verseStart = verseStart,
@@ -69,7 +70,8 @@ class BibleTabDetectionBadgesTest {
         matchType = matchType,
         tracks = tracks,
         detectedVersion = detectedVersion,
-    ))
+    ),
+    )
 
     /** Every content description on screen — the badges publish themselves this way. */
     private fun ComposeUiTest.descriptions(): List<String> =

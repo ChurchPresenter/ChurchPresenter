@@ -75,8 +75,10 @@ internal fun CompareHeader(
         Column(Modifier.weight(1f)) {
             Text(
                 song.title,
-                style = LibraryType.bodyStrong.copy(fontSize = AppTheme.typography.title.fontSize,
-                    fontWeight = FontWeight.Bold,),
+                style = LibraryType.bodyStrong.copy(
+                    fontSize = AppTheme.typography.title.fontSize,
+                    fontWeight = FontWeight.Bold,
+                ),
                 color = scheme.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -204,8 +206,10 @@ internal fun ColumnHead(language: CompareLanguage, isReference: Boolean, modifie
         if (isReference) {
             Text(
                 stringResource(Res.string.compare_reference),
-                style = LibraryType.small.copy(fontSize = AppTheme.typography.overline.fontSize,
-                    fontWeight = FontWeight.Bold,),
+                style = LibraryType.small.copy(
+                    fontSize = AppTheme.typography.overline.fontSize,
+                    fontWeight = FontWeight.Bold,
+                ),
                 color = scheme.onSurfaceVariant.copy(alpha = FAINT_TEXT_ALPHA),
                 maxLines = 1,
             )

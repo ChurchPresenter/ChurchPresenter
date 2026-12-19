@@ -90,8 +90,10 @@ class CameraDiagnosticsTest {
 
     @Test
     fun `a device unplugged since it was enumerated is recognised as gone`() {
-        val gone = listOf("[dshow @ 0000019] Could not find video device with name [USB Capture] among source devices",
-            "video=USB Capture: I/O error",)
+        val gone = listOf(
+            "[dshow @ 0000019] Could not find video device with name [USB Capture] among source devices",
+            "video=USB Capture: I/O error",
+        )
         // "I/O error" also appears here; the device-not-found marker is what matters, so the
         // ordering must not let the busy check swallow it.
         assertEquals(CameraFailure.DEVICE_NOT_FOUND, classifyCameraFfmpegStderr(gone))

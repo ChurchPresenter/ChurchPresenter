@@ -97,10 +97,12 @@ class CompanionServerBrowserSourceTest {
 
     @Test
     fun `the path index is 1-based -- index 1 is the first configured output`() {
-        server.updateBrowserSourceOutputs(listOf(
+        server.updateBrowserSourceOutputs(
+            listOf(
             ScreenAssignment(browserSourceEnabled = true),
             ScreenAssignment(browserSourceEnabled = false),
-        ))
+        ),
+        )
         assertEquals(HttpStatusCode.OK, get("${Constants.ENDPOINT_BROWSER_SOURCE}/1").status)
         assertEquals(HttpStatusCode.NotFound, get("${Constants.ENDPOINT_BROWSER_SOURCE}/2").status)
         assertEquals(HttpStatusCode.NotFound, get("${Constants.ENDPOINT_BROWSER_SOURCE}/3").status)
@@ -109,9 +111,11 @@ class CompanionServerBrowserSourceTest {
     @Test
     fun `an api key requirement on the output is enforced independently of the global api key`() {
         server.updateApiKey(enabled = false, key = "secret123")
-        server.updateBrowserSourceOutputs(listOf(
+        server.updateBrowserSourceOutputs(
+            listOf(
             ScreenAssignment(browserSourceEnabled = true, browserSourceApiKeyRequired = true),
-        ))
+        ),
+        )
 
         assertEquals(HttpStatusCode.Unauthorized, get("${Constants.ENDPOINT_BROWSER_SOURCE}/1").status)
         assertEquals(
@@ -124,9 +128,11 @@ class CompanionServerBrowserSourceTest {
     @Test
     fun `no api key is required when the output does not ask for one, even with a global key set`() {
         server.updateApiKey(enabled = true, key = "secret123")
-        server.updateBrowserSourceOutputs(listOf(
+        server.updateBrowserSourceOutputs(
+            listOf(
             ScreenAssignment(browserSourceEnabled = true, browserSourceApiKeyRequired = false),
-        ))
+        ),
+        )
         assertEquals(HttpStatusCode.OK, get("${Constants.ENDPOINT_BROWSER_SOURCE}/1").status)
     }
 
@@ -191,10 +197,14 @@ class CompanionServerBrowserSourceTest {
     @Test
     fun `connecting with a required api key missing closes with violated-policy`() {
         server.updateApiKey(enabled = false, key = "secret123")
-        server.updateBrowserSourceOutputs(listOf(ScreenAssignment(
+        server.updateBrowserSourceOutputs(
+            listOf(
+                ScreenAssignment(
             browserSourceEnabled = true,
             browserSourceApiKeyRequired = true,
-        )))
+        ),
+            ),
+        )
         val reason = connectAndGetCloseReason(1)
         assertEquals(CloseReason.Codes.VIOLATED_POLICY.code, reason?.code)
     }

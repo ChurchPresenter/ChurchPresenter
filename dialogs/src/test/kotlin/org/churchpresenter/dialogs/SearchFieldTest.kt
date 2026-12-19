@@ -37,7 +37,10 @@ class SearchFieldTest {
                 var value by remember { mutableStateOf(initial) }
                 SearchField(
                     value = value,
-                    onValueChange = { value = it; current = it },
+                    onValueChange = {
+                        value = it
+                    current = it
+                    },
                     placeholder = placeholder,
                 )
             }

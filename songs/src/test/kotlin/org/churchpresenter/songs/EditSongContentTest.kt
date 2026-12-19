@@ -163,7 +163,10 @@ class EditSongContentTest {
                         tuning = tuning,
                         showTuningFields = showTuningFields,
                         onDismiss = { saved.dismissed++ },
-                        onSave = { song, savedTuning -> saved.song = song; saved.tuning = savedTuning },
+                        onSave = { song, savedTuning ->
+                            saved.song = song
+                        saved.tuning = savedTuning
+                        },
                         typicalSeconds = typicalSeconds,
                         onChordsVisibleChange = { saved.chordsVisible += it },
                         onApplyBackgroundToSongbook = onApplyBackgroundToSongbook,
@@ -402,8 +405,10 @@ class EditSongContentTest {
         save()
 
         assertEquals(
-            listOf("[Verse 1]", "first verse", "{Chorus}", "[background: color]", "[background-color: #000000]",
-                "the chorus",),
+            listOf(
+                "[Verse 1]", "first verse", "{Chorus}", "[background: color]", "[background-color: #000000]",
+                "the chorus",
+            ),
             saved.song?.lyrics,
         )
         assertEquals(false, saved.song?.background?.isCustom, "the song itself still inherits")

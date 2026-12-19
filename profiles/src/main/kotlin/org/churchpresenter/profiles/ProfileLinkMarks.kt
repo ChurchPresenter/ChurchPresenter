@@ -87,8 +87,10 @@ internal fun RevertLink(onClick: () -> Unit, modifier: Modifier = Modifier) {
             modifier = Modifier.size(13.dp),
             tint = AppTheme.colors.override,
         )
-        Text(stringResource(Res.string.profile_revert), fontSize = AppTheme.typography.captionSmall.fontSize,
-            color = AppTheme.colors.override,)
+        Text(
+            stringResource(Res.string.profile_revert), fontSize = AppTheme.typography.captionSmall.fontSize,
+            color = AppTheme.colors.override,
+        )
     }
 }
 

@@ -181,7 +181,8 @@ private fun SongTextGroup(
             SlideElementRow(slideElement, targets.slideElement.onChange)
         }
         SongElementRow(draft, profile, styleElement, target, titleSlideView, onSettingsChange, onProfileChange)
-        key(styleElement, editingLanguage) { CompositionLocalProvider(LocalStyleTarget provides edit.styleTarget()) {
+        key(styleElement, editingLanguage) {
+            CompositionLocalProvider(LocalStyleTarget provides edit.styleTarget()) {
             // One language picked: its own Auto-fit only means something while languages are
             // fitted one by one; fitted together, All's switch decides for every one of them.
             val ownFit = edit.picked && !song.layoutExtras.fitLanguagesSeparately
@@ -235,7 +236,8 @@ private fun SongTextGroup(
                     if (styleElement == SongStyleElement.LYRICS) VoiceColorRows(song, updateSong)
                 },
             )
-        } }
+        }
+        }
     }
 }
 
@@ -274,12 +276,14 @@ private fun SongPlacementGroups(
         onVerticalAlignment = { v -> updateSong { it.copy(lyricsAlignment = v) } },
         margins = Margins(song.marginTop, song.marginBottom, song.marginLeft, song.marginRight),
         onMargins = { m ->
-            updateSong { it.copy(
+            updateSong {
+                it.copy(
                 marginTop = m.top,
                 marginBottom = m.bottom,
                 marginLeft = m.left,
                 marginRight = m.right,
-            ) }
+            )
+            }
         },
         region = song.layoutExtras.contentRegion.takeIf { !lowerThird },
         onRegion = { r -> updateSong { it.copy(layoutExtras = it.layoutExtras.copy(contentRegion = r)) } },

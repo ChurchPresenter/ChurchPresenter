@@ -42,10 +42,12 @@ fun CompanionServer.updatePictures(
     imageFiles: List<File>,
 ) {
     val catalog = pictures.update(folderId, folderName, folderPath, imageFiles)
-    broadcast(WebSocketMessage(
+    broadcast(
+        WebSocketMessage(
         type = Constants.WS_EVENT_PICTURES_UPDATED,
         payload = json.encodeToString(PictureFolderResponse.serializer(), catalog),
-    ))
+    ),
+    )
 }
 
 /**
@@ -60,10 +62,12 @@ fun CompanionServer.updateSchedule(items: List<ScheduleItem>) {
     items.forEach(::registerScheduleItemResources)
     val dtos = items.map { it.toDto() }
     _schedule.value = dtos
-    broadcast(WebSocketMessage(
+    broadcast(
+        WebSocketMessage(
         type = Constants.WS_EVENT_SCHEDULE_UPDATED,
         payload = json.encodeToString(ScheduleResponse.serializer(), ScheduleResponse(dtos, dtos.size)),
-    ))
+    ),
+    )
 }
 
 /**
@@ -86,7 +90,8 @@ private fun CompanionServer.registerScheduleItemResources(item: ScheduleItem) {
             presentations._scheduleItemToPresentationId[item.id] = presentationId
             presentations._presentationFilePaths[presentationId] = item.filePath
             if (!presentations._slideBytes.containsKey(presentationId) &&
-                presentations._renderingPresentations.putIfAbsent(presentationId, Unit) == null) {
+                presentations._renderingPresentations.putIfAbsent(presentationId, Unit) == null
+            ) {
                 scope.launch(Dispatchers.IO) {
                     try {
                         // One render at a time — see presentations.presentationRenderMutex.
@@ -162,10 +167,12 @@ fun CompanionServer.updateLiveState(content: LiveContent) = with(content) {
     // the shared broadcast buffer from floods that could evict messages for slow clients.
     if (_liveState.value == dto) return@with
     _liveState.value = dto
-    broadcast(WebSocketMessage(
+    broadcast(
+        WebSocketMessage(
         type = Constants.WS_EVENT_LIVE_STATE_CHANGED,
         payload = json.encodeToString(LiveStateDto.serializer(), dto),
-    ))
+    ),
+    )
 }
 
 /** Update API key settings without restarting the server. */

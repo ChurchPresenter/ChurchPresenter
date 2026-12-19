@@ -47,7 +47,10 @@ class CCLIReportTablesRowsTest {
             song("Abide", count = 9),
         )
         waitForIdle()
-        onNodeWithTag(REPORT_CLEAR_ROW_TAG + "Abide").performMouseInput { enter(center); moveBy(center) }
+        onNodeWithTag(REPORT_CLEAR_ROW_TAG + "Abide").performMouseInput {
+            enter(center)
+        moveBy(center)
+        }
         waitForIdle()
         onNodeWithTag(REPORT_CLEAR_ROW_TAG + "Abide").performMouseInput { exit() }
         onNodeWithTag(REPORT_CLEAR_ROW_TAG + "Abide").performClick()

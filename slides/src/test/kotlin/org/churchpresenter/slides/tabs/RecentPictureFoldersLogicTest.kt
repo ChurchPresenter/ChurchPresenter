@@ -20,7 +20,10 @@ class RecentPictureFoldersLogicTest {
 
     private val swap = RecentFilesSwap(
         readPaths = { RecentPictureFolders.file to RecentPictureFolders.pinnedFile },
-        writePaths = { f, p -> RecentPictureFolders.file = f; RecentPictureFolders.pinnedFile = p },
+        writePaths = { f, p ->
+            RecentPictureFolders.file = f
+        RecentPictureFolders.pinnedFile = p
+        },
         entries = RecentPictureFolders.folders,
         pinned = RecentPictureFolders.pinned,
         prefix = "cp-recent-picture-folders",

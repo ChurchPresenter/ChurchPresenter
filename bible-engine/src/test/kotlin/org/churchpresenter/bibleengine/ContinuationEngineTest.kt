@@ -45,10 +45,12 @@ class ContinuationEngineTest {
     }
 
     @Test fun `resolves the verse whose text clearly matches what was spoken`() {
-        val t = fixture(listOf(
+        val t = fixture(
+            listOf(
             EngineVerse("9-15-22", 9, 15, 22, "alpha beta gamma delta epsilon zeta", false),
             EngineVerse("9-15-23", 9, 15, 23, "eta theta iota kappa lambda mu", false),
-        ))
+        ),
+        )
         val state = stateWithSticky(9, 15, "alpha beta gamma delta epsilon zeta")
         val result = ContinuationEngine.checkChapterScope(state, t)
         assertNotNull(result, "expected a chapter-scoped match")
@@ -58,10 +60,12 @@ class ContinuationEngineTest {
     @Test fun `stays silent when two verses in the chapter score too close together`() {
         // Both verses share the exact same overlap with the query — an ambiguous tie the margin
         // gate must catch rather than guess.
-        val t = fixture(listOf(
+        val t = fixture(
+            listOf(
             EngineVerse("9-15-22", 9, 15, 22, "alpha beta gamma delta", false),
             EngineVerse("9-15-23", 9, 15, 23, "alpha beta gamma epsilon", false),
-        ))
+        ),
+        )
         val state = stateWithSticky(9, 15, "alpha beta gamma")
         val result = ContinuationEngine.checkChapterScope(state, t)
         assertNull(result, "expected no resolution for an ambiguous tie, got $result")
@@ -101,10 +105,12 @@ class ContinuationEngineTest {
     }
 
     @Test fun `chapter history is not consulted by default`() {
-        val t = fixture(listOf(
+        val t = fixture(
+            listOf(
             EngineVerse("9-15-1", 9, 15, 1, "gamma delta", false),
             EngineVerse("9-10-1", 9, 10, 1, "alpha beta gamma delta epsilon zeta", false),
-        ))
+        ),
+        )
         val state = stateWithSticky(9, 15, "alpha beta gamma delta epsilon zeta")
         state.touchChapterHistory(9, 10)
         val result = ContinuationEngine.checkChapterScope(state, t)
@@ -117,10 +123,12 @@ class ContinuationEngineTest {
     @Test
     fun `resolves an earlier chapter from history when it matches far better than the current sticky`() =
         withChapterHistory {
-        val t = fixture(listOf(
+        val t = fixture(
+            listOf(
             EngineVerse("9-15-1", 9, 15, 1, "gamma delta", false),
             EngineVerse("9-10-1", 9, 10, 1, "alpha beta gamma delta epsilon zeta", false),
-        ))
+        ),
+        )
         val state = stateWithSticky(9, 15, "alpha beta gamma delta epsilon zeta")
         state.touchChapterHistory(9, 10)
         val result = ContinuationEngine.checkChapterScope(state, t)
@@ -131,10 +139,12 @@ class ContinuationEngineTest {
 
     @Test
     fun `stays silent when the current sticky and a historical chapter score equally well`() = withChapterHistory {
-        val t = fixture(listOf(
+        val t = fixture(
+            listOf(
             EngineVerse("9-15-1", 9, 15, 1, "alpha beta gamma", false),
             EngineVerse("9-10-1", 9, 10, 1, "alpha beta gamma", false),
-        ))
+        ),
+        )
         val state = stateWithSticky(9, 15, "alpha beta gamma")
         state.touchChapterHistory(9, 10)
         val result = ContinuationEngine.checkChapterScope(state, t)
@@ -184,10 +194,12 @@ class ContinuationEngineTest {
         // The old query-normalized overlap scored ~0.43 here (6 verse words / 14 window words)
         // and failed the 0.35... actually passed 0.35 — use a wider window to model the real
         // failure: 6/18 ≈ 0.33 < 0.35 failed, while verse-side coverage is 1.0.
-        val t = fixture(listOf(
+        val t = fixture(
+            listOf(
             EngineVerse("9-15-22", 9, 15, 22, "previous verse words here now", false),
             EngineVerse("9-15-23", 9, 15, 23, "alpha beta gamma delta epsilon zeta", false),
-        ))
+        ),
+        )
         val now = 1_000_000L
         val window = "one two three four five six seven eight nine ten eleven twelve " +
             "alpha beta gamma delta epsilon zeta"
@@ -199,10 +211,12 @@ class ContinuationEngineTest {
 
     @Test fun `short verses require full coverage`() {
         // 3 distinct scoring words -> floor is 1.0; two of three present must NOT match.
-        val t = fixture(listOf(
+        val t = fixture(
+            listOf(
             EngineVerse("9-15-22", 9, 15, 22, "previous verse words here now", false),
             EngineVerse("9-15-23", 9, 15, 23, "alpha beta gamma", false),
-        ))
+        ),
+        )
         val now = 1_000_000L
         val state = stateWithLastDetected(t, 9, 15, 22, "some prose alpha beta only", now)
         assertNull(ContinuationEngine.check(state, listOf(t), now + 5_000))
@@ -233,17 +247,21 @@ class ContinuationEngineTest {
         // present in the window: coverage = 9/20 = 0.45 exactly — below balanced's 0.5, at
         // fast's 0.45 floor (>= is inclusive).
         val verseWords = "aaa bbb ccc ddd eee fff ggg hhh iii jjj kkk lll mmm nnn ooo ppp qqq rrr sss ttt"
-        val t = fixture(listOf(
+        val t = fixture(
+            listOf(
             EngineVerse("9-15-22", 9, 15, 22, "previous verse words here now", false),
             EngineVerse("9-15-23", 9, 15, 23, verseWords, false),
-        ))
+        ),
+        )
         val now = 1_000_000L
         val window = "aaa bbb ccc ddd eee fff ggg hhh iii filler1 filler2 filler3"
         val state = stateWithLastDetected(t, 9, 15, 22, window, now)
         try {
             Config.applyContinuationSpeed("balanced")
-            assertNull(ContinuationEngine.check(state, listOf(t), now + 5_000),
-                "0.45 coverage must fail the balanced (0.5) floor",)
+            assertNull(
+                ContinuationEngine.check(state, listOf(t), now + 5_000),
+                "0.45 coverage must fail the balanced (0.5) floor",
+            )
 
             Config.applyContinuationSpeed("fast")
             val result = ContinuationEngine.check(state, listOf(t), now + 5_000)
@@ -255,9 +273,11 @@ class ContinuationEngineTest {
     }
 
     @Test fun `a chapter-scope verse that agrees but is mostly unread stays silent`() {
-        val t = fixture(listOf(
+        val t = fixture(
+            listOf(
             EngineVerse("9-15-22", 9, 15, 22, "alpha beta gamma delta epsilon zeta theta iota kappa lambda", false),
-        ))
+        ),
+        )
         assertNull(ContinuationEngine.checkChapterScope(stateWithSticky(9, 15, "alpha beta gamma"), t))
     }
 
@@ -269,10 +289,12 @@ class ContinuationEngineTest {
 
     @Test fun `history in another book with the same chapter number is held to the history floor`() =
         withChapterHistory {
-            val t = fixture(listOf(
+            val t = fixture(
+                listOf(
                 EngineVerse("9-15-1", 9, 15, 1, "gamma delta", false),
                 EngineVerse("10-15-1", 10, 15, 1, "alpha beta gamma delta epsilon zeta", false),
-            ))
+            ),
+            )
             val state = stateWithSticky(9, 15, "alpha beta gamma delta epsilon zeta")
             state.touchChapterHistory(10, 15)
             val result = assertNotNull(ContinuationEngine.checkChapterScope(state, t))
@@ -281,16 +303,20 @@ class ContinuationEngineTest {
 
     @Test fun `an expired sticky still resolves from history`() = withChapterHistory {
         val t = fixture(listOf(EngineVerse("9-10-1", 9, 10, 1, "alpha beta gamma delta epsilon zeta", false)))
-        val state = stateWithSticky(9, 15, "alpha beta gamma delta epsilon zeta",
-            expiresAt = System.currentTimeMillis() - 1_000L,)
+        val state = stateWithSticky(
+            9, 15, "alpha beta gamma delta epsilon zeta",
+            expiresAt = System.currentTimeMillis() - 1_000L,
+        )
         state.touchChapterHistory(9, 10)
         assertEquals(10, assertNotNull(ContinuationEngine.checkChapterScope(state, t)).verse.chapter)
     }
 
-    private val sequential = fixture(listOf(
+    private val sequential = fixture(
+        listOf(
         EngineVerse("9-15-22", 9, 15, 22, "previous verse words here now", false),
         EngineVerse("9-15-23", 9, 15, 23, "alpha beta gamma delta epsilon zeta", false),
-    ))
+    ),
+    )
 
     @Test fun `the sequential check times out after a long silence`() {
         val now = 1_000_000L

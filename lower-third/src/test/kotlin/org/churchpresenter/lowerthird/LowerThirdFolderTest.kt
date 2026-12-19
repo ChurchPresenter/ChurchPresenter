@@ -124,7 +124,10 @@ class LowerThirdFolderTest {
         var openedOn: String? = null
         var onSaved: (() -> Unit)? = null
 
-        lowerThirdTab(folder = dir, onOpenLottieGen = { folder, saved -> openedOn = folder; onSaved = saved }) { _ ->
+        lowerThirdTab(folder = dir, onOpenLottieGen = { folder, saved ->
+            openedOn = folder
+        onSaved = saved
+        }) { _ ->
             onNodeWithText("Generate").performClick()
             waitForIdle()
             assertEquals(dir.absolutePath, openedOn, "the generator saves where this tab reads")
@@ -162,8 +165,10 @@ class LowerThirdFolderTest {
             assertEquals(1, reports.removeAsked, "it asked first")
             assertFalse(File(folder, "Welcome.json").exists())
             assertTrue(File(folder, "Notices.json").exists(), "the other preset is left alone")
-            assertTrue(onAllNodesWithText(LowerThirdLabel.SELECT_PRESET).fetchSemanticsNodes().isNotEmpty(),
-                "the open preset was the one removed, so nothing is open now",)
+            assertTrue(
+                onAllNodesWithText(LowerThirdLabel.SELECT_PRESET).fetchSemanticsNodes().isNotEmpty(),
+                "the open preset was the one removed, so nothing is open now",
+            )
         }
     }
 

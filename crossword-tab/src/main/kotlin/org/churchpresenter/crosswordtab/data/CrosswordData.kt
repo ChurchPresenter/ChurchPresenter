@@ -98,10 +98,19 @@ object CrosswordDecoder {
         for (rawLine in text.lines()) {
             val line = rawLine.trim()
             when {
-                line.startsWith("#") -> { title = line.removePrefix("#").trim(); inLayout = false }
+                line.startsWith("#") -> {
+                    title = line.removePrefix("#").trim()
+                inLayout = false
+                }
                 line.isBlank() -> Unit
-                line.equals("ACROSS:", ignoreCase = true) -> { direction = CrosswordDirection.ACROSS; inLayout = false }
-                line.equals("DOWN:", ignoreCase = true) -> { direction = CrosswordDirection.DOWN; inLayout = false }
+                line.equals("ACROSS:", ignoreCase = true) -> {
+                    direction = CrosswordDirection.ACROSS
+                inLayout = false
+                }
+                line.equals("DOWN:", ignoreCase = true) -> {
+                    direction = CrosswordDirection.DOWN
+                inLayout = false
+                }
                 line.equals("LAYOUT:", ignoreCase = true) -> inLayout = true
                 inLayout -> putLayoutEntry(line, layout)
                 else -> addClue(line, direction, clues)

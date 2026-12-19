@@ -49,7 +49,10 @@ class PresentationTabOptionsTest {
     private val dir = tempDir("cp-presentation-options")
     private val swap = RecentFilesSwap(
         readPaths = { RecentPresentationFiles.file to RecentPresentationFiles.pinnedFile },
-        writePaths = { f, p -> RecentPresentationFiles.file = f; RecentPresentationFiles.pinnedFile = p },
+        writePaths = { f, p ->
+            RecentPresentationFiles.file = f
+        RecentPresentationFiles.pinnedFile = p
+        },
         entries = RecentPresentationFiles.files,
         pinned = RecentPresentationFiles.pinned,
         prefix = "cp-presentation-options-recent",

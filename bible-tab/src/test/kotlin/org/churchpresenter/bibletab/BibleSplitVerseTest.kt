@@ -153,8 +153,10 @@ class BibleSplitVerseTest {
     fun `swapping what is on air reads it again from the other side`() {
         val vm = viewModel("ua.spb", "en.spb")
         val onAir = listOf(
-            SelectedVerse(translationFileName = "en.spb", bookName = "Acts", chapter = 19, verseNumber = 41,
-                verseText = "EN-B", bookId = 44,),
+            SelectedVerse(
+                translationFileName = "en.spb", bookName = "Acts", chapter = 19, verseNumber = 41,
+                verseText = "EN-B", bookId = 44,
+            ),
         )
 
         val read = runBlocking { vm.versesOnAirInStackOrder(onAir) }
@@ -167,8 +169,10 @@ class BibleSplitVerseTest {
     fun `a translation without the verse on air drops out of it`() {
         val vm = viewModel("ua.spb", "en.spb")
         val onAir = listOf(
-            SelectedVerse(translationFileName = "ua.spb", bookName = "Revelation", chapter = 12, verseNumber = 17,
-                verseText = "UA-12:17", bookId = 66,),
+            SelectedVerse(
+                translationFileName = "ua.spb", bookName = "Revelation", chapter = 12, verseNumber = 17,
+                verseText = "UA-12:17", bookId = 66,
+            ),
         )
         File(dir, "en.spb").writeText("##Title: Test EN\n66 Revelation 13\n-----\nB066C013V001\t66\t13\t1\tEN-13:1\n")
         val only = viewModel("ua.spb", "en.spb")
@@ -183,8 +187,10 @@ class BibleSplitVerseTest {
     fun `a passage on air that runs into the next chapter is read again whole`() {
         val vm = viewModel("en.spb", "ua.spb")
         val onAir = listOf(
-            SelectedVerse(translationFileName = "ua.spb", bookName = "Revelation", chapter = 12, verseNumber = 18,
-                verseText = "UA-12:18 UA-13:1", verseRange = "18-13:1", bookId = 66,),
+            SelectedVerse(
+                translationFileName = "ua.spb", bookName = "Revelation", chapter = 12, verseNumber = 18,
+                verseText = "UA-12:18 UA-13:1", verseRange = "18-13:1", bookId = 66,
+            ),
         )
 
         val read = runBlocking { vm.versesOnAirInStackOrder(onAir) }

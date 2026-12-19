@@ -58,7 +58,8 @@ internal data class ColorSwatchDef(
     /** Whether [background] is currently sitting on this tile. */
     fun selects(background: SongBackground, customColors: Set<String>): Boolean = when {
         own -> background.type == SongBackgroundType.COLOR && background.color.lowercase() !in customColors
-        gradient -> background.type == SongBackgroundType.GRADIENT &&
+        gradient ->
+            background.type == SongBackgroundType.GRADIENT &&
             background.color.equals(color, ignoreCase = true) &&
             background.colorEnd.equals(colorEnd, ignoreCase = true)
         else -> background.type == SongBackgroundType.COLOR && background.color.equals(color, ignoreCase = true)

@@ -411,7 +411,10 @@ private fun SongListScope.SongSearchField(modifier: Modifier) {
                     IconButton(
                         icon = painterResource(IconRes.drawable.ic_close),
                         contentDescription = stringResource(Res.string.search_clear),
-                        onClick = { onSearchQueryChange(""); tabFocusRequester.requestFocus() },
+                        onClick = {
+                            onSearchQueryChange("")
+                        tabFocusRequester.requestFocus()
+                        },
                         size = IconButtonSize.Compact,
                         hierarchy = ButtonHierarchy.Tertiary,
                     )

@@ -291,8 +291,10 @@ fun RemoteEventDialogContent(
                     Text(bodyTitle, style = AppTheme.typography.reading, fontWeight = FontWeight.SemiBold)
                     if (event.detail.isNotBlank()) {
                         Spacer(Modifier.height(4.dp))
-                        Text(event.detail, style = AppTheme.typography.body,
-                            color = AppTheme.colors.onSurface.copy(alpha = 0.7f),)
+                        Text(
+                            event.detail, style = AppTheme.typography.body,
+                            color = AppTheme.colors.onSurface.copy(alpha = 0.7f),
+                        )
                     }
                     // Show client identity if present
                     if (event.clientId.isNotBlank()) {
@@ -498,9 +500,11 @@ private fun RemoteClientIdentity(
     isInstanceLinkFollower: Boolean,
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(Res.string.remote_client_label),
+        Text(
+            stringResource(Res.string.remote_client_label),
             style = AppTheme.typography.captionSmall,
-            color = AppTheme.colors.onSurface.copy(alpha = 0.5f),)
+            color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
+        )
         Spacer(Modifier.width(4.dp))
         Column {
             // Label (if set) shown as primary identifier
@@ -532,20 +536,26 @@ private fun RemoteClientIdentity(
         }
         if (isClientKnownAllowed) {
             Spacer(Modifier.width(4.dp))
-            Text(stringResource(Res.string.remote_client_allowed_badge),
+            Text(
+                stringResource(Res.string.remote_client_allowed_badge),
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.primary,)
+                color = AppTheme.colors.primary,
+            )
         } else if (isClientKnownBlocked) {
             Spacer(Modifier.width(4.dp))
-            Text(stringResource(Res.string.remote_client_blocked_badge),
+            Text(
+                stringResource(Res.string.remote_client_blocked_badge),
                 style = AppTheme.typography.captionSmall,
-                color = AppTheme.colors.error,)
+                color = AppTheme.colors.error,
+            )
         }
         if (isInstanceLinkFollower) {
             Spacer(Modifier.width(4.dp))
-            Text(stringResource(Res.string.instance_link_follower_badge),
+            Text(
+                stringResource(Res.string.instance_link_follower_badge),
                 style = AppTheme.typography.captionSmall, fontWeight = FontWeight.SemiBold,
-                color = AppTheme.colors.primary,)
+                color = AppTheme.colors.primary,
+            )
         }
     }
 }

@@ -114,9 +114,11 @@ fun CompanionSatelliteSettingsTab(
 
     fun updateConnection(id: String, block: CompanionSatelliteSettings.() -> CompanionSatelliteSettings) {
         onSettingsChange { s ->
-            s.copy(companionSatelliteConnections = s.companionSatelliteConnections.map {
+            s.copy(
+                companionSatelliteConnections = s.companionSatelliteConnections.map {
                 if (it.id == id) it.block() else it
-            })
+            },
+            )
         }
     }
 
@@ -515,12 +517,16 @@ private fun CompanionPlacements(
             stringResource(Res.string.companion_satellite_show_in_tab),
             connection.showInTab,
             { onUpdate { copy(showInTab = it) } },
-            PlacementShape(connection.tabRows, connection.tabColumns, connection.tabBitmapSize,
-                connection.tabMaxButtonSizeDp,),
+            PlacementShape(
+                connection.tabRows, connection.tabColumns, connection.tabBitmapSize,
+                connection.tabMaxButtonSizeDp,
+            ),
         ) { shape ->
             onUpdate {
-                copy(tabRows = shape.rows, tabColumns = shape.columns, tabBitmapSize = shape.bitmapSize,
-                    tabMaxButtonSizeDp = shape.maxButtonSizeDp,)
+                copy(
+                    tabRows = shape.rows, tabColumns = shape.columns, tabBitmapSize = shape.bitmapSize,
+                    tabMaxButtonSizeDp = shape.maxButtonSizeDp,
+                )
             }
         }
 
@@ -528,12 +534,16 @@ private fun CompanionPlacements(
             stringResource(Res.string.companion_satellite_show_in_left_sidebar),
             connection.showInLeftSidebar,
             { onUpdate { copy(showInLeftSidebar = it) } },
-            PlacementShape(connection.leftSidebarRows, connection.leftSidebarColumns,
-                connection.leftSidebarBitmapSize, connection.leftSidebarMaxButtonSizeDp,),
+            PlacementShape(
+                connection.leftSidebarRows, connection.leftSidebarColumns,
+                connection.leftSidebarBitmapSize, connection.leftSidebarMaxButtonSizeDp,
+            ),
         ) { shape ->
             onUpdate {
-                copy(leftSidebarRows = shape.rows, leftSidebarColumns = shape.columns,
-                    leftSidebarBitmapSize = shape.bitmapSize, leftSidebarMaxButtonSizeDp = shape.maxButtonSizeDp,)
+                copy(
+                    leftSidebarRows = shape.rows, leftSidebarColumns = shape.columns,
+                    leftSidebarBitmapSize = shape.bitmapSize, leftSidebarMaxButtonSizeDp = shape.maxButtonSizeDp,
+                )
             }
         }
 
@@ -541,13 +551,17 @@ private fun CompanionPlacements(
             stringResource(Res.string.companion_satellite_show_in_right_sidebar),
             connection.showInRightSidebar,
             { onUpdate { copy(showInRightSidebar = it) } },
-            PlacementShape(connection.rightSidebarRows, connection.rightSidebarColumns,
-                connection.rightSidebarBitmapSize, connection.rightSidebarMaxButtonSizeDp,),
+            PlacementShape(
+                connection.rightSidebarRows, connection.rightSidebarColumns,
+                connection.rightSidebarBitmapSize, connection.rightSidebarMaxButtonSizeDp,
+            ),
         ) { shape ->
             onUpdate {
-                copy(rightSidebarRows = shape.rows, rightSidebarColumns = shape.columns,
+                copy(
+                    rightSidebarRows = shape.rows, rightSidebarColumns = shape.columns,
                     rightSidebarBitmapSize = shape.bitmapSize,
-                    rightSidebarMaxButtonSizeDp = shape.maxButtonSizeDp,)
+                    rightSidebarMaxButtonSizeDp = shape.maxButtonSizeDp,
+                )
             }
         }
     }

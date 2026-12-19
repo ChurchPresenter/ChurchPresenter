@@ -115,7 +115,10 @@ class VideoFirstFrameTest {
     fun `an empty cached frame, left by a run cut short, is extracted again`() {
         assumeTrue(!isWindows, "needs a shell script to stand in for ffmpeg")
         val clip = video()
-        VideoFirstFrame.cacheFileFor(clip, cache).also { it.parentFile.mkdirs(); it.createNewFile() }
+        VideoFirstFrame.cacheFileFor(clip, cache).also {
+            it.parentFile.mkdirs()
+        it.createNewFile()
+        }
         val ffmpeg = stub("ffmpeg-redo", "for last; do :; done; printf 'jpeg' > \"${'$'}last\"")
 
         val frame = VideoFirstFrame.extract(clip, cache, ffmpeg = ffmpeg.path)

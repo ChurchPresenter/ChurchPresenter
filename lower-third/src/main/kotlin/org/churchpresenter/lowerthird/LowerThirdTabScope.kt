@@ -310,7 +310,10 @@ internal fun LowerThirdTabScope.LowerThirdAtemEffects() {
     // Auto-dismiss a remote upload error after a while (success self-clears server-side)
     LaunchedEffect(remoteUpload?.error) {
         val errored = remoteUpload
-        if (errored?.error != null) { delay(LOWER_THIRD_UPLOAD_ERROR_DISPLAY_MS); AtemUploadStatus.clear(errored.id) }
+        if (errored?.error != null) {
+            delay(LOWER_THIRD_UPLOAD_ERROR_DISPLAY_MS)
+        AtemUploadStatus.clear(errored.id)
+        }
     }
 
     // Fetch media pool slot info + FPS when dialog opens or mode toggles
@@ -352,10 +355,12 @@ internal fun LowerThirdTabScope.LowerThirdSelectionEffects() {
     }
 
     LaunchedEffect(composition) { if (composition != null) isCompositionLoading = false }
-    LaunchedEffect(jsonContent) { if (jsonContent.isNotBlank()) {
+    LaunchedEffect(jsonContent) {
+        if (jsonContent.isNotBlank()) {
         delay(LOWER_THIRD_COMPOSITION_LOAD_SETTLE_MS)
         isCompositionLoading = false
-    } }
+    }
+    }
 
     // Reset when file changes
     LaunchedEffect(selectedFile) {

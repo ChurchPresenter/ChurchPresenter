@@ -72,7 +72,10 @@ class ScreenCaptureWindowPickerTest {
     @Test
     fun `refreshing asks the desktop again`() {
         var asked = 0
-        panel({ asked++; open }) { _ ->
+        panel({
+            asked++
+        open
+        }) { _ ->
             onNodeWithText("Refresh Window List").performClick()
             waitForIdle()
         }

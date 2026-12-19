@@ -46,7 +46,10 @@ class QATabRowStatesTest {
     fun `an approved question with no votes shows no counts`() {
         qaTab(
             settings = voting(),
-            seed = { askAll("nobody voted"); approveQuestion(questions.single().id) },
+            seed = {
+                askAll("nobody voted")
+            approveQuestion(questions.single().id)
+            },
         ) { _, _, _ ->
             assertFalse(showsContainingText("▲"), renderedText().toString())
             assertFalse(showsContainingText("▼"))

@@ -114,9 +114,13 @@ class ProfileLinkUiTest {
             assertTrue(countTag(OVERRIDE_DOT_TAG) >= 1)
             assertShown("Sanctuary: 70")
             // The section list counts them per page.
-            assertTrue(onAllNodes(hasTextExactly("2") and hasAnyAncestor(hasTestTag(CHANGES_CHIP_TAG)),
-                    useUnmergedTree = true,)
-                .fetchSemanticsNodes().isNotEmpty())
+            assertTrue(
+                onAllNodes(
+                    hasTextExactly("2") and hasAnyAncestor(hasTestTag(CHANGES_CHIP_TAG)),
+                    useUnmergedTree = true,
+                )
+                .fetchSemanticsNodes().isNotEmpty(),
+            )
         }
 
     @Test
@@ -180,7 +184,8 @@ class ProfileLinkUiTest {
             listOf(
                 "look.media.pictures", "look.media.video", "look.slide.web", "look.slide.canvas", "look.graphics",
             ).associateWith { path ->
-                { p: OutputProfile ->
+                {
+                    p: OutputProfile ->
                     when (path) {
                         "look.media.pictures" -> p.withLook { copy(media = media.copy(pictures = false)) }
                         "look.media.video" -> p.withLook { copy(media = media.copy(video = false)) }
@@ -193,13 +198,23 @@ class ProfileLinkUiTest {
         ),
     ) { _ ->
         select("youth")
-        assertEquals(6, onAllNodes(hasTestTag(REVERT_LINK_TAG) and hasAnyAncestor(hasTestTag(CONTEXT_CARD_TAG)),
-                useUnmergedTree = true,)
-            .fetchSemanticsNodes().size)
+        assertEquals(
+            6,
+            onAllNodes(
+                hasTestTag(REVERT_LINK_TAG) and hasAnyAncestor(hasTestTag(CONTEXT_CARD_TAG)),
+                useUnmergedTree = true,
+            )
+            .fetchSemanticsNodes().size,
+        )
         tap(linkTag("Show 2 more"))
-        assertEquals(8, onAllNodes(hasTestTag(REVERT_LINK_TAG) and hasAnyAncestor(hasTestTag(CONTEXT_CARD_TAG)),
-                useUnmergedTree = true,)
-            .fetchSemanticsNodes().size)
+        assertEquals(
+            8,
+            onAllNodes(
+                hasTestTag(REVERT_LINK_TAG) and hasAnyAncestor(hasTestTag(CONTEXT_CARD_TAG)),
+                useUnmergedTree = true,
+            )
+            .fetchSemanticsNodes().size,
+        )
     }
 
     @Test
@@ -255,7 +270,9 @@ class ProfileLinkUiTest {
             segment("Lower third").performClick()
             waitForIdle()
             assertEquals(Constants.DISPLAY_MODE_FULLSCREEN, made.last().displayMode)
-            assertEquals(Constants.DISPLAY_MODE_FULLSCREEN,
-                    get().projectionSettings.outputProfiles.last { it.parentId == "main" }.displayMode,)
+            assertEquals(
+                Constants.DISPLAY_MODE_FULLSCREEN,
+                    get().projectionSettings.outputProfiles.last { it.parentId == "main" }.displayMode,
+            )
         }
 }

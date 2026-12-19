@@ -26,19 +26,23 @@ fun CompanionServer.updatePresentationRemoteSettings(settings: PresentationRemot
 fun CompanionServer.updateAutoScrollInterval(secs: Int) {
     if (_autoScrollInterval == secs) return
     _autoScrollInterval = secs
-    broadcast(WebSocketMessage(
+    broadcast(
+        WebSocketMessage(
         type = Constants.WS_EVENT_PRESENTATION_AUTO_SCROLL_CHANGED,
         payload = """{"autoScrollInterval":$secs}""",
-    ))
+    ),
+    )
 }
 
 fun CompanionServer.updateLoopingState(looping: Boolean) {
     if (_presentationIsLooping == looping) return
     _presentationIsLooping = looping
-    broadcast(WebSocketMessage(
+    broadcast(
+        WebSocketMessage(
         type = Constants.WS_EVENT_PRESENTATION_LOOP_CHANGED,
         payload = """{"looping":$looping}""",
-    ))
+    ),
+    )
 }
 
 fun CompanionServer.clearPresentationState() {
@@ -47,19 +51,23 @@ fun CompanionServer.clearPresentationState() {
     _currentSlideTotalCount = 0
     _presentationIsPlaying = false
     _presentationIsLive = false
-    broadcast(WebSocketMessage(
+    broadcast(
+        WebSocketMessage(
         type = Constants.WS_EVENT_PRESENTATION_SLIDE_CHANGED,
         payload = """{"id":"","index":0,"total":0,"isPlaying":false,"isLive":false}""",
-    ))
+    ),
+    )
 }
 
 fun CompanionServer.updatePresentationLiveStatus(isLive: Boolean) {
     if (_presentationIsLive == isLive) return
     _presentationIsLive = isLive
-    broadcast(WebSocketMessage(
+    broadcast(
+        WebSocketMessage(
         type = Constants.WS_EVENT_PRESENTATION_LIVE_CHANGED,
         payload = """{"isLive":$isLive}""",
-    ))
+    ),
+    )
 }
 
 fun CompanionServer.broadcastSlideChange(id: String, index: Int, total: Int, isPlaying: Boolean) {
@@ -68,19 +76,23 @@ fun CompanionServer.broadcastSlideChange(id: String, index: Int, total: Int, isP
     _currentSlideTotalCount = total
     _presentationIsPlaying = isPlaying
     val note = presentations._presentationNotes[id]?.getOrNull(index) ?: ""
-    broadcast(WebSocketMessage(
+    broadcast(
+        WebSocketMessage(
         type = Constants.WS_EVENT_PRESENTATION_SLIDE_CHANGED,
         payload = """{"id":"$id","index":$index,"total":$total,"isPlaying":$isPlaying,"isLive":""" +
             """$_presentationIsLive,"notes":"${jsonEscape(note)}"}""",
-    ))
+    ),
+    )
 }
 
 fun CompanionServer.broadcastFreezeChange(frozen: Boolean) {
     _presentationFrozen = frozen
-    broadcast(WebSocketMessage(
+    broadcast(
+        WebSocketMessage(
         type = Constants.WS_EVENT_PRESENTATION_FREEZE_CHANGED,
         payload = """{"frozen":$frozen}""",
-    ))
+    ),
+    )
 }
 
 /**

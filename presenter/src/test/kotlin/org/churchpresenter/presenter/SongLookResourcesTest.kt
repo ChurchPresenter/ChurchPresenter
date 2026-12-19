@@ -25,7 +25,10 @@ class SongLookResourcesTest {
         var key by mutableStateOf(false)
         var res: SongLookResources? = null
         setContent { res = rememberSongLookResources(ss, lowerThird, key) }
-        fun look(): SongLookResources { waitForIdle(); return checkNotNull(res) }
+        fun look(): SongLookResources {
+            waitForIdle()
+        return checkNotNull(res)
+        }
 
         assertEquals(parseHexColor(SongSettings().lyricsColor), look().lyricsColor)
 

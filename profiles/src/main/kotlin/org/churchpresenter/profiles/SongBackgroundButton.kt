@@ -160,13 +160,19 @@ fun SongBackgroundButton(
                         onApplyToSongbook = onApplyToSongbook,
                         // Closing by the X or by clicking away is a cancel, as it is for a quick
                         // tray tile: Save is the only route that keeps an edit.
-                        onDismiss = { revert(); onExpandedChange(false) },
+                        onDismiss = {
+                            revert()
+                        onExpandedChange(false)
+                        },
                         scopes = scopes,
                         scopeIndex = scopeIndex,
                         onScopeChange = onScopeChange,
                         footer = {
                             SongBackgroundPanelFooter(
-                                onCancel = { revert(); onExpandedChange(false) },
+                                onCancel = {
+                                    revert()
+                                onExpandedChange(false)
+                                },
                                 onSave = { onExpandedChange(false) },
                             )
                         },

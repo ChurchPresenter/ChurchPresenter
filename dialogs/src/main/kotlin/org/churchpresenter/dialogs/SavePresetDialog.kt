@@ -80,7 +80,12 @@ fun SavePresetDialogContent(
     val trimmed = name.trim()
     val canSave = trimmed.isNotEmpty()
     val replaces = existingNames.firstOrNull { it.equals(trimmed, ignoreCase = true) }
-    val confirm = { if (canSave) { onConfirm(trimmed); onDismiss() } }
+    val confirm = {
+        if (canSave) {
+        onConfirm(trimmed)
+    onDismiss()
+    }
+    }
 
     SheetScaffold(
         title = stringResource(Res.string.save_preset),
@@ -115,7 +120,12 @@ fun SavePresetDialogContent(
                     .fillMaxWidth()
                     .onPreviewKeyEvent { event ->
                         val enter = event.key == Key.Enter || event.key == Key.NumPadEnter
-                        if (event.type == KeyEventType.KeyDown && enter) { confirm(); true } else false
+                        if (event.type == KeyEventType.KeyDown && enter) {
+                            confirm()
+                        true
+                        } else {
+                            false
+                        }
                     },
             )
             // Not in the design, but a silent overwrite is worse than one extra line.

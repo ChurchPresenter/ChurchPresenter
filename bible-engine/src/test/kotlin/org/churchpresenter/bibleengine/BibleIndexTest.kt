@@ -22,11 +22,17 @@ class BibleIndexTest {
         )
     }
 
-    private val index = BibleIndex(listOf(fixture(listOf(
+    private val index = BibleIndex(
+        listOf(
+            fixture(
+                listOf(
         EngineVerse("40-11-28", 40, 11, 28, "придите ко мне все труждающиеся и обремененные и я успокою вас", false),
         EngineVerse("40-11-29", 40, 11, 29, "возьмите иго мое на себя и научитесь от меня", false),
         EngineVerse("40-11-30", 40, 11, 30, "ибо иго мое благо и бремя мое легко", false),
-    ))))
+    ),
+            ),
+        ),
+    )
 
     @Test fun `exact query finds the right verse`() {
         val top = index.search("труждающиеся и обремененные я успокою").firstOrNull()
@@ -54,7 +60,8 @@ class BibleIndexTest {
     @Test fun `window straddling adjacent verses is not treated as ambiguous`() {
         // The runner-up here is the NEXT verse of the same passage (the window covers both) —
         // the ratio gate must pick a different-chapter competitor instead of suppressing.
-        val t = fixture(listOf(
+        val t = fixture(
+            listOf(
             EngineVerse(
                 "40-11-28",
                 40,
@@ -65,7 +72,8 @@ class BibleIndexTest {
             ),
             EngineVerse("40-11-29", 40, 11, 29, "возьмите иго мое на себя и научитесь от меня", false),
             EngineVerse("40-5-3", 40, 5, 3, "блаженны нищие духом ибо их есть царство небесное", false),
-        ))
+        ),
+        )
         val idx = BibleIndex(listOf(t))
         val window = "христос говорит придите ко мне все туждающие обремененные я успокою вас возьмите иго"
         val result = ReverseLookup.search(window, idx, listOf(t))

@@ -486,9 +486,18 @@ private fun ClearLayersButton(
             ClearLayersMenuItems(
                 groups = appSettings.clearGroups,
                 onAir = presenterManager.program.value.keys,
-                onClearGroup = { menuOpen = false; presenterManager.clearGroup(it) },
-                onClearLayer = { menuOpen = false; presenterManager.clearLayer(it) },
-                onEdit = { menuOpen = false; editing = true },
+                onClearGroup = {
+                    menuOpen = false
+                presenterManager.clearGroup(it)
+                },
+                onClearLayer = {
+                    menuOpen = false
+                presenterManager.clearLayer(it)
+                },
+                onEdit = {
+                    menuOpen = false
+                editing = true
+                },
                 layers = layers,
             )
         }

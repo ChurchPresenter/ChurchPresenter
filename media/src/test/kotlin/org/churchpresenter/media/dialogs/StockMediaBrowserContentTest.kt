@@ -108,14 +108,18 @@ class StockMediaBrowserContentTest {
                 MaterialTheme {
                     var key by remember { mutableStateOf(pexelsApiKey) }
                     var tab by remember { mutableStateOf(0) }
-                    val pexelsVm = remember { StockMediaViewModel(
+                    val pexelsVm = remember {
+                        StockMediaViewModel(
                         StockMediaClient.StockMediaType.PHOTO,
                         StockMediaClient.StockSource.PEXELS,
-                    ) }
-                    val pixabayVm = remember { StockMediaViewModel(
+                    )
+                    }
+                    val pixabayVm = remember {
+                        StockMediaViewModel(
                         StockMediaClient.StockMediaType.PHOTO,
                         StockMediaClient.StockSource.PIXABAY,
-                    ) }
+                    )
+                    }
                     StockMediaBrowserDialogContent(
                         openUrl = openUrl,
                         copyText = copyText,
@@ -356,11 +360,13 @@ class StockMediaBrowserContentTest {
     fun `downloading a result invokes the onMediaDownloaded callback with the saved file's path`() =
         dialog(pexelsApiKey = "a-key") { _, downloaded ->
         val saved = File.createTempFile("stock", ".jpg").also { it.deleteOnExit() }
-        coEvery { StockMediaClient.download(
+        coEvery {
+            StockMediaClient.download(
             any(),
             any(),
             any(),
-        ) } returns StockMediaClient.DownloadOutcome.Success(saved)
+        )
+        } returns StockMediaClient.DownloadOutcome.Success(saved)
         searchReturns(StockMediaClient.SearchOutcome.Success(listOf(item("1")), hasMore = false))
 
         onNodeWithText("Search for photos…").performTextInput("worship")

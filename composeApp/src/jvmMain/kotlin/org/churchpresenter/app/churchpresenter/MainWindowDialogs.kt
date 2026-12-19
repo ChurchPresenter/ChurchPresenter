@@ -113,7 +113,10 @@ internal fun MainWindowScope.SettingsDialogs() {
                 appSettings = updated
                 settingsManager.saveSettings(updated)
             },
-            onDismiss = { showKeyboardShortcutsDialog = false; dialogDismissSignal++ },
+            onDismiss = {
+                showKeyboardShortcutsDialog = false
+            dialogDismissSignal++
+            },
         )
         CustomizeThemeDialog(
             isVisible = showCustomizeThemeDialog,
@@ -139,7 +142,10 @@ internal fun MainWindowScope.SettingsDialogs() {
                 settingsManager.saveSettings(appSettings)
                 onThemeCustomizationChange(themeCustomizationFrom(appSettings, screenMaxUiScale(window)))
             },
-            onDismiss = { showCustomizeThemeDialog = false; dialogDismissSignal++ },
+            onDismiss = {
+                showCustomizeThemeDialog = false
+            dialogDismissSignal++
+            },
             maxUiScale = screenMaxUiScale(window),
         )
     }
@@ -153,7 +159,10 @@ internal fun MainWindowScope.InfoDialogs() {
             isVisible = showStatisticsDialog,
             theme = theme,
             statisticsManager = statisticsManager,
-            onDismiss = { showStatisticsDialog = false; dialogDismissSignal++ },
+            onDismiss = {
+                showStatisticsDialog = false
+            dialogDismissSignal++
+            },
         )
         InstanceLinkDialog(
             isVisible = showInstanceLinkDialog,
@@ -179,11 +188,17 @@ internal fun MainWindowScope.InfoDialogs() {
                 setInstanceLinkEnabled(false)
                 instanceLinkViewModel.disconnect()
             },
-            onDismiss = { showInstanceLinkDialog = false; dialogDismissSignal++ },
+            onDismiss = {
+                showInstanceLinkDialog = false
+            dialogDismissSignal++
+            },
         )
         AboutDialog(
             isVisible = showAboutDialog,
-            onDismiss = { showAboutDialog = false; dialogDismissSignal++ },
+            onDismiss = {
+                showAboutDialog = false
+            dialogDismissSignal++
+            },
             appSettings = appSettings,
             identity = appTelemetryIdentity,
             theme = theme,
@@ -207,7 +222,10 @@ internal fun MainWindowScope.InfoDialogs() {
                 contactDialogInitialType = CONTACT_TYPE_TESTIMONIAL
                 showContactDialog = true
             },
-            onDismiss = { showStoryPrompt = false; dialogDismissSignal++ },
+            onDismiss = {
+                showStoryPrompt = false
+            dialogDismissSignal++
+            },
         )
     }
 }

@@ -113,9 +113,7 @@ fun SceneCanvas(
                 .onSizeChanged { canvasSize = it }
                 .then(
                     if (isInteractive && activeTool == "select") {
-                        Modifier.pointerInput(Unit) {
-                            detectTapGestures { onSourceSelected(null) }
-                        }
+                        Modifier.pointerInput(Unit) { detectTapGestures { onSourceSelected(null) } }
                     } else if (isInteractive && activeTool != "select") {
                         // Drawing mode pointer input
                         Modifier.pointerInput(activeTool, drawingStrokeColor, drawingFillColor, drawingStrokeWidth) {
@@ -188,8 +186,10 @@ fun SceneCanvas(
                 )
             }
             // The selected layer's grip goes above them all, so a covered layer can still be moved.
-            SelectedSourceGrip(drawn.sources, selectedSourceId.takeIf { isInteractive }, Size(cw, ch), activeTool,
-                onTransformChanged,) { activeSnapLines = it }
+            SelectedSourceGrip(
+                drawn.sources, selectedSourceId.takeIf { isInteractive }, Size(cw, ch), activeTool,
+                onTransformChanged,
+            ) { activeSnapLines = it }
 
             // Draw snap guide lines
             if (activeSnapLines.isNotEmpty() && cw > 0 && ch > 0) SnapGuides(activeSnapLines)
@@ -484,7 +484,8 @@ internal data class ResizeHandleDef(
  */
 internal fun resizeHandles(canvasWidth: Float, canvasHeight: Float): List<ResizeHandleDef> = listOf(
     ResizeHandleDef(0f, 0f, Cursor.NW_RESIZE_CURSOR) { t, d ->
-        val dx = d.x / canvasWidth; val dy = d.y / canvasHeight
+        val dx = d.x / canvasWidth
+        val dy = d.y / canvasHeight
         t.copy(x = t.x + dx, y = t.y + dy, width = t.width - dx, height = t.height - dy)
     },
     ResizeHandleDef(HANDLE_MIDPOINT, 0f, Cursor.N_RESIZE_CURSOR) { t, d ->
@@ -492,7 +493,8 @@ internal fun resizeHandles(canvasWidth: Float, canvasHeight: Float): List<Resize
         t.copy(y = t.y + dy, height = t.height - dy)
     },
     ResizeHandleDef(1f, 0f, Cursor.NE_RESIZE_CURSOR) { t, d ->
-        val dx = d.x / canvasWidth; val dy = d.y / canvasHeight
+        val dx = d.x / canvasWidth
+        val dy = d.y / canvasHeight
         t.copy(y = t.y + dy, width = t.width + dx, height = t.height - dy)
     },
     ResizeHandleDef(0f, HANDLE_MIDPOINT, Cursor.W_RESIZE_CURSOR) { t, d ->
@@ -504,7 +506,8 @@ internal fun resizeHandles(canvasWidth: Float, canvasHeight: Float): List<Resize
         t.copy(width = t.width + dx)
     },
     ResizeHandleDef(0f, 1f, Cursor.SW_RESIZE_CURSOR) { t, d ->
-        val dx = d.x / canvasWidth; val dy = d.y / canvasHeight
+        val dx = d.x / canvasWidth
+        val dy = d.y / canvasHeight
         t.copy(x = t.x + dx, width = t.width - dx, height = t.height + dy)
     },
     ResizeHandleDef(HANDLE_MIDPOINT, 1f, Cursor.S_RESIZE_CURSOR) { t, d ->
@@ -512,7 +515,8 @@ internal fun resizeHandles(canvasWidth: Float, canvasHeight: Float): List<Resize
         t.copy(height = t.height + dy)
     },
     ResizeHandleDef(1f, 1f, Cursor.SE_RESIZE_CURSOR) { t, d ->
-        val dx = d.x / canvasWidth; val dy = d.y / canvasHeight
+        val dx = d.x / canvasWidth
+        val dy = d.y / canvasHeight
         t.copy(width = t.width + dx, height = t.height + dy)
     },
 )

@@ -74,7 +74,8 @@ class BebliaCatalogIndexTest {
         nt: Int = 27,
     ) = """{"file":"$file","sha":"$sha","size":$size,"title":"$title","id":"$id","lang":"$lang",
         "langName":"$langName","langFrom":"filename","rights":"$rights",
-        "url":"https://example.invalid/x","ot":$ot,"nt":$nt}""".trimIndent().replace("\n", "")
+        "url":"https://example.invalid/x","ot":$ot,"nt":$nt}
+""".trimIndent().replace("\n", "")
 
     private fun manifest(vararg entries: String, commit: String = "0".repeat(40)) =
         """{"schemaVersion":1,"commit":"$commit","bibles":[${entries.joinToString(",")}]}"""
@@ -164,7 +165,8 @@ class BebliaCatalogIndexTest {
     @Test
     fun `unknown fields are ignored so the archive can add a column without an app release`() {
         val body = """{"schemaVersion":1,"commit":"${"0".repeat(40)}","generatedAt":"2026-08-10",
-            "bibles":[{"file":"x.xml","lang":"ENG","id":"A","somethingNew":42}]}""".trimIndent().replace("\n", "")
+            "bibles":[{"file":"x.xml","lang":"ENG","id":"A","somethingNew":42}]}
+""".trimIndent().replace("\n", "")
 
         val index = assertIs<BebliaCatalogIndex.IndexOutcome.Success>(BebliaCatalogIndex.parseCatalog(body)).index
         assertEquals("ENG_A", index.modules.single().fileStem)

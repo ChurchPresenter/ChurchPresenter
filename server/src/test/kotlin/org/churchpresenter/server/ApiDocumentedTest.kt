@@ -84,7 +84,10 @@ class ApiDocumentedTest {
         val values = Constants::class.java.declaredFields
             .filter { Modifier.isStatic(it.modifiers) }
             .filter { it.name.startsWith("WS_EVENT_") || it.name.startsWith("WS_CMD_") }
-            .map { it.isAccessible = true; it.name to it.get(null) as String }
+            .map {
+                it.isAccessible = true
+            it.name to it.get(null) as String
+            }
         assertTrue(values.size > 20, "the constants were not read: $values")
 
         val missing = values.filter { (_, value) -> "`$value`" !in doc }

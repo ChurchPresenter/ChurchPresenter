@@ -106,8 +106,10 @@ class InstanceLinkLoggerTest {
     fun `quotes backslashes and newlines in values do not corrupt the line`() {
         InstanceLinkLogger.log(
             InstanceLinkLogSide.FOLLOWER, "unit_escaping",
-            mapOf("payload" to """a "quoted" value with \backslash and
-a newline"""),
+            mapOf(
+                "payload" to """a "quoted" value with \backslash and
+a newline""",
+            ),
         )
         // Parsing at all is the assertion; lastRowFor throws on invalid JSON.
         val payload = assertNotNull(lastRowFor("unit_escaping").str("payload"))

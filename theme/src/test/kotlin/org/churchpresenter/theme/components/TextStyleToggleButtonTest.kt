@@ -38,7 +38,10 @@ class TextStyleToggleButtonTest {
             MaterialTheme {
                 TextStyleToggleButton(
                     label = "B", tooltip = "Bold", isActive = bold, fontWeight = FontWeight.Bold,
-                    onClick = { clicks++; bold = !bold },
+                    onClick = {
+                        clicks++
+                    bold = !bold
+                    },
                 )
             }
         }

@@ -55,7 +55,10 @@ class InstanceLinkClientTest {
         var commandNoAck = 0
 
         fun client() = InstanceLinkClient(
-            onStatusChanged = { status = it; statusHistory.add(it) },
+            onStatusChanged = {
+                status = it
+            statusHistory.add(it)
+            },
             onScheduleUpdated = { scheduleUpdates++ },
             onLiveStateUpdated = {},
             onDisplayCleared = {},
@@ -170,12 +173,16 @@ class InstanceLinkClientTest {
         awaitUntil("DISCONNECTED") { callbacks.status == InstanceLinkStatus.DISCONNECTED }
 
         val scheduleUpdatesAtDisconnect = callbacks.scheduleUpdates
-        server.updateSchedule(listOf(ScheduleItem.LabelItem(
+        server.updateSchedule(
+            listOf(
+                ScheduleItem.LabelItem(
             id = "l1",
             text = "Offering",
             textColor = "#FFFFFF",
             backgroundColor = "#000000",
-        )))
+        ),
+            ),
+        )
         Thread.sleep(200) // a bounded settle window to prove a *negative* — nothing more arrives
         assertEquals(
             scheduleUpdatesAtDisconnect,
@@ -274,7 +281,10 @@ class InstanceLinkClientTest {
     fun `the next-previous picture and slide commands each reach their own primary flow`() {
         val (client, _) = connectedClient()
         try {
-            var nextPicture = false; var prevPicture = false; var nextSlide = false; var prevSlide = false
+            var nextPicture = false
+            var prevPicture = false
+            var nextSlide = false
+            var prevSlide = false
             collecting(server.onNextPicture) { nextPicture = true }
             collecting(server.onPreviousPicture) { prevPicture = true }
             collecting(server.onNextSlide) { nextSlide = true }
@@ -298,7 +308,10 @@ class InstanceLinkClientTest {
         val (client, _) = connectedClient()
         try {
             val asked = mutableListOf<String>()
-            collecting(server.onRemoveFromSchedule) { asked.add(it.id); it.decision.complete(true) }
+            collecting(server.onRemoveFromSchedule) {
+                asked.add(it.id)
+            it.decision.complete(true)
+            }
             client.sendRemoveFromSchedule("item-9")
             awaitUntil("the operator to be asked") { asked.isNotEmpty() }
             assertEquals("item-9", asked.single())
@@ -314,7 +327,10 @@ class InstanceLinkClientTest {
         val (client, callbacks) = connectedClient()
         try {
             val asked = mutableListOf<ScheduleItem>()
-            collecting(server.onProject) { asked.add(it.item); it.decision.complete(true) }
+            collecting(server.onProject) {
+                asked.add(it.item)
+            it.decision.complete(true)
+            }
 
             val item = ScheduleItem.LabelItem(
                 id = "proj-1",
@@ -340,7 +356,10 @@ class InstanceLinkClientTest {
         val (client, _) = connectedClient()
         try {
             val asked = mutableListOf<ScheduleItem>()
-            collecting(server.onAddToSchedule) { asked.add(it.item); it.decision.complete(true) }
+            collecting(server.onAddToSchedule) {
+                asked.add(it.item)
+            it.decision.complete(true)
+            }
 
             val item = ScheduleItem.LabelItem(
                 id = "add-1",
@@ -362,7 +381,10 @@ class InstanceLinkClientTest {
         val (client, _) = connectedClient()
         try {
             val asked = mutableListOf<Int?>()
-            collecting(server.onAddToSchedule) { asked.add(it.index); it.decision.complete(true) }
+            collecting(server.onAddToSchedule) {
+                asked.add(it.index)
+            it.decision.complete(true)
+            }
 
             client.sendAddToSchedule(ScheduleItem.LabelItem("add-2", "Offering", "#FFFFFF", "#000000"), 2)
 
@@ -378,7 +400,10 @@ class InstanceLinkClientTest {
         val (client, _) = connectedClient()
         try {
             val asked = mutableListOf<ScheduleItem>()
-            collecting(server.onAddToSchedule) { asked.add(it.item); it.decision.complete(true) }
+            collecting(server.onAddToSchedule) {
+                asked.add(it.item)
+            it.decision.complete(true)
+            }
 
             client.sendAddToSchedule(
                 ScheduleItem.PictureItem(
@@ -412,7 +437,8 @@ class InstanceLinkClientTest {
 
     @Test
     fun `fetchSongDetail returns the primary's song, sections included`() {
-        server.updateSongs(listOf(
+        server.updateSongs(
+            listOf(
             SongItem(
                 number = "42",
                 title = "Amazing Grace",
@@ -420,7 +446,8 @@ class InstanceLinkClientTest {
                 author = "Newton",
                 lyrics = listOf("Amazing grace"),
             ),
-        ))
+        ),
+        )
         val (client, _) = connectedClient()
         try {
             val detail = runBlocking { client.fetchSongDetail("42", "Hymnal") }
@@ -587,10 +614,14 @@ class InstanceLinkClientTest {
         )
         val (client, _) = connectedClient()
         try {
-            awaitUntil("presentation to be published") { runBlocking { client.fetchPresentationSlideBytes(
+            awaitUntil("presentation to be published") {
+                runBlocking {
+                    client.fetchPresentationSlideBytes(
                 "pres-1",
                 0,
-            ) } != null }
+            )
+                } != null
+            }
             val bytes = runBlocking { client.fetchPresentationSlideBytes("pres-1", 0) }
             assertEquals(slideBytes.toList(), bytes?.toList())
         } finally {

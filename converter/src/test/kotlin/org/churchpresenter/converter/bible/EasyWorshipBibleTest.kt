@@ -42,8 +42,10 @@ class EasyWorshipBibleTest {
                         "abbrev_name TEXT, lang_code TEXT, plugin_version INT8, format_version INT8, " +
                         "copyright TEXT NULL, license TEXT NULL)",
                 )
-                st.execute("CREATE TABLE books (rowid INTEGER PRIMARY KEY, name TEXT, " +
-                    "abbrev_name TEXT, verse_info BLOB)")
+                st.execute(
+                    "CREATE TABLE books (rowid INTEGER PRIMARY KEY, name TEXT, " +
+                    "abbrev_name TEXT, verse_info BLOB)",
+                )
                 st.execute("CREATE TABLE streams (rowid INTEGER PRIMARY KEY, stream BLOB)")
             }
             if (header) {
@@ -58,10 +60,15 @@ class EasyWorshipBibleTest {
             books.forEach { (number, book) ->
                 val (index, text) = encode(number, book.second)
                 db.prepareStatement("INSERT INTO books VALUES (?, ?, '', ?)").use {
-                    it.setInt(1, number); it.setString(2, book.first); it.setBytes(3, index); it.executeUpdate()
+                    it.setInt(1, number)
+                    it.setString(2, book.first)
+                    it.setBytes(3, index)
+                    it.executeUpdate()
                 }
                 db.prepareStatement("INSERT INTO streams VALUES (?, ?)").use {
-                    it.setInt(1, number); it.setBytes(2, deflate(text)); it.executeUpdate()
+                    it.setInt(1, number)
+                    it.setBytes(2, deflate(text))
+                    it.executeUpdate()
                 }
             }
         }
@@ -85,8 +92,10 @@ class EasyWorshipBibleTest {
 
     private fun deflate(text: String): ByteArray {
         val deflater = Deflater()
-        deflater.setInput(text.toByteArray(Charsets.UTF_8)); deflater.finish()
-        val out = ByteArrayOutputStream(); val chunk = ByteArray(1024)
+        deflater.setInput(text.toByteArray(Charsets.UTF_8))
+        deflater.finish()
+        val out = ByteArrayOutputStream()
+        val chunk = ByteArray(1024)
         while (!deflater.finished()) out.write(chunk, 0, deflater.deflate(chunk))
         deflater.end()
         return out.toByteArray()

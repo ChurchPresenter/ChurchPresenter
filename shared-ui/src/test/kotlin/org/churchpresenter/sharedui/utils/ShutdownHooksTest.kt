@@ -62,10 +62,13 @@ class ShutdownHooksTest {
     @Test
     fun `a failure part way through does not undo what already ran`() {
         val done = mutableListOf<String>()
-        assertEquals(null, escapedFrom {
+        assertEquals(
+            null,
+            escapedFrom {
             done += "stopped tunnel"
             error("could not release the rest")
-        })
+        },
+        )
         assertTrue(done.contains("stopped tunnel"))
     }
 }

@@ -61,7 +61,10 @@ data class DictionaryVersesResponse(
  * test builds its own over a fixture.
  */
 class StrongsDictionaryRepository(private val files: DictionaryFiles = DictionaryFiles.Bundled) {
-    private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    private val json = Json {
+        ignoreUnknownKeys = true
+    isLenient = true
+    }
     private val mutex = Mutex()
     private val cache = mutableMapOf<String, List<StrongsEntry>>()
 

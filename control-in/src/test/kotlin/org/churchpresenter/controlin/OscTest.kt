@@ -37,13 +37,18 @@ class OscTest {
         val inner = Osc.encode(OscMessage("/inner"))
         val first = Osc.encode(OscMessage("/first", listOf(1)))
         val nested = ByteArrayOutputStream().apply {
-            write(oscString("#bundle")); write(ByteArray(8))
-            write(ByteBuffer.allocate(4).putInt(inner.size).array()); write(inner)
+            write(oscString("#bundle"))
+            write(ByteArray(8))
+            write(ByteBuffer.allocate(4).putInt(inner.size).array())
+            write(inner)
         }.toByteArray()
         val bundle = ByteArrayOutputStream().apply {
-            write(oscString("#bundle")); write(ByteArray(8))
-            write(ByteBuffer.allocate(4).putInt(first.size).array()); write(first)
-            write(ByteBuffer.allocate(4).putInt(nested.size).array()); write(nested)
+            write(oscString("#bundle"))
+            write(ByteArray(8))
+            write(ByteBuffer.allocate(4).putInt(first.size).array())
+            write(first)
+            write(ByteBuffer.allocate(4).putInt(nested.size).array())
+            write(nested)
         }.toByteArray()
         assertEquals(listOf("/first", "/inner"), Osc.parse(bundle).map { it.address })
     }

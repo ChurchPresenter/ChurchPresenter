@@ -28,8 +28,10 @@ fun CrosswordPreview(clues: List<ClueEntry>, modifier: Modifier = Modifier) {
 
     Column(modifier = modifier.padding(12.dp).verticalScroll(rememberScrollState())) {
         if (puzzle == null) {
-            Text(Strings.previewEmpty, style = AppTheme.typography.caption,
-                color = AppTheme.colors.onSurfaceVariant,)
+            Text(
+                Strings.previewEmpty, style = AppTheme.typography.caption,
+                color = AppTheme.colors.onSurfaceVariant,
+            )
         } else {
             for (r in 0 until puzzle.rows) {
                 Row {

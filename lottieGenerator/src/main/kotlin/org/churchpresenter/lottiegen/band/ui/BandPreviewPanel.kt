@@ -72,8 +72,10 @@ internal fun BandPreviewPanel(viewModel: BibleLottieGenViewModel) {
             horizontalArrangement = Arrangement.spacedBy(9.dp),
         ) {
             Caption(Strings.previewLabel)
-            Text("${cfg.canvasW} × ${cfg.canvasH}", fontSize = AppTheme.typography.captionSmall.fontSize,
-                color = Tokens.DimText, maxLines = 1,)
+            Text(
+                "${cfg.canvasW} × ${cfg.canvasH}", fontSize = AppTheme.typography.captionSmall.fontSize,
+                color = Tokens.DimText, maxLines = 1,
+            )
             Box(Modifier.weight(1f))
             Text(
                 "%.1fs / %.1fs".format(seekValue * total, total),
@@ -107,7 +109,10 @@ internal fun BandPreviewPanel(viewModel: BibleLottieGenViewModel) {
             isPlaying = isPlaying,
             seekValue = seekValue,
             onPlayPause = { isPlaying = !isPlaying },
-            onSeek = { seekValue = it; isPlaying = false },
+            onSeek = {
+                seekValue = it
+            isPlaying = false
+            },
         )
     }
 }

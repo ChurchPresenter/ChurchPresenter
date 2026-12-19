@@ -151,7 +151,8 @@ private fun MediaTabScope.MediaLocalSource(viewModel: MediaViewModel, modifier: 
                 val f = fileChooser.chooseSingle(
                     path = Path(appSettings.mediaStorageDirectory),
                     title = selectFileLabel,
-                    filters = listOf(FileNameExtensionFilter(
+                    filters = listOf(
+                        FileNameExtensionFilter(
                         mediaFilesLabel,
                         "mp4",
                         "mov",
@@ -170,7 +171,8 @@ private fun MediaTabScope.MediaLocalSource(viewModel: MediaViewModel, modifier: 
                         "m4a",
                         "aiff",
                         "opus",
-                    )),
+                    ),
+                    ),
                     selectDirectory = false,
                 )
                 if (f != null) {
@@ -370,7 +372,8 @@ private fun MediaTabScope.MediaRecentBar(viewModel: MediaViewModel) {
                     val isActive = viewModel.isLoaded && viewModel.mediaUrl == path
                     val displayName = if (path.startsWith("http://") ||
                         path.startsWith("https://") ||
-                        path.startsWith("rtsp://")) {
+                        path.startsWith("rtsp://")
+                    ) {
                             path
                         } else {
                             java.io.File(path).name

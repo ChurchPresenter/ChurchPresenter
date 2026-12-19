@@ -106,11 +106,13 @@ class ApplyRemoteLiveStateRemoteFetchTest {
             imageFiles = listOf(imageFile),
         )
 
-        val presenter = apply(LiveStateDto(
+        val presenter = apply(
+            LiveStateDto(
             contentType = "PICTURES",
             pictureFolderId = "apply-remote-fetch-1",
             pictureIndex = 0,
-        ))
+        ),
+        )
 
         val cachedPath = presenter.selectedImagePath.value
         assertTrue(cachedPath != null && File(cachedPath).exists(), "expected a real cache file, got $cachedPath")
@@ -130,11 +132,13 @@ class ApplyRemoteLiveStateRemoteFetchTest {
             imageFiles = listOf(imageFile),
         )
 
-        val first = apply(LiveStateDto(
+        val first = apply(
+            LiveStateDto(
             contentType = "PICTURES",
             pictureFolderId = "apply-remote-fetch-2",
             pictureIndex = 0,
-        ))
+        ),
+        )
         val firstPath = first.selectedImagePath.value
 
         // Delete the folder server-side — if the second apply re-fetched, it would now fail.
@@ -144,11 +148,13 @@ class ApplyRemoteLiveStateRemoteFetchTest {
             folderPath = dir.absolutePath,
             imageFiles = emptyList(),
         )
-        val second = apply(LiveStateDto(
+        val second = apply(
+            LiveStateDto(
             contentType = "PICTURES",
             pictureFolderId = "apply-remote-fetch-2",
             pictureIndex = 0,
-        ))
+        ),
+        )
 
         assertEquals(firstPath, second.selectedImagePath.value, "the cache file path must be stable across applies")
     }
@@ -156,11 +162,13 @@ class ApplyRemoteLiveStateRemoteFetchTest {
     @Test
     fun `a picture the primary does not have leaves the mode unswitched`() {
         clearPictureCache("apply-remote-fetch-missing", 0)
-        val presenter = apply(LiveStateDto(
+        val presenter = apply(
+            LiveStateDto(
             contentType = "PICTURES",
             pictureFolderId = "apply-remote-fetch-missing",
             pictureIndex = 0,
-        ))
+        ),
+        )
 
         // Unlike every other branch in this function, a failed PICTURES fetch returns before
         // reaching the trailing setPresentingMode/setShowPresenterWindow calls — so, discovered
