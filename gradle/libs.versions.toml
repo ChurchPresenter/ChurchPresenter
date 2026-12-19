@@ -58,7 +58,7 @@ detekt-api = { module = "io.gitlab.arturbosch.detekt:detekt-api", version.ref = 
 detekt-test = { module = "io.gitlab.arturbosch.detekt:detekt-test", version.ref = "detekt" }
 # The JSON reader BibleEngineClient parses the engine's messages with -- and, through the root build's
 # security floor, the one socket.io-client parses with too.
-org-json = { module = "org.json:json", version = "20260814" }
+org-json = { module = "org.json:json", version = "20261213" }
 # Security floors, not dependencies: what cp.base lifts each to when something older asks for it.
 log4j-api = { module = "org.apache.logging.log4j:log4j-api", version = "2.26.1" }
 commons-lang3 = { module = "org.apache.commons:commons-lang3", version = "3.22.0" }
