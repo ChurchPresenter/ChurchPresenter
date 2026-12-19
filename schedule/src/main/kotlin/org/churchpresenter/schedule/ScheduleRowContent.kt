@@ -273,7 +273,7 @@ internal fun ScheduleRowDetailLine(item: ScheduleItem, density: ScheduleDensity)
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-        is ScheduleItem.LabelItem, is ScheduleItem.SceneItem -> {  }
+        is ScheduleItem.LabelItem, is ScheduleItem.SceneItem -> { }
     }
 }
 

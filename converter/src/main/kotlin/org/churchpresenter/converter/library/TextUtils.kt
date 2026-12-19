@@ -9,8 +9,8 @@ object TextUtils {
      */
     fun sanitizeLyricText(text: String): String {
         return text
-            .replace('\u000B', '\n')           // vertical tab → newline
-            .replace("\u0000", "")              // strip null bytes
+            .replace('\u000B', '\n') // vertical tab → newline
+            .replace("\u0000", "") // strip null bytes
             .lines()
             .joinToString("\n") { it.trimEnd() } // trim trailing whitespace per line
     }

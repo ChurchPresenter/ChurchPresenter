@@ -27,7 +27,7 @@ fun BibleViewModel.shiftClickVerse(targetIndex: Int) {
     if (targetIndex < 0 || targetIndex >= _verses.value.size) return
     val anchor = _selectedVerseIndex.value.coerceIn(0, _verses.value.size - 1)
     val from = minOf(anchor, targetIndex)
-    val to   = maxOf(anchor, targetIndex)
+    val to = maxOf(anchor, targetIndex)
     _selectedVerseIndices.clear()
     for (index in from..to) _selectedVerseIndices.add(index)
     _multiVerseEnabled.value = _selectedVerseIndices.size > 1

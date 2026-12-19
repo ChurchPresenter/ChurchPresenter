@@ -351,7 +351,7 @@ class CompanionServerLiveStateTest {
         val states = liveStatesAfter(
             syncOn = { it.str("websiteTitle") == "First" },
             change = {
-                website("First")   // identical to what is already live — must be swallowed
+                website("First") // identical to what is already live — must be swallowed
                 website("Second")
             },
             until = { it.str("websiteTitle") == "Second" },

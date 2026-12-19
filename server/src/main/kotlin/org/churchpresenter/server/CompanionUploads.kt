@@ -53,7 +53,7 @@ private fun CompanionServer.pictureItemFor(dto: RemoteItemDto): ScheduleItem.Pic
     if (dto.folderId == null || dto.folderPath != null) return null
     val catalog = pictures.catalogs[dto.folderId] ?: return null
     return ScheduleItem.PictureItem(
-        id         = dto.id.ifBlank { java.util.UUID.randomUUID().toString() },
+        id = dto.id.ifBlank { java.util.UUID.randomUUID().toString() },
         folderPath = catalog.folderPath,
         folderName = catalog.folderName,
         imageCount = catalog.imageTotal
@@ -79,11 +79,11 @@ private fun CompanionServer.presentationItemFor(dto: RemoteItemDto): ScheduleIte
         ?: return null
     val catalog = presentations._presentationCatalogs[dto.id]
     return ScheduleItem.PresentationItem(
-        id         = java.util.UUID.randomUUID().toString(),
-        filePath   = filePath,
-        fileName   = catalog?.fileName ?: dto.title ?: "",
+        id = java.util.UUID.randomUUID().toString(),
+        filePath = filePath,
+        fileName = catalog?.fileName ?: dto.title ?: "",
         slideCount = catalog?.slideTotal ?: 0,
-        fileType   = catalog?.fileType ?: ""
+        fileType = catalog?.fileType ?: ""
     )
 }
 
@@ -95,8 +95,8 @@ private suspend fun CompanionServer.receiveUploadedFile(call: ApplicationCall): 
         return null
     }
     val parsed = json.parseToJsonElement(call.receiveText()) as? JsonObject
-    val name   = (parsed?.get("name") as? JsonPrimitive)?.content
-    val data   = (parsed?.get("data") as? JsonPrimitive)?.content
+    val name = (parsed?.get("name") as? JsonPrimitive)?.content
+    val data = (parsed?.get("data") as? JsonPrimitive)?.content
     if (name.isNullOrBlank() || data.isNullOrBlank()) {
         call.respond(HttpStatusCode.BadRequest, """{"error":"name and data are required"}""")
         return null
@@ -129,7 +129,7 @@ internal suspend fun CompanionServer.handlePresentationFileUpload(call: Applicat
         val ext = safeName.substringAfterLast('.', "").lowercase()
         val uploadDir = deviceUploadDir.also { it.mkdirs() }
         val uniqueName = if (File(uploadDir, safeName).exists()) {
-            val ts   = System.currentTimeMillis()
+            val ts = System.currentTimeMillis()
             val base = safeName.substringBeforeLast('.', safeName)
             "${base}_$ts.$ext"
         } else safeName

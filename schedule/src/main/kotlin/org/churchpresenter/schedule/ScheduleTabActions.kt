@@ -115,43 +115,43 @@ internal class ScheduleFileCommands(
 internal fun ScheduleViewModel.tabActions(files: ScheduleFileCommands) = ScheduleTabActions(
     libraryCopiesPending = { libraryCopiesPending() },
     copyMediaIntoLibrary = { copyMediaIntoLibrary() },
-    newSchedule      = { newSchedule() },
+    newSchedule = { newSchedule() },
     openScheduleFile = { file -> openScheduleFile(file) },
-    addFiles         = { files ->
+    addFiles = { files ->
         val items = withContext(Dispatchers.IO) { readDroppedFiles(files) }
         addDroppedFiles(items, this)
     },
-    openSchedule     = files.open,
-    saveSchedule     = files.save,
-    saveScheduleAs   = files.saveAs,
-    removeSelected   = { selectedItemId?.let { removeItem(it) } },
-    removeById       = { id -> removeItem(id) },
-    clearSchedule    = { clearSchedule() },
-    moveSelectedToTop    = { selectedItemId?.let { moveItemToTop(it) } },
-    moveSelectedUp       = { selectedItemId?.let { moveItemUp(it) } },
-    moveSelectedDown     = { selectedItemId?.let { moveItemDown(it) } },
+    openSchedule = files.open,
+    saveSchedule = files.save,
+    saveScheduleAs = files.saveAs,
+    removeSelected = { selectedItemId?.let { removeItem(it) } },
+    removeById = { id -> removeItem(id) },
+    clearSchedule = { clearSchedule() },
+    moveSelectedToTop = { selectedItemId?.let { moveItemToTop(it) } },
+    moveSelectedUp = { selectedItemId?.let { moveItemUp(it) } },
+    moveSelectedDown = { selectedItemId?.let { moveItemDown(it) } },
     moveSelectedToBottom = { selectedItemId?.let { moveItemToBottom(it) } },
-    addLabel    = { text, textColor, bg -> addLabel(text, textColor, bg) },
+    addLabel = { text, textColor, bg -> addLabel(text, textColor, bg) },
     updateLabel = { id, text, textColor, bg -> updateLabel(id, text, textColor, bg) },
-    addBibleVerse    = { bookName, chapter, verseNumber, verseText, verseRange, bookId ->
+    addBibleVerse = { bookName, chapter, verseNumber, verseText, verseRange, bookId ->
         addBibleVerse(bookName, chapter, verseNumber, verseText, verseRange, bookId)
     },
-    addSong          = { songNumber, title, songbook, songId -> addSong(songNumber, title, songbook, songId) },
-    addPicture       = { folderPath, folderName, imageCount, soundtrack ->
+    addSong = { songNumber, title, songbook, songId -> addSong(songNumber, title, songbook, songId) },
+    addPicture = { folderPath, folderName, imageCount, soundtrack ->
         addPicture(folderPath, folderName, imageCount, soundtrack)
     },
     addSinglePicture = { image, folderImageCount -> addSinglePicture(image, folderImageCount) },
-    insertingAt      = { index, block -> insertingAt(index, block) },
-    addPresentation  = { filePath, fileName, slideCount, fileType ->
+    insertingAt = { index, block -> insertingAt(index, block) },
+    addPresentation = { filePath, fileName, slideCount, fileType ->
         addPresentation(filePath, fileName, slideCount, fileType)
     },
-    addMedia         = { mediaUrl, mediaTitle, mediaType, subtitleUrl ->
+    addMedia = { mediaUrl, mediaTitle, mediaType, subtitleUrl ->
         addMedia(mediaUrl, mediaTitle, mediaType, subtitleUrl)
     },
-    addLowerThird    = { presetId, presetLabel, pauseAtFrame, pauseDurationMs ->
+    addLowerThird = { presetId, presetLabel, pauseAtFrame, pauseDurationMs ->
         addLowerThird(presetId, presetLabel, pauseAtFrame, pauseDurationMs)
     },
-    addAnnouncement  = {
+    addAnnouncement = {
         text, textColor, backgroundColor, fontSize, fontType, bold, italic, underline,
         shadow, shadowColor, shadowSize, shadowOpacity, horizontalAlignment, position,
         animationType, animationDuration, loopCount, isTimer, timerHours, timerMinutes,
@@ -167,18 +167,18 @@ internal fun ScheduleViewModel.tabActions(files: ScheduleFileCommands) = Schedul
             liveClockFormat, backdrop, outline, showForSeconds,
         )
     },
-    addWebsite       = { url, title -> addWebsite(url, title) },
+    addWebsite = { url, title -> addWebsite(url, title) },
     updateWebsiteTitle = { url, title -> updateWebsiteTitle(url, title) },
-    addScene         = { sceneId, sceneName -> addScene(sceneId, sceneName) },
-    addDictionary    = { number, word, transliteration, definition ->
+    addScene = { sceneId, sceneName -> addScene(sceneId, sceneName) },
+    addDictionary = { number, word, transliteration, definition ->
         addDictionary(number, word, transliteration, definition)
     },
-    addCue           = { item -> addCue(item) },
-    addRow           = { item, timing -> addRow(item, timing) },
-    selectItem       = { id -> selectOnly(id) },
-    setServiceStart  = { setServiceStart(it) },
-    currentTiming    = { timing.toMap() },
-    currentActions   = { actions.toMap() },
+    addCue = { item -> addCue(item) },
+    addRow = { item, timing -> addRow(item, timing) },
+    selectItem = { id -> selectOnly(id) },
+    setServiceStart = { setServiceStart(it) },
+    currentTiming = { timing.toMap() },
+    currentActions = { actions.toMap() },
 )
 
 // Shared, not written in place: a suspend lambda is a new object each time, and the actions compare by them.

@@ -189,10 +189,10 @@ class PresenterManagerAnnouncementTimerTest {
         val pm = manager()
 
         pm.startAnnouncementCountUp(0)
-        pm.startAnnouncementCountdown(60, "done")            // cancels the count-up
-        pm.startAnnouncementCountUp(0)                        // cancels the countdown
-        pm.startAnnouncementSpecificTime(10, 0, 0)           // cancels the count-up
-        pm.startAnnouncementClockDisplay("HH:mm")            // cancels the specific-time
+        pm.startAnnouncementCountdown(60, "done") // cancels the count-up
+        pm.startAnnouncementCountUp(0) // cancels the countdown
+        pm.startAnnouncementSpecificTime(10, 0, 0) // cancels the count-up
+        pm.startAnnouncementClockDisplay("HH:mm") // cancels the specific-time
 
         assertTrue(pm.announcementTickerActive.value, "the last-started ticker is the live one")
         assertFalse(pm.timerRunning.value, "a clock display is not a running countdown")

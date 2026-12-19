@@ -292,7 +292,7 @@ class BibleEngineClientLinkTest {
     @Test
     fun `tuning changes made while disconnected are applied on the next connect`() {
         val c = client()
-        c.setLevel("aggressive")        // no session yet — must not throw
+        c.setLevel("aggressive") // no session yet — must not throw
         c.setContinuationSpeed("fast")
 
         c.connect(level = "cautious", speed = "slow")

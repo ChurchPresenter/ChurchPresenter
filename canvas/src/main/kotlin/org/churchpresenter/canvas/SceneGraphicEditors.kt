@@ -459,13 +459,13 @@ internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (Scene
         style = AppTheme.typography.captionStrong,
         color = AppTheme.colors.onSurfaceVariant
     )
-    val urlLabel    = stringResource(Res.string.canvas_qr_type_url)
-    val textLabel   = stringResource(Res.string.canvas_qr_type_text)
-    val emailLabel  = stringResource(Res.string.canvas_qr_type_email)
-    val phoneLabel  = stringResource(Res.string.canvas_qr_type_phone)
-    val smsLabel    = stringResource(Res.string.canvas_qr_type_sms)
-    val wifiLabel   = stringResource(Res.string.canvas_qr_type_wifi)
-    val vcardLabel  = stringResource(Res.string.canvas_qr_type_vcard)
+    val urlLabel = stringResource(Res.string.canvas_qr_type_url)
+    val textLabel = stringResource(Res.string.canvas_qr_type_text)
+    val emailLabel = stringResource(Res.string.canvas_qr_type_email)
+    val phoneLabel = stringResource(Res.string.canvas_qr_type_phone)
+    val smsLabel = stringResource(Res.string.canvas_qr_type_sms)
+    val wifiLabel = stringResource(Res.string.canvas_qr_type_wifi)
+    val vcardLabel = stringResource(Res.string.canvas_qr_type_vcard)
     val defaultText = stringResource(Res.string.canvas_qr_default_text)
     val typeOptions = listOf(urlLabel, textLabel, emailLabel, phoneLabel, smsLabel, wifiLabel, vcardLabel)
     val typeMap = mapOf(

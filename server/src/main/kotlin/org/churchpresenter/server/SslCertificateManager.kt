@@ -67,7 +67,7 @@ private val PASSWORD = Constants.SSL_KEYSTORE_PASSWORD.toCharArray()
 object SslCertificateManager {
 
     private val baseDir = File(System.getProperty("user.home"), ".churchpresenter").also { it.mkdirs() }
-    private val caKeystoreFile     = File(baseDir, "ca.jks")
+    private val caKeystoreFile = File(baseDir, "ca.jks")
     private val serverKeystoreFile = File(baseDir, "server.jks")
 
     /** DER-encoded CA certificate — served at GET /ca.crt for mobile installation. */
@@ -175,8 +175,8 @@ object SslCertificateManager {
         }
 
         val caKeyPair = generateEcKeyPair()
-        val now       = Instant.now()
-        val subject   = X500Name("CN=ChurchPresenter CA, O=ChurchPresenter, C=US")
+        val now = Instant.now()
+        val subject = X500Name("CN=ChurchPresenter CA, O=ChurchPresenter, C=US")
 
         val caCert = sign(
             JcaX509v3CertificateBuilder(
@@ -187,8 +187,8 @@ object SslCertificateManager {
                 subject,
                 caKeyPair.public
             ).apply {
-                addExtension(Extension.basicConstraints,      true, BasicConstraints(0))
-                addExtension(Extension.keyUsage,              true, KeyUsage(KeyUsage.keyCertSign or KeyUsage.cRLSign))
+                addExtension(Extension.basicConstraints, true, BasicConstraints(0))
+                addExtension(Extension.keyUsage, true, KeyUsage(KeyUsage.keyCertSign or KeyUsage.cRLSign))
                 addExtension(Extension.subjectKeyIdentifier, false,
                     JcaX509ExtensionUtils().createSubjectKeyIdentifier(caKeyPair.public))
             },
@@ -198,8 +198,8 @@ object SslCertificateManager {
         val ks = newKeyStore()
         ks.setKeyEntry(CA_ALIAS, caKeyPair.private, PASSWORD, arrayOf(caCert))
         caKeystoreFile.outputStream().use { ks.store(it, PASSWORD) }
-        caCertFile.writeBytes(caCert.encoded)   // DER for GET /ca.crt
-        serverKeystoreFile.delete()             // old cert was signed by previous CA
+        caCertFile.writeBytes(caCert.encoded) // DER for GET /ca.crt
+        serverKeystoreFile.delete() // old cert was signed by previous CA
 
         return caKeyPair.private to caCert
     }
@@ -224,36 +224,36 @@ object SslCertificateManager {
         serverHost: String,
     ): KeyStore {
         val serverKeyPair = generateEcKeyPair()
-        val now           = Instant.now()
+        val now = Instant.now()
 
         val sanList = mutableListOf(
             GeneralName(GeneralName.dNSName, "localhost"),
             ipSan("127.0.0.1")
         )
         if (isIpAddress(serverHost)) sanList += ipSan(serverHost)
-        else                          sanList += GeneralName(GeneralName.dNSName, serverHost)
+        else sanList += GeneralName(GeneralName.dNSName, serverHost)
 
         val serverCert = sign(
             JcaX509v3CertificateBuilder(
                 X500Name("CN=ChurchPresenter CA, O=ChurchPresenter, C=US"),
                 BigInteger.valueOf(now.toEpochMilli()),
                 Date.from(now),
-                Date.from(now.plus(825, ChronoUnit.DAYS)),   // ~2 years (Apple max)
+                Date.from(now.plus(825, ChronoUnit.DAYS)), // ~2 years (Apple max)
                 X500Name("CN=ChurchPresenter, O=ChurchPresenter, C=US"),
                 serverKeyPair.public
             ).apply {
-                addExtension(Extension.basicConstraints,       false, BasicConstraints(false))
+                addExtension(Extension.basicConstraints, false, BasicConstraints(false))
                 // ECDSA uses digitalSignature only; keyEncipherment is only for RSA key-exchange
                 // which is non-forward-secret and disabled on modern TLS stacks.
-                addExtension(Extension.keyUsage,               true,
+                addExtension(Extension.keyUsage, true,
                     KeyUsage(KeyUsage.digitalSignature))
-                addExtension(Extension.extendedKeyUsage,       false,
+                addExtension(Extension.extendedKeyUsage, false,
                     ExtendedKeyUsage(arrayOf(KeyPurposeId.id_kp_serverAuth)))
                 addExtension(Extension.subjectAlternativeName, false,
                     GeneralNames(sanList.toTypedArray()))
                 addExtension(Extension.authorityKeyIdentifier, false,
                     JcaX509ExtensionUtils().createAuthorityKeyIdentifier(caCert))
-                addExtension(Extension.subjectKeyIdentifier,   false,
+                addExtension(Extension.subjectKeyIdentifier, false,
                     JcaX509ExtensionUtils().createSubjectKeyIdentifier(serverKeyPair.public))
             },
             caKey

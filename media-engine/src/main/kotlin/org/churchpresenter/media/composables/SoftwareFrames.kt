@@ -155,6 +155,6 @@ internal fun frameRenderCallback(
         buf.asIntBuffer().get(pixelData, 0, pixelData.size.coerceAtMost(buf.remaining() / RV32_BYTES_PER_PIXEL))
         displayHolder.value = pp.completeWrite()
         firstFrameCaptured.value = true
-        frameVersion.value++  // signal new frame available, conversion happens off-thread
+        frameVersion.value++ // signal new frame available, conversion happens off-thread
     } catch (_: Throwable) { }
 }

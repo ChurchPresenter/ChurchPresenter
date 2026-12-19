@@ -337,7 +337,7 @@ private fun OmtDiscoveryServerRow(
 
 /** One configured OMT output: its name, mode, quality, size, rate and profile. */
 @Composable
-@Suppress("LongMethod", "LongParameterList")  // One card row, in the shape the NDI card established.
+@Suppress("LongMethod", "LongParameterList") // One card row, in the shape the NDI card established.
 private fun OmtOutputRow(
     index: Int,
     output: ScreenAssignment,

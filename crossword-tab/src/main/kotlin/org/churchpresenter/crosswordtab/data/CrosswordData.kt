@@ -17,7 +17,7 @@ data class CrosswordClue(
 )
 
 data class CrosswordCell(
-    val answer: Char?,          // null = black/blocked cell
+    val answer: Char?, // null = black/blocked cell
     val clueNumber: Int? = null, // smallest clue number starting at this cell
 )
 
@@ -274,7 +274,7 @@ object CrosswordLayoutEngine {
     ): Boolean {
         // Cells immediately before and after the word must be empty
         val before = if (dir == CrosswordDirection.ACROSS) row to col - 1 else row - 1 to col
-        val after  = if (dir == CrosswordDirection.ACROSS) row to col + word.length else row + word.length to col
+        val after = if (dir == CrosswordDirection.ACROSS) row to col + word.length else row + word.length to col
         if (grid.containsKey(before) || grid.containsKey(after)) return false
 
         var hasIntersection = false
@@ -283,7 +283,7 @@ object CrosswordLayoutEngine {
             if (blocksLetter(grid, r, c, word[i], dir)) return false
             if (grid.containsKey(r to c)) hasIntersection = true
         }
-        return hasIntersection  // must share at least one letter with an existing word
+        return hasIntersection // must share at least one letter with an existing word
     }
 
     private fun blocksLetter(
@@ -294,7 +294,7 @@ object CrosswordLayoutEngine {
         dir: CrosswordDirection,
     ): Boolean {
         val existing = grid[r to c]
-        if (existing != null) return existing != letter  // letter conflict
+        if (existing != null) return existing != letter // letter conflict
         // No parallel adjacency — perpendicular neighbours must be empty
         val n1 = if (dir == CrosswordDirection.ACROSS) r - 1 to c else r to c - 1
         val n2 = if (dir == CrosswordDirection.ACROSS) r + 1 to c else r to c + 1

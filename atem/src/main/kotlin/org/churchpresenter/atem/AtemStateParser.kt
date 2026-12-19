@@ -109,8 +109,8 @@ internal fun AtemClient.parseAtemState(m: Map<String, List<ByteArray>>): AtemSta
  */
 internal fun AtemClient.parseStillSlots(m: Map<String, List<ByteArray>>): List<AtemMediaSlot> =
     m["MPfe"]?.mapNotNull { p ->
-        if (p.size < MPFE_MIN_SIZE || p[0].toInt() != 0) return@mapNotNull null   // still store only
-        val idx  = u16(p, OFFSET_MPFE_FRAME_INDEX)
+        if (p.size < MPFE_MIN_SIZE || p[0].toInt() != 0) return@mapNotNull null // still store only
+        val idx = u16(p, OFFSET_MPFE_FRAME_INDEX)
         val used = p[OFFSET_MPFE_IS_USED].toInt() == 1
         val nameLen = (p[OFFSET_MPFE_NAME_LEN].toInt() and BYTE_MASK).coerceAtMost(p.size - OFFSET_MPFE_NAME)
         val name = if (used && nameLen > 0) String(p, OFFSET_MPFE_NAME, nameLen, Charsets.UTF_8) else ""
@@ -127,7 +127,7 @@ internal fun AtemClient.parseStillSlots(m: Map<String, List<ByteArray>>): List<A
 internal fun AtemClient.parseClipSlots(m: Map<String, List<ByteArray>>): List<AtemMediaSlot> =
     m["MPCS"]?.mapNotNull { p ->
         if (p.size < MPCS_MIN_SIZE) return@mapNotNull null
-        val idx  = p[0].toInt() and BYTE_MASK
+        val idx = p[0].toInt() and BYTE_MASK
         val used = p[1].toInt() == 1
         val name = if (used) {
             val raw = p.copyOfRange(OFFSET_MPCS_NAME, MPCS_NAME_END)

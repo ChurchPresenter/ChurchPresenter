@@ -11,15 +11,15 @@ import org.churchpresenter.core.models.schedule.ScheduleItem
 private const val SUMMARY_PREVIEW_CHARS = 60
 
 internal fun qaActionType(action: String): RemoteEventType = when (action) {
-    "edit"    -> RemoteEventType.QA_EDIT
-    "delete"  -> RemoteEventType.QA_DELETE
+    "edit" -> RemoteEventType.QA_EDIT
+    "delete" -> RemoteEventType.QA_DELETE
     "approve" -> RemoteEventType.QA_APPROVE
-    "deny"    -> RemoteEventType.QA_DENY
-    "done"    -> RemoteEventType.QA_DONE
-    "display"       -> RemoteEventType.QA_DISPLAY
+    "deny" -> RemoteEventType.QA_DENY
+    "done" -> RemoteEventType.QA_DONE
+    "display" -> RemoteEventType.QA_DISPLAY
     "clear-display" -> RemoteEventType.QA_CLEAR_DISPLAY
-    "clear-all"     -> RemoteEventType.QA_CLEAR_ALL
-    else            -> RemoteEventType.QA_ADD
+    "clear-all" -> RemoteEventType.QA_CLEAR_ALL
+    else -> RemoteEventType.QA_ADD
 }
 
 /** Returns a (title, detail) pair describing a ScheduleItem for the remote event banner. */
@@ -80,34 +80,34 @@ internal fun batchEventSummary(items: List<ScheduleItem>): Pair<String, String> 
 internal fun AppSettings.withAnnouncement(item: ScheduleItem.AnnouncementItem): AppSettings =
     copy(
         announcementsSettings = announcementsSettings.copy(
-            text                = item.text,
-            textColor           = item.textColor,
-            backgroundColor     = item.backgroundColor,
-            fontSize            = item.fontSize,
-            fontType            = item.fontType,
-            bold                = item.bold,
-            italic              = item.italic,
-            underline           = item.underline,
-            shadow              = item.shadow,
-            shadowColor         = item.shadowColor,
-            shadowSize          = item.shadowSize,
-            shadowOpacity       = item.shadowOpacity,
+            text = item.text,
+            textColor = item.textColor,
+            backgroundColor = item.backgroundColor,
+            fontSize = item.fontSize,
+            fontType = item.fontType,
+            bold = item.bold,
+            italic = item.italic,
+            underline = item.underline,
+            shadow = item.shadow,
+            shadowColor = item.shadowColor,
+            shadowSize = item.shadowSize,
+            shadowOpacity = item.shadowOpacity,
             horizontalAlignment = item.horizontalAlignment,
-            position            = item.position,
-            animationType       = item.animationType,
-            animationDuration   = item.animationDuration,
-            loopCount           = item.loopCount,
-            timerHours          = item.timerHours,
-            timerMinutes        = item.timerMinutes,
-            timerSeconds        = item.timerSeconds,
-            timerTextColor      = item.timerTextColor,
-            timerExpiredText    = item.timerExpiredText,
-            timerMode           = item.timerMode,
-            targetHour          = item.targetHour,
-            targetMinute        = item.targetMinute,
-            targetSecond        = item.targetSecond,
-            liveClockFormat     = item.liveClockFormat,
-            showForSeconds      = item.showForSeconds,
+            position = item.position,
+            animationType = item.animationType,
+            animationDuration = item.animationDuration,
+            loopCount = item.loopCount,
+            timerHours = item.timerHours,
+            timerMinutes = item.timerMinutes,
+            timerSeconds = item.timerSeconds,
+            timerTextColor = item.timerTextColor,
+            timerExpiredText = item.timerExpiredText,
+            timerMode = item.timerMode,
+            targetHour = item.targetHour,
+            targetMinute = item.targetMinute,
+            targetSecond = item.targetSecond,
+            liveClockFormat = item.liveClockFormat,
+            showForSeconds = item.showForSeconds,
         )
     )
 

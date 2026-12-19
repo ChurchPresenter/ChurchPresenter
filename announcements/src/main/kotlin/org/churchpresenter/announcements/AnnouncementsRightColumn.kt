@@ -270,16 +270,16 @@ private fun AnnouncementsTabScope.StaticPreview(
     val scaleFactor = look.scaleFactor
     val previewTextAlign = look.textAlign
     val previewAlignment = when (viewModel.position) {
-        Constants.TOP_LEFT      -> Alignment.TopStart
-        Constants.TOP_CENTER    -> Alignment.TopCenter
-        Constants.TOP_RIGHT     -> Alignment.TopEnd
-        Constants.CENTER_LEFT   -> Alignment.CenterStart
-        Constants.CENTER        -> Alignment.Center
-        Constants.CENTER_RIGHT  -> Alignment.CenterEnd
-        Constants.BOTTOM_LEFT   -> Alignment.BottomStart
+        Constants.TOP_LEFT -> Alignment.TopStart
+        Constants.TOP_CENTER -> Alignment.TopCenter
+        Constants.TOP_RIGHT -> Alignment.TopEnd
+        Constants.CENTER_LEFT -> Alignment.CenterStart
+        Constants.CENTER -> Alignment.Center
+        Constants.CENTER_RIGHT -> Alignment.CenterEnd
+        Constants.BOTTOM_LEFT -> Alignment.BottomStart
         Constants.BOTTOM_CENTER -> Alignment.BottomCenter
-        Constants.BOTTOM_RIGHT  -> Alignment.BottomEnd
-        else                    -> Alignment.Center
+        Constants.BOTTOM_RIGHT -> Alignment.BottomEnd
+        else -> Alignment.Center
     }
     val previewDuration = ANNOUNCEMENT_FADE_MS
     val previewKey = Triple(previewText, viewModel.animationType, viewModel.position)
@@ -393,12 +393,12 @@ private fun AnnouncementsTabScope.AnnouncementsAnimationCard(viewModel: Announce
                 selectedKey = viewModel.selectedAnim,
                 onSelect = { sel ->
                     val key = when (sel) {
-                        slideFromLeftText       -> Constants.ANIMATION_SLIDE_FROM_LEFT
-                        slideFromRightText      -> Constants.ANIMATION_SLIDE_FROM_RIGHT
-                        slideFromTopText        -> Constants.ANIMATION_SLIDE_FROM_TOP
-                        slideFromBottomText     -> Constants.ANIMATION_SLIDE_FROM_BOTTOM
-                        fadeText                -> Constants.ANIMATION_FADE
-                        else                    -> Constants.ANIMATION_NONE
+                        slideFromLeftText -> Constants.ANIMATION_SLIDE_FROM_LEFT
+                        slideFromRightText -> Constants.ANIMATION_SLIDE_FROM_RIGHT
+                        slideFromTopText -> Constants.ANIMATION_SLIDE_FROM_TOP
+                        slideFromBottomText -> Constants.ANIMATION_SLIDE_FROM_BOTTOM
+                        fadeText -> Constants.ANIMATION_FADE
+                        else -> Constants.ANIMATION_NONE
                     }
                     viewModel.animationType = key
                     viewModel.saveToSettings(onSettingsChange)

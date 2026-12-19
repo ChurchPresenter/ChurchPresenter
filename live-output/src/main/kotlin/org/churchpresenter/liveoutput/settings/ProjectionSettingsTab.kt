@@ -168,8 +168,8 @@ internal fun displayShortLabel(name: String, number: Int, screen: DetectedScreen
 data class DisplayOption(
     val label: String,
     val shortLabel: String = label,
-    val targetDisplay: Int,  // -2 = none, 0+ = display/device index
-    val targetType: String,  // "screen" or "decklink"
+    val targetDisplay: Int, // -2 = none, 0+ = display/device index
+    val targetType: String, // "screen" or "decklink"
     val boundsX: Int = Int.MIN_VALUE,
     val boundsY: Int = Int.MIN_VALUE,
     val boundsW: Int = 0,

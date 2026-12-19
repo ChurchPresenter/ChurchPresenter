@@ -100,27 +100,27 @@ fun resolveRemoteEventPresentation(
     val actionLabel = when (event.type) {
         RemoteEventType.ADD_TO_SCHEDULE -> stringResource(Res.string.remote_api_add_to_schedule)
         RemoteEventType.REMOVE_FROM_SCHEDULE -> stringResource(Res.string.remote_api_remove_from_schedule)
-        RemoteEventType.PROJECT         -> stringResource(Res.string.remote_api_project)
+        RemoteEventType.PROJECT -> stringResource(Res.string.remote_api_project)
         RemoteEventType.PRESENTATION_CONNECT -> stringResource(Res.string.remote_api_presentation_connect)
         RemoteEventType.CALENDAR_ENROLL -> stringResource(Res.string.remote_api_calendar_enroll)
-        RemoteEventType.QA_ADD          -> stringResource(Res.string.remote_api_qa_add)
-        RemoteEventType.QA_EDIT         -> stringResource(Res.string.remote_api_qa_edit)
-        RemoteEventType.QA_DELETE       -> stringResource(Res.string.remote_api_qa_delete)
-        RemoteEventType.QA_APPROVE      -> stringResource(Res.string.remote_api_qa_approve)
-        RemoteEventType.QA_DENY         -> stringResource(Res.string.remote_api_qa_deny)
-        RemoteEventType.QA_DONE         -> stringResource(Res.string.remote_api_qa_done)
-        RemoteEventType.QA_DISPLAY      -> stringResource(Res.string.remote_api_qa_display)
+        RemoteEventType.QA_ADD -> stringResource(Res.string.remote_api_qa_add)
+        RemoteEventType.QA_EDIT -> stringResource(Res.string.remote_api_qa_edit)
+        RemoteEventType.QA_DELETE -> stringResource(Res.string.remote_api_qa_delete)
+        RemoteEventType.QA_APPROVE -> stringResource(Res.string.remote_api_qa_approve)
+        RemoteEventType.QA_DENY -> stringResource(Res.string.remote_api_qa_deny)
+        RemoteEventType.QA_DONE -> stringResource(Res.string.remote_api_qa_done)
+        RemoteEventType.QA_DISPLAY -> stringResource(Res.string.remote_api_qa_display)
         RemoteEventType.QA_CLEAR_DISPLAY -> stringResource(Res.string.remote_api_qa_clear_display)
-        RemoteEventType.QA_CLEAR_ALL    -> stringResource(Res.string.remote_api_qa_clear_all)
+        RemoteEventType.QA_CLEAR_ALL -> stringResource(Res.string.remote_api_qa_clear_all)
         RemoteEventType.QA_ADMIN_CONNECT -> stringResource(Res.string.remote_api_qa_admin_connect)
         RemoteEventType.MUSICIAN_CONNECT -> stringResource(Res.string.remote_api_musician_connect)
         RemoteEventType.PLANNER_CONNECT -> stringResource(Res.string.remote_api_planner_connect)
-        else                            -> stringResource(Res.string.remote_api_request_title)
+        else -> stringResource(Res.string.remote_api_request_title)
     }
     val typeIcon: ImageVector = when (event.type) {
         RemoteEventType.ADD_TO_SCHEDULE -> Icons.Filled.CalendarMonth
         RemoteEventType.REMOVE_FROM_SCHEDULE -> Icons.Filled.EventBusy
-        RemoteEventType.PROJECT         -> Icons.Filled.Cast
+        RemoteEventType.PROJECT -> Icons.Filled.Cast
         RemoteEventType.PRESENTATION_CONNECT,
         RemoteEventType.CALENDAR_ENROLL,
         RemoteEventType.QA_ADMIN_CONNECT,
@@ -137,7 +137,7 @@ fun resolveRemoteEventPresentation(
         RemoteEventType.QA_CLEAR_DISPLAY,
         RemoteEventType.QA_CLEAR_ALL,
         -> Icons.Filled.QuestionAnswer
-        else                            -> Icons.Filled.Notifications
+        else -> Icons.Filled.Notifications
     }
     // Go-live/project actions read as blue; schedule edits read as amber, matching the design.
     val typeAccent: Color = when (event.type) {
@@ -156,7 +156,7 @@ fun resolveRemoteEventPresentation(
             else -> ""
         }
     }
-    val remaining = queueSize - 1  // items behind this one
+    val remaining = queueSize - 1 // items behind this one
 
     // "Allow Permanently" is only shown when the client is not yet in any permanent list
     val showAllowPermanently = !isClientKnownAllowed && !isClientKnownBlocked

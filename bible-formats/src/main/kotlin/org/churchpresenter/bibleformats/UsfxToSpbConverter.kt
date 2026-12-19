@@ -46,10 +46,10 @@ object UsfxToSpbConverter {
      * front matter are editorial rather than part of any verse.
      */
     private val SKIPPED_ELEMENTS = setOf(
-        "f", "fe", "x", "ef", "ex",           // footnotes and cross references
-        "s", "r", "sp", "ms", "mr",           // headings, parallel refs, speaker labels
-        "toc", "h", "id", "ide", "rem",       // front matter
-        "fig", "cl", "cp", "va", "vp"         // figures and alternate numbering
+        "f", "fe", "x", "ef", "ex", // footnotes and cross references
+        "s", "r", "sp", "ms", "mr", // headings, parallel refs, speaker labels
+        "toc", "h", "id", "ide", "rem", // front matter
+        "fig", "cl", "cp", "va", "vp" // figures and alternate numbering
     )
     // `d` — the descriptor marker — is deliberately absent: it carries Psalm superscriptions and
     // prophetic-oracle titles, which are scripture rather than editorial, and in some translations

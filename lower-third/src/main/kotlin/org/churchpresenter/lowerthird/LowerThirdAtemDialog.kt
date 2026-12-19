@@ -278,9 +278,9 @@ private fun atemSlotLabel(index: Int, slots: List<AtemMediaSlot>): String {
     val display = index + 1
     val slot = slots.find { it.index == index }
     return when {
-        slot == null           -> stringResource(Res.string.atem_slot_unnamed, display)
+        slot == null -> stringResource(Res.string.atem_slot_unnamed, display)
         slot.name.isNotBlank() -> stringResource(Res.string.atem_slot_named, display, slot.name)
-        slot.isUsed            -> stringResource(Res.string.atem_slot_in_use, display)
-        else                   -> stringResource(Res.string.atem_slot_empty, display)
+        slot.isUsed -> stringResource(Res.string.atem_slot_in_use, display)
+        else -> stringResource(Res.string.atem_slot_empty, display)
     }
 }

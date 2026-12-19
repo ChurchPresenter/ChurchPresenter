@@ -53,18 +53,18 @@ internal fun buildSongDetail(
         )
     }
     return SongDetailDto(
-        number       = song.number,
-        title        = song.title,
-        songbook     = song.songbook,
-        tune         = song.tune,
-        author       = song.author,
-        composer     = song.composer,
+        number = song.number,
+        title = song.title,
+        songbook = song.songbook,
+        tune = song.tune,
+        author = song.author,
+        composer = song.composer,
         sectionTotal = sections.size,
-        sections     = sections,
-        order        = song.sectionOrder,
-        notes        = song.notes,
-        cues         = song.sectionNotes,
-        playOrder    = songPlayOrder(song, repeatChorus),
+        sections = sections,
+        order = song.sectionOrder,
+        notes = song.notes,
+        cues = song.sectionNotes,
+        playOrder = songPlayOrder(song, repeatChorus),
     )
 }
 

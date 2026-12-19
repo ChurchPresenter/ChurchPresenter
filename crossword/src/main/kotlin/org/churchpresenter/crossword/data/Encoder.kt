@@ -21,8 +21,8 @@ fun decode(encoded: String): String {
 fun toPlaintext(
     title: String,
     clues: List<ClueEntry>,
-    layout: Map<Int, Pair<Int, Int>>? = null,          // clue number → normalized (row, col)
-    placedDirections: Map<Int, Direction>? = null,       // actual placed direction (may differ from clue.direction)
+    layout: Map<Int, Pair<Int, Int>>? = null, // clue number → normalized (row, col)
+    placedDirections: Map<Int, Direction>? = null, // actual placed direction (may differ from clue.direction)
 ): String {
     val sb = StringBuilder()
     sb.appendLine("# $title")

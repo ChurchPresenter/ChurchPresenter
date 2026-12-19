@@ -226,7 +226,7 @@ object SharedCameraFrameCache {
 
     /** Frames read into [entry] until the stream stops; the count is the caller's success signal. */
     private suspend fun readFramesInto(process: Process, entry: CacheEntry, videoW: Int, videoH: Int): Int {
-        val frameBytes = videoW * videoH * 4  // BGRA = 4 bytes per pixel
+        val frameBytes = videoW * videoH * 4 // BGRA = 4 bytes per pixel
         Log.info("Camera", "Capturing ${videoW}x$videoH rawvideo BGRA ($frameBytes bytes/frame)")
 
         val inputStream = process.inputStream

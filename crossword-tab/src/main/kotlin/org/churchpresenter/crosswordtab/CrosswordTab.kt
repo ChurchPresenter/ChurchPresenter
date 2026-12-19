@@ -74,7 +74,7 @@ private fun deserializeInput(s: String): Map<Pair<Int, Int>, Char> {
         if (parts.size != 2) return@mapNotNull null
         val row = parts[0].toIntOrNull() ?: return@mapNotNull null
         val col = parts[1].toIntOrNull() ?: return@mapNotNull null
-        val ch  = entry.getOrNull(colon + 1) ?: return@mapNotNull null
+        val ch = entry.getOrNull(colon + 1) ?: return@mapNotNull null
         (row to col) to ch
     }.toMap()
 }
@@ -145,7 +145,7 @@ fun CrosswordTab(
                 val allCompleted = unlockedLevel >= puzzles.size
 
                 // Header: level label + prev/next navigation
-                val canGoBack    = currentLevelIdx > 0
+                val canGoBack = currentLevelIdx > 0
                 val canGoForward = currentLevelIdx < maxAccessibleIdx
                 LevelHeader(
                     level = puzzle.level,

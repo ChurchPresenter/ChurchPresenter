@@ -19,7 +19,7 @@ private const val APPKIT_SETTLE_MS = 300L
 fun FrameWindowScope.MacMenuBarActivationFix() {
     if (!isMacOs(System.getProperty("os.name", ""))) return
     LaunchedEffect(Unit) {
-        delay(APPKIT_SETTLE_MS)   // let AppKit settle after the previous window closed
+        delay(APPKIT_SETTLE_MS) // let AppKit settle after the previous window closed
         try {
             window.toFront()
             val desktop = Desktop.getDesktop()

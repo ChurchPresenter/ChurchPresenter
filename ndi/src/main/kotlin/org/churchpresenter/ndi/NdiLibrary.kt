@@ -11,7 +11,7 @@ package org.churchpresenter.ndi
  * Handles are opaque `Long`s rather than JNA `Pointer`s for the same reason: a pointer type in this
  * signature would put JNA in every caller's compile classpath and in every fake.
  */
-@Suppress("TooManyFunctions")  // One function per native call: the count is the C API's, not a design choice.
+@Suppress("TooManyFunctions") // One function per native call: the count is the C API's, not a design choice.
 interface NdiLibrary {
     /** The runtime's own version string, for the settings card to show. */
     fun version(): String

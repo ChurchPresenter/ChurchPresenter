@@ -268,7 +268,7 @@ class CompanionSatelliteClientTest {
         FakeCompanion().use { fake ->
             val events = Events()
             connected(fake, events)
-            fake.sendKeyState(DEVICE, controlId = 0, text = "CAM1")   // encodes to "Q0FNMQ=="
+            fake.sendKeyState(DEVICE, controlId = 0, text = "CAM1") // encodes to "Q0FNMQ=="
             waitFor("button update") { events.buttons.isNotEmpty() }
             assertEquals("CAM1", events.buttons.single().text)
         }
@@ -402,7 +402,7 @@ class CompanionSatelliteClientTest {
     fun `a device id containing a quote cannot break out of its quoted slot`() {
         FakeCompanion().use { fake ->
             val events = Events()
-            val evil = "we\"ird\\id"                       // on the wire: we"ird\id
+            val evil = "we\"ird\\id" // on the wire: we"ird\id
             connected(fake, events, deviceId = evil)
 
             val add = fake.linesStartingWith("ADD-DEVICE").single()

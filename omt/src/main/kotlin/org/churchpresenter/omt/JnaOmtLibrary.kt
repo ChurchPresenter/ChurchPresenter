@@ -57,7 +57,7 @@ private const val MAX_DISCOVERED_SOURCES = 1_024
  * The `libomt` API as JNA sees it — the flat C symbols `libomt.h` declares, fourteen of which are
  * the whole of what this app needs.
  */
-@Suppress("FunctionNaming", "TooManyFunctions")  // C symbols' own names; renaming them unbinds them.
+@Suppress("FunctionNaming", "TooManyFunctions") // C symbols' own names; renaming them unbinds them.
 internal interface OmtLibC : Library {
     fun omt_setloggingfilename(filename: String?)
     fun omt_settings_set_string(name: String, value: String)
@@ -82,7 +82,7 @@ internal interface OmtLibC : Library {
  * exactly that reason — so they are `Int`s, and JNA's default alignment puts [Timestamp] on its
  * eight-byte boundary as the C compiler does.
  */
-@Suppress("VariableNaming")  // Field names are matched to the C struct by JNA and are the ABI.
+@Suppress("VariableNaming") // Field names are matched to the C struct by JNA and are the ABI.
 @Structure.FieldOrder(
     "Type", "Timestamp", "Codec", "Width", "Height", "Stride", "Flags", "FrameRateN", "FrameRateD",
     "AspectRatio", "ColorSpace", "SampleRate", "Channels", "SamplesPerChannel", "Data", "DataLength",
@@ -138,7 +138,7 @@ internal open class OmtMediaFrameStruct : Structure {
 }
 
 /** `OMTSenderInfo`: six fixed `char[1024]`s. Field order is the ABI and must not be reordered. */
-@Suppress("VariableNaming")  // Field names are matched to the C struct by JNA and are the ABI.
+@Suppress("VariableNaming") // Field names are matched to the C struct by JNA and are the ABI.
 @Structure.FieldOrder("ProductName", "Manufacturer", "Version", "Reserved1", "Reserved2", "Reserved3")
 internal open class OmtSenderInfoStruct : Structure() {
     @JvmField var ProductName = ByteArray(OMT_MAX_STRING_LENGTH)

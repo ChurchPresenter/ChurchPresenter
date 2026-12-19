@@ -249,11 +249,11 @@ internal class PresentationStore(
                 SlideDto(slideIndex = i, thumbnailUrl = "${Constants.ENDPOINT_PRESENTATIONS}/$presentationId/slides/$i")
             }
             _presentationCatalogs[presentationId] = PresentationDto(
-                id         = presentationId,
-                fileName   = file.nameWithoutExtension,
-                fileType   = file.extension.lowercase(),
+                id = presentationId,
+                fileName = file.nameWithoutExtension,
+                fileType = file.extension.lowercase(),
                 slideTotal = jpegSlides.size,
-                slides     = slideDtos
+                slides = slideDtos
             )
         } catch (oom: OutOfMemoryError) {
             // A background companion-API render must never take down the live app. OOM is an

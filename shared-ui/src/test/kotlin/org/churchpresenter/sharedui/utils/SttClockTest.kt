@@ -28,9 +28,9 @@ class SttClockTest {
     @Test
     fun `the least-lagged update wins`() {
         // Transcription runs behind the audio: the same moment of audio reported later says less
-        SttClock.observe(sttSeconds = 60.0, atMs = 1_003_000)   // 3 s behind
-        SttClock.observe(sttSeconds = 70.0, atMs = 1_011_000)   // 1 s behind -- the better one
-        SttClock.observe(sttSeconds = 80.0, atMs = 1_022_000)   // 2 s behind
+        SttClock.observe(sttSeconds = 60.0, atMs = 1_003_000) // 3 s behind
+        SttClock.observe(sttSeconds = 70.0, atMs = 1_011_000) // 1 s behind -- the better one
+        SttClock.observe(sttSeconds = 80.0, atMs = 1_022_000) // 2 s behind
         assertEquals(80.0, SttClock.secondsAt(1_011_000 + 10_000))
     }
 

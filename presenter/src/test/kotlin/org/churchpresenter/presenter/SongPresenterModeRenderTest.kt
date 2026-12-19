@@ -48,7 +48,7 @@ class SongPresenterModeRenderTest {
             Box(screen) {
                 SongPresenter(
                     lyricSection = current,
-                    appSettings = AppSettings(),   // lookAheadDisplayMode defaults to whole-verse
+                    appSettings = AppSettings(), // lookAheadDisplayMode defaults to whole-verse
                     lookAheadEnabled = true,
                     allLyricSections = listOf(current, next),
                     displaySectionIndex = 0,

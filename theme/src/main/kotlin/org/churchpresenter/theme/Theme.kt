@@ -168,33 +168,33 @@ fun Typography.withFontFamily(family: FontFamily): Typography = copy(
 
 // Light theme colors — neutral grey palette
 private val LightColorScheme = lightColorScheme(
-    primary = Color(0xFF4A5568),           // muted slate-grey
+    primary = Color(0xFF4A5568), // muted slate-grey
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFDDE1E7),  // light grey-blue container
+    primaryContainer = Color(0xFFDDE1E7), // light grey-blue container
     onPrimaryContainer = Color(0xFF1A202C),
-    secondary = Color(0xFF607D8B),         // blue-grey accent
+    secondary = Color(0xFF607D8B), // blue-grey accent
     onSecondary = Color.White,
     secondaryContainer = Color(0xFFCFD8DC),
     onSecondaryContainer = Color(0xFF263238),
-    tertiary = Color(0xFF78909C),          // lighter blue-grey
+    tertiary = Color(0xFF78909C), // lighter blue-grey
     onTertiary = Color.White,
     error = Color(0xFFB00020),
     onError = Color.White,
     errorContainer = Color(0xFFFDE7E7),
     onErrorContainer = Color(0xFF790000),
-    background = Color(0xFFF4F4F5),        // very light grey, no blue tint
+    background = Color(0xFFF4F4F5), // very light grey, no blue tint
     onBackground = Color(0xFF1A1A1A),
-    surface = Color(0xFFEFEFF1),           // neutral light grey surface
+    surface = Color(0xFFEFEFF1), // neutral light grey surface
     onSurface = Color(0xFF1A1A1A),
-    surfaceVariant = Color(0xFFE2E2E5),    // slightly darker grey, no purple
+    surfaceVariant = Color(0xFFE2E2E5), // slightly darker grey, no purple
     onSurfaceVariant = Color(0xFF44444A),
     surfaceContainer = Color(0xFFF9F9FA),
     surfaceContainerHigh = Color(0xFFEDEDEE),
     outline = Color(0xFF8A8A94),
     outlineVariant = Color(0xFFCCCCD0),
     // Custom colors for buttons
-    inverseSurface = Color(0xFF4CAF50),    // Success button background
-    inverseOnSurface = Color.White,        // Success button text
+    inverseSurface = Color(0xFF4CAF50), // Success button background
+    inverseOnSurface = Color.White, // Success button text
 )
 
 // Light theme -- the roles Material has no name for (see [SemanticColors]).

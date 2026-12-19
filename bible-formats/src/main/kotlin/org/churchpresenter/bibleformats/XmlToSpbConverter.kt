@@ -55,14 +55,14 @@ object XmlToSpbConverter {
 
     // Languages that use LXX/Septuagint Psalm numbering (Orthodox traditions)
     private val LXX_PSALM_LANGUAGES = setOf(
-        "RUS", "UKR", "BEL",           // East Slavic
-        "SRP", "BUL", "MKD",           // South Slavic
-        "RON", "RUM", "MOL",           // Romanian
-        "KAT", "GEO",                  // Georgian
-        "GRE", "GRC", "ELL",           // Greek
-        "AMH", "ETH",                  // Ethiopian
-        "COP",                         // Coptic
-        "SYR", "ARC"                   // Syriac/Aramaic
+        "RUS", "UKR", "BEL", // East Slavic
+        "SRP", "BUL", "MKD", // South Slavic
+        "RON", "RUM", "MOL", // Romanian
+        "KAT", "GEO", // Georgian
+        "GRE", "GRC", "ELL", // Greek
+        "AMH", "ETH", // Ethiopian
+        "COP", // Coptic
+        "SYR", "ARC" // Syriac/Aramaic
     )
 
     /**

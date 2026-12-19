@@ -46,7 +46,7 @@ internal fun BibleViewModel.parseVerseNumbers(rangeStr: String): List<Int> {
         if (trimmed.contains("-")) {
             val bounds = trimmed.split("-")
             val from = bounds.getOrNull(0)?.trim()?.toIntOrNull() ?: return@forEach
-            val to   = bounds.getOrNull(1)?.trim()?.toIntOrNull() ?: return@forEach
+            val to = bounds.getOrNull(1)?.trim()?.toIntOrNull() ?: return@forEach
             for (index in from..to) result.add(index)
         } else {
             trimmed.toIntOrNull()?.let { result.add(it) }

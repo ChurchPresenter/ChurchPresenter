@@ -338,7 +338,7 @@ private fun jsEncode(ch: Char): String = buildString {
     append('"')
     when (ch) {
         '\\' -> append("\\\\")
-        '"'  -> append("\\\"")
+        '"' -> append("\\\"")
         '\n' -> append("\\n")
         '\r' -> append("\\r")
         '\t' -> append("\\t")

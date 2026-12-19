@@ -168,7 +168,7 @@ internal fun ScheduleRowList(
                             onMarkNotDone = { viewModel.markNotDone(item.id) },
                             note = viewModel.getNote(item.id),
                             onSelect = { if (!drag.isActive) onRowClick(item) },
-                            onMoveUp   = { viewModel.moveItemUp(item.id) },
+                            onMoveUp = { viewModel.moveItemUp(item.id) },
                             onMoveDown = { viewModel.moveItemDown(item.id) },
                             onRemove = {
                                 viewModel.removeItem(item.id)

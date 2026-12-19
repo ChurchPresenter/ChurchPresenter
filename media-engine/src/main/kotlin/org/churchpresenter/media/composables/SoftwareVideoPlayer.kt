@@ -298,8 +298,8 @@ private fun SoftwareMediaLoad(
         val resumeAtMs = if (sameLoad) viewModel.currentPosition.coerceAtLeast(0L) else 0L
         loadedUrl.value = url
         loadedLoopVersion.intValue = viewModel.loopRestartVersion
-        firstFrameCaptured.value = false  // reset so next file gets the 200 ms grace window
-        SharedVideoOutput.frame.value = null  // clear stale frame while new media loads
+        firstFrameCaptured.value = false // reset so next file gets the 200 ms grace window
+        SharedVideoOutput.frame.value = null // clear stale frame while new media loads
         // VLC's stop waits for its decoder threads. This player draws through callbacks, so it is
         // stopped on the thread that also releases it, and the load waits for that without
         // holding the event thread.

@@ -21,9 +21,9 @@ enum class RemoteEventType {
 
     /** A phone asking to plan the calendar through the relay. */
     CALENDAR_ENROLL,
-    PRESENT,    // instant: select_song_section / select_picture / select_slide / select_bible_verse
-    UPLOAD,     // instant: presentation or picture upload
-    CLEAR,      // instant: POST /api/clear
+    PRESENT, // instant: select_song_section / select_picture / select_slide / select_bible_verse
+    UPLOAD, // instant: presentation or picture upload
+    CLEAR, // instant: POST /api/clear
     QA_ADD,
     QA_EDIT,
     QA_DELETE,

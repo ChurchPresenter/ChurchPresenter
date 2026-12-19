@@ -156,7 +156,7 @@ class VerseSequenceLogTest {
         val log = log()
 
         log.goLive(john316)
-        advance(91)          // next week's service
+        advance(91) // next week's service
         log.goLive(romans623)
 
         assertTrue(log.snapshot().pairs.isEmpty(), "services must not be chained together")
@@ -168,7 +168,7 @@ class VerseSequenceLogTest {
 
         log.goLive(john316)
         advance(91)
-        log.goLive(romans623)   // dropped as a pair, but becomes the new anchor
+        log.goLive(romans623) // dropped as a pair, but becomes the new anchor
         advance(2)
         log.goLive(ephesians28)
         advance(2)

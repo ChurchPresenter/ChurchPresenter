@@ -258,8 +258,8 @@ class SceneViewModelTest {
         val vm = vmWithScene()
         listOf("a", "b").forEach { vm.addSource(text(it)) }
 
-        vm.moveSourceUp("a")     // already first
-        vm.moveSourceDown("b")   // already last
+        vm.moveSourceUp("a") // already first
+        vm.moveSourceDown("b") // already last
         vm.moveSourceUp("ghost") // not present
         vm.moveSourceDown("ghost")
         assertEquals(listOf("a", "b"), vm.sourceIds)

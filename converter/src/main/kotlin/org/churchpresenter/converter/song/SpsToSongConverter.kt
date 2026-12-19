@@ -294,10 +294,10 @@ object SpsToSongConverter {
 
     private fun sanitizeName(name: String): String {
         return name
-            .replace(Regex("""[/\\:*?"<>|]"""), " ")   // Windows-illegal chars
-            .replace(Regex("""[\x00-\x1F\x7F]"""), "")  // control characters
+            .replace(Regex("""[/\\:*?"<>|]"""), " ") // Windows-illegal chars
+            .replace(Regex("""[\x00-\x1F\x7F]"""), "") // control characters
             .replace(Regex("""[^\p{Print}\p{L}\p{M}\p{N}\p{P}\p{Z}]"""), " ") // non-printable
-            .replace(Regex("""\s+"""), " ")              // collapse whitespace
+            .replace(Regex("""\s+"""), " ") // collapse whitespace
             .trim()
     }
 

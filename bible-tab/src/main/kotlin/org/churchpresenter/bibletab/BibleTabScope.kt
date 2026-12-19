@@ -230,12 +230,12 @@ internal class BibleTabScope(
             val (verseStart, verseEnd) = verseSpan(primaryVerse.verseRange, primaryVerse.verseNumber)
             viewModel.logLiveReference(LiveReference(
                 displayBookIndex = viewModel.selectedBookIndex.value,
-                chapter    = primaryVerse.chapter,
+                chapter = primaryVerse.chapter,
                 verseStart = verseStart,
-                verseEnd   = verseEnd,
-                source     = source,
+                verseEnd = verseEnd,
+                source = source,
                 autoFollow = viewModel.autoFollowEnabled.value,
-                matchType  = matchType,
+                matchType = matchType,
             ))
 
             viewModel.logGoLiveCorrection(viewModel.selectedBookIndex.value, primaryVerse.chapter, verseStart)
@@ -343,11 +343,11 @@ internal class BibleLiveNavState {
     var liveVerseNumbers by mutableStateOf<Set<Int>>(emptySet())
 
     var liveNavTargetVerse by mutableStateOf(0)
-    var liveNavToken       by mutableStateOf(0)
+    var liveNavToken by mutableStateOf(0)
 
     // Set when the step was to another page of a split verse rather than to another verse, so the
     // same verse is not counted twice in the statistics it is already recorded in.
-    var liveNavPageStep    by mutableStateOf(false)
+    var liveNavPageStep by mutableStateOf(false)
 }
 
 /** The history panel, detection list and search field state the tab remembers. */

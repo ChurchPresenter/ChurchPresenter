@@ -51,10 +51,10 @@ private fun Route.infoRoutes(
                     val clientId = call.request.headers[Constants.HEADER_DEVICE_ID].orEmpty()
                     call.respond(
                         StatusResponse(
-                            appVersion  = server.appVersion,
-                            endpoints   = exposedEndpoints,
-                            bibles      = bibleNames,
-                            songbooks   = songbookNames,
+                            appVersion = server.appVersion,
+                            endpoints = exposedEndpoints,
+                            bibles = bibleNames,
+                            songbooks = songbookNames,
                             permissions = server.permissionsDtoFor(clientId),
                         )
                     )

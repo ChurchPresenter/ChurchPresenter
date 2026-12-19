@@ -50,7 +50,7 @@ class LowerThirdOffscreenRenderer(
     private val sceneDispatcher: CoroutineDispatcher = Dispatchers.Main,
 ) {
     private companion object {
-        const val FRAME_NANOS = 16_666_667L            // scene clock step per render
+        const val FRAME_NANOS = 16_666_667L // scene clock step per render
         const val COMPOSITION_LOAD_TIMEOUT_MS = 10_000L
     }
 
@@ -75,7 +75,7 @@ class LowerThirdOffscreenRenderer(
      *
      * @param lottieJson  raw JSON string of the Lottie animation
      * @param progress    animation progress 0f (start) to 1f (end); default 0.5f (midpoint)
-     * @return            ARGB IntArray of size width*height
+     * @return ARGB IntArray of size width*height
      */
     suspend fun renderStill(lottieJson: String, progress: Float = 0.5f): IntArray =
         withSession(lottieJson, initialProgress = progress) { renderFrame -> renderFrame(progress).copyOf() }

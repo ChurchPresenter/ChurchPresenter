@@ -269,18 +269,18 @@ private fun SongListScope.SongListColumn(modifier: Modifier) {
     Column(modifier = modifier) {
         // Pre-compute column labels (stringResource is @Composable, can't be called in forEach)
         val colHeaderLabels = mapOf(
-            SongColumnId.NUMBER     to stringResource(Res.string.song_element_number),
-            SongColumnId.ALIAS      to stringResource(Res.string.song_alias_column),
-            SongColumnId.TITLE      to stringResource(Res.string.title),
-            SongColumnId.SONGBOOK   to stringResource(Res.string.song_book),
-            SongColumnId.TUNE       to stringResource(Res.string.tune),
+            SongColumnId.NUMBER to stringResource(Res.string.song_element_number),
+            SongColumnId.ALIAS to stringResource(Res.string.song_alias_column),
+            SongColumnId.TITLE to stringResource(Res.string.title),
+            SongColumnId.SONGBOOK to stringResource(Res.string.song_book),
+            SongColumnId.TUNE to stringResource(Res.string.tune),
             SongColumnId.PLAY_COUNT to stringResource(Res.string.song_play_count),
-            SongColumnId.AUTHOR     to stringResource(Res.string.author),
-            SongColumnId.COMPOSER   to stringResource(Res.string.composer),
-            SongColumnId.ORDER      to stringResource(Res.string.song_order),
+            SongColumnId.AUTHOR to stringResource(Res.string.author),
+            SongColumnId.COMPOSER to stringResource(Res.string.composer),
+            SongColumnId.ORDER to stringResource(Res.string.song_order),
         )
         val allColLabels = colHeaderLabels + mapOf(
-            SongColumnId.FAVORITES       to stringResource(Res.string.song_favorites),
+            SongColumnId.FAVORITES to stringResource(Res.string.song_favorites),
             SongColumnId.ADD_TO_SCHEDULE to stringResource(Res.string.add_to_schedule)
         )
 

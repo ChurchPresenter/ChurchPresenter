@@ -136,10 +136,10 @@ internal fun BibleTabScope.BibleSplitLiveEffects(viewModel: BibleViewModel) {
             if (!liveNavPageStep) {
                 viewModel.logLiveReference(LiveReference(
                     displayBookIndex = viewModel.selectedBookIndex.value,
-                    chapter    = primary.chapter,
+                    chapter = primary.chapter,
                     verseStart = primary.verseNumber,
-                    verseEnd   = null,
-                    source     = "manual",
+                    verseEnd = null,
+                    source = "manual",
                     autoFollow = viewModel.autoFollowEnabled.value,
                 ))
             }
@@ -194,10 +194,10 @@ internal fun BibleTabScope.BibleSelectionEffects(viewModel: BibleViewModel) {
                     val primary = selectedVerses.first()
                     viewModel.logLiveReference(LiveReference(
                         displayBookIndex = viewModel.selectedBookIndex.value,
-                        chapter    = primary.chapter,
+                        chapter = primary.chapter,
                         verseStart = primary.verseNumber,
-                        verseEnd   = null,
-                        source     = "manual",
+                        verseEnd = null,
+                        source = "manual",
                         autoFollow = viewModel.autoFollowEnabled.value,
                     ))
                 }

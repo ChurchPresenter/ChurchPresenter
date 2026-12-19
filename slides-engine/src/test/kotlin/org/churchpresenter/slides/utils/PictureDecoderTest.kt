@@ -95,18 +95,18 @@ class PictureDecoderTest {
         val out = java.io.ByteArrayOutputStream()
         java.io.DataOutputStream(out).use { data ->
             data.writeBytes("8BPS")
-            data.writeShort(1)                  // version
-            repeat(6) { data.writeByte(0) }     // reserved
-            data.writeShort(3)                  // channels: R, G, B
-            data.writeInt(1)                    // height
-            data.writeInt(1)                    // width
-            data.writeShort(8)                  // bits per channel
-            data.writeShort(3)                  // colour mode: RGB
-            data.writeInt(0)                    // colour mode data
-            data.writeInt(0)                    // image resources
-            data.writeInt(0)                    // layer and mask info
-            data.writeShort(0)                  // compression: raw
-            data.write(byteArrayOf(0x7F, 0x00, 0x00))  // one pixel, one byte per channel
+            data.writeShort(1) // version
+            repeat(6) { data.writeByte(0) } // reserved
+            data.writeShort(3) // channels: R, G, B
+            data.writeInt(1) // height
+            data.writeInt(1) // width
+            data.writeShort(8) // bits per channel
+            data.writeShort(3) // colour mode: RGB
+            data.writeInt(0) // colour mode data
+            data.writeInt(0) // image resources
+            data.writeInt(0) // layer and mask info
+            data.writeShort(0) // compression: raw
+            data.write(byteArrayOf(0x7F, 0x00, 0x00)) // one pixel, one byte per channel
         }
         return out.toByteArray()
     }

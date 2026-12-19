@@ -22,7 +22,7 @@ fun mediaTitleFromUrl(url: String): String {
 /** A position or length as the transport shows it: `m:ss`, or `h:mm:ss` from an hour up. */
 fun formatMediaTime(ms: Long): String {
     val totalSeconds = ms / 1000
-    val hours   = totalSeconds / 3600
+    val hours = totalSeconds / 3600
     val minutes = (totalSeconds % 3600) / 60
     val seconds = totalSeconds % 60
     return if (hours > 0) "%d:%02d:%02d".format(hours, minutes, seconds)

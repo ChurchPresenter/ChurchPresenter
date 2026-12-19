@@ -15,10 +15,10 @@ fun RemoteItemDto.toScheduleItem(): ScheduleItem? {
         // Song — must have songNumber
         songNumber != null ->
             ScheduleItem.SongItem(
-                id         = safeId,
+                id = safeId,
                 songNumber = songNumber,
-                title      = title ?: "",
-                songbook   = songbook ?: ""
+                title = title ?: "",
+                songbook = songbook ?: ""
             )
         // Bible verse — must have bookName + chapter + verseNumber
         bookName != null && chapter != null && verseNumber != null ->
@@ -29,36 +29,36 @@ fun RemoteItemDto.toScheduleItem(): ScheduleItem? {
         // Presentation — must have filePath
         filePath != null ->
             ScheduleItem.PresentationItem(
-                id         = safeId,
-                filePath   = filePath,
-                fileName   = fileName ?: filePath,
+                id = safeId,
+                filePath = filePath,
+                fileName = fileName ?: filePath,
                 slideCount = slideCount ?: 0,
-                fileType   = fileType ?: ""
+                fileType = fileType ?: ""
             )
         // Media — must have mediaUrl
         mediaUrl != null ->
             ScheduleItem.MediaItem(
-                id         = safeId,
-                mediaUrl   = mediaUrl,
+                id = safeId,
+                mediaUrl = mediaUrl,
                 mediaTitle = mediaTitle ?: mediaUrl,
-                mediaType  = mediaType ?: "local"
+                mediaType = mediaType ?: "local"
             )
         // Dictionary (Strong's) — must have strongsNumber
         strongsNumber != null ->
             ScheduleItem.DictionaryItem(
-                id              = safeId,
-                number          = strongsNumber,
-                word            = title ?: "",
+                id = safeId,
+                number = strongsNumber,
+                word = title ?: "",
                 transliteration = transliteration ?: "",
-                definition      = definition ?: ""
+                definition = definition ?: ""
             )
         // Announcement / timer — must have announcementText (may be "")
         announcementText != null -> toAnnouncementItem(safeId, announcementText)
         // Website — must have url
         url != null ->
             ScheduleItem.WebsiteItem(
-                id    = safeId,
-                url   = url,
+                id = safeId,
+                url = url,
                 title = websiteTitle ?: url
             )
         else -> null
@@ -68,24 +68,24 @@ fun RemoteItemDto.toScheduleItem(): ScheduleItem? {
 /** The announcement/timer branch of [toScheduleItem], where most of the defaulting lives. */
 private fun RemoteItemDto.toAnnouncementItem(safeId: String, text: String): ScheduleItem.AnnouncementItem =
     ScheduleItem.AnnouncementItem(
-        id                = safeId,
-        text              = text,
-        textColor         = textColor ?: "#FFFFFF",
-        backgroundColor   = backgroundColor ?: "#000000",
-        fontSize          = fontSize ?: 48,
-        animationType     = animationType ?: "SLIDE_FROM_BOTTOM",
+        id = safeId,
+        text = text,
+        textColor = textColor ?: "#FFFFFF",
+        backgroundColor = backgroundColor ?: "#000000",
+        fontSize = fontSize ?: 48,
+        animationType = animationType ?: "SLIDE_FROM_BOTTOM",
         animationDuration = animationDuration ?: 500,
-        isTimer           = isTimer ?: false,
-        timerHours        = timerHours ?: 0,
-        timerMinutes      = timerMinutes ?: 0,
-        timerSeconds      = timerSeconds ?: 0,
-        timerTextColor    = timerTextColor ?: (textColor ?: "#FFFFFF"),
-        timerExpiredText  = timerExpiredText ?: "",
-        timerMode         = timerMode ?: Constants.TIMER_MODE_DURATION,
-        targetHour        = targetHour ?: 0,
-        targetMinute      = targetMinute ?: 0,
-        targetSecond      = targetSecond ?: 0,
-        liveClockFormat   = liveClockFormat ?: "HH:mm:ss"
+        isTimer = isTimer ?: false,
+        timerHours = timerHours ?: 0,
+        timerMinutes = timerMinutes ?: 0,
+        timerSeconds = timerSeconds ?: 0,
+        timerTextColor = timerTextColor ?: (textColor ?: "#FFFFFF"),
+        timerExpiredText = timerExpiredText ?: "",
+        timerMode = timerMode ?: Constants.TIMER_MODE_DURATION,
+        targetHour = targetHour ?: 0,
+        targetMinute = targetMinute ?: 0,
+        targetSecond = targetSecond ?: 0,
+        liveClockFormat = liveClockFormat ?: "HH:mm:ss"
     )
 
 /**
@@ -162,13 +162,13 @@ internal fun ScheduleItem.toDto(): ScheduleItemDto = when (this) {
 /** The verse branch of [toScheduleItem], apart so its optional fields' defaults are read in one place. */
 private fun RemoteItemDto.bibleVerseItem(id: String, bookName: String, chapter: Int, verseNumber: Int) =
     ScheduleItem.BibleVerseItem(
-        id          = id,
-        bookName    = bookName,
-        chapter     = chapter,
+        id = id,
+        bookName = bookName,
+        chapter = chapter,
         verseNumber = verseNumber,
-        verseText   = verseText ?: "",
-        verseRange  = verseRange ?: "",
-        bookId      = bookId ?: 0,
+        verseText = verseText ?: "",
+        verseRange = verseRange ?: "",
+        bookId = bookId ?: 0,
     )
 
 /**

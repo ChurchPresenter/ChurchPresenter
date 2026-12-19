@@ -95,10 +95,10 @@ internal fun BibleTabScope.liveVerseClicked(viewModel: BibleViewModel, verseNum:
             viewModel.logLiveReference(LiveReference(
                 displayBookIndex = viewModel.displayIndexForBookName(liveBookName)
                     .takeIf { it >= 0 } ?: viewModel.selectedBookIndex.value,
-                chapter    = primary.chapter,
+                chapter = primary.chapter,
                 verseStart = primary.verseNumber,
-                verseEnd   = null,
-                source     = "manual",
+                verseEnd = null,
+                source = "manual",
                 autoFollow = viewModel.autoFollowEnabled.value,
             ))
             viewModel.canonicalRefForBookName(

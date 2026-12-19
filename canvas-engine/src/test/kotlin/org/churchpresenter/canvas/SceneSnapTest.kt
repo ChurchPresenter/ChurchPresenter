@@ -17,8 +17,8 @@ import kotlin.test.assertTrue
 class SceneSnapTest {
 
     private val w = 1000f
-    private val h = 1000f            // threshold = 6/1000 = 0.006 on each axis
-    private val size = 0.2f          // the dragged source is 0.2 x 0.2
+    private val h = 1000f // threshold = 6/1000 = 0.006 on each axis
+    private val size = 0.2f // the dragged source is 0.2 x 0.2
 
     private fun snap(x: Float, y: Float, sources: List<SceneSource> = emptyList(), excludeId: String = "self") =
         computeSnap(SnapBox(x, y, size, size), SnapTargets(sources, excludeId, canvasWidth = w, canvasHeight = h))

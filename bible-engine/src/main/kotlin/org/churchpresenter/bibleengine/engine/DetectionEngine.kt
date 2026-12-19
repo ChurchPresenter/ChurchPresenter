@@ -53,12 +53,12 @@ data class ScriptureEvent(
     val detectedVersionConfidence: Double? = null,
     val detectedVersionShares: List<Int> = emptyList(),
     // ── Diagnostics (logged for training; not used by the UI) ──
-    val tier: Int? = null,             // explicit-ref tier (1/2); null for reverse/continuation
-    val bm25Score: Double? = null,     // reverse: top BM25 score
-    val bm25Ratio: Double? = null,     // reverse: top-1/top-2 score ratio (margin over runner-up)
-    val speechType: String? = null,    // STT speech_type at decision time (Speaking/Quiet/Music)
-    val stickyBook: Int? = null,       // sticky context book when this fired
-    val stickyChapter: Int? = null,    // sticky context chapter when this fired
+    val tier: Int? = null, // explicit-ref tier (1/2); null for reverse/continuation
+    val bm25Score: Double? = null, // reverse: top BM25 score
+    val bm25Ratio: Double? = null, // reverse: top-1/top-2 score ratio (margin over runner-up)
+    val speechType: String? = null, // STT speech_type at decision time (Speaking/Quiet/Music)
+    val stickyBook: Int? = null, // sticky context book when this fired
+    val stickyChapter: Int? = null, // sticky context chapter when this fired
 )
 
 private const val MAX_UTTERANCES = 128

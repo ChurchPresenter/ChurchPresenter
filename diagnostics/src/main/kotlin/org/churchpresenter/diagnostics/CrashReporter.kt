@@ -755,7 +755,7 @@ object CrashReporter {
     private fun initSentry() {
         try {
             val dsn = readDsn()
-            if (dsn.isBlank()) return   // no DSN → stay disabled, nothing sent
+            if (dsn.isBlank()) return // no DSN → stay disabled, nothing sent
             Sentry.init { options -> configureOptions(options, dsn) }
             staticTags().forEach { (key, value) -> setTag(key, value) }
         } catch (_: Exception) {
