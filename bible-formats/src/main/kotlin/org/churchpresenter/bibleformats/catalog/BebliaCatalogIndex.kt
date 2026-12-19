@@ -85,7 +85,7 @@ object BebliaCatalogIndex {
         val sourceUrl: String,
         val otBookCount: Int,
         val ntBookCount: Int,
-        val fileStem: String
+        val fileStem: String,
     ) {
         val fileName: String get() = "$fileStem.${Constants.EXTENSION_SPB}"
     }
@@ -121,7 +121,7 @@ object BebliaCatalogIndex {
         val rights: String = "",
         val url: String = "",
         val ot: Int = 0,
-        val nt: Int = 0
+        val nt: Int = 0,
     )
 
     /**
@@ -133,7 +133,7 @@ object BebliaCatalogIndex {
     internal data class CatalogFile(
         val schemaVersion: Int = 1,
         val commit: String = "",
-        val bibles: List<Entry> = emptyList()
+        val bibles: List<Entry> = emptyList(),
     )
 
     private val json = Json { ignoreUnknownKeys = true }

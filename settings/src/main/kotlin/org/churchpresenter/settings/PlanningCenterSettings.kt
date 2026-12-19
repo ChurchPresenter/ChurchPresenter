@@ -16,5 +16,5 @@ data class PlanningCenterSettings(
     val tokenExpiresAtEpochMs: Long = 0L,
     val connectedPersonName: String = "",
     val defaultServiceTypeId: String = "",
-    val importSongbookName: String = "Planning Center"
+    val importSongbookName: String = "Planning Center",
 )

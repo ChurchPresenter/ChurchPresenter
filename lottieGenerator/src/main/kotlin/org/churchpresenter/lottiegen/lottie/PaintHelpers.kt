@@ -25,7 +25,7 @@ fun makeGradientFill(
     color: List<Double>,
     opacity: Double = 100.0,
     startPt: List<Double>,
-    endPt: List<Double>
+    endPt: List<Double>,
 ): JsonObject = buildJsonObject {
     val r = color[0]
     val g = color[1]
@@ -155,7 +155,7 @@ fun makeAnimatedStroke(
     color: List<Double>,
     widthKFs: JsonArray,
     opacity: Double = 100.0,
-    dashPx: Double = 0.0
+    dashPx: Double = 0.0,
 ): JsonObject =
     buildJsonObject {
         put("ty", JsonPrimitive("st"))

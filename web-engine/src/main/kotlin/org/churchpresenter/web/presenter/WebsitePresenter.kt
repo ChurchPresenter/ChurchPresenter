@@ -79,7 +79,7 @@ internal object JcefInstall {
     internal fun rootCandidates(
         osName: String = System.getProperty("os.name", ""),
         programData: String? = System.getenv("ProgramData"),
-        homeDir: String = System.getProperty("user.home")
+        homeDir: String = System.getProperty("user.home"),
     ): List<File> {
         val home = File(homeDir, ".churchpresenter")
         if (!osName.lowercase().contains("win")) return listOf(home)
@@ -333,7 +333,7 @@ object CefManager {
 
     internal fun isUnsupportedMacOS(
         osName: String = System.getProperty("os.name", ""),
-        osVersion: String = System.getProperty("os.version", "")
+        osVersion: String = System.getProperty("os.version", ""),
     ): Boolean {
         if (!osName.lowercase().contains("mac")) return false
         val major = osVersion.substringBefore('.').toIntOrNull() ?: return false

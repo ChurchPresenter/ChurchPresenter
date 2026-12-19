@@ -160,7 +160,7 @@ fun makeRandomFadeAnimator(
     endPct: Double,
     inFrames: Int,
     holdFrames: Int,
-    outFrames: Int
+    outFrames: Int,
 ): JsonObject {
     val totalOut = inFrames + holdFrames
     val e = Easing.DEFAULT

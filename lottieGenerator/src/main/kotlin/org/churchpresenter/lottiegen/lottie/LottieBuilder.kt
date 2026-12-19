@@ -10,7 +10,7 @@ import kotlinx.serialization.json.buildJsonObject
 class LottieBuilder(
     val w: Int,
     val h: Int,
-    val fr: Int = 30
+    val fr: Int = 30,
 ) {
     val layers = mutableListOf<JsonObject>()
     val assets = mutableListOf<JsonObject>()
@@ -219,7 +219,7 @@ class LottieBuilder(
             rotation: JsonObject? = null,
             position: JsonObject? = null,
             anchor: JsonObject? = null,
-            scale: JsonObject? = null
+            scale: JsonObject? = null,
         ): JsonObject = buildJsonObject {
             put("o", opacity ?: staticProp(FULL_PERCENT))
             put("r", rotation ?: staticProp(0))

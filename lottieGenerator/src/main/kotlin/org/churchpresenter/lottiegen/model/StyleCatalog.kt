@@ -11,7 +11,7 @@ data class StyleInfo(
     val id: String,
     val label: String,
     /** Spec resource when the style comes from the registry; null for compiled styles. */
-    val specResource: String?
+    val specResource: String?,
 )
 
 /**

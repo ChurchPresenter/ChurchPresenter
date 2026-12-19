@@ -50,7 +50,7 @@ internal fun shouldUseRemoteContent(status: InstanceLinkStatus, role: InstanceLi
 internal fun shouldMirrorRemoteBackgrounds(
     status: InstanceLinkStatus,
     role: InstanceLinkRole,
-    mirrorBackgrounds: Boolean
+    mirrorBackgrounds: Boolean,
 ): Boolean = mirrorBackgrounds && shouldUseRemoteContent(status, role)
 
 /**
@@ -63,7 +63,7 @@ internal fun shouldMirrorRemoteBackgrounds(
  */
 internal suspend fun downloadMirroredBackgroundSettings(
     remote: BackgroundSettings,
-    instanceLinkViewModel: InstanceLinkViewModel
+    instanceLinkViewModel: InstanceLinkViewModel,
 ): BackgroundSettings {
     suspend fun cache(slot: String, path: String, isVideo: Boolean): String {
         if (path.isBlank()) return path

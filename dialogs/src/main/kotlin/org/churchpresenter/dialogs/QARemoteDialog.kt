@@ -193,7 +193,7 @@ internal fun QARemoteContent(
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
     scrollState: ScrollState = rememberScrollState(),
     copyText: (String) -> Unit = {},
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
 ) {
     val (submissionUrl, adminUrl) = qaRemoteUrls(serverUrl, qaDisplayUrl, tunnelUrl)
 

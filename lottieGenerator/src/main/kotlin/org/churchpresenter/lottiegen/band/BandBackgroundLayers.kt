@@ -235,7 +235,8 @@ private class BandDecorations(private val cfg: BibleLottieGenConfig, b: SlotBox)
 
     fun pieces(): List<BandPiece> = when (cfg.bandStyle) {
         BandStyle.SOLID_BAR, BandStyle.GRADIENT_BAR, BandStyle.GRADIENT_HORIZONTAL, BandStyle.GRADIENT_ANGLED,
-        BandStyle.GRADIENT_TRIO -> emptyList()
+        BandStyle.GRADIENT_TRIO,
+        -> emptyList()
         BandStyle.ACCENT_EDGE_BAR -> listOf(accent(x, y, ACCENT_EDGE_PX, h))
         BandStyle.GLASS_PANEL -> listOf(accent(x, bottom - GLASS_UNDERLINE_PX, w, GLASS_UNDERLINE_PX))
         BandStyle.RIBBON -> listOf(accent(x, y, w, RIBBON_STRIPE_PX))

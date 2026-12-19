@@ -417,7 +417,7 @@ private fun MatchedTag() {
 @Composable
 private fun PlanItemTypeIcon(
     icon: ImageVector,
-    tint: Color = AppTheme.colors.primary
+    tint: Color = AppTheme.colors.primary,
 ) {
     Box(
         modifier = Modifier

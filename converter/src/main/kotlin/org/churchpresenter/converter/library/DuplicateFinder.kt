@@ -12,14 +12,14 @@ data class SongInfo(
     /** Section headers found in [Primary], e.g. ["Verse 1", "Chorus", "Verse 2"] */
     val sections: List<String> = emptyList(),
     /** Verse/section name → lyrics text */
-    val verses: Map<String, String> = emptyMap()
+    val verses: Map<String, String> = emptyMap(),
 )
 
 data class DuplicateGroup(
     val songs: List<SongInfo>,
     val reason: String,
     /** Pairwise similarity of each song to the first song in the group (1.0 for the first). */
-    val similarities: List<Double> = emptyList()
+    val similarities: List<Double> = emptyList(),
 )
 
 // Split into one small function per step, which is what keeps the readers below within the

@@ -101,7 +101,7 @@ fun InstanceLinkDialog(
     /** Persists the edited settings without touching the connection — see [InstanceLinkDialogContent]. */
     onSave: (InstanceLinkSettings) -> Unit,
     onDisconnect: () -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
 ) {
     if (!isVisible) return
 
@@ -169,7 +169,7 @@ fun InstanceLinkDialogContent(
      */
     onSave: (InstanceLinkSettings) -> Unit,
     onDisconnect: () -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
 ) {
     val form = remember(isVisible) { InstanceLinkForm(settings) }
 

@@ -300,7 +300,7 @@ class BibleViewModel(
         val chapter: Int,
         val verseNumber: Int,
         val verseText: String,
-        val verseRange: String = ""
+        val verseRange: String = "",
     ) {
         val displayText: String
             get() = if (verseRange.isNotEmpty()) "$bookName $chapter:$verseRange" else "$bookName $chapter:$verseNumber"

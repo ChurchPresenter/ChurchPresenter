@@ -48,7 +48,7 @@ fun PresenterScreen(
     outputRole: String = Constants.OUTPUT_ROLE_NORMAL,
     isLowerThird: Boolean = false,
     showBackground: Boolean = true,
-    content: @Composable BoxScope.() -> Unit
+    content: @Composable BoxScope.() -> Unit,
 ) {
     val isKey = outputRole == Constants.OUTPUT_ROLE_KEY
     // Browser Source scenes blank to transparent pixels (OBS keys the video underneath);

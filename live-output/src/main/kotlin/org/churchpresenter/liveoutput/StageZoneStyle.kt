@@ -75,7 +75,7 @@ internal fun buildTextStyle(
     shadow: Boolean = false,
     shadowColor: Color = Color.Black,
     shadowSize: Int = 100,
-    shadowOpacity: Int = 80
+    shadowOpacity: Int = 80,
 ): TextStyle {
     val fontFamily = systemFontFamilyOrDefault(fontType)
     return TextStyle(

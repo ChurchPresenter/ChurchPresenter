@@ -87,7 +87,7 @@ private const val TRAILING_SPACER_WEIGHT = 3f
 fun OBSSettingsTab(
     settings: AppSettings,
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
-    obsManager: OBSWebSocketManager
+    obsManager: OBSWebSocketManager,
 ) {
     val obs = settings.obsSettings
     fun update(block: OBSSettings.() -> OBSSettings) {

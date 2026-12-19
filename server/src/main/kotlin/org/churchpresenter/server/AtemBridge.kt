@@ -121,7 +121,7 @@ internal class AtemBridge(private val json: Json) {
     /** Shared body of the run/show endpoints. */
     internal suspend fun handleLowerThirdTrigger(
         call: ApplicationCall,
-        autoEnd: Boolean
+        autoEnd: Boolean,
     ) {
         val loaded = loadTriggeredLowerThird(call, call.parameters["name"] ?: "") ?: return
         val file = loaded.file

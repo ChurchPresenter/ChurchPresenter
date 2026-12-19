@@ -33,7 +33,7 @@ internal object KeynoteBuildMapper {
     class Result(
         val timeline: Timeline?,
         val builtDrawableIds: Set<Long>,
-        val paragraphBuiltDrawableIds: Set<Long> = emptySet()
+        val paragraphBuiltDrawableIds: Set<Long> = emptySet(),
     )
 
     private class Build(
@@ -42,7 +42,7 @@ internal object KeynoteBuildMapper {
         val effect: String,
         val durationMs: Long,
         val direction: Long?,
-        val delivery: String?
+        val delivery: String?,
     )
 
     fun map(index: ObjectIndex, slide: IwaMessage, drawables: List<KnPlacedDrawable>): Result? {

@@ -29,7 +29,8 @@ class EditorDetailsTest {
 
     @Test
     fun `the history names every kind of change and when it was made`() = withEditor(EditorFixture.everyKind()) { _,
-        _ ->
+        _,
+        ->
         listOf("EDITED", "ADDED", "REMOVED", "RESTORED", "REVERTED").forEach { assertTrue(isShowing(it), it) }
         assertTrue(isShowing("5 min ago"))
         assertTrue(isShowing("30 min ago"))

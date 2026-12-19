@@ -318,7 +318,7 @@ internal fun EmptyState(text: String) {
 private fun RowScope.TableHeader(
     text: String,
     fixedWidth: Float? = null,
-    weight: Float = 1f
+    weight: Float = 1f,
 ) {
     val mod = if (fixedWidth != null) Modifier.width(fixedWidth.dp) else Modifier.weight(weight)
     Text(
@@ -339,7 +339,7 @@ private fun RowScope.UsageBadgeCell(
     count: Int,
     maxCount: Int,
     accent: Color,
-    fixedWidth: Float
+    fixedWidth: Float,
 ) {
     val ratio = if (maxCount > 0) count.toFloat() / maxCount else 0f
     val bg = accent.copy(alpha = (0.18f + 0.72f * ratio).coerceIn(0.18f, 0.9f))
@@ -370,7 +370,7 @@ private fun RowScope.TableCell(
     align: TextAlign = TextAlign.Start,
     bold: Boolean = false,
     color: Color? = null,
-    muted: Boolean = false
+    muted: Boolean = false,
 ) {
     val textColor = when {
         color != null -> color

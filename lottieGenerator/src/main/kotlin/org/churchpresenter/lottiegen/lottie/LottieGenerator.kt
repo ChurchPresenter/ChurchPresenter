@@ -51,7 +51,7 @@ object LottieGenerator {
      */
     internal fun overlayRegistry(
         compiled: Map<String, StyleGenerator>,
-        registry: List<RegistryEntry>
+        registry: List<RegistryEntry>,
     ): Map<String, StyleGenerator> {
         val merged = compiled.toMutableMap()
         for (entry in registry) {

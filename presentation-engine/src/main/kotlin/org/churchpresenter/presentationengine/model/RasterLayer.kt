@@ -11,5 +11,5 @@ data class RasterLayer(
     val spec: LayerSpec,
     val image: BufferedImage,
     val offsetXPx: Int,
-    val offsetYPx: Int
+    val offsetYPx: Int,
 )

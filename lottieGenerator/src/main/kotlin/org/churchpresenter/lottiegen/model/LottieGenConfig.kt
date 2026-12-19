@@ -65,5 +65,5 @@ data class LottieGenConfig(
     // Position
     val marginH: Float = 2f,
     val marginV: Float = 2f,
-    val lineSpacing: Float = 0.2f
+    val lineSpacing: Float = 0.2f,
 )

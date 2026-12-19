@@ -41,7 +41,7 @@ fun PresentationPresenter(
     animationType: AnimationType = AnimationType.FADE,
     outputRole: String = Constants.OUTPUT_ROLE_NORMAL,
     frozen: Boolean = false,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     if (frame == null || frozen) {
         SlidePresenter(
@@ -150,7 +150,7 @@ private fun DrawScope.drawTransition(frame: PresentationFrame, transition: Trans
 private fun DrawScope.drawLayerGroup(
     frame: PresentationFrame,
     layers: List<PlacedLayer>,
-    alphaMultiplier: Float = 1f
+    alphaMultiplier: Float = 1f,
 ) {
     for (layer in layers) {
         drawLayer(frame, layer, alphaMultiplier)

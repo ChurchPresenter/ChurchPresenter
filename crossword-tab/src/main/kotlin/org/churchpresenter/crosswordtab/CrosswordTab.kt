@@ -83,7 +83,7 @@ private fun deserializeInput(s: String): Map<Pair<Int, Int>, Char> {
 fun CrosswordTab(
     modifier: Modifier = Modifier,
     appSettings: AppSettings,
-    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ) {
     val msgCorrect = stringResource(Res.string.crossword_correct)
     val msgWrong = stringResource(Res.string.crossword_wrong)

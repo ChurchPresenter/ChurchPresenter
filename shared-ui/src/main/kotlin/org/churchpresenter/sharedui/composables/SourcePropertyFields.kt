@@ -33,7 +33,7 @@ fun PropertyTextField(
     label: String,
     value: String,
     modifier: Modifier = Modifier,
-    onValueChange: (String) -> Unit
+    onValueChange: (String) -> Unit,
 ) {
     var text by remember(value) { mutableStateOf(value) }
     TextField(
@@ -120,7 +120,7 @@ fun PropertyFloatField(
     label: String,
     value: Float,
     modifier: Modifier = Modifier,
-    onValueChange: (Float) -> Unit
+    onValueChange: (Float) -> Unit,
 ) {
     var text by remember(value) { mutableStateOf("%.3f".format(value)) }
     var hasFocus by remember { mutableStateOf(false) }
@@ -173,7 +173,7 @@ fun PropertySliderWithInput(
     min: Float,
     max: Float,
     suffix: String = "",
-    onValueChange: (Float) -> Unit
+    onValueChange: (Float) -> Unit,
 ) {
     var textValue by remember(value) { mutableStateOf(value.toInt().toString()) }
     Column {

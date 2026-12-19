@@ -187,7 +187,7 @@ internal fun addScheduleItem(
      * trip back into it.
      */
     wholePlan: Boolean = false,
-    onSongAdded: (ScheduleItem.SongItem) -> Unit = {}
+    onSongAdded: (ScheduleItem.SongItem) -> Unit = {},
 ): Boolean {
     // One guard rather than three inside the branches below, which would put this function over
     // detekt's ReturnCount limit.

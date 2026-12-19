@@ -385,7 +385,7 @@ internal fun SingleDisplayPreview(
 @Composable
 internal fun ScaledPresenterContent(
     output: OutputSize,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     Box(
         modifier = Modifier

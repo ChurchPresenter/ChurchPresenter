@@ -15,7 +15,7 @@ fun selectedCameraName(devices: List<CameraDevice>, source: SceneSource.CameraSo
 
 fun cameraSourceOn(
     source: SceneSource.CameraSource,
-    device: CameraDevice
+    device: CameraDevice,
 ): SceneSource.CameraSource = source.copy(
     devicePath = device.path,
     deviceName = device.name,
@@ -27,13 +27,13 @@ fun cameraSourceOn(
 
 fun selectedConnectionName(
     connections: List<DeckLinkManager.VideoConnection>,
-    videoConnection: Int
+    videoConnection: Int,
 ): String = connections.find { it.value == videoConnection }?.name ?: connections.first().name
 
 fun selectedModeName(
     modes: List<DeckLinkManager.InputMode>,
     videoFormat: String,
-    autoLabel: String
+    autoLabel: String,
 ): String =
     if (videoFormat.isEmpty()) autoLabel
     else modes.find { it.encodedValue == videoFormat }?.name ?: autoLabel
@@ -41,7 +41,7 @@ fun selectedModeName(
 fun selectedFormatName(
     formats: List<CameraFormat>,
     videoFormat: String,
-    autoLabel: String
+    autoLabel: String,
 ): String =
     if (videoFormat.isEmpty()) autoLabel
     else formats.find { it.encodedValue == videoFormat }?.displayName ?: autoLabel

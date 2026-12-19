@@ -64,7 +64,7 @@ internal typealias LicenseWindowHost = @Composable (
     icon: Painter,
     state: WindowState,
     onCloseRequest: () -> Unit,
-    content: @Composable FrameWindowScope.() -> Unit
+    content: @Composable FrameWindowScope.() -> Unit,
 ) -> Unit
 
 @Composable
@@ -82,7 +82,7 @@ fun LicenseDialog(
             alwaysOnTop = true,
             content = content
         )
-    }
+    },
 ) {
     if (!isVisible) return
 

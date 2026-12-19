@@ -44,5 +44,5 @@ data class RegistryEntry(
     /** Display name; the picker label falls back to "Style <id> — <name>". */
     val name: String,
     /** Classpath resource of the spec ("/styles/style13_ribbon.json"). */
-    val resource: String
+    val resource: String,
 )

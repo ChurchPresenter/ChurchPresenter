@@ -117,7 +117,7 @@ private const val NO_BACKGROUND = "#00000000"
 internal fun ImageProperties(
     source: SceneSource.ImageSource,
     onUpdate: (SceneSource) -> Unit,
-    fileChooser: FileChooser
+    fileChooser: FileChooser,
 ) {
     val scope = rememberCoroutineScope()
     val strFilePath = stringResource(Res.string.canvas_file_path)
@@ -382,7 +382,7 @@ internal fun ColorProperties(source: SceneSource.ColorSource, onUpdate: (SceneSo
 internal fun VideoProperties(
     source: SceneSource.VideoSource,
     onUpdate: (SceneSource) -> Unit,
-    fileChooser: FileChooser
+    fileChooser: FileChooser,
 ) {
     val scope = rememberCoroutineScope()
     val strFilePath = stringResource(Res.string.canvas_file_path)

@@ -116,7 +116,7 @@ internal fun PolygonEditor(element: PolygonElement, onChange: (PolygonElement) -
 internal fun FitWidthDropdown(
     selected: WidthBasis?,
     label: String = Strings.editorFitWidth,
-    onSelect: (WidthBasis?) -> Unit
+    onSelect: (WidthBasis?) -> Unit,
 ) {
     OptionDropdown(
         label = label,

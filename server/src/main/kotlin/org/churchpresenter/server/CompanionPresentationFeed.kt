@@ -93,5 +93,5 @@ fun CompanionServer.updatePresentation(
     fileName: String,
     fileType: String,
     slideFiles: List<File>,
-    slideNotes: List<String> = emptyList()
+    slideNotes: List<String> = emptyList(),
 ) = presentations.updatePresentation(id, filePath, fileName, fileType, slideFiles, slideNotes)

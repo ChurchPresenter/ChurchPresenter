@@ -13,7 +13,7 @@ import kotlinx.serialization.json.Json
 @Serializable
 data class DisplayStatistics(
     val songDisplayCounts: Map<String, SongDisplayEntry> = emptyMap(),
-    val verseDisplayCounts: Map<String, VerseDisplayEntry> = emptyMap()
+    val verseDisplayCounts: Map<String, VerseDisplayEntry> = emptyMap(),
 )
 
 @Serializable
@@ -21,7 +21,7 @@ data class SongDisplayEntry(
     val songNumber: Int = 0,
     val title: String = "",
     val songbook: String = "",
-    val count: Int = 0
+    val count: Int = 0,
 )
 
 @Serializable
@@ -30,7 +30,7 @@ data class VerseDisplayEntry(
     val bookName: String = "",
     val chapter: Int = 0,
     val verseNumber: Int = 0,
-    val count: Int = 0
+    val count: Int = 0,
 )
 
 // ── Timestamped event log ─────────────────────────────────────────────────────
@@ -41,7 +41,7 @@ data class SongPlayEvent(
     val title: String = "",
     val songbook: String = "",
     val author: String = "",
-    val timestamp: Long = 0L
+    val timestamp: Long = 0L,
 )
 
 @Serializable
@@ -50,13 +50,13 @@ data class VersePlayEvent(
     val bookName: String = "",
     val chapter: Int = 0,
     val verseNumber: Int = 0,
-    val timestamp: Long = 0L
+    val timestamp: Long = 0L,
 )
 
 @Serializable
 data class PlayEventLog(
     val songEvents: List<SongPlayEvent> = emptyList(),
-    val verseEvents: List<VersePlayEvent> = emptyList()
+    val verseEvents: List<VersePlayEvent> = emptyList(),
 )
 
 // ── Computed summaries (in-memory only) ───────────────────────────────────────
@@ -69,7 +69,7 @@ data class SongSummary(
     val ccliNumber: String,
     val count: Int,
     val firstUsed: Long,
-    val lastUsed: Long
+    val lastUsed: Long,
 )
 
 data class VerseSummary(
@@ -79,13 +79,13 @@ data class VerseSummary(
     val verseNumber: Int,
     val count: Int,
     val firstUsed: Long,
-    val lastUsed: Long
+    val lastUsed: Long,
 )
 
 data class ActivityPoint(
     val label: String,
     val songCount: Int,
-    val verseCount: Int
+    val verseCount: Int,
 )
 
 // ── Item identity ─────────────────────────────────────────────────────────────
@@ -135,7 +135,7 @@ internal fun Long.inRange(fromMs: Long?, toMs: Long?): Boolean =
 internal fun Map<String, SongDisplayEntry>.withSongCleared(
     key: SongKey,
     removed: Int,
-    clearAll: Boolean
+    clearAll: Boolean,
 ): Map<String, SongDisplayEntry> = mapNotNull { (mapKey, entry) ->
     if (entry.key() != key) return@mapNotNull mapKey to entry
     if (clearAll) return@mapNotNull null
@@ -147,7 +147,7 @@ internal fun Map<String, SongDisplayEntry>.withSongCleared(
 internal fun Map<String, VerseDisplayEntry>.withVerseCleared(
     key: VerseKey,
     removed: Int,
-    clearAll: Boolean
+    clearAll: Boolean,
 ): Map<String, VerseDisplayEntry> = mapNotNull { (mapKey, entry) ->
     if (entry.key() != key) return@mapNotNull mapKey to entry
     if (clearAll) return@mapNotNull null

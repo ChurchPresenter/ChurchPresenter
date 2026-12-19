@@ -77,7 +77,7 @@ object LowerThirdSequencer {
         val pauseAtFrame: Boolean,
         val pauseFrame: Float,
         val pauseDurationMs: Long,
-        val name: String
+        val name: String,
     )
 
     val onShow = MutableSharedFlow<ShowRequest>(extraBufferCapacity = 4)

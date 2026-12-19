@@ -17,7 +17,7 @@ import androidx.compose.ui.test.performScrollToIndex
 class BibleEditorHistoryScreenshotTest {
 
     private fun shoot(name: String, shot: Shot = Shot(history = EditorFixture.everyKind()),
-        drive: ComposeUiTest.() -> Unit = {}) =
+        drive: ComposeUiTest.() -> Unit = {},) =
         shootEditor(SECTION, name, shot, drive)
 
     @Test

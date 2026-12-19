@@ -6,7 +6,8 @@ import org.churchpresenter.settings.AppSettings
 enum class SettingsSection {
     BACKGROUND,
     PROJECTION,
-    HIDDEN_TABS;
+    HIDDEN_TABS,
+    ;
 
     internal fun read(settings: AppSettings): Any = when (this) {
         BACKGROUND -> settings.backgroundSettings

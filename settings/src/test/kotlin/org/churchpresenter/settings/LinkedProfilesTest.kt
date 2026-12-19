@@ -32,7 +32,7 @@ class LinkedProfilesTest {
     )
 
     private fun follower(overrides: Set<String> = emptySet(), fontSize: Int = 70,
-            showQa: Boolean = true) = OutputProfile(
+            showQa: Boolean = true,) = OutputProfile(
         id = "youth",
         name = "Youth night",
         parentId = "main",

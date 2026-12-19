@@ -142,7 +142,7 @@ private fun failUpload(id: Long, e: Exception): Nothing {
 private fun TooltipIconButton(
     icon: ImageVector,
     tooltip: String,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     Tooltip(text = tooltip) {
         IconButton(
@@ -165,7 +165,7 @@ private fun AtemUploadIconButton(
     tooltip: String,
     imagePath: String,
     atemSettings: AtemSettings,
-    slot: Int
+    slot: Int,
 ) {
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -229,7 +229,7 @@ internal fun ImagePickerRow(
     pixabayApiKey: String,
     onPixabayApiKeyChange: (String) -> Unit,
     atemSettings: AtemSettings = AtemSettings(),
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     var showBrowser by remember { mutableStateOf(false) }
     var showLibrary by remember { mutableStateOf(false) }
@@ -294,7 +294,7 @@ internal fun VideoPickerRow(
     onPexelsApiKeyChange: (String) -> Unit,
     pixabayApiKey: String,
     onPixabayApiKeyChange: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     var showBrowser by remember { mutableStateOf(false) }
     var showLibrary by remember { mutableStateOf(false) }

@@ -96,7 +96,7 @@ internal fun applyHighlighting(
     text: String,
     highlightedWords: List<HighlightedWord>,
     enabled: Boolean,
-    baseColor: Color
+    baseColor: Color,
 ): AnnotatedString {
     if (!enabled || highlightedWords.isEmpty()) {
         return buildAnnotatedString {

@@ -178,7 +178,8 @@ private enum class MarginEdge(val horizontal: Boolean, val sign: Int, val side: 
     TOP(true, 1, MarginSide.TOP),
     BOTTOM(true, -1, MarginSide.BOTTOM),
     LEFT(false, 1, MarginSide.LEFT),
-    RIGHT(false, -1, MarginSide.RIGHT);
+    RIGHT(false, -1, MarginSide.RIGHT),
+    ;
 
     fun of(m: Margins): Int = when (this) {
         TOP -> m.top

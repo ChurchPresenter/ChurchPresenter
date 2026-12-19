@@ -342,7 +342,8 @@ internal class AppHelperExecutor(private val root: AppRootState) : HelperActionE
         is HelperAction.ShowTab -> showTab(action.tab)
         // Handled by the helper itself; never sent here.
         is HelperAction.Highlight, is HelperAction.ShowShortcut, HelperAction.UndoLast,
-        HelperAction.Greet, HelperAction.Thanks, HelperAction.ShowCommands -> ActionOutcome.Done()
+        HelperAction.Greet, HelperAction.Thanks, HelperAction.ShowCommands,
+        -> ActionOutcome.Done()
         is HelperAction.Say -> ActionOutcome.Done(message = action.text)
         is HelperAction.OpenShortcutRow -> {
             root.helperState.session.shortcutFocus = action.action.name

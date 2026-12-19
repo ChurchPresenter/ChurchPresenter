@@ -108,7 +108,7 @@ object WindowsWindowCapture {
         gdi32: GDI32,
         hwndPtr: WinDef.HWND,
         width: Int,
-        height: Int
+        height: Int,
     ): BufferedImage? {
         if (width <= 0 || height <= 0) return null
         val hdcWindow = user32.GetDC(hwndPtr) ?: return null

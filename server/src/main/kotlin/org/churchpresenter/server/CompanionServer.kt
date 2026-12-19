@@ -421,7 +421,7 @@ class CompanionServer(
         val questionId: String = "",
         val text: String = "",
         val clientId: String = "",
-        val decision: CompletableDeferred<Boolean> = CompletableDeferred()
+        val decision: CompletableDeferred<Boolean> = CompletableDeferred(),
     )
 
     val onQAAdminRequest = MutableSharedFlow<PendingQAAdminRequest>(
@@ -615,7 +615,7 @@ class CompanionServer(
         val actionType: String,
         val title: RemoteLabel,
         val detail: RemoteLabel = RemoteLabel.EMPTY,
-        val clientId: String = ""
+        val clientId: String = "",
     )
 
     val onInstantAction = MutableSharedFlow<RemoteInstantAction>(

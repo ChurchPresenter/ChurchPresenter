@@ -18,7 +18,8 @@ enum class PreviewGroupShape(val columns: Int, val rows: Int) {
     THREE_BY_ONE(columns = 3, rows = 1),
     TWO_BY_TWO(columns = 2, rows = 2),
     ONE_BY_FOUR(columns = 1, rows = 4),
-    FOUR_BY_ONE(columns = 4, rows = 1);
+    FOUR_BY_ONE(columns = 4, rows = 1),
+    ;
 
     /** How many outputs the grid holds. */
     val capacity: Int get() = columns * rows

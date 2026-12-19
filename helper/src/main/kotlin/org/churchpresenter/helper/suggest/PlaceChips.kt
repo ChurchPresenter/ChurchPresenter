@@ -34,7 +34,8 @@ private fun tabChips(tab: Tabs): List<SuggestedRequest> = when (tab) {
     Tabs.ANNOUNCEMENTS -> listOf(SuggestedRequest.ANNOUNCEMENT, SuggestedRequest.COUNTDOWN, SuggestedRequest.CLOCK)
     Tabs.WEB -> listOf(SuggestedRequest.WEBSITE)
     Tabs.CANVAS, Tabs.QA, Tabs.STT, Tabs.CROSSWORD, Tabs.DICTIONARY, Tabs.COMPANION_SURFACE,
-    Tabs.SIGNAGE -> emptyList()
+    Tabs.SIGNAGE,
+    -> emptyList()
 }
 
 private fun pageChips(page: SettingsPage): List<SuggestedRequest> = when (page) {

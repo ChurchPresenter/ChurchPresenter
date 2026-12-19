@@ -28,7 +28,7 @@ private const val MIN_VISIBLE_ALPHA = 8
 class LottieFrame(
     val imageBitmap: ImageBitmap,
     val index: Int,
-    internal val skiaBitmap: Bitmap
+    internal val skiaBitmap: Bitmap,
 )
 
 /**
@@ -49,7 +49,7 @@ class LottieFrame(
 class LottieFrameStream(
     private val file: File,
     private val scope: CoroutineScope,
-    private val onFrame: (LottieFrame?) -> Unit
+    private val onFrame: (LottieFrame?) -> Unit,
 ) {
     private companion object {
         const val RETAIN_FRAMES = 3

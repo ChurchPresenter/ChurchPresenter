@@ -58,7 +58,8 @@ internal enum class DictionaryPart(val showField: String, val names: DictionaryF
             outline = "definitionOutline",
         ),
     ),
-    KJV_USAGE("showKjvUsage", DictionaryFieldNames(color = "kjvUsageColor", size = "kjvUsageFontSize"));
+    KJV_USAGE("showKjvUsage", DictionaryFieldNames(color = "kjvUsageColor", size = "kjvUsageFontSize")),
+    ;
 
     /** Every field this part's rows write, for its group's Revert. */
     val fields: List<String>

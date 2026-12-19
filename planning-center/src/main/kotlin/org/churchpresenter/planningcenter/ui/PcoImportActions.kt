@@ -15,7 +15,7 @@ internal data class PcoImportActions(
     val onAddMedia: (mediaUrl: String, mediaTitle: String, mediaType: String) -> Unit,
     val onAddAnnouncement: (text: String) -> Unit,
     val onAddBibleVerse: (bookName: String, chapter: Int, verseNumber: Int, verseText: String,
-        verseRange: String, bookId: Int) -> Unit,
+        verseRange: String, bookId: Int,) -> Unit,
     val headerTextColor: String,
     val headerBackgroundColor: String,
 )

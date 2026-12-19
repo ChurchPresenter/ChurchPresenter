@@ -34,7 +34,7 @@ fun ConditionalTooltipArea(
         anchor = Alignment.BottomCenter,
         offset = DpOffset(0.dp, 4.dp)
     ),
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     // Not state: storing the coordinates must not recompose anything on each layout pass.
     val anchor = remember { TooltipAnchor() }

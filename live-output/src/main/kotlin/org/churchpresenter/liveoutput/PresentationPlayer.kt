@@ -35,12 +35,12 @@ import org.churchpresenter.media.presenter.EmbeddedVideoDecoder
  */
 class PresentationPlayer(
     val deck: Deck,
-    private val renderWidthPx: Int = DeckRasterizer.DEFAULT_TARGET_WIDTH_PX
+    private val renderWidthPx: Int = DeckRasterizer.DEFAULT_TARGET_WIDTH_PX,
 ) {
 
     private class SlideLayers(
         val layers: List<RawLayer>,
-        val evaluator: TimelineEvaluator?
+        val evaluator: TimelineEvaluator?,
     ) {
         /** The step a slide stepped back onto lands on: its build complete. */
         val lastStep: Int get() = ((evaluator?.stepCount ?: 0) - 1).coerceAtLeast(-1)
@@ -50,7 +50,7 @@ class PresentationPlayer(
         val spec: LayerSpec,
         val bitmap: ImageBitmap,
         val offsetXPx: Int,
-        val offsetYPx: Int
+        val offsetYPx: Int,
     )
 
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())

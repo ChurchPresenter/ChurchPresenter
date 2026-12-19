@@ -55,7 +55,7 @@ internal fun IconBadge(
     modifier: Modifier = Modifier,
     container: Color = AppTheme.colors.primaryContainer,
     content: Color = AppTheme.colors.onPrimaryContainer,
-    size: Dp = 40.dp
+    size: Dp = 40.dp,
 ) {
     Panel(
         modifier = modifier.size(size),
@@ -121,7 +121,7 @@ internal fun Header(installedCount: Int) {
 internal fun SourceSegmentedControl(
     tabLabels: List<String>,
     selectedTab: Int,
-    onSelect: (Int) -> Unit
+    onSelect: (Int) -> Unit,
 ) {
     PaneTabRow {
         tabLabels.forEachIndexed { index, label ->

@@ -26,7 +26,7 @@ import org.churchpresenter.theme.AppTheme
 @Composable
 fun PaneTabRow(
     modifier: Modifier = Modifier,
-    content: @Composable RowScope.() -> Unit
+    content: @Composable RowScope.() -> Unit,
 ) {
     Row(
         modifier = modifier

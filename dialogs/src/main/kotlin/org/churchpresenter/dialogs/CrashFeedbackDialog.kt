@@ -33,7 +33,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 @Composable
 fun CrashFeedbackDialog(
     onDismiss: () -> Unit,
-    onSend: (comment: String, email: String) -> Unit
+    onSend: (comment: String, email: String) -> Unit,
 ) {
     var comment by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }

@@ -11,5 +11,5 @@ data class PictureSettings(
     /** How each picture meets the output -- the Pictures tab's scale button. */
     val scaleMode: OutputScaleMode = OutputScaleMode.FIT,
     val transitionDuration: Float = 500f, // milliseconds
-    val animationType: String = Constants.ANIMATION_CROSSFADE
+    val animationType: String = Constants.ANIMATION_CROSSFADE,
 )

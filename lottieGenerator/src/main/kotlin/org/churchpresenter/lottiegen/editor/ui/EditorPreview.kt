@@ -60,7 +60,7 @@ fun EditorPreview(
     seek: Float,
     onPlayingChange: (Boolean) -> Unit,
     onSeekChange: (Float) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier.padding(16.dp),

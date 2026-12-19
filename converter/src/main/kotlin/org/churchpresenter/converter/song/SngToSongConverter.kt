@@ -12,13 +12,13 @@ data class SngSong(
     val copyright: String,
     val verseOrder: List<String>,
     val sections: List<SngSection>,
-    val headers: Map<String, String>
+    val headers: Map<String, String>,
 )
 
 data class SngSection(
     val type: String,
     val name: String,
-    val text: String
+    val text: String,
 )
 
 object SngToSongConverter {

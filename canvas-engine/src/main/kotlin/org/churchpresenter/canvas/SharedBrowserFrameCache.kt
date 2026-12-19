@@ -77,13 +77,13 @@ object SharedBrowserFrameCache {
         var cdpConnection: CdpConnection? = null,
         var debugPort: Int = 0,
         var userDataDir: java.io.File? = null,
-        @Volatile var captureIntervalMs: Long = 33
+        @Volatile var captureIntervalMs: Long = 33,
     )
 
     data class BrowserFlows(
         val frame: StateFlow<ImageBitmap?>,
         val error: StateFlow<String?>,
-        val currentUrl: StateFlow<String>
+        val currentUrl: StateFlow<String>,
     )
 
     fun acquire(

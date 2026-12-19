@@ -30,7 +30,7 @@ internal class TimelineCompiler(
     slideHeightPt: Double,
     /** (shapeId, paragraphIndex or null) → layer ids the interval applies to. */
     private val resolveLayers: (Long, Int?) -> List<LayerIdWithBounds>,
-    private val warnings: MutableList<String> = mutableListOf()
+    private val warnings: MutableList<String> = mutableListOf(),
 ) {
 
     data class LayerIdWithBounds(val layerId: String, val boundsPt: RectPt)
@@ -39,7 +39,7 @@ internal class TimelineCompiler(
         val timeline: Timeline,
         /** Layers whose first effect is an entrance — they start hidden. */
         val initiallyHiddenLayerIds: Set<String>,
-        val warnings: List<String>
+        val warnings: List<String>,
     )
 
     private companion object {
@@ -139,7 +139,7 @@ internal class TimelineCompiler(
         effectNode: TimeNode,
         behaviorNodes: List<TimeNode>,
         beginMs: Long,
-        out: MutableList<EffectInterval>
+        out: MutableList<EffectInterval>,
     ) {
         val byTarget = behaviorNodes.mapNotNull { n -> n.behavior?.let { it.target?.let { t -> t to it } } }
             .groupBy({ it.first }, { it.second })
@@ -180,7 +180,7 @@ internal class TimelineCompiler(
         role: EffectSpec.Role,
         behaviors: List<TimingBehavior>,
         layerBoundsPt: RectPt,
-        effectNode: TimeNode
+        effectNode: TimeNode,
     ): EffectSpec {
         val tally = BehaviorTally(role, layerBoundsPt, curves, warnings)
         behaviors.forEach { tally.add(it) }

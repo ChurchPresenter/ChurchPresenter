@@ -105,7 +105,7 @@ fun AddLabelDialogContent(
     existingText: String = "",
     existingTextColor: String = "",
     existingBackgroundColor: String = "",
-    isEdit: Boolean = false
+    isEdit: Boolean = false,
 ) {
     // A new label starts on the theme's own first preset, which is the tone an ordinary schedule
     // card is drawn in -- a label is a heading *in* the list, not a slab across it. It still reads

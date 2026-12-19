@@ -75,7 +75,7 @@ import org.churchpresenter.theme.AppTheme
 fun BibleCatalogBrowserDialog(
     storageDirectory: String,
     onDismiss: () -> Unit,
-    onBibleInstalled: (fileName: String) -> Unit
+    onBibleInstalled: (fileName: String) -> Unit,
 ) {
     val sources: List<Pair<BibleSource, StringResource>> = remember {
         listOf(
@@ -120,7 +120,7 @@ fun BibleCatalogBrowserDialogContent(
     viewModels: List<BibleCatalogViewModel>,
     tabLabels: List<String>,
     onDismiss: () -> Unit,
-    onBibleInstalled: (fileName: String) -> Unit
+    onBibleInstalled: (fileName: String) -> Unit,
 ) {
     var selectedTab by remember { mutableStateOf(0) }
     val viewModel = viewModels[selectedTab]

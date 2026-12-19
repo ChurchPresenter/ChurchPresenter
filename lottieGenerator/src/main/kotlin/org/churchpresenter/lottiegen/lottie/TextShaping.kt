@@ -24,7 +24,8 @@ enum class TextShaping(val key: String) {
     /** Whole lines only when the text holds a script that needs shaping; letter by letter otherwise. */
     AUTO("auto"),
     WHOLE_LINES("lines"),
-    PER_LETTER("letters");
+    PER_LETTER("letters"),
+    ;
 
     companion object {
         /** The mode stored under [key]; a missing or unknown key is [AUTO]. */

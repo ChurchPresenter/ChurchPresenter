@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.asStateFlow
 data class InstanceLinkCommandFailure(
     val commandType: String,
     val reason: String?,
-    val soft: Boolean = false
+    val soft: Boolean = false,
 )
 
 /** Snapshot of the primary's `presentation_slide_changed` broadcast — see [InstanceLinkClient]. */
@@ -24,7 +24,7 @@ data class RemotePresentationSlide(
     val index: Int,
     val total: Int,
     val isPlaying: Boolean,
-    val isLive: Boolean
+    val isLive: Boolean,
 )
 
 /**

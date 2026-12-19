@@ -45,7 +45,7 @@ data class AtemState(
     val unassignedFrames: Int = 0,
     val mixEffectCount: Int = 0,
     val keyersPerMe: List<Int> = emptyList(),
-    val downstreamKeyers: Int = 0
+    val downstreamKeyers: Int = 0,
 )
 
 /**

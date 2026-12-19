@@ -98,7 +98,7 @@ fun VideoPlayer(
     viewModel: MediaViewModel,
     modifier: Modifier = Modifier,
     audioEnabled: Boolean = true,
-    audioDeviceId: String = ""
+    audioDeviceId: String = "",
 ) {
     val component = remember { createMediaPlayerComponent() } ?: return
     EmbeddedPlayback(

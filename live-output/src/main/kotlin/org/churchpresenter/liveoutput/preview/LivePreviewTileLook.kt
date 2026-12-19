@@ -59,7 +59,8 @@ internal fun displayModeLabel(displayMode: String): String {
         // single "Lower Third" entry -- so naming it here invented a distinction the rest of the UI
         // does not have.
         Constants.DISPLAY_MODE_LOWER_THIRD_HORIZONTAL,
-        Constants.DISPLAY_MODE_LOWER_THIRD_VERTICAL -> stringResource(Res.string.display_lower_third)
+        Constants.DISPLAY_MODE_LOWER_THIRD_VERTICAL,
+        -> stringResource(Res.string.display_lower_third)
         // Full screen is the remaining mode, and it used to be the one with no chip at all -- so a
         // stack of previews named the two special outputs and left the ordinary ones to be guessed
         // at. It is also the row that has to be there for the header below to be clickable.

@@ -26,7 +26,7 @@ internal data class PowerPointSlideMeta(
     /** Layer decomposition for animated playback; null = single static composite. */
     val layers: List<LayerSpec>?,
     val timeline: Timeline?,
-    val transition: SlideTransitionSpec?
+    val transition: SlideTransitionSpec?,
 )
 
 /** Metadata read from a PPTX/PPT without rendering anything. */
@@ -35,7 +35,7 @@ internal data class PowerPointMetadata(
     val pageWidthPt: Double,
     val pageHeightPt: Double,
     val slides: List<PowerPointSlideMeta>,
-    val warnings: List<String>
+    val warnings: List<String>,
 )
 
 internal sealed interface PowerPointMetadataResult {
@@ -121,7 +121,7 @@ internal object PowerPointDeckSupport {
         slideIndex: Int,
         pageWidthPt: Double,
         pageHeightPt: Double,
-        warnings: MutableList<String>
+        warnings: MutableList<String>,
     ): PowerPointSlideMeta {
         val notes = extractNotes(slide)
         if (slide !is XSLFSlide) {
@@ -184,7 +184,7 @@ internal object PowerPointDeckSupport {
      */
     private fun layerResolver(
         slide: XSLFSlide,
-        layers: List<LayerSpec>
+        layers: List<LayerSpec>,
     ): (Long, Int?) -> List<TimelineCompiler.LayerIdWithBounds> {
         val topIndexByShapeId = mutableMapOf<Long, Int>()
         slide.shapes.forEachIndexed { index, shape ->

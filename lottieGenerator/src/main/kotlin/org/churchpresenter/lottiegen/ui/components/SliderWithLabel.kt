@@ -28,7 +28,7 @@ fun SliderWithLabel(
     modifier: Modifier = Modifier,
     steps: Int = 0,
     unit: String = "",
-    format: (Float) -> String = { "%.1f".format(it) }
+    format: (Float) -> String = { "%.1f".format(it) },
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         Row(

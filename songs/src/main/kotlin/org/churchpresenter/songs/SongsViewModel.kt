@@ -222,7 +222,7 @@ class SongsViewModel(
     fun setInstanceLinkSource(
         active: Boolean,
         catalog: List<SongItem>?,
-        fetchLyrics: (suspend (number: String, songbook: String) -> List<String>?)?
+        fetchLyrics: (suspend (number: String, songbook: String) -> List<String>?)?,
     ) {
         if (!active) {
             if (remoteModeActive) {

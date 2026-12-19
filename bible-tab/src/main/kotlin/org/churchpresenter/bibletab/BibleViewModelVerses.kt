@@ -61,7 +61,7 @@ fun BibleViewModel.selectVerseByDetails(
     verseNumber: Int,
     verseRange: String = "",
     goLiveSource: String? = null,
-    bookId: Int = 0
+    bookId: Int = 0,
 ): Boolean {
     val bookIndex = resolveBookIndex(bookName, bookId)
     if (bookIndex < 0) return false

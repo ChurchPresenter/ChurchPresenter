@@ -176,7 +176,7 @@ fun SystemSettingsTab(
 @Composable
 private fun HelperCard(
     settings: AppSettings,
-    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ) {
     val helper = settings.helper
     val update: (HelperSettings) -> Unit = { next -> onSettingsChange { s -> s.copy(helper = next) } }
@@ -219,7 +219,7 @@ internal fun GeneralToggleRow(
     /** Why the last change did not take, shown under the label in the error colour. */
     problem: String? = null,
     checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit
+    onCheckedChange: (Boolean) -> Unit,
 ) {
     Switch(
         checked = checked,
@@ -241,7 +241,7 @@ internal val LocalAutoStart = staticCompositionLocalOf<AutoStartSwitch> { AutoSt
 @Composable
 private fun GeneralCard(
     settings: AppSettings,
-    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     SettingsCard(title = stringResource(Res.string.general)) {
@@ -351,7 +351,7 @@ private fun GeneralCard(
 @Composable
 private fun DevModeCard(
     settings: AppSettings,
-    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     SettingsCard(

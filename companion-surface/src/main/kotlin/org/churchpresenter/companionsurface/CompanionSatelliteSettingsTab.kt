@@ -108,7 +108,7 @@ private val PLACEMENT_ROW_GAP = 12.dp
 fun CompanionSatelliteSettingsTab(
     settings: AppSettings,
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
-    viewModel: CompanionSatelliteViewModel? = null
+    viewModel: CompanionSatelliteViewModel? = null,
 ) {
     val connections = settings.companionSatelliteConnections
 
@@ -179,7 +179,7 @@ private fun CompanionConnectionCard(
     viewModel: CompanionSatelliteViewModel?,
     canRemove: Boolean,
     onUpdate: (CompanionSatelliteSettings.() -> CompanionSatelliteSettings) -> Unit,
-    onRemove: () -> Unit
+    onRemove: () -> Unit,
 ) {
     SettingsSection(
         title = connection.name.ifBlank { stringResource(Res.string.companion_satellite_settings) },

@@ -131,7 +131,8 @@ internal fun activeStageTypes(
         // A remote device's drawing has no stage zone: the Pictures zone draws a picture file, and
         // the drawing is a page for the congregation rather than a cue for the stage.
         Presenting.DRAWING,
-        Presenting.ANNOUNCEMENTS, Presenting.MESSAGE, Presenting.PROPS, Presenting.NONE -> {}
+        Presenting.ANNOUNCEMENTS, Presenting.MESSAGE, Presenting.PROPS, Presenting.NONE,
+        -> {}
     }
     if (announcementActive) add(StageMonitorContentType.ANNOUNCEMENT_TEXT)
 }
@@ -185,7 +186,7 @@ fun StageMonitorScreen(
      */
     now: () -> LocalTime = { LocalTime.now() },
     use24Hour: Boolean = isSystemUsing24HourFormat(),
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val currentText = stageCurrentText(slideContent, currentLyricSection, displayedVerses, sm.bibleAllTranslations)
     val nextText = stageNextText(slideContent, allLyricSections, songDisplaySectionIndex, nextVerses)
@@ -366,7 +367,7 @@ private fun StageZoneBox(
     data: ZoneRenderData,
     mediaViewModel: MediaViewModel?,
     contentFor: (StageMonitorZone) -> StageMonitorContentType?,
-    modifier: Modifier
+    modifier: Modifier,
 ) {
     val styleZone = zone.toStyleZone() ?: return
     val style = sm.styleFor(styleZone)
@@ -400,5 +401,5 @@ internal data class ZoneRenderData(
     val displayedQuestion: Question?,
     val qaSettings: QASettings,
     val displayedDictionaryEntry: StrongsEntry?,
-    val dictionarySettings: DictionarySettings
+    val dictionarySettings: DictionarySettings,
 )

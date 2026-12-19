@@ -116,7 +116,7 @@ private fun <T> SegmentedButtonGrid(
     fontSize: TextUnit,
     contentPadding: PaddingValues,
     maxLines: Int = 1,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val palette = elevationPalette()
     val accent = LocalSegmentedButtonTone.current == SegmentedButtonTone.ACCENT

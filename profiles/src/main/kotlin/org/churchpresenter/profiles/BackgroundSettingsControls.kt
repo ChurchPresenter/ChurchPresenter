@@ -80,7 +80,7 @@ internal fun BackgroundControlsColumn(
     onConfigChange: (BackgroundConfig) -> Unit,
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
     bibleLowerThirdsDir: File? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val config = settings.backgroundSettings.configFor(scope)
     val scrollState = rememberScrollState()
@@ -420,7 +420,7 @@ internal fun CaptionedSlider(
     readout: String,
     value: Float,
     onValueChange: (Float) -> Unit,
-    valueRange: ClosedFloatingPointRange<Float> = 0f..1f
+    valueRange: ClosedFloatingPointRange<Float> = 0f..1f,
 ) {
     val start = valueRange.start.toDouble()
     val end = valueRange.endInclusive.toDouble()

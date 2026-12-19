@@ -112,7 +112,7 @@ internal class PresentationStore(
         fileName: String,
         fileType: String,
         slideFiles: List<File>,
-        slideNotes: List<String> = emptyList()
+        slideNotes: List<String> = emptyList(),
     ) {
         if (filePath.isNotBlank()) {
             _presentationFilePaths[id] = filePath

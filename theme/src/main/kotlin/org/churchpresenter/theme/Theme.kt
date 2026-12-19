@@ -1192,7 +1192,7 @@ fun semanticColorsFor(scheme: ColorScheme): SemanticColors =
 fun ChurchPresenterTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
     customization: ThemeCustomization = LocalThemeCustomization.current,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     val systemDark = isSystemInDarkTheme()
     val colorScheme = remember(themeMode, systemDark, customization) {

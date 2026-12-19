@@ -142,7 +142,7 @@ object PresentationLoader {
     private fun buildNativeKeynoteDeck(
         file: File,
         scene: KeynoteScene,
-        analysis: KeynoteStaticSupport.Analysis
+        analysis: KeynoteStaticSupport.Analysis,
     ): Deck? {
         val warnings = mutableListOf<String>()
 
@@ -294,7 +294,7 @@ object PresentationLoader {
         widthPt: Double,
         heightPt: Double,
         notes: List<String>,
-        fidelity: Fidelity
+        fidelity: Fidelity,
     ): List<Slide> {
         val bounds = RectPt(0.0, 0.0, widthPt, heightPt)
         return (0 until count).map { index ->

@@ -38,7 +38,7 @@ data class SongCache(
      * every time the folder watcher saw a change.
      */
     val songs: List<SongItem> = emptyList(),
-    val cachedSongs: List<CachedSong> = emptyList()
+    val cachedSongs: List<CachedSong> = emptyList(),
 )
 
 private const val TITLE_KEY_LENGTH = 6
@@ -329,7 +329,7 @@ class SongFileParser {
 
     fun loadSongsFromDirectory(
         rootDirectory: String,
-        cachedSongs: Map<String, CachedSong> = emptyMap()
+        cachedSongs: Map<String, CachedSong> = emptyMap(),
     ): List<CachedSong> {
         val rootDir = File(rootDirectory)
         if (!rootDir.exists() || !rootDir.isDirectory) return emptyList()
@@ -343,7 +343,7 @@ class SongFileParser {
         currentDir: File,
         rootDir: File,
         cache: Map<String, CachedSong>,
-        results: MutableList<CachedSong>
+        results: MutableList<CachedSong>,
     ) {
         // Determine songbook from relative path (empty for root)
         val songbook = if (currentDir == rootDir) "" else

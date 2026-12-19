@@ -26,7 +26,7 @@ object AtemUploadStatus {
         val slot: Int,            // 1-based, for display
         val progress: Float,      // 0f..1f
         val processing: Boolean = false,  // true = ATEM ingesting the clip (post-upload), not transferring
-        val error: String? = null
+        val error: String? = null,
     )
 
     private val _state = MutableStateFlow<Status?>(null)

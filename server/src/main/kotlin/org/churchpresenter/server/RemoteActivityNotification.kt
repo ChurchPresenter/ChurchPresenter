@@ -9,5 +9,5 @@ data class RemoteActivityNotification(
     val title: String,
     val detail: String = "",
     val clientId: String = "",
-    val clientLabel: String = ""
+    val clientLabel: String = "",
 )

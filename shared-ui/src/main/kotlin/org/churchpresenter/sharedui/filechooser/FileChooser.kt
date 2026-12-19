@@ -28,7 +28,7 @@ abstract class FileChooser {
         path: Path?,
         filters: List<FileNameExtensionFilter>,
         title: String,
-        selectDirectory: Boolean
+        selectDirectory: Boolean,
     ): Path? {
         // firstOrNull, not single: a dialog is asked for one path but the answer comes from a
         // platform (the XDG portal's uri list, a native picker) that is free to hand back none or
@@ -51,7 +51,7 @@ abstract class FileChooser {
         path: Path?,
         filters: List<FileNameExtensionFilter>,
         title: String,
-        selectDirectory: Boolean
+        selectDirectory: Boolean,
     ): List<Path>? {
         return choose(path, filters, title, selectDirectory, multiple = true)
     }
@@ -73,7 +73,7 @@ abstract class FileChooser {
         location: Path?,
         suggestedName: String,
         filters: List<FileNameExtensionFilter>,
-        title: String
+        title: String,
     ): Path? {
         val initialLocation = location ?: Path(System.getProperty(Constants.SystemProperties.USER_HOME))
         val extensions = filters.flatMap { it.extensions.toList() }
@@ -120,7 +120,7 @@ abstract class FileChooser {
         location: Path,
         suggestedName: String,
         filters: List<FileNameExtensionFilter>,
-        title: String
+        title: String,
     ): Path?
 
     private suspend fun choose(
@@ -128,7 +128,7 @@ abstract class FileChooser {
         filters: List<FileNameExtensionFilter>,
         title: String,
         selectDirectory: Boolean,
-        multiple: Boolean
+        multiple: Boolean,
     ): List<Path>? {
         val initialPath = path?.takeIf { it.exists() } ?: Path(System.getProperty(Constants.SystemProperties.USER_HOME))
         // An empty selection is a cancel, not a selection of nothing — callers read null that way.
@@ -177,7 +177,7 @@ abstract class FileChooser {
     internal suspend fun <T> withNativeDialog(
         context: String,
         attempt: suspend () -> T,
-        fallback: suspend () -> T
+        fallback: suspend () -> T,
     ): T {
         if (nativeDialogsBroken) return fallback()
         return try {
@@ -207,7 +207,7 @@ abstract class FileChooser {
         filters: List<FileNameExtensionFilter>,
         title: String,
         selectDirectory: Boolean,
-        multiple: Boolean
+        multiple: Boolean,
     ): List<Path>?
 
     companion object {

@@ -72,7 +72,7 @@ object SharedCameraFrameCache {
 
     data class CameraFlows(
         val frame: StateFlow<ImageBitmap?>,
-        val error: StateFlow<CameraFailure?>
+        val error: StateFlow<CameraFailure?>,
     )
 
     /**
@@ -377,7 +377,7 @@ class CacheEntry(
     val error: MutableStateFlow<CameraFailure?> = MutableStateFlow(null),
     var refCount: Int = 0,
     var captureJob: Job? = null,
-    var ffmpegProcess: Process? = null
+    var ffmpegProcess: Process? = null,
 )
 
 /**

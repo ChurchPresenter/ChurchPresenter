@@ -82,8 +82,8 @@ fun BibleViewModel.addCurrentVerseToSchedule(
         verseNumber: Int,
         verseText: String,
         verseRange: String,
-        bookId: Int
-    ) -> Unit
+        bookId: Int,
+    ) -> Unit,
 ): Boolean {
     if (_verses.value.isEmpty()) return false
     val idx = _selectedVerseIndex.value
@@ -109,7 +109,7 @@ fun BibleViewModel.addCanonicalRefToSchedule(
         verseNumber: Int,
         verseText: String,
         verseRange: String,
-        bookId: Int
+        bookId: Int,
     ) -> Unit,
 ): Boolean {
     val bible = _primaryBible.value ?: return false

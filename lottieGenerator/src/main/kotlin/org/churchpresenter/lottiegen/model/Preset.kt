@@ -6,5 +6,5 @@ import kotlinx.serialization.Serializable
 data class Preset(
     val name: String,
     val savedAt: String,
-    val config: LottieGenConfig
+    val config: LottieGenConfig,
 )

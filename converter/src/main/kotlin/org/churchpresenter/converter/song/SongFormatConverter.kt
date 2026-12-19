@@ -5,7 +5,7 @@ import java.io.File
 /** What one conversion produced: the files written, plus anything that went wrong along the way. */
 data class SongConversionResult(
     val outputFiles: List<File>,
-    val errors: List<String> = emptyList()
+    val errors: List<String> = emptyList(),
 )
 
 /**
@@ -16,7 +16,7 @@ data class SongPreviewInfo(
     val title: String = "",
     val sectionCount: Int = 0,
     val songCount: Int = 0,
-    val verseOrder: List<String> = emptyList()
+    val verseOrder: List<String> = emptyList(),
 )
 
 /**

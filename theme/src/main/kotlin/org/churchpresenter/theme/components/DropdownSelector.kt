@@ -172,7 +172,7 @@ fun DropdownSelector(
     items: List<String>,
     selected: String,
     onSelectedChange: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val expanded = rememberSaveable { mutableStateOf(false) }
 

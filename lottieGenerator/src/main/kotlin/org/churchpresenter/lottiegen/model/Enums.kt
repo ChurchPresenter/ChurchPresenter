@@ -14,7 +14,8 @@ enum class AnimationStyle(val id: String, val labelKey: String) {
     DIAGONAL_WIPE("9", "style_9"),
     DOUBLE_LINE("10", "style_10"),
     NEWS_TICKER("11", "style_11"),
-    NEWS_BADGE("12", "style_12");
+    NEWS_BADGE("12", "style_12"),
+    ;
 
     val label: String get() = when (this) {
         BAR -> Strings.style1
@@ -39,7 +40,8 @@ enum class AnimationStyle(val id: String, val labelKey: String) {
 enum class LottieAlignment(val id: String) {
     LEFT("left"),
     CENTER("center"),
-    RIGHT("right");
+    RIGHT("right"),
+    ;
 
     val label: String get() = when (this) {
         LEFT -> Strings.alignLeft
@@ -54,7 +56,8 @@ enum class LottieAlignment(val id: String) {
 
 enum class TextTransform(val id: String) {
     NONE("none"),
-    UPPERCASE("uppercase");
+    UPPERCASE("uppercase"),
+    ;
 
     val label: String get() = when (this) {
         NONE -> Strings.none
@@ -84,5 +87,5 @@ enum class LottieFont(val familyName: String, val hasRegular: Boolean = true, va
     NOTO_SANS_DEVANAGARI("Noto Sans Devanagari"),
     NOTO_SANS_THAI("Noto Sans Thai"),
     NOTO_SANS_LAO("Noto Sans Lao"),
-    NOTO_SANS_TAMIL("Noto Sans Tamil")
+    NOTO_SANS_TAMIL("Noto Sans Tamil"),
 }

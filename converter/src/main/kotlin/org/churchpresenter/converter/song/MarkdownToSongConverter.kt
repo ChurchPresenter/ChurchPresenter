@@ -23,13 +23,13 @@ data class ParsedSong(
 
 data class SongSection(
     val label: String,
-    val lines: List<String>
+    val lines: List<String>,
 )
 
 data class DocConversionResult(
     val songsCreated: Int,
     val outputFiles: List<File>,
-    val errors: List<String>
+    val errors: List<String>,
 )
 
 // Split into one small function per step, which is what keeps the readers below within the

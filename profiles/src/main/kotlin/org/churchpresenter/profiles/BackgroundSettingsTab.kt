@@ -156,7 +156,7 @@ private fun BackgroundScopeRail(
     selected: BackgroundScope,
     bandFractionFor: (BackgroundScope) -> Float,
     onSelect: (BackgroundScope) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.background(AppTheme.colors.surfaceContainer)) {
         Box(
@@ -198,7 +198,7 @@ private fun BackgroundScopeRow(
     backgrounds: BackgroundSettings,
     selected: Boolean,
     bandFraction: Float,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     Row(
         modifier = Modifier
@@ -282,7 +282,7 @@ private fun backgroundScopeMeta(scope: BackgroundScope, backgrounds: BackgroundS
 private fun BackgroundEditorHeader(
     scope: BackgroundScope,
     config: BackgroundConfig,
-    onConfigChange: (BackgroundConfig) -> Unit
+    onConfigChange: (BackgroundConfig) -> Unit,
 ) {
     val inheritType = scope.inheritType
     val inheriting = inheritType != null && config.backgroundType == inheritType
@@ -380,7 +380,7 @@ private fun BackgroundStagePreview(
     coverage: BackgroundCoverage,
     bandFraction: Float,
     stageAspect: Float,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(modifier = modifier, contentAlignment = Alignment.Center) {
         // Sized here rather than with an aspect-ratio modifier: the set has to fit the column in
@@ -469,7 +469,7 @@ private fun BackgroundCoverageFill(
     coverage: BackgroundCoverage,
     bandFraction: Float,
     modifier: Modifier = Modifier,
-    blurRadius: Dp = 0.dp
+    blurRadius: Dp = 0.dp,
 ) {
     val bandWeight = when (coverage) {
         BackgroundCoverage.FULL_SCREEN -> 1f

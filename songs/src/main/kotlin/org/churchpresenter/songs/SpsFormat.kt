@@ -161,7 +161,7 @@ private fun wrapSectionHeader(line: String): String {
 
 private data class LyricSection(
     val type: String, // "verse", "chorus", "other"
-    val lines: List<String>
+    val lines: List<String>,
 )
 
 /** Update a song in a specific .sps file */

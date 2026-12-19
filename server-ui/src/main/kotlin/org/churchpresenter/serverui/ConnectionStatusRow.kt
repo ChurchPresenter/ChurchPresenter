@@ -35,7 +35,7 @@ fun ConnectionStatusRow(
     status: InstanceLinkStatus,
     connectedLabel: String? = null,
     errorLabel: String? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val (color, defaultLabelRes) = when (status) {
         InstanceLinkStatus.CONNECTED -> AppTheme.colors.success to Res.string.instance_link_status_connected

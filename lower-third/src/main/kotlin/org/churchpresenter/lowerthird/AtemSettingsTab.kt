@@ -97,7 +97,7 @@ private val ROLL_RANGE = NumberRange(0.0, 10000.0, step = 100.0)
 @Composable
 fun AtemSettingsTab(
     settings: AppSettings,
-    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit
+    onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ) {
     val atem = settings.atemSettings
     val update: (AtemSettings.() -> AtemSettings) -> Unit = { block ->

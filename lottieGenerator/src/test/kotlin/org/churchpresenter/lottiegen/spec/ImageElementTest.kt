@@ -32,7 +32,7 @@ class ImageElementTest {
         scaleMode: ImageScaleMode = ImageScaleMode.FIT,
         corner: CornerSpec = CornerSpec.None,
         alphaFactor: Double = 1.0,
-        dataUri: String = this.dataUri
+        dataUri: String = this.dataUri,
     ) = ImageElement(
         id = "img",
         name = "Art",

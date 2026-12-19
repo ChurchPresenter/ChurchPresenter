@@ -16,7 +16,7 @@ internal object KeynoteStyleResolver {
         val fill: KnFill?,
         val strokeColor: Color?,
         val strokeWidthPt: Double,
-        val opacity: Double
+        val opacity: Double,
     )
 
     class CharProps(
@@ -24,7 +24,7 @@ internal object KeynoteStyleResolver {
         val fontSize: Double?,
         val bold: Boolean?,
         val italic: Boolean?,
-        val color: Color?
+        val color: Color?,
     )
 
     /** Whether [fileName]'s extension is one the renderer can draw. */

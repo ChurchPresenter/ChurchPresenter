@@ -66,7 +66,7 @@ fun TimelinePanel(
     state: EditorState,
     seek: Float,
     onSeekChange: (Float) -> Unit,
-    onPlayingChange: (Boolean) -> Unit
+    onPlayingChange: (Boolean) -> Unit,
 ) {
     val elements = state.spec.elements
     val inFraction = state.inFrames.toFloat() / state.totalFrames.toFloat()
@@ -189,7 +189,7 @@ private fun hitTestKeyframe(
     elements: List<ElementSpec>,
     offset: Offset,
     width: Float,
-    rowHeightPx: Float
+    rowHeightPx: Float,
 ): String? {
     val rowIndex = (offset.y / rowHeightPx).toInt()
     val element = elements.getOrNull(rowIndex) ?: return null

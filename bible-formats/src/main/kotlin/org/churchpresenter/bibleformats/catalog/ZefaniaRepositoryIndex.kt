@@ -58,7 +58,7 @@ object ZefaniaRepositoryIndex {
          * conversion of the same text.
          */
         val releaseDate: String,
-        val fileStem: String
+        val fileStem: String,
     ) {
         val fileName: String get() = "$fileStem.${Constants.EXTENSION_SPB}"
     }
@@ -82,13 +82,13 @@ object ZefaniaRepositoryIndex {
         val path: String = "",
         val type: String = "",
         val sha: String = "",
-        val size: Long = 0
+        val size: Long = 0,
     )
 
     @Serializable
     internal data class TreeResponse(
         val tree: List<TreeEntry> = emptyList(),
-        val truncated: Boolean = false
+        val truncated: Boolean = false,
     )
 
     private val json = Json { ignoreUnknownKeys = true }

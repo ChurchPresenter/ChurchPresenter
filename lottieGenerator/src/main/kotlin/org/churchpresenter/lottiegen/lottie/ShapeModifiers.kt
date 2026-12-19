@@ -14,7 +14,7 @@ fun makeTrimPath(
     start: Double = 0.0,
     end: Double = 100.0,
     startKFs: JsonArray? = null,
-    endKFs: JsonArray? = null
+    endKFs: JsonArray? = null,
 ): JsonObject = buildJsonObject {
     put("ty", JsonPrimitive("tm"))
     put("s", buildJsonObject {
@@ -51,7 +51,7 @@ fun makeRepeater(
     offsetPx: List<Double>,
     rotationDeg: Double = 0.0,
     scalePct: Double = 100.0,
-    endOpacity: Double = 100.0
+    endOpacity: Double = 100.0,
 ): JsonObject = buildJsonObject {
     put("ty", JsonPrimitive("rp"))
     put("c", buildJsonObject {

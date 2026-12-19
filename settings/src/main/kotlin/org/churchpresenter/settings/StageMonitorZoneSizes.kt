@@ -28,7 +28,7 @@ const val STAGE_ZONE_MIN_HEIGHT_PERCENT = 15f
 @Serializable
 data class StageMonitorZoneSizes(
     val rowHeights: List<Float> = emptyList(),
-    val rowCellWidths: List<List<Float>> = emptyList()
+    val rowCellWidths: List<List<Float>> = emptyList(),
 ) {
     /** True when this sizing describes [layout]'s actual grid — same rows, same cells in each. */
     fun fits(layout: StageMonitorLayout): Boolean =

@@ -55,7 +55,7 @@ class PlanningCenterImportViewModel(
     data class ImportPlanItem(
         val pco: PlanningCenterClient.PlanItem,
         val matchedSongId: String? = null,
-        val selected: Boolean = true
+        val selected: Boolean = true,
     )
 
     var serviceTypes by mutableStateOf<List<PlanningCenterClient.ServiceType>>(emptyList())
@@ -237,7 +237,7 @@ class PlanningCenterImportViewModel(
      * "Details" box), so both need checking. Null only when none of the three has anything usable.
      */
     suspend fun fetchArrangementForAddSong(
-        pco: PlanningCenterClient.PlanItem
+        pco: PlanningCenterClient.PlanItem,
     ): PlanningCenterClient.ArrangementDetail? {
         val songId = pco.songId
         val arrangementId = pco.arrangementId
@@ -289,7 +289,7 @@ class PlanningCenterImportViewModel(
             val filePath: String,
             val fileName: String,
             val slideCount: Int,
-            val fileType: String
+            val fileType: String,
         ) : ImportedMedia
         data class Picture(val folderPath: String, val folderName: String, val imageCount: Int) : ImportedMedia
         data class Media(val mediaUrl: String, val mediaTitle: String) : ImportedMedia
@@ -304,7 +304,7 @@ class PlanningCenterImportViewModel(
     suspend fun importAttachment(
         planId: String,
         itemId: String,
-        attachment: PlanningCenterClient.PlanAttachment
+        attachment: PlanningCenterClient.PlanAttachment,
     ): ImportedMedia? = withContext(Dispatchers.IO) {
         if (!ensureValidToken()) return@withContext null
         val urlOutcome = PlanningCenterClient.resolveAttachmentDownloadUrl(accessToken, attachment.id)

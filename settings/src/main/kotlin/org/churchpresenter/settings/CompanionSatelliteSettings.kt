@@ -54,7 +54,7 @@ data class CompanionSatelliteSettings(
      * behavior). Purely a display cap — never sent to Companion, unlike [tabBitmapSize] etc. */
     val tabMaxButtonSizeDp: Int = 0,
     val leftSidebarMaxButtonSizeDp: Int = 0,
-    val rightSidebarMaxButtonSizeDp: Int = 0
+    val rightSidebarMaxButtonSizeDp: Int = 0,
 ) {
     fun isEnabled(placement: CompanionSurfacePlacement): Boolean = when (placement) {
         CompanionSurfacePlacement.TAB -> showInTab

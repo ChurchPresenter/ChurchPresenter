@@ -146,9 +146,9 @@ fun PlanningCenterImportDialog(
     onAddMedia: (mediaUrl: String, mediaTitle: String, mediaType: String) -> Unit,
     onAddAnnouncement: (text: String) -> Unit,
     onAddBibleVerse: (bookName: String, chapter: Int, verseNumber: Int, verseText: String,
-        verseRange: String, bookId: Int) -> Unit,
+        verseRange: String, bookId: Int,) -> Unit,
     onConnected: (accessToken: String, refreshToken: String, expiresAtEpochMs: Long, personName: String) -> Unit,
-    onDisconnect: () -> Unit
+    onDisconnect: () -> Unit,
 ) {
     if (!isVisible) return
 
@@ -233,7 +233,7 @@ internal suspend fun connectToPlanningCenter(
     services: PlanningCenterImportServices,
     browse: (java.net.URI) -> Unit = { UrlOpener.open(it.toString()) },
     onConnected: (accessToken: String, refreshToken: String, expiresAtEpochMs: Long, personName: String) -> Unit,
-    onError: (String) -> Unit
+    onError: (String) -> Unit,
 ) {
     val attempt = OAuthAttempt.create()
     val authUrl = PlanningCenterClient.buildAuthorizationUrl(services.clientId, attempt)
@@ -273,7 +273,7 @@ internal fun PlanningCenterConnectDialogContent(
     isConnecting: Boolean,
     connectionError: String?,
     onDismiss: () -> Unit,
-    onConnectClick: () -> Unit
+    onConnectClick: () -> Unit,
 ) {
     Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
         Column(modifier = Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.SpaceBetween) {
@@ -327,8 +327,8 @@ internal fun PlanningCenterImportDialogContent(
     onAddMedia: (mediaUrl: String, mediaTitle: String, mediaType: String) -> Unit,
     onAddAnnouncement: (text: String) -> Unit,
     onAddBibleVerse: (bookName: String, chapter: Int, verseNumber: Int, verseText: String,
-        verseRange: String, bookId: Int) -> Unit,
-    onAddSongRequested: (pco: PlanningCenterClient.PlanItem, prefill: SongItem) -> Unit
+        verseRange: String, bookId: Int,) -> Unit,
+    onAddSongRequested: (pco: PlanningCenterClient.PlanItem, prefill: SongItem) -> Unit,
 ) {
     var isFetchingArrangement by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()

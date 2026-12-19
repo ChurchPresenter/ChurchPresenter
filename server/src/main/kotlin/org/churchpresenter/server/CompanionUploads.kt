@@ -107,7 +107,7 @@ private suspend fun CompanionServer.receiveUploadedFile(call: ApplicationCall): 
 private suspend fun CompanionServer.decodeUploadedFile(
     call: ApplicationCall,
     name: String,
-    data: String
+    data: String,
 ): Pair<String, ByteArray>? {
     val safeName = File(name).name.ifBlank { "upload.pdf" }
     val ext = safeName.substringAfterLast('.', "").lowercase()

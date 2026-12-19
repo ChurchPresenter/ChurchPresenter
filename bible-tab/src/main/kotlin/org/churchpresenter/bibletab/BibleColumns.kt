@@ -165,7 +165,7 @@ internal fun LiveChapterPanel(
     verses: List<String>,
     liveVerseNumbers: Set<Int>,
     onVerseClicked: ((verseNumber: Int) -> Unit)? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
 
@@ -292,7 +292,7 @@ internal fun BibleBrowserColumn(
     singleLine: Boolean = false,
     centerText: Boolean = false,
     rowHeight: Dp = 32.dp,
-    onItemSelected: (Int) -> Unit
+    onItemSelected: (Int) -> Unit,
 ) {
     val listState = rememberLazyListState()
     // The row the operator just clicked is where they are already looking, so a click never scrolls

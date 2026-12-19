@@ -243,7 +243,7 @@ internal fun SegmentTrack(
 /** The small all-caps heading above a group. */
 @Composable
 internal fun Caption(text: String, modifier: Modifier = Modifier,
-    fontSize: TextUnit = TypeSizes.overline) {
+    fontSize: TextUnit = TypeSizes.overline,) {
     Text(
         text.uppercase(), modifier = modifier, color = editorColors().faint, fontSize = fontSize,
         fontWeight = FontWeight.ExtraBold, letterSpacing = 1.2.sp,

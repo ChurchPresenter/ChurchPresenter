@@ -28,7 +28,7 @@ import org.churchpresenter.settings.utils.Constants
 fun CompanionServer.preloadData(
     songStorageDir: String,
     bibleStorageDir: String,
-    primaryBibleFileName: String
+    primaryBibleFileName: String,
 ) {
     scope.launch {
         // ── Songs ──────────────────────────────────────────────────────────

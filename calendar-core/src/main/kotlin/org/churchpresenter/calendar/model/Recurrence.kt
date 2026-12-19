@@ -42,7 +42,8 @@ enum class CopyTarget {
     NEXT_WEEK,
     IN_TWO_WEEKS,
     NEXT_MONTH,
-    TOMORROW;
+    TOMORROW,
+    ;
 
     fun date(from: LocalDate): LocalDate = when (this) {
         NEXT_WEEK -> from.plusWeeks(1)

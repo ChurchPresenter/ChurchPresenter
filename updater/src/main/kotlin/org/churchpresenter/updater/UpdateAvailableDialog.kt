@@ -107,7 +107,7 @@ private fun updateIntervalLabel(interval: UpdateCheckInterval): String = when (i
 @Composable
 private fun UpdateIntervalDropdown(
     selected: UpdateCheckInterval,
-    onSelected: (UpdateCheckInterval) -> Unit
+    onSelected: (UpdateCheckInterval) -> Unit,
 ) {
     Dropdown(
         entries = UpdateCheckInterval.entries.map { MenuEntry.Item(it.name, updateIntervalLabel(it)) },
@@ -126,7 +126,7 @@ fun UpdateAvailableDialog(
     updateCheckInterval: UpdateCheckInterval,
     onUpdateCheckIntervalChange: (UpdateCheckInterval) -> Unit,
     onSkipVersion: (String) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
 ) {
     if (result == null) return
 
@@ -207,7 +207,7 @@ internal fun UpdateAvailableContent(
     onCancelDownload: () -> Unit = {},
     onSkipVersion: (String) -> Unit = {},
     /** How the release address is copied, for when the browser opens somewhere unhelpful. */
-    copyText: (String) -> Unit = { SystemClipboard.copy(it) }
+    copyText: (String) -> Unit = { SystemClipboard.copy(it) },
 ) {
     val updateInfo = (result as? UpdateCheckResult.Available)?.info
 

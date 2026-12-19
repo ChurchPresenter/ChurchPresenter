@@ -23,7 +23,7 @@ data class PendingRemoteRequest(
 data class PendingBatchRequest(
     val items: List<ScheduleItem>,
     val clientId: String = "",
-    val decision: kotlinx.coroutines.CompletableDeferred<Boolean> = kotlinx.coroutines.CompletableDeferred()
+    val decision: kotlinx.coroutines.CompletableDeferred<Boolean> = kotlinx.coroutines.CompletableDeferred(),
 )
 
 /** Same shape as [PendingRemoteRequest] but for a remove request — carries just the target id and a
@@ -32,7 +32,7 @@ data class PendingRemoveRequest(
     val id: String,
     val label: String,
     val clientId: String = "",
-    val decision: kotlinx.coroutines.CompletableDeferred<Boolean> = kotlinx.coroutines.CompletableDeferred()
+    val decision: kotlinx.coroutines.CompletableDeferred<Boolean> = kotlinx.coroutines.CompletableDeferred(),
 )
 
 /**
@@ -47,7 +47,7 @@ data class BrowserSourceTransposeCommand(val index: Int, val delta: Int = 0, val
  */
 data class PendingConnectionRequest(
     val clientId: String = "",
-    val decision: kotlinx.coroutines.CompletableDeferred<Boolean> = kotlinx.coroutines.CompletableDeferred()
+    val decision: kotlinx.coroutines.CompletableDeferred<Boolean> = kotlinx.coroutines.CompletableDeferred(),
 )
 
 /** The desktop media player's state as the companion Media tab is told it. */

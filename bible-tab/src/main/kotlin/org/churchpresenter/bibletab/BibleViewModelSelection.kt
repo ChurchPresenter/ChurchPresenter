@@ -151,7 +151,7 @@ internal fun BibleViewModel.buildNextVerseList(
     bookId: Int,
     chapter: Int,
     verseNumber: Int,
-    verseText: String
+    verseText: String,
 ): List<SelectedVerse> {
     val verseList = mutableListOf<SelectedVerse>()
     if (verseText.isNotEmpty()) {

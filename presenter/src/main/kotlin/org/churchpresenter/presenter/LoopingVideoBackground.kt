@@ -37,7 +37,7 @@ private const val SILENT = 0f
 @Composable
 fun LoopingVideoBackground(
     videoPath: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val playable = rememberFileExists(videoPath) == true &&
         isVlcAvailable && !CrashReporter.videoBackgroundsDisabled

@@ -15,18 +15,18 @@ data class SpsSong(
     val tune: String = "",
     val author: String = "",
     val composer: String = "",
-    val lyrics: List<String> = emptyList()
+    val lyrics: List<String> = emptyList(),
 )
 
 data class SpsParseResult(
     val songbookName: String,
-    val songs: List<SpsSong>
+    val songs: List<SpsSong>,
 )
 
 data class SpsConversionResult(
     val songsConverted: Int,
     val songbookFolder: String,
-    val errors: List<String>
+    val errors: List<String>,
 )
 
 object SpsToSongConverter {
@@ -307,6 +307,6 @@ object SpsToSongConverter {
 
     private data class LyricSection(
         val type: String,
-        val lines: List<String>
+        val lines: List<String>,
     )
 }

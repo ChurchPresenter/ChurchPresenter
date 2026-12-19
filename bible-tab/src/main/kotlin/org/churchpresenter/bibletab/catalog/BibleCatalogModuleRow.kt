@@ -65,7 +65,7 @@ internal fun ModuleRow(
     phase: InstallPhase?,
     progress: Float,
     anyInstallRunning: Boolean,
-    onInstall: () -> Unit
+    onInstall: () -> Unit,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val hovered by interactionSource.collectIsHoveredAsState()

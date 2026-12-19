@@ -64,7 +64,7 @@ internal data class MemorySnapshot(
     val nonHeapUsed: Long,
     val nonHeapCommitted: Long,
     val gcCount: Long,
-    val gcTimeMs: Long
+    val gcTimeMs: Long,
 )
 
 /**

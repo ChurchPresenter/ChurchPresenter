@@ -29,7 +29,7 @@ internal object KeynoteStaticSupport {
         val hasPreviewPdf: Boolean,
         /** Thumbnail zip entry names (or absolute paths for package-format documents), slide order. */
         val orderedThumbnailEntries: List<String>,
-        val notes: List<String>
+        val notes: List<String>,
     )
 
     fun analyze(file: File): Analysis {

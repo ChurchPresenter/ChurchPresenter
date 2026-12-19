@@ -66,7 +66,7 @@ object ZefaniaSource : BibleSource {
         }
 
     internal fun ZefaniaRepositoryIndex.Module.toBibleModule(
-        languageNames: Map<String, LanguageNaming> = emptyMap()
+        languageNames: Map<String, LanguageNaming> = emptyMap(),
     ) = BibleModule(
         sourceId = BibleSourceId.ZEFANIA,
         downloadKey = path,

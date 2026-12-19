@@ -70,7 +70,7 @@ internal const val BIBLE_DIVIDER_ALPHA = 0.45f
 internal fun binarySearchFitScale(
     startScale: Float = 0.15f,
     iterations: Int = 8,
-    fits: (scale: Float) -> Boolean
+    fits: (scale: Float) -> Boolean,
 ): Float {
     if (fits(1f)) return 1f
     var lo = startScale.coerceIn(MIN_FIT_SCALE, 1f)

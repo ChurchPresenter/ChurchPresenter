@@ -54,7 +54,7 @@ fun SettingsSection(
     collapsible: Boolean = false,
     expanded: Boolean = true,
     onExpandedChange: (Boolean) -> Unit = {},
-    content: @Composable ColumnScope.() -> Unit
+    content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
         modifier = modifier
@@ -128,7 +128,7 @@ fun SettingRow(
     /** With [Alignment.Top], nudges the label down onto the first control's centre line rather than
      *  leaving it flush with the top edge. [SettingRowFirstControlOffset] fits a standard field. */
     labelTopPadding: Dp = 0.dp,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) = SettingRowBody(label, Modifier, width, verticalAlignment, labelTopPadding, content)
 
 /**
@@ -141,7 +141,7 @@ fun SettingRow(
     width: Dp = 120.dp,
     verticalAlignment: Alignment.Vertical = Alignment.CenterVertically,
     labelTopPadding: Dp = 0.dp,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) = SettingRowBody(
     stringResource(label),
     Modifier.guideTarget(GuideTargets.settingsRow(label.key)),
@@ -158,7 +158,7 @@ private fun SettingRowBody(
     width: Dp,
     verticalAlignment: Alignment.Vertical,
     labelTopPadding: Dp,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     Row(
         modifier = modifier

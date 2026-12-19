@@ -118,7 +118,7 @@ fun StatisticsManager.getActivityByPeriod(fromMs: Long, toMs: Long): List<Activi
  */
 internal class CcliLookup(
     private val byNumber: Map<String, String>,
-    private val byTitle: Map<String, String>
+    private val byTitle: Map<String, String>,
 ) {
     fun resolve(songbook: String, songNumber: Int, title: String): String {
         if (songNumber != 0) byNumber["$songbook::$songNumber"]?.let { return it }

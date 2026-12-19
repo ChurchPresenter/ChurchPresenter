@@ -22,7 +22,7 @@ sealed class ScheduleItem {
         val songbook: String,
         /** Stable unique ID = "songbook::number". Empty on old saved schedules — fall back to title+number matching. */
         val songId: String = "",
-        override val displayText: String = if (songNumber > 0) "$songNumber - $title" else title
+        override val displayText: String = if (songNumber > 0) "$songNumber - $title" else title,
     ) : ScheduleItem()
 
     @Serializable
@@ -48,7 +48,7 @@ sealed class ScheduleItem {
         val bookId: Int = 0,
         override val displayText: String =
             if (verseRange.isNotEmpty()) "$bookName $chapter:$verseRange"
-            else "$bookName $chapter:$verseNumber"
+            else "$bookName $chapter:$verseNumber",
     ) : ScheduleItem()
 
     @Serializable
@@ -58,7 +58,7 @@ sealed class ScheduleItem {
         val text: String,
         val textColor: String,
         val backgroundColor: String,
-        override val displayText: String = text
+        override val displayText: String = text,
     ) : ScheduleItem()
 
     @Serializable
@@ -87,7 +87,7 @@ sealed class ScheduleItem {
         val fileName: String,
         val slideCount: Int,
         val fileType: String, // "ppt", "pptx", "key", "pdf"
-        override val displayText: String = "$fileName ($slideCount slides)"
+        override val displayText: String = "$fileName ($slideCount slides)",
     ) : ScheduleItem()
 
     @Serializable
@@ -101,7 +101,7 @@ sealed class ScheduleItem {
         // title put two of them side by side — which is not what the other kinds do, and not what
         // the chip is for. It was added when the list had no chip to tell kinds apart.
         override val displayText: String = mediaTitle,
-        val subtitleUrl: String = "" // external subtitle file, blank for none
+        val subtitleUrl: String = "", // external subtitle file, blank for none
     ) : ScheduleItem()
 
     @Serializable
@@ -113,7 +113,7 @@ sealed class ScheduleItem {
         val pauseAtFrame: Boolean,
         val pauseDurationMs: Long,
         // As with MediaItem above: the chip already draws this triangle.
-        override val displayText: String = presetLabel
+        override val displayText: String = presetLabel,
     ) : ScheduleItem()
 
     @Serializable
@@ -166,7 +166,7 @@ sealed class ScheduleItem {
             }
         } else {
             "${text.take(TEXT_PREVIEW_CHARS)}${if (text.length > TEXT_PREVIEW_CHARS) "…" else ""}"
-        }
+        },
     ) : ScheduleItem()
 
     @Serializable
@@ -175,7 +175,7 @@ sealed class ScheduleItem {
         override val id: String,
         val url: String,
         val title: String = url,
-        override val displayText: String = websiteDisplayText(title)
+        override val displayText: String = websiteDisplayText(title),
     ) : ScheduleItem()
 
     @Serializable
@@ -184,7 +184,7 @@ sealed class ScheduleItem {
         override val id: String,
         val sceneId: String,
         val sceneName: String,
-        override val displayText: String = "Scene: $sceneName"
+        override val displayText: String = "Scene: $sceneName",
     ) : ScheduleItem()
 
     @Serializable
@@ -195,7 +195,7 @@ sealed class ScheduleItem {
         val word: String,
         val transliteration: String,
         val definition: String,
-        override val displayText: String = "$word ($number)"
+        override val displayText: String = "$word ($number)",
     ) : ScheduleItem()
 
     /**
@@ -213,7 +213,7 @@ sealed class ScheduleItem {
         override val id: String,
         val title: String,
         val detail: String = "",
-        override val displayText: String = title
+        override val displayText: String = title,
     ) : ScheduleItem()
 
     /**
@@ -241,7 +241,7 @@ sealed class ScheduleItem {
         val plays: Int = 1,
         /** Off is "skip this one" -- the row stays, greyed, and fires again once re-ticked. */
         val enabled: Boolean = true,
-        override val displayText: String = label.ifBlank { action }
+        override val displayText: String = label.ifBlank { action },
     ) : ScheduleItem() {
         fun isPinned(): Boolean = absoluteTime.isNotEmpty()
     }

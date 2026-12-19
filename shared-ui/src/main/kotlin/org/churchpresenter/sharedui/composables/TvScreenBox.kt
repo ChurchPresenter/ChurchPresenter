@@ -93,7 +93,7 @@ fun TvScreenBox(
     screenAspectRatio: Float? = null,
     bezelColor: Color = defaultBezelColor(),
     screenColor: Color = Color(DEFAULT_SCREEN_COLOR),
-    content: @Composable BoxScope.() -> Unit = {}
+    content: @Composable BoxScope.() -> Unit = {},
 ) {
     // `modifier` (which may carry a RowScope/ColumnScope weight from the caller) must land on this
     // outermost node — a weight buried on an inner child has no effect on the caller's layout.

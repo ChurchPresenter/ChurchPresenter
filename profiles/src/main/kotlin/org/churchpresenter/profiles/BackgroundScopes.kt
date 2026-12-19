@@ -71,7 +71,8 @@ internal enum class BackgroundScope(
         inheritType = Constants.BACKGROUND_DEFAULT,
         offersGradient = true,
         offersLottie = true,
-    );
+    ),
+    ;
 
     /** The surface this one falls through to when its type is [inheritType]. */
     val inheritsFrom: BackgroundScope?

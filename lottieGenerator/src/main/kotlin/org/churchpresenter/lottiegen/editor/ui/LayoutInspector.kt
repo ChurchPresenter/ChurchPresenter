@@ -98,7 +98,7 @@ private fun SlotEditor(
     slot: SlotSpec,
     onChange: (SlotSpec) -> Unit,
     onMove: (Int) -> Unit,
-    onRemove: () -> Unit
+    onRemove: () -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(

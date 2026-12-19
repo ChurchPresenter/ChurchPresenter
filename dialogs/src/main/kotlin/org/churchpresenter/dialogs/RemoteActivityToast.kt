@@ -249,7 +249,8 @@ internal fun remoteEventIcon(type: RemoteEventType): ImageVector = when (type) {
     RemoteEventType.PRESENTATION_CONNECT,
     RemoteEventType.CALENDAR_ENROLL,
     RemoteEventType.QA_ADMIN_CONNECT,
-    RemoteEventType.MUSICIAN_CONNECT -> Icons.Filled.PhoneAndroid
+    RemoteEventType.MUSICIAN_CONNECT,
+    -> Icons.Filled.PhoneAndroid
     RemoteEventType.PLANNER_CONNECT -> Icons.Filled.Computer
     RemoteEventType.PRESENT -> Icons.Filled.PlayArrow
     RemoteEventType.UPLOAD -> Icons.Filled.Upload
@@ -262,7 +263,8 @@ internal fun remoteEventIcon(type: RemoteEventType): ImageVector = when (type) {
     RemoteEventType.QA_DONE,
     RemoteEventType.QA_DISPLAY,
     RemoteEventType.QA_CLEAR_DISPLAY,
-    RemoteEventType.QA_CLEAR_ALL -> Icons.Filled.QuestionAnswer
+    RemoteEventType.QA_CLEAR_ALL,
+    -> Icons.Filled.QuestionAnswer
 }
 
 /** What the remote did, as the toast's first line names it. */
@@ -329,6 +331,7 @@ private fun ToastButtons(
 private fun connectDetail(type: RemoteEventType): String = when (type) {
     RemoteEventType.PRESENTATION_CONNECT,
     RemoteEventType.QA_ADMIN_CONNECT,
-    RemoteEventType.MUSICIAN_CONNECT -> stringResource(Res.string.remote_activity_qa_admin_connect_detail)
+    RemoteEventType.MUSICIAN_CONNECT,
+    -> stringResource(Res.string.remote_activity_qa_admin_connect_detail)
     else -> ""
 }

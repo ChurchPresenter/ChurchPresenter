@@ -467,7 +467,7 @@ class Bible {
         allWords: Boolean,
         searchExp: Regex,
         book: Int? = null,
-        chapter: Int? = null
+        chapter: Int? = null,
     ): List<BibleSearch> = CrashReporter.trace("bible.search", "Search Bible") {
         val returnResults = mutableListOf<BibleSearch>()
         var sw = searchExp.pattern
@@ -633,7 +633,7 @@ class Bible {
      */
     data class CodeLookupResult(
         val bookName: String, val verseText: String, val verseId: String,
-        val displayChapter: Int, val displayVerse: Int
+        val displayChapter: Int, val displayVerse: Int,
     )
 
     fun getVerseDetailsByCode(codeBook: Int, codeChapter: Int, codeVerse: Int): CodeLookupResult? {
