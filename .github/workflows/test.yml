@@ -594,6 +594,7 @@ jobs:
           report_paths: ${{ steps.junit_inputs.outputs.paths }}
           check_name: ${{ steps.junit_inputs.outputs.names }}
           detailed_summary: true
+          include_time_in_summary: true
           include_passed: false
           verbose_summary: false
           fail_on_failure: false
