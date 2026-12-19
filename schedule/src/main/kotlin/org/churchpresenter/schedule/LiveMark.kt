@@ -23,6 +23,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 
 /*
  * Which Schedule row is on screen (#1049). The row last put live from here keeps a LIVE mark while
@@ -81,9 +82,9 @@ internal fun ScheduleLeftOffBar() {
         modifier = Modifier
             .fillMaxWidth()
             .testTag(SCHEDULE_LEFT_OFF_TAG)
-            .padding(start = spacing04, end = spacing04, top = spacing04),
+            .padding(start = spacing06, end = spacing06, top = spacing04),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         Text(
             text = stringResource(Res.string.schedule_left_off),

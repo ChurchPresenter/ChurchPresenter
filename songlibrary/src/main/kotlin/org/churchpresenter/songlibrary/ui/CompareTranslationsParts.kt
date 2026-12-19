@@ -55,6 +55,7 @@ import org.churchpresenter.hosanna.composables.model.SwitchLayout
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -182,7 +183,7 @@ internal fun SectionRail(rows: List<CompareRow>, onJump: (Int) -> Unit) {
         Hairline()
         Column(
             Modifier.padding(start = spacing12, end = spacing12, top = spacing10, bottom = spacing12),
-            verticalArrangement = Arrangement.spacedBy(spacing04),
+            verticalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             LegendRow(SectionStatus.OK, stringResource(Res.string.compare_legend_ok))
             LegendRow(SectionStatus.MISMATCH, stringResource(Res.string.compare_legend_mismatch))
@@ -237,7 +238,7 @@ private fun LanguageTag(language: CompareLanguage) {
         Modifier.height(20.dp)
             .clip(AppTheme.shapes.swatch)
             .background(language.accent.copy(alpha = TAG_ALPHA))
-            .padding(horizontal = spacing04),
+            .padding(horizontal = spacing06),
         contentAlignment = Alignment.Center,
     ) {
         Text(

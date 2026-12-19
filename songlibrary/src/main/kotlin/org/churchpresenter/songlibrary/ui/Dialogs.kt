@@ -74,6 +74,7 @@ import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.songlibrary.generated.resources.close
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -257,7 +258,7 @@ fun BatchEditDialog(
             val on = ticked[field] == true
             Box(Modifier.fillMaxWidth().height(1.dp).background(scheme.onSurface.copy(alpha = HAIRLINE_ALPHA)))
             Row(
-                Modifier.fillMaxWidth().padding(vertical = spacing08),
+                Modifier.fillMaxWidth().padding(vertical = spacing06),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(spacing10),
             ) {

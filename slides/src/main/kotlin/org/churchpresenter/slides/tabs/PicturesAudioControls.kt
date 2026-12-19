@@ -81,6 +81,7 @@ import org.churchpresenter.strings.generated.resources.pictures_loop_audio_off
 import org.churchpresenter.strings.generated.resources.pictures_loop_audio_on
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -250,7 +251,7 @@ internal fun AudioTrackList(
     status: SoundtrackStatus,
 ) {
     val add = rememberAudioChooser(viewModel, multiple = true, onChosen = viewModel::addTracks)
-    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = spacing04, vertical = spacing04)) {
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = spacing06, vertical = spacing04)) {
         soundtrack.tracks.forEachIndexed { index, path ->
             AudioTrackRow(viewModel, index, path, current = status.currentTrack == path, playing = status.playing)
         }
@@ -280,7 +281,7 @@ private fun AudioTrackRow(
             .height(TRACK_ROW_HEIGHT)
             .clip(AppTheme.shapes.m)
             .background(if (current) AppTheme.colors.surfaceContainer else AppTheme.colors.surfaceContainerHigh)
-            .padding(horizontal = spacing04),
+            .padding(horizontal = spacing06),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {

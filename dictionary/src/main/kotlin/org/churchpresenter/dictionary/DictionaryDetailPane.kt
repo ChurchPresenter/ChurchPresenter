@@ -70,6 +70,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
@@ -205,8 +206,8 @@ private fun DictionaryDetailActionRow(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = spacing16, vertical = spacing04),
-        horizontalArrangement = Arrangement.spacedBy(spacing04, Alignment.End),
-        verticalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing06, Alignment.End),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         Tooltip(text = backStr) {
@@ -403,7 +404,7 @@ private fun DetailSection(
     body: String,
     onStrongsClick: ((String) -> Unit)? = null,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
         Text(
             text = label,
             style = AppTheme.typography.label,

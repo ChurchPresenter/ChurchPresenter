@@ -23,7 +23,7 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.stageMonitorScreenIndices
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 
 /**
  * Chrome shared by the Song and Bible settings previews.
@@ -177,7 +177,7 @@ internal fun PreviewBadge(label: String, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .background(AppTheme.colors.projector.copy(alpha = BADGE_ALPHA), AppTheme.shapes.tag)
-            .padding(horizontal = spacing04, vertical = spacing02),
+            .padding(horizontal = spacing06, vertical = spacing02),
     ) {
         Text(
             text = label,

@@ -87,6 +87,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
@@ -290,7 +291,7 @@ private fun MediaTabScope.MediaPreviewCard(
                 duration = viewModel.duration / MILLIS_PER_SECOND,
                 onSeek = { viewModel.position.seekTo((it * MILLIS_PER_SECOND).toLong()) },
                 contentDescription = stringResource(Res.string.action_media_seek),
-                modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing04),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing06),
             )
         } else if (viewModel.isLoaded && viewModel.isPlaying) {
             LinearProgress(progress = null, modifier = Modifier.fillMaxWidth(), thin = true)

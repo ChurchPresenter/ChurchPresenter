@@ -37,7 +37,7 @@ import org.churchpresenter.hosanna.composables.selection.minimumTouchTarget
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -88,7 +88,7 @@ fun SettingsSection(
                         if (expanded) Res.drawable.ic_arrow_down else Res.drawable.ic_arrow_right
                     ),
                     contentDescription = null,
-                    modifier = Modifier.padding(start = spacing04).size(14.dp),
+                    modifier = Modifier.padding(start = spacing06).size(14.dp),
                     tint = AppTheme.colors.onSurfaceVariant,
                 )
             }
@@ -101,7 +101,7 @@ fun SettingsSection(
             )
             if (headerTrailing != null) {
                 Spacer(Modifier.weight(1f))
-                Box(modifier = Modifier.padding(end = spacing04)) { headerTrailing() }
+                Box(modifier = Modifier.padding(end = spacing06)) { headerTrailing() }
             }
         }
         if (!collapsible || expanded) {
@@ -167,7 +167,7 @@ private fun SettingRowBody(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = spacing04),
+            .padding(vertical = spacing06),
         horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = verticalAlignment
     ) {
@@ -226,7 +226,7 @@ private fun SettingSwitchRowBody(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = spacing04),
+            .padding(vertical = spacing06),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Row(

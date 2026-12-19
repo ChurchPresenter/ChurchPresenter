@@ -58,6 +58,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -158,7 +159,7 @@ private fun StripKeys(state: MacroDeckState, actions: MacroDeckActions, modifier
     }
     // Room above and below for the keys' lift and shadow, which the scroll would otherwise clip.
     Row(
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
         modifier = modifier.horizontalScroll(rememberScrollState()).padding(
             vertical = spacing04, horizontal = spacing02,
         ),
@@ -226,7 +227,7 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
     val running = state.runs.running
     val runningMacro = running?.let { r -> state.macros.firstOrNull { it.id == r.macroId } }
     Column(verticalArrangement = Arrangement.spacedBy(spacing02), modifier = Modifier.widthIn(max = STATUS_MAX_WIDTH)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             Box(Modifier.size(7.dp).clip(CircleShape)
                 .background(if (running != null) AppTheme.colors.success else AppTheme.colors.onSurfaceFaint))
             Text(

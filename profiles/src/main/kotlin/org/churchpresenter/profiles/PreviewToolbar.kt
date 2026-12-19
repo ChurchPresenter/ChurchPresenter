@@ -25,7 +25,7 @@ import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.settings.OutputProfile
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 
 private val MODE_SEGMENT_WIDTH = 64.dp
@@ -67,7 +67,7 @@ internal fun PreviewToolbar(
             CustomizeCaption(stringResource(Res.string.profile_preview_caption, pageLabel))
             Spacer(modifier = Modifier.weight(1f))
             Row(
-                horizontalArrangement = Arrangement.spacedBy(spacing04), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing06), verticalAlignment = Alignment.CenterVertically,
             ) {
                 actions()
                 PreviewShapeMenu(profile = profile, state = shapeState, onProfileChange = onProfileChange)

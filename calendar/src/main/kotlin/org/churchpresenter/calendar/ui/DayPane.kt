@@ -58,7 +58,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -92,7 +92,7 @@ fun DayPane(
                 .fillMaxWidth()
                 .heightIn(min = CalendarMetrics.dayHeaderHeight)
                 .background(scheme.surface)
-                .padding(horizontal = spacing12, vertical = spacing04),
+                .padding(horizontal = spacing12, vertical = spacing06),
         ) {
             Column(Modifier.weight(1f)) {
                 Text(
@@ -116,7 +116,7 @@ fun DayPane(
         if (services.isEmpty()) return@Column
 
         Row(
-            horizontalArrangement = Arrangement.spacedBy(spacing04),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .fillMaxWidth()

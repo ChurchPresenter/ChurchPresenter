@@ -4,6 +4,7 @@ import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing16
@@ -167,7 +168,7 @@ private fun BibleVersionRows(
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = spacing04, end = spacing10, bottom = spacing08),
+            contentPadding = PaddingValues(start = spacing06, end = spacing10, bottom = spacing08),
             verticalArrangement = Arrangement.spacedBy(rowPad(spacing02)),
         ) {
             items(entries, key = { it.fileName }) { entry ->
@@ -231,13 +232,13 @@ private fun PlaceBadge(place: Int) {
         shape = CircleShape,
         color = if (place == 0) AppTheme.colors.primary else AppTheme.colors.tertiary,
         contentColor = if (place == 0) AppTheme.colors.onPrimary else AppTheme.colors.onTertiary,
-        modifier = Modifier.padding(start = spacing04),
+        modifier = Modifier.padding(start = spacing06),
     ) {
         Text(
             text = (place + 1).toString(),
             style = AppTheme.typography.captionSmall,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(horizontal = spacing08, vertical = spacing01),
+            modifier = Modifier.padding(horizontal = spacing06, vertical = spacing01),
         )
     }
 }

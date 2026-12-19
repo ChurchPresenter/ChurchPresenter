@@ -27,6 +27,7 @@ import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 
 private val TAB_ICON_SIZE = 20.dp
@@ -55,7 +56,7 @@ fun labeledTabMinWidth(style: TabLabelStyle, margin: TabLabelMargin = TabLabelMa
     }
 
 /** Space either side of a named tab's content: Material pads 16dp, too much for a strip of a dozen. */
-private val NAMED_TAB_HORIZONTAL_PADDING = spacing04
+private val NAMED_TAB_HORIZONTAL_PADDING = spacing06
 private val NAMED_TAB_HORIZONTAL_PADDING_SMALL = 2.dp
 private val NAMED_TAB_HORIZONTAL_PADDING_SMALL_NORMAL = 4.dp
 private val NAMED_TAB_HORIZONTAL_PADDING_NORMAL_LARGE = 9.dp

@@ -42,6 +42,7 @@ import org.churchpresenter.settings.CompanionSatelliteSettings
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 
@@ -114,7 +115,7 @@ fun CompanionSurfacePanel(
         val columns = connection.columnsFor(placement)
         val rows = connection.rowsFor(placement)
         val maxButtonSizeDp = connection.maxButtonSizeDpFor(placement)
-        val gridSpacing = spacing04
+        val gridSpacing = spacing06
         val verticalContentPadding = spacing08
 
         val buttonCells: LazyGridScope.() -> Unit = {

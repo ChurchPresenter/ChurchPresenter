@@ -75,6 +75,7 @@ import androidx.compose.ui.unit.IntOffset
 import kotlin.math.roundToInt
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -530,7 +531,7 @@ private const val FILE_DROP_SCRIM_ALPHA = 0.16f
 private val FILE_DROP_BORDER = 3.dp
 
 /** The list's inset above its first row, which the insertion mark is measured from. */
-private val LIST_TOP_PADDING = spacing04
+private val LIST_TOP_PADDING = spacing06
 
 /** The insertion mark: over the drop scrim, so it reads as where the drop lands. */
 private const val DROP_MARK_Z_INDEX = 6f

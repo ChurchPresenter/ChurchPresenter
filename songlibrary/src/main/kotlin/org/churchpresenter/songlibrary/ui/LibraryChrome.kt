@@ -72,6 +72,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.draw.clip
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -183,7 +184,7 @@ internal fun LibraryFooter(state: SongLibraryState, io: CoroutineDispatcher, onC
             if (state.isDirty) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(spacing08),
+                    horizontalArrangement = Arrangement.spacedBy(spacing06),
                 ) {
                     Box(Modifier.size(6.dp).clip(CircleShape).background(AppTheme.colors.warning))
                     Text(

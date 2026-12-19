@@ -45,6 +45,7 @@ import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 /**
  * What a schedule row *says* — the four lines `ScheduleItemContent` stacks.
  *
@@ -66,7 +67,7 @@ internal fun ScheduleRowTitleLine(
     // Provided around the live row only -- see LocalLiveDrift.
     val drift = LocalLiveDrift.current
 
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
         if (item is ScheduleItem.SongItem && item.songNumber > 0) {
             Text(
                 text = item.songNumber.toString(),
@@ -322,14 +323,14 @@ internal fun ScheduleRowKindChips(item: ScheduleItem, density: ScheduleDensity) 
         }
         Row(
             modifier = Modifier.padding(top = spacing02),
-            horizontalArrangement = Arrangement.spacedBy(spacing04),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
             verticalAlignment = Alignment.CenterVertically
         ) {
             val (chipBg, chipFg) = scheduleChipColors(scheduleItemPaletteIndex(item))
             Box(
                 modifier = Modifier
                     .background(chipBg, AppTheme.shapes.tag)
-                    .padding(horizontal = spacing04, vertical = spacing01)
+                    .padding(horizontal = spacing06, vertical = spacing01)
             ) {
                 Text(
                     text = stringResource(scheduleItemKindLabel(item)).uppercase(),

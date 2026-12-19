@@ -2,6 +2,7 @@ package org.churchpresenter.songs
 
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import androidx.compose.foundation.background
@@ -176,7 +177,7 @@ private fun AutoSizeToggle(on: Boolean, onChange: (Boolean) -> Unit) {
     Row(
         modifier = Modifier.toggleable(value = on, role = Role.Checkbox, onValueChange = onChange),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         RaisedCheckbox(checked = on, onCheckedChange = null)
         Text(stringResource(Res.string.song_format_auto_size), style = AppTheme.typography.label)

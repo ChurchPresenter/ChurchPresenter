@@ -95,6 +95,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -322,7 +323,7 @@ private fun ServerPortField(
     onPort: (Int) -> Unit,
     onRestart: () -> Unit,
 ) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
         val portLabel = stringResource(Res.string.server_port)
         NumberField(
             value = port.toDouble(),
@@ -379,7 +380,7 @@ internal fun ServerUrlRow(
 ) {
     val shownHost = remember(serverUrl) { parseServerUrlHostPort(serverUrl).first }
     var showConnectionQrDialog by remember { mutableStateOf(false) }
-    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
         FieldHeading(stringResource(Res.string.server_url_label))
         AddressRow(
             url = serverUrl,
@@ -428,7 +429,7 @@ private fun ColumnScope.ApiKeySection(
             onApiKeyText(key)
             onSettingsChange { s -> s.copy(serverSettings = s.serverSettings.copy(apiKey = key)) }
         }
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             TextField(
                 value = apiKeyText,
                 onValueChange = setApiKey,

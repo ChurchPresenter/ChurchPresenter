@@ -65,6 +65,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -153,7 +154,7 @@ private fun StepRow(
                     if (by != 0) model.moveStep(index, index + by)
                     by != 0
                 }
-                .padding(start = spacing10, end = spacing04),
+                .padding(start = spacing10, end = spacing06),
         ) {
             val handle = stringResource(Res.string.macro_builder_drag_step, index + 1)
             Icon(
@@ -213,7 +214,7 @@ internal fun GroupBadge(group: MacroActionGroup) {
         color = group.color,
         textAlign = TextAlign.Center,
         modifier = Modifier.widthIn(min = BADGE_MIN_WIDTH).clip(AppTheme.shapes.xs)
-            .background(group.badge).padding(horizontal = spacing08, vertical = spacing02),
+            .background(group.badge).padding(horizontal = spacing06, vertical = spacing02),
     )
 }
 
@@ -238,7 +239,7 @@ private fun UndoBar(text: String, onUndo: () -> Unit) {
 }
 
 private val STEP_HEIGHT = 52.dp
-private val STEP_GAP = spacing04
+private val STEP_GAP = spacing06
 private val UNDO_HEIGHT = 34.dp
 private val BADGE_MIN_WIDTH = 74.dp
 private const val SELECTED_ALPHA = 0.14f

@@ -4,6 +4,7 @@ import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -133,7 +134,7 @@ private fun ChapterButton(state: BibleEditorState, open: Boolean, onClick: () ->
             .buttonClick(role = Role.Button, onClick = onClick)
             .padding(start = spacing10, end = spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         Text(stringResource(Res.string.bible_editor_chapter), fontSize = AppTheme.typography.label.fontSize,
             fontWeight = FontWeight.SemiBold,

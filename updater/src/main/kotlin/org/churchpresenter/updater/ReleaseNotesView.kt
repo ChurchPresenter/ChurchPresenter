@@ -49,6 +49,7 @@ import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -93,7 +94,7 @@ internal fun ReleaseNotesPanel(groups: List<NotesGroup>, onOpenUrl: (String) -> 
             }
         }
         // Inset from the panel's rounded border so the bar's ends stay inside the corners.
-        Box(modifier = Modifier.matchParentSize().padding(vertical = spacing04, horizontal = spacing02)) {
+        Box(modifier = Modifier.matchParentSize().padding(vertical = spacing06, horizontal = spacing02)) {
             SettingsScrollbar(scrollState)
         }
     }
@@ -102,7 +103,7 @@ internal fun ReleaseNotesPanel(groups: List<NotesGroup>, onOpenUrl: (String) -> 
 @Composable
 private fun GroupTitle(title: String, icon: ImageVector, accent: Color) {
     Row(
-        modifier = Modifier.padding(bottom = spacing04),
+        modifier = Modifier.padding(bottom = spacing06),
         horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -130,7 +131,7 @@ private fun NotesLineRow(line: NotesLine, accent: Color, onOpenUrl: (String) -> 
         if (line.bullet) {
             Box(
                 modifier = Modifier
-                    .padding(top = spacing08)
+                    .padding(top = spacing06)
                     .size(5.dp)
                     .background(accent.copy(alpha = BULLET_ALPHA), CircleShape),
             )

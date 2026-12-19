@@ -66,7 +66,7 @@ import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -221,7 +221,7 @@ private val MARGIN_FIELD = 56.dp
 /** Top, bottom, left and right, four small fields captioned above. */
 @Composable
 internal fun MarginFields(margins: Margins, onMargins: (Margins) -> Unit, room: MarginRoom = MarginRoom.FULL_SCREEN) {
-    Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing06)) {
         RowNumberField(
             margins.top,
             { onMargins(margins.copy(top = it)) },
@@ -482,7 +482,7 @@ internal fun <A, E> AppliesToStrip(
             .background(AppTheme.colors.surfaceContainerHigh)
             .padding(horizontal = spacing12, vertical = spacing08),
         horizontalArrangement = Arrangement.spacedBy(spacing10),
-        verticalArrangement = Arrangement.spacedBy(spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         if (targets.size > 1) {

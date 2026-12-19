@@ -44,7 +44,7 @@ import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -93,7 +93,7 @@ internal fun SignageDialogTitle(
 /** A field's caption, above its box, as the design draws every one; [info] behind an ⓘ beside it. */
 @Composable
 internal fun FieldCaption(text: String, modifier: Modifier = Modifier, info: String? = null) {
-    Row(modifier = modifier.padding(bottom = spacing04), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier = modifier.padding(bottom = spacing06), verticalAlignment = Alignment.CenterVertically) {
         Text(
             text,
             style = AppTheme.typography.captionStrong,

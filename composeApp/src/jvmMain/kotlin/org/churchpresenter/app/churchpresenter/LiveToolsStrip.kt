@@ -42,6 +42,7 @@ import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.DefaultAppShapes
@@ -110,7 +111,7 @@ internal fun LiveToolButton(
     val button: @Composable () -> Unit = {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing08),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
             modifier = modifier
                 .height(BUTTON_HEIGHT)
                 .keyboardFocusRing(BUTTON_SHAPE)
@@ -122,7 +123,7 @@ internal fun LiveToolButton(
                     contentDescription = label
                     if (selected != null) this.selected = on
                 }
-                .padding(start = spacing04, end = if (showLabel) spacing10 else spacing04),
+                .padding(start = spacing06, end = if (showLabel) spacing10 else spacing06),
         ) {
             if (chip) {
                 LiveToolChip(tool, painter, onAir = onAir)

@@ -73,7 +73,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.icons.generated.resources.ic_delete
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing16
 
@@ -262,7 +262,7 @@ private val ESCAPE = Regex("""\\([n\\])""")
 internal fun QATabScope.QuestionList(filteredQuestions: List<Question>) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = spacing04, top = spacing04, end = spacing04, bottom = spacing08),
+        contentPadding = PaddingValues(start = spacing06, top = spacing06, end = spacing06, bottom = spacing08),
         verticalArrangement = Arrangement.spacedBy(rowPad(spacing02)),
     ) {
         items(filteredQuestions.distinctBy { it.id }, key = { it.id }) { question ->

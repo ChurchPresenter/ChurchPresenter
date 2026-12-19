@@ -40,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -107,7 +108,7 @@ fun SectionCard(
             modifier = Modifier.fillMaxWidth().padding(
                 start = spacing12, end = spacing12, top = spacing10, bottom = spacing12,
             ),
-            verticalArrangement = Arrangement.spacedBy(spacing08)
+            verticalArrangement = Arrangement.spacedBy(spacing06)
         ) {
             content()
         }

@@ -115,6 +115,7 @@ import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 
 /** The song rows, their scroll-to-selection, and both scrollbars. */
@@ -158,7 +159,7 @@ internal fun SongListScope.SongListBody(hScrollState: ScrollState, contentMinWid
             modifier = Modifier
                 .width(contentMinWidthDp)
                 .fillMaxHeight()
-                .padding(start = spacing04, end = spacing08),
+                .padding(start = spacing06, end = spacing08),
             contentPadding = PaddingValues(bottom = spacing08),
             verticalArrangement = Arrangement.spacedBy(rowPad(spacing01)),
         ) {
@@ -561,7 +562,7 @@ private fun SongMatchLine(match: SongSearchMatch, query: String, indent: Dp) {
             modifier = Modifier
                 .clip(AppTheme.shapes.chip)
                 .background(container)
-                .padding(horizontal = spacing04, vertical = spacing02),
+                .padding(horizontal = spacing06, vertical = spacing02),
             horizontalArrangement = Arrangement.spacedBy(spacing04),
             verticalAlignment = Alignment.CenterVertically,
         ) {

@@ -48,6 +48,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 
@@ -77,7 +78,7 @@ internal fun ProfilePageHeader(
 ) {
     val palette = profilesPalette()
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing04)) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing06)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing10),
             ) {
@@ -103,7 +104,7 @@ internal fun ProfilePageHeader(
                 if (!page.hasDetailSwitch) FoldLinks(onFoldAll, onOpenAll)
             }
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(spacing04),
+                horizontalArrangement = Arrangement.spacedBy(spacing06),
                 verticalArrangement = Arrangement.spacedBy(spacing04),
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
@@ -124,7 +125,7 @@ internal fun ProfilePageHeader(
             }
         }
         if (page.hasDetailSwitch) {
-            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(spacing04)) {
+            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(spacing06)) {
                 RowSegmented(
                     options = listOf(
                         RowOption(

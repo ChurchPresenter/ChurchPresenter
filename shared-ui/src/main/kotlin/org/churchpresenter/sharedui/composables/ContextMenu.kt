@@ -40,6 +40,7 @@ import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 
@@ -96,7 +97,7 @@ fun ContextMenuHeader(badge: String, title: String, subtitle: String, accent: Co
     Row(
         // Starts where the items' icon boxes do (their 6dp), so the badge sits in line with them.
         modifier = Modifier.fillMaxWidth().padding(
-            start = spacing04, end = spacing10, top = spacing02, bottom = spacing10,
+            start = spacing06, end = spacing10, top = spacing02, bottom = spacing10,
         ),
         horizontalArrangement = Arrangement.spacedBy(spacing10),
         verticalAlignment = Alignment.CenterVertically,
@@ -163,7 +164,7 @@ fun ContextMenuItem(
             .background(if (hovered) hoverColor else Color.Transparent)
             .hoverable(interaction)
             .menuItemClick(interactionSource = interaction, wash = false, onClick = onClick)
-            .padding(start = spacing04, end = spacing08),
+            .padding(start = spacing06, end = spacing08),
         horizontalArrangement = Arrangement.spacedBy(spacing10),
         verticalAlignment = Alignment.CenterVertically,
     ) {

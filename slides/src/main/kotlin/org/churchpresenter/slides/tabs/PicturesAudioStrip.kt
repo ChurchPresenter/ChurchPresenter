@@ -60,6 +60,7 @@ import org.churchpresenter.strings.generated.resources.pictures_audio_summary_un
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -94,9 +95,9 @@ private fun PicturesAudioStrip(viewModel: PicturesViewModel, soundtrack: Picture
             .border(1.dp, AppTheme.colors.outlineVariant, shape),
     ) {
         FlowRow(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = spacing10, vertical = spacing04),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = spacing10, vertical = spacing06),
             horizontalArrangement = Arrangement.spacedBy(spacing10),
-            verticalArrangement = Arrangement.spacedBy(spacing04),
+            verticalArrangement = Arrangement.spacedBy(spacing06),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             AudioNowPlaying(viewModel, soundtrack, status)

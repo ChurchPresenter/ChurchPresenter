@@ -71,7 +71,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -135,7 +135,7 @@ internal fun PropsDialogContent(
                     .weight(1f)
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = LIVE_TOOL_BODY_PADDING, vertical = spacing16),
-                verticalArrangement = Arrangement.spacedBy(spacing04),
+                verticalArrangement = Arrangement.spacedBy(spacing06),
             ) {
                 if (props.isEmpty() && editing == null) {
                     Text(
@@ -198,7 +198,7 @@ private fun PropRow(
             .height(PROP_ROW_HEIGHT)
             .liveToolPanel()
             .then(if (editing) Modifier.border(1.5.dp, AppTheme.colors.primary, shape) else Modifier)
-            .padding(start = spacing10, end = spacing04),
+            .padding(start = spacing10, end = spacing06),
     ) {
         LiveToolChip(LiveTool.PROPS, rememberVectorPainter(Icons.Outlined.Layers), onAir = on)
         Row(

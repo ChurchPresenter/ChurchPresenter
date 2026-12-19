@@ -45,6 +45,7 @@ import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 
 private const val GRID_COLUMNS = 3
 private const val SCREEN_ASPECT = 16f / 9f
@@ -76,7 +77,7 @@ fun ScreenPositionPicker(
     // off its right edge.
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         Column(
             modifier = Modifier
@@ -103,7 +104,7 @@ fun ScreenPositionPicker(
             }
         }
         Row(
-            horizontalArrangement = Arrangement.spacedBy(spacing04),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(

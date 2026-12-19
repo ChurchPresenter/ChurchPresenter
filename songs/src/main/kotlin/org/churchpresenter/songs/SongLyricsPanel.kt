@@ -125,6 +125,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -326,7 +327,7 @@ private fun LyricsActionBar(
         modifier = Modifier.fillMaxWidth()
             .heightIn(min = SongsTopBarMinHeight)
             .padding(start = spacing16, end = spacing16, top = spacing10, bottom = spacing08),
-        horizontalArrangement = Arrangement.spacedBy(spacing04, Alignment.End),
+        horizontalArrangement = Arrangement.spacedBy(spacing06, Alignment.End),
         verticalArrangement = Arrangement.spacedBy(spacing04, Alignment.CenterVertically)
     ) {
         // The install's song languages: their names and the order every output showing more than one

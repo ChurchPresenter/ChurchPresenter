@@ -53,7 +53,7 @@ import org.churchpresenter.icons.generated.resources.ic_download
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing12
 
 @Composable
@@ -169,7 +169,7 @@ private fun LicenceModuleCard(module: BibleModule) {
                         fontSize = AppTheme.typography.micro.fontSize,
                         fontWeight = FontWeight.Bold
                     ),
-                    modifier = Modifier.padding(horizontal = spacing04, vertical = spacing02)
+                    modifier = Modifier.padding(horizontal = spacing06, vertical = spacing02)
                 )
             }
         }

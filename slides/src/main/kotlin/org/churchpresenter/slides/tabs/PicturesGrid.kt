@@ -82,6 +82,7 @@ import org.churchpresenter.sharedui.composables.hoverLift
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -388,7 +389,7 @@ private fun PicturesTabScope.PictureTileImage(viewModel: PicturesViewModel, imag
                 color = AppTheme.colors.onSurfaceVariant
             )
         }
-        if (isHidden) HiddenBadge(Modifier.align(Alignment.TopStart).padding(spacing04))
+        if (isHidden) HiddenBadge(Modifier.align(Alignment.TopStart).padding(spacing06))
     }
 }
 

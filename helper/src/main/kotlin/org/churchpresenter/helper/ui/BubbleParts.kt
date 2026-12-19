@@ -45,7 +45,7 @@ import org.churchpresenter.helper.resolve
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -128,7 +128,7 @@ internal fun BubbleHeading(text: String, icon: ImageVector) {
             .background(accent.copy(alpha = TAG_ALPHA), AppTheme.shapes.l)
             .padding(horizontal = spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(12.dp))
         Text(
@@ -145,7 +145,7 @@ internal fun BubbleHeading(text: String, icon: ImageVector) {
 @Composable
 internal fun ChipRow(options: List<ChipOption>) {
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(spacing08), verticalArrangement = Arrangement.spacedBy(spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing06), verticalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         options.forEach { WickChip(it) }
     }
@@ -170,7 +170,7 @@ private fun WickChip(option: ChipOption) {
         Row(
             Modifier.padding(start = spacing10, end = spacing12),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing08),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             option.icon?.let {
                 Icon(it, contentDescription = null, tint = colors.primary, modifier = Modifier.size(15.dp))

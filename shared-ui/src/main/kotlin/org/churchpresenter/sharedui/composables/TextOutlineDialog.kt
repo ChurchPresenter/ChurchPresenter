@@ -34,7 +34,7 @@ import org.churchpresenter.core.models.text.TextOutline
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 
@@ -99,7 +99,7 @@ fun TextOutlineDialog(
                     )
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(spacing08),
+                        horizontalArrangement = Arrangement.spacedBy(spacing06),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         HexColorField(

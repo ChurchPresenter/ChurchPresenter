@@ -75,6 +75,7 @@ import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing00
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 
@@ -121,7 +122,7 @@ internal fun RotationDialog(
                     label = stringResource(Res.string.signage_rotation_name),
                     modifier = Modifier.fillMaxWidth().testTag(ROTATION_NAME_TAG),
                 )
-                Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
                     Row(verticalAlignment = Alignment.Bottom) {
                         FieldCaption(stringResource(Res.string.signage_rotation_steps), Modifier.weight(1f))
                         roundText(steps, byId)?.let {
@@ -129,7 +130,7 @@ internal fun RotationDialog(
                                 it,
                                 style = AppTheme.typography.caption,
                                 color = AppTheme.colors.onSurfaceVariant,
-                                modifier = Modifier.padding(bottom = spacing04),
+                                modifier = Modifier.padding(bottom = spacing06),
                             )
                         }
                     }
@@ -188,7 +189,7 @@ private fun StepRow(
         modifier = Modifier.fillMaxWidth()
             .background(AppTheme.colors.onSurface.copy(alpha = ROW_WASH), shape)
             .border(1.dp, AppTheme.colors.outlineVariant, shape)
-            .padding(start = spacing08, end = spacing04, top = spacing04, bottom = spacing04),
+            .padding(start = spacing08, end = spacing04, top = spacing06, bottom = spacing06),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {

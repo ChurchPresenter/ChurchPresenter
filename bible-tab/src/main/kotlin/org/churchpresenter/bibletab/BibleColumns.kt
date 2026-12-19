@@ -87,7 +87,7 @@ import org.churchpresenter.sharedui.composables.rowSpan
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -317,7 +317,7 @@ internal fun BibleBrowserColumn(
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = spacing04, end = spacing10, bottom = spacing08),
+            contentPadding = PaddingValues(start = spacing06, end = spacing10, bottom = spacing08),
             verticalArrangement = Arrangement.spacedBy(rowPad(spacing02)),
         ) {
             itemsIndexed(items) { index, item ->

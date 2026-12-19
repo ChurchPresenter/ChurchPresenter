@@ -111,6 +111,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -207,7 +208,7 @@ private fun DetectionStatusRow(
         BibleSttStatus.NOT_CONNECTED -> stringResource(Res.string.stt_status_not_connected)
     }
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing04),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing06),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing08)
     ) {
@@ -215,7 +216,7 @@ private fun DetectionStatusRow(
         FlowRow(
             modifier = Modifier.weight(1f),
             horizontalArrangement = Arrangement.spacedBy(spacing08),
-            verticalArrangement = Arrangement.spacedBy(spacing04),
+            verticalArrangement = Arrangement.spacedBy(spacing06),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             Row(
@@ -403,7 +404,7 @@ private fun DetectionRow(
                 onClick = { onDetectionClick(idx) },
                 onDoubleClick = { onDetectionDoubleClick(idx) }
             )
-            .padding(start = spacing12, top = spacing04, end = spacing04, bottom = spacing04)
+            .padding(start = spacing12, top = spacing04, end = spacing06, bottom = spacing04)
     ) {
         DetectionBadges(ref)
         Text(

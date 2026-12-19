@@ -67,6 +67,7 @@ import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 
@@ -253,7 +254,7 @@ private fun ShortcutRowFrame(
             .heightIn(min = ROW_MIN_HEIGHT)
             .background(background, ROW_SHAPE)
             .border(1.dp, outline, ROW_SHAPE)
-            .padding(horizontal = spacing10, vertical = spacing04),
+            .padding(horizontal = spacing10, vertical = spacing06),
         horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically,
         content = content,
@@ -356,7 +357,7 @@ private fun KeycapBinding(
                 indication = null,
                 onClick = onClick,
             )
-            .padding(horizontal = spacing08, vertical = spacing04)
+            .padding(horizontal = spacing06, vertical = spacing04)
             .semantics { contentDescription = label },
         horizontalArrangement = Arrangement.spacedBy(spacing04),
         verticalAlignment = Alignment.CenterVertically,
@@ -405,7 +406,7 @@ private fun Keycap(text: String, background: Color, outline: Color, content: Col
             .padding(bottom = spacing02)
             .background(background, CAP_SHAPE)
             .border(1.dp, outline.copy(alpha = 0.7f), CAP_SHAPE)
-            .padding(horizontal = spacing04),
+            .padding(horizontal = spacing06),
         contentAlignment = Alignment.Center,
     ) {
         Text(

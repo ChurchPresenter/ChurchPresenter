@@ -76,6 +76,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing16
@@ -118,7 +119,7 @@ internal fun BibleVerseHeader(
             .guideTarget(GuideTargets.BIBLE_VERSES)
             .padding(start = spacing16, end = spacing10),
         itemVerticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04, Alignment.End),
+        horizontalArrangement = Arrangement.spacedBy(spacing06, Alignment.End),
         verticalArrangement = Arrangement.spacedBy(spacing04, Alignment.CenterVertically),
     ) {
         // Without the label the spacer keeps the actions right-aligned, as the label's weight did.
@@ -136,7 +137,7 @@ internal fun BibleVerseHeader(
                 BibleLeftOffField(leftOff, Modifier.weight(1f).padding(vertical = spacing02))
             }
         } else if (showLabel) {
-            BibleListHeaderLabel(verseLabel, Modifier.weight(1f).padding(vertical = spacing08))
+            BibleListHeaderLabel(verseLabel, Modifier.weight(1f).padding(vertical = spacing06))
         } else Spacer(Modifier.weight(1f))
 
         if (crossRefsVisible) {

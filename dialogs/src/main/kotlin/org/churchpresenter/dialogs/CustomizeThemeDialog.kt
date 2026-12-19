@@ -102,7 +102,7 @@ import org.churchpresenter.strings.generated.resources.theme
 import org.churchpresenter.strings.generated.resources.color_field_recent
 import org.churchpresenter.strings.generated.resources.color_field_invalid
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -110,7 +110,7 @@ import org.churchpresenter.theme.spacing12
 private val PREVIEW_COLUMN_WIDTH = 320.dp
 private val SECTION_GAP = spacing08
 private val SECTION_PADDING = spacing10
-private val ROW_GAP = spacing04
+private val ROW_GAP = spacing06
 private val BASE_TRACK_WIDTH = 150.dp
 private const val COLOR_GRID_COLUMNS = 3
 

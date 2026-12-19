@@ -49,6 +49,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing16
@@ -86,7 +87,7 @@ internal fun ColumnHeaders() {
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceContainer)
             .border(1.dp, AppTheme.colors.outlineVariant)
-            .padding(start = spacing24, end = spacing24, top = spacing04, bottom = spacing04),
+            .padding(start = spacing24, end = spacing24, top = spacing06, bottom = spacing06),
         horizontalArrangement = Arrangement.spacedBy(COLUMN_GAP),
     ) {
         ColumnCaption("#", Modifier.width(NUMBER_WIDTH))

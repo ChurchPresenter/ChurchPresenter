@@ -59,6 +59,7 @@ import org.churchpresenter.hosanna.composables.progress.LinearProgress
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -99,10 +100,10 @@ fun SourceInitialsTile(initials: String, selected: Boolean, size: Dp) {
 fun RailGroupLabel(label: String) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(
-            start = spacing04, end = spacing04, top = spacing04, bottom = spacing04,
+            start = spacing04, end = spacing04, top = spacing04, bottom = spacing06,
         ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing08)
+        horizontalArrangement = Arrangement.spacedBy(spacing06)
     ) {
         Text(
             label.uppercase(),
@@ -165,7 +166,7 @@ fun ConverterTabRow(tabs: List<String>, selectedIndex: Int, onSelect: (Int) -> U
             modifier = Modifier
                 .fillMaxWidth()
                 .background(AppTheme.colors.surfaceContainerLow)
-                .padding(horizontal = spacing04)
+                .padding(horizontal = spacing06)
         ) {
             tabs.forEachIndexed { index, title ->
                 val selected = index == selectedIndex
@@ -217,7 +218,7 @@ fun RequestFormatNote() {
             .border(1.dp, AppTheme.colors.outlineVariant, FieldShape)
             .padding(horizontal = spacing10, vertical = spacing10)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             Icon(
                 Icons.Default.Info, null, Modifier.size(13.dp),
                 tint = AppTheme.colors.primary
@@ -250,7 +251,7 @@ fun ExtensionBadge(text: String, emphasized: Boolean = false) {
             style = AppTheme.typography.captionSmall.copy(fontFamily = AppTheme.typography.code.fontFamily),
             color = if (emphasized) AppTheme.colors.onPrimaryContainer
             else AppTheme.colors.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = spacing04, vertical = spacing01)
+            modifier = Modifier.padding(horizontal = spacing06, vertical = spacing01)
         )
     }
 }
@@ -388,11 +389,11 @@ fun SelectedFilesCard(
             )
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(AppTheme.colors.outlineVariant))
-        LazyColumn(modifier = Modifier.heightIn(max = 118.dp).padding(spacing04)) {
+        LazyColumn(modifier = Modifier.heightIn(max = 118.dp).padding(spacing06)) {
             items(entries.size) { index ->
                 val entry = entries[index]
                 Row(
-                    modifier = Modifier.fillMaxWidth().height(26.dp).padding(horizontal = spacing08),
+                    modifier = Modifier.fillMaxWidth().height(26.dp).padding(horizontal = spacing06),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(spacing08)
                 ) {
@@ -471,9 +472,9 @@ fun DestinationRow(
         }
         if (warning != null) {
             Row(
-                modifier = Modifier.padding(top = spacing04),
+                modifier = Modifier.padding(top = spacing06),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(spacing04)
+                horizontalArrangement = Arrangement.spacedBy(spacing06)
             ) {
                 Icon(
                     Icons.Default.Warning, null, Modifier.size(12.dp),
@@ -577,7 +578,7 @@ fun DoneChip(label: String) {
             .background(AppTheme.colors.primaryContainer)
             .padding(horizontal = spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing08)
+        horizontalArrangement = Arrangement.spacedBy(spacing06)
     ) {
         Icon(
             Icons.Default.CheckCircle, null, Modifier.size(13.dp),

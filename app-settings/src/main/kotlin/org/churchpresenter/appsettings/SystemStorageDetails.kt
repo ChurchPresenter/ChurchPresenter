@@ -61,6 +61,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing16
@@ -308,7 +309,7 @@ private fun UnsupportedSongFiles(directory: String, files: List<String>) {
     var expanded by remember(directory) { mutableStateOf(false) }
     val shown = if (expanded) files else files.take(UNSUPPORTED_SHOWN)
     Column(
-        modifier = Modifier.padding(top = spacing08),
+        modifier = Modifier.padding(top = spacing06),
         verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         shown.forEach { UnsupportedSongFileRow(directory, it) }

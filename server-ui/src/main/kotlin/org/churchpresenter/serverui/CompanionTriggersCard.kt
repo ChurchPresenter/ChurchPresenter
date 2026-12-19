@@ -70,7 +70,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 
@@ -192,7 +192,7 @@ private fun TriggerRow(name: String, urls: TriggerUrls, atemConfigured: Boolean,
                 if (hovered) AppTheme.colors.onSurface.copy(alpha = HOVER_ALPHA) else Color.Transparent,
                 AppTheme.shapes.row,
             )
-            .padding(start = spacing08, end = spacing04),
+            .padding(start = spacing08, end = spacing06),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
@@ -264,7 +264,7 @@ private fun VariantTag(variant: String) {
         color = AppTheme.colors.onSurfaceVariant,
         modifier = Modifier
             .background(AppTheme.colors.surfaceContainerHighest, AppTheme.shapes.swatch)
-            .padding(horizontal = spacing04, vertical = spacing01),
+            .padding(horizontal = spacing06, vertical = spacing01),
     )
 }
 

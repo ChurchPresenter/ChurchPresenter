@@ -50,6 +50,7 @@ import java.io.File
 import org.churchpresenter.lottiegen.ui.components.LocalLottieGenPickers
 import org.churchpresenter.lottiegen.ui.components.LottieGenPickers
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -158,7 +159,7 @@ private fun PictureTransformSliders(viewModel: BibleLottieGenViewModel, role: Ba
     }
     val isDefault = image.offsetXPercent == 0 && image.offsetYPercent == 0 &&
         image.scalePercent == DEFAULT_SCALE_PERCENT && image.rotationDegrees == 0
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
         Caption(Strings.bandLookPosition, Modifier.weight(1f))
         IconButton(
             icon = Icons.Default.RestartAlt,

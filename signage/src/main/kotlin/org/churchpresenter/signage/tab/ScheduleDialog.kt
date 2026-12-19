@@ -80,6 +80,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -251,7 +252,7 @@ private fun TimeBlock(
                             AppTheme.colors.onSurface.copy(alpha = TAG_ALPHA),
                             AppTheme.shapes.xs,
                         )
-                        .padding(horizontal = spacing04, vertical = spacing02),
+                        .padding(horizontal = spacing06, vertical = spacing02),
                 )
             }
             ShowsPicker(
@@ -392,7 +393,7 @@ private fun WeekOverview(blocks: List<ScheduleBlock>, colours: ScheduleColours) 
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(spacing12),
                 verticalArrangement = Arrangement.spacedBy(spacing04),
-                modifier = Modifier.padding(top = spacing04),
+                modifier = Modifier.padding(top = spacing06),
             ) {
                 shown.forEach { (block, colour) ->
                     Row(verticalAlignment = Alignment.CenterVertically) {

@@ -41,6 +41,7 @@ import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -78,7 +79,7 @@ internal fun SongNotesCard(notes: String, onEdit: () -> Unit) {
             .border(1.dp, accent.copy(alpha = NOTES_RING_ALPHA), NotesShape)
             .testTag(SONG_NOTES_TAG)
             .clickable { expanded = !expanded }
-            .padding(start = spacing10, end = spacing04, top = spacing08, bottom = spacing08),
+            .padding(start = spacing10, end = spacing06, top = spacing06, bottom = spacing06),
         horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.Top,
     ) {
@@ -90,7 +91,7 @@ internal fun SongNotesCard(notes: String, onEdit: () -> Unit) {
             color = accent,
             modifier = Modifier.padding(top = spacing01)
                 .background(accent.copy(alpha = NOTES_TAG_ALPHA), TagShape)
-                .padding(horizontal = spacing04, vertical = spacing02),
+                .padding(horizontal = spacing06, vertical = spacing02),
         )
         Text(
             text = notes,
@@ -125,7 +126,7 @@ internal fun SectionCueChip(key: String, cue: String, modifier: Modifier = Modif
     Row(
         modifier = modifier.widthIn(max = 220.dp)
             .background(accent.copy(alpha = NOTES_TAG_ALPHA), TagShape)
-            .padding(start = spacing04, end = spacing08, top = spacing02, bottom = spacing02)
+            .padding(start = spacing06, end = spacing08, top = spacing02, bottom = spacing02)
             .testTag(SECTION_CUE_TAG + key),
         horizontalArrangement = Arrangement.spacedBy(spacing04),
         verticalAlignment = Alignment.CenterVertically,

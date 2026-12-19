@@ -75,6 +75,7 @@ import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -160,7 +161,7 @@ private fun ClientList(
     if (clients.isEmpty()) {
         EmptyNote(emptyText)
     } else {
-        Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
+        Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
             clients.forEach { clientId ->
                 key(clientId) {
                     ClientRow(
@@ -356,7 +357,7 @@ fun ConnectionQrDialogContent(serverUrl: String, apiKey: String?, onDismiss: () 
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(AppTheme.colors.surfaceVariant, AppTheme.shapes.tag)
-                    .padding(horizontal = spacing10, vertical = spacing04),
+                    .padding(horizontal = spacing10, vertical = spacing06),
                 verticalArrangement = Arrangement.spacedBy(spacing04)
             ) {
                 SelectionContainer {

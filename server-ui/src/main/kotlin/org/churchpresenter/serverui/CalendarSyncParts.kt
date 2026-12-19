@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.sp
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -66,7 +67,7 @@ internal fun Pill(text: String, color: Color, dot: Boolean = false, round: Boole
             .background(color.copy(alpha = CHIP_ALPHA), if (round) CircleShape else AppTheme.shapes.chip)
             .padding(horizontal = spacing08, vertical = spacing02),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         if (dot) Box(Modifier.size(7.dp).background(color, CircleShape))
         Text(text, color = color, fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold,
@@ -135,7 +136,7 @@ internal fun ListRow(
             .heightIn(min = 52.dp)
             .background(AppTheme.colors.surfaceContainerLow, AppTheme.shapes.control)
             .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.control)
-            .padding(start = spacing12, end = spacing04, top = spacing04, bottom = spacing04),
+            .padding(start = spacing12, end = spacing06, top = spacing06, bottom = spacing06),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {

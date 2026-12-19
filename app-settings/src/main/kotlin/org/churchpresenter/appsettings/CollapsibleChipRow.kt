@@ -37,7 +37,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 
 /**
@@ -57,7 +57,7 @@ internal fun CollapsibleChipRow(
     if (expanded) {
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(CHIP_GAP),
-            verticalArrangement = Arrangement.spacedBy(spacing04),
+            verticalArrangement = Arrangement.spacedBy(spacing06),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             lead()
@@ -149,7 +149,7 @@ internal fun MoreLessToggle(text: String, expanded: Boolean, onClick: () -> Unit
 private fun ToggleFace(text: String, expanded: Boolean, modifier: Modifier) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier.padding(horizontal = spacing04, vertical = spacing02),
+        modifier = modifier.padding(horizontal = spacing06, vertical = spacing02),
     ) {
         Text(
             text = text,

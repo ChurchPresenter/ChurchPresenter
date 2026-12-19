@@ -9,6 +9,7 @@ import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.hosanna.composables.field.TextField
@@ -67,7 +68,7 @@ internal fun SongBackgroundLookColumn(
         Column(
             modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())
                 .padding(horizontal = spacing10, vertical = spacing08),
-            verticalArrangement = Arrangement.spacedBy(spacing08),
+            verticalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             SongBackgroundStage(background, sampleLine, stageAspect)
             Column(verticalArrangement = Arrangement.spacedBy(spacing01)) {
@@ -87,7 +88,7 @@ internal fun SongBackgroundLookColumn(
                     color = AppTheme.colors.onSurfaceVariant,
                 )
             }
-            Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
+            Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
                 // The design shows the hex field for the Custom color tile only — a named solid
                 // has nothing to type.
                 if (background.type == SongBackgroundType.COLOR &&
@@ -176,7 +177,7 @@ private fun SongBackgroundStage(background: SongBackground, sampleLine: String, 
             letterSpacing = 0.6.sp,
             maxLines = 1,
             color = AppTheme.colors.shine.copy(alpha = BADGE_INK_ALPHA),
-            modifier = Modifier.align(Alignment.BottomEnd).padding(end = spacing04, bottom = spacing04),
+            modifier = Modifier.align(Alignment.BottomEnd).padding(end = spacing06, bottom = spacing04),
         )
     }
 }
@@ -189,7 +190,7 @@ private fun YourColor(background: SongBackground, onChange: (SongBackground) -> 
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing04),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             Box(
                 Modifier.size(14.dp).clip(AppTheme.shapes.tag)

@@ -2,6 +2,7 @@ package org.churchpresenter.announcements
 
 import org.churchpresenter.sharedui.composables.HexColorField
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -134,7 +135,7 @@ private fun AnnouncementsTabScope.AnnouncementsTextCard(viewModel: Announcements
         AnnouncementsFormattingBar(viewModel)
         AnimatedVisibility(visible = viewModel.shadow) {
             AnnouncementShadowRow(
-                Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing04),
+                Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing06),
             )
         }
     }
@@ -147,8 +148,8 @@ private fun AnnouncementsTabScope.AnnouncementShadowRow(modifier: Modifier) {
     val settings = appSettings.announcementsSettings
     FlowRow(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
-        verticalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         HexColorField(
@@ -191,7 +192,7 @@ private fun AnnouncementsTabScope.AnnouncementsTextActions(viewModel: Announceme
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = spacing16, end = spacing16, top = spacing12, bottom = spacing08),
-        horizontalArrangement = Arrangement.spacedBy(spacing04, Alignment.End),
+        horizontalArrangement = Arrangement.spacedBy(spacing06, Alignment.End),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (output != null) {
@@ -295,7 +296,7 @@ private fun AnnouncementsTabScope.AnnouncementsFormattingBar(viewModel: Announce
             .fillMaxWidth()
             .padding(start = spacing16, end = spacing16, bottom = spacing12),
         horizontalArrangement = Arrangement.spacedBy(spacing04),
-        verticalArrangement = Arrangement.spacedBy(spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
         itemVerticalAlignment = Alignment.CenterVertically
     ) {
         HexColorField(

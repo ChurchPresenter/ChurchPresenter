@@ -69,6 +69,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -141,7 +142,7 @@ internal fun EditSongToolbar(
     FlowRow(
         modifier = Modifier.fillMaxWidth().padding(start = spacing12, end = spacing12, top = spacing08),
         horizontalArrangement = Arrangement.spacedBy(spacing08),
-        verticalArrangement = Arrangement.spacedBy(spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         PaneTabRow {
             val primaryName = names[0].trim()
@@ -264,7 +265,7 @@ private fun ChordsToggle(on: Boolean, onToggle: () -> Unit) {
             onCheckedChange = { onToggle() },
             // Written out: Wick's catalog reads a tagged control's label from its own call.
             label = stringResource(Res.string.song_chords),
-            modifier = Modifier.guideTarget(GuideTargets.SONG_CHORDS_SWITCH).padding(start = spacing04),
+            modifier = Modifier.guideTarget(GuideTargets.SONG_CHORDS_SWITCH).padding(start = spacing06),
             layout = SwitchLayout.Inline,
             compact = true,
         )
@@ -307,7 +308,7 @@ private fun SyntaxLegend(modifier: Modifier = Modifier) {
     FlowRow(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(spacing08),
-        verticalArrangement = Arrangement.spacedBy(spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         Text(
             text = stringResource(Res.string.song_syntax),
@@ -339,6 +340,6 @@ private fun LegendChip(text: String, ink: Color) {
         color = ink,
         modifier = Modifier
             .background(ink.copy(alpha = 0.14f), AppTheme.shapes.swatch)
-            .padding(horizontal = spacing08, vertical = spacing02),
+            .padding(horizontal = spacing06, vertical = spacing02),
     )
 }

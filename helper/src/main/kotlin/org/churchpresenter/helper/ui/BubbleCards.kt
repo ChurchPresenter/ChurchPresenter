@@ -34,6 +34,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.FallbackColors
@@ -90,7 +91,7 @@ internal fun HideCard(onCancel: () -> Unit, onHide: () -> Unit) {
                 color = colors.onSurface,
                 modifier = Modifier
                     .background(colors.onSurface.copy(alpha = KEY_ALPHA), AppTheme.shapes.xs)
-                    .padding(horizontal = spacing04, vertical = spacing01),
+                    .padding(horizontal = spacing06, vertical = spacing01),
             )
         }
         Actions(

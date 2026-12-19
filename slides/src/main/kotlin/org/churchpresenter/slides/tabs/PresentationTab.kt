@@ -77,6 +77,7 @@ import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -322,7 +323,7 @@ internal fun SlideThumbnail(
                 modifier = Modifier.fillMaxSize().alpha(if (isHidden) HIDDEN_TILE_ALPHA else 1f),
                 contentScale = ContentScale.Fit
             )
-            if (isHidden) HiddenBadge(Modifier.align(Alignment.TopStart).padding(spacing04))
+            if (isHidden) HiddenBadge(Modifier.align(Alignment.TopStart).padding(spacing06))
             // Build-step badge: the slide animates in N click steps.
             if (buildCount > 0) {
                 Text(

@@ -65,6 +65,7 @@ import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 
@@ -124,7 +125,7 @@ internal fun QuestionRow(
             .hoverable(hover)
             // The end stops 6dp short of the list's own 6dp, so the last action button's edge lines up
             // with the History button above it, 12dp from the panel's edge.
-            .padding(start = rowPad(spacing12), end = spacing04, top = rowPad(spacing08), bottom = rowPad(spacing08))
+            .padding(start = rowPad(spacing12), end = spacing06, top = rowPad(spacing08), bottom = rowPad(spacing08))
     ) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(modifier = Modifier.size(8.dp).clip(AppTheme.shapes.tag).background(statusColor))
@@ -172,7 +173,7 @@ internal fun QuestionRow(
 @Composable
 private fun VoteBadges(question: Question) {
     if (question.upvotes <= 0 && question.downvotes <= 0) return
-    Row(modifier = Modifier.padding(end = spacing04), horizontalArrangement = Arrangement.spacedBy(spacing02)) {
+    Row(modifier = Modifier.padding(end = spacing06), horizontalArrangement = Arrangement.spacedBy(spacing02)) {
         if (question.upvotes > 0) {
             Panel(shape = AppTheme.shapes.tag, color = AppTheme.colors.secondaryContainer) {
                 Text(

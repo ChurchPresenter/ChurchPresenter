@@ -66,6 +66,7 @@ import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -221,7 +222,7 @@ private fun BackgroundScopeRow(
                 AppTheme.shapes.row
             )
             .rowClick(onClick = onClick)
-            .padding(horizontal = spacing08, vertical = spacing08),
+            .padding(horizontal = spacing08, vertical = spacing06),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing08)
     ) {
@@ -451,10 +452,10 @@ private fun BackgroundStagePreview(
                 color = AppTheme.colors.shine.copy(alpha = STAGE_BADGE_ALPHA),
                 modifier = Modifier
                     .align(Alignment.TopStart)
-                    .padding(spacing08)
+                    .padding(spacing06)
                     .clip(AppTheme.shapes.swatch)
                     .background(AppTheme.colors.projector.copy(alpha = STAGE_BADGE_SCRIM_ALPHA))
-                    .padding(horizontal = spacing04, vertical = spacing02)
+                    .padding(horizontal = spacing06, vertical = spacing02)
             )
         }
     }

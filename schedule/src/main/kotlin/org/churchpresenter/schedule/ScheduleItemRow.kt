@@ -73,6 +73,7 @@ import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing20
@@ -314,7 +315,7 @@ internal fun ScheduleItemRow(
                         // Where the accent used to stand, plus the gap after it: the bar is drawn
                         // over the card now, and this keeps the drag handle where it always was.
                         start = ACCENT_START + ACCENT_WIDTH + spacing04,
-                        end = spacing04,
+                        end = spacing06,
 
                         top = if (isSection) SECTION_ROW_PADDING else density.rowPadding(),
                         bottom = if (isSection) SECTION_ROW_PADDING else density.rowPadding()
@@ -459,7 +460,7 @@ private fun ScheduleRowLegacyActions(
         modifier = Modifier
             .fillMaxWidth()
             .testTag(SCHEDULE_ROW_LEGACY_ACTIONS_TAG)
-            .padding(start = spacing12, end = spacing04, bottom = spacing02)
+            .padding(start = spacing12, end = spacing06, bottom = spacing02)
             .finalPassCombinedClickable(
                 onClick = { onSelect() },
                 onDoubleClick = if (!isSection) { { onPresent() } } else null

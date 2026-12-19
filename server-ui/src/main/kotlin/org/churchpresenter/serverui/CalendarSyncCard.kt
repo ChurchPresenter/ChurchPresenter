@@ -75,7 +75,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
@@ -318,7 +318,7 @@ private fun PhonesCard(
         if (devices.isEmpty()) {
             EmptyNote(stringResource(Res.string.calendar_sync_phones_none))
         } else {
-            Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
+            Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
                 devices.forEach { device ->
                     // Whose it is comes first, from the label the operator gave the device in Remote
                     // Clients; the name the phone calls itself follows, so "Anna · Anna's iPhone".

@@ -64,7 +64,7 @@ import org.churchpresenter.strings.generated.resources.song_folder_with_count
 import org.churchpresenter.strings.generated.resources.system_storage_status_file_count
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -231,8 +231,8 @@ internal fun SongsStep(
         onOpenConverter = onOpenConverter,
     ) {
         FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(spacing04),
-            verticalArrangement = Arrangement.spacedBy(spacing04),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
+            verticalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             SONG_IMPORT_APPS.forEach { AppNameChip(it) }
         }

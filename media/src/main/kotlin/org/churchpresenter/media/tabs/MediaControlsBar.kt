@@ -77,6 +77,7 @@ import kotlin.io.path.absolutePathString
 import kotlinx.coroutines.launch
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
@@ -177,7 +178,7 @@ private fun MediaTabScope.MediaLoopControls(
     ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04)
+        horizontalArrangement = Arrangement.spacedBy(spacing06)
     ) {
         val loopLabel = stringResource(if (viewModel.isLooping) Res.string.loop_on else Res.string.loop_off)
         Tooltip(text = loopLabel) {

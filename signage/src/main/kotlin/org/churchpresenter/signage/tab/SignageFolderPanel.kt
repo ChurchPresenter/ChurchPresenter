@@ -78,6 +78,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing16
@@ -222,7 +223,7 @@ private fun PlaylistRow(
 ) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(
-            start = spacing10, end = spacing04, top = spacing08, bottom = spacing08,
+            start = spacing10, end = spacing04, top = spacing06, bottom = spacing06,
         ),
         verticalAlignment = Alignment.CenterVertically,
     ) {

@@ -77,6 +77,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 
@@ -173,7 +174,7 @@ internal fun ZoneGrid(
                 bpm = 100,
                 active = true,
                 size = 24.dp,
-                modifier = Modifier.align(alignment).padding(spacing04)
+                modifier = Modifier.align(alignment).padding(spacing06)
             )
         }
     }

@@ -58,7 +58,7 @@ import javax.swing.SwingUtilities
 import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 
 @Composable
@@ -406,7 +406,7 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
         }
     ) {
         if (viewModel.presets.isNotEmpty()) {
-            Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing06)) {
                 StandardButton(
                     Strings.applyStyleToAll,
                     { viewModel.applyStyleToAll() },
@@ -430,7 +430,7 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
         }
 
         if (viewModel.presets.isEmpty()) {
-            Box(Modifier.fillMaxWidth().padding(vertical = spacing08), contentAlignment = Alignment.Center) {
+            Box(Modifier.fillMaxWidth().padding(vertical = spacing06), contentAlignment = Alignment.Center) {
                 Text(Strings.noPresets, fontSize = AppTheme.typography.caption.fontSize, color = Tokens.UnitText)
             }
         } else {

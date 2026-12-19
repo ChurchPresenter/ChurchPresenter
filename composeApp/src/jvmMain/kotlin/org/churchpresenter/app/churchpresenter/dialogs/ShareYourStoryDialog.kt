@@ -78,6 +78,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -309,7 +310,7 @@ private fun StoryProseColumn(modifier: Modifier = Modifier) {
         }
         if (scroll.maxValue > 0 && scroll.maxValue != Int.MAX_VALUE) {
             VerticalScrollbar(
-                modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(vertical = spacing04),
+                modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(vertical = spacing06),
                 adapter = rememberScrollbarAdapter(scroll),
             )
         }

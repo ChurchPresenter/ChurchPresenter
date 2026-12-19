@@ -48,6 +48,7 @@ import org.cef.browser.CefBrowser
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing16
 
@@ -60,7 +61,7 @@ internal fun WebTabScope.WebPreviewCard(modifier: Modifier) {
             .bibleListCard()
     ) {
         // ── Preview WebView ────────────────────────────────────────────────
-        outputPicker(Modifier.padding(horizontal = spacing16, vertical = spacing04))
+        outputPicker(Modifier.padding(horizontal = spacing16, vertical = spacing06))
         // Fit preview to remaining space while keeping the output's aspect ratio
         BoxWithConstraints(
             modifier = Modifier.weight(1f).fillMaxWidth().padding(

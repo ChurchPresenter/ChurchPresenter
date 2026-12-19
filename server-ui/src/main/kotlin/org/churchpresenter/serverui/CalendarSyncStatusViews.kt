@@ -35,7 +35,7 @@ import org.churchpresenter.strings.generated.resources.calendar_sync_status_unre
 import org.churchpresenter.strings.generated.resources.media_subtitles_off
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing36
 
 @Composable
@@ -83,7 +83,7 @@ internal fun StatusBanner(status: CalendarSyncStatus, onRetry: () -> Unit) {
                 icon = Icons.Outlined.WarningAmber,
                 title = stringResource(Res.string.calendar_sync_error_title),
                 body = {
-                    Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(spacing06)) {
                         Text(
                             stringResource(Res.string.calendar_sync_error_body),
                             style = AppTheme.typography.caption,

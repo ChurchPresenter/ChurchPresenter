@@ -44,6 +44,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing36
 
@@ -84,9 +85,9 @@ private fun ScheduleRowActionsChip(actions: List<Action>, rows: List<ScheduleIte
         modifier = Modifier
             .fillMaxWidth()
             .testTag(SCHEDULE_ROW_ACTIONS_CHIP_TAG)
-            .padding(start = spacing36, end = spacing08, bottom = spacing08)
+            .padding(start = spacing36, end = spacing08, bottom = spacing06)
             .background(AppTheme.colors.primaryContainer.copy(alpha = 0.35f), AppTheme.shapes.chip)
-            .padding(start = spacing04, end = spacing02, top = spacing02, bottom = spacing02),
+            .padding(start = spacing06, end = spacing02, top = spacing02, bottom = spacing02),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -101,7 +102,7 @@ private fun ScheduleRowActionsChip(actions: List<Action>, rows: List<ScheduleIte
             color = AppTheme.colors.onPrimaryContainer,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f).padding(start = spacing04)
+            modifier = Modifier.weight(1f).padding(start = spacing06)
         )
         ScheduleRowActionButton(
             painter = painterResource(IconRes.drawable.ic_edit),
@@ -119,7 +120,7 @@ private fun ScheduleRowNoteChip(note: String, onEdit: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = spacing36, end = spacing08, bottom = spacing08)
+            .padding(start = spacing36, end = spacing08, bottom = spacing06)
             .background(AppTheme.colors.tertiaryContainer.copy(alpha = 0.35f), AppTheme.shapes.chip)
             .padding(start = spacing08, end = spacing02, top = spacing04, bottom = spacing04),
         verticalAlignment = Alignment.Top
@@ -151,7 +152,7 @@ private fun ScheduleRowNoteEditor(
     onClose: () -> Unit,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = spacing36, end = spacing08, bottom = spacing08),
+        modifier = Modifier.fillMaxWidth().padding(start = spacing36, end = spacing08, bottom = spacing06),
         verticalAlignment = Alignment.CenterVertically
     ) {
         TextField(

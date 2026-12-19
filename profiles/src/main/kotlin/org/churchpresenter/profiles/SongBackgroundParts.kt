@@ -50,6 +50,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 
@@ -266,7 +267,7 @@ internal fun PanelSlider(label: String, readout: String, value: Int, max: Int, o
     // the blur's write puts the old dim back. SlimSlider carries the same fix for the same reason.
     val currentOnChange by rememberUpdatedState(onChange)
     Column(verticalArrangement = Arrangement.spacedBy(spacing02)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             PanelCaption(label, Modifier.weight(1f))
             Text(
                 text = readout,

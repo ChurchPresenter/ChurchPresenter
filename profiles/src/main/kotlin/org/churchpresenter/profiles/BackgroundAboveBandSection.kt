@@ -8,7 +8,7 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.foundation.layout.Arrangement
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing10
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -71,7 +71,7 @@ internal fun AboveBandSection(
             )
         }
         aboveBandMediaCaption(config.aboveBandType)?.let { caption ->
-            Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
+            Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
                 PanelCaption(stringResource(caption))
                 AboveBandMediaPicker(settings, config, onConfigChange, onSettingsChange, Modifier.fillMaxWidth())
             }

@@ -48,6 +48,7 @@ import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 
@@ -107,7 +108,7 @@ fun CueToast(event: FiredCue, onDismiss: () -> Unit, modifier: Modifier = Modifi
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing02)) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(spacing04),
+                    horizontalArrangement = Arrangement.spacedBy(spacing06),
                 ) {
                     Text(
                         text = stringResource(

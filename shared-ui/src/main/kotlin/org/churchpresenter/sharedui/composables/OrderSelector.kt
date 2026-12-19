@@ -62,7 +62,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -162,7 +162,7 @@ fun OrderSelector(
                         color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
                         modifier = Modifier
                             .background(AppTheme.colors.surface, AppTheme.shapes.swatch)
-                            .padding(horizontal = spacing04),
+                            .padding(horizontal = spacing06),
                     )
                 }
             }
@@ -226,7 +226,7 @@ private fun OrderPanel(
             drag.reset()
         }
 
-        Column(modifier = Modifier.padding(spacing04)) {
+        Column(modifier = Modifier.padding(spacing06)) {
             val onlyShown = entries.singleOrNull { it.shown }?.key
             entries.forEachIndexed { index, entry ->
                 val eye = shown?.let { OrderRowEye(it, canHide = entry.key != onlyShown) }
@@ -251,7 +251,7 @@ private fun OrderPanel(
         Row(
             modifier = Modifier.padding(horizontal = spacing12, vertical = spacing08),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing08),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             Icon(
                 imageVector = Icons.Filled.Info,
@@ -335,7 +335,7 @@ private fun OrderRow(
                 if (isPrimary) AppTheme.colors.primary.copy(alpha = 0.35f) else Color.Transparent,
                 AppTheme.shapes.row,
             )
-            .padding(horizontal = spacing08, vertical = spacing04),
+            .padding(horizontal = spacing08, vertical = spacing06),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
@@ -354,7 +354,7 @@ private fun OrderRow(
         Column(modifier = Modifier.weight(1f)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(spacing04)
+                horizontalArrangement = Arrangement.spacedBy(spacing06)
             ) {
                 val nameStyle = AppTheme.typography.body.copy(
                     fontSize = AppTheme.typography.label.fontSize,

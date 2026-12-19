@@ -74,6 +74,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -247,7 +248,7 @@ private fun FilterBar(
         modifier = Modifier.padding(start = spacing16, end = spacing16, bottom = spacing10),
         verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             FilterKey(stringResource(Res.string.book_names_filter_all), BOOK_COUNT, filter == BookNameFilter.ALL) {
                 onFilter(BookNameFilter.ALL)
             }

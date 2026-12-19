@@ -3,7 +3,7 @@ package org.churchpresenter.theme.components
 import androidx.compose.foundation.Canvas
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing10
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -305,7 +305,7 @@ fun RaisedChip(
                 onClick = onClick,
             )
             .padding(horizontal = spacing10),
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         CompositionLocalProvider(LocalContentColor provides fill.ink) {

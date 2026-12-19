@@ -46,7 +46,7 @@ import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
@@ -230,7 +230,7 @@ private fun ColumnScope.TransitionSection(
 
 @Composable
 private fun SectionHeader(text: String) {
-    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(spacing08)

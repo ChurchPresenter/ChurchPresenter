@@ -64,6 +64,7 @@ import org.churchpresenter.strings.generated.resources.song_background_preset_le
 import org.churchpresenter.strings.generated.resources.none
 import org.churchpresenter.strings.generated.resources.song_background_preset_soft
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -263,7 +264,7 @@ private fun ScopeRow(scopes: List<String>, scopeIndex: Int, onScopeChange: (Int)
     Row(
         modifier = Modifier.fillMaxWidth()
             .background(AppTheme.colors.surfaceContainer)
-            .padding(horizontal = spacing12, vertical = spacing08),
+            .padding(horizontal = spacing12, vertical = spacing06),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {

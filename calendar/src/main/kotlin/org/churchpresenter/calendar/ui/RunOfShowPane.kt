@@ -113,6 +113,7 @@ import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -577,7 +578,7 @@ private fun DurationControl(seconds: Int?, onChange: (Int?) -> Unit) {
                     .height(CalendarMetrics.rowAction)
                     .clip(CalendarMetrics.smallRadius)
                     .clickable { editing = true }
-                    .padding(horizontal = spacing04),
+                    .padding(horizontal = spacing06),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -696,7 +697,7 @@ fun NoServicesPane(
                 color = scheme.onSurfaceVariant.copy(alpha = HINT_ALPHA),
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             AddServiceButton(onClick = onAddService)
             if (copyLabel != null) {
                 // The label carries a service name somebody typed, so it has no natural length

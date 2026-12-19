@@ -49,6 +49,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 
@@ -233,8 +234,8 @@ private fun ComesFromStrip(
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceContainerHigh)
             .padding(horizontal = spacing12, vertical = spacing08),
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
-        verticalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         Text(stringResource(Res.string.profile_bg_comes_from), fontSize = AppTheme.typography.captionSmall.fontSize,

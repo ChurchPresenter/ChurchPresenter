@@ -40,6 +40,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 
 /**
@@ -98,7 +99,7 @@ private fun BackgroundTargetRow(
             fontWeight = if (target.profileId == null) FontWeight.SemiBold else FontWeight.Normal,
             color = AppTheme.colors.onSurface,
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             BackgroundContent.entries.forEach { content ->
                 ContentChip(
                     label = stringResource(content.label()),

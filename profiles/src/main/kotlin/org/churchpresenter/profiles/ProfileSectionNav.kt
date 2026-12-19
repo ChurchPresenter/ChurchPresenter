@@ -36,7 +36,7 @@ import org.churchpresenter.settings.OutputProfile
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -73,7 +73,7 @@ internal fun ProfileSectionNav(
             .background(palette.sections),
     ) {
         SearchField(query, onQueryChange, Modifier.padding(
-            start = spacing10, end = spacing10, top = spacing12, bottom = spacing04,
+            start = spacing10, end = spacing10, top = spacing12, bottom = spacing06,
         ))
         val scroll = rememberScrollState()
         Box(Modifier.weight(1f)) {
@@ -87,7 +87,7 @@ internal fun ProfileSectionNav(
                     if (pages.isEmpty()) return@forEach
                     any = true
                     GroupCaption(
-                        section.title, Modifier.padding(start = spacing10, top = spacing12, bottom = spacing04),
+                        section.title, Modifier.padding(start = spacing10, top = spacing12, bottom = spacing06),
                     )
                     pages.forEach { page ->
                         NavItem(

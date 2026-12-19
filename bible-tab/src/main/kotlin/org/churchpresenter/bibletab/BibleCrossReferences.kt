@@ -83,6 +83,7 @@ import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -156,7 +157,7 @@ private fun CrossReferenceCard(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = spacing04, vertical = rowPad(spacing01))
+            .padding(horizontal = spacing06, vertical = rowPad(spacing01))
             .clip(BibleListRowShape)
             .background(colors.background)
             .hoverable(hover),
@@ -172,13 +173,13 @@ private fun CrossReferenceCard(
                     ) else Modifier
                 )
                 .padding(
-                    start = rowPad(spacing08), top = rowPad(spacing08), bottom = rowPad(spacing08), end = spacing04,
+                    start = rowPad(spacing08), top = rowPad(spacing06), bottom = rowPad(spacing06), end = spacing04,
                 ),
             verticalArrangement = Arrangement.spacedBy(rowPad(spacing02)),
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(spacing04),
+                horizontalArrangement = Arrangement.spacedBy(spacing06),
             ) {
                 if (showLearnedDot) {
                     Box(
@@ -326,10 +327,10 @@ private fun CrossReferenceHeader(
 ) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(
-            start = spacing10, end = spacing04, top = spacing04, bottom = spacing04,
+            start = spacing10, end = spacing06, top = spacing04, bottom = spacing04,
         ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         Icon(
             painter = painterResource(IconRes.drawable.ic_link),
@@ -500,7 +501,7 @@ internal fun CrossRefChip(
                     AppTheme.shapes.card,
                 )
                 .initialPassClickable(onClick)
-                .padding(horizontal = spacing04),
+                .padding(horizontal = spacing06),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(spacing02),
         ) {

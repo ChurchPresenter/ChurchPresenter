@@ -40,6 +40,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -145,7 +146,7 @@ private fun OrderedSourceMenu(
         MenuNote(strings.noneLoaded)
         return
     }
-    Box(modifier = Modifier.padding(horizontal = spacing12, vertical = spacing04)) {
+    Box(modifier = Modifier.padding(horizontal = spacing12, vertical = spacing06)) {
         CustomizeCaption(strings.orderHeader)
     }
     shown.forEachIndexed { slot, position ->
@@ -168,7 +169,7 @@ private fun OrderedSourceMenu(
             color = AppTheme.colors.outlineVariant,
             modifier = Modifier.padding(vertical = spacing04),
         )
-        Box(modifier = Modifier.padding(horizontal = spacing12, vertical = spacing04)) {
+        Box(modifier = Modifier.padding(horizontal = spacing12, vertical = spacing06)) {
             CustomizeCaption(strings.addHeader)
         }
         addable.forEach { position ->
@@ -236,7 +237,7 @@ private fun AddTranslationRow(
         modifier = Modifier
             .fillMaxWidth()
             .rowClick(onClick = onAdd)
-            .padding(horizontal = spacing12, vertical = spacing08)
+            .padding(horizontal = spacing12, vertical = spacing06)
             .testTag(tag),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing08),

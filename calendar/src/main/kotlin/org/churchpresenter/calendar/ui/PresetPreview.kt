@@ -66,6 +66,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing32
@@ -97,7 +98,7 @@ private val PICTURE_EXTENSIONS = setOf("jpg", "jpeg", "png", "gif", "webp", "bmp
 @Composable
 fun PresetPreview(item: ScheduleItem, sources: PreviewSources, modifier: Modifier = Modifier) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
         modifier = modifier.fillMaxWidth().padding(
             start = spacing32, end = spacing10, top = spacing04, bottom = spacing08,
         ),

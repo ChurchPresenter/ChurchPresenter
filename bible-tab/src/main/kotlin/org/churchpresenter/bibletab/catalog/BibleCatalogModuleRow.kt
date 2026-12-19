@@ -54,7 +54,7 @@ import org.churchpresenter.icons.generated.resources.ic_refresh
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 
 private const val BADGE_CHARS = 3
@@ -142,7 +142,7 @@ private fun InstalledBadge() {
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(horizontal = spacing04, vertical = spacing02)
+            modifier = Modifier.padding(horizontal = spacing06, vertical = spacing02)
         ) {
             Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(11.dp))
             Spacer(Modifier.width(3.dp))

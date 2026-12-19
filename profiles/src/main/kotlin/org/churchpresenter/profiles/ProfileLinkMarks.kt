@@ -37,6 +37,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 
 private const val INHERITED_ALPHA = 0.75f
 private val MASTER_VALUE_MAX = 140.dp
@@ -110,10 +111,10 @@ internal fun InheritedFrame(link: ProfileLink, paths: List<String>, control: @Co
         Row(
             modifier = Modifier
                 .dashedBorder(AppTheme.colors.inherited.copy(alpha = INHERITED_ALPHA), DefaultAppShapes.control)
-                .padding(start = spacing04, end = spacing02, top = spacing02, bottom = spacing02)
+                .padding(start = spacing06, end = spacing02, top = spacing02, bottom = spacing02)
                 .testTag(INHERITED_FRAME_TAG),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing04),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             Icon(
                 Icons.Filled.Link,

@@ -74,6 +74,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 
@@ -241,7 +242,7 @@ private fun MessageStyle(
 @Composable
 private fun MessagePreview(text: String, fullScreen: Boolean) {
     val shape = AppTheme.shapes.m
-    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(spacing04)) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(spacing06)) {
         Box(
             modifier = Modifier.size(width = PREVIEW_WIDTH, height = PREVIEW_HEIGHT)
                 .border(3.dp, AppTheme.colors.screen, shape)

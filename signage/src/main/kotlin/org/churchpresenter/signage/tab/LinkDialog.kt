@@ -85,7 +85,7 @@ import org.churchpresenter.strings.generated.resources.signage_link_web
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 
@@ -407,7 +407,7 @@ private fun IdleScreenFields(page: WebOptions, idlePlaylists: List<PlaylistSumma
         IdleChoice.PLAYLIST to stringResource(Res.string.signage_link_idle_playlist),
         IdleChoice.WEB to stringResource(Res.string.signage_link_idle_web),
     )
-    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
         FieldCaption(
             stringResource(Res.string.signage_link_idle_caption),
             info = listOfNotNull(

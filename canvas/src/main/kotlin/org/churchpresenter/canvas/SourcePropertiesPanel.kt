@@ -56,6 +56,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 
 private const val MIN_SOURCE_SIZE = 0.01f
@@ -85,7 +86,7 @@ fun SourcePropertiesPanel(
             .verticalScroll(scroll)
             // Room on the right for the scrollbar, so it never sits over a field.
             .padding(start = spacing08, top = spacing08, bottom = spacing08, end = SCROLLBAR_GUTTER),
-        verticalArrangement = Arrangement.spacedBy(spacing04)
+        verticalArrangement = Arrangement.spacedBy(spacing06)
     ) {
         Text(
             text = stringResource(Res.string.canvas_properties),
@@ -198,7 +199,7 @@ private fun TransformSection(
     }
     // With two layouts each canvas is set up on its own, so the box can be fitted to the one being
     // edited -- or, in the second, put back where it starts.
-    if (layouts != null) Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+    if (layouts != null) Row(horizontalArrangement = Arrangement.spacedBy(spacing06)) {
         StandardButton(
             text = stringResource(Res.string.canvas_fill_canvas),
             onClick = { set(t.copy(x = 0f, y = 0f, width = 1f, height = 1f)) },

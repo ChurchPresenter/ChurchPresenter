@@ -30,7 +30,7 @@ import org.churchpresenter.strings.generated.resources.stt_tab_translation_in_pr
 import org.churchpresenter.strings.generated.resources.stt_translation_label
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 
 /**
@@ -42,7 +42,7 @@ internal fun STTTabViewFields(view: STTTabView, onSettingsChange: ((AppSettings)
     val edit: (STTTabView.() -> STTTabView) -> Unit = { change ->
         onSettingsChange { s -> s.copy(sttSettings = s.sttSettings.copy(tab = s.sttSettings.tab.change())) }
     }
-    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
         Text(
             stringResource(Res.string.stt_tab_section),
             style = AppTheme.typography.subtitle,

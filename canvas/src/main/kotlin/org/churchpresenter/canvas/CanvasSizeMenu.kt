@@ -44,7 +44,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing12
 
 /** Test handle for a scene row's canvas-size button. */
@@ -168,8 +168,8 @@ private fun CustomSizeRow(currentWidth: Int, currentHeight: Int, onChoose: (Int,
     var customWidth by remember(currentWidth) { mutableIntStateOf(currentWidth) }
     var customHeight by remember(currentHeight) { mutableIntStateOf(currentHeight) }
     Row(
-        modifier = Modifier.padding(horizontal = spacing12, vertical = spacing04),
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        modifier = Modifier.padding(horizontal = spacing12, vertical = spacing06),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(

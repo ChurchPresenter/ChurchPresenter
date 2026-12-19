@@ -29,7 +29,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 
@@ -78,7 +78,7 @@ internal fun AutoLoadOffBanner(onTurnOn: () -> Unit, onDismiss: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .background(scheme.surfaceVariant)
-            .padding(horizontal = spacing12, vertical = spacing04),
+            .padding(horizontal = spacing12, vertical = spacing06),
     ) {
         Icon(Icons.Filled.Info, contentDescription = null, tint = scheme.primary, modifier = Modifier.size(16.dp))
         Text(

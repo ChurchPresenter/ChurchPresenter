@@ -26,7 +26,7 @@ import org.churchpresenter.settings.StageMonitorLayout
 import org.churchpresenter.settings.bibleTranslationPositions
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 
 /**
  * The 16:9 stage beside the Customize dialog's controls — what this output will actually draw.
@@ -265,7 +265,7 @@ private fun StageLayoutStage(layout: StageMonitorLayout, output: PreviewOutputSi
             .aspectRatio(output.aspectRatio)
             .background(Color(PREVIEW_BACKGROUND), AppTheme.shapes.chip)
             .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.chip)
-            .padding(spacing04),
+            .padding(spacing06),
     ) {
         LayoutMiniature(layout, Modifier.fillMaxSize())
     }

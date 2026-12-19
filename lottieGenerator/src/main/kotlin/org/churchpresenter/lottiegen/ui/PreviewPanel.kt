@@ -55,6 +55,7 @@ import org.churchpresenter.lottiegen.ui.components.LottieSlider
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -215,7 +216,7 @@ private fun PreviewHeader(canvasW: Int, canvasH: Int, durationSeconds: Float, se
                     .border(1.dp, Tokens.BadgeBorder, Tokens.ChipShape)
                     .padding(horizontal = spacing08, vertical = spacing04),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(spacing04)
+                horizontalArrangement = Arrangement.spacedBy(spacing06)
             ) {
                 Box(Modifier.size(6.dp).clip(CircleShape).background(Tokens.LiveDot))
                 Text(

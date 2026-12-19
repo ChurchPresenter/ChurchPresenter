@@ -44,7 +44,7 @@ import org.churchpresenter.lottiegen.ui.components.LottieTextField
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
@@ -68,7 +68,7 @@ internal const val MAX_NUDGE_EM = 1f
 internal fun FieldRow(content: @Composable RowScope.() -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(spacing08)
+        horizontalArrangement = Arrangement.spacedBy(spacing06)
     ) {
         content()
     }
@@ -151,7 +151,7 @@ fun ControlPanel(
                         top = spacing10,
                         bottom = spacing16,
                     ),
-                verticalArrangement = Arrangement.spacedBy(spacing08)
+                verticalArrangement = Arrangement.spacedBy(spacing06)
             ) {
                 CanvasSection(viewModel)
                 StyleLayoutSection(viewModel)

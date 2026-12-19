@@ -64,6 +64,7 @@ import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 
@@ -116,7 +117,7 @@ internal fun ScheduleHeader(
     ) {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(spacing04),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
             verticalArrangement = Arrangement.spacedBy(spacing04),
             itemVerticalAlignment = Alignment.CenterVertically
         ) {
@@ -163,7 +164,7 @@ internal fun ScheduleHeader(
         if (scheduleToolbarVisible(hiddenButtons)) {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(spacing04),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
             verticalArrangement = Arrangement.spacedBy(spacing04),
             itemVerticalAlignment = Alignment.CenterVertically
         ) {

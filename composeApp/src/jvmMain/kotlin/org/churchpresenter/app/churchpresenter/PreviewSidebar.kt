@@ -2,6 +2,7 @@ package org.churchpresenter.app.churchpresenter
 
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.hosanna.composables.button.FlatIconButton
 import org.churchpresenter.hosanna.composables.model.IconTone
@@ -337,7 +338,7 @@ internal fun SidebarButtons(
     onEditPreviewLayout: () -> Unit,
 ) {
     // Wraps rather than clips: the panel is resizable.
-    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(spacing04),
         verticalArrangement = Arrangement.spacedBy(spacing04),

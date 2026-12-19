@@ -62,6 +62,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -350,7 +351,7 @@ internal fun SettingsTabHint(highlightedTab: String) {
             .fillMaxWidth()
             .clip(AppTheme.shapes.control)
             .background(AppTheme.colors.surfaceContainer)
-            .padding(horizontal = spacing08, vertical = spacing04),
+            .padding(horizontal = spacing08, vertical = spacing06),
         horizontalArrangement = Arrangement.spacedBy(spacing04),
         verticalAlignment = Alignment.CenterVertically
     ) {

@@ -53,7 +53,7 @@ import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.layout.fillMaxHeight
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -118,7 +118,7 @@ private fun ChapterTitle(state: BibleEditorState, rows: List<ChapterRow>) {
                 "${state.selected?.abbreviation.orEmpty()} · " +
                     stringResource(Res.string.bible_editor_verses_present, present, verseRows),
                 Modifier.padding(
-                    bottom = spacing04,
+                    bottom = spacing06,
                 ), fontSize = AppTheme.typography.caption.fontSize, color = colors.dim,
             )
         }
@@ -154,7 +154,7 @@ private fun StatusChip(text: String, background: Color, ink: Color, dot: Boolean
     Row(
         Modifier.height(24.dp).clip(AppTheme.shapes.s).background(background).padding(horizontal = spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         if (dot) Dot(ink)
         Text(text, color = ink, fontSize = AppTheme.typography.caption.fontSize, fontWeight = FontWeight.Bold)

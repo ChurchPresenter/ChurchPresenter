@@ -59,6 +59,7 @@ import org.churchpresenter.sharedui.composables.searchBarCard
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.chip.InputChip
 import org.churchpresenter.hosanna.composables.chip.Tag
@@ -124,7 +125,7 @@ private fun WebTabScope.WebToolbar() {
             // Everything on one line
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(spacing04),
+                horizontalArrangement = Arrangement.spacedBy(spacing06),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 NavButtons()
@@ -136,7 +137,7 @@ private fun WebTabScope.WebToolbar() {
             Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(spacing04),
+                    horizontalArrangement = Arrangement.spacedBy(spacing06),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     NavButtons()
@@ -263,7 +264,7 @@ private const val BOOKMARK_LABEL_MAX = 28
 private fun WebTabScope.WebLiveBadgeRow() {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         Tag(text = stringResource(Res.string.web_live_badge), color = ChipColor.Live)
         Text(
@@ -289,7 +290,7 @@ private fun WebTabScope.WebLiveBadgeRow() {
 private fun WebTabScope.WebTypeToPage() {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04)
+        horizontalArrangement = Arrangement.spacedBy(spacing06)
     ) {
         TextField(
             value = typeBuffer,

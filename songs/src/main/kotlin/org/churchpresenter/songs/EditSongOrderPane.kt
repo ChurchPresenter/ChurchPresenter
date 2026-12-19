@@ -78,6 +78,7 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -145,7 +146,7 @@ internal fun EditSongOrderColumn(state: EditSongState, sections: EditSongSection
             modifier = Modifier.fillMaxWidth().padding(
                 start = spacing10, end = spacing10, top = spacing08, bottom = spacing12,
             ),
-            verticalArrangement = Arrangement.spacedBy(spacing04),
+            verticalArrangement = Arrangement.spacedBy(spacing06),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             AddSectionButton(sections, effective) { key -> setOrder(effective + key) }
@@ -381,7 +382,7 @@ private fun OrderPreviewSections(state: EditSongState, sections: EditSongSection
             val repeat = !seen.add(key)
             Column(
                 modifier = Modifier.alpha(if (repeat) REPEAT_ALPHA else 1f),
-                verticalArrangement = Arrangement.spacedBy(spacing04),
+                verticalArrangement = Arrangement.spacedBy(spacing06),
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,

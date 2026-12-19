@@ -78,6 +78,7 @@ import org.churchpresenter.sharedui.composables.topBarCard
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing16
 
@@ -102,7 +103,7 @@ private fun PresentationTabScope.PresentationFileBar(viewModel: PresentationView
             .height(48.dp)
             .padding(horizontal = spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04)
+        horizontalArrangement = Arrangement.spacedBy(spacing06)
     ) {
         OpenPresentationButton(viewModel)
         Text(

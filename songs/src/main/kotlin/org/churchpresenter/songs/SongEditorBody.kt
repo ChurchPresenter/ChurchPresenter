@@ -2,6 +2,7 @@ package org.churchpresenter.songs
 
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -223,7 +224,7 @@ private fun SlideCard(position: Int, label: String, lines: List<String>, selecte
                 .background(if (selected) accent else AppTheme.colors.surfaceContainer)
                 .padding(horizontal = spacing10, vertical = spacing04),
         )
-        Column(Modifier.padding(horizontal = spacing10, vertical = spacing04)) {
+        Column(Modifier.padding(horizontal = spacing10, vertical = spacing06)) {
             lines.forEach {
                 Text(
                     SecondVoice.plain(it),
@@ -268,7 +269,7 @@ private fun SongStage(
         val shown = remember(slides, state.look) { slides.map { it.copy(textOverrides = state.look) } }
         Column(
             modifier = Modifier.widthIn(max = STAGE_MAX_WIDTH).fillMaxWidth().testTag(SONG_STAGE_TAG),
-            verticalArrangement = Arrangement.spacedBy(spacing04),
+            verticalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             OutputPreview(settings, output, shown, CaretSlide(shown, index, 0), lowerThird = false)
             val credit = listOf(state.title, state.author).filter { it.isNotBlank() }.joinToString(" - ")

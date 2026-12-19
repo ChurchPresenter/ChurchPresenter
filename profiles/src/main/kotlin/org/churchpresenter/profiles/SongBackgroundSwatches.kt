@@ -64,6 +64,7 @@ import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 
@@ -125,8 +126,8 @@ internal fun SongBackgroundLibrary(
                     top = spacing08,
                     bottom = spacing10,
                 ),
-                horizontalArrangement = Arrangement.spacedBy(spacing08),
-                verticalArrangement = Arrangement.spacedBy(spacing08),
+                horizontalArrangement = Arrangement.spacedBy(spacing06),
+                verticalArrangement = Arrangement.spacedBy(spacing06),
             ) {
                 if (category == SongBackgroundType.COLOR) {
                     items(SONG_BACKGROUND_COLORS) { entry ->

@@ -55,7 +55,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.core.models.schedule.formatTimer
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import androidx.compose.material.icons.filled.Tv
@@ -325,7 +325,7 @@ private fun AnnouncementsTabScope.TimerControls(viewModel: AnnouncementsViewMode
     @OptIn(ExperimentalLayoutApi::class)
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(spacing04, Alignment.End),
+        horizontalArrangement = Arrangement.spacedBy(spacing06, Alignment.End),
         verticalArrangement = Arrangement.spacedBy(spacing08),
         itemVerticalAlignment = Alignment.CenterVertically
     ) {

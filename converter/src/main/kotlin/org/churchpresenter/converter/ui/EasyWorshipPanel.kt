@@ -2,7 +2,7 @@ package org.churchpresenter.converter.ui
 
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing16
@@ -189,7 +189,7 @@ internal fun EasyWorshipPanel(source: SongSource, onConverted: (sourceId: String
 @Composable
 private fun PickerBar(query: String, onQuery: (String) -> Unit, count: String, onAll: () -> Unit, onNone: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(top = spacing04),
+        modifier = Modifier.fillMaxWidth().padding(top = spacing06),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {

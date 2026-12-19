@@ -41,6 +41,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -193,7 +194,7 @@ internal fun CardTab(
         Row(
             modifier = Modifier.height(38.dp).padding(horizontal = spacing12),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing08),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(14.dp))
             Text(label, style = AppTheme.typography.label, color = ink)
@@ -207,7 +208,7 @@ internal fun CardTab(
                         },
                         CircleShape,
                     )
-                    .padding(horizontal = spacing08, vertical = spacing01),
+                    .padding(horizontal = spacing06, vertical = spacing01),
             ) {
                 Text(
                     count.toString(),

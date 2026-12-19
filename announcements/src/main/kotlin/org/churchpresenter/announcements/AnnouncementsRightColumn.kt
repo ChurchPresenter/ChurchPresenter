@@ -85,6 +85,7 @@ import org.churchpresenter.sharedui.utils.PreviewOutput
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
@@ -336,7 +337,7 @@ private fun AnnouncementsTabScope.StaticPreview(
 private fun AnnouncementsTabScope.AnnouncementsPositionCard(viewModel: AnnouncementsViewModel) {
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(spacing04)
+        verticalArrangement = Arrangement.spacedBy(spacing06)
     ) {
         // Position on screen; the kit's nine spots are in the same order as [positions].
         val index = positions.indexOfFirst { it.first == viewModel.position }.coerceAtLeast(0)

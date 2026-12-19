@@ -75,7 +75,7 @@ import org.churchpresenter.strings.generated.resources.schedule_option_buttons
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 
 private val OPTIONS_MENU_WIDTH = 300.dp
@@ -194,8 +194,8 @@ private fun ScheduleIconSizeSection(
     switches: @Composable () -> Unit,
 ) {
     Column(
-        modifier = Modifier.padding(start = spacing08, end = spacing08, top = spacing08, bottom = spacing04),
-        verticalArrangement = Arrangement.spacedBy(spacing08),
+        modifier = Modifier.padding(start = spacing08, end = spacing08, top = spacing08, bottom = spacing06),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         ToggleMenuSectionLabel(stringResource(Res.string.schedule_option_icon_size))
         SegmentedButton(

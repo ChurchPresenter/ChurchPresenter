@@ -1,7 +1,7 @@
 package org.churchpresenter.serverui
 
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -163,7 +163,7 @@ private fun AddComputerForm(
             label = stringResource(Res.string.calendar_computer_add_name),
             placeholder = stringResource(Res.string.calendar_computer_add_name_placeholder),
         )
-        FieldHeading(stringResource(Res.string.calendar_computer_add_role), Modifier.padding(top = spacing04))
+        FieldHeading(stringResource(Res.string.calendar_computer_add_role), Modifier.padding(top = spacing06))
         RoleCard(
             value = CalendarSyncSettings.ROLE_FOLLOWER,
             selected = role,
@@ -445,7 +445,7 @@ private fun CodeField(
     Column(
         modifier = Modifier
             .fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         TextField(
             value = text,

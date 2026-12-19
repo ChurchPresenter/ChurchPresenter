@@ -5,6 +5,7 @@ import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -105,7 +106,7 @@ internal fun GapRow(verse: Int, joinedTo: Int?, onAdd: () -> Unit) {
         Row(
             Modifier.weight(1f).heightIn(min = 46.dp).clip(GapShape).background(colors.warnBg)
                 .border(1.5.dp, colors.warnLine, GapShape)
-                .padding(start = spacing12, end = spacing08, top = spacing04, bottom = spacing04),
+                .padding(start = spacing12, end = spacing08, top = spacing06, bottom = spacing06),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(spacing10),
         ) {
@@ -142,7 +143,7 @@ internal fun VerseEditorCard(state: BibleEditorState, row: ChapterRow) {
     val canSave = typed.isNotEmpty() && typed != current
     val focus = remember { FocusRequester() }
     LaunchedEffect(row.verse) { focus.requestFocus() }
-    Row(Modifier.padding(vertical = spacing04)) {
+    Row(Modifier.padding(vertical = spacing06)) {
         VerseNumber(row.verse, colors.accent, top = 14)
         Column(
             Modifier.weight(1f).clip(CardShape).background(colors.raise).border(1.dp, colors.accentLine, CardShape)
@@ -270,10 +271,10 @@ private fun VerseTag(row: ChapterRow.Verse, now: Long, onClick: () -> Unit) {
     }
     val tip = stringResource(Res.string.bible_editor_see_history)
     Row(
-        Modifier.padding(top = spacing04).clip(AppTheme.shapes.xs)
+        Modifier.padding(top = spacing06).clip(AppTheme.shapes.xs)
             .buttonClick(role = Role.Button, onClickLabel = tip, onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         Pill(label, bg, ink)
         row.last?.let { Text(stamp(it.time, now), fontSize = AppTheme.typography.captionSmall.fontSize,

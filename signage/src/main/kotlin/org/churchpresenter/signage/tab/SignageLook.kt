@@ -37,6 +37,7 @@ import org.churchpresenter.sharedui.composables.ZoneLabel
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
@@ -113,7 +114,7 @@ internal fun CountedHeading(text: String, count: Int?, modifier: Modifier = Modi
                 color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier
                     .background(AppTheme.colors.onSurface.copy(alpha = TAG_ALPHA), CircleShape)
-                    .padding(horizontal = spacing08, vertical = spacing01),
+                    .padding(horizontal = spacing06, vertical = spacing01),
             )
         }
     }

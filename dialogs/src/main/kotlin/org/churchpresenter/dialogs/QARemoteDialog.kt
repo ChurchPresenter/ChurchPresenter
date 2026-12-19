@@ -92,6 +92,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing16
 
 @Composable
@@ -463,7 +464,7 @@ Text(
 Spacer(Modifier.height(4.dp))
 
 Row(
-    horizontalArrangement = Arrangement.spacedBy(spacing04),
+    horizontalArrangement = Arrangement.spacedBy(spacing06),
     modifier = Modifier.fillMaxWidth()
 ) {
     val isLocal = qaDisplayUrl.isEmpty() || qaDisplayUrl == serverUrl

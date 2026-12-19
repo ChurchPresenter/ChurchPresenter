@@ -60,6 +60,7 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -206,8 +207,8 @@ private fun RowActionCard(
             .fillMaxWidth()
             .testTag(rowActionCardTag(index))
             .background(AppTheme.colors.surfaceVariant.copy(alpha = 0.5f), AppTheme.shapes.control)
-            .padding(start = spacing12, end = spacing04, top = spacing04, bottom = spacing10),
-        verticalArrangement = Arrangement.spacedBy(spacing04),
+            .padding(start = spacing12, end = spacing04, top = spacing06, bottom = spacing10),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(

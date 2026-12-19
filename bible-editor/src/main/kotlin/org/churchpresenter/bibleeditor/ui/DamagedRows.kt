@@ -31,6 +31,7 @@ import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -129,7 +130,7 @@ internal fun DamagedRowCard(state: BibleEditorState, row: ChapterRow.Damaged) {
                         size = 28.dp, iconSize = 12.dp,
                     )
                     Text(
-                        target.toString(), Modifier.padding(horizontal = spacing04), fontSize = type.label.fontSize,
+                        target.toString(), Modifier.padding(horizontal = spacing06), fontSize = type.label.fontSize,
                         fontWeight = FontWeight.Bold, color = colors.ink,
                     )
                     EditorIconButton(

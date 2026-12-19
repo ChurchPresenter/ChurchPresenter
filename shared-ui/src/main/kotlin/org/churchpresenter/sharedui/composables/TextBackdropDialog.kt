@@ -70,6 +70,7 @@ import org.churchpresenter.theme.raisedHover
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 
@@ -78,7 +79,7 @@ private val OPACITY_FIELD_WIDTH = 104.dp
 private val MODE_BUTTON_HEIGHT = 44.dp
 
 /** Breathing room above the swatch and below the caption, inside the button's own border. */
-private val MODE_BUTTON_PADDING = spacing04
+private val MODE_BUTTON_PADDING = spacing06
 private val PRESET_HEIGHT = 32.dp
 
 /** Four across, which is the width the dialog was built for; the rest wrap under them. */
@@ -325,7 +326,7 @@ private fun emptyTrailingSlots(count: Int): Int =
 @Composable
 private fun FillFields(backdrop: TextBackdrop, onChange: (TextBackdrop) -> Unit) {
     FieldGroup(stringResource(TextBackdropMode.FILL.label)) {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing08)) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             HexColorField(
                 label = stringResource(Res.string.backdrop_fill_color),
                 color = backdrop.lineBackgroundColor,
@@ -339,7 +340,7 @@ private fun FillFields(backdrop: TextBackdrop, onChange: (TextBackdrop) -> Unit)
                 modifier = Modifier.width(OPACITY_FIELD_WIDTH),
             ) { onChange(backdrop.copy(lineBackgroundOpacity = it)) }
         }
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing08)) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             BackdropNumberField(
                 label = stringResource(Res.string.backdrop_height_offset),
                 value = backdrop.lineBackgroundHeight,
@@ -353,7 +354,7 @@ private fun FillFields(backdrop: TextBackdrop, onChange: (TextBackdrop) -> Unit)
                 modifier = Modifier.weight(1f),
             ) { onChange(backdrop.copy(lineBackgroundWidth = it)) }
         }
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing08)) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             BackdropNumberField(
                 label = stringResource(Res.string.backdrop_vertical_offset),
                 value = backdrop.lineBackgroundOffset,
@@ -384,7 +385,7 @@ internal const val BACKDROP_UNIFORM_WIDTH_TAG = "backdrop_uniform_width"
 @Composable
 private fun BorderFields(backdrop: TextBackdrop, onChange: (TextBackdrop) -> Unit) {
     FieldGroup(stringResource(TextBackdropMode.BORDER.label)) {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing08)) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             HexColorField(
                 label = stringResource(Res.string.backdrop_border_color),
                 color = backdrop.borderColor,
@@ -398,7 +399,7 @@ private fun BorderFields(backdrop: TextBackdrop, onChange: (TextBackdrop) -> Uni
                 modifier = Modifier.width(OPACITY_FIELD_WIDTH),
             ) { onChange(backdrop.copy(borderOpacity = it)) }
         }
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing08)) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             BackdropNumberField(
                 label = stringResource(Res.string.backdrop_border_width),
                 value = backdrop.borderWidth,
@@ -412,7 +413,7 @@ private fun BorderFields(backdrop: TextBackdrop, onChange: (TextBackdrop) -> Uni
                 modifier = Modifier.weight(1f),
             ) { onChange(backdrop.copy(borderPadding = it)) }
         }
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing08)) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             BackdropNumberField(
                 label = stringResource(Res.string.backdrop_border_radius),
                 value = backdrop.borderRadius,
@@ -432,7 +433,7 @@ private fun FieldGroup(title: String, fields: @Composable () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing08),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             Box(
                 modifier = Modifier

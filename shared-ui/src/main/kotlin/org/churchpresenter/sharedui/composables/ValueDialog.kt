@@ -3,7 +3,7 @@ package org.churchpresenter.sharedui.composables
 import org.churchpresenter.hosanna.composables.interaction.chipClick
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing16
@@ -144,7 +144,7 @@ fun ValueDialog(
                 onStep = { step(it * spec.step) },
             )
             Spacer(Modifier.height(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing06)) {
                 spec.presets.forEach { preset ->
                     ValuePresetChip(
                         label = "$preset ${spec.unit}",

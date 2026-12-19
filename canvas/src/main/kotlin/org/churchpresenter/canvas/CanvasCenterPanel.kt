@@ -87,6 +87,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
@@ -138,7 +139,7 @@ internal fun CanvasTabScope.CanvasCenterPanel(sceneViewModel: SceneViewModel, mo
 @Composable
 private fun CanvasTabScope.CanvasToolbar(currentScene: Scene) {
     // Top toolbar
-    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
         // Wraps rather than squeezes: on a narrow canvas the scene actions take a second line.
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
@@ -217,7 +218,7 @@ private fun CanvasTabScope.CanvasDrawingColors() {
 private fun CanvasTabScope.CanvasSceneActions(currentScene: Scene) {
     // Action buttons (right)
     Row(
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (onSavePreset != null) {

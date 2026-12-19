@@ -111,12 +111,13 @@ import org.churchpresenter.sharedui.composables.searchBarCard
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 
 internal const val SONG_LIST_REBUILD_CLICK_WINDOW_MS = 800
 internal const val SONG_LIST_REBUILD_CLICK_COUNT = 3
 internal const val SONG_LIST_SCROLL_SETTLE_MS = 100L
-internal val SONG_LIST_CELL_GAP = spacing04
+internal val SONG_LIST_CELL_GAP = spacing06
 internal val SONG_LIST_ACTION_CELL = 24.dp
 internal const val SONG_LIST_LANGUAGE_TAG_ALPHA = 0.6f
 
@@ -324,7 +325,7 @@ private fun SongListScope.SongSearchBar() {
         modifier = Modifier.fillMaxWidth()
             .searchBarCard(end = 0.dp)
             .heightIn(min = SongsTopBarMinHeight),
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
         verticalArrangement = Arrangement.spacedBy(spacing04, Alignment.CenterVertically),
         itemVerticalAlignment = Alignment.CenterVertically
     ) {
@@ -531,7 +532,7 @@ private fun SongListScope.SongFavoriteItem(song: SongItem) {
                 )
                 tabFocusRequester.requestFocus()
             }
-            .padding(horizontal = spacing04, vertical = spacing04),
+            .padding(horizontal = spacing06, vertical = spacing04),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(

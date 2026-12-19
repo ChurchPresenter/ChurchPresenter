@@ -54,6 +54,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -370,7 +371,7 @@ private fun ActivityTooltip(point: ActivityPoint, songsLabel: String, versesLabe
         shape = AppTheme.shapes.xs,
         tonalElevation = 4.dp
     ) {
-        Column(modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04)) {
+        Column(modifier = Modifier.padding(horizontal = spacing08, vertical = spacing06)) {
             Text(
                 point.label,
                 color = AppTheme.colors.inverseOnSurface,

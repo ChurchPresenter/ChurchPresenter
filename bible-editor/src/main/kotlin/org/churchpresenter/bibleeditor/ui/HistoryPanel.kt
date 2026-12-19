@@ -61,6 +61,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -120,7 +121,7 @@ private fun VerseFilter(state: BibleEditorState, verse: Int) {
         Modifier.padding(top = spacing10).height(26.dp).clip(AppTheme.shapes.s).background(colors.accentBg)
             .padding(start = spacing10, end = spacing04),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         Text(
             stringResource(Res.string.bible_editor_only_verse, "$book ${state.chapter}:$verse"),
@@ -141,9 +142,9 @@ private fun HistoryList(state: BibleEditorState, shown: List<EditEntry>, now: Lo
     ) {
         groups.forEach { (day, entries) ->
             item(key = "day-$day") { Caption(day, Modifier.padding(start = spacing04, end = spacing04, top = spacing12,
-                bottom = spacing08)) }
+                bottom = spacing06)) }
             items(entries, key = { it.id }) { entry ->
-                Box(Modifier.padding(bottom = spacing08)) { HistoryItem(state, entry, now) }
+                Box(Modifier.padding(bottom = spacing06)) { HistoryItem(state, entry, now) }
             }
         }
     }
@@ -168,7 +169,7 @@ private fun HistoryItem(state: BibleEditorState, entry: EditEntry, now: Long) {
             .padding(start = spacing12, end = spacing12, top = spacing12, bottom = spacing10),
         verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             Pill(label, bg, ink)
             // A damaged row's changes live at a negative verse number: its line in the file, negated.
             val damagedRow = entry.verse < 0
@@ -189,7 +190,7 @@ private fun HistoryItem(state: BibleEditorState, entry: EditEntry, now: Long) {
                 color = colors.faint, maxLines = 1)
         }
         DiffText(wordDiff(before, textOf(entry.after, entry.original)))
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             HistoryNote(state, entry, unsaved, now)
             Spacer(Modifier.weight(1f))
             EditorButton(

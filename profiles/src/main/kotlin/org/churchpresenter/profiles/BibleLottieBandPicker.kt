@@ -2,6 +2,7 @@ package org.churchpresenter.profiles
 
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -116,7 +117,7 @@ internal fun LottieBandSourceSection(
     // Bumped whenever the generator saves -- see `LottieRows`' own copy of this for why `path`
     // alone is not enough.
     var refreshToken by remember { mutableStateOf(0) }
-    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
         PanelCaption(stringResource(Res.string.lower_third_animation_file))
         LottieBandPickerRow(
             path = config.backgroundLottie,

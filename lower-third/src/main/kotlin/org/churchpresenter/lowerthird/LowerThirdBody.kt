@@ -78,6 +78,7 @@ import org.churchpresenter.sharedui.composables.rowSpan
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -132,7 +133,7 @@ private fun LowerThirdTabScope.LowerThirdFileList() {
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(start = spacing04, top = spacing04, end = spacing10, bottom = spacing08),
+                contentPadding = PaddingValues(start = spacing06, top = spacing06, end = spacing10, bottom = spacing08),
                 verticalArrangement = Arrangement.spacedBy(rowPad(spacing02))
             ) {
                 if (lottieFiles.isEmpty()) {
@@ -201,7 +202,7 @@ private fun LowerThirdTabScope.LowerThirdFileRow(file: File) {
             .background(rowColors.background)
             .hoverable(rowHover)
             .finalPassClickable { selectedFile = file; isPlaying = false }
-            .padding(start = spacing10, end = spacing04),
+            .padding(start = spacing10, end = spacing06),
         contentAlignment = Alignment.CenterStart
     ) {
         Row(
@@ -271,7 +272,7 @@ private fun LowerThirdTabScope.LowerThirdPreviewCard(previewOutput: PreviewOutpu
                 else if (upload.clip) stringResource(Res.string.atem_uploading_video, upload.name, upload.slot)
                 else stringResource(Res.string.atem_uploading_image, upload.name, upload.slot)
             Column(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing04),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing06),
                 verticalArrangement = Arrangement.spacedBy(spacing04),
             ) {
                 Text(
@@ -289,13 +290,13 @@ private fun LowerThirdTabScope.LowerThirdPreviewCard(previewOutput: PreviewOutpu
                 stringResource(Res.string.atem_upload_error, err),
                 style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.error,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing04),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing06),
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant)
         }
 
         // ── Lottie preview ────────────────────────────────────────
-        outputPicker(Modifier.padding(horizontal = spacing16, vertical = spacing04))
+        outputPicker(Modifier.padding(horizontal = spacing16, vertical = spacing06))
         Box(modifier = Modifier.fillMaxWidth().weight(1f).padding(spacing16), contentAlignment = Alignment.Center) {
             Box(
                 // The ratio alone, against the loose area around it: it takes the largest box of

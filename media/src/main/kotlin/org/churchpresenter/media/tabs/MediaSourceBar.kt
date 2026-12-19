@@ -86,6 +86,7 @@ import org.churchpresenter.sharedui.composables.topBarCard
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing16
 
@@ -115,7 +116,7 @@ private fun MediaTabScope.MediaSourceBar(viewModel: MediaViewModel) {
             .heightIn(min = 48.dp)
             .padding(horizontal = spacing16, vertical = spacing04),
         itemVerticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
         // The centre alignment matters: a bare spacedBy anchors the lines to the top of the
         // heightIn box, so the controls sat high in the bar instead of centred in it.
         verticalArrangement = Arrangement.spacedBy(spacing04, Alignment.CenterVertically)
@@ -231,7 +232,7 @@ private fun MediaTabScope.MediaUrlSource(viewModel: MediaViewModel, modifier: Mo
 /** "Now playing", Save preset, Add to Schedule and Go Live, which wrap together. */
 @Composable
 private fun MediaTabScope.MediaSourceActions(viewModel: MediaViewModel) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
         if (viewModel.isLoaded) {
             Text(
                 text = stringResource(Res.string.media_now_playing),

@@ -52,6 +52,7 @@ import org.churchpresenter.hosanna.composables.selection.Switch
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing16
 import org.churchpresenter.theme.spacing24
@@ -122,7 +123,7 @@ internal fun UpdateHero(info: UpdateInfo) {
         releaseFacts(info)?.let { facts ->
             Text(
                 facts,
-                modifier = Modifier.padding(top = spacing04),
+                modifier = Modifier.padding(top = spacing06),
                 style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.outline,
             )
@@ -142,7 +143,7 @@ internal fun UpToDateHero() {
         )
         Text(
             stringResource(Res.string.update_already_latest),
-            modifier = Modifier.padding(top = spacing04),
+            modifier = Modifier.padding(top = spacing06),
             style = AppTheme.typography.body,
             color = AppTheme.colors.onSurfaceVariant,
         )
@@ -252,7 +253,7 @@ internal fun BetaRow(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
         checked = checked,
         onCheckedChange = onCheckedChange,
         label = stringResource(Res.string.update_dialog_beta_title),
-        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing28, vertical = spacing04),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing28, vertical = spacing06),
         description = stringResource(Res.string.update_dialog_beta_hint),
         layout = SwitchLayout.Row,
     )

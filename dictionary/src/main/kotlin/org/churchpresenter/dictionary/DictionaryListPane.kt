@@ -65,6 +65,7 @@ import org.churchpresenter.sharedui.composables.SearchFieldFocus
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -266,7 +267,7 @@ private fun EntryList(viewModel: DictionaryViewModel, results: List<StrongsEntry
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = spacing04, top = spacing04, end = spacing10, bottom = spacing08),
+            contentPadding = PaddingValues(start = spacing06, top = spacing06, end = spacing10, bottom = spacing08),
             verticalArrangement = Arrangement.spacedBy(rowPad(spacing02)),
         ) {
             items(results, key = { it.number }) { entry ->
@@ -322,7 +323,7 @@ private fun DictionaryEntryRow(
                 style = AppTheme.typography.captionSmall,
                 fontWeight = FontWeight.Bold,
                 color = numberColor,
-                modifier = Modifier.padding(horizontal = spacing04, vertical = spacing02),
+                modifier = Modifier.padding(horizontal = spacing06, vertical = spacing02),
                 maxLines = 1,
             )
         }

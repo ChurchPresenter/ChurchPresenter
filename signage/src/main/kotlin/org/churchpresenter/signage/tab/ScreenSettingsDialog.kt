@@ -81,7 +81,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -273,7 +273,7 @@ private fun MountTile(
             )
             .border(1.5.dp, if (selected) scheme.primary else scheme.outlineVariant, shape)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(start = spacing04, end = spacing04, top = spacing12, bottom = spacing10),
+            .padding(start = spacing06, end = spacing06, top = spacing12, bottom = spacing10),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {

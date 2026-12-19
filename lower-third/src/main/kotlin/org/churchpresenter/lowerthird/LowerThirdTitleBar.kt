@@ -63,6 +63,7 @@ import org.churchpresenter.sharedui.utils.PreviewOutput
 import org.churchpresenter.sharedui.composables.topBarCard
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing16
 
 /** The one bar over the preview: the preset name, then ATEM, then Play, Add to Schedule and Go Live. */
@@ -97,7 +98,7 @@ internal fun LowerThirdTabScope.LowerThirdTitleBar(previewOutput: PreviewOutput)
             .heightIn(min = 48.dp)
             .padding(horizontal = spacing16, vertical = spacing04),
         itemVerticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
         verticalArrangement = Arrangement.spacedBy(spacing04, Alignment.CenterVertically)
     ) {
         Column(modifier = Modifier.weight(1f)) {

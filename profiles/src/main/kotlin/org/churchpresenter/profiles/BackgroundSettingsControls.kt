@@ -73,6 +73,7 @@ import org.churchpresenter.sharedui.composables.HintTooltip
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -238,7 +239,7 @@ private fun BackgroundSourceSection(
     }
     when (config.backgroundType) {
         Constants.BACKGROUND_COLOR -> BackgroundColorSection(config, onConfigChange)
-        Constants.BACKGROUND_IMAGE -> Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
+        Constants.BACKGROUND_IMAGE -> Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
             PanelCaption(stringResource(Res.string.background_image_file))
             ImagePickerRow(
                 imagePath = config.backgroundImage,
@@ -251,7 +252,7 @@ private fun BackgroundSourceSection(
                 modifier = Modifier.fillMaxWidth()
             )
         }
-        Constants.BACKGROUND_VIDEO -> Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
+        Constants.BACKGROUND_VIDEO -> Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
             PanelCaption(stringResource(Res.string.background_video_file))
             VideoPickerRow(
                 videoPath = config.backgroundVideo,
@@ -299,7 +300,7 @@ internal fun BackgroundColorPicker(
     opacity: Float? = null,
     onColorAndOpacityChange: (String, Float) -> Unit = { hex, _ -> onColorChange(hex) },
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
         PanelCaption(caption)
         if (opacity == null) {
             HexColorField(

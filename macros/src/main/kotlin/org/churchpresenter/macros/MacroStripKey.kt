@@ -34,6 +34,7 @@ import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 
 /**
  * One macro as a 48dp square key on the Macros strip: its color as a light, its icon (or its
@@ -123,7 +124,7 @@ private fun StripKeyFace(
             )
         }
         Box(
-            Modifier.align(Alignment.BottomCenter).padding(horizontal = spacing04, vertical = spacing04)
+            Modifier.align(Alignment.BottomCenter).padding(horizontal = spacing06, vertical = spacing04)
                 .fillMaxWidth().height(2.dp).clip(AppTheme.shapes.xs)
                 .background(AppTheme.colors.projector.copy(alpha = TRACK_ALPHA)),
         ) {

@@ -73,6 +73,7 @@ import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -140,7 +141,7 @@ internal fun MissingVersesDialog(state: BibleEditorState) {
                 ),
                 selected = state.missingTab.ordinal,
                 onSelect = { state.missingTab = MissingTab.entries[it] },
-                modifier = Modifier.padding(start = spacing20, end = spacing20, bottom = spacing04).fillMaxWidth(),
+                modifier = Modifier.padding(start = spacing20, end = spacing20, bottom = spacing06).fillMaxWidth(),
                 fontSize = AppTheme.typography.caption.fontSize,
             )
             Box(Modifier.weight(1f, fill = false)) {
@@ -188,13 +189,13 @@ private fun MissingList(state: BibleEditorState, shown: List<MissingVerse>) {
             item(
                 key = "book-$book",
             ) { Caption(name, Modifier.padding(start = spacing02, end = spacing02, top = spacing12,
-                bottom = spacing04)) }
+                bottom = spacing06)) }
             items(verses, key = { "${it.book}-${it.chapter}-${it.verse}" }) { verse ->
                 val fixed = state.isRestored(verse)
                 Row(
                     Modifier.padding(bottom = spacing04).fillMaxWidth().height(42.dp).clip(AppTheme.shapes.m)
                         .background(colors.raise).border(1.dp, colors.line, AppTheme.shapes.m)
-                        .padding(start = spacing12, end = spacing04),
+                        .padding(start = spacing12, end = spacing06),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(spacing10),
                 ) {

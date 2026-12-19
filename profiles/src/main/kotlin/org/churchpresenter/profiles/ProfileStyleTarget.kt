@@ -23,7 +23,7 @@ import org.churchpresenter.strings.generated.resources.profile_only_target
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 
 /** "Only KJV ×" beside a value this translation has of its own: clicking gives it back to All. */
@@ -38,7 +38,7 @@ internal fun TargetChip(paths: List<String>) {
             .clip(AppTheme.shapes.full)
             .background(AppTheme.colors.targetContainer)
             .chipClick { target.onClear(own) }
-            .padding(start = spacing08, end = spacing04)
+            .padding(start = spacing08, end = spacing06)
             .testTag(TARGET_CHIP_TAG),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing02),

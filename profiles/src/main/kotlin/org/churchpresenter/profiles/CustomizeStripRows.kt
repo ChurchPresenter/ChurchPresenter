@@ -21,7 +21,7 @@ import org.churchpresenter.strings.generated.resources.element_offset_y
 import org.churchpresenter.settings.ElementOffset
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 
 /**
@@ -102,7 +102,7 @@ internal fun StripRow(label: String, content: @Composable () -> Unit) {
         FlowRow(
             modifier = Modifier.weight(1f),
             horizontalArrangement = Arrangement.spacedBy(spacing08),
-            verticalArrangement = Arrangement.spacedBy(spacing04),
+            verticalArrangement = Arrangement.spacedBy(spacing06),
             // A line's height is set by its tallest item -- the boxed number field -- and FlowRow
             // tops its items out by default, so the fade checkboxes beside one sat against the top
             // of the line rather than on its centre line.

@@ -75,6 +75,7 @@ import org.churchpresenter.sharedui.composables.ScanningRow
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -89,7 +90,7 @@ private const val ROW_BUTTONS_WITH_ARROWS = 3
 private val PICKER_MIN_WIDTH = 120.dp
 
 /** The gap between a slot's picker and the buttons beside it. */
-private val ROW_GAP = spacing04
+private val ROW_GAP = spacing06
 
 /**
  * The Bible tab of the settings dialog.

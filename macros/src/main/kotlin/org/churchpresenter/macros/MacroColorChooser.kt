@@ -35,7 +35,7 @@ import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 
 /** Which of the macro's two colors the custom color picker is open for. */
 private enum class ColorTarget { ICON, BACKGROUND }
@@ -54,8 +54,8 @@ internal fun ColorChooser(
 ) {
     var custom by remember { mutableStateOf<ColorTarget?>(null) }
     val colorHex = macro.colorHex(index)
-    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(spacing04), verticalAlignment = Alignment.CenterVertically) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing06), verticalAlignment = Alignment.CenterVertically) {
             // The slot over the background's Default, so each color sits over the same background.
             Spacer(Modifier.size(SWATCH))
             MACRO_SWATCHES.forEach { hex ->
@@ -70,7 +70,7 @@ internal fun ColorChooser(
                 label = stringResource(Res.string.macro_builder_custom_color),
             ) { custom = ColorTarget.ICON }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(spacing04), verticalAlignment = Alignment.CenterVertically) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing06), verticalAlignment = Alignment.CenterVertically) {
             Swatch(
                 elevationPalette().key.bottom,
                 selected = macro.background.isBlank(),

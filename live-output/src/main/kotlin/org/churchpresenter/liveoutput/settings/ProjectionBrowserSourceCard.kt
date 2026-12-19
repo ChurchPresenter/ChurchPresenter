@@ -65,7 +65,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -110,7 +110,7 @@ SettingsSection(title = stringResource(Res.string.browser_source_outputs)) {
                 .fillMaxWidth()
                 .background(AppTheme.colors.surfaceVariant.copy(alpha = 0.5f), AppTheme.shapes.tag)
                 .padding(spacing10),
-            verticalArrangement = Arrangement.spacedBy(spacing04)
+            verticalArrangement = Arrangement.spacedBy(spacing06)
         ) {
             var showRemoveConfirm by remember { mutableStateOf(false) }
             val defaultLabel = stringResource(Res.string.browser_source_output_label, i + 1)
@@ -294,7 +294,7 @@ private fun BrowserSourceOptions(
     val langDropdownWidth = OPTION_CELL_WIDTH
     val contentLabelHeight = OPTION_LABEL_HEIGHT
     Row(verticalAlignment = Alignment.Top) {
-        Row(modifier = Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+        Row(modifier = Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             Column(
                 modifier = Modifier.width(OUTPUT_PROFILE_PICKER_WIDTH),
                 horizontalAlignment = Alignment.CenterHorizontally

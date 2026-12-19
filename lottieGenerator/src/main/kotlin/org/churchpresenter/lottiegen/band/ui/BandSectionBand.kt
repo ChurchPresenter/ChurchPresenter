@@ -16,7 +16,7 @@ import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
 import java.io.File
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 
@@ -31,8 +31,8 @@ private const val MAX_PADDING_PX = 120f
 internal fun BandSection(viewModel: BibleLottieGenViewModel, pickImage: (suspend () -> File?)?) {
     val cfg = viewModel.config
     TemplatePicker(viewModel) { style -> viewModel.updateConfig { it.copy(bandStyle = style) } }
-    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
-        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
+        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             Caption(Strings.bandColors, Modifier.weight(1f))
             Text(
                 cfg.roles().joinToString(" · ") { roleLabel(it) },

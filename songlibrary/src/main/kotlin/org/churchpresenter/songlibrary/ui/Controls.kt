@@ -39,6 +39,7 @@ import androidx.compose.ui.window.PopupProperties
 import org.churchpresenter.songlibrary.menuMaxHeight
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 
 /**
  * A box that works out how tall a menu opened under it may be, and hands that to [content].
@@ -104,7 +105,7 @@ fun LibraryPopup(width: Dp, maxHeight: Dp, onDismiss: () -> Unit, content: @Comp
 fun MenuDivider() {
     Box(
         Modifier.fillMaxWidth()
-            .padding(horizontal = spacing04, vertical = spacing04)
+            .padding(horizontal = spacing06, vertical = spacing04)
             .height(1.dp)
             .background(AppTheme.colors.outlineVariant)
     )

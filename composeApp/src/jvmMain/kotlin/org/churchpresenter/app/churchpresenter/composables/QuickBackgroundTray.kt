@@ -53,6 +53,7 @@ import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 
 internal const val QUICK_BACKGROUND_TRAY_TAG = "quick_background_tray"
@@ -122,7 +123,7 @@ private fun TrayHeader(
     Row(
         modifier = Modifier.fillMaxWidth().height(22.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         // Weighted, so the swatches and the reset button are measured at their full size first and
         // it is the *title* that gives way in a narrow sidebar — losing the last letters of a word
@@ -196,11 +197,11 @@ private fun TrayGrid(
     activeId: String?,
     onPick: (QuickBackground?) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
         slots.chunked(TRAY_COLUMNS).forEachIndexed { rowIndex, row ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(spacing04),
+                horizontalArrangement = Arrangement.spacedBy(spacing06),
             ) {
                 row.forEachIndexed { columnIndex, entry ->
                     QuickBackgroundTile(

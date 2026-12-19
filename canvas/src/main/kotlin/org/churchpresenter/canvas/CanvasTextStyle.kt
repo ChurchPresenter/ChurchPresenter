@@ -1,7 +1,7 @@
 package org.churchpresenter.canvas
 
 import androidx.compose.foundation.layout.Arrangement
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -47,7 +47,7 @@ internal fun CanvasTextStyleButtons(style: CanvasTextStyle, onChange: (CanvasTex
         TextStyleToggle.Strikethrough to stringResource(Res.string.tooltip_strikethrough),
     )
     var showOutline by remember { mutableStateOf(false) }
-    Row(horizontalArrangement = Arrangement.spacedBy(spacing04), verticalAlignment = Alignment.CenterVertically) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing06), verticalAlignment = Alignment.CenterVertically) {
         TextStyleToggles(
             states = mapOf(
                 TextStyleToggle.Bold to ToggleableState(style.bold),

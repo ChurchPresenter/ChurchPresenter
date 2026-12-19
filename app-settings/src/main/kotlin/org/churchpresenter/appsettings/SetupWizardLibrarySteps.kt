@@ -48,6 +48,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 
@@ -114,7 +115,7 @@ private fun ScreenAssignmentHint() {
                 style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.primary,
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing06)) {
                 MockColumn(
                     stringResource(Res.string.projection_target_display),
                     stringResource(Res.string.projection_auto_display),
@@ -146,7 +147,7 @@ private fun MockColumn(label: String, value: String) {
                 .fillMaxWidth()
                 .clip(AppTheme.shapes.swatch)
                 .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.swatch)
-                .padding(horizontal = spacing08, vertical = spacing04),
+                .padding(horizontal = spacing06, vertical = spacing04),
         ) {
             Text(
                 text = value,

@@ -70,7 +70,7 @@ import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing16
@@ -168,7 +168,7 @@ internal fun ReportRangeHeader(
     ) {
         // Preset buttons
         Row(
-            horizontalArrangement = Arrangement.spacedBy(spacing04),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
             verticalAlignment = Alignment.CenterVertically
         ) {
             ROLLING_MONTHS.forEachIndexed { index, months ->
@@ -314,7 +314,7 @@ private fun DatePicker(
         stringResource(Res.string.ccli_month_dec)
     )
 
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
         DropdownPicker(
             buttonLabel = year.toString(),
             selected = year.toString(),

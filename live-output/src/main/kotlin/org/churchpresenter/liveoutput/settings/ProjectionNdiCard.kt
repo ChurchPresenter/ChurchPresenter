@@ -96,7 +96,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -224,7 +224,7 @@ private fun NdiRuntimeRow(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = spacing10),
-        verticalArrangement = Arrangement.spacedBy(spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         NdiRuntimeMessage(status)
 
@@ -355,7 +355,7 @@ private fun NdiOutputRow(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = spacing10),
-        verticalArrangement = Arrangement.spacedBy(spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -456,7 +456,7 @@ private fun NdiOutputRow(
         // Dimmed rather than disabled while the output is off, as the Browser Source card does: it
         // is obvious at a glance which outputs are inactive, and the controls still work.
         Column(modifier = Modifier.alpha(if (output.ndiEnabled) 1f else DISABLED_ALPHA)) {
-            Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+            Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
                 NdiModePicker(
                     output = output,
                     defaultLabel = outputLabel,

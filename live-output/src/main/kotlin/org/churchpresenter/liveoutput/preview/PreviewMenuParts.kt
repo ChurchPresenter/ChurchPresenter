@@ -40,6 +40,7 @@ import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.DefaultAppShapes
@@ -65,7 +66,7 @@ internal fun SectionLabel(text: String, modifier: Modifier = Modifier) {
         letterSpacing = 0.11.em,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
-        modifier = modifier.padding(start = spacing08, end = spacing08, top = spacing04, bottom = spacing04),
+        modifier = modifier.padding(start = spacing08, end = spacing08, top = spacing06, bottom = spacing04),
     )
 }
 

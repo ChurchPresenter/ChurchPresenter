@@ -50,6 +50,7 @@ import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 
 /*
@@ -89,7 +90,7 @@ internal fun CueStatusChip(status: CueStatus, cue: ScheduleItem.CueItem, startTi
         modifier = Modifier
             .clip(CalendarMetrics.smallRadius)
             .background(color.copy(alpha = CHIP_TINT))
-            .padding(horizontal = spacing04, vertical = spacing02),
+            .padding(horizontal = spacing06, vertical = spacing02),
     )
 }
 
@@ -179,7 +180,7 @@ internal fun CueRow(
                 },
                 shape = CalendarMetrics.rowRadius,
             )
-            .padding(end = spacing08, top = spacing04, bottom = spacing04),
+            .padding(end = spacing08, top = spacing06, bottom = spacing06),
     ) {
         Box(
             Modifier

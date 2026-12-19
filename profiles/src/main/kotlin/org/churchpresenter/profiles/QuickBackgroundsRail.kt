@@ -63,6 +63,7 @@ import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -112,7 +113,7 @@ internal fun QuickBackgroundsRail(
                 modifier = Modifier
                     .clip(AppTheme.shapes.swatch)
                     .background(AppTheme.colors.surfaceContainerHigh)
-                    .padding(horizontal = spacing04, vertical = spacing01)
+                    .padding(horizontal = spacing06, vertical = spacing01)
             )
         }
         Text(

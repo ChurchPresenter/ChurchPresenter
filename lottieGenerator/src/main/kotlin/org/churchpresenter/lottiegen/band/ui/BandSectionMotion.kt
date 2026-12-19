@@ -25,6 +25,7 @@ import org.churchpresenter.lottiegen.band.TextAnimation
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 
 private const val MIN_SECONDS = 0.1f
@@ -113,7 +114,7 @@ internal fun MotionSection(viewModel: BibleLottieGenViewModel) {
         )
     }
     Hairline()
-    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
+    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
         Caption(Strings.bandTiming, Modifier.weight(1f))
         Text(
             "%.1f".format(viewModel.timeline.totalSeconds) + Strings.bandUnitSeconds,

@@ -53,6 +53,7 @@ import org.json.JSONObject
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 
@@ -141,10 +142,10 @@ private fun DetectedVersionPopover(versions: List<VersionGuess>, onClose: () -> 
         Column(modifier = Modifier.width(VERSION_POPOVER_WIDTH)) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(
-                    start = spacing10, end = spacing04, top = spacing04, bottom = spacing04,
+                    start = spacing10, end = spacing06, top = spacing04, bottom = spacing04,
                 ),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(spacing08),
+                horizontalArrangement = Arrangement.spacedBy(spacing06),
             ) {
                 Icon(
                     painter = painterResource(IconRes.drawable.ic_storage_bible),
@@ -196,7 +197,7 @@ private fun DetectedVersionRow(rank: Int, version: VersionGuess) {
                 if (first) AppTheme.colors.primary.copy(alpha = FIRST_ROW_TINT) else Color.Transparent,
                 AppTheme.shapes.chip,
             )
-            .padding(horizontal = spacing04, vertical = spacing04),
+            .padding(horizontal = spacing06, vertical = spacing04),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {

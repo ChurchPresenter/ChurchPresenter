@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.sp
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.TypeSizes
@@ -140,7 +140,7 @@ internal fun EditorButton(
             }
             .padding(contentPadding),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         leading?.invoke(this)
         Text(
@@ -196,7 +196,7 @@ internal fun Pill(text: String, background: Color, ink: Color, modifier: Modifie
             .height(19.dp)
             .clip(AppTheme.shapes.xs)
             .background(background)
-            .padding(horizontal = spacing08),
+            .padding(horizontal = spacing06),
         contentAlignment = Alignment.Center,
     ) {
         Text(text.uppercase(), color = ink, fontSize = AppTheme.typography.overline.fontSize,

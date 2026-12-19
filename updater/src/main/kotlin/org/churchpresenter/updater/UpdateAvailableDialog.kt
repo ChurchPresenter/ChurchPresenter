@@ -46,7 +46,7 @@ import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing28
 
@@ -231,7 +231,7 @@ internal fun UpdateAvailableContent(
             BetaRow(participateInPrereleases, onParticipateInPrereleasesChange)
             if (isManualCheck) {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = spacing28, vertical = spacing04),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = spacing28, vertical = spacing06),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(

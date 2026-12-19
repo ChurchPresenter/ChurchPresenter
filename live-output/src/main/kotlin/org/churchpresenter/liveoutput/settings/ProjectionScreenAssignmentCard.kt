@@ -35,7 +35,7 @@ import org.churchpresenter.core.models.scene.Scene
 import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 
 /**
@@ -265,4 +265,4 @@ private fun SimulatedResolutionCell(
     }
 }
 
-private val SCREEN_ROW_PADDING = spacing04
+private val SCREEN_ROW_PADDING = spacing06

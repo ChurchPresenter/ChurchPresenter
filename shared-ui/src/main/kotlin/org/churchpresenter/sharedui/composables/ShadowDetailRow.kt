@@ -1,7 +1,7 @@
 package org.churchpresenter.sharedui.composables
 
 import androidx.compose.foundation.layout.Arrangement
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -38,8 +38,8 @@ fun ShadowDetailRow(
 ) {
     FlowRow(
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
-        verticalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
         itemVerticalAlignment = Alignment.CenterVertically
     ) {
         ColorPickerField(

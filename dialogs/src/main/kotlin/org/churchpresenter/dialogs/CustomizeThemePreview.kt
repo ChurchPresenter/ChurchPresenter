@@ -42,11 +42,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Alignment
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 
-private val PREVIEW_GAP = spacing04
+private val PREVIEW_GAP = spacing06
 
 /**
  * A small slice of the app drawn in the draft theme: a page, a card with a selected and a plain row,
@@ -104,7 +104,7 @@ internal fun ThemePreviewCard() {
                 onSelectedChange = {},
             )
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(spacing04),
+                horizontalArrangement = Arrangement.spacedBy(spacing06),
                 verticalArrangement = Arrangement.spacedBy(PREVIEW_GAP),
             ) {
                 val status = AppTheme.colors

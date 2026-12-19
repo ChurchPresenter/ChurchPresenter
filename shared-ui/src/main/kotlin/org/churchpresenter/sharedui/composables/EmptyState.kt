@@ -50,6 +50,7 @@ import java.awt.datatransfer.Transferable
 import java.io.File
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing16
@@ -216,7 +217,7 @@ fun EmptyStateSecondaryButton(label: String, icon: DrawableResource, onClick: ()
 @Composable
 fun FormatChips(formats: List<String>) {
     val colors = AppTheme.colors
-    Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing06)) {
         formats.forEach { format ->
             Box(
                 modifier = Modifier.height(CHIP_HEIGHT)

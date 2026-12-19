@@ -90,6 +90,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -373,7 +374,7 @@ private fun ProfileListRow(
                 .testTag(profileRowTag(profile.id))
                 .padding(start = spacing04, end = spacing08, top = spacing08, bottom = spacing08),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing04),
+            horizontalArrangement = Arrangement.spacedBy(spacing06),
         ) {
             val linked = profile.parentId != null
             if (linked) Spacer(Modifier.width(LINKED_INDENT))

@@ -43,7 +43,7 @@ import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing10
 
 /**
@@ -66,7 +66,7 @@ internal fun SmallKey(
     val pressed by interaction.collectIsPressedAsState()
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04, Alignment.CenterHorizontally),
+        horizontalArrangement = Arrangement.spacedBy(spacing06, Alignment.CenterHorizontally),
         modifier = modifier
             .height(height)
             .raised(AppTheme.shapes.tile, key, palette, pressed = pressed, hovered = hovered, lift = 1.dp)

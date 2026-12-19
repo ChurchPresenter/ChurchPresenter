@@ -65,6 +65,7 @@ import org.churchpresenter.sharedui.composables.mode
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing24
 
@@ -314,7 +315,7 @@ internal fun BoxScope.PreviewBadges(
         Box(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = spacing04)
+                .padding(bottom = spacing06)
                 .background(AppTheme.colors.projector.copy(alpha = 0.6f), AppTheme.shapes.tag)
                 .padding(horizontal = spacing08, vertical = spacing04)
         ) {

@@ -61,6 +61,7 @@ import androidx.compose.foundation.ScrollState
 import org.churchpresenter.sharedui.composables.DragHandle
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 
 /**
@@ -110,7 +111,7 @@ internal fun SongListScope.SongTableHeader(
         modifier = Modifier
             .width(contentMinWidthDp)
             .fillMaxHeight()
-            .padding(start = spacing04, end = spacing08),
+            .padding(start = spacing06, end = spacing08),
         verticalAlignment = Alignment.CenterVertically
     ) {
         visibleCols.forEach { colId ->

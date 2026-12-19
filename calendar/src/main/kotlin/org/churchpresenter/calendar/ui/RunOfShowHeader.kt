@@ -70,7 +70,7 @@ import androidx.compose.ui.semantics.semantics
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
-import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing12
 
 /**
@@ -94,7 +94,7 @@ internal fun RunOfShowHeader(
     val scheme = AppTheme.colors
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
         modifier = Modifier
             .fillMaxWidth()
             .height(CalendarMetrics.sectionHeaderHeight)
@@ -249,7 +249,7 @@ private fun AttentionChip(count: Int) {
                 .height(HEADER_ACTION_HEIGHT)
                 .clip(AppTheme.shapes.row)
                 .background(danger.bottom)
-                .padding(horizontal = spacing08),
+                .padding(horizontal = spacing06),
         ) {
             Icon(Icons.Filled.Warning, contentDescription = null, tint = danger.ink, modifier = Modifier.size(10.dp))
             Text(

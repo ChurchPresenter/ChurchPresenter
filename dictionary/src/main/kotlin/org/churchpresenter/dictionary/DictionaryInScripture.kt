@@ -53,6 +53,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -205,7 +206,7 @@ private fun InterlinearVerseRow(
                 shape = AppTheme.shapes.control,
             )
             .padding(spacing12),
-        verticalArrangement = Arrangement.spacedBy(spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
     ) {
         if (onVerseClick != null) {
             Tooltip(text = goToVerseStr) {
@@ -283,7 +284,7 @@ private fun InterlinearWordChip(
                         modifier = Modifier.padding(horizontal = spacing10, vertical = spacing08).widthIn(max = 280.dp),
                         verticalArrangement = Arrangement.spacedBy(spacing02),
                     ) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(spacing06)) {
                             Text(
                                 text = entry.number,
                                 style = AppTheme.typography.captionSmall,

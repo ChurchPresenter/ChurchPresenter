@@ -53,6 +53,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 
 // The line above each preview: the output's name and mode, the fold caret and the profile picker.
@@ -169,7 +170,7 @@ internal fun BoxScope.PreviewProfileLabel(
             .height(LABEL_HEIGHT)
             .clip(shape)
             .background(AppTheme.colors.projector.copy(alpha = 0.28f))
-            .padding(horizontal = spacing08),
+            .padding(horizontal = spacing06),
     ) {
         Text(
             text = name,

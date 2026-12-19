@@ -57,19 +57,20 @@ import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 
 private val GROUP_GAP = spacing16
-private val CAPTION_GAP = spacing04
+private val CAPTION_GAP = spacing06
 private val ROW_MIN_HEIGHT = 46.dp
 private val ROW_PADDING_H = spacing12
-private val ROW_PADDING_V = spacing04
+private val ROW_PADDING_V = spacing06
 private val LABEL_MIN_WIDTH = 150.dp
 private val LABEL_CONTROL_GAP = spacing12
-private val WRAP_GAP = spacing04
+private val WRAP_GAP = spacing06
 
 /**
  * One titled card of settings: an uppercase caption with an optional action at its end (a reset
@@ -456,7 +457,7 @@ internal fun SettingsWideRow(
             .background(profilesPalette().card)
             .heightIn(min = ROW_MIN_HEIGHT)
             .padding(horizontal = ROW_PADDING_H, vertical = ROW_PADDING_V + spacing02),
-        verticalArrangement = Arrangement.spacedBy(spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
         content = content,
     )
 }

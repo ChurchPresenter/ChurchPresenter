@@ -39,7 +39,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing24
 
 private val DIALOG_SIZE = DpSize(440.dp, 190.dp)
@@ -81,7 +81,7 @@ internal fun AlreadyRunningContent(onDismiss: () -> Unit) {
                     modifier = Modifier.size(44.dp),
                 )
                 Spacer(Modifier.width(16.dp))
-                Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
                     Text(
                         text = stringResource(Res.string.already_running_title),
                         style = AppTheme.typography.title,

@@ -94,6 +94,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -314,8 +315,8 @@ private fun IntroAsk(animate: Boolean) {
     val colors = AppTheme.colors
     IntroText(Res.string.helper_intro_title_2, Res.string.helper_intro_body_2)
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(spacing08),
-        verticalArrangement = Arrangement.spacedBy(spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
         modifier = Modifier.padding(top = spacing12),
     ) {
         QUESTIONS.forEach { question ->
@@ -390,7 +391,7 @@ private fun IntroFooter(step: Int, onStep: (Int) -> Unit, onNext: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
-        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(spacing06)) {
             repeat(STEPS) { i ->
                 val width by animateDpAsState(if (i == step) 20.dp else 7.dp, label = "dot")
                 Box(

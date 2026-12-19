@@ -68,7 +68,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -408,7 +408,7 @@ private fun NoScreens() {
             stringResource(Res.string.signage_no_screens),
             style = AppTheme.typography.title,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(top = spacing04),
+            modifier = Modifier.padding(top = spacing06),
         )
         Text(
             stringResource(Res.string.signage_no_screens_hint),

@@ -41,7 +41,7 @@ import java.util.Locale
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 
 /**
  * The main computer's list of the computers that joined its calendar, with adding one and joining
@@ -65,7 +65,7 @@ internal fun ComputersSection(actions: ComputerActions, clock: LocalTimeText, ca
             if (computers.isEmpty()) {
                 EmptyNote(stringResource(Res.string.calendar_computers_none))
             } else {
-                Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
                     computers.forEach { computer -> ComputerRow(computer, clock, actions.onRemove, actions.onMakeMain) }
                 }
             }

@@ -22,6 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -80,7 +81,7 @@ fun SettingsCard(
             if (headerTrailing != null) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(spacing08),
+                    horizontalArrangement = Arrangement.spacedBy(spacing06),
                     content = headerTrailing,
                 )
             }

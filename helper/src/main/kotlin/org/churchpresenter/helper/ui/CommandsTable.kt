@@ -33,6 +33,7 @@ import org.churchpresenter.strings.generated.resources.helper_commands_you_type
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -97,7 +98,7 @@ private fun CommandRow(command: HelperCommand, ask: Ask) {
             .background(if (hovered) lifted(ROW_HOVER_LIFT) else Color.Transparent)
             .hoverable(interaction)
             .rowClick(interactionSource = interaction, wash = false) { ask(example, command.request) }
-            .padding(horizontal = spacing12, vertical = spacing04),
+            .padding(horizontal = spacing12, vertical = spacing06),
         verticalAlignment = Alignment.Top,
         horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {

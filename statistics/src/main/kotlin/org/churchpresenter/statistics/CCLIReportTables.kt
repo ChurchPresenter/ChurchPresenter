@@ -72,6 +72,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
@@ -167,7 +168,7 @@ private fun SongTable(songs: List<SongSummary>, onClear: (SongSummary) -> Unit, 
         Row(
             modifier = Modifier.fillMaxWidth()
                 .background(AppTheme.colors.surfaceVariant)
-                .padding(horizontal = spacing12, vertical = spacing04),
+                .padding(horizontal = spacing12, vertical = spacing06),
             horizontalArrangement = Arrangement.spacedBy(spacing04)
         ) {
             TableHeader(stringResource(Res.string.ccli_col_rank), 28.dp.value)
@@ -237,7 +238,7 @@ private fun VerseTable(verses: List<VerseSummary>, onClear: (VerseSummary) -> Un
         Row(
             modifier = Modifier.fillMaxWidth()
                 .background(AppTheme.colors.surfaceVariant)
-                .padding(horizontal = spacing12, vertical = spacing04),
+                .padding(horizontal = spacing12, vertical = spacing06),
             horizontalArrangement = Arrangement.spacedBy(spacing04)
         ) {
             TableHeader(stringResource(Res.string.ccli_col_rank), 28.dp.value)
@@ -356,7 +357,7 @@ private fun RowScope.UsageBadgeCell(
                 .widthIn(min = 24.dp)
                 .clip(AppTheme.shapes.swatch)
                 .background(bg)
-                .padding(horizontal = spacing04, vertical = spacing02),
+                .padding(horizontal = spacing06, vertical = spacing02),
             contentAlignment = Alignment.Center
         ) {
             Text(

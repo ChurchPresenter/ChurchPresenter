@@ -48,7 +48,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing10
 
 @Composable
@@ -97,7 +97,7 @@ internal fun Header(installedCount: Int) {
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(horizontal = spacing10, vertical = spacing04)
+                modifier = Modifier.padding(horizontal = spacing10, vertical = spacing06)
             ) {
                 Box(
                     modifier = Modifier

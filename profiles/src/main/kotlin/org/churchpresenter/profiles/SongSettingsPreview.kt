@@ -35,7 +35,7 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.SongSettings
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 
 /** The song number the sample slide carries, chosen to be three digits like a real songbook. */
 private const val SAMPLE_SONG_NUMBER = 427
@@ -159,7 +159,7 @@ internal fun SongPreviewPanel(
                     else -> Res.string.bible_preview_full_screen
                 },
             ),
-            modifier = Modifier.align(Alignment.TopStart).padding(spacing04),
+            modifier = Modifier.align(Alignment.TopStart).padding(spacing06),
         )
     }
 }

@@ -62,6 +62,7 @@ import org.churchpresenter.core.models.stt.HighlightedWord
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing01
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 
 private const val IN_PROGRESS_ALPHA = 0.6f
@@ -85,7 +86,7 @@ internal fun ConnectionBar(
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04)
+        horizontalArrangement = Arrangement.spacedBy(spacing06)
     ) {
         TextField(
             value = urlInput,

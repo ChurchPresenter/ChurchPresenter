@@ -53,6 +53,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 
@@ -87,7 +88,7 @@ internal fun FontSearchRow(
 internal fun FontGroupHeader(header: FontRow.Header) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(
-            start = spacing04, end = spacing04, top = spacing04, bottom = spacing04,
+            start = spacing06, end = spacing06, top = spacing04, bottom = spacing04,
         ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -140,7 +141,7 @@ internal fun FontFamilyRow(
                 wash = false,
                 onClick = onPick,
             )
-            .padding(horizontal = spacing08),
+            .padding(horizontal = spacing06),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(12.dp), contentAlignment = Alignment.Center) {
@@ -279,7 +280,7 @@ private fun FontScriptWarning(name: String, script: PreviewScript) {
             .fillMaxWidth()
             .background(semantic.warningContainer, AppTheme.shapes.chip)
             .border(1.dp, semantic.warning.copy(alpha = 0.4f), AppTheme.shapes.chip)
-            .padding(horizontal = spacing08, vertical = spacing08),
+            .padding(horizontal = spacing08, vertical = spacing06),
         verticalAlignment = Alignment.Top,
     ) {
         Icon(

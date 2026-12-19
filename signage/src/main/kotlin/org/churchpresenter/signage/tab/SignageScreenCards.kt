@@ -98,6 +98,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -142,7 +143,7 @@ internal fun PendingScreenCard(player: PendingScreen, onApprove: () -> Unit, onD
             )
         }
         PairingCode(player.code)
-        Column(verticalArrangement = Arrangement.spacedBy(spacing04), modifier = Modifier.width(IntrinsicSize.Max)) {
+        Column(verticalArrangement = Arrangement.spacedBy(spacing06), modifier = Modifier.width(IntrinsicSize.Max)) {
             StandardButton(
                 text = stringResource(Res.string.signage_approve),
                 onClick = onApprove,
@@ -289,7 +290,7 @@ private fun RowScope.ScreenDetails(
     onAsk: (CardQuestion) -> Unit,
 ) {
     val screen = row.screen
-    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing04)) {
+    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing06)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Row(
                 modifier = Modifier.weight(1f),
@@ -333,7 +334,7 @@ private fun RowScope.ScreenDetails(
         // Side by side where the card is wide enough; the button moves under the picker where it is not.
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(spacing10),
-            verticalArrangement = Arrangement.spacedBy(spacing04),
+            verticalArrangement = Arrangement.spacedBy(spacing06),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             PlaylistPicker(row, onPlay = { actions.onPlay(screen.id, it) })
@@ -434,7 +435,7 @@ private fun PlaylistPicker(row: ScreenRowState, onPlay: (String) -> Unit) {
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(spacing08),
+                horizontalArrangement = Arrangement.spacedBy(spacing06),
             ) {
                 Text(
                     plays.uppercase(),

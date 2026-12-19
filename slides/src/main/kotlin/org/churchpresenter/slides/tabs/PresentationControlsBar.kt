@@ -74,6 +74,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing16
 
@@ -151,7 +152,7 @@ internal fun PresentationTabScope.PresentationControlsBar(viewModel: Presentatio
             color = hintColor,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.fillMaxWidth().padding(start = spacing16, end = spacing16, bottom = spacing04)
+            modifier = Modifier.fillMaxWidth().padding(start = spacing16, end = spacing16, bottom = spacing06)
         )
     }
 }

@@ -72,6 +72,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing16
 
@@ -100,7 +101,7 @@ private fun PicturesTabScope.PicturesFolderBar(viewModel: PicturesViewModel) {
             .height(48.dp)
             .padding(horizontal = spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04)
+        horizontalArrangement = Arrangement.spacedBy(spacing06)
     ) {
         StandardButton(
             text = stringResource(Res.string.select_folder),
@@ -234,8 +235,8 @@ private fun PicturesTabScope.PicturesHintRow(withAudio: Boolean) {
     FlowRow(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = spacing16, vertical = spacing04),
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
+            .padding(horizontal = spacing16, vertical = spacing06),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
         verticalArrangement = Arrangement.spacedBy(spacing02)
     ) {
         // Drawn from the live bindings, so a rebind is reflected here rather than the hint

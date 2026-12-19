@@ -70,6 +70,7 @@ import org.churchpresenter.songchords.SecondVoice
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -289,7 +290,7 @@ fun SongChordPreview(
                     .fillMaxWidth()
                     .guideTarget(GuideTargets.SONG_CHORD_PALETTE)
                     .padding(horizontal = spacing16, vertical = spacing10),
-                verticalArrangement = Arrangement.spacedBy(spacing08),
+                verticalArrangement = Arrangement.spacedBy(spacing06),
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -384,7 +385,7 @@ private fun Stepper(label: String, value: String?, down: StepAction, up: StepAct
     val accent = AppTheme.colors.primary
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
         modifier = Modifier
             .background(accent.copy(alpha = 0.10f), AppTheme.shapes.control)
             .border(1.dp, accent.copy(alpha = 0.35f), AppTheme.shapes.control)

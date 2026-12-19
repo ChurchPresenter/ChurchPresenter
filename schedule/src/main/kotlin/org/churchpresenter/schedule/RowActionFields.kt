@@ -1,7 +1,7 @@
 package org.churchpresenter.schedule
 
 import androidx.compose.foundation.layout.Arrangement
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -52,7 +52,7 @@ fun RowActionFields(
 ) {
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(spacing08),
-        verticalArrangement = Arrangement.spacedBy(spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing06),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         when (action) {

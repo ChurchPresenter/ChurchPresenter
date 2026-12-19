@@ -38,7 +38,7 @@ import org.churchpresenter.theme.sunken
 import kotlin.math.roundToInt
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 
 private const val CHECKERBOARD_COLOR = 0xFFCCCCCC
@@ -101,7 +101,7 @@ fun ColorPickerField(
         }
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing04)
+            horizontalArrangement = Arrangement.spacedBy(spacing06)
         ) {
             // A checkerboard under the color, so a translucent one shows its opacity rather than
             // reading as the solid color it is not.

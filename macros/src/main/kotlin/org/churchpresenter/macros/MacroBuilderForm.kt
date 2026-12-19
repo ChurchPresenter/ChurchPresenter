@@ -56,7 +56,7 @@ import org.jetbrains.compose.resources.stringResource
 import java.net.URLEncoder
 import kotlin.math.roundToInt
 import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -150,7 +150,7 @@ private fun PreviewKey(macro: Macro, index: Int, context: MacroBuilderContext) {
 @Composable
 private fun RunFromRow(macro: Macro, serverUrl: String) {
     var from by remember { mutableStateOf(RunFrom.BUTTON) }
-    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing06)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing12)) {
             MacroFieldLabel(stringResource(Res.string.macro_builder_run_from))
             val options = RunFrom.entries.map { SegmentedOption(stringResource(it.label())) }

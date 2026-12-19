@@ -71,6 +71,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
 import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.spacing20
@@ -197,7 +198,7 @@ private fun Library(modifier: Modifier, onAdd: (ActionKind) -> Unit, onAddAction
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(spacing04),
                     verticalArrangement = Arrangement.spacedBy(spacing04),
-                    modifier = Modifier.padding(start = spacing20, top = spacing02, bottom = spacing04),
+                    modifier = Modifier.padding(start = spacing20, top = spacing02, bottom = spacing06),
                 ) {
                     kinds.forEach { kind ->
                         val label = stringResource(kind.label)
@@ -233,7 +234,7 @@ private fun FoldHeader(
     val shape = AppTheme.shapes.swatch
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing06),
         modifier = modifier
             .fillMaxWidth()
             .keyboardFocusRing(shape)

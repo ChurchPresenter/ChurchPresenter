@@ -39,7 +39,7 @@ import org.churchpresenter.strings.generated.resources.message_seconds_short
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.spacing02
-import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing06
 import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.spacing12
@@ -48,7 +48,7 @@ import org.churchpresenter.theme.spacing16
 /** The blanks a message is most often written with, one click each to add to the text. */
 @Composable
 internal fun InsertBlank(onInsert: (String) -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing06)) {
         Text(
             stringResource(Res.string.message_insert_blank),
             fontSize = AppTheme.typography.captionSmall.fontSize,
@@ -150,7 +150,7 @@ internal fun MessagePreview(shown: String, seconds: Int?) {
                 .padding(start = spacing16, end = spacing16, bottom = spacing12)
                 .clip(AppTheme.shapes.m)
                 .background(PREVIEW_BAND)
-                .padding(horizontal = spacing12, vertical = spacing08),
+                .padding(horizontal = spacing12, vertical = spacing06),
         )
     }
 }
