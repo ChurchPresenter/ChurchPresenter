@@ -26,7 +26,7 @@ class SourcePropertiesQRCodeTest {
 
     /** Ordinals of the panel's fields. Which exist depends on the payload type. */
     private object Field {
-        const val CONTENT = 6      // every type but WiFi
+        const val CONTENT = 6 // every type but WiFi
         const val WIFI_SSID = 6
         const val WIFI_PASSWORD = 7
     }

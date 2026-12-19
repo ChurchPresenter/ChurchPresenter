@@ -222,9 +222,9 @@ class ScheduleTabActionsTest {
     @Test
     fun `each row goes live through its own kind of handler`() =
         scheduleTab(seed = { seedService() }) { _, reports ->
-            buttonAt(ScheduleLabel.GO_LIVE, 1).performClick()   // the verse
+            buttonAt(ScheduleLabel.GO_LIVE, 1).performClick() // the verse
             waitForIdle()
-            buttonAt(ScheduleLabel.GO_LIVE, 2).performClick()   // the website
+            buttonAt(ScheduleLabel.GO_LIVE, 2).performClick() // the website
             waitForIdle()
 
             assertTrue(

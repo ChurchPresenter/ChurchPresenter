@@ -95,7 +95,7 @@ class SslCertificateManagerTest {
         SslCertificateManager.getOrCreateKeyStore("127.0.0.1")
         val firstCa = assertNotNull(SslCertificateManager.getCaCertBytes())
         val firstPrint = SslCertificateManager.getCaCertFingerprint()
-        SslCertificateManager.getOrCreateKeyStore("10.0.0.9")   // different host, same CA
+        SslCertificateManager.getOrCreateKeyStore("10.0.0.9") // different host, same CA
         val secondCa = assertNotNull(SslCertificateManager.getCaCertBytes())
         assertTrue(firstCa.contentEquals(secondCa), "regenerating the CA would un-trust every installed phone")
         assertEquals(firstPrint, SslCertificateManager.getCaCertFingerprint())

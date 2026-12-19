@@ -153,7 +153,7 @@ private fun Route.pictureRoutes(
                  */
                 get("${Constants.ENDPOINT_PICTURES}/{id}/images/{index}") {
                     if (!server.checkApiKey(call)) return@get
-                    val id    = call.parameters["id"]    ?: run {
+                    val id = call.parameters["id"] ?: run {
                         call.respond(HttpStatusCode.BadRequest, "Missing id")
                         return@get
                     }
@@ -484,7 +484,7 @@ private fun Route.pictureSelectAndUploadRoutes(
                         // Save to ~/.churchpresenter/device_uploads/yyyy-MM-dd/
                         // Each calendar day gets its own subfolder; the folderId includes the
                         // date so uploads from different days are catalogued separately.
-                        val dateStr = java.time.LocalDate.now().toString()   // "yyyy-MM-dd"
+                        val dateStr = java.time.LocalDate.now().toString() // "yyyy-MM-dd"
                         val dateFolderId = "${PictureLibrary.DEVICE_UPLOADS_FOLDER_ID}_$dateStr"
                         val uploadDir = File(
                             System.getProperty("user.home"),
@@ -499,7 +499,7 @@ private fun Route.pictureSelectAndUploadRoutes(
                         // points to a different photo than index N on the desktop.
                         val existingFiles = (server.pictures.files[dateFolderId] ?: emptyList()).toMutableList()
                         existingFiles.add(file)
-                        existingFiles.sortBy { it.name }          // ← match desktop sort order
+                        existingFiles.sortBy { it.name } // ← match desktop sort order
                         val newIndex = existingFiles.indexOf(file) // recalculate after sort
                         server.pictures.files[dateFolderId] = existingFiles
                         val catalog = deviceUploadsCatalog(dateFolderId, dateStr, uploadDir, existingFiles)
@@ -508,7 +508,7 @@ private fun Route.pictureSelectAndUploadRoutes(
                         // active folder with device_uploads, making GET /api/pictures return the
                         // wrong folder to the mobile companion app.
                         server.broadcast(WebSocketMessage(
-                            type    = Constants.WS_EVENT_PICTURES_UPDATED,
+                            type = Constants.WS_EVENT_PICTURES_UPDATED,
                             payload = json.encodeToString(PictureFolderResponse.serializer(), catalog)
                         ))
                         val picUploadClientId = call.request.headers[Constants.HEADER_DEVICE_ID] ?: ""
@@ -549,14 +549,14 @@ private fun deviceUploadsCatalog(
     uploadDir: File,
     files: List<File>,
 ) = PictureFolderResponse(
-    folderId   = dateFolderId,
+    folderId = dateFolderId,
     folderName = "Device Photos ($dateStr)",
     folderPath = uploadDir.absolutePath,
     imageTotal = files.size,
-    images     = files.mapIndexed { idx, f ->
+    images = files.mapIndexed { idx, f ->
         PictureFileDto(
-            index        = idx,
-            fileName     = f.name,
+            index = idx,
+            fileName = f.name,
             thumbnailUrl = "${Constants.ENDPOINT_PICTURES}/$dateFolderId/images/$idx"
         )
     }

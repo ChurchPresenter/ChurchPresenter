@@ -24,10 +24,10 @@ internal fun jsonEscape(s: String): String = buildString {
 
 internal fun contentTypeForExtension(ext: String): ContentType = when (ext.lowercase()) {
     "jpg", "jpeg" -> ContentType.Image.JPEG
-    "png"         -> ContentType.Image.PNG
-    "gif"         -> ContentType.Image.GIF
-    "webp"        -> ContentType.parse("image/webp")
-    "bmp"         -> ContentType.parse("image/bmp")
+    "png" -> ContentType.Image.PNG
+    "gif" -> ContentType.Image.GIF
+    "webp" -> ContentType.parse("image/webp")
+    "bmp" -> ContentType.parse("image/bmp")
     "heic", "heif" -> ContentType.parse("image/heic")
-    else          -> ContentType.Image.JPEG
+    else -> ContentType.Image.JPEG
 }

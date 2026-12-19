@@ -92,7 +92,7 @@ class VersionAsyncTest {
         val rejecting = Executor { throw java.util.concurrent.RejectedExecutionException() }
         val d = VersionDetector({ corpus }, { 1_000L }, { ranInline = true }, rejecting)
 
-        d.read(MATT_18_13, spoken13)   // must not throw
+        d.read(MATT_18_13, spoken13) // must not throw
         assertFalseFlag(ranInline)
         assertNull(d.verdict())
     }

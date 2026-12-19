@@ -76,12 +76,12 @@ object Fixtures {
         val stream = ByteArrayOutputStream()
         for ((identifier, type, payload) in objects) {
             val messageInfo = ProtoWriter().apply {
-                varintField(1, type.toLong())      // MessageInfo.type
+                varintField(1, type.toLong()) // MessageInfo.type
                 varintField(3, payload.size.toLong()) // MessageInfo.length
             }.toByteArray()
             val archiveInfo = ProtoWriter().apply {
-                varintField(1, identifier)          // ArchiveInfo.identifier
-                bytesField(2, messageInfo)          // ArchiveInfo.message_infos
+                varintField(1, identifier) // ArchiveInfo.identifier
+                bytesField(2, messageInfo) // ArchiveInfo.message_infos
             }.toByteArray()
             val lengthPrefix = ProtoWriter().apply { writeVarint(archiveInfo.size.toLong()) }.toByteArray()
             stream.write(lengthPrefix)

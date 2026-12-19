@@ -310,8 +310,8 @@ private fun LyricsActionBar(
     onRenameLanguage: (slot: Int, name: String) -> Unit,
     onShowLanguageInPanel: (slot: Int, shown: Boolean) -> Unit,
 ) {
-    val editSongStr    = stringResource(Res.string.edit_song)
-    val goLiveStr      = stringResource(Res.string.go_live)
+    val editSongStr = stringResource(Res.string.edit_song)
+    val goLiveStr = stringResource(Res.string.go_live)
     val addScheduleStr = stringResource(Res.string.add_to_schedule)
 
     FlowRow(

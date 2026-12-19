@@ -78,7 +78,7 @@ internal class DeckLinkCapture(
             } else {
                 nullCount++
                 if (nullCount > MAX_NULL_FRAMES_BEFORE_CLEAR && entry.frame.value != null) {
-                    entry.frame.value = null  // no signal — clear display
+                    entry.frame.value = null // no signal — clear display
                 }
             }
 

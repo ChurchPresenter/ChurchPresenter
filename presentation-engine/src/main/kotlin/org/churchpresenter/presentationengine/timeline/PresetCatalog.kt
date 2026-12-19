@@ -124,10 +124,10 @@ internal object PresetCatalog {
         val bits = subtype ?: 0
         // Pick the dominant axis for combined (corner) subtypes.
         val dir = when {
-            bits and 4 != 0 -> Direction.UP      // from bottom → moves up
-            bits and 1 != 0 -> Direction.DOWN    // from top → moves down
-            bits and 8 != 0 -> Direction.RIGHT   // from left → moves right
-            bits and 2 != 0 -> Direction.LEFT    // from right → moves left
+            bits and 4 != 0 -> Direction.UP // from bottom → moves up
+            bits and 1 != 0 -> Direction.DOWN // from top → moves down
+            bits and 8 != 0 -> Direction.RIGHT // from left → moves right
+            bits and 2 != 0 -> Direction.LEFT // from right → moves left
             else -> Direction.UP
         }
         // Exits fly toward the stated edge instead of arriving from it.
@@ -169,46 +169,46 @@ internal object PresetCatalog {
                 ENTR_BOX -> zoomIn()
                 ENTR_CHECKERBOARD -> EffectSpec.Fade(role)
                 ENTR_CIRCLE -> zoomIn()
-                ENTR_CRAWL -> EffectSpec.Fly(role, subtypeDirection(presetSubtype, entering))  // Crawl (slow fly)
+                ENTR_CRAWL -> EffectSpec.Fly(role, subtypeDirection(presetSubtype, entering)) // Crawl (slow fly)
                 ENTR_DIAMOND -> zoomIn()
                 ENTR_DISSOLVE -> EffectSpec.Fade(role)
                 ENTR_FADE -> EffectSpec.Fade(role)
-                ENTR_FLASH_ONCE -> EffectSpec.Fade(role)  // Flash Once (provisional)
+                ENTR_FLASH_ONCE -> EffectSpec.Fade(role) // Flash Once (provisional)
                 ENTR_PEEK -> EffectSpec.Fly(role, subtypeDirection(presetSubtype, entering))
                 ENTR_PLUS -> zoomIn()
                 ENTR_RANDOM_BARS -> EffectSpec.Fade(role)
-                ENTR_SPIRAL -> zoomIn()  // Spiral (provisional)
+                ENTR_SPIRAL -> zoomIn() // Spiral (provisional)
                 ENTR_SPLIT -> EffectSpec.Split(
                     role,
                     horizontal = presetSubtype != SUBTYPE_SPLIT_VERTICAL,
                     outward = !entering,
                 )
-                ENTR_STRETCH -> zoomIn()  // Stretch (provisional)
+                ENTR_STRETCH -> zoomIn() // Stretch (provisional)
                 ENTR_STRIPS -> EffectSpec.Wipe(role, subtypeDirection(presetSubtype, entering))
-                ENTR_SWIVEL -> EffectSpec.GrowShrink(role, 1.0, 1.0)  // Swivel (provisional — no 3D flip)
-                ENTR_WEDGE -> zoomIn()  // Wedge (provisional)
-                ENTR_WHEEL -> EffectSpec.Wipe(role, Direction.RIGHT)  // Wheel (provisional)
+                ENTR_SWIVEL -> EffectSpec.GrowShrink(role, 1.0, 1.0) // Swivel (provisional — no 3D flip)
+                ENTR_WEDGE -> zoomIn() // Wedge (provisional)
+                ENTR_WHEEL -> EffectSpec.Wipe(role, Direction.RIGHT) // Wheel (provisional)
                 ENTR_WIPE -> EffectSpec.Wipe(role, subtypeDirection(presetSubtype, entering))
                 ENTR_ZOOM -> zoomIn()
-                ENTR_RANDOM -> EffectSpec.Fade(role)  // Random (provisional)
+                ENTR_RANDOM -> EffectSpec.Fade(role) // Random (provisional)
                 // Provisional: a boomerang's arc is not modeled, only its arrival direction.
                 ENTR_BOOMERANG -> EffectSpec.Fly(role, subtypeDirection(presetSubtype, entering))
-                ENTR_BOUNCE_GROW_TURN -> zoomIn()  // Bounce/Grow&Turn (provisional)
-                ENTR_BOUNCE -> EffectSpec.Fly(role, subtypeDirection(presetSubtype, entering))  // Bounce (provisional)
+                ENTR_BOUNCE_GROW_TURN -> zoomIn() // Bounce/Grow&Turn (provisional)
+                ENTR_BOUNCE -> EffectSpec.Fly(role, subtypeDirection(presetSubtype, entering)) // Bounce (provisional)
                 ENTR_FLOAT_UP -> EffectSpec.Fly(role, if (entering) Direction.UP else Direction.DOWN)
                 // Provisional: float has an ease PowerPoint applies that the engine does not.
                 ENTR_FLOAT_DOWN -> EffectSpec.Fly(role, if (entering) Direction.DOWN else Direction.UP)
                 else -> null
             }
             EffectSpec.Role.EMPHASIS -> when (presetId) {
-                EMPH_FILL_COLOR, EMPH_FONT_COLOR -> EffectSpec.Pulse(role)  // Fill/font color change → pulse degrade
+                EMPH_FILL_COLOR, EMPH_FONT_COLOR -> EffectSpec.Pulse(role) // Fill/font color change → pulse degrade
                 EMPH_GROW_SHRINK -> EffectSpec.GrowShrink(role, GROW_SHRINK_FACTOR, GROW_SHRINK_FACTOR)
                 EMPH_SPIN -> EffectSpec.Spin(role)
-                EMPH_TRANSPARENCY -> EffectSpec.Fade(role)  // Transparency (provisional)
+                EMPH_TRANSPARENCY -> EffectSpec.Fade(role) // Transparency (provisional)
                 EMPH_PULSE -> EffectSpec.Pulse(role)
-                EMPH_TEETER -> EffectSpec.Spin(role, degrees = TEETER_DEGREES)  // Teeter (provisional — small rock)
-                EMPH_COLOR_PULSE -> EffectSpec.Pulse(role)  // Color pulse (provisional)
-                EMPH_BLINK -> EffectSpec.Pulse(role)  // Blink (provisional)
+                EMPH_TEETER -> EffectSpec.Spin(role, degrees = TEETER_DEGREES) // Teeter (provisional — small rock)
+                EMPH_COLOR_PULSE -> EffectSpec.Pulse(role) // Color pulse (provisional)
+                EMPH_BLINK -> EffectSpec.Pulse(role) // Blink (provisional)
                 else -> null
             }
         }

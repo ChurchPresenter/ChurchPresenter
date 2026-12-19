@@ -95,18 +95,18 @@ internal class CanvasSourceNames(
 internal fun rememberCanvasSourceNames(): CanvasSourceNames {
     // Localised default source names (resolved in composable scope so they
     // can be captured by non-composable onClick lambdas below)
-    val strImage         = stringResource(Res.string.canvas_source_image)
-    val strText          = stringResource(Res.string.canvas_source_text)
-    val strColor         = stringResource(Res.string.canvas_source_color)
-    val strVideo         = stringResource(Res.string.canvas_source_video)
-    val strTimer         = stringResource(Res.string.canvas_source_timer)
-    val strQrCode        = stringResource(Res.string.canvas_source_qrcode)
-    val strCamera        = stringResource(Res.string.background_camera_option)
+    val strImage = stringResource(Res.string.canvas_source_image)
+    val strText = stringResource(Res.string.canvas_source_text)
+    val strColor = stringResource(Res.string.canvas_source_color)
+    val strVideo = stringResource(Res.string.canvas_source_video)
+    val strTimer = stringResource(Res.string.canvas_source_timer)
+    val strQrCode = stringResource(Res.string.canvas_source_qrcode)
+    val strCamera = stringResource(Res.string.background_camera_option)
     val strScreenCapture = stringResource(Res.string.canvas_source_screen_capture)
-    val strNdi           = stringResource(Res.string.canvas_source_ndi)
-    val strOmt           = stringResource(Res.string.canvas_source_omt)
-    val strBrowser       = stringResource(Res.string.canvas_source_browser)
-    val strBible         = stringResource(Res.string.canvas_source_bible)
+    val strNdi = stringResource(Res.string.canvas_source_ndi)
+    val strOmt = stringResource(Res.string.canvas_source_omt)
+    val strBrowser = stringResource(Res.string.canvas_source_browser)
+    val strBible = stringResource(Res.string.canvas_source_bible)
     return remember(
         strImage, strText, strColor, strVideo, strTimer, strQrCode, strCamera, strScreenCapture, strNdi, strOmt,
         strBrowser, strBible

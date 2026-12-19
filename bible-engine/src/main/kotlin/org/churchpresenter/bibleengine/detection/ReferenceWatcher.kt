@@ -37,7 +37,7 @@ object ReferenceWatcher {
         val chapter: Int,
         val verseStart: Int?,
         val verseEnd: Int?,
-        val tier: Int,          // 1 FULL, 2 STICKY
+        val tier: Int, // 1 FULL, 2 STICKY
     )
 
     // Non-Russian chapter/verse keyword stems use plain prefix matching (low FP risk, no data to

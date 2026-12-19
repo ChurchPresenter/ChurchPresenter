@@ -85,14 +85,14 @@ class AtemClient(
         private const val CONNECT_TIMEOUT_MS = 5000
         private const val CMD_TIMEOUT_MS = 8000
         private const val MAX_RECV_BUF = 65536
-        private const val MAX_TRANSFER_RETRIES = 40   // ATEM sends "retry" while busy, e.g. clearing the clip pool
+        private const val MAX_TRANSFER_RETRIES = 40 // ATEM sends "retry" while busy, e.g. clearing the clip pool
         private const val RETRY_BACKOFF_MS = 250L
         private const val MAX_IN_FLIGHT = 2048
-        private const val KEEPALIVE_INTERVAL_MS = 1500L   // drain+ack cadence; 3x margin under the 5s timeout
-        private const val DRAIN_SOTIMEOUT_MS = 30         // short read window when draining the queue
-        private const val TEMP_SESSION_ID = 0x53AB        // client's placeholder until the ATEM assigns the real one
-        private const val SESSION_WAIT_MS = 1500L         // how long to wait for the real session id post-handshake
-        private const val HELLO_RESEND_MS = 500           // resend an unanswered hello this often
+        private const val KEEPALIVE_INTERVAL_MS = 1500L // drain+ack cadence; 3x margin under the 5s timeout
+        private const val DRAIN_SOTIMEOUT_MS = 30 // short read window when draining the queue
+        private const val TEMP_SESSION_ID = 0x53AB // client's placeholder until the ATEM assigns the real one
+        private const val SESSION_WAIT_MS = 1500L // how long to wait for the real session id post-handshake
+        private const val HELLO_RESEND_MS = 500 // resend an unanswered hello this often
 
         private const val FLAGS_SHIFT = 3
         private const val PACKET_LEN_HIGH_MASK = 0x07
@@ -225,7 +225,7 @@ class AtemClient(
 
         var handshakeComplete = false
         try {
-            sessionId = TEMP_SESSION_ID   // temporary client session id, replaced by the ATEM's
+            sessionId = TEMP_SESSION_ID // temporary client session id, replaced by the ATEM's
             lastReceivedPacketId = 0
             nextSendPacketId = 1
             helloReceived = false
@@ -252,7 +252,7 @@ class AtemClient(
             // sends the REAL session id in the packets right after the handshake. We must
             // capture it before sending any command, or the ATEM ignores them (8s timeout).
             if (collectState) {
-                val stateMap = collectState(sock)   // 2s drain also captures the real session
+                val stateMap = collectState(sock) // 2s drain also captures the real session
                 lastKnownState = parseAtemState(stateMap)
             } else {
                 awaitRealSession(SESSION_WAIT_MS)
@@ -311,7 +311,7 @@ class AtemClient(
         try {
             val deadline = System.currentTimeMillis() + timeoutMs
             while (sessionId == TEMP_SESSION_ID && System.currentTimeMillis() < deadline) {
-                receiveAndProcess()   // null on a read-window timeout — keep trying until deadline
+                receiveAndProcess() // null on a read-window timeout — keep trying until deadline
             }
         } finally {
             runCatching { socket?.soTimeout = prev }
@@ -527,7 +527,7 @@ class AtemClient(
                 "Clip slot ${slot + 1} does not exist on this ATEM (available: 1–${knownClips.maxOf { it.index } + 1})"
             }
         }
-        val storeId = slot + 1   // clip stores are 1-based; store 0 is the still pool
+        val storeId = slot + 1 // clip stores are 1-based; store 0 is the still pool
 
         opMutex.withLock {
             // Drop any buffered clip-store state from before this upload so a later readiness wait
@@ -587,7 +587,7 @@ class AtemClient(
                 val payload = try {
                     waitForAnyCommand(setOf("MPCS"), remaining).second
                 } catch (_: Exception) {
-                    return@withLock false   // no MPCS within the timeout
+                    return@withLock false // no MPCS within the timeout
                 }
                 if (payload.size >= MPCS_MIN_SIZE && (payload[0].toInt() and BYTE_MASK) == slot) {
                     val used = payload[1].toInt() == 1
@@ -783,7 +783,7 @@ class AtemClient(
      */
     private fun receiveAndProcess(): List<Pair<String, ByteArray>>? {
         val pkt = receivePacket() ?: return null
-        lastReceivedAt = System.currentTimeMillis()   // liveness signal for the keepalive loop
+        lastReceivedAt = System.currentTimeMillis() // liveness signal for the keepalive loop
         if (pkt.size < HEADER_SIZE) return emptyList()
         val flags = (pkt[0].toInt() and BYTE_MASK) shr FLAGS_SHIFT
         // A second hello reply -- the switcher answering a resent hello after it had already

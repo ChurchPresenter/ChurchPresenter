@@ -337,7 +337,7 @@ internal class BibleStyle(
     val contentAlignment = when (appSettings.bibleSettings.verticalAlignment) {
         Constants.TOP -> Alignment.TopCenter
         Constants.BOTTOM -> Alignment.BottomCenter
-        else -> Alignment.Center  // MIDDLE or default
+        else -> Alignment.Center // MIDDLE or default
     }
 }
 

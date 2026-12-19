@@ -241,12 +241,12 @@ internal class AnnouncementsTabScope(inputs: AnnouncementsTabInputs, environment
     }
 
     val AnnouncementsViewModel.selectedAnim get() = when (animationType) {
-        Constants.ANIMATION_SLIDE_FROM_LEFT        -> slideFromLeftText
-        Constants.ANIMATION_SLIDE_FROM_RIGHT       -> slideFromRightText
-        Constants.ANIMATION_SLIDE_FROM_TOP         -> slideFromTopText
-        Constants.ANIMATION_SLIDE_FROM_BOTTOM      -> slideFromBottomText
-        Constants.ANIMATION_FADE                   -> fadeText
-        else                                       -> noneText
+        Constants.ANIMATION_SLIDE_FROM_LEFT -> slideFromLeftText
+        Constants.ANIMATION_SLIDE_FROM_RIGHT -> slideFromRightText
+        Constants.ANIMATION_SLIDE_FROM_TOP -> slideFromTopText
+        Constants.ANIMATION_SLIDE_FROM_BOTTOM -> slideFromBottomText
+        Constants.ANIMATION_FADE -> fadeText
+        else -> noneText
     }
     val AnnouncementsViewModel.durationMs get() = animationDuration
 
@@ -292,15 +292,15 @@ internal class AnnouncementsTabScope(inputs: AnnouncementsTabInputs, environment
                        animationType == Constants.ANIMATION_SLIDE_FROM_TOP
     val AnnouncementsViewModel.slideAlignment: Alignment get() = if (isHorizontal) {
         when {
-            position.startsWith("Top")    -> Alignment.TopCenter
+            position.startsWith("Top") -> Alignment.TopCenter
             position.startsWith("Bottom") -> Alignment.BottomCenter
-            else                                    -> Alignment.Center
+            else -> Alignment.Center
         }
     } else {
         when {
-            position.endsWith("Left")  -> Alignment.CenterStart
+            position.endsWith("Left") -> Alignment.CenterStart
             position.endsWith("Right") -> Alignment.CenterEnd
-            else                                 -> Alignment.Center
+            else -> Alignment.Center
         }
     }
     val AnnouncementsViewModel.previewTextAlign get() = when (horizontalAlignment) {
@@ -333,29 +333,29 @@ internal class AnnouncementsLabels(
 @Composable
 internal fun rememberAnnouncementsLabels(): AnnouncementsLabels {
     val timerExpiredLabel = stringResource(Res.string.timer_expired)
-    val startLabel        = stringResource(Res.string.timer_start)
-    val pauseLabel        = stringResource(Res.string.timer_pause)
-    val resetLabel        = stringResource(Res.string.timer_reset)
-    val hrLabel           = stringResource(Res.string.timer_hours)
-    val minLabel          = stringResource(Res.string.timer_minutes)
-    val secLabel          = stringResource(Res.string.timer_seconds)
+    val startLabel = stringResource(Res.string.timer_start)
+    val pauseLabel = stringResource(Res.string.timer_pause)
+    val resetLabel = stringResource(Res.string.timer_reset)
+    val hrLabel = stringResource(Res.string.timer_hours)
+    val minLabel = stringResource(Res.string.timer_minutes)
+    val secLabel = stringResource(Res.string.timer_seconds)
     val positions = listOf(
-        Constants.TOP_LEFT      to stringResource(Res.string.top_left),
-        Constants.TOP_CENTER    to stringResource(Res.string.top_center),
-        Constants.TOP_RIGHT     to stringResource(Res.string.top_right),
-        Constants.CENTER_LEFT   to stringResource(Res.string.center_left),
-        Constants.CENTER        to stringResource(Res.string.center),
-        Constants.CENTER_RIGHT  to stringResource(Res.string.center_right),
-        Constants.BOTTOM_LEFT   to stringResource(Res.string.bottom_left),
+        Constants.TOP_LEFT to stringResource(Res.string.top_left),
+        Constants.TOP_CENTER to stringResource(Res.string.top_center),
+        Constants.TOP_RIGHT to stringResource(Res.string.top_right),
+        Constants.CENTER_LEFT to stringResource(Res.string.center_left),
+        Constants.CENTER to stringResource(Res.string.center),
+        Constants.CENTER_RIGHT to stringResource(Res.string.center_right),
+        Constants.BOTTOM_LEFT to stringResource(Res.string.bottom_left),
         Constants.BOTTOM_CENTER to stringResource(Res.string.bottom_center),
-        Constants.BOTTOM_RIGHT  to stringResource(Res.string.bottom_right)
+        Constants.BOTTOM_RIGHT to stringResource(Res.string.bottom_right)
     )
-    val slideFromLeftText       = stringResource(Res.string.anim_slide_from_left)
-    val slideFromRightText      = stringResource(Res.string.anim_slide_from_right)
-    val slideFromTopText        = stringResource(Res.string.anim_slide_from_top)
-    val slideFromBottomText     = stringResource(Res.string.anim_slide_from_bottom)
-    val fadeText                = stringResource(Res.string.animation_fade)
-    val noneText                = stringResource(Res.string.animation_none)
+    val slideFromLeftText = stringResource(Res.string.anim_slide_from_left)
+    val slideFromRightText = stringResource(Res.string.anim_slide_from_right)
+    val slideFromTopText = stringResource(Res.string.anim_slide_from_top)
+    val slideFromBottomText = stringResource(Res.string.anim_slide_from_bottom)
+    val fadeText = stringResource(Res.string.animation_fade)
+    val noneText = stringResource(Res.string.animation_none)
     val animItems = listOf(
         slideFromBottomText, slideFromTopText,
         slideFromLeftText, slideFromRightText,

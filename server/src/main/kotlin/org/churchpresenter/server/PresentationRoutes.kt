@@ -101,7 +101,7 @@ private fun Route.presentationSlideRoutes(
 ) {
                 get("${Constants.ENDPOINT_PRESENTATIONS}/{id}/slides/{index}") {
                     if (!server.checkApiKey(call)) return@get
-                    val id    = call.parameters["id"]    ?: run {
+                    val id = call.parameters["id"] ?: run {
                         call.respond(HttpStatusCode.BadRequest, "Missing id"); return@get
                     }
                     val index = call.parameters["index"]?.toIntOrNull() ?: run {
@@ -248,7 +248,7 @@ private fun Route.mediaUploadRoutes(
                             ".churchpresenter/device_media"
                         ).also { it.mkdirs() }
                         val uniqueName = if (File(uploadDir, safeName).exists()) {
-                            val ts   = System.currentTimeMillis()
+                            val ts = System.currentTimeMillis()
                             val base = safeName.substringBeforeLast('.', safeName)
                             "${base}_$ts.$ext"
                         } else safeName

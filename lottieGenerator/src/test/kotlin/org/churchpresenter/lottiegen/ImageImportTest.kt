@@ -85,7 +85,7 @@ class ImageImportTest {
     @Test
     fun `transparency survives the round trip`() {
         val src = BufferedImage(20, 20, BufferedImage.TYPE_INT_ARGB)
-        src.setRGB(0, 0, 0x00000000)          // fully transparent
+        src.setRGB(0, 0, 0x00000000) // fully transparent
         src.setRGB(19, 19, 0xFFFF0000.toInt()) // opaque red
         val file = File(temp, "alpha.png").also { ImageIO.write(src, "png", it) }
 

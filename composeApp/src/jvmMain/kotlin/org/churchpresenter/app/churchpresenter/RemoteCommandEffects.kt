@@ -287,10 +287,10 @@ private fun RemoteBibleEffects(
                 val verseEnd = parseVerseRangeEnd(req.verseRange, req.verseNumber)
                 bibleViewModel.logLiveReference(LiveReference(
                     displayBookIndex = bookIndex,
-                    chapter    = req.chapter,
+                    chapter = req.chapter,
                     verseStart = req.verseNumber,
-                    verseEnd   = verseEnd,
-                    source     = "remote",
+                    verseEnd = verseEnd,
+                    source = "remote",
                     autoFollow = bibleViewModel.autoFollowEnabled.value,
                 ))
             }

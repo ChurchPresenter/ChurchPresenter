@@ -12,7 +12,7 @@ data class VersePatch(
     val correctedText: String,
     val language: String? = null,
     val minimumPrefixLength: Int = 0,
-    val matchText: String? = null,   // if set, only apply when existing text matches this exactly
+    val matchText: String? = null, // if set, only apply when existing text matches this exactly
 )
 
 object VersePatches {

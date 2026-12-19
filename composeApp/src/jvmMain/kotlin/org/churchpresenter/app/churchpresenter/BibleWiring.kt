@@ -112,12 +112,12 @@ private fun MainDesktopScope.AutoFollowWiring() {
             val primary = verses.first()
             bibleViewModel.logLiveReference(LiveReference(
                 displayBookIndex = bibleViewModel.selectedBookIndex.value,
-                chapter    = primary.chapter,
+                chapter = primary.chapter,
                 verseStart = primary.verseNumber,
-                verseEnd   = null,
-                source     = "auto",
+                verseEnd = null,
+                source = "auto",
                 autoFollow = true,
-                matchType  = bibleViewModel.autoFollowLiveMatchType.value,
+                matchType = bibleViewModel.autoFollowLiveMatchType.value,
             ))
         }
     }

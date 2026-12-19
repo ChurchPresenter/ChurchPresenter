@@ -74,7 +74,7 @@ data class SongCatalogRecordsResponse(val books: List<CatalogRecord>)
 
 @Serializable
 data class SongSectionDto(
-    val type: String,           // "verse", "chorus", "other"
+    val type: String, // "verse", "chorus", "other"
     val lines: List<String>,
     /**
      * The section's header as the song writes it, without its brackets -- `Chorus 1`, `Bridge`,

@@ -293,18 +293,18 @@ private fun SongListScope.SongDataCell(
         return
     }
     val cellText = when (colId) {
-        SongColumnId.NUMBER     -> song.number
-        SongColumnId.ALIAS      -> song.alias
-        SongColumnId.TITLE      -> song.title
-        SongColumnId.SONGBOOK   -> song.songbook
-        SongColumnId.TUNE       -> song.tune
+        SongColumnId.NUMBER -> song.number
+        SongColumnId.ALIAS -> song.alias
+        SongColumnId.TITLE -> song.title
+        SongColumnId.SONGBOOK -> song.songbook
+        SongColumnId.TUNE -> song.tune
         SongColumnId.PLAY_COUNT -> {
             val count = playCountFor(song.songId) ?: 0
             if (count > 0) count.toString() else ""
         }
-        SongColumnId.AUTHOR     -> song.author
-        SongColumnId.COMPOSER   -> song.composer
-        else         -> ""
+        SongColumnId.AUTHOR -> song.author
+        SongColumnId.COMPOSER -> song.composer
+        else -> ""
     }
     SongCellTooltip(cellText) {
         Text(

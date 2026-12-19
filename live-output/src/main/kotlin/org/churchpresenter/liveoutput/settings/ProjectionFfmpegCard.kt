@@ -167,7 +167,7 @@ private fun FfmpegStatusMessage(status: FfmpegStatus?) {
  * rather than a folder, so it is picked as a file.
  */
 @Composable
-@Suppress("LongParameterList")  // One row's worth of state and callbacks, split out of FfmpegCard.
+@Suppress("LongParameterList") // One row's worth of state and callbacks, split out of FfmpegCard.
 private fun FfmpegPathRow(
     path: String,
     status: FfmpegStatus?,

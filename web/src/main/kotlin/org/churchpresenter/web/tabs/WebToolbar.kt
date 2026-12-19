@@ -105,7 +105,7 @@ internal fun WebTabScope.WebToolbarCard() {
 private fun WebTabScope.WebToolbar() {
     // ── Toolbar: nav + URL + actions (1 or 2 rows based on width) ──
     // Approximate width consumed by nav buttons + zoom + desktop toggle + action buttons
-    val navButtonsWidth = 440.dp   // 4 icon buttons + zoom controls + desktop toggle
+    val navButtonsWidth = 440.dp // 4 icon buttons + zoom controls + desktop toggle
     val actionButtonsWidth = 320.dp // bookmark + Add to Schedule + Go Live
     val minUrlWidth = 200.dp
 

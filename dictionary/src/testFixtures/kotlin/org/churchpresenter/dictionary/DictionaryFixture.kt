@@ -61,7 +61,7 @@ object DictionaryFixture {
         kjvUsage = "grace, favour, thanks"
     )
 
-    val hebrewEntries = listOf(reshith, elohim)   // deliberately not in number order
+    val hebrewEntries = listOf(reshith, elohim) // deliberately not in number order
     val greekEntries = listOf(charis, agape)
 
     /** The same words as the Russian dictionary would return them — used to prove a language swap took. */

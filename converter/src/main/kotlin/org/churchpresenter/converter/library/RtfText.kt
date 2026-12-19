@@ -179,7 +179,7 @@ object RtfText {
             when {
                 word.name == "fonttbl" -> {
                     fontTableDepth = stack.size
-                    group.ignore = true      // font names are not lyrics
+                    group.ignore = true // font names are not lyrics
                 }
                 parameter == null -> unparameterised(word.name)
                 word.name == "ansicpg" -> group.codePage = parameter

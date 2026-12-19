@@ -21,7 +21,7 @@ class EncodedFrame(val data: ByteArray, val rawLen: Int)
 object AtemFrameEncoder {
 
     /** 8-byte marker introducing an RLE run. Cannot occur in YUVA data (alpha tops out at 0x3A…). */
-    const val RLE_HEADER = -0x0101010101010102L   // 0xFEFEFEFEFEFEFEFE
+    const val RLE_HEADER = -0x0101010101010102L // 0xFEFEFEFEFEFEFEFE
 
     private const val BLOCK_BYTES = 8
 

@@ -126,7 +126,7 @@ class LabelColorsTest {
     fun `the history survives a restart`() {
         RecentLabelColors.add(LabelColors("#123456", "#ABCDEF"))
 
-        RecentLabelColors.load()   // what a fresh process does
+        RecentLabelColors.load() // what a fresh process does
 
         assertEquals(listOf(LabelColors("#123456", "#ABCDEF")), RecentLabelColors.combos.toList())
     }

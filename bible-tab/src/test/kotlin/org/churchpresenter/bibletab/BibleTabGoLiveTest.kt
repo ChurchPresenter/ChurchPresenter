@@ -85,7 +85,7 @@ class BibleTabGoLiveTest {
 
     @Test
     fun `clicking a history entry navigates back to that passage`() = bibleTab { vm, _ ->
-        actionButton(BibleLabel.GO_LIVE).performClick()   // Genesis 1:1, the opening selection
+        actionButton(BibleLabel.GO_LIVE).performClick() // Genesis 1:1, the opening selection
         waitForIdle()
         onNodeWithText("John").performClick()
         waitForIdle()

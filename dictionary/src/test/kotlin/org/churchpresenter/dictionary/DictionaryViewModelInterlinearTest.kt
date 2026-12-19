@@ -265,7 +265,7 @@ class DictionaryViewModelInterlinearTest {
         val d = vm()
         d.selectAgape()
         d.filterEntryListByBook(40) // float Matthew
-        d.filterCardsByBook(43)     // but show only John
+        d.filterCardsByBook(43) // but show only John
         assertEquals(listOf("43:3:16", "43:3:17"), d.filteredSortedInterlinearVerses.refs())
     }
 

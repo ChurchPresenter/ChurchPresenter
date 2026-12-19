@@ -21,7 +21,7 @@ class ShortcutActionDefaultsTest {
             action.defaults.mapNotNull { chord ->
                 ShortcutAction.entries.firstOrNull { other ->
                     other != action &&
-                        other.ordinal > action.ordinal &&      // report each pair once
+                        other.ordinal > action.ordinal && // report each pair once
                         other.scope.overlaps(action.scope) &&
                         chord in other.defaults
                 }?.let { "$action and $it both default to $chord" }

@@ -36,7 +36,7 @@ class SongsViewModelNavigationEdgeTest {
             songbook = "Hymnal", number = "0001", title = "Empty Middle",
             lyrics = listOf(
                 "[Verse 1]", "V1 line one", "V1 line two",
-                "[Bridge]",            // header with no lines -> an empty section
+                "[Bridge]", // header with no lines -> an empty section
                 "[Verse 2]", "V2 line one",
             ),
         )

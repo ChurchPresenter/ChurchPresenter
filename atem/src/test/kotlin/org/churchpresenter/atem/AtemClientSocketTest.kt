@@ -154,7 +154,7 @@ class AtemClientSocketTest {
         // The captured 307 KB frame took 221 chunks across two grants; this reproduces that
         // shape in miniature — 10 chunks per grant against a payload needing more than 10.
         FakeAtemSwitcher(grantChunkSize = 400, chunksPerGrant = 10).use { fake ->
-            val payload = frame(9_000)   // 23 chunks of 400 ⇒ 3 grants
+            val payload = frame(9_000) // 23 chunks of 400 ⇒ 3 grants
             fake.expectedTransferBytes = payload.data.size
             val client = connected(fake)
             try {

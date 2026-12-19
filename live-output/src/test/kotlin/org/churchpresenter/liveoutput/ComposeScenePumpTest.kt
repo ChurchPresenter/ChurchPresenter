@@ -330,7 +330,7 @@ class ComposeScenePumpTest {
      */
     @Test
     fun `a slow frame callback does not add to the tick period`() {
-        val fps = 20                       // 50ms ticks, so a 40ms callback leaves 10ms
+        val fps = 20 // 50ms ticks, so a 40ms callback leaves 10ms
         val callbackMs = 40L
         val frames = java.util.concurrent.atomic.AtomicInteger()
         val pump = ComposeScenePump(width = 8, height = 8, fps = fps) { Box(Modifier.fillMaxSize()) }

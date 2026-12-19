@@ -142,8 +142,8 @@ private fun RemoteActivityToast(
 
     val clientDisplay = when {
         notification.clientLabel.isNotBlank() -> notification.clientLabel
-        notification.clientId.isNotBlank()    -> notification.clientId.take(12)
-        else                                   -> ""
+        notification.clientId.isNotBlank() -> notification.clientId.take(12)
+        else -> ""
     }
 
     val bodyTitle = notification.title.ifBlank { connectDetail(notification.type) }
@@ -272,19 +272,19 @@ internal fun remoteEventIcon(type: RemoteEventType): ImageVector = when (type) {
 private fun remoteActionLabel(type: RemoteEventType): String = when (type) {
     RemoteEventType.ADD_TO_SCHEDULE -> stringResource(Res.string.remote_activity_added_to_schedule)
     RemoteEventType.REMOVE_FROM_SCHEDULE -> stringResource(Res.string.remote_activity_removed_from_schedule)
-    RemoteEventType.PROJECT         -> stringResource(Res.string.remote_activity_projected)
-    RemoteEventType.PRESENT         -> stringResource(Res.string.remote_activity_presented)
-    RemoteEventType.UPLOAD          -> stringResource(Res.string.remote_activity_uploaded)
-    RemoteEventType.CLEAR           -> stringResource(Res.string.remote_activity_cleared)
-    RemoteEventType.QA_ADD          -> stringResource(Res.string.remote_activity_qa_add)
-    RemoteEventType.QA_EDIT         -> stringResource(Res.string.remote_activity_qa_edit)
-    RemoteEventType.QA_DELETE       -> stringResource(Res.string.remote_activity_qa_delete)
-    RemoteEventType.QA_APPROVE      -> stringResource(Res.string.remote_activity_qa_approve)
-    RemoteEventType.QA_DENY         -> stringResource(Res.string.remote_activity_qa_deny)
-    RemoteEventType.QA_DONE         -> stringResource(Res.string.remote_activity_qa_done)
-    RemoteEventType.QA_DISPLAY      -> stringResource(Res.string.remote_activity_qa_display)
+    RemoteEventType.PROJECT -> stringResource(Res.string.remote_activity_projected)
+    RemoteEventType.PRESENT -> stringResource(Res.string.remote_activity_presented)
+    RemoteEventType.UPLOAD -> stringResource(Res.string.remote_activity_uploaded)
+    RemoteEventType.CLEAR -> stringResource(Res.string.remote_activity_cleared)
+    RemoteEventType.QA_ADD -> stringResource(Res.string.remote_activity_qa_add)
+    RemoteEventType.QA_EDIT -> stringResource(Res.string.remote_activity_qa_edit)
+    RemoteEventType.QA_DELETE -> stringResource(Res.string.remote_activity_qa_delete)
+    RemoteEventType.QA_APPROVE -> stringResource(Res.string.remote_activity_qa_approve)
+    RemoteEventType.QA_DENY -> stringResource(Res.string.remote_activity_qa_deny)
+    RemoteEventType.QA_DONE -> stringResource(Res.string.remote_activity_qa_done)
+    RemoteEventType.QA_DISPLAY -> stringResource(Res.string.remote_activity_qa_display)
     RemoteEventType.QA_CLEAR_DISPLAY -> stringResource(Res.string.remote_activity_qa_clear_display)
-    RemoteEventType.QA_CLEAR_ALL    -> stringResource(Res.string.remote_activity_qa_clear_all)
+    RemoteEventType.QA_CLEAR_ALL -> stringResource(Res.string.remote_activity_qa_clear_all)
     RemoteEventType.PRESENTATION_CONNECT -> stringResource(Res.string.remote_activity_presentation_connect)
     RemoteEventType.CALENDAR_ENROLL -> stringResource(Res.string.remote_activity_calendar_enroll)
     RemoteEventType.QA_ADMIN_CONNECT -> stringResource(Res.string.remote_activity_qa_admin_connect)

@@ -162,7 +162,7 @@ object LowerThirdSequencer {
                     )
                 )
                 if (autoEnd) delay(totalMs + atem.keyPostRollMs)
-                else delay(Long.MAX_VALUE)   // "show" mode: on air until stop()
+                else delay(Long.MAX_VALUE) // "show" mode: on air until stop()
             } finally {
                 // On natural completion only — when preempted or stopped, the new
                 // run / stop() already handled the DSK and display, and this job

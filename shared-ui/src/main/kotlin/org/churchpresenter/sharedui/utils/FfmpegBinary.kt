@@ -173,9 +173,9 @@ internal fun ffmpegCandidatePaths(osName: String, env: (String) -> String?): Lis
     val os = osName.lowercase()
     val extras = when {
         os.contains("mac") || os.contains("darwin") -> listOf(
-            "/opt/homebrew/bin/ffmpeg",   // Homebrew, Apple silicon
-            "/usr/local/bin/ffmpeg",      // Homebrew, Intel
-            "/opt/local/bin/ffmpeg",      // MacPorts
+            "/opt/homebrew/bin/ffmpeg", // Homebrew, Apple silicon
+            "/usr/local/bin/ffmpeg", // Homebrew, Intel
+            "/opt/local/bin/ffmpeg", // MacPorts
             "/usr/bin/ffmpeg",
         )
 

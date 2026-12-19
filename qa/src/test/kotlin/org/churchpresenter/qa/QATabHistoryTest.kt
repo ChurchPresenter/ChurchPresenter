@@ -100,7 +100,7 @@ class QATabHistoryTest {
         qaTab(seed = { askAll("From the first session") }) { qa, _, _ ->
             qa.toggleSession()
             waitForIdle()
-            qa.toggleSession()          // start a new session
+            qa.toggleSession() // start a new session
             qa.addQuestion("From the second session")
             waitForIdle()
 

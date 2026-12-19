@@ -441,12 +441,12 @@ object MarkdownToSongConverter {
 
     private fun stripMarkdown(text: String): String {
         return text
-            .replace(Regex("""\*\*(.+?)\*\*"""), "$1")   // bold
-            .replace(Regex("""\*(.+?)\*"""), "$1")         // italic
-            .replace(Regex("""__(.+?)__"""), "$1")          // bold alt
-            .replace(Regex("""_(.+?)_"""), "$1")            // italic alt
-            .replace(Regex("""~~(.+?)~~"""), "$1")          // strikethrough
-            .replace(Regex("""^>\s?"""), "")                // blockquote
+            .replace(Regex("""\*\*(.+?)\*\*"""), "$1") // bold
+            .replace(Regex("""\*(.+?)\*"""), "$1") // italic
+            .replace(Regex("""__(.+?)__"""), "$1") // bold alt
+            .replace(Regex("""_(.+?)_"""), "$1") // italic alt
+            .replace(Regex("""~~(.+?)~~"""), "$1") // strikethrough
+            .replace(Regex("""^>\s?"""), "") // blockquote
             .trim()
     }
 

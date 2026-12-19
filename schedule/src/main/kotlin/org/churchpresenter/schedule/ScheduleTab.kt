@@ -239,8 +239,8 @@ fun ScheduleTab(
 private fun rememberScheduleFileCommands(viewModel: ScheduleViewModel): ScheduleFileCommands {
     val scope = rememberCoroutineScope()
     val strSaveScheduleAs = rememberUpdatedState(stringResource(Res.string.file_chooser_save_schedule))
-    val strOpenSchedule   = rememberUpdatedState(stringResource(Res.string.tooltip_open_schedule))
-    val strFileFilter     = rememberUpdatedState(stringResource(Res.string.file_filter_schedule))
+    val strOpenSchedule = rememberUpdatedState(stringResource(Res.string.tooltip_open_schedule))
+    val strFileFilter = rememberUpdatedState(stringResource(Res.string.file_filter_schedule))
     return remember(viewModel) {
         ScheduleFileCommands(
             open = { scope.launch { viewModel.loadSchedule(strOpenSchedule.value, strFileFilter.value) } },

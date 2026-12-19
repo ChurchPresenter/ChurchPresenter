@@ -901,22 +901,22 @@ class ReferenceWatcherTest {
     // frame — the frames are deliberately different from the dedicated named tests above, so a
     // corpus entry is an independent sample rather than a second run of the same assertion.
     private val NEGATIVE_CORPUS = listOf(
-        "вступаем в то бытие.",                    // AMBIGUOUS_BOOK_FORMS: быти* = being/existence
-        "эпизод был предоставлен Иоанну.",          // AMBIGUOUS_BOOK_FORMS: dative of the man's name
-        "молодежь споет о Христе.",                 // no alias at all — plain prose must stay silent
-        "как можно курить в автобусе?",             // ditto, unrelated vocabulary
-        "поем ее в нашей Второй Церкви.",           // "Второй" is an ordinal, not a numbered book
+        "вступаем в то бытие.", // AMBIGUOUS_BOOK_FORMS: быти* = being/existence
+        "эпизод был предоставлен Иоанну.", // AMBIGUOUS_BOOK_FORMS: dative of the man's name
+        "молодежь споет о Христе.", // no alias at all — plain prose must stay silent
+        "как можно курить в автобусе?", // ditto, unrelated vocabulary
+        "поем ее в нашей Второй Церкви.", // "Второй" is an ordinal, not a numbered book
         // Stem over-extension + short real-word aliases in prose (TRAINING_PLAN Known Gaps),
         // closed by classify's over-extension / short-alias gates.
-        "он открылся народу.",                      // откр + 3 chars
-        "нужно повторить отрывок.",                 // a Deuteronomy stem over-extended
-        "we will sing a song this morning.",         // EN short alias
-        "he did a good job today.",                  // EN short alias
-        "при этом мы видим деталь.",                 // RU short alias
-        "на уровне своего бытия.",                   // AMBIGUOUS_BOOK_STEMS: genitive of бытие
-        "и число их было велико.",                   // AMBIGUOUS_BOOK_FORMS: a count, not Numbers
-        "когда Иуда предал его.",                    // registered short name, narrated as a person
-        "when Judas betrayed him.",                  // the EN half of the same — "judas" is a German alias
+        "он открылся народу.", // откр + 3 chars
+        "нужно повторить отрывок.", // a Deuteronomy stem over-extended
+        "we will sing a song this morning.", // EN short alias
+        "he did a good job today.", // EN short alias
+        "при этом мы видим деталь.", // RU short alias
+        "на уровне своего бытия.", // AMBIGUOUS_BOOK_STEMS: genitive of бытие
+        "и число их было велико.", // AMBIGUOUS_BOOK_FORMS: a count, not Numbers
+        "когда Иуда предал его.", // registered short name, narrated as a person
+        "when Judas betrayed him.", // the EN half of the same — "judas" is a German alias
     )
 
     @Test fun `growing negative corpus never emits or hijacks an unset sticky book`() {

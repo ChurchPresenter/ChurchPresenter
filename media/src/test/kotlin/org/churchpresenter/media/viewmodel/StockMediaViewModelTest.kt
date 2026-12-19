@@ -379,8 +379,8 @@ class StockMediaViewModelTest {
         vm.search("api-key")
         awaitUntil("the second search to land") { vm.items.map { it.id } == listOf("fresh") }
 
-        releaseSlowSearch.complete(Unit)   // the superseded request finally comes back
-        settle()                           // and gets its chance to run on the event queue
+        releaseSlowSearch.complete(Unit) // the superseded request finally comes back
+        settle() // and gets its chance to run on the event queue
 
         assertEquals(
             listOf("fresh"),

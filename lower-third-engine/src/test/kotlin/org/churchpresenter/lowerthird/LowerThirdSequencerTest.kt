@@ -42,7 +42,7 @@ class LowerThirdSequencerTest {
     ): T = runBlocking {
         val received = Channel<T>(capacity = 1)
         val collector = launch { flow.collect { received.trySend(it) } }
-        flow.subscriptionCount.first { it > 0 }   // no emit can be missed once this returns
+        flow.subscriptionCount.first { it > 0 } // no emit can be missed once this returns
         block()
         try {
             withTimeout(1_000) { received.receive() }

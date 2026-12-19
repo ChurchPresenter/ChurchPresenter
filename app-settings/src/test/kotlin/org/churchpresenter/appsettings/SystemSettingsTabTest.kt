@@ -908,7 +908,7 @@ class SystemSettingsTabTest {
 
     @Test
     fun `Export Settings writes the settings to the chosen file as json`() = runComposeUiTest {
-        val target = File(tempDir(), "backup")   // no extension: the export must add one
+        val target = File(tempDir(), "backup") // no extension: the export must add one
         givenFolderChooserReturns(target.path)
         stubSwingDialogs()
         setContent {
@@ -924,7 +924,7 @@ class SystemSettingsTabTest {
         assertTrue(written.exists(), "the export lands on a .json file even when the chosen name had none")
         val json = written.readText()
         assertTrue("\n" in json, "the export is pretty-printed for humans")
-        lenientJson.decodeFromString<AppSettings>(json)   // throws if malformed
+        lenientJson.decodeFromString<AppSettings>(json) // throws if malformed
         assertEquals("Settings exported successfully.", told.single())
     }
 
@@ -1088,7 +1088,7 @@ class SystemSettingsTabTest {
         val dotCentre = Offset(bounds.left - 11.5f * pathText.layoutInfo.density.density, bounds.center.y)
 
         onRoot().performMouseInput { moveTo(dotCentre) }
-        mainClock.advanceTimeBy(1_000)   // TooltipArea holds the tooltip back for 500ms
+        mainClock.advanceTimeBy(1_000) // TooltipArea holds the tooltip back for 500ms
         waitForIdle()
     }
 

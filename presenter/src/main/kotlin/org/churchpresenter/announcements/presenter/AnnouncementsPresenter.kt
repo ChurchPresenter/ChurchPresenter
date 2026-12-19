@@ -70,9 +70,9 @@ private fun AnnouncementsPresenterContent(
     showBackground: Boolean,
 ) {
     val isKey = outputRole == Constants.OUTPUT_ROLE_KEY
-    val settings   = appSettings.announcementsSettings
-    val textColor  = if (isKey) Color.White else parseHexColor(settings.textColor)
-    val bgColor    = if (!showBackground) Color.Transparent
+    val settings = appSettings.announcementsSettings
+    val textColor = if (isKey) Color.White else parseHexColor(settings.textColor)
+    val bgColor = if (!showBackground) Color.Transparent
                      else if (settings.backgroundColor == Constants.COLOR_VALUE_TRANSPARENT) Color.Transparent
                      else parseHexColor(settings.backgroundColor)
     val textStyle = announcementTextStyle(settings, textColor)
@@ -160,16 +160,16 @@ private fun AnnouncementsPresenterContent(
 }
 
 private fun positionToAlignment(position: String): Alignment = when (position) {
-    Constants.TOP_LEFT      -> Alignment.TopStart
-    Constants.TOP_CENTER    -> Alignment.TopCenter
-    Constants.TOP_RIGHT     -> Alignment.TopEnd
-    Constants.CENTER_LEFT   -> Alignment.CenterStart
-    Constants.CENTER        -> Alignment.Center
-    Constants.CENTER_RIGHT  -> Alignment.CenterEnd
-    Constants.BOTTOM_LEFT   -> Alignment.BottomStart
+    Constants.TOP_LEFT -> Alignment.TopStart
+    Constants.TOP_CENTER -> Alignment.TopCenter
+    Constants.TOP_RIGHT -> Alignment.TopEnd
+    Constants.CENTER_LEFT -> Alignment.CenterStart
+    Constants.CENTER -> Alignment.Center
+    Constants.CENTER_RIGHT -> Alignment.CenterEnd
+    Constants.BOTTOM_LEFT -> Alignment.BottomStart
     Constants.BOTTOM_CENTER -> Alignment.BottomCenter
-    Constants.BOTTOM_RIGHT  -> Alignment.BottomEnd
-    else                    -> Alignment.Center
+    Constants.BOTTOM_RIGHT -> Alignment.BottomEnd
+    else -> Alignment.Center
 }
 
 /** The announcement's type: its font, weight, style, shadow and alignment, in [textColor]. */
@@ -186,17 +186,17 @@ val announcementShadow = Shadow(
 )
 
 return TextStyle(
-    fontFamily     = fontFamily,
-    fontWeight     = if (settings.bold) FontWeight.Bold else FontWeight.Normal,
-    fontStyle      = if (settings.italic) FontStyle.Italic else FontStyle.Normal,
+    fontFamily = fontFamily,
+    fontWeight = if (settings.bold) FontWeight.Bold else FontWeight.Normal,
+    fontStyle = if (settings.italic) FontStyle.Italic else FontStyle.Normal,
     textDecoration = if (settings.underline) TextDecoration.Underline else TextDecoration.None,
-    shadow         = if (settings.shadow) announcementShadow else null,
+    shadow = if (settings.shadow) announcementShadow else null,
     textAlign = when (settings.horizontalAlignment) {
         Constants.LEFT -> TextAlign.Left
         Constants.RIGHT -> TextAlign.Right
         else -> TextAlign.Center
     },
-    color     = textColor
+    color = textColor
 )
 }
 
@@ -209,15 +209,15 @@ private fun slideAlignmentFor(position: String, isHorizontal: Boolean): Alignmen
 // For vertical slides: use position's horizontal component (left/center/right)
 return if (isHorizontal) {
     when {
-        position.startsWith("Top")    -> Alignment.TopCenter
+        position.startsWith("Top") -> Alignment.TopCenter
         position.startsWith("Bottom") -> Alignment.BottomCenter
-        else                                   -> Alignment.Center
+        else -> Alignment.Center
     }
 } else {
     when {
-        position.endsWith("Left")  -> Alignment.CenterStart
+        position.endsWith("Left") -> Alignment.CenterStart
         position.endsWith("Right") -> Alignment.CenterEnd
-        else                                -> Alignment.Center
+        else -> Alignment.Center
     }
 }
 }

@@ -383,14 +383,14 @@ class LottieRenderCacheTest {
         // The pixel count comes from the file header and the run lengths from the payload. A run
         // that overshoots must fill to the end and stop, not write past the frame.
         val payload = ByteBuffer.allocate(Int.SIZE_BYTES * 5).apply {
-            putInt(-4)                       // four literal pixels...
+            putInt(-4) // four literal pixels...
             putInt(0xFF0000FF.toInt())
             putInt(0xFF00FF00.toInt())
             putInt(0xFFFF0000.toInt())
             putInt(0xFFFFFFFF.toInt())
         }.array()
 
-        val decoded = ArgbRle.decodeArgbRle(payload, pixelCount = 2)  // ...into a two-pixel frame
+        val decoded = ArgbRle.decodeArgbRle(payload, pixelCount = 2) // ...into a two-pixel frame
 
         assertEquals(2, decoded.size)
         assertEquals(0xFF0000FF.toInt(), decoded[0])
@@ -400,11 +400,11 @@ class LottieRenderCacheTest {
     @Test
     fun `a solid run longer than the frame fills only the frame`() {
         val payload = ByteBuffer.allocate(Int.SIZE_BYTES * 2).apply {
-            putInt(10)                       // a ten-pixel run...
+            putInt(10) // a ten-pixel run...
             putInt(0xFF123456.toInt())
         }.array()
 
-        val decoded = ArgbRle.decodeArgbRle(payload, pixelCount = 3)  // ...into a three-pixel frame
+        val decoded = ArgbRle.decodeArgbRle(payload, pixelCount = 3) // ...into a three-pixel frame
 
         assertEquals(3, decoded.size)
         decoded.forEach { assertEquals(0xFF123456.toInt(), it) }

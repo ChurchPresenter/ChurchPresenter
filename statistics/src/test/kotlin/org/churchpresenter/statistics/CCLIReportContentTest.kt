@@ -128,7 +128,7 @@ class CCLIReportContentTest {
                 listOf(
                     verse("John", number = 16, count = 2),
                     verse("Psalms", number = 1, count = 4),
-                    verse("John", number = 17, count = 5),   // John now totals 7
+                    verse("John", number = 17, count = 5), // John now totals 7
                     verse("Acts", number = 2, count = 1),
                 ),
             ) {}

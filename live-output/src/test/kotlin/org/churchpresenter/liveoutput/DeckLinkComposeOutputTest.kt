@@ -153,8 +153,8 @@ class DeckLinkComposeOutputTest {
     @Test
     fun `skiaBgraToArgbPixels converts multiple pixels in order`() {
         val bytes = byteArrayOf(
-            0x00, 0x00, 0x00, 0xFF.toByte(),           // opaque black
-            0xFF.toByte(), 0xFF.toByte(), 0xFF.toByte(), 0xFF.toByte()  // opaque white
+            0x00, 0x00, 0x00, 0xFF.toByte(), // opaque black
+            0xFF.toByte(), 0xFF.toByte(), 0xFF.toByte(), 0xFF.toByte() // opaque white
         )
         val pixels = IntArray(2)
         skiaBgraToArgbPixels(bytes, pixels, 2)

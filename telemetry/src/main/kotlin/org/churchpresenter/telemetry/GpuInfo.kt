@@ -173,7 +173,7 @@ object GpuInfo {
         return try {
             enumerateWith { i, d -> Display.INSTANCE.EnumDisplayDevicesW(null, i, d, 0) }
         } catch (_: Throwable) {
-            emptyList()   // a missing user32 export must never stop the app starting
+            emptyList() // a missing user32 export must never stop the app starting
         }
     }
 

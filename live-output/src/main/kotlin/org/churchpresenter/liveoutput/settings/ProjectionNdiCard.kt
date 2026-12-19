@@ -314,7 +314,7 @@ private fun NdiRuntimeMessage(status: NdiRuntimeStatus) {
 
 /** One configured NDI output: its name, mode, size, rate and per-content-type toggles. */
 @Composable
-@Suppress("LongMethod")  // One card row, in the shape the sibling Browser Source card established.
+@Suppress("LongMethod") // One card row, in the shape the sibling Browser Source card established.
 private fun NdiOutputRow(
     index: Int,
     output: ScreenAssignment,

@@ -109,7 +109,7 @@ class STTPresenterPaceRenderTest {
     fun `without timings to measure, typing keeps its fixed speed`() {
         showing(typing.copy(matchSpeakerPace = true)) { speak ->
             speak(said(sentence, seconds = 0.0))
-            mainClock.advanceTimeBy(1_500)   // 53 letters at 25 ms
+            mainClock.advanceTimeBy(1_500) // 53 letters at 25 ms
             assertTrue(onScreen().endsWith("called"), "a server with no timings must not stall the typing")
         }
     }
@@ -118,7 +118,7 @@ class STTPresenterPaceRenderTest {
     fun `RSVP flashes one word at a time, the first at once`() {
         showing(rsvp) { speak ->
             speak(said(tenWords, seconds = 4.0))
-            mainClock.advanceTimeBy(100)   // half of one word's 200 ms at 300 a minute
+            mainClock.advanceTimeBy(100) // half of one word's 200 ms at 300 a minute
             assertEquals("one", onScreen(), "the first word goes up as soon as it is said, alone")
             assertEquals(tenWords.split(' '), flashesUntil("ten"))
         }
@@ -127,7 +127,7 @@ class STTPresenterPaceRenderTest {
     @Test
     fun `RSVP never flashes past its words a minute, and falls behind rather than skip`() {
         showing(rsvp.copy(matchSpeakerPace = true)) { speak ->
-            speak(said("warm up " + "w ".repeat(22).trim(), seconds = 3.0))   // a fast talker, measured
+            speak(said("warm up " + "w ".repeat(22).trim(), seconds = 3.0)) // a fast talker, measured
             mainClock.advanceTimeBy(30_000)
             speak(said(tenWords, seconds = 1.0).copy(id = 2, start = 13.0, end = 14.0))
             val started = mainClock.currentTime

@@ -68,7 +68,7 @@ class DuplicateFinderTest {
     fun `a Latin lookalike inside Cyrillic text still compares equal`() {
         // "Слава" with a Latin "a" in place of the Cyrillic one — indistinguishable on screen.
         val cyrillic = "Слава Богу"
-        val withLatinA = "Сл${'а'}в${'a'} Богу"   // second 'a' is Latin U+0061
+        val withLatinA = "Сл${'а'}в${'a'} Богу" // second 'a' is Latin U+0061
         assertTrue(
             DuplicateFinder.similarity(cyrillic, withLatinA) > 0.95,
             "homoglyphs are folded before comparison, got ${DuplicateFinder.similarity(cyrillic, withLatinA)}"
@@ -211,7 +211,7 @@ class DuplicateFinderTest {
 
     @Test
     fun `a Cyrillic lyric containing Latin lookalikes is flagged`() {
-        val file = song(temp, "mixed", "Слава", "Славa Богу")   // Latin 'a' in the lyric
+        val file = song(temp, "mixed", "Слава", "Славa Богу") // Latin 'a' in the lyric
         assertTrue(DuplicateFinder.hasHomoglyphs(file))
     }
 

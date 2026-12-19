@@ -50,7 +50,7 @@ private fun Route.bibleReadRoutes(
                         call.respond(HttpStatusCode.ServiceUnavailable, "Bible not loaded")
                         return@get
                     }
-                    val bookParam     = call.request.queryParameters[Constants.QUERY_PARAM_BOOK]
+                    val bookParam = call.request.queryParameters[Constants.QUERY_PARAM_BOOK]
                     val chapterFilter = call.request.queryParameters[Constants.QUERY_PARAM_CHAPTER]?.toIntOrNull()
 
                     // ── Numeric book id + chapter → return full chapter with verse text ──
@@ -118,13 +118,13 @@ private fun Route.dictionaryRoutes(
 ) {
                 get(Constants.ENDPOINT_DICTIONARY) {
                     if (!server.checkApiKey(call)) return@get
-                    val q       = call.request.queryParameters["q"] ?: ""
-                    val lang    = call.request.queryParameters["lang"]
-                    val filter  = call.request.queryParameters["filter"] ?: "all"
-                    val limit   = call.request.queryParameters["limit"]?.toIntOrNull() ?: 100
-                    val book    = call.request.queryParameters["book"]?.toIntOrNull()
+                    val q = call.request.queryParameters["q"] ?: ""
+                    val lang = call.request.queryParameters["lang"]
+                    val filter = call.request.queryParameters["filter"] ?: "all"
+                    val limit = call.request.queryParameters["limit"]?.toIntOrNull() ?: 100
+                    val book = call.request.queryParameters["book"]?.toIntOrNull()
                     val chapter = call.request.queryParameters["chapter"]?.toIntOrNull()
-                    val verse   = call.request.queryParameters["verse"]?.toIntOrNull()
+                    val verse = call.request.queryParameters["verse"]?.toIntOrNull()
                     val results = try {
                         strongsDictionary.search(q, lang, filter, limit, book, chapter, verse)
                     } catch (_: Exception) {
@@ -180,10 +180,10 @@ private fun Route.dictionaryRoutes(
                         call.respond(HttpStatusCode.BadRequest, """{"error":"missing number"}""")
                         return@get
                     }
-                    val limit   = call.request.queryParameters["limit"]?.toIntOrNull() ?: 25
-                    val book    = call.request.queryParameters["book"]?.toIntOrNull()
+                    val limit = call.request.queryParameters["limit"]?.toIntOrNull() ?: 25
+                    val book = call.request.queryParameters["book"]?.toIntOrNull()
                     val chapter = call.request.queryParameters["chapter"]?.toIntOrNull()
-                    val verse   = call.request.queryParameters["verse"]?.toIntOrNull()
+                    val verse = call.request.queryParameters["verse"]?.toIntOrNull()
                     val bible = _bible.value
                     if (bible == null) {
                         call.respond(HttpStatusCode.ServiceUnavailable, """{"error":"bible not loaded"}""")
@@ -197,8 +197,8 @@ private fun Route.dictionaryRoutes(
                     }
                     val verses = refs.map { ref ->
                         val bId = ref.substring(0, 3).toInt()
-                        val ch  = ref.substring(3, 6).toInt()
-                        val vs  = ref.substring(6, 9).toInt()
+                        val ch = ref.substring(3, 6).toInt()
+                        val vs = ref.substring(6, 9).toInt()
                         val bookName = bible.getBookName(bId) ?: "Book $bId"
                         val text = bible.getChapterVerses(bId, ch)
                             .firstOrNull { it.verseNumber == vs }?.verseText ?: ""

@@ -237,13 +237,13 @@ internal class SongsTabController(
         onSettingsChange { s ->
             s.copy(
                 songSettings = s.songSettings.copy(
-                    colWidthNumber      = dp[SongColumnId.NUMBER] ?: s.songSettings.colWidthNumber,
-                    colWidthTitle       = dp[SongColumnId.TITLE] ?: s.songSettings.colWidthTitle,
-                    colWidthSongbook    = dp[SongColumnId.SONGBOOK] ?: s.songSettings.colWidthSongbook,
-                    colWidthTune        = dp[SongColumnId.TUNE] ?: s.songSettings.colWidthTune,
-                    colWidthPlayCount   = dp[SongColumnId.PLAY_COUNT] ?: s.songSettings.colWidthPlayCount,
-                    colWidthAuthor      = dp[SongColumnId.AUTHOR] ?: s.songSettings.colWidthAuthor,
-                    colWidthComposer    = dp[SongColumnId.COMPOSER] ?: s.songSettings.colWidthComposer,
+                    colWidthNumber = dp[SongColumnId.NUMBER] ?: s.songSettings.colWidthNumber,
+                    colWidthTitle = dp[SongColumnId.TITLE] ?: s.songSettings.colWidthTitle,
+                    colWidthSongbook = dp[SongColumnId.SONGBOOK] ?: s.songSettings.colWidthSongbook,
+                    colWidthTune = dp[SongColumnId.TUNE] ?: s.songSettings.colWidthTune,
+                    colWidthPlayCount = dp[SongColumnId.PLAY_COUNT] ?: s.songSettings.colWidthPlayCount,
+                    colWidthAuthor = dp[SongColumnId.AUTHOR] ?: s.songSettings.colWidthAuthor,
+                    colWidthComposer = dp[SongColumnId.COMPOSER] ?: s.songSettings.colWidthComposer,
                 ),
                 songColOrder = columns.order,
                 songColWidthOrder = dp[SongColumnId.ORDER] ?: s.songColWidthOrder,

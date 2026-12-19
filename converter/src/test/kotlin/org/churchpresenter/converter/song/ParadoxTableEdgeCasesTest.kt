@@ -310,7 +310,7 @@ class ParadoxTableEdgeCasesTest {
         val folder = hymn("badblock")
         val memoFile = File(folder, "Songs.MB")
         val bytes = memoFile.readBytes()
-        bytes[0] = 9                                   // neither a large nor a packed block
+        bytes[0] = 9 // neither a large nor a packed block
         memoFile.writeBytes(bytes)
 
         assertTrue(ParadoxTable.parseSongs(File(folder, "Songs.DB")).single().sections.isEmpty())

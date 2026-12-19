@@ -217,7 +217,7 @@ class KeynoteDeckParserTest {
         val file = deck(
             Triple(1L, 1, document(2L)),
             Triple(2L, 2, show(1920f, 1080f, listOf(100L))),
-            Triple(100L, 4, slideNode(999L)),   // no object 999
+            Triple(100L, 4, slideNode(999L)), // no object 999
         )
         val scene = assertNotNull(KeynoteDeckParser.parse(file))
         assertEquals(1, scene.slides.size)
@@ -398,7 +398,7 @@ class KeynoteDeckParserTest {
             Triple(1L, 1, document(2L)),
             Triple(2L, 2, show(1920f, 1080f, listOf(100L))),
             Triple(100L, 4, slideNode(200L)),
-            Triple(200L, 5, slideWithDrawables(listOf(999L))),   // no object 999
+            Triple(200L, 5, slideWithDrawables(listOf(999L))), // no object 999
         )
         val slide = assertNotNull(KeynoteDeckParser.parse(file)).slides.single()
         assertNotNull(slide.gateReason)
