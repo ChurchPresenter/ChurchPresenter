@@ -76,13 +76,20 @@ import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.icons.generated.resources.ic_add
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing24
 
 private val PRESET_MENU_WIDTH = 300.dp
 private val SECTION_MENU_WIDTH = 320.dp
 
 internal val ORDER_COLUMN_WIDTH = 176.dp
 private val CHIP_HEIGHT = 30.dp
-private val CHIP_GAP = 5.dp
+private val CHIP_GAP = spacing04
 private val ChipShape = DefaultAppShapes.chip
 private const val DEFAULT_ORDER_ALPHA = 0.6f
 private const val DRAGGED_ALPHA = 0.5f
@@ -111,8 +118,8 @@ internal fun EditSongOrderColumn(state: EditSongState, sections: EditSongSection
             .background(AppTheme.colors.surfaceContainerLow),
     ) {
         Column(
-            modifier = Modifier.padding(start = 10.dp, end = 10.dp, top = 12.dp, bottom = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(start = spacing10, end = spacing10, top = spacing12, bottom = spacing08),
+            verticalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 ZoneLabel(stringResource(Res.string.song_order), Modifier.weight(1f))
@@ -135,8 +142,10 @@ internal fun EditSongOrderColumn(state: EditSongState, sections: EditSongSection
 
         HorizontalDivider(color = AppTheme.colors.outlineVariant)
         Column(
-            modifier = Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.fillMaxWidth().padding(
+                start = spacing10, end = spacing10, top = spacing08, bottom = spacing12,
+            ),
+            verticalArrangement = Arrangement.spacedBy(spacing04),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             AddSectionButton(sections, effective) { key -> setOrder(effective + key) }
@@ -162,7 +171,9 @@ private fun OrderChips(
     var dragged by remember { mutableIntStateOf(-1) }
     var dragOffset by remember { mutableFloatStateOf(0f) }
     Column(
-        modifier = modifier.verticalScroll(rememberScrollState()).padding(start = 10.dp, end = 10.dp, bottom = 8.dp),
+        modifier = modifier.verticalScroll(rememberScrollState()).padding(
+            start = spacing10, end = spacing10, bottom = spacing08,
+        ),
         verticalArrangement = Arrangement.spacedBy(CHIP_GAP),
     ) {
         effective.forEachIndexed { index, key ->
@@ -215,10 +226,10 @@ private fun OrderChip(key: String, section: WrittenSection?, onRemove: () -> Uni
             .height(CHIP_HEIGHT)
             .background(if (missing) Color.Transparent else ink.copy(alpha = 0.16f), ChipShape)
             .border(1.dp, if (missing) ink else Color.Transparent, ChipShape)
-            .padding(start = 4.dp, end = 2.dp)
+            .padding(start = spacing04, end = spacing02)
             .testTag(ORDER_CHIP_TAG + key),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         Icon(
             Icons.Default.DragIndicator,
@@ -325,7 +336,7 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
                             fontWeight = FontWeight.Bold,
                             color = ink,
                             modifier = Modifier.background(ink.copy(alpha = 0.16f), AppTheme.shapes.tag)
-                                .padding(horizontal = 5.dp, vertical = 3.dp),
+                                .padding(horizontal = spacing04, vertical = spacing02),
                         )
                     },
                     trailing = {
@@ -362,19 +373,19 @@ private fun OrderPreviewSections(state: EditSongState, sections: EditSongSection
     val untitled = stringResource(Res.string.song_background_untitled_section)
     val seen = mutableSetOf<String>()
     Column(
-        modifier = modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        modifier = modifier.padding(horizontal = spacing16, vertical = spacing12),
+        verticalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         effective.forEachIndexed { index, key ->
             val section = sections.of(key)
             val repeat = !seen.add(key)
             Column(
                 modifier = Modifier.alpha(if (repeat) REPEAT_ALPHA else 1f),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(spacing04),
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing08),
                 ) {
                     Text(
                         text = "${index + 1}",
@@ -409,14 +420,14 @@ private fun OrderPreviewSections(state: EditSongState, sections: EditSongSection
                             state.sectionNotes = if (cue.isEmpty()) state.sectionNotes - key
                             else state.sectionNotes + (key to cue)
                         },
-                        modifier = Modifier.padding(start = 26.dp),
+                        modifier = Modifier.padding(start = spacing24),
                     )
                 }
                 section?.lines?.forEach { line ->
                     Text(
                         text = line,
                         style = AppTheme.typography.body,
-                        modifier = Modifier.padding(start = 26.dp),
+                        modifier = Modifier.padding(start = spacing24),
                     )
                 }
             }

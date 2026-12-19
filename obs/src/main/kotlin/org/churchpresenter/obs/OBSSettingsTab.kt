@@ -38,6 +38,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.obs_connect
 import org.churchpresenter.strings.generated.resources.obs_default_scene
@@ -105,14 +107,14 @@ fun OBSSettingsTab(
         modifier = Modifier
             .fillMaxSize()
             .background(AppTheme.colors.surfaceVariant)
-            .padding(12.dp)
+            .padding(spacing12)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
                 .padding(end = SettingsScrollbarGutter),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(spacing12)
         ) {
             // ── Connection card ────────────────────────────────────────────────
             SettingsSection(
@@ -139,7 +141,7 @@ fun OBSSettingsTab(
 
                     SettingRow(label = Res.string.obs_host) {
                         Row(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(spacing08),
                             modifier = Modifier.widthIn(max = 350.dp)
                         ) {
                             TextField(
@@ -212,7 +214,7 @@ private fun ObsConnectionControls(
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing12)
     ) {
         if (status == OBSWebSocketManager.ConnectionStatus.CONNECTED) {
             StandardButton(
@@ -292,7 +294,7 @@ private fun ObsSceneMappingsCard(obs: OBSSettings, update: (OBSSettings.() -> OB
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(spacing08)
             ) {
                 val (mode0, label0) = pair[0]
                 Text(

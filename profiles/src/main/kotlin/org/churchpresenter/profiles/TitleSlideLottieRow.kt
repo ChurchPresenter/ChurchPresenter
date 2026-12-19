@@ -1,6 +1,7 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.foundation.layout.Arrangement
+import org.churchpresenter.theme.spacing04
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
@@ -59,7 +60,7 @@ internal fun TitleSlideLottieRow(
         Row(
             modifier = Modifier.width(SOURCE_FIELD_WIDTH + BROWSE_BUTTON_ROOM),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
         ) {
             TitleSlideTemplatePicker(
                 path = path,

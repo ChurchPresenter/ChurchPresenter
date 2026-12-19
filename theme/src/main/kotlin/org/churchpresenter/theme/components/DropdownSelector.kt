@@ -1,6 +1,9 @@
 package org.churchpresenter.theme.components
 
 import androidx.compose.foundation.VerticalScrollbar
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing10
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -71,10 +74,10 @@ fun DropdownSelector(
                 expanded = true
             }
             .padding(
-                start = 11.dp,
-                end = 11.dp,
-                top = if (compact) 2.dp else 4.dp,
-                bottom = if (compact) 2.dp else 4.dp,
+                start = spacing10,
+                end = spacing10,
+                top = if (compact) spacing02 else spacing04,
+                bottom = if (compact) spacing02 else spacing04,
             ),
         // The row wraps its content, which is shorter than the field's fixed height, so without
         // this it sits against the top edge and the value reads high in the box -- most visibly on
@@ -150,7 +153,7 @@ fun DropdownSelector(
                     Column(Modifier.verticalScroll(listState).padding(end = MENU_SCROLLBAR_GUTTER)) { items() }
                     VerticalScrollbar(
                         adapter = rememberScrollbarAdapter(listState),
-                        modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(end = 2.dp),
+                        modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(end = spacing02),
                     )
                 }
             }
@@ -185,7 +188,7 @@ fun DropdownSelector(
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
                     expanded.value = true
                 }
-                .padding(start = 11.dp, end = 11.dp, top = 4.dp, bottom = 4.dp),
+                .padding(start = spacing10, end = spacing10, top = spacing04, bottom = spacing04),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(verticalArrangement = Arrangement.Center) {

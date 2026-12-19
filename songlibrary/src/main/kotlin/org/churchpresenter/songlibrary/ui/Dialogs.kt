@@ -74,6 +74,10 @@ import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.songlibrary.generated.resources.close
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /**
  * The panel every dialog in this window is: an icon, a title and a line under it, a body, and a
@@ -98,9 +102,9 @@ fun LibraryDialog(
                 .border(1.dp, scheme.outlineVariant, AppTheme.shapes.feature),
         ) {
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 14.dp),
+                Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing12),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(11.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing10),
             ) {
                 Box(
                     Modifier.size(30.dp)
@@ -123,12 +127,14 @@ fun LibraryDialog(
                 )
             }
             Box(Modifier.fillMaxWidth().height(1.dp).background(scheme.outlineVariant))
-            Column(Modifier.padding(horizontal = 18.dp, vertical = 16.dp)) { body() }
+            Column(Modifier.padding(horizontal = spacing16, vertical = spacing16)) { body() }
             Box(Modifier.fillMaxWidth().height(1.dp).background(scheme.outlineVariant))
             Row(
-                Modifier.fillMaxWidth().background(scheme.background).padding(horizontal = 18.dp, vertical = 12.dp),
+                Modifier.fillMaxWidth().background(scheme.background).padding(
+                    horizontal = spacing16, vertical = spacing12,
+                ),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(9.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 Spacer(Modifier.weight(1f))
                 RowScopeFooter.footer()
@@ -251,9 +257,9 @@ fun BatchEditDialog(
             val on = ticked[field] == true
             Box(Modifier.fillMaxWidth().height(1.dp).background(scheme.onSurface.copy(alpha = HAIRLINE_ALPHA)))
             Row(
-                Modifier.fillMaxWidth().padding(vertical = 7.dp),
+                Modifier.fillMaxWidth().padding(vertical = spacing08),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(11.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing10),
             ) {
                 Checkbox(
                     checked = on,

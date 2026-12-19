@@ -35,6 +35,11 @@ import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.settings.OutputProfile
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /** The section list is this wide: the longest page name and a count beside it. */
 private val SECTION_NAV_WIDTH = 200.dp
@@ -67,19 +72,23 @@ internal fun ProfileSectionNav(
             .fillMaxHeight()
             .background(palette.sections),
     ) {
-        SearchField(query, onQueryChange, Modifier.padding(start = 10.dp, end = 10.dp, top = 12.dp, bottom = 6.dp))
+        SearchField(query, onQueryChange, Modifier.padding(
+            start = spacing10, end = spacing10, top = spacing12, bottom = spacing04,
+        ))
         val scroll = rememberScrollState()
         Box(Modifier.weight(1f)) {
             Column(
-                modifier = Modifier.fillMaxWidth().verticalScroll(scroll).padding(horizontal = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
+                modifier = Modifier.fillMaxWidth().verticalScroll(scroll).padding(horizontal = spacing08),
+                verticalArrangement = Arrangement.spacedBy(spacing02),
             ) {
                 var any = false
                 profileNavSections(profile).forEach { section ->
                     val pages = section.pages.filter { query.isBlank() || pageMatches(it) }
                     if (pages.isEmpty()) return@forEach
                     any = true
-                    GroupCaption(section.title, Modifier.padding(start = 10.dp, top = 14.dp, bottom = 6.dp))
+                    GroupCaption(
+                        section.title, Modifier.padding(start = spacing10, top = spacing12, bottom = spacing04),
+                    )
                     pages.forEach { page ->
                         NavItem(
                             page = page,
@@ -95,7 +104,7 @@ internal fun ProfileSectionNav(
                         text = stringResource(Res.string.profile_nav_no_matches),
                         fontSize = AppTheme.typography.caption.fontSize,
                         color = palette.faintText,
-                        modifier = Modifier.padding(12.dp),
+                        modifier = Modifier.padding(spacing12),
                     )
                 }
             }
@@ -122,9 +131,9 @@ private fun NavItem(
             .rowClick(onClick = onClick)
             .testTag(page.navTag())
             .then(page.guideTarget()?.let { Modifier.guideTarget(it) } ?: Modifier)
-            .padding(horizontal = 10.dp),
+            .padding(horizontal = spacing10),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         Icon(
             imageVector = page.icon,

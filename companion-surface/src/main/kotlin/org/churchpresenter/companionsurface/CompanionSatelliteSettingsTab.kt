@@ -89,6 +89,9 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.LabeledSwitch
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing24
 
 private val RECONNECT_DELAY_RANGE = 500..600_000
 private val GRID_RANGE = 1..99
@@ -102,7 +105,7 @@ private val MAX_BUTTON_FIELD_WIDTH = 200.dp
 private val PLACEMENT_ROW_HEIGHT = 44.dp
 private val PLACEMENT_LABEL_WIDTH = 156.dp
 private val PLACEMENT_FIELD_INDENT = PLACEMENT_LABEL_WIDTH + 8.dp
-private val PLACEMENT_ROW_GAP = 12.dp
+private val PLACEMENT_ROW_GAP = spacing12
 
 @Composable
 fun CompanionSatelliteSettingsTab(
@@ -138,14 +141,14 @@ fun CompanionSatelliteSettingsTab(
         modifier = Modifier
             .fillMaxSize()
             .background(AppTheme.colors.surfaceVariant)
-            .padding(12.dp)
+            .padding(spacing12)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
                 .padding(end = SettingsScrollbarGutter),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(spacing12)
         ) {
             connections.forEach { connection ->
                 CompanionConnectionCard(
@@ -187,7 +190,7 @@ private fun CompanionConnectionCard(
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(24.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing24)
         ) {
             // Left column — connection details
             Column(modifier = Modifier.weight(1f)) {
@@ -253,11 +256,11 @@ private fun CompanionPlacement(
     // The checkbox, rows and columns share the first line; bitmap size and the button cap share a
     // second line, lined up under the fields. horizontalScroll is the safety net if the window is
     // ever too narrow for either line.
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         Row(
             modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
             verticalAlignment = Alignment.Top,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing08)
         ) {
             LabeledCheckbox(
                 checked = checked,
@@ -281,7 +284,7 @@ private fun CompanionPlacement(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
                     .padding(start = PLACEMENT_FIELD_INDENT),
                 verticalAlignment = Alignment.Top,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(spacing08)
             ) {
                 CompanionNumberField(
                     stringResource(Res.string.companion_satellite_bitmap_size), shape.bitmapSize, BITMAP_RANGE,
@@ -345,7 +348,7 @@ private fun CompanionConnectRow(
         )
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing12)
     ) {
         if (
             state.status == CompanionConnectionStatus.CONNECTED ||
@@ -418,7 +421,7 @@ private fun CompanionConnectionFields(
 
     SettingRow(label = Res.string.companion_satellite_host) {
         Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
             modifier = Modifier.widthIn(max = 350.dp)
         ) {
             TextField(

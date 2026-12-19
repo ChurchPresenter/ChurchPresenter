@@ -28,6 +28,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import java.awt.Cursor
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 
 private const val GRIP_ALPHA = 0.16f
 private const val HOVER_ALPHA = 0.05f
@@ -86,7 +87,7 @@ internal fun PanelResizeHandle(
         modifier = modifier
             .width(HANDLE_WIDTH)
             .fillMaxHeight()
-            .padding(vertical = 8.dp)
+            .padding(vertical = spacing08)
             .background(
                 if (hovered && !collapsed) AppTheme.colors.onSurface.copy(alpha = HOVER_ALPHA)
                 else Color.Transparent,
@@ -116,8 +117,8 @@ internal fun PanelResizeHandle(
         if (!collapsed) {
             val gripColor = if (dragging) AppTheme.colors.primary
             else AppTheme.colors.onSurface.copy(alpha = GRIP_ALPHA)
-            Grip(gripColor, Modifier.align(Alignment.TopCenter).padding(top = 8.dp))
-            Grip(gripColor, Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp))
+            Grip(gripColor, Modifier.align(Alignment.TopCenter).padding(top = spacing08))
+            Grip(gripColor, Modifier.align(Alignment.BottomCenter).padding(bottom = spacing08))
         }
         IconButton(
             icon = icon,

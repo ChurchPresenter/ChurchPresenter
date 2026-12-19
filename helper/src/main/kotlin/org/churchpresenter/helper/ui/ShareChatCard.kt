@@ -47,6 +47,9 @@ import org.churchpresenter.strings.generated.resources.helper_send_chat_sent
 import org.churchpresenter.strings.generated.resources.helper_send_chat_title
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /**
  * "Send this chat": the conversation exactly as it will be sent, already masked, an optional note on
@@ -74,9 +77,9 @@ internal fun ShareChatCard(state: HelperState, inputs: HelperInputs, send: ChatS
             .fillMaxWidth()
             .background(lifted(CARD_LIFT), shape)
             .border(1.dp, colors.outlineVariant, shape)
-            .padding(start = 13.dp, end = 13.dp, top = 13.dp, bottom = 12.dp)
+            .padding(start = spacing12, end = spacing12, top = spacing12, bottom = spacing12)
             .testTag("helper.shareChat"),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         if (result == ChatSendResult.SENT) {
             // Answered: the question above it would read as still waiting.
@@ -103,7 +106,7 @@ internal fun ShareChatCard(state: HelperState, inputs: HelperInputs, send: ChatS
                 .heightIn(max = PREVIEW_HEIGHT)
                 .background(colors.surface, AppTheme.shapes.m)
                 .verticalScroll(rememberScrollState())
-                .padding(8.dp)
+                .padding(spacing08)
                 .testTag("helper.shareChat.preview"),
         )
         ShareChatFields(

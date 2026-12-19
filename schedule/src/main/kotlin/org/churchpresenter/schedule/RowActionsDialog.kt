@@ -59,6 +59,11 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing24
 
 /**
  * Edits what a schedule row does when it goes live (`docs/SHOW_CONTROL.md`, Cue actions): a list of
@@ -94,28 +99,28 @@ internal fun RowActionsDialogContent(
     var draft by remember(row.id, actions) { mutableStateOf(actions) }
     LaunchedEffect(Unit) { choices.onOpen() }
     Panel(modifier = Modifier.fillMaxWidth(), color = AppTheme.colors.surface) {
-        Column(modifier = Modifier.padding(24.dp)) {
+        Column(modifier = Modifier.padding(spacing24)) {
             Text(
                 stringResource(Res.string.row_actions_for, row.displayText),
                 style = AppTheme.typography.headline,
             )
-            Spacer(Modifier.padding(top = 4.dp))
+            Spacer(Modifier.padding(top = spacing04))
             Text(
                 stringResource(Res.string.row_actions_hint),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
             )
-            Spacer(Modifier.padding(top = 12.dp))
+            Spacer(Modifier.padding(top = spacing12))
             HorizontalDivider()
             Column(
-                modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = spacing12),
+                verticalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 ActionCards(draft, choices, rows) { draft = it }
             }
             HorizontalDivider()
-            Spacer(Modifier.padding(top = 12.dp))
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Spacer(Modifier.padding(top = spacing12))
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 AddActionButton { kind -> draft = draft + newAction(kind, choices, rows) }
                 Spacer(Modifier.weight(1f))
                 StandardButton(
@@ -178,7 +183,7 @@ fun ActionListEditor(
 ) {
     val choices = LocalActionChoices.current
     LaunchedEffect(Unit) { choices.onOpen() }
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(spacing08)) {
         ActionCards(actions, choices, rows, onChange)
         AddActionButton { kind -> onChange(actions + newAction(kind, choices, rows)) }
     }
@@ -201,8 +206,8 @@ private fun RowActionCard(
             .fillMaxWidth()
             .testTag(rowActionCardTag(index))
             .background(AppTheme.colors.surfaceVariant.copy(alpha = 0.5f), AppTheme.shapes.control)
-            .padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+            .padding(start = spacing12, end = spacing04, top = spacing04, bottom = spacing10),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(

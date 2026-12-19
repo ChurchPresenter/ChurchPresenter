@@ -73,6 +73,11 @@ import org.churchpresenter.strings.generated.resources.macro_builder_untitled
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /** The key that runs the Run Macro key [slot] (from 1), as it reads on screen, or blank for none. */
 @Composable
@@ -85,10 +90,10 @@ internal fun MacroBuilderList(model: MacroBuilderModel, shortcuts: ShortcutMap, 
     val query = model.query.trim()
     val shown = model.drafts.withIndex().filter { query.isEmpty() || it.value.name.contains(query, ignoreCase = true) }
     Column(
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
         modifier = modifier.background(AppTheme.colors.surfaceContainer).padding(
-            horizontal = 10.dp,
-            vertical = 14.dp,
+            horizontal = spacing10,
+            vertical = spacing12,
         ),
     ) {
         Text(
@@ -97,17 +102,17 @@ internal fun MacroBuilderList(model: MacroBuilderModel, shortcuts: ShortcutMap, 
             fontWeight = FontWeight.Bold,
             letterSpacing = 0.8.sp,
             color = AppTheme.colors.onSurfaceVariant,
-            modifier = Modifier.padding(start = 8.dp, bottom = 2.dp),
+            modifier = Modifier.padding(start = spacing08, bottom = spacing02),
         )
         Text(
             stringResource(Res.string.macro_builder_list_hint),
             fontSize = AppTheme.typography.overline.fontSize,
             lineHeight = 14.sp,
             color = AppTheme.colors.onSurfaceVariant,
-            modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
+            modifier = Modifier.padding(start = spacing08, end = spacing08, bottom = spacing08),
         )
         ScrollingColumn(
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(spacing04),
             modifier = Modifier.weight(1f),
         ) {
             // Reordering is by place in the whole list, so it is off while a search hides some.
@@ -182,7 +187,7 @@ private fun MacroListRow(row: ListRow, actions: RowActions, index: Int, reorder:
     Box {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
             modifier = Modifier
                 .then(if (reorder == null) Modifier else Modifier.reorderPlacement(reorder, index, shape))
                 .fillMaxWidth()
@@ -217,7 +222,7 @@ private fun MacroListRow(row: ListRow, actions: RowActions, index: Int, reorder:
                     },
                 )
                 .rowClick(role = Role.Tab, onClick = actions.onPick)
-                .padding(start = 4.dp, end = 10.dp),
+                .padding(start = spacing04, end = spacing10),
         ) {
             MacroListRowContent(row, vector)
         }
@@ -323,4 +328,4 @@ private fun moveKey(event: KeyEvent, index: Int, onMove: ((Int) -> Unit)?): Bool
 }
 
 private val ROW_HEIGHT = 34.dp
-private val ROW_GAP = 4.dp
+private val ROW_GAP = spacing04

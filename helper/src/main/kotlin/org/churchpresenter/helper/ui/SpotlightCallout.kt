@@ -38,6 +38,11 @@ import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.helper_name
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 private const val POP_DELAY_MS = 550
 private const val POP_MS = 500
@@ -59,8 +64,8 @@ private val POP_EASING = CubicBezierEasing(0.2f, 0.9f, 0.3f, 1.3f)
 private val AVATAR = 32.dp
 private val AVATAR_OUT = 19.dp
 private val AVATAR_EDGE = 2.dp
-private val BUBBLE_GAP = 18.dp
-private val UNDER_GAP = 8.dp
+private val BUBBLE_GAP = spacing16
+private val UNDER_GAP = spacing08
 private val BUBBLE_MAX = 250.dp
 
 /**
@@ -155,7 +160,7 @@ private fun HintBubble(hint: String, modifier: Modifier) {
             .shadow(12.dp, shape)
             .background(AppTheme.colors.surfaceContainerHigh, shape)
             .border(1.dp, AppTheme.colors.outlineVariant, shape)
-            .padding(start = 12.dp, end = 12.dp, top = 9.dp, bottom = 10.dp),
+            .padding(start = spacing12, end = spacing12, top = spacing08, bottom = spacing10),
     ) {
         Text(
             stringResource(Res.string.helper_name).uppercase(),
@@ -169,7 +174,7 @@ private fun HintBubble(hint: String, modifier: Modifier) {
             color = AppTheme.colors.onSurface,
             fontSize = AppTheme.typography.label.fontSize,
             lineHeight = 18.sp,
-            modifier = Modifier.padding(top = 3.dp),
+            modifier = Modifier.padding(top = spacing02),
         )
     }
 }

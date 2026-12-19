@@ -68,6 +68,10 @@ import org.churchpresenter.icons.generated.resources.ic_close
 import org.jetbrains.compose.resources.painterResource
 import androidx.compose.ui.semantics.semantics
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 
 /**
  * The pane's header, as the design has it: the service's span (`10:00 – 11:09 AM · 69 min`), then
@@ -90,11 +94,11 @@ internal fun RunOfShowHeader(
     val scheme = AppTheme.colors
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(7.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         modifier = Modifier
             .fillMaxWidth()
             .height(CalendarMetrics.sectionHeaderHeight)
-            .padding(horizontal = 13.dp),
+            .padding(horizontal = spacing12),
     ) {
         Text(
             text = runMeta(service),
@@ -145,7 +149,7 @@ internal fun RunOfShowHeader(
 private fun ClockChip(now: LocalTime?, previewing: Boolean, onStep: () -> Unit, onReset: () -> Unit) {
     val hint = if (previewing) Res.string.calendar_run_clock_tip_stepped else Res.string.calendar_run_clock_tip
     val clockName = stringResource(Res.string.calendar_run_clock)
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing02)) {
         Tooltip(stringResource(hint)) {
             ActionChip(
                 label = now?.let { clockText(it, LocalUse24HourClock.current) }
@@ -240,12 +244,12 @@ private fun AttentionChip(count: Int) {
     Tooltip(stringResource(Res.string.calendar_needs_attention_tip)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
             modifier = Modifier
                 .height(HEADER_ACTION_HEIGHT)
                 .clip(AppTheme.shapes.row)
                 .background(danger.bottom)
-                .padding(horizontal = 7.dp),
+                .padding(horizontal = spacing08),
         ) {
             Icon(Icons.Filled.Warning, contentDescription = null, tint = danger.ink, modifier = Modifier.size(10.dp))
             Text(

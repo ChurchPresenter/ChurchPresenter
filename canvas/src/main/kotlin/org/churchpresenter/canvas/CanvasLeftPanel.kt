@@ -80,6 +80,10 @@ import org.churchpresenter.sharedui.composables.rememberRowHover
 import org.churchpresenter.sharedui.composables.rowPad
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 /* The Canvas tab's left panel: the scenes, and the selected scene's sources. */
 
@@ -89,9 +93,9 @@ internal fun CanvasTabScope.CanvasLeftPanel(sceneViewModel: SceneViewModel) {
         modifier = Modifier
             .width(with(density) { leftPanelPx.toDp() })
             .fillMaxHeight()
-            .padding(start = 4.dp, top = 4.dp, bottom = 4.dp)
+            .padding(start = spacing04, top = spacing04, bottom = spacing04)
             .bibleListCard()
-            .padding(8.dp)
+            .padding(spacing08)
     ) {
         // Scene selector section
         Text(
@@ -102,7 +106,7 @@ internal fun CanvasTabScope.CanvasLeftPanel(sceneViewModel: SceneViewModel) {
         Spacer(Modifier.height(4.dp))
         CanvasSceneList(sceneViewModel, Modifier.weight(CANVAS_SCENE_LIST_WEIGHT).fillMaxWidth())
 
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
             StandardButton(
                 text = stringResource(Res.string.canvas_new_scene),
                 onClick = { sceneViewModel.addScene() },
@@ -173,7 +177,7 @@ private fun CanvasTabScope.CanvasSceneList(sceneViewModel: SceneViewModel, listM
     @OptIn(ExperimentalFoundationApi::class)
     LazyColumn(
         modifier = listModifier,
-        verticalArrangement = Arrangement.spacedBy(rowPad(2.dp)),
+        verticalArrangement = Arrangement.spacedBy(rowPad(spacing02)),
     ) {
         items(sceneViewModel.scenes) { scene ->
             SceneRow(sceneViewModel, scene, presentationBounds0, displayAr0, canvasOutputs)
@@ -209,7 +213,7 @@ private fun CanvasTabScope.SceneRow(
             .clip(BibleListRowShape)
             .background(sceneColors.background)
             .hoverable(sceneHover)
-            .padding(start = 10.dp, end = 8.dp, top = rowPad(4.dp), bottom = rowPad(4.dp)),
+            .padding(start = spacing10, end = spacing08, top = rowPad(spacing04), bottom = rowPad(spacing04)),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (isRenaming) {
@@ -332,7 +336,7 @@ private fun CanvasTabScope.CanvasSourcePanel(
     val placementTexts = placementTexts(dual = sourceLayouts.size > 1)
     LazyColumn(
         modifier = listModifier,
-        verticalArrangement = Arrangement.spacedBy(rowPad(2.dp)),
+        verticalArrangement = Arrangement.spacedBy(rowPad(spacing02)),
     ) {
         // Render in reverse order so top item = front
         items(currentScene.sources.reversed()) { source ->
@@ -342,7 +346,7 @@ private fun CanvasTabScope.CanvasSourcePanel(
 
     // Source toolbar
     Row(
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing02),
         modifier = Modifier.fillMaxWidth()
     ) {
         AddSourceButton(sceneViewModel)
@@ -369,7 +373,7 @@ private fun CanvasTabScope.SourceRow(
             .clip(BibleListRowShape)
             .background(sourceColors.background)
             .hoverable(sourceHover)
-            .padding(start = 4.dp, end = 4.dp, top = rowPad(2.dp), bottom = rowPad(2.dp)),
+            .padding(start = spacing04, end = spacing04, top = rowPad(spacing02), bottom = rowPad(spacing02)),
         verticalAlignment = Alignment.CenterVertically
     ) {
         SourceRowToggles(sceneViewModel, source)

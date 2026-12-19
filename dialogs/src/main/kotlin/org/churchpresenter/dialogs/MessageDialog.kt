@@ -58,6 +58,9 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /**
  * Puts a message up (`docs/SHOW_CONTROL.md`, Messages): a saved one or one typed here, its
@@ -122,13 +125,13 @@ internal fun MessageDialogContent(
                 onClose = onDismiss,
             )
             SettingsScrollColumn(
-                modifier = Modifier.weight(1f).padding(start = LIVE_TOOL_BODY_PADDING, end = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.weight(1f).padding(start = LIVE_TOOL_BODY_PADDING, end = spacing10),
+                verticalArrangement = Arrangement.spacedBy(spacing12),
             ) {
                 Spacer(Modifier.height(4.dp))
                 if (templates.isNotEmpty()) {
                     LiveToolSectionLabel(stringResource(Res.string.message_saved))
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                         templates.forEach { template ->
                             FilterChip(
                                 label = template.name,

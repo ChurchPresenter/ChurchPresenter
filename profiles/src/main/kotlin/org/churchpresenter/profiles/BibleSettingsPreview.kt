@@ -37,6 +37,7 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleTranslationSettings
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
 
 private const val EMPTY_NOTE_ALPHA = 0.45f
 
@@ -206,7 +207,7 @@ internal fun BiblePreviewPanel(
                     Res.string.bible_preview_full_screen
                 },
             ),
-            modifier = Modifier.align(Alignment.TopStart).padding(6.dp),
+            modifier = Modifier.align(Alignment.TopStart).padding(spacing04),
         )
     }
 }

@@ -40,6 +40,11 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
 
 /** The preview column's width: a 400dp picture and its padding. */
 private val PREVIEW_COLUMN_WIDTH = 440.dp
@@ -89,8 +94,8 @@ internal fun ProfilePreviewColumn(
             modifier = Modifier
                 .fillMaxWidth()
                 .verticalScroll(scroll)
-                .padding(horizontal = 20.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+                .padding(horizontal = spacing20, vertical = spacing16),
+            verticalArrangement = Arrangement.spacedBy(spacing10),
         ) {
             PreviewToolbar(
                 pageLabel = pageLabel,
@@ -154,8 +159,8 @@ internal fun PreviewSideCard(modifier: Modifier = Modifier, content: @Composable
             .clip(shape)
             .background(palette.card)
             .border(1.dp, palette.cardBorder, shape)
-            .padding(14.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(spacing12),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
         content = content,
     )
 }
@@ -164,7 +169,7 @@ internal fun PreviewSideCard(modifier: Modifier = Modifier, content: @Composable
 @Composable
 private fun LiveOnCard(usedBy: List<String>, onOpenOutputs: () -> Unit) {
     PreviewSideCard(Modifier.testTag(LIVE_ON_CARD_TAG)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing10)) {
             Icon(
                 Icons.Filled.Tv,
                 contentDescription = null,

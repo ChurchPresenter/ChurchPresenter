@@ -13,7 +13,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.server_url_copy
 import org.churchpresenter.strings.generated.resources.show_qr_code
@@ -25,6 +24,8 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 
 /** An address of this server in a monospace well, with Copy and QR beside it. */
 @Composable
@@ -36,7 +37,7 @@ internal fun AddressRow(
     /** Buttons of the row's own, before Copy. */
     extraActions: @Composable () -> Unit = {},
 ) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         SelectionContainer(modifier = Modifier.weight(1f)) {
             Text(
                 text = url,
@@ -46,7 +47,7 @@ internal fun AddressRow(
                 modifier = Modifier
                     .fillMaxWidth()
                     .sunken(AppTheme.shapes.control, elevationPalette())
-                    .padding(horizontal = 12.dp, vertical = 9.dp),
+                    .padding(horizontal = spacing12, vertical = spacing08),
             )
         }
         extraActions()

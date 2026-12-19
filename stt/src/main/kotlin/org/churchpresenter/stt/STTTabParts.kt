@@ -60,6 +60,9 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.core.models.stt.STTSegment
 import org.churchpresenter.core.models.stt.HighlightedWord
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 private const val IN_PROGRESS_ALPHA = 0.6f
 
@@ -82,7 +85,7 @@ internal fun ConnectionBar(
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing04)
     ) {
         TextField(
             value = urlInput,
@@ -242,12 +245,14 @@ internal fun LivePreview(sttManager: STTManager, view: STTTabView, urlInput: Str
                 )
             }
             if (view.layout == STTTabView.LAYOUT_STACKED) {
-                Column(Modifier.fillMaxSize().padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.fillMaxSize().padding(
+                    top = spacing04,
+                ), verticalArrangement = Arrangement.spacedBy(spacing08)) {
                     if (showTranscription) transcription(Modifier.weight(1f).fillMaxWidth())
                     if (showTranslation) translation(Modifier.weight(1f).fillMaxWidth())
                 }
             } else {
-                Row(Modifier.fillMaxSize().padding(top = 4.dp)) {
+                Row(Modifier.fillMaxSize().padding(top = spacing04)) {
                     if (showTranscription) transcription(Modifier.weight(1f).fillMaxHeight())
                     if (showTranslation) translation(Modifier.weight(1f).fillMaxHeight())
                 }
@@ -275,7 +280,7 @@ private fun TranscriptColumn(
         scrollState.animateScrollTo(scrollState.maxValue)
     }
     Box(modifier = modifier) {
-        Column(modifier = Modifier.fillMaxSize().verticalScroll(scrollState).padding(4.dp)) {
+        Column(modifier = Modifier.fillMaxSize().verticalScroll(scrollState).padding(spacing04)) {
             Text(
                 title,
                 style = AppTheme.typography.captionSmall,
@@ -287,7 +292,7 @@ private fun TranscriptColumn(
                 Text(
                     text = applyHighlighting(segment.text, highlighting.words, highlighting.enabled, color),
                     style = style,
-                    modifier = Modifier.padding(vertical = 1.dp)
+                    modifier = Modifier.padding(vertical = spacing01)
                 )
             }
             if (inProgress.isNotBlank()) {
@@ -295,7 +300,7 @@ private fun TranscriptColumn(
                     text = inProgress,
                     style = style,
                     color = color.copy(alpha = IN_PROGRESS_ALPHA),
-                    modifier = Modifier.padding(vertical = 1.dp)
+                    modifier = Modifier.padding(vertical = spacing01)
                 )
             }
         }

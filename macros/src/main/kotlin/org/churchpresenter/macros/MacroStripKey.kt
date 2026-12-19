@@ -32,6 +32,8 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
 
 /**
  * One macro as a 48dp square key on the Macros strip: its color as a light, its icon (or its
@@ -101,7 +103,7 @@ private fun StripKeyFace(
             .semantics { contentDescription = clickLabel },
     ) {
         Box(
-            Modifier.align(Alignment.TopStart).padding(5.dp).size(5.dp).clip(CircleShape)
+            Modifier.align(Alignment.TopStart).padding(spacing04).size(5.dp).clip(CircleShape)
                 .background(color.copy(alpha = if (running) 1f else LED_OFF)),
         )
         if (vector != null) {
@@ -109,7 +111,7 @@ private fun StripKeyFace(
                 vector,
                 contentDescription = null,
                 tint = if (running) AppTheme.colors.shine else color,
-                modifier = Modifier.padding(bottom = 3.dp).size(20.dp),
+                modifier = Modifier.padding(bottom = spacing02).size(20.dp),
             )
         } else {
             Text(
@@ -117,11 +119,11 @@ private fun StripKeyFace(
                 fontSize = AppTheme.typography.subtitle.fontSize,
                 fontWeight = FontWeight.Bold,
                 color = if (running) AppTheme.colors.shine else color,
-                modifier = Modifier.padding(bottom = 3.dp),
+                modifier = Modifier.padding(bottom = spacing02),
             )
         }
         Box(
-            Modifier.align(Alignment.BottomCenter).padding(horizontal = 6.dp, vertical = 4.dp)
+            Modifier.align(Alignment.BottomCenter).padding(horizontal = spacing04, vertical = spacing04)
                 .fillMaxWidth().height(2.dp).clip(AppTheme.shapes.xs)
                 .background(AppTheme.colors.projector.copy(alpha = TRACK_ALPHA)),
         ) {

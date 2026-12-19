@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
 
 private const val LIGHT_THEME_BEZEL_COLOR = 0xFF2B2B2B
 private const val DARK_THEME_BEZEL_COLOR = 0xFF585858
@@ -28,7 +29,7 @@ private const val DEFAULT_SCREEN_COLOR = 0xFF1A1A1A
 private const val DARK_SURFACE_LUMINANCE = 0.5f
 
 /** Gap between the bezel's outer edge and the screen, on every side. */
-private val BEZEL_PADDING = 6.dp
+private val BEZEL_PADDING = spacing04
 private val NECK_WIDTH = 16.dp
 private val NECK_HEIGHT = 10.dp
 private val BASE_WIDTH = 56.dp

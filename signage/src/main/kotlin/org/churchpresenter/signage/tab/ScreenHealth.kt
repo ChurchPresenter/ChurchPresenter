@@ -30,6 +30,10 @@ import org.churchpresenter.strings.generated.resources.signage_chip_percent
 import org.churchpresenter.strings.generated.resources.signage_chip_temperature
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /**
  * Only what needs a look on a connected screen, as amber chips: memory from 90% and temperature from
@@ -48,7 +52,9 @@ internal fun StrainChips(status: PlayerMessage.Status?) {
         },
     )
     if (chips.isEmpty()) return
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(spacing04), verticalArrangement = Arrangement.spacedBy(spacing04),
+    ) {
         chips.forEach { (name, value) -> HealthChip(stringResource(name), value, warn) }
     }
 }
@@ -85,7 +91,7 @@ internal fun HealthGrid(status: PlayerMessage.Status?) {
             Column(
                 modifier = Modifier.weight(1f)
                     .background(if (strained) warn.copy(alpha = STRAINED_WASH) else Color.Transparent)
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                    .padding(horizontal = spacing12, vertical = spacing10),
             ) {
                 Text(
                     stringResource(name),
@@ -99,7 +105,7 @@ internal fun HealthGrid(status: PlayerMessage.Status?) {
                     fontWeight = FontWeight.SemiBold,
                     color = if (strained) warn else AppTheme.colors.onSurface,
                     maxLines = 1,
-                    modifier = Modifier.padding(top = 3.dp),
+                    modifier = Modifier.padding(top = spacing02),
                 )
             }
         }

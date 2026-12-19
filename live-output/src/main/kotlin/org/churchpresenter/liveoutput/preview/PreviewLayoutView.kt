@@ -59,9 +59,12 @@ import java.awt.Cursor
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing00
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
 
 private val DIVIDER = 6.dp
-private val AREA_GAP = 4.dp
+private val AREA_GAP = spacing04
 
 /** A preview with no output yet, in edit mode: a 16:9 placeholder the controls sit on. */
 private const val EMPTY_ASPECT = 16f / 9f
@@ -121,7 +124,7 @@ private fun AreaView(
     if (across) {
         Row(
             modifier.then(if (fills) Modifier.fillMaxHeight() else Modifier).onSizeChanged { size = it },
-            horizontalArrangement = Arrangement.spacedBy(if (edits == null) AREA_GAP else 0.dp),
+            horizontalArrangement = Arrangement.spacedBy(if (edits == null) AREA_GAP else spacing00),
         ) {
             area.children.indices.forEach { index ->
                 child(index, Modifier.weight(area.ratios.getOrElse(index) { 1f }.coerceAtLeast(MIN_WEIGHT)))
@@ -133,7 +136,7 @@ private fun AreaView(
     } else {
         Column(
             modifier.then(if (fills) Modifier.fillMaxHeight() else Modifier).onSizeChanged { size = it },
-            verticalArrangement = Arrangement.spacedBy(if (edits == null) AREA_GAP else 0.dp),
+            verticalArrangement = Arrangement.spacedBy(if (edits == null) AREA_GAP else spacing00),
         ) {
             area.children.indices.forEach { index ->
                 val placed = if (fills) {
@@ -213,13 +216,13 @@ private fun AreaControls(
     val root = edits.root
     Column(
         modifier
-            .padding(4.dp)
+            .padding(spacing04)
             .background(AppTheme.colors.surface.copy(alpha = CONTROLS_ALPHA), AppTheme.shapes.m)
-            .padding(4.dp)
+            .padding(spacing04)
             .testTag(previewAreaTag(path)),
     ) {
         OutputPicker(area, path, entries, edits)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(spacing02)) {
             listOf(
                 Constants.TOP to Res.string.top,
                 Constants.MIDDLE to Res.string.middle,
@@ -233,7 +236,7 @@ private fun AreaControls(
                     )
                 }
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(spacing02)) {
             StandardButton(
                 text = stringResource(Res.string.preview_layout_split_across),
                 onClick = { edits.onRoot(root.splitAt(path, SPLIT_ACROSS)) },

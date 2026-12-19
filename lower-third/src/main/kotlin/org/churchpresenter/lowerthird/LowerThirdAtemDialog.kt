@@ -52,6 +52,8 @@ import org.churchpresenter.atem.formatAtemFps
 import org.churchpresenter.lowerthird.render.LottieRenderCache
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 /** The Send to ATEM dialog: mode, slot, clip capacity, and preparation and upload progress. */
 @Composable
@@ -66,7 +68,7 @@ internal fun LowerThirdTabScope.LowerThirdAtemDialog() {
         onDismissRequest = { if (!atemBusy) showAtemDialog = false },
         title = { Text(stringResource(Res.string.atem_send_to_atem)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
                 // Mode selection
                 Text(stringResource(Res.string.atem_upload_mode), style = AppTheme.typography.captionStrong)
                 AtemUploadModeRow()
@@ -199,13 +201,13 @@ private fun LowerThirdTabScope.AtemFrameWarnings() {
 @Composable
 private fun LowerThirdTabScope.AtemSlotPicker() {
     // Slot — dropdown when slots are loaded, text field fallback
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
         Text(stringResource(Res.string.atem_slot), style = AppTheme.typography.captionStrong)
         when {
             atemSlotsLoading -> {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing08),
                 ) {
                     ProgressSpinner(size = ProgressSpinnerSize.Inline)
                     Text(stringResource(Res.string.atem_loading_slots), style = AppTheme.typography.caption)

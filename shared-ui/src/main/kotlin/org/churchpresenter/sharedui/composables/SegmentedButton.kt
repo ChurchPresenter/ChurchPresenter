@@ -42,6 +42,9 @@ import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing00
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
 import org.churchpresenter.theme.TypeSizes
 
 /** Tight enough that a two-line label still fits a segment sized for one and a bit. */
@@ -50,7 +53,7 @@ private const val LINE_HEIGHT_RATIO = 1.15f
 private const val ICON_SCALE = 1.1f
 private const val SEGMENT_HOVER_ALPHA = 0.08f
 private val SEGMENT_HOVER_SHIFT = 1.dp
-private val TRACK_INSET = 3.dp
+private val TRACK_INSET = spacing02
 private val SEGMENT_GAP = 9.dp
 private val DIVIDER_WIDTH = 1.dp
 private const val DIVIDER_HEIGHT_FRACTION = 0.5f
@@ -65,7 +68,7 @@ fun <T> SegmentedButton(
     buttonWidth: Dp = 40.dp,
     buttonHeight: Dp = 40.dp,
     fontSize: TextUnit = TypeSizes.title,
-    contentPadding: PaddingValues = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
+    contentPadding: PaddingValues = PaddingValues(horizontal = spacing04, vertical = spacing00),
     compactColumns: Int? = null,
     /** How many lines a label may take before it is ellipsized. One, unless the caller says more. */
     maxLines: Int = 1,
@@ -129,7 +132,7 @@ private fun <T> SegmentedButtonGrid(
     val style = SegmentStyle(fontSize, contentPadding, maxLines)
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        verticalArrangement = Arrangement.spacedBy(spacing04)
     ) {
         items.chunked(columns).forEach { rowItems ->
             Row(

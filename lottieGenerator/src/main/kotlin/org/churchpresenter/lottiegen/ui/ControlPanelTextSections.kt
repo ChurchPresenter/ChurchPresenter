@@ -26,7 +26,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.lottiegen.LottieGenState
 import org.churchpresenter.lottiegen.band.BandFontPicker
@@ -41,6 +40,8 @@ import org.churchpresenter.lottiegen.ui.components.LottieIntField
 import org.churchpresenter.lottiegen.ui.components.LottieTextField
 import org.churchpresenter.lottiegen.ui.components.SectionCard
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 private const val BOLD_WEIGHT = 700
 private const val NORMAL_WEIGHT = 400
@@ -253,7 +254,7 @@ internal fun ColorsSection(viewModel: LottieGenState) {
     // ═══ Colors ═══
     CollapsibleSection(Strings.sectionColors, initiallyExpanded = true) {
         // Two to a line: the panel has room, and six stacked fields push the themes out of sight.
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(spacing10)) {
             FieldRow {
                 ColorPickerRow(
                     Strings.colorNameText, cfg.nameColor, cfg.nameColorAlpha,
@@ -309,7 +310,7 @@ internal fun ColorsSection(viewModel: LottieGenState) {
             Row(
                 modifier = Modifier.fillMaxWidth().rowClick { viewModel.loadColorTheme(i) },
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(spacing08)
             ) {
                 Text(
                     theme.name,

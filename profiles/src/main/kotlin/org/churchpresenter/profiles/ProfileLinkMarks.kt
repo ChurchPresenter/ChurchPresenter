@@ -35,6 +35,8 @@ import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
 import org.churchpresenter.theme.components.ControlTooltip
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
 
 private const val INHERITED_ALPHA = 0.75f
 private val MASTER_VALUE_MAX = 140.dp
@@ -76,10 +78,10 @@ internal fun RevertLink(onClick: () -> Unit, modifier: Modifier = Modifier) {
         modifier = modifier
             .clip(AppTheme.shapes.chip)
             .linkClick(onClick = onClick)
-            .padding(horizontal = 4.dp, vertical = 2.dp)
+            .padding(horizontal = spacing04, vertical = spacing02)
             .testTag(REVERT_LINK_TAG),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(3.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing02),
     ) {
         Icon(
             Icons.AutoMirrored.Filled.Undo,
@@ -108,10 +110,10 @@ internal fun InheritedFrame(link: ProfileLink, paths: List<String>, control: @Co
         Row(
             modifier = Modifier
                 .dashedBorder(AppTheme.colors.inherited.copy(alpha = INHERITED_ALPHA), DefaultAppShapes.control)
-                .padding(start = 6.dp, end = 3.dp, top = 3.dp, bottom = 3.dp)
+                .padding(start = spacing04, end = spacing02, top = spacing02, bottom = spacing02)
                 .testTag(INHERITED_FRAME_TAG),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
         ) {
             Icon(
                 Icons.Filled.Link,

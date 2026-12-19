@@ -33,6 +33,11 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 
 /**
  * Tells the operator a translation is missing verses because of damaged ids in its file.
@@ -58,22 +63,22 @@ internal fun BibleRowWarningBanner(
         shape = AppTheme.shapes.control,
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(horizontal = spacing12, vertical = spacing08),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             Icon(
                 painter = painterResource(IconRes.drawable.ic_warning),
                 contentDescription = null,
-                modifier = Modifier.size(18.dp).padding(top = 1.dp),
+                modifier = Modifier.size(18.dp).padding(top = spacing01),
             )
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
                 Text(
                     text = stringResource(Res.string.bible_row_warning_title),
                     style = AppTheme.typography.body,
                     fontWeight = FontWeight.Bold,
                 )
                 warnings.forEach { warning -> WarningDetail(warning, showVerses, onFix) }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                     StandardButton(
                         text = stringResource(
                             if (showVerses) Res.string.bible_row_warning_hide_verses
@@ -100,8 +105,8 @@ internal fun BibleRowWarningBanner(
 
 @Composable
 private fun WarningDetail(warning: BibleRowWarning, showVerses: Boolean, onFix: ((BibleRowWarning) -> Unit)?) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing02)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing08), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = stringResource(Res.string.bible_row_warning_detail, warning.fileName, warning.report.total),
                 style = AppTheme.typography.caption,

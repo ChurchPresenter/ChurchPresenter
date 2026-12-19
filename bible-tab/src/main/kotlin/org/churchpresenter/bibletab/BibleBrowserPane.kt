@@ -56,6 +56,10 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.DragHandle
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing16
 
 /**
  * The three-column browser: books, chapters, verses, and whatever is docked beside them.
@@ -130,7 +134,7 @@ internal fun ColumnScope.BibleBrowserPane(
     footer: @Composable () -> Unit,
 ) {
     val density = LocalDensity.current
-        Row(modifier = Modifier.fillMaxWidth().weight(1f).padding(start = 4.dp, end = 4.dp, bottom = 4.dp)) {
+        Row(Modifier.fillMaxWidth().weight(1f).padding(start = spacing04, end = spacing04, bottom = spacing04)) {
             leadingColumn?.invoke()
             BookCard(
                 books = books,
@@ -223,7 +227,7 @@ internal fun ColumnScope.BibleBrowserPane(
                 // Split mode leaves the verse card narrow, so the header gets a row of its own
                 // spanning the chapters, the verses and the live pane, without the Verse label.
                 Column(modifier = Modifier.weight(1f).fillMaxHeight()) {
-                    Box(modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).bibleListCard()) {
+                    Box(modifier = Modifier.fillMaxWidth().padding(bottom = spacing08).bibleListCard()) {
                         verseHeader(false)
                     }
                     Row(modifier = Modifier.weight(1f).fillMaxWidth()) {
@@ -424,7 +428,7 @@ private fun BookCard(
     val density = LocalDensity.current
     Column(modifier = Modifier.width(with(density) { bookWidthPx.toDp() }).fillMaxHeight().bibleListCard()) {
         Box(
-            Modifier.fillMaxWidth().height(BIBLE_HEADER_HEIGHT).padding(start = 16.dp, end = 10.dp),
+            Modifier.fillMaxWidth().height(BIBLE_HEADER_HEIGHT).padding(start = spacing16, end = spacing10),
             contentAlignment = Alignment.CenterStart,
         ) {
             BibleListHeaderLabel(stringResource(Res.string.book))

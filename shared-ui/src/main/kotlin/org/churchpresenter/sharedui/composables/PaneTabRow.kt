@@ -11,11 +11,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing12
 
 /**
  * The recessed track a set of [PaneTab]s sits on.
@@ -31,8 +33,8 @@ fun PaneTabRow(
     Row(
         modifier = modifier
             .sunken(AppTheme.shapes.row, elevationPalette())
-            .padding(2.dp),
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
+            .padding(spacing02),
+        horizontalArrangement = Arrangement.spacedBy(spacing02),
         verticalAlignment = Alignment.CenterVertically,
         content = content
     )
@@ -58,6 +60,6 @@ fun PaneTab(label: String, selected: Boolean, modifier: Modifier = Modifier, onC
                 AppTheme.shapes.tile,
             )
             .tabClick(onClick = onClick)
-            .padding(horizontal = 13.dp, vertical = 5.dp),
+            .padding(horizontal = spacing12, vertical = spacing04),
     )
 }

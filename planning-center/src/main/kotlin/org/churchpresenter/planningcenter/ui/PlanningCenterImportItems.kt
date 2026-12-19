@@ -69,6 +69,11 @@ import org.churchpresenter.settings.PlanningCenterSettings
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.layout.RowScope
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing40
 
 /** The service type and plan pickers, and who is connected with a way to disconnect. */
 @Composable
@@ -188,14 +193,14 @@ val hasScripture = viewModel.detectedScripturesByItemId[pco.id]?.isNotEmpty() ==
 val isExpandable = pco.itemType == PcoItemType.ITEM && !hasScripture &&
     viewModel.attachmentsByItemId.containsKey(pco.id) &&
     (viewModel.attachmentsByItemId[pco.id]?.size ?: 0) > 0
-Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+Column(modifier = Modifier.fillMaxWidth().padding(vertical = spacing04)) {
     Row(
         modifier = Modifier.fillMaxWidth()
             .then(
                 if (isExpandable) Modifier.rowClick { expanded = !expanded } else Modifier
             ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         when (pco.itemType) {
             PcoItemType.SONG -> SongItemCells(entry, viewModel, isFetchingArrangement, onAddSong)
@@ -326,7 +331,7 @@ private fun RowScope.GenericItemCells(
                     AppTheme.colors.outline.copy(alpha = 0.4f),
                     AppTheme.shapes.full
                 )
-                .padding(horizontal = 12.dp, vertical = 5.dp)
+                .padding(horizontal = spacing12, vertical = spacing04)
         ) {
             Text(
                 stringResource(
@@ -351,7 +356,7 @@ if (scriptures.isNotEmpty()) {
             checked = index in selectedScriptureIdx,
             onCheckedChange = { viewModel.toggleScriptureSelected(pco.id, index) },
             label = verse.displayReference,
-            modifier = Modifier.fillMaxWidth().padding(start = 40.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = spacing40),
         )
     }
 }
@@ -366,9 +371,9 @@ attachments.forEach { att ->
     val ext = att.filename.substringAfterLast('.', "").lowercase()
     val supported = isSupportedAttachment(att.filename)
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 40.dp),
+        modifier = Modifier.fillMaxWidth().padding(start = spacing40),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         CheckboxControl(
             checked = supported && att.id in selectedIds,
@@ -402,7 +407,7 @@ private fun MatchedTag() {
         modifier = Modifier
             .clip(AppTheme.shapes.full)
             .background(AppTheme.colors.successContainer)
-            .padding(horizontal = 10.dp, vertical = 4.dp)
+            .padding(horizontal = spacing10, vertical = spacing04)
     ) {
         // The string already carries a leading "✓".
         Text(
@@ -439,14 +444,14 @@ internal fun PcoImportFooter(
     onImport: () -> Unit,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = spacing12),
         horizontalArrangement = Arrangement.End,
         verticalAlignment = Alignment.CenterVertically
     ) {
         StandardButton(
             text = stringResource(Res.string.cancel),
             onClick = onDismiss,
-            modifier = Modifier.padding(end = 8.dp),
+            modifier = Modifier.padding(end = spacing08),
             hierarchy = ButtonHierarchy.Secondary,
             intent = ButtonIntent.Neutral,
         )

@@ -79,6 +79,13 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.SegmentedOption
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 private val SHEET_WIDTH = 450.dp
 private val PREVIEW_MAX = 130.dp
@@ -160,8 +167,8 @@ fun CopySheet(
             },
         ) {
             Column(
-                verticalArrangement = Arrangement.spacedBy(13.dp),
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 15.dp, vertical = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(spacing12),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing12),
             ) {
                 Column {
                     FieldLabel(stringResource(Res.string.calendar_copy_repeat))
@@ -179,7 +186,7 @@ fun CopySheet(
                     CountStepper(count = count, onChange = { count = it })
                     DatePreview(dates = dates, monthly = repeat == ServiceRepeat.MONTHLY, hasServices = hasServices)
                 }
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
                     FieldLabel(stringResource(Res.string.calendar_include))
                     Spacer(Modifier.height(2.dp))
                     IncludeRow(
@@ -233,7 +240,7 @@ private fun targetLabel(target: CopyTarget): String = stringResource(
 /** `How many times`, as a number field with its own up/down arrows. */
 @Composable
 private fun CountStepper(count: Int, onChange: (Int) -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04)) {
         Text(
             text = stringResource(Res.string.calendar_copy_how_many),
             style = AppTheme.typography.body,
@@ -279,22 +286,22 @@ private fun DatePreview(dates: List<LocalDate>, monthly: Boolean, hasServices: (
             .background(scheme.surfaceVariant.copy(alpha = CARD_TINT))
             .border(1.dp, scheme.outlineVariant.copy(alpha = CARD_BORDER), SheetMetrics.cardRadius),
     ) {
-        SheetOverline(heading, Modifier.padding(horizontal = 11.dp, vertical = 7.dp))
+        SheetOverline(heading, Modifier.padding(horizontal = spacing10, vertical = spacing08))
         ScrollableColumn(
             modifier = Modifier.heightIn(max = PREVIEW_MAX),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
-            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 5.dp),
+            verticalArrangement = Arrangement.spacedBy(spacing02),
+            contentPadding = PaddingValues(horizontal = spacing04, vertical = spacing04),
         ) {
             dates.forEachIndexed { index, day ->
                 val clash = hasServices(day)
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing08),
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(AppTheme.shapes.chip)
                         .background(if (clash) scheme.tertiary.copy(alpha = CLASH_TINT) else Color.Transparent)
-                        .padding(horizontal = 6.dp, vertical = 5.dp),
+                        .padding(horizontal = spacing04, vertical = spacing04),
                 ) {
                     Text(
                         text = (index + 1).toString(),
@@ -322,7 +329,7 @@ private fun DatePreview(dates: List<LocalDate>, monthly: Boolean, hasServices: (
                             modifier = Modifier
                                 .clip(AppTheme.shapes.tag)
                                 .background(scheme.tertiary.copy(alpha = CLASH_TINT))
-                                .padding(horizontal = 5.dp, vertical = 1.5.dp),
+                                .padding(horizontal = spacing04, vertical = spacing01),
                         )
                     }
                 }

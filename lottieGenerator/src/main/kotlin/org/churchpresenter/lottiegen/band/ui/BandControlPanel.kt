@@ -1,6 +1,10 @@
 package org.churchpresenter.lottiegen.band.ui
 
 import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
@@ -58,7 +62,7 @@ internal fun BandControlPanel(
     var pane by remember { mutableStateOf(BandPane.BAND) }
     val scrollState = rememberScrollState()
     Column(modifier = Modifier.fillMaxHeight().width(panelWidth).background(Tokens.PanelBg)) {
-        Box(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 9.dp)) {
+        Box(Modifier.fillMaxWidth().padding(horizontal = spacing10, vertical = spacing08)) {
             PaneTabs(pane) { pane = it }
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(Tokens.Divider))
@@ -67,8 +71,10 @@ internal fun BandControlPanel(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(scrollState)
-                    .padding(start = 12.dp, end = 12.dp + SCROLLBAR_GUTTER, top = 11.dp, bottom = 14.dp),
-                verticalArrangement = Arrangement.spacedBy(11.dp),
+                    .padding(
+                        start = spacing12, end = spacing12 + SCROLLBAR_GUTTER, top = spacing10, bottom = spacing12,
+                    ),
+                verticalArrangement = Arrangement.spacedBy(spacing10),
             ) {
                 when (pane) {
                     BandPane.BAND -> BandSection(viewModel, pickImage)
@@ -80,7 +86,7 @@ internal fun BandControlPanel(
             }
             VerticalScrollbar(
                 adapter = rememberScrollbarAdapter(scrollState),
-                modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(end = 2.dp),
+                modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(end = spacing02),
             )
         }
     }

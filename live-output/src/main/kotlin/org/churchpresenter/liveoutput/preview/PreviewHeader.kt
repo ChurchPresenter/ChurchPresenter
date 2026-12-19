@@ -51,6 +51,9 @@ import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 // The line above each preview: the output's name and mode, the fold caret and the profile picker.
 
@@ -83,9 +86,9 @@ internal fun PreviewHeader(
             .fillMaxWidth()
             .clip(AppTheme.shapes.badge)
             .then(if (collapsible) Modifier.clickable(onClick = onToggle) else Modifier)
-            .padding(top = 4.dp, bottom = 4.dp),
+            .padding(top = spacing04, bottom = spacing04),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         if (collapsible) Icon(
             imageVector = Icons.Default.KeyboardArrowDown,
@@ -166,7 +169,7 @@ internal fun BoxScope.PreviewProfileLabel(
             .height(LABEL_HEIGHT)
             .clip(shape)
             .background(AppTheme.colors.projector.copy(alpha = 0.28f))
-            .padding(horizontal = 7.dp),
+            .padding(horizontal = spacing08),
     ) {
         Text(
             text = name,
@@ -210,7 +213,7 @@ private fun ProfileMenu(
                 letterSpacing = 1.sp,
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
-                modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 2.dp, bottom = 4.dp),
+                modifier = Modifier.padding(start = spacing08, end = spacing08, top = spacing02, bottom = spacing04),
             )
             ProfileMenuItem(
                 name = stringResource(Res.string.output_profile_blank),
@@ -246,7 +249,7 @@ private fun ProfileMenuItem(
             .clip(shape)
             .then(if (selected) Modifier.background(AppTheme.colors.surfaceContainerHighest) else Modifier)
             .menuItemClick(onClick = onClick)
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = spacing08),
     ) {
         ProfileDot(dot)
         Spacer(Modifier.width(8.dp))
@@ -303,7 +306,7 @@ private const val CARET_CLOSED_DEGREES = -90f
 internal val PROFILE_LABEL_CLEARANCE = 28.dp
 
 private val LABEL_HEIGHT = 22.dp
-private val LABEL_INSET = 5.dp
+private val LABEL_INSET = spacing04
 
 /** The lock toggle's corner, which the label never runs into. */
 private val LABEL_LOCK_ROOM = 34.dp

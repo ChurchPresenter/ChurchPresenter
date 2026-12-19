@@ -110,6 +110,11 @@ import org.churchpresenter.sharedui.composables.finalPassCombinedClickable
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 private const val SELECTION_BAR_WIDTH = 4f
 
@@ -202,20 +207,20 @@ private fun DetectionStatusRow(
         BibleSttStatus.NOT_CONNECTED -> stringResource(Res.string.stt_status_not_connected)
     }
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing04),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         // The chips wrap when the panel is too narrow for them, so the clear key keeps its room.
         FlowRow(
             modifier = Modifier.weight(1f),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
+            verticalArrangement = Arrangement.spacedBy(spacing04),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(end = 4.dp)
+                modifier = Modifier.padding(end = spacing04)
             ) {
                 Icon(
                     imageVector = Icons.Filled.Mic,
@@ -354,7 +359,7 @@ private fun DetectionList(
         Column(
             modifier = Modifier.fillMaxWidth()
                 .verticalScroll(detScroll)
-                .padding(end = 10.dp)
+                .padding(end = spacing10)
         ) {
             detections.forEachIndexed { idx, ref ->
                 // Keyed, so an open version popover stays with its detection as new ones arrive above.
@@ -398,7 +403,7 @@ private fun DetectionRow(
                 onClick = { onDetectionClick(idx) },
                 onDoubleClick = { onDetectionDoubleClick(idx) }
             )
-            .padding(start = 12.dp, top = 4.dp, end = 6.dp, bottom = 4.dp)
+            .padding(start = spacing12, top = spacing04, end = spacing04, bottom = spacing04)
     ) {
         DetectionBadges(ref)
         Text(
@@ -550,6 +555,6 @@ private fun EngineChip(
 @Composable
 private fun EngineTooltip(text: String) {
     Panel(shadowElevation = 4.dp, color = AppTheme.colors.surfaceVariant) {
-        Text(text = text, style = AppTheme.typography.caption, modifier = Modifier.padding(8.dp))
+        Text(text = text, style = AppTheme.typography.caption, modifier = Modifier.padding(spacing08))
     }
 }

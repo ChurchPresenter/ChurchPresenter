@@ -44,6 +44,14 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
+import org.churchpresenter.theme.spacing24
 
 /*
  * The wizard's chrome: the left step rail and the right panel's header and footer.
@@ -94,7 +102,7 @@ internal fun WizardRail(
             .fillMaxHeight()
             .background(AppTheme.colors.surfaceContainer),
     ) {
-        Column(modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 20.dp)) {
+        Column(modifier = Modifier.fillMaxWidth().padding(start = spacing16, end = spacing16, top = spacing20)) {
             Text(
                 text = stringResource(Res.string.setup_wizard_title),
                 style = AppTheme.typography.title,
@@ -115,8 +123,8 @@ internal fun WizardRail(
                 .fillMaxWidth()
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
+                .padding(horizontal = spacing10),
+            verticalArrangement = Arrangement.spacedBy(spacing02),
         ) {
             steps.forEachIndexed { index, step ->
                 WizardRailRow(
@@ -132,7 +140,7 @@ internal fun WizardRail(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(PANEL_FOOTER_HEIGHT)
-                .padding(horizontal = 12.dp),
+                .padding(horizontal = spacing12),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             StandardButton(
@@ -190,10 +198,10 @@ private fun WizardRailRow(
                 },
             )
             .rowClick(onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 8.dp)
+            .padding(horizontal = spacing10, vertical = spacing08)
             .testTag(setupRailTag(index)),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(11.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         WizardStepMarker(index = index, selected = selected, complete = complete)
         Column(modifier = Modifier.weight(1f)) {
@@ -274,7 +282,7 @@ internal fun WizardPanelHeader(
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.Top,
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing16),
     ) {
         Box(
             modifier = Modifier
@@ -308,7 +316,7 @@ internal fun WizardPanelHeader(
                 modifier = Modifier
                     .clip(AppTheme.shapes.chip)
                     .background(AppTheme.colors.primary.copy(alpha = 0.16f))
-                    .padding(horizontal = 9.dp, vertical = 4.dp),
+                    .padding(horizontal = spacing08, vertical = spacing04),
             ) {
                 Text(
                     text = stringResource(Res.string.setup_step_count, instructionCount),
@@ -339,7 +347,7 @@ internal fun WizardPanelFooter(
         modifier = Modifier
             .fillMaxWidth()
             .height(PANEL_FOOTER_HEIGHT)
-            .padding(horizontal = 24.dp),
+            .padding(horizontal = spacing24),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (canGoBack) {
@@ -356,7 +364,7 @@ internal fun WizardPanelFooter(
                 text = status,
                 style = AppTheme.typography.captionStrong,
                 color = AppTheme.colors.onSurfaceVariant,
-                modifier = Modifier.padding(end = 14.dp),
+                modifier = Modifier.padding(end = spacing12),
             )
         }
         StandardButton(
@@ -384,7 +392,7 @@ internal fun WizardMockPanel(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(AppTheme.colors.surfaceContainerHigh)
-                .padding(horizontal = 12.dp, vertical = 8.dp),
+                .padding(horizontal = spacing12, vertical = spacing08),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(modifier = Modifier.width(3.dp).height(13.dp).background(AppTheme.colors.primary))
@@ -400,6 +408,6 @@ internal fun WizardMockPanel(
                 trailing()
             }
         }
-        Box(modifier = Modifier.fillMaxWidth().padding(12.dp)) { content() }
+        Box(modifier = Modifier.fillMaxWidth().padding(spacing12)) { content() }
     }
 }

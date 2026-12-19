@@ -48,6 +48,8 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing10
 
 @Composable
 internal fun IconBadge(
@@ -95,7 +97,7 @@ internal fun Header(installedCount: Int) {
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                modifier = Modifier.padding(horizontal = spacing10, vertical = spacing04)
             ) {
                 Box(
                     modifier = Modifier

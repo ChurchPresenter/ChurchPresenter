@@ -28,6 +28,10 @@ import org.churchpresenter.songlibrary.generated.resources.order_as_written
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 // The Order column: the order each song is sung in, as a row of section chips. Read only -- the
 // order is set in the song editor, where the sections it names can be seen.
@@ -37,7 +41,7 @@ import org.churchpresenter.theme.AppTheme
 internal fun OrderHeadCell() {
     val scheme = AppTheme.colors
     Box(
-        Modifier.width(ORDER_WIDTH).fillMaxHeight().padding(horizontal = 9.dp),
+        Modifier.width(ORDER_WIDTH).fillMaxHeight().padding(horizontal = spacing08),
         contentAlignment = Alignment.CenterStart,
     ) {
         Text(
@@ -67,8 +71,8 @@ internal fun OrderCell(order: List<String>) {
 private fun OrderChips(order: List<String>) {
     val muted = AppTheme.colors.onSurfaceVariant
     Row(
-        Modifier.width(ORDER_WIDTH).height(LibraryMetrics.rowHeight).padding(horizontal = 8.dp).clipToBounds(),
-        horizontalArrangement = Arrangement.spacedBy(3.dp),
+        Modifier.width(ORDER_WIDTH).height(LibraryMetrics.rowHeight).padding(horizontal = spacing08).clipToBounds(),
+        horizontalArrangement = Arrangement.spacedBy(spacing02),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (order.isEmpty()) {
@@ -92,7 +96,7 @@ private fun OrderChips(order: List<String>) {
                 maxLines = 1,
                 softWrap = false,
                 modifier = Modifier.background(ink.copy(alpha = CHIP_FILL_ALPHA), AppTheme.shapes.badge)
-                    .padding(horizontal = 4.dp, vertical = 1.dp),
+                    .padding(horizontal = spacing04, vertical = spacing01),
             )
         }
         if (order.size > ORDER_CHIPS_SHOWN) {

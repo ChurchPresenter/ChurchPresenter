@@ -8,7 +8,6 @@ import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.STTTabView
 import org.churchpresenter.sharedui.composables.DropdownSettingsField
@@ -31,6 +30,8 @@ import org.churchpresenter.strings.generated.resources.stt_tab_translation_in_pr
 import org.churchpresenter.strings.generated.resources.stt_translation_label
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 /**
  * The STT tab's own preview, as its settings dialog edits it ([STTTabView]): what it shows, how many
@@ -41,14 +42,14 @@ internal fun STTTabViewFields(view: STTTabView, onSettingsChange: ((AppSettings)
     val edit: (STTTabView.() -> STTTabView) -> Unit = { change ->
         onSettingsChange { s -> s.copy(sttSettings = s.sttSettings.copy(tab = s.sttSettings.tab.change())) }
     }
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
         Text(
             stringResource(Res.string.stt_tab_section),
             style = AppTheme.typography.subtitle,
             fontWeight = FontWeight.Bold,
             color = AppTheme.colors.onSurface,
         )
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             Choice(
                 label = stringResource(Res.string.stt_tab_shows),
                 current = view.shows,
@@ -67,7 +68,7 @@ internal fun STTTabViewFields(view: STTTabView, onSettingsChange: ((AppSettings)
                 ),
             ) { edit { copy(layout = it) } }
         }
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             NumberSettingsTextField(
                 label = stringResource(Res.string.stt_tab_lines),
                 initialText = view.maxSegments,

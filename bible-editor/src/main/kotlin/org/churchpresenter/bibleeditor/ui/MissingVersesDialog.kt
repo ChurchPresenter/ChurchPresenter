@@ -70,6 +70,15 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.bibleeditor.Numbering
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
+import org.churchpresenter.theme.spacing32
 import org.churchpresenter.theme.DefaultAppShapes
 
 private val DialogShape = DefaultAppShapes.xl
@@ -92,7 +101,7 @@ internal fun MissingVersesDialog(state: BibleEditorState) {
     Box(
         Modifier.fillMaxSize().background(AppTheme.colors.scrim.copy(alpha = SCRIM_ALPHA))
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = close)
-            .padding(20.dp),
+            .padding(spacing20),
         contentAlignment = Alignment.Center,
     ) {
         Column(
@@ -101,7 +110,7 @@ internal fun MissingVersesDialog(state: BibleEditorState) {
                 .border(1.dp, colors.line, DialogShape)
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {},
         ) {
-            Row(Modifier.padding(start = 20.dp, end = 18.dp, top = 18.dp, bottom = 12.dp)) {
+            Row(Modifier.padding(start = spacing20, end = spacing16, top = spacing16, bottom = spacing12)) {
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(Res.string.bible_editor_missing_title),
                         fontSize = AppTheme.typography.reading.fontSize,
@@ -115,7 +124,7 @@ internal fun MissingVersesDialog(state: BibleEditorState) {
                                 bible?.getBookCount() ?: 0,
                             )
                         },
-                        Modifier.padding(top = 3.dp), fontSize = AppTheme.typography.caption.fontSize,
+                        Modifier.padding(top = spacing02), fontSize = AppTheme.typography.caption.fontSize,
                             color = colors.dim,
                     )
                 }
@@ -131,7 +140,7 @@ internal fun MissingVersesDialog(state: BibleEditorState) {
                 ),
                 selected = state.missingTab.ordinal,
                 onSelect = { state.missingTab = MissingTab.entries[it] },
-                modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 6.dp).fillMaxWidth(),
+                modifier = Modifier.padding(start = spacing20, end = spacing20, bottom = spacing04).fillMaxWidth(),
                 fontSize = AppTheme.typography.caption.fontSize,
             )
             Box(Modifier.weight(1f, fill = false)) {
@@ -145,8 +154,8 @@ internal fun MissingVersesDialog(state: BibleEditorState) {
 @Composable
 private fun MissingStats(open: Int, restored: Int, chapters: Int) {
     val colors = editorColors()
-    Row(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(Modifier.padding(start = spacing20, end = spacing20, bottom = spacing12),
+        horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         listOf(
             Triple(open, stringResource(Res.string.bible_editor_stat_missing),
                 if (open > 0) colors.warn else colors.good),
@@ -158,11 +167,11 @@ private fun MissingStats(open: Int, restored: Int, chapters: Int) {
                 1 -> colors.goodBg
                 else -> colors.raise
             }
-            Column(Modifier.weight(1f).clip(AppTheme.shapes.l).background(bg).padding(horizontal = 12.dp,
-                vertical = 10.dp)) {
+            Column(Modifier.weight(1f).clip(AppTheme.shapes.l).background(bg).padding(horizontal = spacing12,
+                vertical = spacing10)) {
                 Text(n.toString(), fontSize = AppTheme.typography.headline.fontSize, fontWeight = FontWeight.Bold,
                     color = ink)
-                Text(label, Modifier.padding(top = 1.dp), fontSize = AppTheme.typography.captionSmall.fontSize,
+                Text(label, Modifier.padding(top = spacing01), fontSize = AppTheme.typography.captionSmall.fontSize,
                     color = colors.dim)
             }
         }
@@ -173,19 +182,21 @@ private fun MissingStats(open: Int, restored: Int, chapters: Int) {
 private fun MissingList(state: BibleEditorState, shown: List<MissingVerse>) {
     val colors = editorColors()
     val groups = shown.groupBy { it.book }
-    LazyColumn(contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 10.dp)) {
+    LazyColumn(contentPadding = PaddingValues(start = spacing20, end = spacing20, bottom = spacing10)) {
         groups.forEach { (book, verses) ->
             val name = state.bookNameOf(book)
-            item(key = "book-$book") { Caption(name, Modifier.padding(start = 2.dp, end = 2.dp, top = 12.dp,
-                bottom = 6.dp)) }
+            item(
+                key = "book-$book",
+            ) { Caption(name, Modifier.padding(start = spacing02, end = spacing02, top = spacing12,
+                bottom = spacing04)) }
             items(verses, key = { "${it.book}-${it.chapter}-${it.verse}" }) { verse ->
                 val fixed = state.isRestored(verse)
                 Row(
-                    Modifier.padding(bottom = 4.dp).fillMaxWidth().height(42.dp).clip(AppTheme.shapes.m)
+                    Modifier.padding(bottom = spacing04).fillMaxWidth().height(42.dp).clip(AppTheme.shapes.m)
                         .background(colors.raise).border(1.dp, colors.line, AppTheme.shapes.m)
-                        .padding(start = 12.dp, end = 6.dp),
+                        .padding(start = spacing12, end = spacing04),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing10),
                 ) {
                     Dot(if (fixed) colors.good else colors.warn, size = 8.dp)
                     Text("$name ${verse.chapter}:${verse.verse}", Modifier.weight(1f),
@@ -207,7 +218,7 @@ private fun MissingList(state: BibleEditorState, shown: List<MissingVerse>) {
                         stringResource(if (typeIt) Res.string.bible_editor_type_it else Res.string.bible_editor_view),
                         onClick = { openVerse(state, verse, typeIt) }, height = 28.dp,
                             fontSize = AppTheme.typography.caption.fontSize,
-                        contentPadding = PaddingValues(horizontal = 11.dp),
+                        contentPadding = PaddingValues(horizontal = spacing10),
                     )
                 }
             }
@@ -231,15 +242,15 @@ private fun MissingEmpty(nothingMissing: Boolean, tab: MissingTab) {
             Res.string.bible_editor_empty_restored to Res.string.bible_editor_empty_restored_body
         else -> Res.string.bible_editor_empty_all_done to Res.string.bible_editor_empty_all_done_body
     }
-    Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 34.dp),
+    Column(Modifier.fillMaxWidth().padding(horizontal = spacing10, vertical = spacing32),
         horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.size(40.dp).clip(AppTheme.shapes.l).background(colors.goodBg),
             contentAlignment = Alignment.Center) {
             Icon(painterResource(IconRes.drawable.ic_check), null, Modifier.size(18.dp), tint = colors.good)
         }
-        Text(stringResource(title), Modifier.padding(top = 10.dp), fontSize = AppTheme.typography.subtitle.fontSize,
+        Text(stringResource(title), Modifier.padding(top = spacing10), fontSize = AppTheme.typography.subtitle.fontSize,
             fontWeight = FontWeight.SemiBold, color = colors.ink)
-        Text(stringResource(body), Modifier.padding(top = 3.dp), fontSize = AppTheme.typography.caption.fontSize,
+        Text(stringResource(body), Modifier.padding(top = spacing02), fontSize = AppTheme.typography.caption.fontSize,
             color = colors.dim)
     }
 }
@@ -251,7 +262,7 @@ private fun MissingFooter(state: BibleEditorState, open: List<MissingVerse>) {
     val header = stringResource(Res.string.bible_editor_report_header, state.selected?.title.orEmpty())
     Box(Modifier.fillMaxWidth().height(1.dp).background(colors.line))
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
+        Modifier.fillMaxWidth().padding(horizontal = spacing20, vertical = spacing12),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         EditorButton(

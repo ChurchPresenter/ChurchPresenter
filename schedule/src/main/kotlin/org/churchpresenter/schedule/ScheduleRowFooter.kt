@@ -42,6 +42,10 @@ import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing36
 
 /**
  * What sits under a row's title: the chip listing its cue actions, then its note -- closed as a
@@ -80,9 +84,9 @@ private fun ScheduleRowActionsChip(actions: List<Action>, rows: List<ScheduleIte
         modifier = Modifier
             .fillMaxWidth()
             .testTag(SCHEDULE_ROW_ACTIONS_CHIP_TAG)
-            .padding(start = 38.dp, end = 8.dp, bottom = 7.dp)
+            .padding(start = spacing36, end = spacing08, bottom = spacing08)
             .background(AppTheme.colors.primaryContainer.copy(alpha = 0.35f), AppTheme.shapes.chip)
-            .padding(start = 6.dp, end = 2.dp, top = 2.dp, bottom = 2.dp),
+            .padding(start = spacing04, end = spacing02, top = spacing02, bottom = spacing02),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -97,7 +101,7 @@ private fun ScheduleRowActionsChip(actions: List<Action>, rows: List<ScheduleIte
             color = AppTheme.colors.onPrimaryContainer,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f).padding(start = 6.dp)
+            modifier = Modifier.weight(1f).padding(start = spacing04)
         )
         ScheduleRowActionButton(
             painter = painterResource(IconRes.drawable.ic_edit),
@@ -115,16 +119,16 @@ private fun ScheduleRowNoteChip(note: String, onEdit: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 38.dp, end = 8.dp, bottom = 7.dp)
+            .padding(start = spacing36, end = spacing08, bottom = spacing08)
             .background(AppTheme.colors.tertiaryContainer.copy(alpha = 0.35f), AppTheme.shapes.chip)
-            .padding(start = 8.dp, end = 2.dp, top = 4.dp, bottom = 4.dp),
+            .padding(start = spacing08, end = spacing02, top = spacing04, bottom = spacing04),
         verticalAlignment = Alignment.Top
     ) {
         Text(
             text = note,
             style = AppTheme.typography.caption,
             color = AppTheme.colors.onTertiaryContainer,
-            modifier = Modifier.weight(1f).padding(top = 2.dp, bottom = 2.dp)
+            modifier = Modifier.weight(1f).padding(top = spacing02, bottom = spacing02)
         )
         ScheduleRowActionButton(
             painter = painterResource(IconRes.drawable.ic_edit),
@@ -147,7 +151,7 @@ private fun ScheduleRowNoteEditor(
     onClose: () -> Unit,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 38.dp, end = 8.dp, bottom = 7.dp),
+        modifier = Modifier.fillMaxWidth().padding(start = spacing36, end = spacing08, bottom = spacing08),
         verticalAlignment = Alignment.CenterVertically
     ) {
         TextField(
@@ -172,7 +176,7 @@ private fun ScheduleRowNoteEditor(
             )
         }
         val clearName = stringResource(Res.string.tooltip_note_clear)
-        Tooltip(text = clearName, modifier = Modifier.padding(end = 4.dp)) {
+        Tooltip(text = clearName, modifier = Modifier.padding(end = spacing04)) {
             FlatIconButton(
                 icon = painterResource(IconRes.drawable.ic_close),
                 contentDescription = clearName,

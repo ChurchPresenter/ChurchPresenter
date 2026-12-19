@@ -59,6 +59,10 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_search
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /**
  * Wide enough for the timing panel's longest row to stay on one line.
@@ -169,7 +173,7 @@ fun AddItemSheet(
             },
         ) {
             PickerHead(picker, songs, presets, bibleBooks)
-            Box(Modifier.heightIn(min = BODY_HEIGHT, max = BODY_HEIGHT).padding(horizontal = 14.dp)) {
+            Box(Modifier.heightIn(min = BODY_HEIGHT, max = BODY_HEIGHT).padding(horizontal = spacing12)) {
                 PickerBody(
                     picker = picker,
                     songs = songs,
@@ -193,7 +197,7 @@ fun AddItemSheet(
                 onChange = ::changeTiming,
                 enabled = !noTiming,
                 measuredSeconds = measuredSeconds,
-                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                modifier = Modifier.padding(horizontal = spacing12, vertical = spacing10),
             )
         }
     }
@@ -256,8 +260,8 @@ private fun PickerHead(
     bibleBooks: List<CalendarBibleBook>,
 ) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(9.dp),
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 11.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing10),
     ) {
         // The ministry tab has nothing to search: its fields are the item, and live in the body.
         if (picker.kind != PickKind.MINISTRY) TextField(
@@ -267,7 +271,7 @@ private fun PickerHead(
             placeholder = searchPlaceholder(picker.kind),
             leadingIcon = painterResource(IconRes.drawable.ic_search),
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
             PickKind.entries.forEach { entry ->
                 PickChip(label = pickKindLabel(entry), selected = picker.kind == entry) { picker.showKind(entry) }
             }

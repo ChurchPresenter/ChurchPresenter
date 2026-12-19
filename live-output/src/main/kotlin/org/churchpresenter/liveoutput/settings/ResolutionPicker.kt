@@ -38,6 +38,8 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing12
 
 private val MENU_MAX_HEIGHT = 560.dp
 
@@ -85,7 +87,7 @@ fun ResolutionPicker(
             text = formatResolution(width, height),
             onClick = { expanded = true },
             // Inset in its cell so it does not butt against the raised key beside it.
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 3.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = spacing02),
             hierarchy = ButtonHierarchy.Secondary,
             intent = ButtonIntent.Neutral,
         )
@@ -134,7 +136,7 @@ private fun CustomResolutionDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.output_resolution_custom_title)) },
         text = {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing12)) {
                 NumberSettingsTextField(
                     label = stringResource(Res.string.output_resolution_width),
                     initialText = draftWidth,

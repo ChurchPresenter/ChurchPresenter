@@ -66,6 +66,10 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.strings.generated.resources.search_clear
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing24
 
 /**
  * What the shortcut list is narrowed by. "Press key" mode filters by pressing a combination rather
@@ -198,8 +202,8 @@ internal fun ShortcutsToolbar(filter: ShortcutFilter, conflictCount: Int, pressF
         modifier = Modifier
             .fillMaxWidth()
             .background(AppTheme.colors.surface)
-            .padding(horizontal = 14.dp, vertical = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(horizontal = spacing12, vertical = spacing10),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (filter.pressMode) {
@@ -337,7 +341,7 @@ internal fun ShortcutRows(
             color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 24.dp)
+                .padding(vertical = spacing24)
                 .testTag(SHORTCUT_NO_RESULTS_TAG),
             textAlign = TextAlign.Center,
         )
@@ -358,8 +362,8 @@ internal fun ShortcutsFooter(
         modifier = Modifier
             .fillMaxWidth()
             .background(AppTheme.colors.surface)
-            .padding(12.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(spacing12),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically
     ) {
         StandardButton(

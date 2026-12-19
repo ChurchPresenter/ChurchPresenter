@@ -73,6 +73,11 @@ import org.churchpresenter.theme.isLightTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /**
  * Every interface language as a chip, with a search field above them.
@@ -118,8 +123,8 @@ internal fun LanguageStep(selectedLanguage: Language, onLanguageSelected: (Langu
     } else {
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
+            verticalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             matches.forEach { language ->
                 SelectPill(
@@ -149,7 +154,7 @@ private fun SelectPill(label: String, selected: Boolean, onClick: () -> Unit) {
                 shape = shape
             )
             .chipClick(onClick = onClick)
-            .padding(horizontal = 15.dp, vertical = 9.dp)
+            .padding(horizontal = spacing16, vertical = spacing08)
     ) {
         Text(
             text = label,
@@ -204,7 +209,7 @@ private fun ThemeSection(
     onThemeSelected: (ThemeMode) -> Unit,
 ) {
     if (themes.isEmpty()) return
-    Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         Text(
             text = heading,
             style = AppTheme.typography.captionStrong,
@@ -213,8 +218,8 @@ private fun ThemeSection(
         )
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing12),
+            verticalArrangement = Arrangement.spacedBy(spacing12),
             maxItemsInEachRow = SWATCH_COLUMNS,
         ) {
             themes.forEach { mode ->
@@ -264,8 +269,8 @@ private fun ThemeSwatchCard(
             contentAlignment = Alignment.BottomStart,
         ) {
             Row(
-                modifier = Modifier.padding(start = 10.dp, bottom = 9.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                modifier = Modifier.padding(start = spacing10, bottom = spacing08),
+                horizontalArrangement = Arrangement.spacedBy(spacing04),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(Modifier.size(width = 20.dp, height = 5.dp).clip(CircleShape).background(scheme.primary))
@@ -277,7 +282,7 @@ private fun ThemeSwatchCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(AppTheme.colors.surfaceContainer)
-                .padding(horizontal = 10.dp, vertical = 8.dp),
+                .padding(horizontal = spacing10, vertical = spacing08),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -311,7 +316,7 @@ private fun ThemeSwatchCard(
 /** What the next three steps are for, each card jumping straight to the step it describes. */
 @Composable
 internal fun WelcomeStep(onGoToStep: (Int) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing16), verticalAlignment = Alignment.CenterVertically) {
         Box(
             modifier = Modifier
                 .size(52.dp)
@@ -372,8 +377,8 @@ private fun WelcomeCard(icon: ImageVector, title: String, body: String, step: In
             .border(1.dp, AppTheme.colors.outlineVariant, shape)
             .background(AppTheme.colors.surfaceContainer)
             .rowClick(onClick = onClick)
-            .padding(16.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+            .padding(spacing16),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(

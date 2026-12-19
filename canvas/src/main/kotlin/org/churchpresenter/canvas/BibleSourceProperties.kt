@@ -52,6 +52,7 @@ import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.previewLinesFrom
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
 
 /** Two full turns of curve either way; past that the line runs into itself. */
 /** The book name needs the room; a chapter is a few digits. */
@@ -158,7 +159,7 @@ private fun BibleVersePicker(
         // Book, chapter and the verse range on one row, the way a reference is read.
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Dropdown(
@@ -186,7 +187,7 @@ private fun BibleVersePicker(
 
         if (verses.isNotEmpty()) {
             // A line of their own, under the book: beside it their labels wrap in the narrow panel.
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing04)) {
                 PropertyIntField(
                     stringResource(Res.string.canvas_bible_start_verse),
                     startVerse,
@@ -274,7 +275,7 @@ private fun BibleVerseStyle(
     // Half the line each: with less, the size's label wraps in the narrow panel.
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
         verticalAlignment = Alignment.CenterVertically
     ) {
         FontSettingsDropdown(

@@ -75,6 +75,10 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 /**
  * The stage monitor grid on the Screen Content card, and the controls that resize it.
@@ -99,7 +103,7 @@ private const val SIZE_FIELD_WIDTH = 132
 private const val SIZE_GRIP_ALPHA = 0.5f
 private const val FIELD_LABEL_ALPHA = 0.5f
 private val SIZE_HANDLE_THICKNESS = 12.dp
-private val SIZE_HANDLE_INSET = 3.dp
+private val SIZE_HANDLE_INSET = spacing02
 private val SIZE_GRIP_LENGTH = 22.dp
 private val SIZE_GRIP_THICKNESS = 3.dp
 
@@ -127,7 +131,7 @@ internal fun ZoneGrid(
         screenColor = AppTheme.colors.projector,
     ) {
         // Inset, so the screen itself shows around the zones instead of being papered over.
-        BoxWithConstraints(modifier = Modifier.fillMaxSize().padding(4.dp)) {
+        BoxWithConstraints(modifier = Modifier.fillMaxSize().padding(spacing04)) {
             val gridWidth = maxWidth
             val gridHeight = maxHeight
 
@@ -169,7 +173,7 @@ internal fun ZoneGrid(
                 bpm = 100,
                 active = true,
                 size = 24.dp,
-                modifier = Modifier.align(alignment).padding(6.dp)
+                modifier = Modifier.align(alignment).padding(spacing04)
             )
         }
     }
@@ -187,8 +191,8 @@ internal fun ZoneSizeControls(
     onEvenAll: () -> Unit,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically
     ) {
         SelectedZoneField(
@@ -212,8 +216,8 @@ internal fun ZoneSizeControls(
         )
     }
     Row(
-        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
@@ -360,7 +364,7 @@ private fun SelectedZoneField(label: String, value: String, modifier: Modifier =
             .sunken(AppTheme.shapes.chip, elevationPalette())
             // One item, caption and value together — the number fields beside it read that way too.
             .semantics(mergeDescendants = true) {}
-            .padding(horizontal = 11.dp),
+            .padding(horizontal = spacing10),
         verticalArrangement = Arrangement.Center
     ) {
         Text(
@@ -410,7 +414,7 @@ private fun ZoneLabelCell(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .padding(2.dp)
+            .padding(spacing02)
             .background(
                 if (selected) accent.copy(alpha = SELECTED_ZONE_ALPHA)
                 else AppTheme.colors.shine.copy(alpha = ZONE_ALPHA),
@@ -424,7 +428,7 @@ private fun ZoneLabelCell(
                 shape
             )
             .clickable(onClick = onClick)
-            .padding(4.dp),
+            .padding(spacing04),
         contentAlignment = Alignment.Center
     ) {
         val body = text.ifBlank { "\u2014" }

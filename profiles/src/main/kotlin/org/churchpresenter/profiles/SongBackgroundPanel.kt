@@ -64,6 +64,9 @@ import org.churchpresenter.strings.generated.resources.song_background_preset_le
 import org.churchpresenter.strings.generated.resources.none
 import org.churchpresenter.strings.generated.resources.song_background_preset_soft
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 internal const val SONG_BACKGROUND_PANEL_TAG = "song_background_panel"
 
@@ -260,9 +263,9 @@ private fun ScopeRow(scopes: List<String>, scopeIndex: Int, onScopeChange: (Int)
     Row(
         modifier = Modifier.fillMaxWidth()
             .background(AppTheme.colors.surfaceContainer)
-            .padding(horizontal = 12.dp, vertical = 7.dp),
+            .padding(horizontal = spacing12, vertical = spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(9.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Text(
             text = stringResource(Res.string.song_background_applies_to).uppercase(),
@@ -295,9 +298,9 @@ private fun PanelHeader(
     Row(
         modifier = Modifier.fillMaxWidth()
             .background(AppTheme.colors.surfaceContainerHigh)
-            .padding(start = 12.dp, end = 10.dp, top = 9.dp, bottom = 9.dp),
+            .padding(start = spacing12, end = spacing10, top = spacing08, bottom = spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(9.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Text(
             text = stringResource(Res.string.background).uppercase(),

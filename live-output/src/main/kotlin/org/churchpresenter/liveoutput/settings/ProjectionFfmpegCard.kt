@@ -44,6 +44,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 
 /** Where an operator who wants their own build gets one. Only shown when we could not find any. */
 internal const val FFMPEG_DOWNLOAD_URL = "https://ffmpeg.org/download.html"
@@ -189,7 +190,7 @@ private fun FfmpegPathRow(
         scope.launch { onStatus(withContext(Dispatchers.IO) { onApply(selected) }) }
     }
 
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         TextField(
             value = path,
             onValueChange = {},

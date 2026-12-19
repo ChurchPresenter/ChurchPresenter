@@ -27,6 +27,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.canvas_opacity
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
 
 @Composable
 fun PropertyTextField(
@@ -184,7 +185,7 @@ fun PropertySliderWithInput(
         )
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing04)
         ) {
             SlimSlider(
                 value = value.coerceIn(min, max),

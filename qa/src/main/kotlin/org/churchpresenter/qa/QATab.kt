@@ -1,6 +1,7 @@
 package org.churchpresenter.qa
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import org.churchpresenter.theme.spacing04
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,7 +15,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.qa_export_dialog_title
 import org.churchpresenter.strings.generated.resources.qa_import_dialog_title
@@ -86,7 +86,7 @@ fun QATab(
         // Every control sits in the same card as the questions they act on.
         Column(
             modifier = Modifier.weight(1f).fillMaxWidth()
-                .padding(start = 4.dp, top = 4.dp, end = 4.dp, bottom = 4.dp)
+                .padding(start = spacing04, top = spacing04, end = spacing04, bottom = spacing04)
                 .bibleListCard()
         ) {
             tab.TopBar()

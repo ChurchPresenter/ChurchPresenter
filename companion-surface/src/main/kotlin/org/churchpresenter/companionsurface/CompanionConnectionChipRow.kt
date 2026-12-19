@@ -15,6 +15,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.settings.CompanionSatelliteSettings
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 /** Picks among multiple connections targeting the same placement — one grid shown at a time. */
 @Composable
@@ -26,7 +29,7 @@ fun CompanionConnectionChipRow(
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         connections.forEach { connection ->
             val isSelected = connection.id == selectedId
@@ -42,7 +45,7 @@ fun CompanionConnectionChipRow(
                         AppTheme.shapes.chip
                     )
                     .chipClick { onSelect(connection.id) }
-                    .padding(horizontal = 10.dp, vertical = 5.dp)
+                    .padding(horizontal = spacing10, vertical = spacing04)
             ) {
                 Text(
                     connection.name,

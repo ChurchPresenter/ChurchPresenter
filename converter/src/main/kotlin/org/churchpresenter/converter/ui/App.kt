@@ -43,6 +43,10 @@ import javax.swing.JFileChooser
 import javax.swing.filechooser.FileFilter
 import javax.swing.filechooser.FileNameExtensionFilter
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing20
 
 internal val ButtonShape = DefaultAppShapes.chip
 
@@ -133,10 +137,10 @@ data class SpsPreviewData(
 internal fun PreviewRow(item: PreviewItem) {
     Panel(
         shape = AppTheme.shapes.l,
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = spacing04),
         color = AppTheme.colors.surfaceContainer
     ) {
-        Column(modifier = Modifier.padding(10.dp)) {
+        Column(modifier = Modifier.padding(spacing10)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.AutoMirrored.Filled.InsertDriveFile, null, Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
@@ -148,15 +152,19 @@ internal fun PreviewRow(item: PreviewItem) {
             }
             if (item.details.isNotBlank()) {
                 Text(item.details, style = AppTheme.typography.caption,
-                    color = AppTheme.colors.onSurfaceVariant, modifier = Modifier.padding(start = 22.dp, top = 2.dp))
+                    color = AppTheme.colors.onSurfaceVariant, modifier = Modifier.padding(
+                        start = spacing20, top = spacing02,
+                    ))
             }
             if (item.willOverwrite) {
                 Text(Strings.outputOverwrite, style = AppTheme.typography.caption,
-                    color = AppTheme.colors.error, modifier = Modifier.padding(start = 22.dp, top = 2.dp))
+                    color = AppTheme.colors.error, modifier = Modifier.padding(start = spacing20, top = spacing02))
             }
             Text(item.outputPath,
                 style = AppTheme.typography.caption.copy(fontFamily = AppTheme.typography.code.fontFamily),
-                color = AppTheme.colors.onSurfaceVariant, modifier = Modifier.padding(start = 22.dp, top = 2.dp))
+                color = AppTheme.colors.onSurfaceVariant, modifier = Modifier.padding(
+                    start = spacing20, top = spacing02,
+                ))
         }
     }
 }

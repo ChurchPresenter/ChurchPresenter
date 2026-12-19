@@ -73,6 +73,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing32
 
 /* The Presentation tab's body: the slide grid, or the loading, error and empty states, and the open files. */
 
@@ -97,10 +102,10 @@ internal fun PresentationTabScope.PresentationBody(viewModel: PresentationViewMo
                     // plus the grid's own 4dp below it make the 8dp gap the tab's cards keep.
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 4.dp)
+                        .padding(start = spacing04, end = spacing04, top = spacing04, bottom = spacing04)
                         .bibleListCard()
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        .padding(horizontal = spacing12, vertical = spacing08),
+                    horizontalArrangement = Arrangement.spacedBy(spacing08)
                 ) {
                     viewModel.presentations.forEach { f ->
                         InputChip(
@@ -158,12 +163,12 @@ private fun PresentationTabScope.PresentationSlideGrid(viewModel: PresentationVi
     LazyVerticalGrid(
         columns = GridCells.Adaptive(minSize = 200.dp),
         modifier = gridModifier
-            .padding(start = 4.dp, end = 4.dp, bottom = 4.dp)
+            .padding(start = spacing04, end = spacing04, bottom = spacing04)
             .bibleListCard()
-            .padding(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-        contentPadding = PaddingValues(vertical = 18.dp)
+            .padding(horizontal = spacing16),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
+        verticalArrangement = Arrangement.spacedBy(spacing12),
+        contentPadding = PaddingValues(vertical = spacing16)
     ) {
         itemsIndexed(viewModel.slideFiles) { index, slideFile ->
             PresentationSlideCell(viewModel, index, slideFile)
@@ -267,7 +272,7 @@ private fun PresentationTabScope.PresentationLoadingOrError(viewModel: Presentat
         if (!viewModel.isLoading && currentLoadError != null) {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 Text(
                     text = stringResource(
@@ -281,13 +286,13 @@ private fun PresentationTabScope.PresentationLoadingOrError(viewModel: Presentat
                     style = AppTheme.typography.reading,
                     color = AppTheme.colors.error,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(horizontal = 32.dp)
+                    modifier = Modifier.padding(horizontal = spacing32)
                 )
             }
         } else {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+                verticalArrangement = Arrangement.spacedBy(spacing16),
             ) {
                 ProgressSpinner(size = ProgressSpinnerSize.Regular)
                 Text(

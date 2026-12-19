@@ -50,6 +50,9 @@ import org.churchpresenter.hosanna.composables.model.MenuEntry
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.hosanna.composables.selection.Checkbox
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing12
 
 /** Confirms deleting the marked files. */
 @Composable
@@ -149,11 +152,11 @@ internal fun DuplicateFinderState.DuplicateCompareWindow() {
         state = rememberDialogState(size = DpSize(900.dp, 700.dp))
     ) {
         Panel(modifier = Modifier.fillMaxSize()) {
-            Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
+            Column(modifier = Modifier.fillMaxSize().padding(spacing12)) {
                 // Top bar: file selectors + delete buttons
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing12),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     CompareFileColumn(cg, Strings.left, compareLeft, compareRight, { compareLeft = it },
@@ -206,7 +209,7 @@ private fun DuplicateFinderState.CompareFileColumn(
         val path = file?.let { canonicalPath(it) }
         if (path != null) {
             val marked = path in markedForDelete
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = spacing04)) {
                 Checkbox(
                     checked = marked,
                     onCheckedChange = {
@@ -233,7 +236,7 @@ private fun CompareSectionSummary(leftSong: SongInfo, rightSong: SongInfo) {
     val allSections = (leftSong.sections + rightSong.sections).distinct()
     val leftMissing = allSections - leftSong.sections.toSet()
     val rightMissing = allSections - rightSong.sections.toSet()
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing12)) {
         Column(modifier = Modifier.weight(1f)) {
             Text(Strings.sectionsLines(leftSong.sections.size, leftSong.lyricsText.lines().size),
                 style = AppTheme.typography.captionSmall, color = AppTheme.colors.onSurfaceVariant)
@@ -288,7 +291,7 @@ private fun CompareDiff(leftSong: SongInfo, rightSong: SongInfo, modifier: Modif
                     }
                     Row(
                         modifier = Modifier.weight(1f).fillMaxHeight()
-                            .background(leftBg).padding(horizontal = 4.dp, vertical = 1.dp)
+                            .background(leftBg).padding(horizontal = spacing04, vertical = spacing01)
                     ) {
                         Text(
                             row.leftNum?.toString()?.padStart(4) ?: "    ",
@@ -315,7 +318,7 @@ private fun CompareDiff(leftSong: SongInfo, rightSong: SongInfo, modifier: Modif
                     }
                     Row(
                         modifier = Modifier.weight(1f).fillMaxHeight()
-                            .background(rightBg).padding(horizontal = 4.dp, vertical = 1.dp)
+                            .background(rightBg).padding(horizontal = spacing04, vertical = spacing01)
                     ) {
                         Text(
                             row.rightNum?.toString()?.padStart(4) ?: "    ",

@@ -53,6 +53,13 @@ import io.github.alexzhirkevich.compottie.animateLottieCompositionAsState
 import io.github.alexzhirkevich.compottie.rememberLottieComposition
 import org.churchpresenter.lottiegen.ui.components.LottieSlider
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing24
 
 /** Dotted outlines over the composition: where the host's text will go, so the margins can be judged. */
 @Composable
@@ -150,12 +157,12 @@ fun PreviewPanel(
             onProgress = { seekValue = it },
             guides = guides,
             guideWindow = guideWindow,
-            modifier = Modifier.fillMaxWidth().weight(1f).padding(26.dp),
+            modifier = Modifier.fillMaxWidth().weight(1f).padding(spacing24),
         )
         if (statusText.isNotEmpty()) {
             Text(
                 statusText,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 2.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing02),
                 fontSize = AppTheme.typography.captionSmall.fontSize,
                 color = Tokens.DimText,
                 textAlign = TextAlign.Center,
@@ -184,9 +191,9 @@ private fun PreviewHeader(canvasW: Int, canvasH: Int, durationSeconds: Float, se
         modifier = Modifier
             .fillMaxWidth()
             .height(Tokens.HeaderHeight)
-            .padding(horizontal = 18.dp),
+            .padding(horizontal = spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing10)
     ) {
         Text(
             Strings.previewLabel,
@@ -206,9 +213,9 @@ private fun PreviewHeader(canvasW: Int, canvasH: Int, durationSeconds: Float, se
                     .clip(Tokens.ChipShape)
                     .background(Tokens.BadgeBg)
                     .border(1.dp, Tokens.BadgeBorder, Tokens.ChipShape)
-                    .padding(horizontal = 9.dp, vertical = 4.dp),
+                    .padding(horizontal = spacing08, vertical = spacing04),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                horizontalArrangement = Arrangement.spacedBy(spacing04)
             ) {
                 Box(Modifier.size(6.dp).clip(CircleShape).background(Tokens.LiveDot))
                 Text(
@@ -293,9 +300,9 @@ private fun TransportBar(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 18.dp, end = 18.dp, top = 13.dp, bottom = 16.dp),
+            .padding(start = spacing16, end = spacing16, top = spacing12, bottom = spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing12)
     ) {
         PlayButton(isPlaying, onPlayPause)
         LottieSlider(

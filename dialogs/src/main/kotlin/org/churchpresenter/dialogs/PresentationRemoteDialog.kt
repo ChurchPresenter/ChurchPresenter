@@ -62,6 +62,8 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing16
 
 @Composable
 fun PresentationRemoteDialog(
@@ -159,7 +161,7 @@ internal fun PresentationRemoteDialogContent(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(scrollState)
-                    .padding(16.dp),
+                    .padding(spacing16),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
@@ -358,7 +360,7 @@ private fun PresentationPublicToggle(
     onStopTunnel: () -> Unit,
 ) {
 val localShown = presentationDisplayUrl.isEmpty() || presentationDisplayUrl == serverUrl
-Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
     StandardButton(
         text = stringResource(Res.string.qa_local),
         onClick = { onPresentationDisplayUrlChanged(serverUrl) },

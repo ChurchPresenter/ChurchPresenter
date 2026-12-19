@@ -8,6 +8,10 @@ import org.churchpresenter.hosanna.composables.field.NumberField
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -33,7 +37,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import androidx.compose.ui.platform.testTag
@@ -75,8 +78,8 @@ internal fun EditSongMetadata(
         modifier = Modifier
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceContainerLow)
-            .padding(horizontal = 18.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+            .padding(horizontal = spacing16, vertical = spacing12),
+        verticalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         EditSongTitleRow(state, names, songbooks, isVisible)
         EditSongDetailsRow(state, tuning)
@@ -97,7 +100,7 @@ private fun EditSongTitleRow(
     songbooks: List<String>,
     isVisible: Boolean,
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         FieldCard(
             label = primaryTitleLabel(names[0].trim()),
             value = state.title,
@@ -132,7 +135,7 @@ private fun EditSongTitleRow(
 
 @Composable
 private fun EditSongDetailsRow(state: EditSongState, tuning: EditSongTuning?) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         FieldCard(
             label = stringResource(Res.string.song_number),
             value = state.number,
@@ -259,7 +262,7 @@ internal fun EditSongComments(notes: String, onNotesChange: (String) -> Unit) {
         onValueChange = onNotesChange,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 18.dp, vertical = 10.dp)
+            .padding(horizontal = spacing16, vertical = spacing10)
             .tabMovesFocus(),
         inputModifier = Modifier.testTag(EDIT_SONG_NOTES_TAG),
         label = stringResource(Res.string.song_comments),

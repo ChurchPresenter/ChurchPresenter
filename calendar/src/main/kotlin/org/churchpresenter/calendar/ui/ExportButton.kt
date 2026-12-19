@@ -29,6 +29,7 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 import org.churchpresenter.theme.StateAlpha
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -89,7 +90,7 @@ internal fun ExportSplitButton(
                 Modifier
                     .width(1.dp)
                     .fillMaxHeight()
-                    .padding(vertical = 7.dp)
+                    .padding(vertical = spacing08)
                     .background(ink.copy(alpha = DIVIDER_ALPHA))
             )
             val choose = stringResource(Res.string.calendar_export_choose)
@@ -150,7 +151,7 @@ private fun SplitHalf(
     }
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(7.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         modifier = modifier
             .fillMaxHeight()
             .background(AppTheme.colors.onSecondaryContainer.copy(alpha = layer))

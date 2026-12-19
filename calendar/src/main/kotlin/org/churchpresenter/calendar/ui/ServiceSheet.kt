@@ -60,6 +60,10 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.list.ListRow
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 private val SHEET_WIDTH = 460.dp
 
@@ -190,8 +194,8 @@ private fun ServiceFields(
 ) {
     val timeValid = parseClockText(form.startTime) != null
     Column(
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 15.dp, vertical = 13.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing12),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing12),
     ) {
         Column {
             FieldLabel(stringResource(Res.string.calendar_service_name))
@@ -215,7 +219,7 @@ private fun ServiceFields(
             )
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing12)) {
             Column(Modifier.weight(1f)) {
                 FieldLabel(stringResource(Res.string.calendar_service_start))
                 Spacer(Modifier.height(5.dp))
@@ -265,7 +269,7 @@ private fun ServiceFields(
             Column {
                 FieldLabel(stringResource(Res.string.calendar_start_from))
                 Spacer(Modifier.height(5.dp))
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
                     templates.forEach { option ->
                         val (label, sub) = templateLabel(option)
                         TemplateRow(
@@ -326,7 +330,7 @@ private fun DateField(
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 Icon(
                     Icons.Filled.CalendarMonth,

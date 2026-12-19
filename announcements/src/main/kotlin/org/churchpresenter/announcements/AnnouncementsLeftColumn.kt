@@ -1,6 +1,11 @@
 package org.churchpresenter.announcements
 
 import org.churchpresenter.sharedui.composables.HexColorField
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.sharedui.composables.tabMovesFocus
@@ -120,7 +125,7 @@ private fun AnnouncementsTabScope.AnnouncementsTextCard(viewModel: Announcements
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 4.dp)
+            .padding(top = spacing04)
             .bibleListCard()
             .onSizeChanged { textCardHeightPx = it.height }
     ) {
@@ -129,7 +134,7 @@ private fun AnnouncementsTabScope.AnnouncementsTextCard(viewModel: Announcements
         AnnouncementsFormattingBar(viewModel)
         AnimatedVisibility(visible = viewModel.shadow) {
             AnnouncementShadowRow(
-                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
+                Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing04),
             )
         }
     }
@@ -142,8 +147,8 @@ private fun AnnouncementsTabScope.AnnouncementShadowRow(modifier: Modifier) {
     val settings = appSettings.announcementsSettings
     FlowRow(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         HexColorField(
@@ -185,8 +190,8 @@ private fun AnnouncementsTabScope.AnnouncementsTextActions(viewModel: Announceme
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
+            .padding(start = spacing16, end = spacing16, top = spacing12, bottom = spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing04, Alignment.End),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (output != null) {
@@ -266,7 +271,7 @@ private fun AnnouncementsTabScope.AnnouncementsTextInput(viewModel: Announcement
         onValueChange = { viewModel.text = it; viewModel.saveToSettings(onSettingsChange) },
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 16.dp, end = 16.dp, bottom = 8.dp)
+            .padding(start = spacing16, end = spacing16, bottom = spacing08)
             .onSizeChanged { naturalTextHeightPx = it.height }
             .testTag(ANNOUNCEMENTS_TEXT_BOX_TAG)
             .guideTarget(GuideTargets.ANNOUNCEMENT_TEXT)
@@ -288,9 +293,9 @@ private fun AnnouncementsTabScope.AnnouncementsFormattingBar(viewModel: Announce
     FlowRow(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+            .padding(start = spacing16, end = spacing16, bottom = spacing12),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
         itemVerticalAlignment = Alignment.CenterVertically
     ) {
         HexColorField(
@@ -377,8 +382,10 @@ private fun AnnouncementsTabScope.AnnouncementsSettingsCard(viewModel: Announcem
             modifier = Modifier
                 .fillMaxWidth()
                 .verticalScroll(settingsScroll)
-                .padding(start = 16.dp, top = 16.dp, bottom = 16.dp, end = 16.dp + SettingsScrollbarGutter),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+                .padding(
+                    start = spacing16, top = spacing16, bottom = spacing16, end = spacing16 + SettingsScrollbarGutter,
+                ),
+            verticalArrangement = Arrangement.spacedBy(spacing10)
         ) {
             AnnouncementsTimerSection(viewModel)
         } // end settings column

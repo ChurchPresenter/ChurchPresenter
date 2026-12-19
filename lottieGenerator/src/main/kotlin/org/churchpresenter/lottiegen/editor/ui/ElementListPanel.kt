@@ -56,6 +56,9 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 /**
  * The layer stack: elements listed top → bottom in z-order (first = topmost layer),
@@ -124,7 +127,7 @@ private fun ElementRow(state: EditorState, element: ElementSpec) {
                 AppTheme.shapes.tag
             )
             .rowClick { state.selectElement(if (selected) null else element.id) }
-            .padding(horizontal = 4.dp, vertical = 2.dp),
+            .padding(horizontal = spacing04, vertical = spacing02),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -139,7 +142,7 @@ private fun ElementRow(state: EditorState, element: ElementSpec) {
             style = AppTheme.typography.body,
             color = if (selected) AppTheme.colors.primary
             else AppTheme.colors.onSurface,
-            modifier = Modifier.weight(1f).padding(start = 8.dp)
+            modifier = Modifier.weight(1f).padding(start = spacing08)
         )
         EditorTooltip(Strings.editorTipMoveUp) {
             IconButton(

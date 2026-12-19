@@ -80,6 +80,8 @@ import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing68
 
 // The grid itself: the header row, one row per song, and what stands in when there are none.
 
@@ -206,7 +208,7 @@ private fun HeadCell(state: SongLibraryState, label: String, sort: SortColumn, w
         Modifier.width(width)
             .height(LibraryMetrics.headerHeight)
             .clickable { state.sortBy(sort) }
-            .padding(horizontal = 9.dp),
+            .padding(horizontal = spacing08),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
@@ -355,9 +357,9 @@ private fun SongCells(
 private fun EmptyState(state: SongLibraryState) {
     val scheme = AppTheme.colors
     Column(
-        Modifier.fillMaxWidth().padding(vertical = 70.dp),
+        Modifier.fillMaxWidth().padding(vertical = spacing68),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(9.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Box(
             Modifier.size(44.dp).clip(AppTheme.shapes.panel).background(scheme.surfaceContainer),

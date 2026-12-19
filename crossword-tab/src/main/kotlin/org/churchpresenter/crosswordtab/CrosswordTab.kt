@@ -52,6 +52,8 @@ import kotlinx.coroutines.withContext
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing16
 
 private const val SETTLE_MS = 500L
 
@@ -131,7 +133,7 @@ fun CrosswordTab(
         feedbackIsCorrect = false
     }
 
-    Column(modifier = modifier.fillMaxSize().padding(16.dp)) {
+    Column(modifier = modifier.fillMaxSize().padding(spacing16)) {
         when {
             isLoading -> LoadingNotice()
 
@@ -266,7 +268,7 @@ internal fun CrosswordCellBox(
                 color = AppTheme.colors.onPaper,
                 modifier = Modifier
                     .align(Alignment.TopStart)
-                    .padding(1.dp)
+                    .padding(spacing01)
             )
         }
         Text(

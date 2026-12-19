@@ -70,6 +70,9 @@ import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing20
 
 @Composable
 fun BibleCatalogBrowserDialog(
@@ -142,7 +145,7 @@ fun BibleCatalogBrowserDialogContent(
     }
 
     Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.surface) {
-        Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
+        Column(modifier = Modifier.fillMaxSize().padding(spacing20)) {
             Header(installedCount = viewModels.first().installedFiles.size)
             Spacer(Modifier.height(16.dp))
 
@@ -258,8 +261,8 @@ private fun CatalogModuleArea(
                     modifier = Modifier
                         .fillMaxSize()
                         .guideTarget(GuideTargets.BIBLE_CATALOG_LIST)
-                        .padding(end = 12.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                        .padding(end = spacing12),
+                    verticalArrangement = Arrangement.spacedBy(spacing04)
                 ) {
                     items(viewModel.visibleModules, key = { it.key }) { module ->
                         ModuleRow(

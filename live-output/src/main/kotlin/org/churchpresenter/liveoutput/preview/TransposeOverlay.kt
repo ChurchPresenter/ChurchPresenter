@@ -13,7 +13,6 @@ import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_add
@@ -24,6 +23,8 @@ import org.churchpresenter.strings.generated.resources.song_transpose_up
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
 
 /**
  * A Browser Source tile's musician transpose, drawn over its live preview: a step down, the
@@ -39,9 +40,9 @@ internal fun TransposeOverlay(steps: Int, onStep: (Int?) -> Unit, modifier: Modi
     Row(
         modifier = modifier
             .background(AppTheme.colors.projector.copy(alpha = 0.6f), AppTheme.shapes.tag)
-            .padding(horizontal = 2.dp),
+            .padding(horizontal = spacing02),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(1.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing01),
     ) {
         IconButton(
             icon = painterResource(IconRes.drawable.ic_remove),
@@ -56,7 +57,7 @@ internal fun TransposeOverlay(steps: Int, onStep: (Int?) -> Unit, modifier: Modi
             fontSize = AppTheme.typography.micro.fontSize,
             modifier = Modifier
                 .linkClick(enabled = steps != 0) { onStep(null) }
-                .padding(horizontal = 3.dp, vertical = 2.dp),
+                .padding(horizontal = spacing02, vertical = spacing02),
         )
         IconButton(
             icon = painterResource(IconRes.drawable.ic_add),

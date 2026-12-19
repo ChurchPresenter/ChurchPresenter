@@ -69,6 +69,11 @@ import org.churchpresenter.strings.generated.resources.macro_builder_pick_step
 import org.churchpresenter.strings.generated.resources.macro_builder_step_header
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing20
 
 /** The step picked, to change, and the action library, to add one from. */
 @Composable
@@ -77,8 +82,8 @@ internal fun MacroBuilderAside(model: MacroBuilderModel, rows: List<ScheduleItem
     // Asks OBS for its scenes, as the row-action editor does when it opens.
     LaunchedEffect(Unit) { choices.onOpen() }
     Column(
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = modifier.background(AppTheme.colors.surfaceContainer).padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing12),
+        modifier = modifier.background(AppTheme.colors.surfaceContainer).padding(spacing12),
     ) {
         StepEditor(model, rows)
         HorizontalDivider(color = AppTheme.colors.outlineVariant)
@@ -103,7 +108,7 @@ private fun StepEditor(model: MacroBuilderModel, rows: List<ScheduleItem>) {
         return
     }
     val group = MacroActionGroup.of(action.kind)
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing10)) {
         MacroFieldLabel(stringResource(
             Res.string.macro_builder_step_header,
             model.step + 1,
@@ -171,7 +176,7 @@ private fun Library(modifier: Modifier, onAdd: (ActionKind) -> Unit, onAddAction
     // What drives a feature still dev mode only is offered only in dev mode.
     val devMode = LocalShowControlDevMode.current
     ScrollingColumn(
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing02),
         modifier = modifier.fillMaxWidth(),
     ) {
         MacroActionGroup.entries.forEach { group ->
@@ -190,9 +195,9 @@ private fun Library(modifier: Modifier, onAdd: (ActionKind) -> Unit, onAddAction
             )
             if (open) {
                 FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
-                    verticalArrangement = Arrangement.spacedBy(5.dp),
-                    modifier = Modifier.padding(start = 20.dp, top = 2.dp, bottom = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing04),
+                    verticalArrangement = Arrangement.spacedBy(spacing04),
+                    modifier = Modifier.padding(start = spacing20, top = spacing02, bottom = spacing04),
                 ) {
                     kinds.forEach { kind ->
                         val label = stringResource(kind.label)
@@ -228,13 +233,13 @@ private fun FoldHeader(
     val shape = AppTheme.shapes.swatch
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
         modifier = modifier
             .fillMaxWidth()
             .keyboardFocusRing(shape)
             .clip(shape)
             .toggleable(value = open, role = Role.Switch, onValueChange = onToggle)
-            .padding(horizontal = 4.dp),
+            .padding(horizontal = spacing04),
     ) {
         Icon(
             Icons.Outlined.ExpandMore,

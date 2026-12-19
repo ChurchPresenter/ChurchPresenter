@@ -60,6 +60,12 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing40
 import org.churchpresenter.theme.DefaultAppShapes
 
 private val ItemShape = DefaultAppShapes.l
@@ -70,7 +76,7 @@ internal fun HistoryPanel(state: BibleEditorState, now: Long, modifier: Modifier
     val colors = editorColors()
     val shown = state.visibleHistory()
     Column(modifier.width(370.dp).fillMaxHeight().background(colors.side)) {
-        Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 10.dp)) {
+        Column(Modifier.padding(start = spacing16, end = spacing16, top = spacing16, bottom = spacing10)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     stringResource(Res.string.bible_editor_history), Modifier.weight(1f),
@@ -93,7 +99,7 @@ internal fun HistoryPanel(state: BibleEditorState, now: Long, modifier: Modifier
                     state.historyScope = HistoryScope.entries[index]
                     if (state.historyScope != HistoryScope.CHAPTER) state.historyVerse = null
                 },
-                modifier = Modifier.padding(top = 10.dp).fillMaxWidth(),
+                modifier = Modifier.padding(top = spacing10).fillMaxWidth(),
             )
             // Switching scope clears it, so a verse is only ever set while the chapter is listed.
             state.historyVerse?.let { VerseFilter(state, it) }
@@ -111,10 +117,10 @@ private fun VerseFilter(state: BibleEditorState, verse: Int) {
     val colors = editorColors()
     val book = state.bookName
     Row(
-        Modifier.padding(top = 10.dp).height(26.dp).clip(AppTheme.shapes.s).background(colors.accentBg)
-            .padding(start = 10.dp, end = 4.dp),
+        Modifier.padding(top = spacing10).height(26.dp).clip(AppTheme.shapes.s).background(colors.accentBg)
+            .padding(start = spacing10, end = spacing04),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         Text(
             stringResource(Res.string.bible_editor_only_verse, "$book ${state.chapter}:$verse"),
@@ -130,12 +136,14 @@ private fun VerseFilter(state: BibleEditorState, verse: Int) {
 @Composable
 private fun HistoryList(state: BibleEditorState, shown: List<EditEntry>, now: Long) {
     val groups = shown.groupBy { dayLabel(it.time, now) }
-    LazyColumn(Modifier.fillMaxWidth(), contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = 16.dp)) {
+    LazyColumn(
+        Modifier.fillMaxWidth(), contentPadding = PaddingValues(start = spacing12, end = spacing12, bottom = spacing16),
+    ) {
         groups.forEach { (day, entries) ->
-            item(key = "day-$day") { Caption(day, Modifier.padding(start = 4.dp, end = 4.dp, top = 12.dp,
-                bottom = 7.dp)) }
+            item(key = "day-$day") { Caption(day, Modifier.padding(start = spacing04, end = spacing04, top = spacing12,
+                bottom = spacing08)) }
             items(entries, key = { it.id }) { entry ->
-                Box(Modifier.padding(bottom = 7.dp)) { HistoryItem(state, entry, now) }
+                Box(Modifier.padding(bottom = spacing08)) { HistoryItem(state, entry, now) }
             }
         }
     }
@@ -157,10 +165,10 @@ private fun HistoryItem(state: BibleEditorState, entry: EditEntry, now: Long) {
     Column(
         Modifier.fillMaxWidth().clip(ItemShape).background(colors.raise)
             .border(1.dp, if (unsaved) colors.warnLine else colors.line, ItemShape)
-            .padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 11.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(start = spacing12, end = spacing12, top = spacing12, bottom = spacing10),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             Pill(label, bg, ink)
             // A damaged row's changes live at a negative verse number: its line in the file, negated.
             val damagedRow = entry.verse < 0
@@ -181,7 +189,7 @@ private fun HistoryItem(state: BibleEditorState, entry: EditEntry, now: Long) {
                 color = colors.faint, maxLines = 1)
         }
         DiffText(wordDiff(before, textOf(entry.after, entry.original)))
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04)) {
             HistoryNote(state, entry, unsaved, now)
             Spacer(Modifier.weight(1f))
             EditorButton(
@@ -190,7 +198,7 @@ private fun HistoryItem(state: BibleEditorState, entry: EditEntry, now: Long) {
                 ),
                 onClick = { state.history.revert(entry) }, enabled = !undone, height = 26.dp,
                     fontSize = AppTheme.typography.captionSmall.fontSize,
-                contentPadding = PaddingValues(horizontal = 9.dp),
+                contentPadding = PaddingValues(horizontal = spacing08),
                 leading = {
                     Icon(painterResource(IconRes.drawable.ic_undo), null, Modifier.size(11.dp), tint = colors.ink)
                 },
@@ -205,7 +213,7 @@ private fun HistoryNote(state: BibleEditorState, entry: EditEntry, unsaved: Bool
     val reverted = entry.revertOf?.let { id -> state.history.entries.firstOrNull { it.id == id } }
     when {
         unsaved -> Row(verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            horizontalArrangement = Arrangement.spacedBy(spacing04)) {
             Dot(colors.warn)
             Text(stringResource(Res.string.bible_editor_not_saved),
                 fontSize = AppTheme.typography.captionSmall.fontSize, fontWeight = FontWeight.Bold,
@@ -222,7 +230,7 @@ private fun HistoryNote(state: BibleEditorState, entry: EditEntry, unsaved: Bool
 private fun HistoryEmpty() {
     val colors = editorColors()
     Column(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 40.dp),
+        Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing40),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
@@ -230,11 +238,11 @@ private fun HistoryEmpty() {
             contentAlignment = Alignment.Center,
         ) { Icon(Icons.Filled.History, null, Modifier.size(18.dp), tint = colors.faint) }
         Text(
-            stringResource(Res.string.bible_editor_history_empty_title), Modifier.padding(top = 10.dp),
+            stringResource(Res.string.bible_editor_history_empty_title), Modifier.padding(top = spacing10),
             fontSize = AppTheme.typography.body.fontSize, fontWeight = FontWeight.SemiBold, color = colors.ink,
         )
         Text(
-            stringResource(Res.string.bible_editor_history_empty_body), Modifier.padding(top = 4.dp),
+            stringResource(Res.string.bible_editor_history_empty_body), Modifier.padding(top = spacing04),
             fontSize = AppTheme.typography.caption.fontSize, lineHeight = 18.sp, color = colors.dim,
                 textAlign = TextAlign.Center,
         )

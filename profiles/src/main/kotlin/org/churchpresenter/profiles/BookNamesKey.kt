@@ -31,6 +31,8 @@ import org.churchpresenter.strings.generated.resources.book_names_not_set
 import org.churchpresenter.strings.generated.resources.book_names_partly_set
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 /** The Book names key of a translation's row, and the dialog it opens. */
 @Composable
@@ -72,7 +74,7 @@ internal fun BookNamesKey(status: BookNamesStatus?, onClick: () -> Unit, modifie
     Row(
         modifier = modifier.then(scanning),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         StandardButton(
             text = stringResource(Res.string.book_names),
@@ -99,7 +101,7 @@ private fun StatusLine(status: BookNamesStatus) {
         is BookNamesStatus.PartlySet -> stringResource(Res.string.book_names_partly_set, status.count)
         BookNamesStatus.Custom -> stringResource(Res.string.book_names_custom)
     }
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04)) {
         Box(Modifier.size(6.dp).background(color, CircleShape))
         Text(
             text = text,

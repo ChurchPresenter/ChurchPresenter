@@ -68,6 +68,13 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing28
+import org.churchpresenter.theme.spacing36
 
 /**
  * The Signage tab: the lobby screens this ChurchPresenter owns, the ones asking to
@@ -132,8 +139,10 @@ fun SignageTab(
             )
             HorizontalDivider(color = AppTheme.colors.outlineVariant)
             Column(
-                modifier = Modifier.fillMaxSize().padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                modifier = Modifier.fillMaxSize().padding(
+                    start = spacing16, end = spacing16, top = spacing12, bottom = spacing08,
+                ),
+                verticalArrangement = Arrangement.spacedBy(spacing12),
             ) {
                 if (!serverRunning) ServerOffBanner(onTurnOnServer)
                 val message = folder.settings.message
@@ -146,7 +155,7 @@ fun SignageTab(
                     )
                 }
                 val lookingSinceMs = remember(serverRunning) { System.currentTimeMillis() }
-                Row(modifier = Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Row(modifier = Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(spacing16)) {
                     val defaultName = stringResource(Res.string.signage_default_name, screens.size + 1)
                     ScreensColumn(
                         screens = screens.map { screen ->
@@ -195,9 +204,9 @@ private fun SignageHeader(
     addMenu: @Composable () -> Unit,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         KindTile(TileKind.SCREEN, size = 38.dp)
         Column(Modifier.weight(1f)) {
@@ -374,10 +383,10 @@ private fun ScreensColumn(
     actions: ScreenActions,
     modifier: Modifier,
 ) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(spacing08)) {
         CountedHeading(stringResource(Res.string.signage_screens), screens.size.takeIf { it > 0 })
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxSize()) {
-            item { Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { pendingCards() } }
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(spacing10), modifier = Modifier.fillMaxSize()) {
+            item { Column(verticalArrangement = Arrangement.spacedBy(spacing10)) { pendingCards() } }
             items(screens, key = { it.screen.id }) { row -> ScreenCard(row, actions) }
             if (screens.isEmpty()) item { NoScreens() }
         }
@@ -390,16 +399,16 @@ private fun NoScreens() {
     Column(
         modifier = Modifier.fillMaxWidth()
             .dashedBorder(AppTheme.colors.outlineVariant, shape)
-            .padding(horizontal = 28.dp, vertical = 36.dp),
+            .padding(horizontal = spacing28, vertical = spacing36),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         KindTile(TileKind.SCREEN, size = 56.dp)
         Text(
             stringResource(Res.string.signage_no_screens),
             style = AppTheme.typography.title,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(top = 6.dp),
+            modifier = Modifier.padding(top = spacing04),
         )
         Text(
             stringResource(Res.string.signage_no_screens_hint),

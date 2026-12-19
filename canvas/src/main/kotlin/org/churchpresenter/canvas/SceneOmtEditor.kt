@@ -13,7 +13,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.canvas_ndi_refresh
 import org.churchpresenter.strings.generated.resources.canvas_ndi_source
@@ -35,6 +34,7 @@ import org.churchpresenter.sharedui.composables.LabeledCheckbox
 import org.churchpresenter.sharedui.composables.PropertyCommitTextField
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
 
 /**
  * How many times the panel looks, a second apart, each time it opens or Refresh is pressed.
@@ -79,7 +79,7 @@ internal fun OmtProperties(
             text = stringResource(Res.string.canvas_omt_unavailable),
             color = AppTheme.colors.error,
             fontSize = AppTheme.typography.caption.fontSize,
-            modifier = Modifier.padding(vertical = 4.dp)
+            modifier = Modifier.padding(vertical = spacing04)
         )
         return
     }
@@ -114,7 +114,7 @@ internal fun OmtProperties(
                    else stringResource(Res.string.canvas_omt_searching),
             color = AppTheme.colors.onSurfaceVariant,
             fontSize = AppTheme.typography.caption.fontSize,
-            modifier = Modifier.padding(vertical = 4.dp)
+            modifier = Modifier.padding(vertical = spacing04)
         )
     } else {
         Dropdown(

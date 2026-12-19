@@ -63,6 +63,10 @@ import org.churchpresenter.stt.STTManager
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.mode
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing24
 
 /** A stage monitor output's preview: its confidence layout, scaled into the tile. */
 @Composable
@@ -194,7 +198,7 @@ private fun BoxScope.LockControl(
             lockedMode = lockedMode,
             effectiveMode = effectiveMode,
             onToggleLock = onToggleLock,
-            modifier = Modifier.align(Alignment.BottomEnd).padding(2.dp),
+            modifier = Modifier.align(Alignment.BottomEnd).padding(spacing02),
         )
         return
     }
@@ -208,7 +212,7 @@ private fun BoxScope.LockControl(
         onClick = { onToggleLock(if (lockedMode != null) null else effectiveMode) },
         modifier = Modifier
             .align(Alignment.BottomEnd)
-            .padding(2.dp),
+            .padding(spacing02),
         size = IconButtonSize.Compact,
         hierarchy = ButtonHierarchy.Tertiary,
     )
@@ -245,9 +249,9 @@ internal fun BoxScope.PreviewBadges(
             fontSize = AppTheme.typography.micro.fontSize,
             modifier = Modifier
                 .align(Alignment.BottomStart)
-                .padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 4.dp + bottomInset)
+                .padding(start = spacing04, end = spacing04, top = spacing04, bottom = spacing04 + bottomInset)
                 .background(Color(LIVE_BADGE_COLOR), AppTheme.shapes.badge)
-                .padding(horizontal = 5.dp, vertical = 2.dp)
+                .padding(horizontal = spacing04, vertical = spacing02)
         )
     }
 
@@ -267,9 +271,12 @@ internal fun BoxScope.PreviewBadges(
                 fontSize = AppTheme.typography.micro.fontSize,
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = 4.dp, bottom = bottomInset + if (rawAssignment.hasKeyOutput) 24.dp else 4.dp)
+                    .padding(
+                        start = spacing04,
+                        bottom = bottomInset + if (rawAssignment.hasKeyOutput) spacing24 else spacing04,
+                    )
                     .background(Color(LOCK_BADGE_COLOR), AppTheme.shapes.badge)
-                    .padding(horizontal = 5.dp, vertical = 2.dp)
+                    .padding(horizontal = spacing04, vertical = spacing02)
             )
         }
 
@@ -282,7 +289,7 @@ internal fun BoxScope.PreviewBadges(
         TransposeOverlay(
             steps = transposeSteps,
             onStep = onTranspose,
-            modifier = Modifier.align(Alignment.BottomEnd).padding(3.dp),
+            modifier = Modifier.align(Alignment.BottomEnd).padding(spacing02),
         )
     }
 
@@ -296,9 +303,9 @@ internal fun BoxScope.PreviewBadges(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .padding(4.dp)
+                .padding(spacing04)
                 .background(AppTheme.colors.projector.copy(alpha = 0.5f), AppTheme.shapes.badge)
-                .padding(horizontal = 5.dp, vertical = 2.dp)
+                .padding(horizontal = spacing04, vertical = spacing02)
         )
     }
 
@@ -307,9 +314,9 @@ internal fun BoxScope.PreviewBadges(
         Box(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = 6.dp)
+                .padding(bottom = spacing04)
                 .background(AppTheme.colors.projector.copy(alpha = 0.6f), AppTheme.shapes.tag)
-                .padding(horizontal = 8.dp, vertical = 4.dp)
+                .padding(horizontal = spacing08, vertical = spacing04)
         ) {
             AnimatedEqualizer()
         }

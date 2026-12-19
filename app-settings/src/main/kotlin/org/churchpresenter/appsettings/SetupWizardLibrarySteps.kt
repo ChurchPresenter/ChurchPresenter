@@ -46,6 +46,10 @@ import org.churchpresenter.strings.generated.resources.setup_proj_tip2
 import org.churchpresenter.strings.generated.resources.setup_proj_title
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 // ── Step 6: projection ───────────────────────────────────────────────────────────────────────
 
@@ -89,7 +93,7 @@ private fun ScreenAssignmentHint() {
                 modifier = Modifier
                     .clip(AppTheme.shapes.chip)
                     .background(AppTheme.colors.primary)
-                    .padding(horizontal = 10.dp, vertical = 3.dp),
+                    .padding(horizontal = spacing10, vertical = spacing02),
             ) {
                 Text(
                     text = stringResource(Res.string.identify_screen),
@@ -99,7 +103,7 @@ private fun ScreenAssignmentHint() {
             }
         },
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
             Text(
                 text = stringResource(Res.string.detected_screens, SAMPLE_SCREENS),
                 style = AppTheme.typography.captionSmall,
@@ -110,7 +114,7 @@ private fun ScreenAssignmentHint() {
                 style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.primary,
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
                 MockColumn(
                     stringResource(Res.string.projection_target_display),
                     stringResource(Res.string.projection_auto_display),
@@ -129,7 +133,7 @@ private fun ScreenAssignmentHint() {
 /** One labelled cell of the sample row: the column's name over the value it would hold. */
 @Composable
 private fun MockColumn(label: String, value: String) {
-    Column(modifier = Modifier.width(96.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+    Column(modifier = Modifier.width(96.dp), verticalArrangement = Arrangement.spacedBy(spacing02)) {
         Text(
             text = label,
             style = AppTheme.typography.captionSmall,
@@ -142,7 +146,7 @@ private fun MockColumn(label: String, value: String) {
                 .fillMaxWidth()
                 .clip(AppTheme.shapes.swatch)
                 .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.swatch)
-                .padding(horizontal = 7.dp, vertical = 4.dp),
+                .padding(horizontal = spacing08, vertical = spacing04),
         ) {
             Text(
                 text = value,

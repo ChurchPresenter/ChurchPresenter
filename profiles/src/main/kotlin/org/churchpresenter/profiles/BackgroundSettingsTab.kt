@@ -63,6 +63,13 @@ import java.io.File
 import org.churchpresenter.sharedui.composables.TvScreenBox
 import org.churchpresenter.sharedui.composables.tvScreenBoxWidthFor
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing24
 
 @Composable
 fun BackgroundSettingsTab(
@@ -123,7 +130,7 @@ fun BackgroundSettingsTab(
                         tabId = Constants.PREVIEW_TAB_BACKGROUND,
                         mode = scope.previewMode(),
                         onSettingsChange = onSettingsChange,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp),
+                        modifier = Modifier.padding(horizontal = spacing12, vertical = spacing04),
                     )
                     BackgroundStagePreview(
                         config = backgrounds.resolvedConfigFor(scope),
@@ -134,7 +141,7 @@ fun BackgroundSettingsTab(
                         coverage = scope.coverage,
                         bandFraction = bandFraction,
                         stageAspect = outputAspect,
-                        modifier = Modifier.fillMaxWidth().weight(1f).padding(14.dp)
+                        modifier = Modifier.fillMaxWidth().weight(1f).padding(spacing12)
                     )
                     HorizontalDivider(color = AppTheme.colors.outlineVariant)
                     QuickBackgroundsRail(settings = settings, onSettingsChange = onSettingsChange)
@@ -160,21 +167,21 @@ private fun BackgroundScopeRail(
 ) {
     Column(modifier = modifier.background(AppTheme.colors.surfaceContainer)) {
         Box(
-            modifier = Modifier.fillMaxWidth().height(SECTION_HEADER_HEIGHT).padding(horizontal = 11.dp),
+            modifier = Modifier.fillMaxWidth().height(SECTION_HEADER_HEIGHT).padding(horizontal = spacing10),
             contentAlignment = Alignment.CenterStart
         ) {
             PanelCaption(stringResource(Res.string.background_surfaces))
         }
         HorizontalDivider(color = AppTheme.colors.outlineVariant)
         Column(
-            modifier = Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(8.dp),
-            verticalArrangement = Arrangement.spacedBy(9.dp)
+            modifier = Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(spacing08),
+            verticalArrangement = Arrangement.spacedBy(spacing08)
         ) {
             BackgroundScopeGroup.entries.forEach { group ->
-                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing02)) {
                     PanelCaption(
                         text = stringResource(backgroundGroupLabel(group)),
-                        modifier = Modifier.padding(start = 3.dp, bottom = 2.dp)
+                        modifier = Modifier.padding(start = spacing02, bottom = spacing02)
                     )
                     BackgroundScope.entries.filter { it.group == group }.forEach { scope ->
                         BackgroundScopeRow(
@@ -214,9 +221,9 @@ private fun BackgroundScopeRow(
                 AppTheme.shapes.row
             )
             .rowClick(onClick = onClick)
-            .padding(horizontal = 8.dp, vertical = 7.dp),
+            .padding(horizontal = spacing08, vertical = spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(9.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         Box(
             modifier = Modifier
@@ -235,7 +242,7 @@ private fun BackgroundScopeRow(
                 modifier = Modifier.fillMaxSize()
             )
         }
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing01)) {
             Text(
                 text = stringResource(backgroundScopeName(scope)),
                 style = AppTheme.typography.caption,
@@ -291,11 +298,11 @@ private fun BackgroundEditorHeader(
             .fillMaxWidth()
             .height(EDITOR_HEADER_HEIGHT)
             .background(AppTheme.colors.surfaceContainer)
-            .padding(horizontal = 14.dp),
+            .padding(horizontal = spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(11.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing10)
     ) {
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing01)) {
             Text(
                 text = backgroundScopeTitle(scope),
                 style = AppTheme.typography.subtitle,
@@ -348,7 +355,7 @@ private fun InheritToggleButton(inheriting: Boolean, onClick: () -> Unit) {
                 AppTheme.shapes.control
             )
             .chipClick(onClick = onClick)
-            .padding(horizontal = 11.dp),
+            .padding(horizontal = spacing10),
         contentAlignment = Alignment.Center
     ) {
         Text(
@@ -431,7 +438,7 @@ private fun BackgroundStagePreview(
                         if (coverage == BackgroundCoverage.FULL_SCREEN) Alignment.Center
                         else Alignment.BottomCenter
                     )
-                    .padding(horizontal = 24.dp, vertical = 14.dp)
+                    .padding(horizontal = spacing24, vertical = spacing12)
             )
             Text(
                 text = stringResource(
@@ -444,10 +451,10 @@ private fun BackgroundStagePreview(
                 color = AppTheme.colors.shine.copy(alpha = STAGE_BADGE_ALPHA),
                 modifier = Modifier
                     .align(Alignment.TopStart)
-                    .padding(7.dp)
+                    .padding(spacing08)
                     .clip(AppTheme.shapes.swatch)
                     .background(AppTheme.colors.projector.copy(alpha = STAGE_BADGE_SCRIM_ALPHA))
-                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                    .padding(horizontal = spacing04, vertical = spacing02)
             )
         }
     }

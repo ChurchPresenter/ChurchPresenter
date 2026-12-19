@@ -37,6 +37,9 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 /**
  * `PDF SAVED` and the file's name, or `COULDN'T SAVE THE PDF` and why -- in the corner, the way a
@@ -62,8 +65,10 @@ fun ExportToast(outcome: ExportOutcome, onDismiss: () -> Unit, modifier: Modifie
         Box(Modifier.width(TOAST_ACCENT).fillMaxHeight().background(tone))
         Row(
             verticalAlignment = Alignment.Top,
-            horizontalArrangement = Arrangement.spacedBy(9.dp),
-            modifier = Modifier.weight(1f).padding(start = 10.dp, end = 8.dp, top = 9.dp, bottom = 9.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
+            modifier = Modifier.weight(1f).padding(
+                start = spacing10, end = spacing08, top = spacing08, bottom = spacing08,
+            ),
         ) {
             Box(
                 Modifier.size(TOAST_ICON).clip(AppTheme.shapes.tile).background(tone.copy(alpha = TOAST_TINT)),
@@ -76,7 +81,7 @@ fun ExportToast(outcome: ExportOutcome, onDismiss: () -> Unit, modifier: Modifie
                     modifier = Modifier.size(13.dp),
                 )
             }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing02)) {
                 Text(
                     text = stringResource(
                         if (failed) Res.string.calendar_export_failed_title else Res.string.calendar_export_saved_title,

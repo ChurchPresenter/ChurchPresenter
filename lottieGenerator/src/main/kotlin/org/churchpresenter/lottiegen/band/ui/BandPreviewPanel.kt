@@ -49,6 +49,11 @@ import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.lottiegen.ui.components.LottieSlider
 import org.churchpresenter.lottiegen.ui.PlayButton
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 private val STAGE_MAX_WIDTH = 880.dp
 private const val GUIDE_DASH = 4f
@@ -67,9 +72,9 @@ internal fun BandPreviewPanel(viewModel: BibleLottieGenViewModel) {
     val total = viewModel.timeline.totalSeconds
     Column(modifier = Modifier.fillMaxSize().background(Tokens.PreviewBg)) {
         Row(
-            modifier = Modifier.fillMaxWidth().height(38.dp).padding(horizontal = 14.dp),
+            modifier = Modifier.fillMaxWidth().height(38.dp).padding(horizontal = spacing12),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(9.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             Caption(Strings.previewLabel)
             Text("${cfg.canvasW} × ${cfg.canvasH}", fontSize = AppTheme.typography.captionSmall.fontSize,
@@ -82,7 +87,7 @@ internal fun BandPreviewPanel(viewModel: BibleLottieGenViewModel) {
             )
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(Tokens.PreviewDivider))
-        Box(Modifier.fillMaxWidth().weight(1f).padding(18.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.fillMaxWidth().weight(1f).padding(spacing16), contentAlignment = Alignment.Center) {
             Stage(
                 viewModel = viewModel,
                 aspectRatio = cfg.canvasW.toFloat() / cfg.canvasH.toFloat(),
@@ -96,7 +101,7 @@ internal fun BandPreviewPanel(viewModel: BibleLottieGenViewModel) {
         if (viewModel.statusText.isNotEmpty()) {
             Text(
                 viewModel.statusText,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 2.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing02),
                 fontSize = AppTheme.typography.captionSmall.fontSize, color = Tokens.DimText,
                     textAlign = TextAlign.Center, maxLines = 2,
             )
@@ -193,13 +198,13 @@ private fun Transport(
 ) {
     val timeline = viewModel.timeline
     Row(
-        modifier = Modifier.fillMaxWidth().height(54.dp).padding(horizontal = 16.dp),
+        modifier = Modifier.fillMaxWidth().height(54.dp).padding(horizontal = spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(13.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         // The main generator's own transport key, so the two windows play from one control.
         PlayButton(isPlaying, onPlayPause)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing02)) {
             LottieSlider(
                 value = seekValue,
                 onValueChange = onSeek,
@@ -230,4 +235,4 @@ private fun Transport(
 }
 
 private val PHASE_DOT = 8.dp
-private val PHASE_DOT_GAP = 5.dp
+private val PHASE_DOT_GAP = spacing04

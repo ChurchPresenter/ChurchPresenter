@@ -36,6 +36,7 @@ import org.churchpresenter.core.models.qa.Question
 import org.churchpresenter.settings.AppSettings
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
 
 /**
  * The pictures beside the whole-form style tabs: captions, subtitles, a Q&A question and a
@@ -140,6 +141,6 @@ private fun FormStageFrame(
             PreviewCheckerboard(Modifier.matchParentSize().clip(AppTheme.shapes.chip))
         }
         ScaledPresenterBox(output) { content() }
-        PreviewBadge(label = badge, modifier = Modifier.align(Alignment.TopStart).padding(6.dp))
+        PreviewBadge(label = badge, modifier = Modifier.align(Alignment.TopStart).padding(spacing04))
     }
 }

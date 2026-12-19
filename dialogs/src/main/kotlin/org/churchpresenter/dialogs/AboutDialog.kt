@@ -70,6 +70,8 @@ import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.icons.generated.resources.ic_copy
 import org.churchpresenter.strings.generated.resources.tooltip_copy_link
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing24
 
 private const val GRADIENT_DARKEN = 0.45f
 
@@ -116,7 +118,7 @@ private fun IssueLinkRow(
     onCopy: (String) -> Unit,
 ) {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically
     ) {
         StandardButton(
@@ -164,7 +166,7 @@ fun AboutDialogContent(
             color = AppTheme.colors.background
         ) {
             Column(
-                modifier = Modifier.fillMaxSize().padding(24.dp),
+                modifier = Modifier.fillMaxSize().padding(spacing24),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {

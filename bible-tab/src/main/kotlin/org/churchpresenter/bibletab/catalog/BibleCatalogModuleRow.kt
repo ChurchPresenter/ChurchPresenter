@@ -53,6 +53,9 @@ import org.churchpresenter.icons.generated.resources.ic_download
 import org.churchpresenter.icons.generated.resources.ic_refresh
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 private const val BADGE_CHARS = 3
 
@@ -83,7 +86,7 @@ internal fun ModuleRow(
             .fillMaxWidth()
             .hoverable(interactionSource)
             .background(rowBackground, AppTheme.shapes.chip)
-            .padding(horizontal = 8.dp, vertical = 8.dp),
+            .padding(horizontal = spacing08, vertical = spacing08),
         verticalAlignment = Alignment.CenterVertically
     ) {
         ModuleAvatar(module)
@@ -139,7 +142,7 @@ private fun InstalledBadge() {
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+            modifier = Modifier.padding(horizontal = spacing04, vertical = spacing02)
         ) {
             Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(11.dp))
             Spacer(Modifier.width(3.dp))

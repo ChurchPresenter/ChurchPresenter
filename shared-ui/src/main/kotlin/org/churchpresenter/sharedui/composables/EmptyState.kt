@@ -49,6 +49,11 @@ import java.awt.datatransfer.DataFlavor
 import java.awt.datatransfer.Transferable
 import java.io.File
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing24
 
 private val TILE_SIZE = 56.dp
 private val TILE_ICON_SIZE = 26.dp
@@ -57,7 +62,7 @@ private val COMPACT_TILE_ICON_SIZE = 20.dp
 private val CHIP_HEIGHT = 22.dp
 private val CONTENT_MAX_WIDTH = 400.dp
 private val BODY_MAX_WIDTH = 340.dp
-private val DROP_INSET = 10.dp
+private val DROP_INSET = spacing10
 private val DROP_STROKE = 2.dp
 private const val DROP_BORDER_ALPHA = 0.7f
 private const val DROP_FILL_ALPHA = 0.06f
@@ -79,7 +84,7 @@ fun EmptyStatePanel(
     val primary = AppTheme.colors.primary
     Box(
         modifier = modifier
-            .padding(start = 4.dp, end = 4.dp, bottom = 4.dp)
+            .padding(start = spacing04, end = spacing04, bottom = spacing04)
             .bibleListCard()
             .dragAndDropTarget(shouldStartDragAndDrop = drop::accepts, target = drop)
             .drawBehind { if (drop.dragOver) drawDropOutline(primary) },
@@ -115,7 +120,7 @@ fun EmptyStateContent(
 ) {
     val colors = AppTheme.colors
     Column(
-        modifier = Modifier.widthIn(max = CONTENT_MAX_WIDTH).padding(if (compact) 16.dp else 24.dp),
+        modifier = Modifier.widthIn(max = CONTENT_MAX_WIDTH).padding(if (compact) spacing16 else spacing24),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
@@ -211,12 +216,12 @@ fun EmptyStateSecondaryButton(label: String, icon: DrawableResource, onClick: ()
 @Composable
 fun FormatChips(formats: List<String>) {
     val colors = AppTheme.colors
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
         formats.forEach { format ->
             Box(
                 modifier = Modifier.height(CHIP_HEIGHT)
                     .background(colors.surfaceVariant, AppTheme.shapes.chip)
-                    .padding(horizontal = 8.dp),
+                    .padding(horizontal = spacing08),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(

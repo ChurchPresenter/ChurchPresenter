@@ -65,6 +65,10 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 /** Chords of a multi-key binding are drawn as two cap groups separated by this. */
 private const val CAP_GROUP_SEPARATOR = "/"
@@ -219,7 +223,7 @@ internal fun ShortcutGestureRow(
                     .height(28.dp)
                     .background(colors.surfaceVariant.copy(alpha = 0.4f), CHIP_SHAPE)
                     .border(1.dp, colors.outlineVariant, CHIP_SHAPE)
-                    .padding(horizontal = 11.dp),
+                    .padding(horizontal = spacing10),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -249,8 +253,8 @@ private fun ShortcutRowFrame(
             .heightIn(min = ROW_MIN_HEIGHT)
             .background(background, ROW_SHAPE)
             .border(1.dp, outline, ROW_SHAPE)
-            .padding(horizontal = 10.dp, vertical = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(horizontal = spacing10, vertical = spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically,
         content = content,
     )
@@ -266,8 +270,8 @@ private fun ShortcutRowLabel(
     owner: Pair<String, Color>? = null,
 ) {
     val colors = AppTheme.colors
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(spacing02)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing10), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = description,
                 style = AppTheme.typography.body,
@@ -279,7 +283,7 @@ private fun ShortcutRowLabel(
         }
         if (conflictsWith != null) {
             Row(
-                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing04),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
@@ -352,9 +356,9 @@ private fun KeycapBinding(
                 indication = null,
                 onClick = onClick,
             )
-            .padding(horizontal = 7.dp, vertical = 4.dp)
+            .padding(horizontal = spacing08, vertical = spacing04)
             .semantics { contentDescription = label },
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (chords.isEmpty()) {
@@ -398,10 +402,10 @@ private fun Keycap(text: String, background: Color, outline: Color, content: Col
             .defaultMinSize(minWidth = CAP_MIN_WIDTH)
             .height(21.dp)
             .background(outline.copy(alpha = 0.55f), CAP_SHAPE)
-            .padding(bottom = 2.dp)
+            .padding(bottom = spacing02)
             .background(background, CAP_SHAPE)
             .border(1.dp, outline.copy(alpha = 0.7f), CAP_SHAPE)
-            .padding(horizontal = 6.dp),
+            .padding(horizontal = spacing04),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -469,7 +473,7 @@ private fun shortcutBindingLabel(chords: List<KeyChord>): String {
 /** The macro in a Run Macro slot: its color as a small square, then its name. */
 @Composable
 private fun OwnerTag(name: String, dot: Color) {
-    Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing04), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(8.dp).clip(AppTheme.shapes.xs).background(dot))
         Text(
             name,

@@ -46,6 +46,10 @@ import org.churchpresenter.strings.generated.resources.pictures_timing
 import org.churchpresenter.strings.generated.resources.pictures_timing_fit
 import org.churchpresenter.strings.generated.resources.pictures_timing_fixed
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
@@ -187,12 +191,12 @@ internal fun PicturesMissingAudioBand(viewModel: PicturesViewModel) {
     FlowRow(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 4.dp)
+            .padding(horizontal = spacing16, vertical = spacing04)
             .clip(AppTheme.shapes.m)
             .background(AppTheme.colors.warningContainer)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(horizontal = spacing12, vertical = spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(

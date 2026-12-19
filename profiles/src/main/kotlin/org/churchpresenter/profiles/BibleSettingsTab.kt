@@ -73,6 +73,11 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.ScanningRow
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /** [RowIconButton]'s size, which the picker's width leaves room for. */
 private val REORDER_BUTTON_SIZE = 34.dp
@@ -84,7 +89,7 @@ private const val ROW_BUTTONS_WITH_ARROWS = 3
 private val PICKER_MIN_WIDTH = 120.dp
 
 /** The gap between a slot's picker and the buttons beside it. */
-private val ROW_GAP = 6.dp
+private val ROW_GAP = spacing04
 
 /**
  * The Bible tab of the settings dialog.
@@ -112,7 +117,7 @@ fun BibleSettingsTab(
 
     val scrollState = rememberScrollState()
     Box(
-        modifier = Modifier.fillMaxSize().background(AppTheme.colors.surfaceVariant).padding(14.dp),
+        modifier = Modifier.fillMaxSize().background(AppTheme.colors.surfaceVariant).padding(spacing12),
     ) {
         Box(modifier = Modifier.widthIn(max = 420.dp).fillMaxSize()) {
             Column(
@@ -120,7 +125,7 @@ fun BibleSettingsTab(
                     .fillMaxSize()
                     .verticalScroll(scrollState)
                     .padding(end = SettingsScrollbarGutter),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 TranslationsSection(
                     settings = settings,
@@ -134,7 +139,7 @@ fun BibleSettingsTab(
                     text = stringResource(Res.string.book_names_hint),
                     style = AppTheme.typography.caption,
                     color = AppTheme.colors.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 4.dp),
+                    modifier = Modifier.padding(horizontal = spacing04),
                 )
                 MiscellaneousSection(settings, onSettingsChange)
             }
@@ -167,7 +172,7 @@ private fun TranslationsSection(
                 text = translations.size.toString(),
                 style = AppTheme.typography.captionStrong,
                 color = AppTheme.colors.onSurfaceVariant,
-                modifier = Modifier.padding(end = 10.dp),
+                modifier = Modifier.padding(end = spacing10),
             )
         },
     ) {
@@ -182,7 +187,7 @@ private fun TranslationsSection(
             val pickerWidth = minOf(measured, (maxWidth - reserved).coerceAtLeast(PICKER_MIN_WIDTH))
             Column(
                 modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(spacing10),
             ) {
                 translations.forEachIndexed { index, translation ->
                     TranslationRow(
@@ -255,7 +260,7 @@ private fun TranslationRow(
             candidate == translation.fileName || translations.none { it.fileName == candidate }
         }
         .map { fileName -> bibleFileDisplayNames[fileName] ?: fileName }
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(ROW_GAP)) {
         DropdownSettingsField(
             width = pickerWidth,
@@ -391,14 +396,14 @@ private fun MiscellaneousSection(
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ) {
     SettingsSection(title = stringResource(Res.string.bible_miscellaneous)) {
-        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
             LabeledCheckbox(
                 checked = settings.bibleSettings.splitBrowseMode,
                 onCheckedChange = { enabled ->
                     onSettingsChange { s -> s.copy(bibleSettings = s.bibleSettings.copy(splitBrowseMode = enabled)) }
                 },
                 label = stringResource(Res.string.bible_split_browse_mode),
-                modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                modifier = Modifier.fillMaxWidth().padding(vertical = spacing02),
             )
             LabeledCheckbox(
                 checked = settings.bibleSettings.crossReferencesEnabled,
@@ -408,7 +413,7 @@ private fun MiscellaneousSection(
                     }
                 },
                 label = stringResource(Res.string.bible_cross_references_enable),
-                modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                modifier = Modifier.fillMaxWidth().padding(vertical = spacing02),
             )
             LabeledCheckbox(
                 checked = settings.bibleSettings.verseAutoScroll,
@@ -416,7 +421,7 @@ private fun MiscellaneousSection(
                     onSettingsChange { s -> s.copy(bibleSettings = s.bibleSettings.copy(verseAutoScroll = enabled)) }
                 },
                 label = stringResource(Res.string.bible_verse_auto_scroll),
-                modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                modifier = Modifier.fillMaxWidth().padding(vertical = spacing02),
             )
             LabeledCheckbox(
                 checked = settings.bibleSettings.showLeftOffNote,
@@ -424,7 +429,7 @@ private fun MiscellaneousSection(
                     onSettingsChange { s -> s.copy(bibleSettings = s.bibleSettings.copy(showLeftOffNote = enabled)) }
                 },
                 label = stringResource(Res.string.bible_left_off_show),
-                modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                modifier = Modifier.fillMaxWidth().padding(vertical = spacing02),
             )
             LabeledCheckbox(
                 checked = settings.bibleSettings.italicBrackets,
@@ -432,7 +437,7 @@ private fun MiscellaneousSection(
                     onSettingsChange { s -> s.copy(bibleSettings = s.bibleSettings.copy(italicBrackets = enabled)) }
                 },
                 label = stringResource(Res.string.bible_italic_brackets),
-                modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                modifier = Modifier.fillMaxWidth().padding(vertical = spacing02),
             )
             LabeledCheckbox(
                 checked = settings.bibleSettings.searchInEnabled,
@@ -440,7 +445,7 @@ private fun MiscellaneousSection(
                     onSettingsChange { s -> s.copy(bibleSettings = s.bibleSettings.copy(searchInEnabled = enabled)) }
                 },
                 label = stringResource(Res.string.bible_search_in_enable),
-                modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                modifier = Modifier.fillMaxWidth().padding(vertical = spacing02),
             )
             LabeledCheckbox(
                 checked = settings.bibleSettings.searchResultsShowMatchOnly,
@@ -451,7 +456,7 @@ private fun MiscellaneousSection(
                     }
                 },
                 label = stringResource(Res.string.bible_search_show_match_only),
-                modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                modifier = Modifier.fillMaxWidth().padding(vertical = spacing02),
             )
             LabeledCheckbox(
                 checked = settings.bibleSettings.showBiblesList,
@@ -459,7 +464,7 @@ private fun MiscellaneousSection(
                     onSettingsChange { s -> s.copy(bibleSettings = s.bibleSettings.copy(showBiblesList = enabled)) }
                 },
                 label = stringResource(Res.string.bible_list_show),
-                modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                modifier = Modifier.fillMaxWidth().padding(vertical = spacing02),
             )
         }
     }

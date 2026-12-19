@@ -37,11 +37,14 @@ import org.churchpresenter.lottiegen.band.BibleLottieGenViewModel
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 private val THUMB_WIDTH = 104.dp
 private val THUMB_MIN_HEIGHT = 20.dp
 private val THUMB_SHAPE = DefaultAppShapes.tag
-private val TEMPLATE_ROW_PADDING = 6.dp
+private val TEMPLATE_ROW_PADDING = spacing04
 
 /**
  * The style, chosen from a list that shows each one as the band it makes — generated in the
@@ -103,9 +106,9 @@ private fun TemplateRow(
             .clip(FIELD_SHAPE)
             .background(menuRowBackground(selected))
             .rowClick(onClick = onClick)
-            .padding(horizontal = 7.dp, vertical = TEMPLATE_ROW_PADDING),
+            .padding(horizontal = spacing08, vertical = TEMPLATE_ROW_PADDING),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(9.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         StyleThumbnail(viewModel, style, thumbHeight)
         Text(
@@ -131,7 +134,7 @@ private fun CountBadge(text: String) {
         modifier = Modifier
             .clip(AppTheme.shapes.swatch)
             .background(Tokens.LogoChipBg)
-            .padding(horizontal = 6.dp, vertical = 2.dp),
+            .padding(horizontal = spacing04, vertical = spacing02),
     )
 }
 

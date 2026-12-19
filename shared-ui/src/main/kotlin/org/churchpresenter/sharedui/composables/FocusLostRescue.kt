@@ -1,6 +1,8 @@
 package org.churchpresenter.sharedui.composables
 
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing16
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.sharedui.guide.LocalGuideSession
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,7 +22,6 @@ import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import java.awt.Canvas
 import java.awt.Component
@@ -28,10 +29,10 @@ import java.awt.Container
 import java.awt.Window as AwtWindow
 
 /** The banner's gap from what is above and below it. */
-private val BANNER_GAP = 8.dp
+private val BANNER_GAP = spacing08
 
 /** The banner's default inset from the sides of its column. */
-private val BANNER_SIDE_GAP = 16.dp
+private val BANNER_SIDE_GAP = spacing16
 private const val RESCUE_ATTEMPTS = 10
 private const val RESCUE_INTERVAL_MS = 100L
 

@@ -63,6 +63,7 @@ import org.churchpresenter.sharedui.utils.rememberScreenDevices
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing32
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.model.ChipSize
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -197,7 +198,7 @@ internal fun WebEngineUnavailable(
         modifier = modifier
             .fillMaxSize()
             .background(AppTheme.colors.surface)
-            .padding(32.dp),
+            .padding(spacing32),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {

@@ -50,6 +50,9 @@ import org.churchpresenter.strings.generated.resources.macro_builder_search_icon
 import org.churchpresenter.strings.generated.resources.search_clear
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 /**
  * The macro's icon: a button showing the one chosen, opening a searchable grid of every outlined
@@ -100,8 +103,8 @@ private fun IconGrid(current: String, onPick: (String) -> Unit) {
         listOf("") + names.filter { q.isEmpty() || it.contains(q, ignoreCase = true) }
     }
     Column(
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.padding(10.dp).width(GRID_WIDTH + SCROLLBAR_GUTTER),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
+        modifier = Modifier.padding(spacing10).width(GRID_WIDTH + SCROLLBAR_GUTTER),
     ) {
         SearchField(
             query = query,
@@ -116,8 +119,8 @@ private fun IconGrid(current: String, onPick: (String) -> Unit) {
             LazyVerticalGrid(
                 columns = GridCells.Fixed(COLUMNS),
                 state = gridState,
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing04),
+                verticalArrangement = Arrangement.spacedBy(spacing04),
                 modifier = Modifier.size(GRID_WIDTH, GRID_HEIGHT),
             ) {
                 items(shown, key = { it }) { name -> IconCell(name, name == current) { onPick(name) } }

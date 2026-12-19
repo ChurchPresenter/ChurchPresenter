@@ -37,6 +37,10 @@ import org.churchpresenter.hosanna.composables.selection.minimumTouchTarget
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 @Composable
 fun SettingsSection(
@@ -84,7 +88,7 @@ fun SettingsSection(
                         if (expanded) Res.drawable.ic_arrow_down else Res.drawable.ic_arrow_right
                     ),
                     contentDescription = null,
-                    modifier = Modifier.padding(start = 6.dp).size(14.dp),
+                    modifier = Modifier.padding(start = spacing04).size(14.dp),
                     tint = AppTheme.colors.onSurfaceVariant,
                 )
             }
@@ -93,18 +97,18 @@ fun SettingsSection(
                 style = AppTheme.typography.subtitle,
                 fontWeight = FontWeight.SemiBold,
                 color = AppTheme.colors.onSurface,
-                modifier = Modifier.padding(start = 9.dp)
+                modifier = Modifier.padding(start = spacing08)
             )
             if (headerTrailing != null) {
                 Spacer(Modifier.weight(1f))
-                Box(modifier = Modifier.padding(end = 6.dp)) { headerTrailing() }
+                Box(modifier = Modifier.padding(end = spacing04)) { headerTrailing() }
             }
         }
         if (!collapsible || expanded) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                    .padding(horizontal = spacing12, vertical = spacing10),
                 content = content
             )
         }
@@ -163,8 +167,8 @@ private fun SettingRowBody(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(vertical = spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = verticalAlignment
     ) {
         Text(
@@ -222,12 +226,12 @@ private fun SettingSwitchRowBody(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = 6.dp),
+            .padding(vertical = spacing04),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Row(
             modifier = Modifier.toggleRow(checked, onCheckedChange, interaction),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(

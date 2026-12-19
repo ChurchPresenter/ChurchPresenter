@@ -2,6 +2,7 @@ package org.churchpresenter.theme.components
 
 import androidx.compose.ui.graphics.Color
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -32,7 +33,7 @@ import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.keyboardFocusRing
 
 private val ICON_BUTTON_SIZE = 40.dp
-private val ICON_KEY_INSET = 3.dp
+private val ICON_KEY_INSET = spacing02
 
 /**
  * `IconButton` in the elevated look: a flat icon at rest that rises into a raised key under the

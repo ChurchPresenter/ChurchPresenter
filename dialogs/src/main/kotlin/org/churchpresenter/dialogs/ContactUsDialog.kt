@@ -48,6 +48,9 @@ import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing24
 
 private const val SENT_CONFIRMATION_MS = 1500L
 
@@ -219,7 +222,7 @@ fun ContactUsDialogContent(
             modifier = Modifier.fillMaxWidth(),
             color = AppTheme.colors.surface
         ) {
-            Column(modifier = Modifier.fillMaxWidth().padding(24.dp)) {
+            Column(modifier = Modifier.fillMaxWidth().padding(spacing24)) {
                 Text(
                     text = stringResource(Res.string.contact_us_title),
                     style = AppTheme.typography.headline,
@@ -232,7 +235,7 @@ fun ContactUsDialogContent(
 
                 Column(
                     modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                    verticalArrangement = Arrangement.spacedBy(spacing12)
                 ) {
                     // Type selector — pill chips that wrap, mirroring the website's
                     // contact form (a native dropdown here felt out of place).
@@ -241,8 +244,8 @@ fun ContactUsDialogContent(
                         Spacer(modifier = Modifier.height(6.dp))
                         @OptIn(ExperimentalLayoutApi::class)
                         FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                            horizontalArrangement = Arrangement.spacedBy(spacing08),
+                            verticalArrangement = Arrangement.spacedBy(spacing08)
                         ) {
                             types.forEach { type ->
                                 TypePill(

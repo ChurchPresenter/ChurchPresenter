@@ -46,6 +46,7 @@ import org.churchpresenter.strings.generated.resources.helper_open_projection
 import org.churchpresenter.strings.generated.resources.helper_display_title
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing12
 
 /**
  * Display setup, step by step inside the bubble: find the screens, pick the one the congregation
@@ -110,9 +111,9 @@ private fun ScreenCard(screen: HelperScreen, onClick: () -> Unit) {
         },
     ) {
         Row(
-            Modifier.padding(12.dp),
+            Modifier.padding(spacing12),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing12),
         ) {
             Icon(Icons.Filled.Tv, contentDescription = null)
             Column(Modifier.weight(1f)) {

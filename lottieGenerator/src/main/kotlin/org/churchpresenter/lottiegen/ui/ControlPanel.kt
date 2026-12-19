@@ -42,6 +42,12 @@ import org.churchpresenter.lottiegen.LottieGenState
 import org.churchpresenter.lottiegen.band.BandFontPicker
 import org.churchpresenter.lottiegen.ui.components.LottieTextField
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /** The ranges every numeric field in this panel is clamped to. */
 internal const val MIN_CANVAS_PX = 100
@@ -62,7 +68,7 @@ internal const val MAX_NUDGE_EM = 1f
 internal fun FieldRow(content: @Composable RowScope.() -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(7.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         content()
     }
@@ -75,9 +81,9 @@ private fun PanelHeader() {
         modifier = Modifier
             .fillMaxWidth()
             .height(Tokens.HeaderHeight)
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing10)
     ) {
         Box(
             modifier = Modifier
@@ -95,7 +101,7 @@ private fun PanelHeader() {
             ) {
                 Box(
                     modifier = Modifier
-                        .padding(start = 2.dp, bottom = 1.5.dp)
+                        .padding(start = spacing02, bottom = spacing01)
                         .size(width = 8.dp, height = 2.6.dp)
                         .clip(AppTheme.shapes.hairline)
                         .background(Tokens.LogoIcon)
@@ -139,8 +145,13 @@ fun ControlPanel(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(scrollState)
-                    .padding(start = 13.dp, end = 13.dp + PANEL_SCROLLBAR_GUTTER, top = 10.dp, bottom = 18.dp),
-                verticalArrangement = Arrangement.spacedBy(7.dp)
+                    .padding(
+                        start = spacing12,
+                        end = spacing12 + PANEL_SCROLLBAR_GUTTER,
+                        top = spacing10,
+                        bottom = spacing16,
+                    ),
+                verticalArrangement = Arrangement.spacedBy(spacing08)
             ) {
                 CanvasSection(viewModel)
                 StyleLayoutSection(viewModel)
@@ -156,7 +167,7 @@ fun ControlPanel(
             }
             VerticalScrollbar(
                 adapter = rememberScrollbarAdapter(scrollState),
-                modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(end = 2.dp),
+                modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(end = spacing02),
             )
         }
     }

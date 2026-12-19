@@ -110,12 +110,19 @@ import org.churchpresenter.icons.generated.resources.ic_add
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing20
 
 private const val ROW_ALPHA = 0.45f
 private const val BADGE_ALPHA = 0.18f
 private const val DIM_ALPHA = 0.45f
 private const val HINT_ALPHA = 0.6f
-private val ROW_GAP = 3.dp
+private val ROW_GAP = spacing02
 private val COPY_LABEL_MAX = 200.dp
 private val GRIP_DOT = 2.dp
 private val GRIP_WIDTH = 8.dp
@@ -195,7 +202,9 @@ internal fun RunOfShowPane(
         )
         ScrollableList(
             state = listState,
-            modifier = Modifier.fillMaxSize().padding(start = 10.dp, end = 4.dp, top = 8.dp, bottom = 12.dp),
+            modifier = Modifier.fillMaxSize().padding(
+                start = spacing10, end = spacing04, top = spacing08, bottom = spacing12,
+            ),
             verticalArrangement = Arrangement.spacedBy(ROW_GAP),
         ) {
             // Keyed by row id alone, never the index: a reorder has to keep a row's key so the
@@ -276,7 +285,7 @@ private fun RunRow(
     val dragging = reorder.isDragging(item.id)
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         // The whole row opens the picker on this item, so a wrong song is changed in place rather
         // than removed and re-added. The grip, the duration and the three actions sit on top with
         // gestures of their own, which win over the row's — a click lands on them first.
@@ -292,7 +301,7 @@ private fun RunRow(
                 shape = CalendarMetrics.rowRadius,
             )
             .rowClick(onClick = onChange)
-            .padding(horizontal = 9.dp, vertical = 8.dp),
+            .padding(horizontal = spacing08, vertical = spacing08),
     ) {
         DragGrip(reorder = reorder, key = item.id)
         Text(
@@ -314,8 +323,10 @@ private fun RunRow(
         ) {
             Icon(look.icon, contentDescription = null, tint = look.color, modifier = Modifier.size(12.dp))
         }
-        Column(Modifier.weight(1f).padding(vertical = 1.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(Modifier.weight(1f).padding(vertical = spacing01)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04),
+            ) {
                 if (problem != null) ProblemMark(problem, onFix = onFixProblem)
                 Text(
                     text = item.displayText,
@@ -464,7 +475,7 @@ private fun RowAction(
 private fun DragGrip(reorder: ReorderState, key: Any) {
     val scheme = AppTheme.colors
     Column(
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing02),
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .size(width = GRIP_WIDTH, height = GRIP_HEIGHT)
@@ -485,7 +496,7 @@ private fun DragGrip(reorder: ReorderState, key: Any) {
             },
     ) {
         repeat(GRIP_ROWS) {
-            Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing02)) {
                 repeat(2) {
                     Box(
                         Modifier
@@ -512,12 +523,12 @@ private fun SectionRow(
     val dragging = reorder.isDragging(item.id)
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         modifier = modifier
             .zIndex(if (dragging) 1f else 0f)
             .graphicsLayer { translationY = reorder.translationFor(item.id) }
             .fillMaxWidth()
-            .padding(top = 9.dp, bottom = 4.dp, start = 4.dp, end = 4.dp),
+            .padding(top = spacing08, bottom = spacing04, start = spacing04, end = spacing04),
     ) {
         DragGrip(reorder = reorder, key = item.id)
         Box(
@@ -566,7 +577,7 @@ private fun DurationControl(seconds: Int?, onChange: (Int?) -> Unit) {
                     .height(CalendarMetrics.rowAction)
                     .clip(CalendarMetrics.smallRadius)
                     .clickable { editing = true }
-                    .padding(horizontal = 6.dp),
+                    .padding(horizontal = spacing04),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -652,8 +663,8 @@ fun NoServicesPane(
 ) {
     val scheme = AppTheme.colors
     Column(
-        modifier.fillMaxSize().padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(11.dp, Alignment.CenterVertically),
+        modifier.fillMaxSize().padding(spacing20),
+        verticalArrangement = Arrangement.spacedBy(spacing10, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
@@ -685,7 +696,7 @@ fun NoServicesPane(
                 color = scheme.onSurfaceVariant.copy(alpha = HINT_ALPHA),
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             AddServiceButton(onClick = onAddService)
             if (copyLabel != null) {
                 // The label carries a service name somebody typed, so it has no natural length

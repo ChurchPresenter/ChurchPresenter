@@ -69,6 +69,10 @@ import org.churchpresenter.strings.generated.resources.setup_step5_vlc_load_fail
 import org.churchpresenter.strings.generated.resources.setup_step5_vlc_ok
 import org.churchpresenter.strings.generated.resources.setup_step5_vlc_wrong_arch_detail
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
@@ -150,7 +154,9 @@ internal fun VlcStep(
                 copyLink = { CopyLinkIconButton(url = downloadUrl, onCopy = copyText) },
             )
             WizardCardRule()
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing12),
+            ) {
                 WizardCardText(stringResource(Res.string.setup_media_recheck_hint), Modifier.weight(1f))
                 StandardButton(
                     text = stringResource(Res.string.setup_step5_recheck),
@@ -206,8 +212,8 @@ private fun DownloadButtons(
     }
     val other = if (isArm) Res.string.setup_step5_download_intel else Res.string.setup_step5_download_silicon
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         StandardButton(
@@ -248,8 +254,8 @@ private fun VlcStatusCard(state: VlcState) {
             .fillMaxWidth()
             .clip(AppTheme.shapes.card)
             .background(look.container)
-            .padding(16.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+            .padding(spacing16),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
         verticalAlignment = Alignment.Top,
     ) {
         Box(
@@ -263,7 +269,7 @@ private fun VlcStatusCard(state: VlcState) {
                 tint = look.container,
             )
         }
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing04)) {
             Text(
                 text = stringResource(title),
                 style = AppTheme.typography.reading,

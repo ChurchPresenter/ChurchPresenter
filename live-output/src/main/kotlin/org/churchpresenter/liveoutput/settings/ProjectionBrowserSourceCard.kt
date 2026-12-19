@@ -65,6 +65,10 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 private const val DISABLED_ALPHA = 0.5f
 private val NAME_FIELD_WIDTH = 150.dp
@@ -105,8 +109,8 @@ SettingsSection(title = stringResource(Res.string.browser_source_outputs)) {
             modifier = Modifier
                 .fillMaxWidth()
                 .background(AppTheme.colors.surfaceVariant.copy(alpha = 0.5f), AppTheme.shapes.tag)
-                .padding(10.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+                .padding(spacing10),
+            verticalArrangement = Arrangement.spacedBy(spacing04)
         ) {
             var showRemoveConfirm by remember { mutableStateOf(false) }
             val defaultLabel = stringResource(Res.string.browser_source_output_label, i + 1)
@@ -184,12 +188,12 @@ private fun BrowserSourceHeaderRow(
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing12)
     ) {
         Row(
             modifier = Modifier.weight(1f),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing12)
         ) {
             LabeledSwitch(
                 checked = output.browserSourceEnabled,
@@ -230,7 +234,7 @@ private fun BrowserSourceButtons(
     onIdentify: () -> Unit,
     onRemove: () -> Unit,
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         if (overlayUrl != null) {
             StandardButton(
                 text = stringResource(Res.string.copy_url_transparent),
@@ -290,7 +294,7 @@ private fun BrowserSourceOptions(
     val langDropdownWidth = OPTION_CELL_WIDTH
     val contentLabelHeight = OPTION_LABEL_HEIGHT
     Row(verticalAlignment = Alignment.Top) {
-        Row(modifier = Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(modifier = Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(spacing04)) {
             Column(
                 modifier = Modifier.width(OUTPUT_PROFILE_PICKER_WIDTH),
                 horizontalAlignment = Alignment.CenterHorizontally

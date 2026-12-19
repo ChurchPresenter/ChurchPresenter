@@ -74,6 +74,8 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.uiScaledWindowSize
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing20
+import org.churchpresenter.theme.spacing28
 
 /*
  * Getting Started — eight steps in a two-column window.
@@ -97,8 +99,8 @@ private const val STEP_MEDIA = 6
 private const val STEP_READY = 7
 private const val TOTAL_STEPS = 8
 
-private val PANEL_PADDING = 28.dp
-private val PANEL_GAP = 20.dp
+private val PANEL_PADDING = spacing28
+private val PANEL_GAP = spacing20
 
 @Composable
 fun SetupWizardDialog(

@@ -51,6 +51,11 @@ import org.churchpresenter.dictionary.data.InterlinearWord
 import org.churchpresenter.core.models.dictionary.StrongsEntry
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 private const val DEFINITION_PREVIEW_CHARS = 200
 
@@ -99,7 +104,7 @@ internal fun InScriptureSection(
         )
         if (!isInterlinearLoading && cardAvailableBooks.size > 1) {
             Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 InScriptureBookDropdown(
@@ -126,7 +131,7 @@ internal fun InScriptureSection(
     if (isInterlinearLoading) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             ProgressSpinner(size = ProgressSpinnerSize.Small)
             Text(
@@ -148,7 +153,7 @@ internal fun InScriptureSection(
             color = AppTheme.colors.onSurfaceVariant,
         )
 
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(spacing12)) {
             interlinearVerses.take(interlinearDisplayLimit).forEach { verse ->
                 InterlinearVerseRow(
                     interlinearVerse = verse,
@@ -199,8 +204,8 @@ private fun InterlinearVerseRow(
                 color = AppTheme.colors.surfaceVariant.copy(alpha = 0.4f),
                 shape = AppTheme.shapes.control,
             )
-            .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+            .padding(spacing12),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         if (onVerseClick != null) {
             Tooltip(text = goToVerseStr) {
@@ -232,8 +237,8 @@ private fun InterlinearVerseRow(
             )
         }
         FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
+            verticalArrangement = Arrangement.spacedBy(spacing04),
         ) {
             interlinearVerse.words.forEach { word ->
                 InterlinearWordChip(
@@ -275,10 +280,10 @@ private fun InterlinearWordChip(
                     tonalElevation = 4.dp,
                 ) {
                     Column(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp).widthIn(max = 280.dp),
-                        verticalArrangement = Arrangement.spacedBy(3.dp),
+                        modifier = Modifier.padding(horizontal = spacing10, vertical = spacing08).widthIn(max = 280.dp),
+                        verticalArrangement = Arrangement.spacedBy(spacing02),
                     ) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
                             Text(
                                 text = entry.number,
                                 style = AppTheme.typography.captionSmall,

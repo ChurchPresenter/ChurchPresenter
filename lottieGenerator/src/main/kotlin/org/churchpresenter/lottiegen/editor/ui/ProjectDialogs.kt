@@ -36,6 +36,8 @@ import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import androidx.compose.foundation.layout.Arrangement
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 /**
  * Toolbar project actions (New/Open/Save/Save As/Export) plus the dialogs they open —
@@ -63,7 +65,7 @@ fun ProjectToolbarActions(state: EditorState) {
 /** New / Open / Save / Save As / Export. */
 @Composable
 private fun ToolbarRow(state: EditorState, d: ProjectDialogState) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         EditorTooltip(Strings.editorTipNew) {
             StandardButton(
                 text = Strings.editorNew,
@@ -283,7 +285,7 @@ private fun OpenProjectDialog(state: EditorState, onClose: () -> Unit) {
                             .rowClick {
                                 if (state.openProject(file)) onClose()
                             }
-                            .padding(vertical = 4.dp),
+                            .padding(vertical = spacing04),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(

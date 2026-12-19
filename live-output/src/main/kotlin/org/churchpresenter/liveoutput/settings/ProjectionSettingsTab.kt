@@ -97,6 +97,8 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 
 private const val HALF_WIDTH = 0.5f
 
@@ -293,14 +295,14 @@ fun ProjectionSettingsTab(
         modifier = Modifier
             .fillMaxSize()
             .background(AppTheme.colors.surfaceVariant)
-            .padding(14.dp)
+            .padding(spacing12)
     ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(scrollState)
             .padding(end = SettingsScrollbarGutter),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(spacing08)
     ) {
     ScreenAssignmentCard(
         settings = settings,
@@ -410,7 +412,7 @@ private fun WindowPositionCard(
                     // after it only stops a portrait output ballooning the row of inset fields.
                     modifier = Modifier
                         .weight(1f)
-                        .padding(horizontal = 8.dp)
+                        .padding(horizontal = spacing08)
                         .widthIn(max = tvScreenBoxWidthFor(WINDOW_POSITION_MOCK_MAX_HEIGHT, windowMockAspect)),
                     screenAspectRatio = windowMockAspect,
                 ) {
@@ -518,7 +520,7 @@ private fun AudioDeviceRow(
         if (audioDevices == null) ScanningRow(stringResource(Res.string.loading))
         else Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing08)
         ) {
             Text(
                 text = stringResource(Res.string.audio_output_device),
@@ -580,9 +582,9 @@ private fun AudioDeviceRow(
                     AppTheme.colors.errorContainer.copy(alpha = 0.3f),
                     AppTheme.shapes.tag
                 )
-                .padding(12.dp),
+                .padding(spacing12),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing08)
         ) {
             Column {
                 Text(
@@ -629,7 +631,7 @@ private fun VlcPathRow(
     )
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         modifier = Modifier.fillMaxWidth()
     ) {
         TextField(

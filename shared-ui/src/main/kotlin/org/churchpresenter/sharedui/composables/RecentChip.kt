@@ -17,6 +17,8 @@ import org.churchpresenter.strings.generated.resources.recent_pin
 import org.churchpresenter.strings.generated.resources.recent_unpin
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 private val RECENT_CHIP_HEIGHT = 30.dp
 
@@ -71,7 +73,7 @@ private fun RecentChipTooltip(name: String, content: @Composable () -> Unit) {
                     text = name,
                     color = AppTheme.colors.inverseOnSurface,
                     style = AppTheme.typography.caption,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                    modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04),
                 )
             }
         },

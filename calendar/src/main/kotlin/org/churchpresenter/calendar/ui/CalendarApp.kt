@@ -100,6 +100,10 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_playlist_add
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /**
  * The Calendar Manager.
@@ -243,7 +247,7 @@ fun CalendarApp(
                     modifier = Modifier.fillMaxSize(),
                 )
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(spacing08),
                     horizontalAlignment = Alignment.End,
                     modifier = Modifier.align(Alignment.BottomEnd).padding(TOAST_MARGIN),
                 ) {
@@ -392,7 +396,7 @@ private fun ColumnScope.OpenServicePane(
     HorizontalDivider()
     AddItemButton(
         onClick = { dialogs.openPicker(null) },
-        modifier = Modifier.padding(start = 10.dp, end = 4.dp, top = 8.dp, bottom = 4.dp),
+        modifier = Modifier.padding(start = spacing10, end = spacing04, top = spacing08, bottom = spacing04),
     )
     Footer(
         status = service.name + " · " + when (val count = service.autoStartCount()) {
@@ -527,12 +531,12 @@ private fun Header(
     val scheme = AppTheme.colors
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
         modifier = Modifier
             .fillMaxWidth()
             .height(HEADER_HEIGHT)
             .background(scheme.surface)
-            .padding(horizontal = 14.dp),
+            .padding(horizontal = spacing12),
     ) {
         Box(
             Modifier
@@ -629,8 +633,8 @@ private fun Footer(status: String, onLoad: (() -> Unit)?, onClose: (() -> Unit)?
     val scheme = AppTheme.colors
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 13.dp, vertical = 9.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing08),
     ) {
         // `Sunday Morning · 4 of 4 cues will fire automatically`: what the automation will do,
         // said once where it is read last.
@@ -675,7 +679,7 @@ private fun RecoveryBanner(source: CalendarSource, onDismiss: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .background(scheme.errorContainer)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
+            .padding(horizontal = spacing12, vertical = spacing08),
     ) {
         Column(Modifier.weight(1f)) {
             Text(

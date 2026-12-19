@@ -40,6 +40,10 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing20
 
 /**
  * Sets every song's alias in a folder from one pattern, `{n}` standing for each song's number.
@@ -60,8 +64,8 @@ fun SongAliasTab() {
     val changing = model.changing
 
     Column(
-        modifier = Modifier.fillMaxHeight().widthIn(max = CONTENT_MAX_WIDTH).padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.fillMaxHeight().widthIn(max = CONTENT_MAX_WIDTH).padding(spacing20),
+        verticalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         Text(Strings.aliasTitle, style = AppTheme.typography.title.copy(fontWeight = FontWeight.Bold))
         Text(
@@ -71,7 +75,7 @@ fun SongAliasTab() {
         )
         Spacer(Modifier.height(8.dp))
 
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             StandardButton(
                 text = Strings.selectFolder,
                 icon = rememberVectorPainter(Icons.Default.Folder),
@@ -89,7 +93,7 @@ fun SongAliasTab() {
             }
         }
 
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
             Text(
                 Strings.aliasPattern,
                 style = AppTheme.typography.caption,
@@ -108,7 +112,7 @@ fun SongAliasTab() {
             )
         }
 
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             StandardButton(
                 text = if (pattern.isBlank()) Strings.aliasClearN(changing.size) else Strings.aliasApplyN(changing.size),
                 onClick = {
@@ -135,7 +139,7 @@ private fun AliasPreview(
     modifier: Modifier,
 ) {
     val noNumber = entries.count { it.newAlias == null }
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(spacing08)) {
         Text(
             Strings.aliasSummary(changing.size, entries.size - changing.size - noNumber, noNumber),
             style = AppTheme.typography.subtitle,
@@ -145,7 +149,7 @@ private fun AliasPreview(
             shape = AppTheme.shapes.m,
             color = AppTheme.colors.surfaceContainerHigh,
         ) {
-            LazyColumn(modifier = Modifier.padding(8.dp)) {
+            LazyColumn(modifier = Modifier.padding(spacing08)) {
                 items(changing) { entry -> AliasRow(entry) }
             }
         }
@@ -155,7 +159,7 @@ private fun AliasPreview(
 @Composable
 private fun AliasRow(entry: SongAliases.Entry) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp, horizontal = 4.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = spacing04, horizontal = spacing04),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(entry.file.name, style = AppTheme.typography.caption, modifier = Modifier.weight(1f))
@@ -168,7 +172,7 @@ private fun AliasRow(entry: SongAliases.Entry) {
         Icon(
             Icons.AutoMirrored.Filled.ArrowForward,
             null,
-            Modifier.size(14.dp).padding(horizontal = 4.dp),
+            Modifier.size(14.dp).padding(horizontal = spacing04),
             tint = AppTheme.colors.primary,
         )
         Text(

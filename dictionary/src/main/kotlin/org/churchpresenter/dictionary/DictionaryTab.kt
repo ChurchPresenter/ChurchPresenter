@@ -1,6 +1,7 @@
 package org.churchpresenter.dictionary
 
 import androidx.compose.foundation.layout.Row
+import org.churchpresenter.theme.spacing04
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -70,7 +71,7 @@ fun DictionaryTab(
     ) {
         DictionaryListPane(
             modifier = Modifier.width(with(density) { listWidthPx.toDp() }).fillMaxHeight()
-                .padding(start = 4.dp, top = 4.dp, bottom = 4.dp)
+                .padding(start = spacing04, top = spacing04, bottom = spacing04)
                 .bibleListCard(),
             viewModel = viewModel,
             getBookName = getBookName,
@@ -93,7 +94,7 @@ fun DictionaryTab(
         }
         DictionaryDetailPane(
             modifier = Modifier.weight(1f).fillMaxHeight()
-                .padding(top = 4.dp, end = 4.dp, bottom = 4.dp)
+                .padding(top = spacing04, end = spacing04, bottom = spacing04)
                 .bibleListCard(),
             entry = viewModel.selectedEntry,
             canGoBack = viewModel.canGoBack,

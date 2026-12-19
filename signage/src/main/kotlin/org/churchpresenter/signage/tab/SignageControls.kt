@@ -42,6 +42,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /**
  * A signage dialog's title: [kind]'s tile (or [icon] on [tint]), the title, and a line under it on
@@ -57,7 +63,7 @@ internal fun SignageDialogTitle(
     tint: KindTint = tintOf(kind),
     icon: ImageVector = iconOf(kind),
 ) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing12)) {
         Box(
             modifier = Modifier.size(38.dp).background(tint.tile, AppTheme.shapes.l),
             contentAlignment = Alignment.Center,
@@ -77,7 +83,7 @@ internal fun SignageDialogTitle(
                     hint,
                     style = AppTheme.typography.caption,
                     color = AppTheme.colors.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 2.dp),
+                    modifier = Modifier.padding(top = spacing02),
                 )
             }
         }
@@ -87,7 +93,7 @@ internal fun SignageDialogTitle(
 /** A field's caption, above its box, as the design draws every one; [info] behind an ⓘ beside it. */
 @Composable
 internal fun FieldCaption(text: String, modifier: Modifier = Modifier, info: String? = null) {
-    Row(modifier = modifier.padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier = modifier.padding(bottom = spacing04), verticalAlignment = Alignment.CenterVertically) {
         Text(
             text,
             style = AppTheme.typography.captionStrong,
@@ -145,7 +151,7 @@ internal fun InfoHint(text: String, modifier: Modifier = Modifier) {
             Icons.Outlined.Info,
             contentDescription = text,
             tint = AppTheme.colors.outline,
-            modifier = modifier.size(20.dp).keyboardFocusRing(shape).clip(shape).focusable().padding(2.dp),
+            modifier = modifier.size(20.dp).keyboardFocusRing(shape).clip(shape).focusable().padding(spacing02),
         )
     }
 }
@@ -175,14 +181,14 @@ internal fun ChoiceTile(
             )
             .border(1.5.dp, edge, shape)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(horizontal = spacing12, vertical = spacing10),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         if (leading != null) {
             leading()
         } else {
             Box(
-                modifier = Modifier.padding(top = 2.dp).size(16.dp).border(1.5.dp, edge, CircleShape),
+                modifier = Modifier.padding(top = spacing02).size(16.dp).border(1.5.dp, edge, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
                 if (selected) Spacer(Modifier.size(8.dp).background(scheme.primary, CircleShape))
@@ -195,7 +201,7 @@ internal fun ChoiceTile(
                     description,
                     style = AppTheme.typography.caption,
                     color = scheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 1.dp),
+                    modifier = Modifier.padding(top = spacing01),
                 )
             }
         }
@@ -226,7 +232,7 @@ internal fun PickerField(
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(9.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 leading?.invoke()
                 Text(

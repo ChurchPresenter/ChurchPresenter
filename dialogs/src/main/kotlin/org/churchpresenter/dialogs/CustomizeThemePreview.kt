@@ -41,8 +41,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Alignment
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
-private val PREVIEW_GAP = 6.dp
+private val PREVIEW_GAP = spacing04
 
 /**
  * A small slice of the app drawn in the draft theme: a page, a card with a selected and a plain row,
@@ -52,12 +56,12 @@ private val PREVIEW_GAP = 6.dp
 @Composable
 internal fun ThemePreviewCard() {
     val scheme = AppTheme.colors
-    Box(modifier = Modifier.fillMaxSize().background(scheme.background).padding(8.dp)) {
+    Box(modifier = Modifier.fillMaxSize().background(scheme.background).padding(spacing08)) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(scheme.surfaceContainer, AppTheme.shapes.control)
-                .padding(10.dp),
+                .padding(spacing10),
             verticalArrangement = Arrangement.spacedBy(PREVIEW_GAP),
         ) {
             Text(
@@ -83,7 +87,7 @@ internal fun ThemePreviewCard() {
             )
             // Rows that wrap rather than clip: at Extra large the narrow column cannot hold them on one line.
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
                 verticalArrangement = Arrangement.spacedBy(PREVIEW_GAP),
             ) {
                 StandardButton(text = stringResource(Res.string.customize_theme_preview_button), onClick = {})
@@ -100,7 +104,7 @@ internal fun ThemePreviewCard() {
                 onSelectedChange = {},
             )
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing04),
                 verticalArrangement = Arrangement.spacedBy(PREVIEW_GAP),
             ) {
                 val status = AppTheme.colors
@@ -133,7 +137,7 @@ private fun PreviewRow(text: String, selected: Boolean) {
         )
         Text(
             text,
-            modifier = Modifier.padding(horizontal = rowPad(8.dp)),
+            modifier = Modifier.padding(horizontal = rowPad(spacing08)),
             style = AppTheme.typography.body,
             color = if (selected) scheme.onPrimaryContainer else scheme.onSurface,
             maxLines = 1,
@@ -145,7 +149,7 @@ private fun PreviewRow(text: String, selected: Boolean) {
 private fun StatusPill(text: String, fill: Color, content: Color) {
     Text(
         text,
-        modifier = Modifier.background(fill, CircleShape).padding(horizontal = 8.dp, vertical = 2.dp),
+        modifier = Modifier.background(fill, CircleShape).padding(horizontal = spacing08, vertical = spacing02),
         style = AppTheme.typography.captionSmall,
         color = content,
         maxLines = 1,

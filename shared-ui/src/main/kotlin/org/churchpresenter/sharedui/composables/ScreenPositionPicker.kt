@@ -44,14 +44,15 @@ import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
 
 private const val GRID_COLUMNS = 3
 private const val SCREEN_ASPECT = 16f / 9f
 private const val HOVER_ALPHA = 0.16f
 private const val DOT_ALPHA = 0.5f
 private val SCREEN_WIDTH = 150.dp
-private val SCREEN_PADDING = 5.dp
-private val CELL_GAP = 4.dp
+private val SCREEN_PADDING = spacing04
+private val CELL_GAP = spacing04
 private val DOT_HEIGHT = 5.dp
 private val DOT_WIDTH = 5.dp
 private val MARKER_WIDTH = 20.dp
@@ -75,7 +76,7 @@ fun ScreenPositionPicker(
     // off its right edge.
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         Column(
             modifier = Modifier
@@ -102,7 +103,7 @@ fun ScreenPositionPicker(
             }
         }
         Row(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(

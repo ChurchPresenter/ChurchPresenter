@@ -37,6 +37,11 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /**
  * The window's dialog shell, and the small parts its dialogs are assembled from.
@@ -77,8 +82,8 @@ fun SheetScaffold(
         Column {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 15.dp, vertical = 13.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing10),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing12),
             ) {
                 if (icon != null) {
                     Box(
@@ -123,8 +128,8 @@ fun SheetScaffold(
 
             if (tabs != null) {
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(2.dp),
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 15.dp, vertical = 9.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing02),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing08),
                     content = tabs,
                 )
                 HorizontalDivider()
@@ -136,8 +141,8 @@ fun SheetScaffold(
                 HorizontalDivider()
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(9.dp),
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 15.dp, vertical = 11.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing08),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing10),
                     content = footer,
                 )
             }
@@ -156,7 +161,7 @@ fun SettingCard(
     val scheme = AppTheme.colors
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(9.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         modifier = modifier
             .fillMaxWidth()
             .clip(SheetMetrics.cardRadius)

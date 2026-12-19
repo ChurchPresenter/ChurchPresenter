@@ -38,6 +38,11 @@ import org.churchpresenter.strings.generated.resources.output_profile_move_up
 import org.churchpresenter.strings.generated.resources.output_profile_remove_translation
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 private val MENU_WIDTH = 380.dp
 private val MENU_MAX_HEIGHT = 560.dp
@@ -140,7 +145,7 @@ private fun OrderedSourceMenu(
         MenuNote(strings.noneLoaded)
         return
     }
-    Box(modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)) {
+    Box(modifier = Modifier.padding(horizontal = spacing12, vertical = spacing04)) {
         CustomizeCaption(strings.orderHeader)
     }
     shown.forEachIndexed { slot, position ->
@@ -161,9 +166,9 @@ private fun OrderedSourceMenu(
     if (addable.isNotEmpty()) {
         HorizontalDivider(
             color = AppTheme.colors.outlineVariant,
-            modifier = Modifier.padding(vertical = 4.dp),
+            modifier = Modifier.padding(vertical = spacing04),
         )
-        Box(modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)) {
+        Box(modifier = Modifier.padding(horizontal = spacing12, vertical = spacing04)) {
             CustomizeCaption(strings.addHeader)
         }
         addable.forEach { position ->
@@ -192,10 +197,10 @@ private fun OrderRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 14.dp, end = 8.dp, top = 2.dp, bottom = 2.dp)
+            .padding(start = spacing12, end = spacing08, top = spacing02, bottom = spacing02)
             .testTag(tag),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Text(
             text = "${slot + 1}",
@@ -231,10 +236,10 @@ private fun AddTranslationRow(
         modifier = Modifier
             .fillMaxWidth()
             .rowClick(onClick = onAdd)
-            .padding(horizontal = 14.dp, vertical = 7.dp)
+            .padding(horizontal = spacing12, vertical = spacing08)
             .testTag(tag),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Icon(
             Icons.Filled.Add,
@@ -255,7 +260,7 @@ private fun TranslationName(
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         // A song language's code is its slot number, which the row already prints in its own
         // gutter -- drawing both read "1  1  Language 1". A Bible's is its abbreviation, which is
@@ -301,7 +306,7 @@ private fun MenuNote(text: String) {
         text = text,
         style = AppTheme.typography.caption,
         color = AppTheme.colors.onSurfaceVariant,
-        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+        modifier = Modifier.padding(horizontal = spacing12, vertical = spacing10),
     )
 }
 

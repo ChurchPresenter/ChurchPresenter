@@ -70,6 +70,10 @@ import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing16
 
 /** The report's date range as the From and To pickers show it, and the quick period that set it. */
 @Stable
@@ -159,12 +163,12 @@ internal fun ReportRangeHeader(
         modifier = Modifier
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceVariant.copy(alpha = 0.5f))
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+            .padding(horizontal = spacing16, vertical = spacing10),
+        verticalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         // Preset buttons
         Row(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
             verticalAlignment = Alignment.CenterVertically
         ) {
             ROLLING_MONTHS.forEachIndexed { index, months ->
@@ -188,7 +192,7 @@ internal fun ReportRangeHeader(
         // Date pickers
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing08)
         ) {
             Text(
                 stringResource(Res.string.ccli_from),
@@ -310,7 +314,7 @@ private fun DatePicker(
         stringResource(Res.string.ccli_month_dec)
     )
 
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04)) {
         DropdownPicker(
             buttonLabel = year.toString(),
             selected = year.toString(),

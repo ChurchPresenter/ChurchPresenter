@@ -46,6 +46,8 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 /** The saved triggers: each runs its actions when its note, control change, command or address arrives. */
 @Composable
@@ -56,7 +58,7 @@ internal fun ControlTriggersTab(
     onChange: (List<ControlMapping>) -> Unit,
 ) {
     var editing by remember { mutableStateOf<ControlMapping?>(null) }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         if (mappings.isEmpty() && editing == null) {
             Text(stringResource(Res.string.control_triggers_empty), style = AppTheme.typography.body)
         }
@@ -75,7 +77,7 @@ internal fun ControlTriggersTab(
             HorizontalDivider()
             TriggerEditor(draft, rows, learning) { editing = it }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing08), verticalAlignment = Alignment.CenterVertically) {
             StandardButton(
                 text = stringResource(Res.string.control_trigger_add),
                 onClick = {
@@ -130,7 +132,7 @@ private fun TriggerEditor(
     // What is being edited when the learned trigger arrives, not when Learn was pressed: a name or
     // actions typed while waiting are kept.
     val latest by rememberUpdatedState(draft)
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing10)) {
         TextField(
             value = draft.name,
             onValueChange = { onChange(draft.copy(name = it)) },
@@ -143,7 +145,7 @@ private fun TriggerEditor(
             options = triggerKindOptions(),
             onPick = { kind -> onChange(draft.copy(trigger = Trigger(kind))) },
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing08), verticalAlignment = Alignment.CenterVertically) {
             TriggerFields(draft.trigger) { onChange(draft.copy(trigger = it)) }
             Spacer(Modifier.weight(1f))
             LearnButton(learning) { learned -> onChange(latest.copy(trigger = learned)) }
@@ -155,7 +157,7 @@ private fun TriggerEditor(
 /** The fields of [trigger] that its kind has. */
 @Composable
 private fun TriggerFields(trigger: Trigger, onChange: (Trigger) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         when (trigger.kind) {
             TriggerKinds.MIDI_NOTE -> {
                 IntField(stringResource(Res.string.control_field_channel), trigger.channel) {

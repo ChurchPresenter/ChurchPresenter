@@ -57,6 +57,11 @@ import org.jetbrains.compose.resources.painterResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /** The selected day's heading — `Sunday, 20 September 2026`, in the machine's own locale. */
 private val DAY_HEADING: DateTimeFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL)
@@ -82,12 +87,12 @@ fun DayPane(
     Column(modifier.fillMaxWidth()) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(9.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = CalendarMetrics.dayHeaderHeight)
                 .background(scheme.surface)
-                .padding(horizontal = 13.dp, vertical = 6.dp),
+                .padding(horizontal = spacing12, vertical = spacing04),
         ) {
             Column(Modifier.weight(1f)) {
                 Text(
@@ -111,12 +116,12 @@ fun DayPane(
         if (services.isEmpty()) return@Column
 
         Row(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState())
-                .padding(horizontal = 13.dp, vertical = 8.dp),
+                .padding(horizontal = spacing12, vertical = spacing08),
         ) {
             services.forEach { service ->
                 ServiceChip(
@@ -179,11 +184,11 @@ private fun ServiceChip(
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(9.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
             modifier = Modifier
                 .fillMaxHeight()
                 .chipClick(onClick = onClick)
-                .padding(start = 11.dp, end = 8.dp),
+                .padding(start = spacing10, end = spacing08),
         ) {
             Box(
                 Modifier
@@ -214,7 +219,7 @@ private fun ServiceChip(
                 }
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(3.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing02),
                 ) {
                     Text(
                         text = clockText(service.startTime, LocalUse24HourClock.current) +
@@ -243,7 +248,7 @@ private fun ServiceChip(
             }
         }
         Box(Modifier.width(1.dp).fillMaxHeight().background(border))
-        Box(Modifier.fillMaxHeight().padding(horizontal = 2.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.fillMaxHeight().padding(horizontal = spacing02), contentAlignment = Alignment.Center) {
             Tooltip(stringResource(Res.string.calendar_edit_service)) {
                 IconButton(
                     icon = painterResource(IconRes.drawable.ic_edit),

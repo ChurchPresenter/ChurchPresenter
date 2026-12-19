@@ -52,6 +52,9 @@ import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.theme.sunken
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 /*
  * The choosers of the band generator: the captioned field a menu drops from, the menu itself,
@@ -83,12 +86,12 @@ internal fun CaptionedButton(
                 rim = if (open) AppTheme.colors.primary else Color.Unspecified,
             )
             .buttonClick(onClick = onClick)
-            .padding(horizontal = 9.dp),
+            .padding(horizontal = spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         leading?.invoke()
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing01)) {
             Text(
                 caption.uppercase(), fontSize = AppTheme.typography.micro.fontSize, lineHeight = 10.sp,
                     fontWeight = FontWeight.ExtraBold,
@@ -157,7 +160,7 @@ internal fun PopupMenu(
                 .clip(MENU_SHAPE)
                 .background(Tokens.CardBg)
                 .border(1.dp, Tokens.CardBorderOpen, MENU_SHAPE)
-                .padding(4.dp),
+                .padding(spacing04),
         ) {
             Column(Modifier.fillMaxWidth().verticalScroll(scroll).padding(end = MENU_SCROLLBAR_GUTTER)) { content() }
             // Sized to the list, never the other way round: a bar that filled the height would
@@ -206,9 +209,9 @@ internal fun MenuRow(label: String, selected: Boolean, onClick: () -> Unit) {
             .height(MENU_ROW_HEIGHT)
             .background(menuRowBackground(selected))
             .menuItemClick(onClick = onClick)
-            .padding(horizontal = 9.dp),
+            .padding(horizontal = spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Text(
             label,

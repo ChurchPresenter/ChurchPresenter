@@ -37,6 +37,8 @@ import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /** The QR a phone scans to enroll -- or, when the relay could not be asked, what went wrong. */
 @Composable
@@ -69,9 +71,9 @@ fun CalendarEnrollQrContent(enrollment: CalendarEnrollment, onDismiss: () -> Uni
     }
     Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
         Column(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
+            modifier = Modifier.fillMaxSize().padding(spacing16),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(spacing12),
         ) {
             if (bitmap != null) {
                 Image(
@@ -102,9 +104,9 @@ fun CalendarEnrollQrContent(enrollment: CalendarEnrollment, onDismiss: () -> Uni
 internal fun CalendarInviteFailedContent(status: CalendarSyncStatus, onDismiss: () -> Unit) {
     Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
         Column(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
+            modifier = Modifier.fillMaxSize().padding(spacing16),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(spacing12),
         ) {
             Text(
                 text = stringResource(Res.string.calendar_enroll_invite_failed),

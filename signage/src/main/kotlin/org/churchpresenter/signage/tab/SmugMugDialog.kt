@@ -75,6 +75,10 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /** Looks a site up for the dialog, with what it found (or why not) in [result]. */
 private class SiteLookup(private val lookUp: suspend (site: String, key: String) -> SmugMugSite) {
@@ -149,7 +153,7 @@ internal fun SmugMugDialog(
             val scroll = rememberScrollState()
             Box {
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(spacing12),
                     modifier = Modifier.width(DIALOG_WIDTH)
                         .verticalScroll(scroll)
                         .padding(end = SettingsScrollbarGutter),
@@ -233,7 +237,7 @@ private fun SiteFields(
     found: @Composable () -> Unit,
     openUrl: (String) -> Unit,
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing08), verticalAlignment = Alignment.CenterVertically) {
         TextField(
             value = site,
             onValueChange = onSite,
@@ -250,7 +254,7 @@ private fun SiteFields(
         )
     }
     found()
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing08), verticalAlignment = Alignment.CenterVertically) {
         TextField(
             value = key,
             onValueChange = onKey,
@@ -277,7 +281,7 @@ private fun NumberFields(
     onSeconds: (Int) -> Unit,
     onHours: (Int) -> Unit,
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         NumberSettingsTextField(
             label = stringResource(Res.string.signage_smugmug_photos),
             initialText = photos,
@@ -327,9 +331,9 @@ private fun LookupLine(lookup: Lookup, unlisted: Boolean, excluded: Set<String>)
     Row(
         modifier = Modifier.fillMaxWidth()
             .background(colour.copy(alpha = RESULT_WASH), AppTheme.shapes.m)
-            .padding(horizontal = 11.dp, vertical = 9.dp),
+            .padding(horizontal = spacing10, vertical = spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         val icon = when (lookup) {
             is Lookup.Found -> Icons.Filled.CheckCircle
@@ -361,7 +365,7 @@ private fun Galleries(
 ) {
     val offered = SmugMugPick.albumsToUse(albums, unlisted, emptySet())
     if (offered.isEmpty()) return
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
         FieldCaption(
             stringResource(Res.string.signage_smugmug_galleries),
             info = stringResource(Res.string.signage_smugmug_galleries_hint),
@@ -369,7 +373,7 @@ private fun Galleries(
         Column(
             Modifier.fillMaxWidth()
                 .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.l)
-                .padding(horizontal = 8.dp, vertical = 4.dp)
+                .padding(horizontal = spacing08, vertical = spacing04)
                 .heightIn(max = GALLERIES_HEIGHT).verticalScroll(rememberScrollState()),
         ) {
             offered.forEach { album ->

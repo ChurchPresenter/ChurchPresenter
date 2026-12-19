@@ -1,6 +1,9 @@
 package org.churchpresenter.songs
 
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -76,10 +79,10 @@ internal fun SongFormatBar(
             .fillMaxWidth()
             .height(BAR_HEIGHT)
             .background(AppTheme.colors.surfaceContainer)
-            .padding(horizontal = 12.dp)
+            .padding(horizontal = spacing12)
             .testTag(FORMAT_BAR_TAG),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         FontSettingsDropdown(
             value = look.font.ifBlank { theme.lyricsFontType },
@@ -123,7 +126,7 @@ private fun StyleToggles(
     edit: (SongTextOverrides.() -> SongTextOverrides) -> Unit,
 ) {
     val outline = look.outline ?: theme.outlines.lyrics.enabled
-    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing04), verticalAlignment = Alignment.CenterVertically) {
         TextStyleButtons(
             bold = look.bold ?: theme.lyricsBold,
             italic = look.italic ?: theme.lyricsItalic,
@@ -173,7 +176,7 @@ private fun AutoSizeToggle(on: Boolean, onChange: (Boolean) -> Unit) {
     Row(
         modifier = Modifier.toggleable(value = on, role = Role.Checkbox, onValueChange = onChange),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         RaisedCheckbox(checked = on, onCheckedChange = null)
         Text(stringResource(Res.string.song_format_auto_size), style = AppTheme.typography.label)

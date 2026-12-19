@@ -76,6 +76,15 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
+import org.churchpresenter.theme.spacing24
+import org.churchpresenter.theme.spacing28
 
 private val STORY_IMAGE_COLUMN_WIDTH = 250.dp
 private const val STORY_MONITOR_NECK_FRACTION = 0.14f
@@ -186,7 +195,7 @@ private fun StoryIllustrationColumn() {
                 .background(Brush.radialGradient(listOf(palette.glow, Color.Transparent)))
         )
         Column(
-            modifier = Modifier.fillMaxSize().padding(horizontal = 18.dp, vertical = 20.dp),
+            modifier = Modifier.fillMaxSize().padding(horizontal = spacing16, vertical = spacing20),
             verticalArrangement = Arrangement.Center,
         ) {
             StoryMonitor(palette)
@@ -227,7 +236,7 @@ private fun StoryMonitor(palette: StoryPanelPalette) {
                 .shadow(18.dp, AppTheme.shapes.card)
                 .background(palette.bezel, AppTheme.shapes.card)
                 .border(1.dp, palette.bezelBorder, AppTheme.shapes.card)
-                .padding(5.dp)
+                .padding(spacing04)
         ) {
             val screenshot = if (AppTheme.colors.isDark) {
                 IconRes.drawable.share_story_screenshot_dark
@@ -264,7 +273,7 @@ private fun StoryProseColumn(modifier: Modifier = Modifier) {
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scroll)
-                .padding(start = 24.dp, end = 30.dp, top = 20.dp, bottom = 20.dp),
+                .padding(start = spacing24, end = spacing28, top = spacing20, bottom = spacing20),
         ) {
             StoryBadge()
 
@@ -300,7 +309,7 @@ private fun StoryProseColumn(modifier: Modifier = Modifier) {
         }
         if (scroll.maxValue > 0 && scroll.maxValue != Int.MAX_VALUE) {
             VerticalScrollbar(
-                modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(vertical = 6.dp),
+                modifier = Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(vertical = spacing04),
                 adapter = rememberScrollbarAdapter(scroll),
             )
         }
@@ -314,7 +323,7 @@ private fun StoryBadge() {
         modifier = Modifier
             .clip(AppTheme.shapes.full)
             .background(AppTheme.colors.successContainer)
-            .padding(horizontal = 12.dp, vertical = 5.dp),
+            .padding(horizontal = spacing12, vertical = spacing04),
     ) {
         Box(
             modifier = Modifier
@@ -340,12 +349,12 @@ private fun StoryExamples() {
         stringResource(Res.string.story_prompt_example_3),
     )
     Column(
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
         modifier = Modifier
             .fillMaxWidth()
             .clip(AppTheme.shapes.card)
             .background(AppTheme.colors.surfaceVariant)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = spacing12, vertical = spacing10),
     ) {
         examples.forEach { example ->
             Row(verticalAlignment = Alignment.Top) {
@@ -353,7 +362,7 @@ private fun StoryExamples() {
                     painter = painterResource(IconRes.drawable.ic_check),
                     contentDescription = null,
                     tint = AppTheme.colors.success,
-                    modifier = Modifier.size(14.dp).padding(top = 2.dp),
+                    modifier = Modifier.size(14.dp).padding(top = spacing02),
                 )
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
@@ -382,7 +391,7 @@ private fun StoryFooter(onShare: () -> Unit, onDismiss: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .background(AppTheme.colors.surfaceVariant)
-            .padding(horizontal = 24.dp, vertical = 12.dp),
+            .padding(horizontal = spacing24, vertical = spacing12),
     ) {
         StandardButton(
             text = stringResource(Res.string.story_prompt_share),

@@ -9,8 +9,8 @@ import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing10
 
 /** The design's gap between a checkbox or radio and its label; the box used to touch the text. */
 
@@ -102,4 +102,4 @@ fun LabeledControl(label: String, content: @Composable () -> Unit) {
 }
 
 /** The gap between a caption and its control, matching the rows [LabeledControl] was pulled from. */
-private val LABELED_CONTROL_GAP = 10.dp
+private val LABELED_CONTROL_GAP = spacing10

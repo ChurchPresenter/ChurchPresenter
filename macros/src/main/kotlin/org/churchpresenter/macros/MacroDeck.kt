@@ -56,6 +56,11 @@ import org.churchpresenter.theme.top
 import org.churchpresenter.theme.elevationPalette
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /** A macro run going on: which macro, the step it is on (from 0) and how many it has. */
 data class MacroRunStatus(val macroId: String, val step: Int, val steps: Int) {
@@ -105,21 +110,21 @@ fun MacroStrip(state: MacroDeckState, actions: MacroDeckActions, modifier: Modif
     val shape = AppTheme.shapes.card.top()
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
         modifier = modifier
             .fillMaxWidth()
             .height(STRIP_HEIGHT)
             .clip(shape)
             .background(AppTheme.colors.surfaceContainer)
             .border(1.dp, AppTheme.colors.outlineVariant, shape)
-            .padding(start = 12.dp, end = 10.dp),
+            .padding(start = spacing12, end = spacing10),
     ) {
         // The main screen's column sets no content color, so the strip sets the theme's own: text
         // left to inherit would otherwise be drawn in black on a dark theme.
         CompositionLocalProvider(LocalContentColor provides AppTheme.colors.onSurface) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing12),
                 modifier = Modifier.weight(1f),
             ) {
                 StripKeys(state, actions, Modifier.weight(1f, fill = false))
@@ -153,8 +158,10 @@ private fun StripKeys(state: MacroDeckState, actions: MacroDeckActions, modifier
     }
     // Room above and below for the keys' lift and shadow, which the scroll would otherwise clip.
     Row(
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        modifier = modifier.horizontalScroll(rememberScrollState()).padding(vertical = 4.dp, horizontal = 2.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        modifier = modifier.horizontalScroll(rememberScrollState()).padding(
+            vertical = spacing04, horizontal = spacing02,
+        ),
     ) {
         shown.forEach { (index, macro) ->
             val running = state.runs.running?.takeIf { it.macroId == macro.id }
@@ -178,7 +185,7 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
     if (asking != null) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             Text(
                 stringResource(Res.string.macros_deck_ask, asking.name),
@@ -200,7 +207,7 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
     }
     val waiting = state.runs.waiting
     if (waiting != null) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             Text(
                 waiting.ifBlank { stringResource(Res.string.macros_deck_waiting) },
                 fontSize = AppTheme.typography.caption.fontSize,
@@ -218,8 +225,8 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
     }
     val running = state.runs.running
     val runningMacro = running?.let { r -> state.macros.firstOrNull { it.id == r.macroId } }
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.widthIn(max = STATUS_MAX_WIDTH)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing02), modifier = Modifier.widthIn(max = STATUS_MAX_WIDTH)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04)) {
             Box(Modifier.size(7.dp).clip(CircleShape)
                 .background(if (running != null) AppTheme.colors.success else AppTheme.colors.onSurfaceFaint))
             Text(

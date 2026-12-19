@@ -28,6 +28,8 @@ import org.churchpresenter.lottiegen.spec.ElementSpec
 import org.churchpresenter.lottiegen.ui.Strings
 import kotlin.math.abs
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing16
 
 private val RowHeight = 22.dp
 private val NameColumnWidth = 110.dp
@@ -73,7 +75,7 @@ fun TimelinePanel(
     // Current scrub position in in-phase percent (parks at 100 during hold/out).
     val scrubPct = ((seek / inFraction) * 100f).coerceIn(0f, 100f)
 
-    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing04)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween

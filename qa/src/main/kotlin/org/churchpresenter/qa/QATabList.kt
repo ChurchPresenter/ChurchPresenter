@@ -39,7 +39,6 @@ import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.diagnostics.CrashReporter
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.qa_clear_all_questions
@@ -73,6 +72,10 @@ import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.icons.generated.resources.ic_delete
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing16
 
 /** What an empty list says, which depends on the filter and on whether a session is running. */
 @Composable
@@ -109,8 +112,8 @@ private fun QATabScope.NoSessionRunning() {
         body = stringResource(Res.string.qa_empty_body),
     ) {
         FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing08, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             EmptyStateButton(stringResource(Res.string.qa_empty_start), IconRes.drawable.ic_play) {
                 showNewSessionDialog = true
@@ -149,8 +152,8 @@ private fun QATabScope.WaitingForQuestions() {
 internal fun QATabScope.HistoryActions(session: QASession) {
     val options = sessions.map { it.id to sessionLabel(it) }
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Dropdown(
@@ -259,8 +262,8 @@ private val ESCAPE = Regex("""\\([n\\])""")
 internal fun QATabScope.QuestionList(filteredQuestions: List<Question>) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 6.dp, top = 6.dp, end = 6.dp, bottom = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(rowPad(2.dp)),
+        contentPadding = PaddingValues(start = spacing04, top = spacing04, end = spacing04, bottom = spacing08),
+        verticalArrangement = Arrangement.spacedBy(rowPad(spacing02)),
     ) {
         items(filteredQuestions.distinctBy { it.id }, key = { it.id }) { question ->
             // What was on screen when the row was drawn: denying it, marking it done or deleting it
@@ -331,7 +334,7 @@ internal fun QATabScope.ClearAllDialog() {
             )
         },
         dismissButton = {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 StandardButton(
                     text = stringResource(Res.string.qa_export_clear),
                     hierarchy = ButtonHierarchy.Tertiary,

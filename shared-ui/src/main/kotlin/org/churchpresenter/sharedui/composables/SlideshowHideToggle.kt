@@ -26,6 +26,8 @@ import org.churchpresenter.strings.generated.resources.show_in_slideshow
 import org.churchpresenter.strings.generated.resources.slideshow_hidden
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
 
 /** Test handle for a tile's hide/show button: this plus the tile's position. */
 const val SLIDESHOW_HIDE_TOGGLE_TAG = "slideshow_hide_toggle_"
@@ -42,9 +44,9 @@ fun HiddenBadge(modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .background(AppTheme.colors.errorContainer, AppTheme.shapes.xs)
-            .padding(horizontal = 6.dp, vertical = 2.dp),
+            .padding(horizontal = spacing04, vertical = spacing02),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         Icon(
             Icons.Filled.VisibilityOff,

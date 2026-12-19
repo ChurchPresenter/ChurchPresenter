@@ -56,6 +56,13 @@ import org.jetbrains.compose.resources.stringResource
 import java.net.URLEncoder
 import kotlin.math.roundToInt
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
+import org.churchpresenter.theme.spacing40
 
 /** Where a macro is run from, as the builder's Run from shows it -- what each needs is a hint. */
 private enum class RunFrom { BUTTON, SCHEDULE, COMPANION }
@@ -69,7 +76,7 @@ internal fun MacroBuilderForm(model: MacroBuilderModel, context: MacroBuilderCon
         // Nothing picked -- the last macro was deleted: the pane keeps its share of the window.
         Box(
             contentAlignment = Alignment.Center,
-            modifier = modifier.background(AppTheme.colors.surface).padding(40.dp),
+            modifier = modifier.background(AppTheme.colors.surface).padding(spacing40),
         ) {
             Text(
                 stringResource(Res.string.macro_builder_empty),
@@ -82,8 +89,8 @@ internal fun MacroBuilderForm(model: MacroBuilderModel, context: MacroBuilderCon
     }
     val index = model.drafts.indexOfFirst { it.id == macro.id }
     Column(
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-        modifier = modifier.background(AppTheme.colors.surface).padding(horizontal = 20.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing12),
+        modifier = modifier.background(AppTheme.colors.surface).padding(horizontal = spacing20, vertical = spacing16),
     ) {
         LookCard(model, macro, index, context)
         RunFromRow(macro, context.serverUrl)
@@ -98,11 +105,11 @@ private fun LookCard(model: MacroBuilderModel, macro: Macro, index: Int, context
     val shape = AppTheme.shapes.m
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
         modifier = Modifier.fillMaxWidth().clip(shape)
             .background(AppTheme.colors.surfaceContainer)
             .border(1.dp, AppTheme.colors.outlineVariant, shape)
-            .padding(horizontal = 14.dp, vertical = 10.dp),
+            .padding(horizontal = spacing12, vertical = spacing10),
     ) {
         TextField(
             value = macro.name,
@@ -143,8 +150,8 @@ private fun PreviewKey(macro: Macro, index: Int, context: MacroBuilderContext) {
 @Composable
 private fun RunFromRow(macro: Macro, serverUrl: String) {
     var from by remember { mutableStateOf(RunFrom.BUTTON) }
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing12)) {
             MacroFieldLabel(stringResource(Res.string.macro_builder_run_from))
             val options = RunFrom.entries.map { SegmentedOption(stringResource(it.label())) }
             SegmentedButton(
@@ -171,7 +178,7 @@ private fun RunFromRow(macro: Macro, serverUrl: String) {
                 encodedName,
             )
         }
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             Text(
                 hint,
                 fontSize = AppTheme.typography.captionSmall.fontSize,
@@ -204,7 +211,7 @@ private fun RunFrom.label() = when (this) {
 
 @Composable
 private fun Options(macro: Macro, onChange: ((Macro) -> Macro) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing20)) {
         // Not built yet: Stop if a step fails, Write each run to the service log.
         OptionBox(stringResource(Res.string.macro_builder_option_ask), macro.askBeforeRun) { on ->
             onChange { it.copy(askBeforeRun = on) }

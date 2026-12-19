@@ -31,7 +31,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.converter.bible.EasyWorshipBible
 import java.io.File
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -39,6 +38,9 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing20
 
 // =============================================================================
 // Bible Tab
@@ -68,12 +70,12 @@ fun BibleConverterTab(
         // fillMaxHeight, not fillMaxSize: the latter pins min width to the parent too, which would
         // override the max below and leave the cards spanning the whole window.
         modifier = Modifier.fillMaxHeight().widthIn(max = CONTENT_MAX_WIDTH)
-            .verticalScroll(scrollState).padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+            .verticalScroll(scrollState).padding(spacing20),
+        verticalArrangement = Arrangement.spacedBy(spacing12)
     ) {
       SectionCard(Strings.bibleTitle, Strings.bibleDesc) {
         StepHeader(index = 1, complete = inputFiles.isNotEmpty(), label = Strings.bibleStepFiles)
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             StandardButton(
                 text = Strings.selectXmlFiles,
                 icon = rememberVectorPainter(Icons.Default.FileOpen),
@@ -119,7 +121,7 @@ fun BibleConverterTab(
             )
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             when (state) {
                 ConvertState.SELECT -> {
                     StandardButton(

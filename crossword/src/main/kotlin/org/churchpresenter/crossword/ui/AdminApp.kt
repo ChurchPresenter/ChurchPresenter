@@ -2,6 +2,11 @@ package org.churchpresenter.crossword.ui
 
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -102,7 +107,7 @@ fun AdminApp() {
 private fun LevelHeader(state: AdminState) {
     val index = state.levels.indexOf(state.currentLevel)
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing08),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Tip("Go to previous level") {
@@ -119,7 +124,7 @@ private fun LevelHeader(state: AdminState) {
             text = if (state.levels.isEmpty()) "No levels"
             else "Level ${state.currentLevel}  (${index + 1} / ${state.levels.size})",
             style = AppTheme.typography.title,
-            modifier = Modifier.padding(horizontal = 8.dp)
+            modifier = Modifier.padding(horizontal = spacing08)
         )
 
         Tip("Go to next level") {
@@ -186,7 +191,7 @@ private fun EditorPane(state: AdminState, modifier: Modifier = Modifier) {
         TextField(
             value = state.rawText,
             onValueChange = { state.edit(it) },
-            modifier = Modifier.fillMaxSize().padding(12.dp).padding(start = 18.dp),
+            modifier = Modifier.fillMaxSize().padding(spacing12).padding(start = spacing16),
             placeholder = Strings.editorPlaceholder,
             multiline = true,
             fillHeight = true,
@@ -210,7 +215,7 @@ private fun BoxScope.ClueGutter(state: AdminState, editorStyle: TextStyle) {
         with(density) { textMeasurer.measure("A\nB", editorStyle).getLineTop(1).toDp() }
     }
     // 12dp outer padding + the field's 10dp inset above its first line
-    Column(modifier = Modifier.align(Alignment.TopStart).padding(top = 22.dp, start = 14.dp)) {
+    Column(modifier = Modifier.align(Alignment.TopStart).padding(top = spacing20, start = spacing12)) {
         state.lineStatuses.forEach { placed ->
             Box(modifier = Modifier.height(lineHeightDp).width(16.dp)) {
                 if (placed != null) {
@@ -230,7 +235,7 @@ private fun BoxScope.ClueGutter(state: AdminState, editorStyle: TextStyle) {
 private fun ActionBar(state: AdminState) {
     val scope = rememberCoroutineScope()
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing10),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Tip("Import a .txt plaintext puzzle file from disk into this level") {

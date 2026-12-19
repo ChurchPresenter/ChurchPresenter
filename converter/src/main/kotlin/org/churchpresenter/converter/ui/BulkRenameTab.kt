@@ -62,6 +62,12 @@ import org.churchpresenter.hosanna.composables.selection.Checkbox
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing20
 
 // =============================================================================
 // Bulk Rename Tab
@@ -88,8 +94,8 @@ fun BulkRenameTab() {
     var renameCompareRight by remember { mutableStateOf(1) }
 
     Column(
-        modifier = Modifier.fillMaxHeight().widthIn(max = CONTENT_MAX_WIDTH).padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        modifier = Modifier.fillMaxHeight().widthIn(max = CONTENT_MAX_WIDTH).padding(spacing20),
+        verticalArrangement = Arrangement.spacedBy(spacing12)
     ) {
         Text(
             Strings.renameTitle,
@@ -103,7 +109,7 @@ fun BulkRenameTab() {
 
         Spacer(Modifier.height(8.dp))
 
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             StandardButton(
                 text = Strings.selectFolder,
                 icon = rememberVectorPainter(Icons.Default.Folder),
@@ -133,9 +139,9 @@ fun BulkRenameTab() {
                 Strings.letterCase,
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
-                modifier = Modifier.padding(bottom = 8.dp)
+                modifier = Modifier.padding(bottom = spacing08)
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
                 val caseOptions = listOf(
                     "None" to Strings.caseNone,
                     "Sentence case" to Strings.caseSentence,
@@ -159,7 +165,7 @@ fun BulkRenameTab() {
             after = renameExample(stripNumbers, renameToFirstVerse, caseOption)
         )
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             when (state) {
                 ConvertState.SELECT -> {
                     StandardButton(
@@ -255,11 +261,11 @@ fun BulkRenameTab() {
                     shape = AppTheme.shapes.m,
                     color = AppTheme.colors.surfaceContainerHigh
                 ) {
-                    LazyColumn(modifier = Modifier.padding(8.dp)) {
+                    LazyColumn(modifier = Modifier.padding(spacing08)) {
                         items(previewEntries.filter { it.file.name != it.newName }) { entry ->
                             Panel(
                                 shape = AppTheme.shapes.l,
-                                modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                                modifier = Modifier.fillMaxWidth().padding(vertical = spacing02),
                                 color = when {
                                         rename.canonical[entry.file] in renameMarkedForDelete -> AppTheme.colors.errorContainer
                                         entry.conflict -> AppTheme.colors.errorContainer.copy(alpha = 0.5f)
@@ -267,13 +273,13 @@ fun BulkRenameTab() {
                                     }
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(8.dp),
+                                    modifier = Modifier.padding(spacing08),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Text(entry.file.name, style = AppTheme.typography.caption,
                                         modifier = Modifier.weight(1f))
                                     Icon(Icons.AutoMirrored.Filled.ArrowForward, null,
-                                        Modifier.size(14.dp).padding(horizontal = 4.dp),
+                                        Modifier.size(14.dp).padding(horizontal = spacing04),
                                         tint = AppTheme.colors.primary)
                                     Text(entry.newName, style = AppTheme.typography.caption,
                                         color = AppTheme.colors.primary, modifier = Modifier.weight(1f))
@@ -314,7 +320,7 @@ fun BulkRenameTab() {
                     shape = AppTheme.shapes.m,
                     color = AppTheme.colors.surfaceContainerHigh
                 ) {
-                    LazyColumn(modifier = Modifier.padding(8.dp)) {
+                    LazyColumn(modifier = Modifier.padding(spacing08)) {
                         items(logMessages) { msg -> LogLine(msg) }
                     }
                 }
@@ -338,9 +344,9 @@ fun BulkRenameTab() {
             state = rememberDialogState(size = DpSize(900.dp, 700.dp))
         ) {
             Panel(modifier = Modifier.fillMaxSize()) {
-                Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
+                Column(modifier = Modifier.fillMaxSize().padding(spacing12)) {
                     // File selectors + delete checkboxes
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing12),
                         verticalAlignment = Alignment.CenterVertically) {
                         // Left
                         Column(modifier = Modifier.weight(1f)) {
@@ -360,7 +366,7 @@ fun BulkRenameTab() {
                             if (leftPath != null) {
                                 val leftMarked = leftPath in renameMarkedForDelete
                                 Row(verticalAlignment = Alignment.CenterVertically,
-                                    modifier = Modifier.padding(top = 4.dp)) {
+                                    modifier = Modifier.padding(top = spacing04)) {
                                     Checkbox(
                                         checked = leftMarked,
                                         onCheckedChange = { model.toggleMarked(leftPath) },
@@ -396,7 +402,7 @@ fun BulkRenameTab() {
                             if (rightPath != null) {
                                 val rightMarked = rightPath in renameMarkedForDelete
                                 Row(verticalAlignment = Alignment.CenterVertically,
-                                    modifier = Modifier.padding(top = 4.dp)) {
+                                    modifier = Modifier.padding(top = spacing04)) {
                                     Checkbox(
                                         checked = rightMarked,
                                         onCheckedChange = { model.toggleMarked(rightPath) },
@@ -448,7 +454,7 @@ fun BulkRenameTab() {
                                     }
                                     val leftColor = if (row.leftType == DiffType.DEL) AppTheme.colors.diffRemovedInk else AppTheme.colors.onSurface
                                     Row(modifier = Modifier.weight(1f).fillMaxHeight().background(leftBgC)
-                                        .padding(horizontal = 4.dp, vertical = 1.dp)) {
+                                        .padding(horizontal = spacing04, vertical = spacing01)) {
                                         Text(row.leftNum?.toString()?.padStart(4) ?: "    ", style = monoStyle,
                                             color = gutterColor, modifier = Modifier.width(36.dp))
                                         Text(row.leftText ?: "", style = monoStyle, color = leftColor,
@@ -462,7 +468,7 @@ fun BulkRenameTab() {
                                     }
                                     val rightColor = if (row.rightType == DiffType.ADD) AppTheme.colors.diffAddedInk else AppTheme.colors.onSurface
                                     Row(modifier = Modifier.weight(1f).fillMaxHeight().background(rightBgC)
-                                        .padding(horizontal = 4.dp, vertical = 1.dp)) {
+                                        .padding(horizontal = spacing04, vertical = spacing01)) {
                                         Text(row.rightNum?.toString()?.padStart(4) ?: "    ", style = monoStyle,
                                             color = gutterColor, modifier = Modifier.width(36.dp))
                                         Text(row.rightText ?: "", style = monoStyle, color = rightColor,

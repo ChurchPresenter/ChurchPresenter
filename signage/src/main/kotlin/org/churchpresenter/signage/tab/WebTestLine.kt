@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.size
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.signage.core.Features
 import org.churchpresenter.signage.core.PlayerMessage
 import org.churchpresenter.strings.generated.resources.Res
@@ -26,6 +25,8 @@ import org.churchpresenter.strings.generated.resources.signage_web_test_too_slow
 import org.jetbrains.compose.resources.stringResource
 import java.util.Locale
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing08
 
 /**
  * For a connected screen that can draw web pages: the web page test running, then what it found (the
@@ -39,7 +40,7 @@ internal fun WebTestLine(row: ScreenRowState) {
     when {
         link.webTestStartedAtMs != null -> Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             ProgressSpinner(size = ProgressSpinnerSize.Small)
             Text(stringResource(Res.string.signage_web_test_running), style = AppTheme.typography.caption)
@@ -50,7 +51,7 @@ internal fun WebTestLine(row: ScreenRowState) {
 
 @Composable
 private fun WebTestResultText(result: PlayerMessage.WebTestResult) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing02)) {
         val verdict = result.verdict()
         val (text, color) = when {
             result.error != null -> {

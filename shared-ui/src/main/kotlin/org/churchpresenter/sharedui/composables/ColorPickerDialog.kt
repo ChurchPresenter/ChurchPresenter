@@ -55,6 +55,9 @@ import org.churchpresenter.strings.generated.resources.recent
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.abs
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing20
 
 private const val HUE_DEGREES = 360f
 private const val HUE_SECTOR_DEGREES = 60f
@@ -120,8 +123,8 @@ fun ColorPickerDialog(
             modifier = Modifier.width(300.dp),
         ) {
             Column(
-                modifier = Modifier.padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                modifier = Modifier.padding(spacing20),
+                verticalArrangement = Arrangement.spacedBy(spacing12),
             ) {
                 Text(
                     text = stringResource(Res.string.dialog_choose_color),
@@ -131,7 +134,7 @@ fun ColorPickerDialog(
 
                 Column(
                     modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(spacing12),
                 ) {
                 // ── Saturation / Brightness square ──────────────────────────
                 SvPanel(
@@ -228,7 +231,7 @@ private fun ColorPickerButtons(canConfirm: Boolean, onCancel: () -> Unit, onConf
 private fun HexRow(currentColor: Color, hexText: String, hexError: Boolean, onHexChange: (String) -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Box(
@@ -262,8 +265,8 @@ private fun RecentColorSwatches(onPick: (Color) -> Unit) {
         )
         @OptIn(ExperimentalLayoutApi::class)
         FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
+            verticalArrangement = Arrangement.spacedBy(spacing04),
         ) {
             RecentColors.colors.forEach { recentHex ->
                 val recentColor = cpTryParseHex(recentHex) ?: Color.White

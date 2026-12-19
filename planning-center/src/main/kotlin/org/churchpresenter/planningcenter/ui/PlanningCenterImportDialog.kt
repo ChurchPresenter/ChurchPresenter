@@ -58,6 +58,9 @@ import org.churchpresenter.settings.PlanningCenterSettings
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.utils.UrlOpener
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /** The small window that connects to Planning Center before anything can be imported. */
 @Composable
@@ -276,7 +279,7 @@ internal fun PlanningCenterConnectDialogContent(
     onConnectClick: () -> Unit
 ) {
     Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
-        Column(modifier = Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.SpaceBetween) {
+        Column(modifier = Modifier.fillMaxSize().padding(spacing16), verticalArrangement = Arrangement.SpaceBetween) {
             Column {
                 Text(
                     stringResource(Res.string.planning_center_description),
@@ -295,7 +298,7 @@ internal fun PlanningCenterConnectDialogContent(
                 StandardButton(
                     text = stringResource(Res.string.cancel),
                     onClick = onDismiss,
-                    modifier = Modifier.padding(end = 8.dp),
+                    modifier = Modifier.padding(end = spacing08),
                     hierarchy = ButtonHierarchy.Tertiary,
                 )
                 StandardButton(
@@ -338,7 +341,7 @@ internal fun PlanningCenterImportDialogContent(
     val defaultHeaderBackgroundColor = cpColorToHex(AppTheme.colors.primary)
 
     Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
-        Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+        Column(modifier = Modifier.fillMaxSize().padding(spacing16)) {
             PcoImportHeader(viewModel, settings, onDisconnect)
 
             Spacer(Modifier.height(12.dp))
@@ -375,7 +378,7 @@ internal fun PlanningCenterImportDialogContent(
                     Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
                     LazyColumn(
                         state = itemsListState,
-                        modifier = Modifier.fillMaxSize().padding(end = 12.dp)
+                        modifier = Modifier.fillMaxSize().padding(end = spacing12)
                     ) {
                         items(viewModel.planItems) { entry ->
                             PcoPlanItemRow(entry, viewModel, isFetchingArrangement) { pco ->

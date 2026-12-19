@@ -9,7 +9,6 @@ import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.lottiegen.band.BandColorRole
 import org.churchpresenter.lottiegen.band.BibleLottieGenConfig
 import org.churchpresenter.lottiegen.band.BibleLottieGenViewModel
@@ -17,6 +16,9 @@ import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
 import java.io.File
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 
 private const val MAX_ALPHA_PCT = 100f
 private const val MAX_BORDER_PX = 20f
@@ -29,8 +31,8 @@ private const val MAX_PADDING_PX = 120f
 internal fun BandSection(viewModel: BibleLottieGenViewModel, pickImage: (suspend () -> File?)?) {
     val cfg = viewModel.config
     TemplatePicker(viewModel) { style -> viewModel.updateConfig { it.copy(bandStyle = style) } }
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
+        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             Caption(Strings.bandColors, Modifier.weight(1f))
             Text(
                 cfg.roles().joinToString(" · ") { roleLabel(it) },
@@ -42,7 +44,7 @@ internal fun BandSection(viewModel: BibleLottieGenViewModel, pickImage: (suspend
     // The border's colour and opacity, shown only once there is a border to paint — they were in
     // the config and reached the file, but had no control at all.
     if (cfg.borderThickness > 0) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             HexAlphaField(
                 Strings.bandBorderColor, cfg.borderColor, cfg.borderAlpha,
                 onChange = { c, a -> viewModel.updateConfig { it.copy(borderColor = c, borderAlpha = a) } },
@@ -116,9 +118,9 @@ internal class GridSlider(
 /** Sliders two to a row, as the reference lays out the band's and the text area's measures. */
 @Composable
 internal fun SliderGrid(sliders: List<GridSlider>) {
-    Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         sliders.chunked(2).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing12)) {
                 row.forEach { s ->
                     ThinSlider(
                         label = s.label,

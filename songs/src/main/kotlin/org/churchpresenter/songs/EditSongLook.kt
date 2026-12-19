@@ -59,6 +59,9 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 
 /** Test handles for the song look card's controls. */
 internal const val SONG_LOOK_SIZE_TAG = "song_look_size"
@@ -87,8 +90,8 @@ internal fun SongLookCard(state: EditSongState, appSettings: AppSettings, profil
         modifier = Modifier
             .fillMaxWidth()
             .border(1.dp, AppTheme.colors.outlineVariant, CardShape)
-            .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(spacing12),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Text(
             text = stringResource(Res.string.song_look_title),
@@ -170,7 +173,7 @@ private fun LookRow(
     key: String,
     control: @Composable () -> Unit,
 ) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04)) {
         Text(
             text = stringResource(label),
             style = AppTheme.typography.caption,

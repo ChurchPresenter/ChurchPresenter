@@ -50,6 +50,12 @@ import java.util.Locale
 import org.churchpresenter.hosanna.composables.model.SwitchLayout
 import org.churchpresenter.hosanna.composables.selection.Switch
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing24
+import org.churchpresenter.theme.spacing28
 
 private val HeroTileShape = DefaultAppShapes.hero
 private val PillShape = DefaultAppShapes.full
@@ -88,8 +94,8 @@ internal fun UpdateHero(info: UpdateInfo) {
             color = AppTheme.colors.onSurface,
         )
         Row(
-            modifier = Modifier.padding(top = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(top = spacing08),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (info.currentVersion.isNotEmpty()) {
@@ -116,7 +122,7 @@ internal fun UpdateHero(info: UpdateInfo) {
         releaseFacts(info)?.let { facts ->
             Text(
                 facts,
-                modifier = Modifier.padding(top = 6.dp),
+                modifier = Modifier.padding(top = spacing04),
                 style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.outline,
             )
@@ -136,7 +142,7 @@ internal fun UpToDateHero() {
         )
         Text(
             stringResource(Res.string.update_already_latest),
-            modifier = Modifier.padding(top = 6.dp),
+            modifier = Modifier.padding(top = spacing04),
             style = AppTheme.typography.body,
             color = AppTheme.colors.onSurfaceVariant,
         )
@@ -146,8 +152,10 @@ internal fun UpToDateHero() {
 @Composable
 private fun HeroRow(icon: ImageVector, accent: Color, text: @Composable ColumnScope.() -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 28.dp, end = 28.dp, top = 26.dp, bottom = 18.dp),
-        horizontalArrangement = Arrangement.spacedBy(18.dp),
+        modifier = Modifier.fillMaxWidth().padding(
+            start = spacing28, end = spacing28, top = spacing24, bottom = spacing16,
+        ),
+        horizontalArrangement = Arrangement.spacedBy(spacing16),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         HeroTile(icon, accent)
@@ -181,7 +189,7 @@ internal fun ChannelBadge(isPrerelease: Boolean) {
         modifier = Modifier
             .clip(PillShape)
             .background(tint.copy(alpha = BADGE_ALPHA))
-            .padding(horizontal = 8.dp, vertical = 2.dp),
+            .padding(horizontal = spacing08, vertical = spacing02),
         style = AppTheme.typography.captionSmall,
         fontWeight = FontWeight.ExtraBold,
         color = tint,
@@ -200,9 +208,9 @@ internal fun ColumnScope.WhatsNew(info: UpdateInfo, onOpenUrl: (String) -> Unit)
         Spacer(modifier = Modifier.weight(1f))
         return
     }
-    Column(modifier = Modifier.weight(1f).padding(horizontal = 28.dp)) {
+    Column(modifier = Modifier.weight(1f).padding(horizontal = spacing28)) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 8.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = spacing04, bottom = spacing08),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
@@ -215,8 +223,8 @@ internal fun ColumnScope.WhatsNew(info: UpdateInfo, onOpenUrl: (String) -> Unit)
             )
             Row(
                 modifier = Modifier.clip(AppTheme.shapes.chip).linkClick { onOpenUrl(info.releaseUrl) }
-                    .padding(horizontal = 4.dp, vertical = 2.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    .padding(horizontal = spacing04, vertical = spacing02),
+                horizontalArrangement = Arrangement.spacedBy(spacing04),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
@@ -244,7 +252,7 @@ internal fun BetaRow(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
         checked = checked,
         onCheckedChange = onCheckedChange,
         label = stringResource(Res.string.update_dialog_beta_title),
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 28.dp, vertical = 6.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing28, vertical = spacing04),
         description = stringResource(Res.string.update_dialog_beta_hint),
         layout = SwitchLayout.Row,
     )

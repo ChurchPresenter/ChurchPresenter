@@ -96,6 +96,12 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /** A player waiting on the TV with its code, to approve or decline. */
 @Composable
@@ -106,11 +112,11 @@ internal fun PendingScreenCard(player: PendingScreen, onApprove: () -> Unit, onD
             .bibleListCard()
             .background(accent.copy(alpha = PENDING_WASH))
             .border(1.5.dp, accent.copy(alpha = PENDING_EDGE), AppTheme.shapes.l)
-            .padding(16.dp),
+            .padding(spacing16),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing16),
     ) {
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing02)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Spacer(Modifier.size(8.dp).background(accent, CircleShape))
                 Spacer(Modifier.width(8.dp))
@@ -136,7 +142,7 @@ internal fun PendingScreenCard(player: PendingScreen, onApprove: () -> Unit, onD
             )
         }
         PairingCode(player.code)
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.width(IntrinsicSize.Max)) {
+        Column(verticalArrangement = Arrangement.spacedBy(spacing04), modifier = Modifier.width(IntrinsicSize.Max)) {
             StandardButton(
                 text = stringResource(Res.string.signage_approve),
                 onClick = onApprove,
@@ -159,7 +165,7 @@ private fun PairingCode(code: String) {
     val shape = AppTheme.shapes.m
     val palette = elevationPalette()
     Row(
-        horizontalArrangement = Arrangement.spacedBy(5.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
         modifier = Modifier.clearAndSetSemantics { contentDescription = name },
     ) {
         code.forEach { digit ->
@@ -194,8 +200,8 @@ internal fun ScreenCard(row: ScreenRowState, actions: ScreenActions) {
         },
     )
     Row(
-        modifier = Modifier.fillMaxWidth().bibleListCard().padding(14.dp),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        modifier = Modifier.fillMaxWidth().bibleListCard().padding(spacing12),
+        horizontalArrangement = Arrangement.spacedBy(spacing16),
     ) {
         PreviewThumbnail(currentPreview(row.link).takeIf { showsPreview }, placeholder) {
             enlarged = true
@@ -283,12 +289,12 @@ private fun RowScope.ScreenDetails(
     onAsk: (CardQuestion) -> Unit,
 ) {
     val screen = row.screen
-    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing04)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Row(
                 modifier = Modifier.weight(1f),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 Text(
                     screen.name,
@@ -326,8 +332,8 @@ private fun RowScope.ScreenDetails(
         Spacer(Modifier.height(2.dp))
         // Side by side where the card is wide enough; the button moves under the picker where it is not.
         FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing10),
+            verticalArrangement = Arrangement.spacedBy(spacing04),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             PlaylistPicker(row, onPlay = { actions.onPlay(screen.id, it) })
@@ -428,7 +434,7 @@ private fun PlaylistPicker(row: ScreenRowState, onPlay: (String) -> Unit) {
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(7.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 Text(
                     plays.uppercase(),

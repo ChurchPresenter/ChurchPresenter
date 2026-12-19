@@ -9,13 +9,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 import org.churchpresenter.settings.MergeKind
 import org.churchpresenter.settings.OutputMerge
 import org.churchpresenter.settings.TestPattern
@@ -82,7 +82,7 @@ internal fun WallCard(
             )
         }
         SettingsWideRow {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 StandardButton(
                     text = stringResource(Res.string.wall_auto_detect),
                     onClick = onDetect,
@@ -138,7 +138,7 @@ private fun WallArrangements(merge: OutputMerge, onChange: (OutputMerge) -> Unit
     SettingsGroup(caption = stringResource(Res.string.wall_arrangements_caption), key = "wall-arrangements") {
         var name by remember { mutableStateOf("") }
         SettingsWideRow {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 TextField(
                     value = name,
                     onValueChange = { name = it },

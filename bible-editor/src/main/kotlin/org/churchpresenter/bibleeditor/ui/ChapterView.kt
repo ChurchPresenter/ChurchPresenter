@@ -52,6 +52,16 @@ import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.layout.fillMaxHeight
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
+import org.churchpresenter.theme.spacing24
+import org.churchpresenter.theme.spacing28
+import org.churchpresenter.theme.spacing48
 
 /** Rows before the first verse in the list: the title and the care note. */
 private const val LEADING_ITEMS = 2
@@ -69,8 +79,8 @@ internal fun ChapterView(state: BibleEditorState, rows: List<ChapterRow>, now: L
         LazyColumn(
             state = list,
             modifier = Modifier.widthIn(max = 780.dp).fillMaxSize(),
-            contentPadding = PaddingValues(start = 12.dp, end = 28.dp, top = 26.dp, bottom = 30.dp),
-            verticalArrangement = Arrangement.spacedBy(1.dp),
+            contentPadding = PaddingValues(start = spacing12, end = spacing28, top = spacing24, bottom = spacing28),
+            verticalArrangement = Arrangement.spacedBy(spacing01),
         ) {
             item(key = "title") { ChapterTitle(state, rows) }
             item(key = "note") { if (!state.noteHidden) CareNote { state.noteHidden = true } }
@@ -78,7 +88,9 @@ internal fun ChapterView(state: BibleEditorState, rows: List<ChapterRow>, now: L
             item(key = "hint") {
                 Text(
                     stringResource(Res.string.bible_editor_double_click_hint),
-                    Modifier.padding(start = 50.dp, top = 22.dp), fontSize = AppTheme.typography.caption.fontSize,
+                    Modifier.padding(
+                        start = spacing48, top = spacing20,
+                    ), fontSize = AppTheme.typography.caption.fontSize,
                         color = editorColors().faint,
                 )
             }
@@ -95,8 +107,8 @@ private fun ChapterTitle(state: BibleEditorState, rows: List<ChapterRow>) {
     val verseRows = rows.count { it !is ChapterRow.Damaged }
     val present = rows.count { it is ChapterRow.Verse && !it.removed }
     val here = rows.count { it is ChapterRow.Verse && it.change != null }
-    Column(Modifier.padding(start = 50.dp, bottom = 16.dp)) {
-        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+    Column(Modifier.padding(start = spacing48, bottom = spacing16)) {
+        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(spacing12)) {
             Text(
                 "$book ${state.chapter}", color = colors.ink, fontFamily = ScriptureFamily,
                     fontSize = AppTheme.typography.display.fontSize,
@@ -105,10 +117,12 @@ private fun ChapterTitle(state: BibleEditorState, rows: List<ChapterRow>) {
             Text(
                 "${state.selected?.abbreviation.orEmpty()} · " +
                     stringResource(Res.string.bible_editor_verses_present, present, verseRows),
-                Modifier.padding(bottom = 6.dp), fontSize = AppTheme.typography.caption.fontSize, color = colors.dim,
+                Modifier.padding(
+                    bottom = spacing04,
+                ), fontSize = AppTheme.typography.caption.fontSize, color = colors.dim,
             )
         }
-        Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.padding(top = spacing10), horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             // A match only once the check has run: until then a verse missing at a chapter's end is not known.
             val matched = state.numberingHere
             when {
@@ -138,9 +152,9 @@ private fun ChapterTitle(state: BibleEditorState, rows: List<ChapterRow>) {
 @Composable
 private fun StatusChip(text: String, background: Color, ink: Color, dot: Boolean) {
     Row(
-        Modifier.height(24.dp).clip(AppTheme.shapes.s).background(background).padding(horizontal = 9.dp),
+        Modifier.height(24.dp).clip(AppTheme.shapes.s).background(background).padding(horizontal = spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         if (dot) Dot(ink)
         Text(text, color = ink, fontSize = AppTheme.typography.caption.fontSize, fontWeight = FontWeight.Bold)
@@ -152,9 +166,11 @@ private fun CareNote(onHide: () -> Unit) {
     val colors = editorColors()
     val shape = AppTheme.shapes.l
     Row(
-        Modifier.padding(start = 50.dp, bottom = 18.dp).fillMaxWidth().clip(shape).background(colors.warnBg)
-            .border(1.dp, colors.warnLine, shape).padding(start = 14.dp, end = 10.dp, top = 11.dp, bottom = 11.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        Modifier.padding(start = spacing48, bottom = spacing16).fillMaxWidth().clip(shape).background(colors.warnBg)
+            .border(1.dp, colors.warnLine, shape).padding(
+                start = spacing12, end = spacing10, top = spacing10, bottom = spacing10,
+            ),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         Text(
             buildAnnotatedString {
@@ -190,7 +206,7 @@ private fun ChapterRowView(state: BibleEditorState, row: ChapterRow, now: Long) 
 /** The fixed column the verse numbers sit in, so text lines up down the page. */
 @Composable
 internal fun VerseNumber(number: Int, color: Color, top: Int = 4) {
-    Box(Modifier.width(44.dp).padding(top = top.dp, end = 12.dp), contentAlignment = Alignment.TopEnd) {
+    Box(Modifier.width(44.dp).padding(top = top.dp, end = spacing12), contentAlignment = Alignment.TopEnd) {
         Text(number.toString(), color = color, fontSize = AppTheme.typography.caption.fontSize,
             fontWeight = FontWeight.Bold)
     }

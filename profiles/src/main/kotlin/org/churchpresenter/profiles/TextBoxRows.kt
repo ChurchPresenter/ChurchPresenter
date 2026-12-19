@@ -1,6 +1,7 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.foundation.layout.Arrangement
+import org.churchpresenter.theme.spacing04
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
@@ -125,7 +126,7 @@ private data class BoxOptionOffers(val perLanguage: Boolean, val lowerThird: Boo
 @Composable
 private fun BoxRectFields(box: TextBox, onBox: (TextBox) -> Unit) {
     val percent = stringResource(Res.string.percent_suffix)
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
         RowNumberField(
             box.xPercent.roundToInt(),
             { onBox(box.copy(xPercent = it.toFloat())) },

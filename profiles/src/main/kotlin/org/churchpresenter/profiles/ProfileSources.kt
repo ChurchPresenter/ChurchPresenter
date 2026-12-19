@@ -18,6 +18,7 @@ import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.bibleTranslationPositions
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing10
 
 /**
  * The pieces the Profiles tab's Sources row is built from: the closed field both sources draw, and
@@ -112,7 +113,7 @@ internal fun SourceField(
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing10),
         ) {
             Text(
                 text = label,

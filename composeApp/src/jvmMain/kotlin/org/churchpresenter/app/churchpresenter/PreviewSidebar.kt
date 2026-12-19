@@ -1,6 +1,8 @@
 package org.churchpresenter.app.churchpresenter
 
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 import org.churchpresenter.hosanna.composables.button.FlatIconButton
 import org.churchpresenter.hosanna.composables.model.IconTone
 import org.churchpresenter.hosanna.composables.field.Menu
@@ -154,7 +156,7 @@ internal fun PreviewSidebar(
             modifier = Modifier
                 .sidePanelWidth { panelRenderWidthPx(previewPanelPx, maxPreviewPx, visibleFraction) }
                 .fillMaxHeight()
-                .padding(8.dp)
+                .padding(spacing08)
         ) {
             SidebarButtons(
                 presenterManager = presenterManager,
@@ -190,7 +192,7 @@ internal fun PreviewSidebar(
                     onSettingsChange { s -> s.copy(quickBackgroundsExpanded = open) }
                 },
                 onPick = actions.onQuickBackgroundPicked,
-                modifier = Modifier.padding(top = 8.dp),
+                modifier = Modifier.padding(top = spacing08),
             )
             RightSidebarCompanion(appSettings, previewFills, companionSurface)
         }
@@ -230,7 +232,7 @@ private fun ColumnScope.RightSidebarCompanion(
             // No weight here — sizeToContent sizes this panel to exactly what its
             // configured grid needs rather than stretching to fill all remaining
             // space below the (fixed-size) live preview above it.
-            Column(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+            Column(modifier = Modifier.fillMaxWidth().padding(top = spacing08)) {
                 if (rightSidebarConnections.size > 1) {
                     CompanionConnectionChipRow(
                         connections = rightSidebarConnections,
@@ -335,10 +337,10 @@ internal fun SidebarButtons(
     onEditPreviewLayout: () -> Unit,
 ) {
     // Wraps rather than clips: the panel is resizable.
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         TooltipIconButton(
             painter = rememberVectorPainter(Icons.Default.Monitor),

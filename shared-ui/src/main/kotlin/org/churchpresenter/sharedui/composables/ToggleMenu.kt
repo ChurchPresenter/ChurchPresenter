@@ -41,6 +41,10 @@ import org.churchpresenter.strings.generated.resources.toggle_menu_show_all
 import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 private val ToggleItemShape = DefaultAppShapes.control
 private val ToggleChipShape = DefaultAppShapes.chip
@@ -71,8 +75,8 @@ fun ToggleMenuSectionLabel(text: String, modifier: Modifier = Modifier) {
 @Composable
 fun ToggleMenuHeader(title: String, shown: Int, total: Int, onShowAll: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().height(32.dp).padding(start = 8.dp, end = 2.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth().height(32.dp).padding(start = spacing08, end = spacing02),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         ToggleMenuSectionLabel(title, modifier = Modifier.weight(1f))
@@ -134,8 +138,8 @@ fun ToggleMenuItem(
                 role = Role.Checkbox,
                 onValueChange = onCheckedChange,
             )
-            .padding(horizontal = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(horizontal = spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {
@@ -166,7 +170,7 @@ fun ToggleMenuItem(
 @Composable
 private fun ToggleMenuLock() {
     val tint = AppTheme.colors.onSurfaceVariant
-    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing04), verticalAlignment = Alignment.CenterVertically) {
         Text(
             stringResource(Res.string.toggle_menu_always),
             style = AppTheme.typography.captionSmall,

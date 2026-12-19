@@ -6,13 +6,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 import org.churchpresenter.settings.ColourAdjust
 import org.churchpresenter.settings.OutputMerge
 import org.churchpresenter.settings.TileCorrection
@@ -70,7 +70,7 @@ internal fun WallColourEditor(
         ColourRow(Res.string.wall_black_level, k.blackLevel, 0..BLACK_MAX) { set(k.copy(blackLevel = it)) }
         LutRow(k.lut) { path -> onChange(merge.withEveryCorrection { it.copy(colour = it.colour.copy(lut = path)) }) }
         SettingsWideRow {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 StandardButton(
                     text = stringResource(Res.string.wall_colour_copy),
                     onClick = { onChange(merge.withEveryCorrection { it.copy(colour = k) }) },

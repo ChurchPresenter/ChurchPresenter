@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.SongField
 import org.churchpresenter.songlibrary.SongLibraryState
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 
 /**
  * What the table shows while the folder is still being read.
@@ -90,7 +91,7 @@ private fun SkeletonRow(
                 SkeletonCells(scrolling, sweep, scrollingStart, row)
                 if (state.showDuration) {
                     Box(
-                        Modifier.width(DURATION_WIDTH).padding(horizontal = 9.dp),
+                        Modifier.width(DURATION_WIDTH).padding(horizontal = spacing08),
                         contentAlignment = Alignment.CenterStart,
                     ) {
                         SkeletonBar(DURATION_BAR, sweep, scrollingStart + columnsWidth(scrolling) + 9.dp)
@@ -111,7 +112,7 @@ private fun SkeletonCells(fields: List<SongField>, sweep: SkeletonSweep, start: 
     var offset = start
     fields.forEach { field ->
         val cell = field.width()
-        Box(Modifier.width(cell).padding(horizontal = 9.dp), contentAlignment = Alignment.CenterStart) {
+        Box(Modifier.width(cell).padding(horizontal = spacing08), contentAlignment = Alignment.CenterStart) {
             SkeletonBar((cell - 18.dp) * barFraction(row, field.ordinal), sweep, offset + 9.dp)
         }
         ColumnDivider()

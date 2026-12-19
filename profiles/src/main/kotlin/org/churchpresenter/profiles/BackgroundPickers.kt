@@ -59,6 +59,7 @@ import java.io.IOException
 import javax.imageio.ImageIO
 import kotlin.math.roundToInt
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
 
 // ── The quick tray's shelf ───────────────────────────────────────────────────────────────────
 
@@ -200,7 +201,7 @@ private fun AtemUploadIconButton(
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(bottom = 4.dp, end = 4.dp)
+                    .padding(bottom = spacing04, end = spacing04)
                     .size(12.dp)
                     .background(AppTheme.colors.primary, CircleShape),
                 contentAlignment = Alignment.Center,
@@ -240,7 +241,7 @@ internal fun ImagePickerRow(
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing04)
     ) {
         FileImagePicker(
             imagePath = imagePath,
@@ -303,7 +304,7 @@ internal fun VideoPickerRow(
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing04)
     ) {
         FileVideoPicker(
             videoPath = videoPath,

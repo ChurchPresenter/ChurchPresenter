@@ -43,6 +43,8 @@ import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing10
 
 /**
  * A compact raised key at the design's own height -- the theme's buttons keep a 40dp minimum, which
@@ -64,14 +66,14 @@ internal fun SmallKey(
     val pressed by interaction.collectIsPressedAsState()
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+        horizontalArrangement = Arrangement.spacedBy(spacing04, Alignment.CenterHorizontally),
         modifier = modifier
             .height(height)
             .raised(AppTheme.shapes.tile, key, palette, pressed = pressed, hovered = hovered, lift = 1.dp)
             .hoverable(interaction)
             .buttonClick(interactionSource = interaction, wash = false, role = Role.Button, onClick = onClick)
             .then(if (description != null) Modifier.semantics { contentDescription = description } else Modifier)
-            .padding(horizontal = 10.dp),
+            .padding(horizontal = spacing10),
     ) {
         CompositionLocalProvider(LocalContentColor provides key.ink) { content() }
     }

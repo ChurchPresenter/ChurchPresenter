@@ -2,6 +2,11 @@ package org.churchpresenter.bibleeditor.ui
 
 import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
@@ -86,7 +91,7 @@ private const val MAX_CHAPTER_DIGITS = 3
 private const val GRID_COLUMNS = 7
 private val CellShape = DefaultAppShapes.m
 private val CellHeight = 34.dp
-private val CellGap = 4.dp
+private val CellGap = spacing04
 private val GridMaxHeight = 236.dp
 
 /** The chapter control: back, the chapter button that opens the picker, and forward. */
@@ -96,9 +101,9 @@ internal fun ChapterStepper(state: BibleEditorState) {
     var open by remember { mutableStateOf(false) }
     Box {
         Row(
-            Modifier.height(34.dp).clip(ButtonShape).background(colors.well).padding(2.dp),
+            Modifier.height(34.dp).clip(ButtonShape).background(colors.well).padding(spacing02),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(2.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing02),
         ) {
             EditorIconButton(
                 painterResource(IconRes.drawable.ic_arrow_left),
@@ -126,9 +131,9 @@ private fun ChapterButton(state: BibleEditorState, open: Boolean, onClick: () ->
         Modifier.keyboardFocusRing(shape).height(28.dp).clip(shape)
             .background(if (open) colors.hover else Color.Transparent)
             .buttonClick(role = Role.Button, onClick = onClick)
-            .padding(start = 10.dp, end = 8.dp),
+            .padding(start = spacing10, end = spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(7.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Text(stringResource(Res.string.bible_editor_chapter), fontSize = AppTheme.typography.label.fontSize,
             fontWeight = FontWeight.SemiBold,
@@ -149,9 +154,9 @@ private fun ChapterPicker(state: BibleEditorState, onDone: () -> Unit) {
     val colors = editorColors()
     Column(Modifier.width(330.dp)) {
         Row(
-            Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 8.dp),
+            Modifier.fillMaxWidth().padding(start = spacing12, end = spacing12, top = spacing04, bottom = spacing08),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
         ) {
             Text(state.bookName, fontSize = AppTheme.typography.label.fontSize, fontWeight = FontWeight.Bold,
                 color = colors.ink, maxLines = 1)
@@ -175,14 +180,16 @@ private fun ChapterPicker(state: BibleEditorState, onDone: () -> Unit) {
 private fun Legend() {
     val colors = editorColors()
     Row(
-        Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        Modifier.padding(start = spacing12, end = spacing12, bottom = spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         listOf(
             colors.warn to stringResource(Res.string.bible_editor_book_flag),
             colors.good to stringResource(Res.string.bible_editor_state_restored),
         ).forEach { (dot, label) ->
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04),
+            ) {
                 Dot(dot)
                 Text(label, fontSize = AppTheme.typography.captionSmall.fontSize, color = colors.dim)
             }
@@ -195,9 +202,9 @@ private fun ChapterGrid(state: BibleEditorState, onDone: () -> Unit) {
     val scroll = rememberScrollState()
     val rows = (1..state.chapterCount).chunked(GRID_COLUMNS)
     val height = minOf((CellHeight + CellGap) * rows.size, GridMaxHeight)
-    Box(Modifier.fillMaxWidth().height(height).padding(start = 12.dp, end = 4.dp)) {
+    Box(Modifier.fillMaxWidth().height(height).padding(start = spacing12, end = spacing04)) {
         Column(
-            Modifier.fillMaxWidth().verticalScroll(scroll).padding(end = 8.dp),
+            Modifier.fillMaxWidth().verticalScroll(scroll).padding(end = spacing08),
             verticalArrangement = Arrangement.spacedBy(CellGap),
         ) {
             rows.forEach { row ->
@@ -255,7 +262,7 @@ private fun ChapterCell(state: BibleEditorState, chapter: Int, onPick: () -> Uni
                 chapter.toString(), color = ink, fontSize = AppTheme.typography.label.fontSize,
                 fontWeight = if (current || status != ChapterStatus.COMPLETE) FontWeight.Bold else FontWeight.Medium,
             )
-            Box(Modifier.align(Alignment.TopEnd).padding(4.dp)) { Dot(dot) }
+            Box(Modifier.align(Alignment.TopEnd).padding(spacing04)) { Dot(dot) }
         }
     }
 }
@@ -273,9 +280,9 @@ private fun NextMissingRow(state: BibleEditorState, onDone: () -> Unit) {
     val colors = editorColors()
     val next = state.nextMissing()
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 9.dp),
+        Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Text(
             if (next == null) {

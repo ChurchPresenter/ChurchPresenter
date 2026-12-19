@@ -13,7 +13,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible
 import org.churchpresenter.strings.generated.resources.content_announcements
@@ -59,6 +58,7 @@ import org.churchpresenter.settings.toStyleZone
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.runtime.getValue
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
 
 private const val BEZEL_ALPHA = 0.38f
 private const val CELL_ALPHA = 0.40f
@@ -103,13 +103,13 @@ internal fun LayoutMiniature(
     zoneColor: Color = AppTheme.colors.shine.copy(alpha = CELL_ALPHA),
 ) {
     Column(
-        modifier = modifier.padding(3.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+        modifier = modifier.padding(spacing02),
+        verticalArrangement = Arrangement.spacedBy(spacing02),
     ) {
         variant.rows.forEach { row ->
             Row(
                 modifier = Modifier.fillMaxWidth().weight(row.weight),
-                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing02),
             ) {
                 row.cells.forEach { cell ->
                     Box(

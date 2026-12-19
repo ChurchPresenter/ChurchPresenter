@@ -76,6 +76,11 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing48
 
 internal const val TOAST_AUTO_DISMISS_MS = 10_000L
 
@@ -150,7 +155,7 @@ private fun RemoteActivityToast(
 
     Panel(
         modifier = Modifier
-            .padding(bottom = 48.dp, start = 16.dp, end = 16.dp)
+            .padding(bottom = spacing48, start = spacing16, end = spacing16)
             .widthIn(max = 680.dp)
             .fillMaxWidth(),
         shape = AppTheme.shapes.panel,
@@ -159,7 +164,7 @@ private fun RemoteActivityToast(
     ) {
         // Single compact row: icon | labels | spacer | buttons
         Row(
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+            modifier = Modifier.padding(horizontal = spacing12, vertical = spacing08),
             verticalAlignment = Alignment.CenterVertically
         ) {
             // Icon
@@ -299,7 +304,7 @@ private fun ToastButtons(
     onBlockForSession: () -> Unit,
 ) {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
         verticalAlignment = Alignment.CenterVertically
     ) {
         StandardButton(

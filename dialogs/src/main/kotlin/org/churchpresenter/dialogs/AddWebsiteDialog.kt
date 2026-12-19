@@ -36,6 +36,8 @@ import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing24
 
 @Composable
 fun AddWebsiteDialog(
@@ -76,7 +78,7 @@ internal fun AddWebsiteDialogContent(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(24.dp)
+                    .padding(spacing24)
             ) {
                 Text(
                     text = stringResource(Res.string.website_dialog_title),
@@ -90,7 +92,7 @@ internal fun AddWebsiteDialogContent(
 
                 Column(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                    verticalArrangement = Arrangement.spacedBy(spacing16)
                 ) {
                     // Title field (first)
                     WebsiteField(

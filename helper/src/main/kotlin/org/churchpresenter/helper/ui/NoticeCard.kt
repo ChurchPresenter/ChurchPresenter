@@ -19,6 +19,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.font.FontWeight
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
 import org.churchpresenter.theme.DefaultAppShapes
 
 /**
@@ -38,8 +41,8 @@ internal fun NoticeCard(
             .fillMaxWidth()
             .background(colors.tertiaryContainer.copy(alpha = NOTICE_ALPHA), NoticeShape)
             .border(1.dp, colors.tertiary.copy(alpha = NOTICE_EDGE_ALPHA), NoticeShape)
-            .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(spacing12),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         NoticeCaption(caption)
         content()
@@ -50,7 +53,9 @@ internal fun NoticeCard(
 @Composable
 internal fun NoticeCaption(text: String, modifier: Modifier = Modifier) {
     val accent = AppTheme.colors.primary
-    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(
+        spacing04,
+    )) {
         Icon(Icons.Outlined.Lightbulb, contentDescription = null, tint = accent, modifier = Modifier.size(15.dp))
         Text(
             text,

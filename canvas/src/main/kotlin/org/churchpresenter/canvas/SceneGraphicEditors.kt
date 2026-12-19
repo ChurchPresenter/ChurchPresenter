@@ -83,6 +83,8 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing12
 
 private const val MAX_STROKE_WIDTH = 20f
 private const val MAX_ANGLE_DEGREES = 360f
@@ -156,7 +158,7 @@ internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSo
     }
 
     if (!isStrokeOnly) {
-        HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+        HorizontalDivider(modifier = Modifier.padding(vertical = spacing04))
 
         LabeledCheckbox(
             checked = source.isGradient,
@@ -204,7 +206,7 @@ internal fun ClockProperties(source: SceneSource.ClockSource, onUpdate: (SceneSo
     val format24hLabel = stringResource(Res.string.canvas_clock_format_24h)
     val format12hLabel = stringResource(Res.string.canvas_clock_format_12h)
     // Half each: sized to their labels, a long mode name left the format a sliver at the end.
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing04)) {
         ClockModeDropdown(source, onUpdate, Modifier.weight(1f))
         Dropdown(
             entries = listOf(format24hLabel, format12hLabel).map { MenuEntry.Item(key = it, label = it) },
@@ -217,8 +219,8 @@ internal fun ClockProperties(source: SceneSource.ClockSource, onUpdate: (SceneSo
     // Flowing, so a pair too long for the column puts the second box on a line of its own rather
     // than squeezing its label to a letter per line.
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         LabeledCheckbox(
@@ -384,7 +386,7 @@ private data class TimeField(val label: String, val value: Int, val max: Int, va
 private fun TimeFieldRow(fields: List<TimeField>) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
         verticalAlignment = Alignment.CenterVertically
     ) {
         fields.forEachIndexed { index, field ->
@@ -430,7 +432,7 @@ private fun ClockTimerTransport(
     Spacer(Modifier.height(4.dp))
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing04)
     ) {
         StandardButton(
             text = if (isRunning) stringResource(Res.string.pause) else stringResource(Res.string.timer_start),

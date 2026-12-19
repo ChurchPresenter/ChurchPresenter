@@ -36,6 +36,9 @@ import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 /**
  * A folder's detected files, kept to one line: [lead], as many [chips] as fit, then a "N more"
@@ -54,7 +57,7 @@ internal fun CollapsibleChipRow(
     if (expanded) {
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(CHIP_GAP),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(spacing04),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             lead()
@@ -146,7 +149,7 @@ internal fun MoreLessToggle(text: String, expanded: Boolean, onClick: () -> Unit
 private fun ToggleFace(text: String, expanded: Boolean, modifier: Modifier) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier.padding(horizontal = 6.dp, vertical = 3.dp),
+        modifier = modifier.padding(horizontal = spacing04, vertical = spacing02),
     ) {
         Text(
             text = text,
@@ -158,7 +161,7 @@ private fun ToggleFace(text: String, expanded: Boolean, modifier: Modifier) {
             painter = painterResource(if (expanded) IconRes.drawable.ic_arrow_up else IconRes.drawable.ic_arrow_down),
             contentDescription = null,
             tint = AppTheme.colors.primary,
-            modifier = Modifier.padding(start = 3.dp).size(12.dp),
+            modifier = Modifier.padding(start = spacing02).size(12.dp),
         )
     }
 }
@@ -176,11 +179,11 @@ internal fun DetectedChip(text: String, modifier: Modifier = Modifier) {
         modifier = modifier
             .clip(AppTheme.shapes.chip)
             .background(AppTheme.colors.surfaceContainerHighest)
-            .padding(horizontal = 8.dp, vertical = 3.dp),
+            .padding(horizontal = spacing08, vertical = spacing02),
     )
 }
 
 /** Test handle for a folded list's more/less toggle. */
 internal const val CHIPS_TOGGLE_TAG = "storage_chips_toggle"
 
-private val CHIP_GAP = 8.dp
+private val CHIP_GAP = spacing08

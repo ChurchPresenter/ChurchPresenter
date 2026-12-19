@@ -52,6 +52,9 @@ import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.icons.generated.resources.ic_download
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing12
 
 @Composable
 internal fun LicenceConfirmation(
@@ -143,7 +146,7 @@ private fun LicenceModuleCard(module: BibleModule) {
         modifier = Modifier
             .fillMaxWidth()
             .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.m)
-            .padding(12.dp)
+            .padding(spacing12)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -166,7 +169,7 @@ private fun LicenceModuleCard(module: BibleModule) {
                         fontSize = AppTheme.typography.micro.fontSize,
                         fontWeight = FontWeight.Bold
                     ),
-                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                    modifier = Modifier.padding(horizontal = spacing04, vertical = spacing02)
                 )
             }
         }
@@ -198,7 +201,7 @@ private fun LicenceTerms(module: BibleModule) {
             .fillMaxWidth()
             .height(IntrinsicSize.Min)
             .background(AppTheme.colors.surfaceVariant, AppTheme.shapes.m)
-            .padding(12.dp)
+            .padding(spacing12)
     ) {
         Box(
             modifier = Modifier
@@ -223,7 +226,7 @@ private fun LicenceTerms(module: BibleModule) {
 
 @Composable
 internal fun MetadataRow(label: String, value: String) {
-    Row(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
+    Row(modifier = Modifier.fillMaxWidth().padding(vertical = spacing02)) {
         Text(
             text = label,
             style = AppTheme.typography.captionSmall,

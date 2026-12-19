@@ -37,6 +37,11 @@ import org.churchpresenter.settings.SPLIT_ACROSS
 import org.churchpresenter.theme.components.toggleRow
 import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 import org.churchpresenter.theme.DefaultAppShapes
 
 internal val ROW_HEIGHT = 32.dp
@@ -60,7 +65,7 @@ internal fun SectionLabel(text: String, modifier: Modifier = Modifier) {
         letterSpacing = 0.11.em,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
-        modifier = modifier.padding(start = 8.dp, end = 8.dp, top = 6.dp, bottom = 4.dp),
+        modifier = modifier.padding(start = spacing08, end = spacing08, top = spacing04, bottom = spacing04),
     )
 }
 
@@ -91,7 +96,7 @@ internal fun TemplateButton(
             .hoverable(interaction)
             .clickable(interactionSource = interaction, indication = null, onClick = onClick)
             .semantics { contentDescription = template.label }
-            .padding(5.dp),
+            .padding(spacing04),
     ) {
         LayoutPicture(
             area = remember(template) { template.build(PICTURE_OUTPUTS) },
@@ -105,7 +110,7 @@ internal fun TemplateButton(
 @Composable
 internal fun LayoutPicture(area: PreviewArea, cell: Color, modifier: Modifier = Modifier) {
     if (area.isLeaf) {
-        Box(modifier.padding(0.5.dp).clip(AppTheme.shapes.xs).background(cell))
+        Box(modifier.padding(spacing01).clip(AppTheme.shapes.xs).background(cell))
         return
     }
     fun share(index: Int) = area.ratios.getOrElse(index) { 1f / area.children.size }.coerceAtLeast(MIN_SHARE)
@@ -130,7 +135,7 @@ internal fun MenuRow(onClick: () -> Unit, modifier: Modifier = Modifier, content
     val over by interaction.collectIsHoveredAsState()
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
         modifier = modifier
             .fillMaxWidth()
             .height(ROW_HEIGHT)
@@ -139,7 +144,7 @@ internal fun MenuRow(onClick: () -> Unit, modifier: Modifier = Modifier, content
             .background(if (over) AppTheme.colors.onSurface.copy(alpha = HOVER_WASH) else Color.Transparent)
             .hoverable(interaction)
             .menuItemClick(interactionSource = interaction, wash = false, onClick = onClick)
-            .padding(start = 8.dp, end = 2.dp),
+            .padding(start = spacing08, end = spacing02),
         content = content,
     )
 }
@@ -156,10 +161,10 @@ internal fun SwitchRow(label: String, checked: Boolean, tag: String, onChange: (
             .clip(ROW_SHAPE)
             .background(if (over) AppTheme.colors.onSurface.copy(alpha = HOVER_WASH) else Color.Transparent)
             .toggleRow(checked, onChange, interaction)
-            .padding(horizontal = 8.dp)
+            .padding(horizontal = spacing08)
             .testTag(tag),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         Text(
             label,

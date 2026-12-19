@@ -1,6 +1,7 @@
 package org.churchpresenter.app.churchpresenter
 
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.theme.spacing04
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import androidx.compose.ui.Modifier
 import org.churchpresenter.settings.AppSettings
@@ -10,7 +11,6 @@ import org.churchpresenter.macros.MacroDeckActions
 import org.churchpresenter.macros.MacroDeckRuns
 import org.churchpresenter.macros.MacroStrip
 import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.surface.AlertDialog
 import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
@@ -186,6 +186,6 @@ internal fun MacroStripPane(appSettings: AppSettings, showControl: SidebarShowCo
             onContinue = hooks.onContinue,
         ),
         // 4dp over the tab's own 4dp below its panels: the 8dp its panels keep between them.
-        modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 4.dp),
+        modifier = Modifier.padding(start = spacing04, end = spacing04, top = spacing04),
     )
 }

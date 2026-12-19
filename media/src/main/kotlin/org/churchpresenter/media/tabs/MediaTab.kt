@@ -86,6 +86,10 @@ import org.churchpresenter.media.MediaOutput
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /** Upper bound of the loop-count field; 0 means repeat forever. */
 internal const val MEDIA_MAX_LOOP_COUNT = 99
@@ -240,7 +244,9 @@ fun MediaTab(
 @Composable
 private fun MediaVlcUnavailable(modifier: Modifier, vlcArchMismatch: Boolean, vlcLoadFailed: Boolean) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(spacing08),
+        ) {
             Icon(
                 imageVector = if (vlcArchMismatch || vlcLoadFailed) Icons.Default.Warning else Icons.Default.Videocam,
                 contentDescription = null,
@@ -273,7 +279,7 @@ private fun MediaTabScope.MediaPreviewCard(
 ) {
     Column(
         modifier = modifier.fillMaxWidth()
-            .padding(start = 4.dp, end = 4.dp, bottom = 4.dp)
+            .padding(start = spacing04, end = spacing04, bottom = spacing04)
             .bibleListCard()
     ) {
         // ── Seek bar ──────────────────────────────────────────────────
@@ -284,7 +290,7 @@ private fun MediaTabScope.MediaPreviewCard(
                 duration = viewModel.duration / MILLIS_PER_SECOND,
                 onSeek = { viewModel.position.seekTo((it * MILLIS_PER_SECOND).toLong()) },
                 contentDescription = stringResource(Res.string.action_media_seek),
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing04),
             )
         } else if (viewModel.isLoaded && viewModel.isPlaying) {
             LinearProgress(progress = null, modifier = Modifier.fillMaxWidth(), thin = true)
@@ -325,10 +331,10 @@ private fun MediaTabScope.MediaOutputPreview(
     previewOutputPicker: @Composable (Modifier) -> PreviewOutput,
     modifier: Modifier,
 ) {
-    val previewOutput = previewOutputPicker(Modifier.padding(start = 16.dp, top = 12.dp, end = 16.dp))
+    val previewOutput = previewOutputPicker(Modifier.padding(start = spacing16, top = spacing12, end = spacing16))
     Box(
         modifier = modifier.fillMaxWidth()
-            .padding(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 16.dp),
+            .padding(start = spacing16, top = spacing08, end = spacing16, bottom = spacing16),
         contentAlignment = Alignment.TopCenter,
     ) {
         Box(
@@ -341,7 +347,7 @@ private fun MediaTabScope.MediaOutputPreview(
             when {
                 isPresenting -> Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(spacing08),
                 ) {
                     Icon(
                         Icons.Default.Movie,
@@ -368,7 +374,7 @@ private fun MediaTabScope.MediaOutputPreview(
                 )
                 else -> Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(spacing08),
                 ) {
                     Icon(
                         Icons.Default.Videocam,

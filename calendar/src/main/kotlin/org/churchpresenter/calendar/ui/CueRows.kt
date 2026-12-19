@@ -47,6 +47,10 @@ import org.jetbrains.compose.resources.painterResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 /*
  * A cue row of the run of show -- what a cue looks like inside the list.
@@ -85,7 +89,7 @@ internal fun CueStatusChip(status: CueStatus, cue: ScheduleItem.CueItem, startTi
         modifier = Modifier
             .clip(CalendarMetrics.smallRadius)
             .background(color.copy(alpha = CHIP_TINT))
-            .padding(horizontal = 6.dp, vertical = 2.dp),
+            .padding(horizontal = spacing04, vertical = spacing02),
     )
 }
 
@@ -132,7 +136,7 @@ private fun CueBadge(action: String, ink: Float) {
         modifier = Modifier
             .clip(AppTheme.shapes.tag)
             .background(scheme.tertiary.copy(alpha = CHIP_TINT))
-            .padding(horizontal = 5.dp, vertical = 1.5.dp),
+            .padding(horizontal = spacing04, vertical = spacing01),
     )
 }
 
@@ -159,7 +163,7 @@ internal fun CueRow(
     val ink = if (on) 1f else DIM_ALPHA
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         modifier = modifier
             .fillMaxWidth()
             .clip(CalendarMetrics.rowRadius)
@@ -175,7 +179,7 @@ internal fun CueRow(
                 },
                 shape = CalendarMetrics.rowRadius,
             )
-            .padding(end = 9.dp, top = 6.dp, bottom = 6.dp),
+            .padding(end = spacing08, top = spacing04, bottom = spacing04),
     ) {
         Box(
             Modifier
@@ -207,7 +211,9 @@ internal fun CueRow(
             )
         }
         Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04),
+            ) {
                 if (problem != null) {
                     // A cue's song or verse is chosen on the row it was copied from, so only a
                     // moved file is fixable from here; the mark still says what is wrong.

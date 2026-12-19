@@ -42,6 +42,10 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing00
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /** The Help button beside Add, and the dialog it opens: how playlists, folders and sharing work. */
 @Composable
@@ -69,7 +73,7 @@ internal fun SignageHelpDialog(onDismiss: () -> Unit) {
         },
         text = {
             Column(
-                verticalArrangement = Arrangement.spacedBy(0.dp),
+                verticalArrangement = Arrangement.spacedBy(spacing00),
                 modifier = Modifier.width(HELP_WIDTH).heightIn(max = HELP_HEIGHT).verticalScroll(rememberScrollState()),
             ) {
                 SECTIONS.forEachIndexed { index, (kind, text) ->
@@ -89,9 +93,9 @@ internal fun SignageHelpDialog(onDismiss: () -> Unit) {
 
 @Composable
 private fun HelpSection(kind: TileKind, title: StringResource, body: StringResource) {
-    Row(modifier = Modifier.padding(vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+    Row(modifier = Modifier.padding(vertical = spacing10), horizontalArrangement = Arrangement.spacedBy(spacing12)) {
         KindTile(kind, size = 30.dp)
-        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(spacing02)) {
             Text(stringResource(title), style = AppTheme.typography.body, fontWeight = FontWeight.SemiBold)
             Text(
                 stringResource(body),

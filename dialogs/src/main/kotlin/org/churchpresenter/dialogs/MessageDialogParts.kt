@@ -28,7 +28,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.message_duration
 import org.churchpresenter.strings.generated.resources.message_duration_custom
@@ -39,16 +38,22 @@ import org.churchpresenter.strings.generated.resources.message_preview_empty
 import org.churchpresenter.strings.generated.resources.message_seconds_short
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /** The blanks a message is most often written with, one click each to add to the text. */
 @Composable
 internal fun InsertBlank(onInsert: (String) -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing04)) {
         Text(
             stringResource(Res.string.message_insert_blank),
             fontSize = AppTheme.typography.captionSmall.fontSize,
             color = AppTheme.colors.onSurfaceVariant,
-            modifier = Modifier.padding(end = 2.dp),
+            modifier = Modifier.padding(end = spacing02),
         )
         COMMON_BLANKS.forEach { blank ->
             Text(
@@ -61,7 +66,7 @@ internal fun InsertBlank(onInsert: (String) -> Unit) {
                     .clip(AppTheme.shapes.s)
                     .background(AppTheme.colors.primary.copy(alpha = BLANK_FILL_ALPHA))
                     .chipClick(role = Role.Button) { onInsert(blank) }
-                    .padding(horizontal = 8.dp, vertical = 3.dp)
+                    .padding(horizontal = spacing08, vertical = spacing02)
                     .testTag(messageBlankTag(blank)),
             )
         }
@@ -79,7 +84,7 @@ internal fun StaysUpFor(duration: String, onChange: (String) -> Unit) {
     var customPicked by remember { mutableStateOf(false) }
     val seconds = duration.toIntOrNull()
     val custom = customPicked || (seconds != null && seconds !in DURATION_PRESETS)
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         val presets = DURATION_PRESETS.toList()
         val labels = presets.map { preset ->
             if (preset == SECONDS_PER_MINUTE) {
@@ -132,7 +137,7 @@ internal fun MessagePreview(shown: String, seconds: Int?) {
             fontSize = AppTheme.typography.overline.fontSize,
             fontWeight = FontWeight.Bold,
             color = AppTheme.colors.shine.copy(alpha = PREVIEW_NOTE_ALPHA),
-            modifier = Modifier.align(Alignment.TopEnd).padding(top = 8.dp, end = 10.dp),
+            modifier = Modifier.align(Alignment.TopEnd).padding(top = spacing08, end = spacing10),
         )
         Text(
             shown.ifEmpty { stringResource(Res.string.message_preview_empty) },
@@ -142,10 +147,10 @@ internal fun MessagePreview(shown: String, seconds: Int?) {
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+                .padding(start = spacing16, end = spacing16, bottom = spacing12)
                 .clip(AppTheme.shapes.m)
                 .background(PREVIEW_BAND)
-                .padding(horizontal = 14.dp, vertical = 7.dp),
+                .padding(horizontal = spacing12, vertical = spacing08),
         )
     }
 }

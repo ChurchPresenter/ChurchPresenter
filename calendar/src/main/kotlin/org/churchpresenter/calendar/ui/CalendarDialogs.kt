@@ -44,6 +44,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /**
  * The window's dialogs, lifted out of [CalendarApp].
@@ -339,7 +341,7 @@ private fun LoadServiceConfirm(
             Text(
                 text = stringResource(Res.string.calendar_load_body, currentCount),
                 style = AppTheme.typography.body,
-                modifier = Modifier.padding(horizontal = 15.dp, vertical = 14.dp),
+                modifier = Modifier.padding(horizontal = spacing16, vertical = spacing12),
             )
         }
     }

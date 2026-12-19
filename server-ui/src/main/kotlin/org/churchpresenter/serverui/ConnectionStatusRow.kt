@@ -20,6 +20,7 @@ import org.churchpresenter.strings.generated.resources.instance_link_status_erro
 import org.churchpresenter.server.InstanceLinkStatus
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 
 /**
  * Colored dot + label showing an [InstanceLinkStatus]. Used both inside [org.churchpresenter.app.churchpresenter.dialogs.InstanceLinkDialog]
@@ -52,7 +53,7 @@ fun ConnectionStatusRow(
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         Spacer(
             modifier = Modifier

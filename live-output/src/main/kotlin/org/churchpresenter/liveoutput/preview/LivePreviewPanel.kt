@@ -65,6 +65,7 @@ import org.churchpresenter.media.viewmodel.formatMediaTime
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 
 /**
  * A scaled-down preview of whatever is currently live on the presenter windows.
@@ -111,7 +112,7 @@ fun LivePreviewPanel(
     Column(
         modifier = modifier.fillMaxWidth()
             .then(if (fills) Modifier else Modifier.verticalScroll(rememberScrollState())),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         val entries = previewEntries(
             proj, displayCount, realWindowCount, devWindowedFallback,

@@ -8,11 +8,12 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.foundation.layout.Arrangement
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing10
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.background_above_band_caption
 import org.churchpresenter.strings.generated.resources.background_above_band_fill
@@ -51,7 +52,7 @@ internal fun AboveBandSection(
     onConfigChange: (BackgroundConfig) -> Unit,
     onSettingsChange: ((AppSettings) -> AppSettings) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(11.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing10)) {
         BackgroundTypeRow(
             caption = stringResource(Res.string.background_above_band_caption),
             options = scope.aboveBandTypeOptions(),
@@ -70,7 +71,7 @@ internal fun AboveBandSection(
             )
         }
         aboveBandMediaCaption(config.aboveBandType)?.let { caption ->
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
                 PanelCaption(stringResource(caption))
                 AboveBandMediaPicker(settings, config, onConfigChange, onSettingsChange, Modifier.fillMaxWidth())
             }

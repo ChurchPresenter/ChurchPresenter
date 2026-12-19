@@ -53,6 +53,10 @@ import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing24
 
 /** What the MIDI & OSC dialog shows: how the ports stand, the devices there are, and the schedule's rows. */
 class ControlPanelData(
@@ -121,16 +125,16 @@ internal fun ControlDialogContent(
     var tab by remember { mutableStateOf(ControlTab.PORTS) }
     var draft by remember(settings) { mutableStateOf(settings) }
     Panel(modifier = Modifier.fillMaxWidth(), color = AppTheme.colors.surface) {
-        Column(modifier = Modifier.padding(24.dp)) {
+        Column(modifier = Modifier.padding(spacing24)) {
             Text(stringResource(Res.string.control_title), style = AppTheme.typography.headline)
-            Spacer(Modifier.padding(top = 4.dp))
+            Spacer(Modifier.padding(top = spacing04))
             Text(
                 stringResource(Res.string.control_hint),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
             )
-            Spacer(Modifier.padding(top = 12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Spacer(Modifier.padding(top = spacing12))
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 ControlTab.entries.forEach { entry ->
                     FilterChip(
                         label = stringResource(entry.label),
@@ -143,11 +147,11 @@ internal fun ControlDialogContent(
                     )
                 }
             }
-            Spacer(Modifier.padding(top = 8.dp))
+            Spacer(Modifier.padding(top = spacing08))
             HorizontalDivider()
             Column(
-                modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = spacing12),
+                verticalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 when (tab) {
                     ControlTab.PORTS -> ControlPortsTab(draft, data) { draft = it }
@@ -160,8 +164,8 @@ internal fun ControlDialogContent(
                 }
             }
             HorizontalDivider()
-            Spacer(Modifier.padding(top = 12.dp))
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Spacer(Modifier.padding(top = spacing12))
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 Spacer(Modifier.weight(1f))
                 StandardButton(
                     text = stringResource(Res.string.close),
@@ -187,7 +191,7 @@ internal fun ControlDialogContent(
 @Composable
 private fun ControlPortsTab(draft: ControlSettings, data: ControlPanelData, onChange: (ControlSettings) -> Unit) {
     val none = stringResource(Res.string.control_device_none)
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing12)) {
         PortRow(data.status.midiInput) {
             ControlDropdown(
                 label = stringResource(Res.string.control_midi_input),
@@ -226,7 +230,7 @@ private fun ControlPortsTab(draft: ControlSettings, data: ControlPanelData, onCh
 /** One port's fields, then how it stands. */
 @Composable
 private fun PortRow(state: PortState, fields: @Composable () -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing12), verticalAlignment = Alignment.CenterVertically) {
         fields()
         Text(
             stringResource(

@@ -29,6 +29,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.lottiegen.ui.components.LottieNumberField
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing12
 
 /** Small shared widgets for the Style Editor's inspector panels. */
 
@@ -92,10 +94,10 @@ fun ScrollableDialogColumn(
     Box(modifier = Modifier.heightIn(max = maxHeight)) {
         val scrollState = rememberScrollState()
         Column(
-            verticalArrangement = Arrangement.spacedBy(2.dp),
+            verticalArrangement = Arrangement.spacedBy(spacing02),
             modifier = Modifier
                 .verticalScroll(scrollState)
-                .padding(end = 14.dp)
+                .padding(end = spacing12)
         ) {
             content()
         }
@@ -117,7 +119,7 @@ fun CheckboxRow(
         modifier = modifier
             .fillMaxWidth()
             .toggleRowClick { onCheckedChange(!checked) }
-            .padding(vertical = 2.dp),
+            .padding(vertical = spacing02),
         verticalAlignment = Alignment.CenterVertically
     ) {
         CheckboxControl(checked = checked, onCheckedChange = onCheckedChange)

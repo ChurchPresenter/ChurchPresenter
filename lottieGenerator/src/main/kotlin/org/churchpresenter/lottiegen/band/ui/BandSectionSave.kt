@@ -18,6 +18,8 @@ import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.Tokens
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 /** The Save pane: the file name, what is about to be written, and the button that writes it. */
 @Composable
@@ -28,7 +30,7 @@ internal fun SaveSection(viewModel: BibleLottieGenViewModel) {
         onValueChange = viewModel::updateFileName,
         label = Strings.bandFileName,
     )
-    Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
         SummaryRow(
             Strings.bandSummaryTemplate,
             Strings.bandEnumLabel("style", cfg.bandStyle.name) + " · " + Strings.bandTemplateColors(cfg.roles().size),
@@ -59,7 +61,7 @@ internal fun SaveSection(viewModel: BibleLottieGenViewModel) {
 
 @Composable
 private fun SummaryRow(label: String, value: String) {
-    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         Text(label, fontSize = AppTheme.typography.overline.fontSize, color = Tokens.HintText, maxLines = 1,
             modifier = Modifier.width(74.dp))
         Text(value, fontSize = AppTheme.typography.captionSmall.fontSize, color = Tokens.OutlineText, maxLines = 1,

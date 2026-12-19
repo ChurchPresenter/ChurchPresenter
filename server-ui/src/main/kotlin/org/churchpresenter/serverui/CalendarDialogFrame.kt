@@ -49,10 +49,17 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
 
 @Composable
 internal fun StepDots(step: Int) {
-    Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
         listOf(1, 2).forEach { dot ->
             Box(
                 Modifier.size(width = 18.dp, height = 5.dp).background(
@@ -80,9 +87,9 @@ internal fun DialogHeader(
     trailing: @Composable () -> Unit = {},
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 20.dp),
+        modifier = Modifier.fillMaxWidth().padding(start = spacing20, end = spacing20, top = spacing20),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         IconChip(icon, tint, size = 36.dp, iconSize = 18.dp)
         Column(modifier = Modifier.weight(1f)) {
@@ -96,8 +103,8 @@ internal fun DialogHeader(
 @Composable
 internal fun DialogBody(content: @Composable ColumnScope.() -> Unit) {
     Column(
-        modifier = Modifier.fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        modifier = Modifier.fillMaxWidth().padding(start = spacing20, end = spacing20, top = spacing16),
+        verticalArrangement = Arrangement.spacedBy(spacing10),
         content = content,
     )
 }
@@ -108,8 +115,10 @@ internal fun DialogFooter(content: @Composable RowScope.() -> Unit) {
     Spacer(Modifier.height(18.dp))
     HorizontalDivider(color = AppTheme.colors.outlineVariant)
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 12.dp, bottom = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+        modifier = Modifier.fillMaxWidth().padding(
+            start = spacing20, end = spacing20, top = spacing12, bottom = spacing16,
+        ),
+        horizontalArrangement = Arrangement.spacedBy(spacing08, Alignment.End),
         verticalAlignment = Alignment.CenterVertically,
         content = content,
     )
@@ -180,9 +189,9 @@ internal fun ExpiryChip() {
     Row(
         modifier = Modifier
             .background(warning.copy(alpha = CHIP_WASH_ALPHA), CircleShape)
-            .padding(horizontal = 8.dp, vertical = 3.dp),
+            .padding(horizontal = spacing08, vertical = spacing02),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(5.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         Icon(Icons.Outlined.Schedule, contentDescription = null, tint = warning, modifier = Modifier.size(11.dp))
         Text(

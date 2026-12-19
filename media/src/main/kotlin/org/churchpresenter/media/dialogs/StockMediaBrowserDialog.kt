@@ -101,6 +101,10 @@ import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing20
 
 private const val HALF_WIDTH = 0.5f
 private const val THUMB_ASPECT_W = 4f
@@ -209,7 +213,7 @@ internal fun StockMediaBrowserDialogContent(
             if (pixabayDraft.trim() != pixabayApiKey) onPixabayApiKeyChange(pixabayDraft.trim())
         }
         Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.surface) {
-            Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
+            Column(modifier = Modifier.fillMaxSize().padding(spacing20)) {
                 Text(
                     text = stringResource(titleRes),
                     style = AppTheme.typography.headline,
@@ -267,7 +271,7 @@ internal fun StockMediaBrowserDialogContent(
                 Spacer(Modifier.height(12.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                    horizontalArrangement = Arrangement.spacedBy(spacing08, Alignment.End),
                 ) {
                     StandardButton(
                         text = stringResource(Res.string.cancel),
@@ -377,8 +381,8 @@ private fun BoxScope.StockResultsGrid(
     val gridState = rememberLazyGridState()
     LazyVerticalGrid(
         columns = GridCells.Adaptive(160.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
         state = gridState,
         modifier = Modifier.fillMaxSize().padding(end = SCROLLBAR_ROOM),
     ) {
@@ -393,7 +397,7 @@ private fun BoxScope.StockResultsGrid(
         }
         if (viewModel.hasMore) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                Box(modifier = Modifier.fillMaxWidth().padding(12.dp), contentAlignment = Alignment.Center) {
+                Box(modifier = Modifier.fillMaxWidth().padding(spacing12), contentAlignment = Alignment.Center) {
                     if (viewModel.isLoading) {
                         ProgressSpinner(size = ProgressSpinnerSize.Inline)
                     } else {
@@ -482,7 +486,7 @@ private fun StockMediaThumbnail(
             icon = Icons.Default.Download,
             contentDescription = downloadTooltip,
             onClick = onDownload,
-            modifier = Modifier.align(Alignment.BottomEnd).padding(4.dp),
+            modifier = Modifier.align(Alignment.BottomEnd).padding(spacing04),
             enabled = !isDownloading,
             loading = isDownloading,
         )

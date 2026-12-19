@@ -43,6 +43,11 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 @Composable
 private fun tabLabelStyleName(style: TabLabelStyle): String = when (style) {
@@ -78,8 +83,8 @@ internal fun TabLabelsRow(
     onMarginChange: (TabLabelMargin) -> Unit,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 11.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = spacing10),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
@@ -92,13 +97,13 @@ internal fun TabLabelsRow(
                 text = stringResource(Res.string.tab_label_style_hint),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
-                modifier = Modifier.padding(top = 2.dp)
+                modifier = Modifier.padding(top = spacing02)
             )
         }
         // Max intrinsic width, so both buttons take the wider one's width and line up as a pair.
         Column(
             modifier = Modifier.width(IntrinsicSize.Max),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(spacing04),
         ) {
             CycleButton(
                 icon = tabLabelStyleIcon(style),
@@ -139,7 +144,7 @@ private fun CycleButton(
                     text = tooltip,
                     color = AppTheme.colors.inverseOnSurface,
                     style = AppTheme.typography.caption,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04)
                 )
             }
         },

@@ -57,6 +57,9 @@ import org.churchpresenter.lottiegen.ui.components.SliderWithLabel
 import javax.swing.SwingUtilities
 import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 @Composable
 internal fun CanvasSection(viewModel: LottieGenState) {
@@ -127,7 +130,7 @@ private fun StyleThumbnail(picture: ImageBitmap?, width: Dp, height: Dp) {
                 bitmap = picture,
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
-                modifier = Modifier.fillMaxSize().padding(2.dp).testTag(LOWER_THIRD_STYLE_THUMBNAIL_TAG),
+                modifier = Modifier.fillMaxSize().padding(spacing02).testTag(LOWER_THIRD_STYLE_THUMBNAIL_TAG),
             )
         }
     }
@@ -195,7 +198,7 @@ internal fun ShapeSection(viewModel: LottieGenState) {
             { viewModel.updateConfig { c -> c.copy(borderThickness = it) } },
             0f..5f, format = { "%.2f".format(it) }
         )
-        Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
             FieldRow {
                 Checkbox(
                     checked = cfg.bgEnabled,
@@ -358,7 +361,7 @@ internal fun ActionsSection(viewModel: LottieGenState, controlTag: ControlTag = 
     Spacer(Modifier.height(5.dp))
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         if (viewModel.hasOutputDir) {
             StandardButton(
@@ -392,7 +395,7 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
     // ═══ Library ═══
     SectionCard(
         Strings.sectionLibrary,
-        modifier = Modifier.padding(top = 3.dp),
+        modifier = Modifier.padding(top = spacing02),
         trailing = {
             // Borderless: a filled button would fill the header from edge to edge.
             StandardButton(
@@ -403,7 +406,7 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
         }
     ) {
         if (viewModel.presets.isNotEmpty()) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
                 StandardButton(
                     Strings.applyStyleToAll,
                     { viewModel.applyStyleToAll() },
@@ -427,7 +430,7 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
         }
 
         if (viewModel.presets.isEmpty()) {
-            Box(Modifier.fillMaxWidth().padding(vertical = 7.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.fillMaxWidth().padding(vertical = spacing08), contentAlignment = Alignment.Center) {
                 Text(Strings.noPresets, fontSize = AppTheme.typography.caption.fontSize, color = Tokens.UnitText)
             }
         } else {
@@ -435,7 +438,7 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
                 Row(
                     modifier = Modifier.fillMaxWidth().rowClick { viewModel.loadPreset(i) },
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(spacing08)
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(preset.name, fontSize = AppTheme.typography.caption.fontSize, color = Tokens.PrimaryText,

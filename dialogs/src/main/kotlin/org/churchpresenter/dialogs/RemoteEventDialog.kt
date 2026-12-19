@@ -89,6 +89,8 @@ import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing20
 
 @Composable
 fun resolveRemoteEventPresentation(
@@ -273,7 +275,7 @@ fun RemoteEventDialogContent(
             color = AppTheme.colors.background
         ) {
             Column(
-                modifier = Modifier.fillMaxSize().padding(20.dp),
+                modifier = Modifier.fillMaxSize().padding(spacing20),
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
                 // ── Header ────────────────────────────────────────────────────
@@ -317,7 +319,7 @@ fun RemoteEventDialogContent(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     // Left: block actions
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
                         ActionIconButton(
                             tooltip = stringResource(Res.string.block_permanently),
                             onClick = onBlockPermanently,
@@ -333,7 +335,7 @@ fun RemoteEventDialogContent(
                     }
 
                     // Right: deny + allow actions
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
                         ActionIconButton(
                             tooltip = stringResource(Res.string.deny),
                             onClick = onDeny,

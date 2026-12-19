@@ -80,6 +80,9 @@ import org.churchpresenter.sharedui.utils.label
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /** Transport, the counter, loop, scale, and the interval, transition and animation settings. */
 @Composable
@@ -89,10 +92,10 @@ internal fun PicturesTabScope.PicturesControlsBar(viewModel: PicturesViewModel) 
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 52.dp)
-            .padding(horizontal = 16.dp, vertical = 5.dp),
+            .padding(horizontal = spacing16, vertical = spacing04),
         itemVerticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
+        verticalArrangement = Arrangement.spacedBy(spacing04)
     ) {
         PicturesTransport(viewModel,)
 

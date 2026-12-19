@@ -32,6 +32,7 @@ import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.icons.generated.resources.ic_warning
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
 
 /** What a [PreflightProblem] says to the planner -- the hint on the row's warning mark. */
 @Composable
@@ -85,7 +86,7 @@ internal fun ProblemMark(problem: PreflightProblem, onFix: (() -> Unit)? = null)
                 Icons.Filled.Warning,
                 contentDescription = hint,
                 tint = AppTheme.colors.error,
-                modifier = Modifier.size(16.dp).padding(2.dp),
+                modifier = Modifier.size(16.dp).padding(spacing02),
             )
         }
     }

@@ -44,6 +44,8 @@ import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.sharedui.utils.Utils
 import androidx.compose.ui.graphics.lerp
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
 
 /** The grip a row is dragged by, and the chip naming what kind of row it is -- or its [thumbnail]. */
 @Composable
@@ -57,7 +59,7 @@ internal fun ScheduleRowDragHandle(
     thumbnailSlot: Boolean,
 ) {
         Row(
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .pointerHoverIcon(PointerIcon.Hand)
@@ -144,7 +146,7 @@ private fun ScheduleRowThumbnail(
         Box(
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .padding(2.dp)
+                .padding(spacing02)
                 .size(THUMBNAIL_BADGE_SIZE)
                 .background(chipBg, AppTheme.shapes.tag),
             contentAlignment = Alignment.Center

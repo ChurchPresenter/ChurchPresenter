@@ -13,7 +13,6 @@ import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.lottiegen.editor.EditorState
 import org.churchpresenter.lottiegen.spec.LayoutSpec
 import org.churchpresenter.lottiegen.spec.SlotKind
@@ -30,6 +29,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 
 /** Editor for the spec's content-block layout: slot list + block-level options. */
 @Composable
@@ -41,7 +41,7 @@ fun LayoutInspector(state: EditorState) {
     }
 
     CollapsibleSection(Strings.editorSectionLayout, initiallyExpanded = true) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
             NumberField(
                 Strings.editorBlockHeight, layout.blockHeightEm,
                 onCommit = { new -> update { it.copy(blockHeightEm = new) } },
@@ -100,11 +100,11 @@ private fun SlotEditor(
     onMove: (Int) -> Unit,
     onRemove: () -> Unit
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(spacing08)
         ) {
             LottieTextField(
                 value = slot.id,
@@ -151,7 +151,7 @@ private fun SlotEditor(
                 modifier = Modifier.fillMaxWidth()
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             NumberField(
                 Strings.editorGapBefore, slot.gapBeforeEm,
                 onCommit = { onChange(slot.copy(gapBeforeEm = it)) },

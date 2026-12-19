@@ -12,11 +12,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.songchords.SongSectionWordGroup
 import org.churchpresenter.songchords.SongSectionWords
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing08
 
 /** How a section reads in the preview — the colour tells verses from choruses at a glance. */
 enum class SongSectionKind { VERSE, CHORUS, BRIDGE, TAG }
@@ -77,14 +78,14 @@ fun SectionLabelRow(
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         ZoneLabel(
             text = label,
             color = ink,
             modifier = Modifier
                 .background(ink.copy(alpha = 0.16f), AppTheme.shapes.chip)
-                .padding(horizontal = 9.dp, vertical = 3.dp),
+                .padding(horizontal = spacing08, vertical = spacing02),
         )
         // Which slide of the section this is, shown only when there is more than one — otherwise
         // every unsplit verse in the library would carry a "1/1" that tells nobody anything. Digits

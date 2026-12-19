@@ -45,6 +45,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.mode
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
 
 /**
  * A development build: the app provides it from its `BuildConfig`, which this module cannot read.
@@ -242,7 +243,7 @@ fun PreviewOutputPicker(
 internal fun PreviewOutputWarning(text: String, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(5.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(

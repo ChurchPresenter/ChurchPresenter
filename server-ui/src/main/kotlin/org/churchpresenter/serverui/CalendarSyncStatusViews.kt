@@ -13,7 +13,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.server.CalendarSyncStatus
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.calendar_sync_details
@@ -36,6 +35,8 @@ import org.churchpresenter.strings.generated.resources.calendar_sync_status_unre
 import org.churchpresenter.strings.generated.resources.media_subtitles_off
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing36
 
 @Composable
 internal fun StatusPill(enabled: Boolean, status: CalendarSyncStatus, clock: LocalTimeText) {
@@ -82,7 +83,7 @@ internal fun StatusBanner(status: CalendarSyncStatus, onRetry: () -> Unit) {
                 icon = Icons.Outlined.WarningAmber,
                 title = stringResource(Res.string.calendar_sync_error_title),
                 body = {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
                         Text(
                             stringResource(Res.string.calendar_sync_error_body),
                             style = AppTheme.typography.caption,
@@ -106,7 +107,7 @@ internal fun StatusBanner(status: CalendarSyncStatus, onRetry: () -> Unit) {
                 trailing = { RetryButton(onRetry) },
                 below = {
                     if (details) {
-                        CodeBox(modifier = Modifier.padding(start = 37.dp)) {
+                        CodeBox(modifier = Modifier.padding(start = spacing36)) {
                             Text(
                                 status.message,
                                 style = AppTheme.typography.captionSmall

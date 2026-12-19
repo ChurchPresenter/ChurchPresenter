@@ -44,6 +44,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 
 /** The value the Custom entry stands for among the preset names. */
 private const val CUSTOM = "CUSTOM"
@@ -170,7 +171,7 @@ private fun CustomShapeRow(
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         SegmentedButton(
             items = listOf(

@@ -60,6 +60,11 @@ import org.churchpresenter.sharedui.utils.FontCatalogSnapshot
 import org.churchpresenter.sharedui.utils.rememberFontCatalog
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing20
 
 /** Room left around the panel so it never runs off the top or the bottom of the window. */
 private val PANEL_WINDOW_MARGIN = 32.dp
@@ -289,7 +294,7 @@ private fun FontPickerPanel(
         shadowElevation = 12.dp,
     ) {
         Column {
-            Box(Modifier.fillMaxWidth().padding(horizontal = 9.dp, vertical = 8.dp)) {
+            Box(Modifier.fillMaxWidth().padding(horizontal = spacing08, vertical = spacing08)) {
                 FontSearchRow(
                     query = query,
                     onQueryChange = { query = it },
@@ -348,7 +353,7 @@ private fun FontPickerList(
         }
     }
     Box(modifier = modifier.heightIn(min = 60.dp)) {
-        LazyColumn(state = listState, modifier = Modifier.fillMaxWidth().padding(4.dp)) {
+        LazyColumn(state = listState, modifier = Modifier.fillMaxWidth().padding(spacing04)) {
             items(rows) { row ->
                 when (row) {
                     is FontRow.Header -> FontGroupHeader(row)
@@ -371,7 +376,7 @@ private fun FontPickerList(
 @Composable
 private fun FontPickerNoResults(query: String, onClearSearch: () -> Unit) {
     Column(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 20.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing20),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -389,7 +394,7 @@ private fun FontPickerNoResults(query: String, onClearSearch: () -> Unit) {
                     wash = false,
                     onClick = onClearSearch,
                 )
-                .padding(horizontal = 11.dp),
+                .padding(horizontal = spacing10),
             contentAlignment = Alignment.Center,
         ) {
             Text(

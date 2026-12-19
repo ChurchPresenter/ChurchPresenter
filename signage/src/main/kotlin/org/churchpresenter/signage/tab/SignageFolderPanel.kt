@@ -77,11 +77,15 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing16
 
 /** The playlists screens can play, and the Add menu that makes them. */
 @Composable
 internal fun SignageFolderPanel(state: SignageFolderState, actions: FolderActions, modifier: Modifier) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(spacing08)) {
         CountedHeading(
             stringResource(Res.string.signage_playlists),
             state.playlists.size.takeIf { state.ready && it > 0 },
@@ -92,7 +96,7 @@ internal fun SignageFolderPanel(state: SignageFolderState, actions: FolderAction
                 stringResource(Res.string.signage_copying, name),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
-                modifier = Modifier.padding(start = 8.dp, top = 8.dp),
+                modifier = Modifier.padding(start = spacing08, top = spacing08),
             )
         }
         state.copyFailed?.let { name ->
@@ -100,7 +104,7 @@ internal fun SignageFolderPanel(state: SignageFolderState, actions: FolderAction
                 stringResource(Res.string.signage_copy_failed, name),
                 style = AppTheme.typography.caption,
                 color = AppTheme.colors.error,
-                modifier = Modifier.padding(start = 8.dp, top = 8.dp),
+                modifier = Modifier.padding(start = spacing08, top = spacing08),
             )
         }
     }
@@ -123,11 +127,11 @@ private fun PlaylistList(state: SignageFolderState, actions: FolderActions, modi
                 message,
                 style = AppTheme.typography.body,
                 color = AppTheme.colors.onSurfaceVariant,
-                modifier = Modifier.padding(16.dp),
+                modifier = Modifier.padding(spacing16),
             )
             return@Column
         }
-        LazyColumn(modifier = Modifier.padding(5.dp)) {
+        LazyColumn(modifier = Modifier.padding(spacing04)) {
             items(state.playlists, key = { it.id }) { playlist ->
                 PlaylistRow(
                     playlist,
@@ -217,7 +221,9 @@ private fun PlaylistRow(
     progress: SmugMugProgress? = null,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 10.dp, end = 4.dp, top = 7.dp, bottom = 7.dp),
+        modifier = Modifier.fillMaxWidth().padding(
+            start = spacing10, end = spacing04, top = spacing08, bottom = spacing08,
+        ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         KindTile(
@@ -378,7 +384,7 @@ private fun PickBar(progress: SmugMugProgress?) {
     val share = progress?.takeIf { it.total > 0 }?.let { it.done.toFloat() / it.total }
     LinearProgress(
         progress = share,
-        modifier = Modifier.padding(top = 5.dp, end = 8.dp).fillMaxWidth(),
+        modifier = Modifier.padding(top = spacing04, end = spacing08).fillMaxWidth(),
         thin = true,
     )
 }

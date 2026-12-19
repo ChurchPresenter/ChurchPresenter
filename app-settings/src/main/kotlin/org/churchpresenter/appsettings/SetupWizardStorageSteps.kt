@@ -21,7 +21,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.unit.dp
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -64,6 +63,9 @@ import org.churchpresenter.strings.generated.resources.setup_step3_title
 import org.churchpresenter.strings.generated.resources.song_folder_with_count
 import org.churchpresenter.strings.generated.resources.system_storage_status_file_count
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
@@ -203,7 +205,7 @@ internal fun SongsStep(
             bookChips.isNotEmpty() -> WizardDetected(bookChips, directory)
             else -> WizardCardText(stringResource(Res.string.setup_songs_no_songs))
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing08), verticalAlignment = Alignment.CenterVertically) {
             StandardButton(
                 text = stringResource(Res.string.add_song_samples),
                 icon = painterResource(IconRes.drawable.ic_add),
@@ -229,8 +231,8 @@ internal fun SongsStep(
         onOpenConverter = onOpenConverter,
     ) {
         FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
+            verticalArrangement = Arrangement.spacedBy(spacing04),
         ) {
             SONG_IMPORT_APPS.forEach { AppNameChip(it) }
         }
@@ -255,6 +257,6 @@ private fun AppNameChip(name: String) {
         modifier = Modifier
             .clip(AppTheme.shapes.chip)
             .background(AppTheme.colors.surfaceContainerHighest)
-            .padding(horizontal = 8.dp, vertical = 3.dp),
+            .padding(horizontal = spacing08, vertical = spacing02),
     )
 }

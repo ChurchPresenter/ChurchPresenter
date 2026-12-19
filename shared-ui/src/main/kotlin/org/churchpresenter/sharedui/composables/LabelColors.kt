@@ -35,6 +35,8 @@ import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing24
 
 /** A schedule label's two colours: the band it is drawn on, and the text on that band. */
 @Serializable
@@ -143,7 +145,7 @@ fun LabelColorColumns(
     onPick: (LabelColors) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+    Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(spacing24)) {
         LabelColorColumn(
             title = stringResource(Res.string.theme),
             colors = presets,
@@ -175,13 +177,15 @@ private fun LabelColorColumn(
     onPick: (LabelColors) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(spacing04)) {
         Text(
             text = title,
             style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurfaceVariant,
         )
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(
+            spacing04,
+        ), verticalArrangement = Arrangement.spacedBy(spacing04)) {
             colors.forEachIndexed { index, pair ->
                 val background = parseHexColor(pair.background)
                 Box(

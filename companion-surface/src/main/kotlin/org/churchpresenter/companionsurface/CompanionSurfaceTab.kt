@@ -23,6 +23,7 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.core.models.companion.CompanionSurfacePlacement
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing16
 
 @Composable
 fun CompanionSurfaceTab(
@@ -37,7 +38,7 @@ fun CompanionSurfaceTab(
     }
     val current = connections.find { it.id == selectedId }
 
-    Column(modifier = modifier.fillMaxSize().padding(16.dp)) {
+    Column(modifier = modifier.fillMaxSize().padding(spacing16)) {
         if (connections.size > 1) {
             CompanionConnectionChipRow(
                 connections = connections,

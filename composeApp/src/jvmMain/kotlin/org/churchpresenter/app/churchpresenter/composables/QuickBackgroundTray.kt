@@ -50,6 +50,10 @@ import org.churchpresenter.settings.QuickBackground
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 internal const val QUICK_BACKGROUND_TRAY_TAG = "quick_background_tray"
 internal const val QUICK_BACKGROUND_HEADER_TAG = "quick_background_header"
@@ -118,7 +122,7 @@ private fun TrayHeader(
     Row(
         modifier = Modifier.fillMaxWidth().height(22.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         // Weighted, so the swatches and the reset button are measured at their full size first and
         // it is the *title* that gives way in a narrow sidebar — losing the last letters of a word
@@ -129,9 +133,9 @@ private fun TrayHeader(
                 .testTag(QUICK_BACKGROUND_HEADER_TAG)
                 .clip(AppTheme.shapes.tag)
                 .clickable { onExpandedChange(!expanded) }
-                .padding(end = 4.dp),
+                .padding(end = spacing04),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(2.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing02),
         ) {
             Icon(
                 imageVector = Icons.Default.KeyboardArrowDown,
@@ -150,7 +154,7 @@ private fun TrayHeader(
             )
         }
         if (!expanded) {
-            Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing02)) {
                 slots.forEachIndexed { index, entry ->
                     MiniSwatch(
                         entry = entry,
@@ -192,11 +196,11 @@ private fun TrayGrid(
     activeId: String?,
     onPick: (QuickBackground?) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         slots.chunked(TRAY_COLUMNS).forEachIndexed { rowIndex, row ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing04),
             ) {
                 row.forEachIndexed { columnIndex, entry ->
                     QuickBackgroundTile(
@@ -249,7 +253,7 @@ private fun QuickBackgroundTile(
 ) {
     val name = quickBackgroundLabel(entry)
     ConditionalTooltipArea(tooltip = { TrayTooltip(slotTooltip(entry, slot)) }, modifier = modifier) {
-        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(spacing02)) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -264,8 +268,8 @@ private fun QuickBackgroundTile(
                     ),
             ) {
                 SongBackgroundFill(entry.background, Modifier.fillMaxSize(), stills = true)
-                SlotBadge(slot, Modifier.align(Alignment.TopStart).padding(2.dp))
-                SongBackgroundVideoBadge(entry.background, Modifier.align(Alignment.BottomEnd).padding(2.dp))
+                SlotBadge(slot, Modifier.align(Alignment.TopStart).padding(spacing02))
+                SongBackgroundVideoBadge(entry.background, Modifier.align(Alignment.BottomEnd).padding(spacing02))
             }
             Text(
                 text = name,
@@ -313,7 +317,7 @@ private fun SlotBadge(slot: Int, modifier: Modifier = Modifier) {
         modifier = modifier
             .clip(AppTheme.shapes.badge)
             .background(AppTheme.colors.scrim.copy(alpha = SLOT_SCRIM_ALPHA))
-            .padding(horizontal = 3.dp, vertical = 1.dp),
+            .padding(horizontal = spacing02, vertical = spacing01),
     ) {
         Text(
             text = slot.toString(),
@@ -339,7 +343,7 @@ private fun TrayTooltip(text: String) {
         modifier = Modifier
             .clip(AppTheme.shapes.xs)
             .background(AppTheme.colors.inverseSurface)
-            .padding(horizontal = 8.dp, vertical = 4.dp),
+            .padding(horizontal = spacing08, vertical = spacing04),
     ) {
         Text(
             text = text,

@@ -84,6 +84,10 @@ import androidx.compose.ui.unit.TextUnit
 import org.churchpresenter.sharedui.utils.PreviewOutput
 import org.churchpresenter.sharedui.composables.bibleListCard
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /*
  * The Announcements tab's right column: the preview of what goes on screen, and where it sits,
@@ -93,13 +97,13 @@ import org.churchpresenter.theme.AppTheme
 @Composable
 internal fun AnnouncementsTabScope.AnnouncementsRightColumn(viewModel: AnnouncementsViewModel, modifier: Modifier) {
     Column(
-        modifier = modifier.fillMaxHeight().padding(top = 4.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = modifier.fillMaxHeight().padding(top = spacing04),
+        verticalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         // The preview card: which output it stands for, and what that output would show.
         Column(
-            modifier = Modifier.weight(1f).fillMaxWidth().bibleListCard().padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.weight(1f).fillMaxWidth().bibleListCard().padding(spacing16),
+            verticalArrangement = Arrangement.spacedBy(spacing08),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // Announcements can be routed to several differently-shaped outputs at once, so the
@@ -110,8 +114,8 @@ internal fun AnnouncementsTabScope.AnnouncementsRightColumn(viewModel: Announcem
         // The controls card: where the announcement sits, what it sits on and how it moves.
         // Shared by the text and the timer, so it lives here rather than in either of theirs.
         Column(
-            modifier = Modifier.fillMaxWidth().bibleListCard().padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            modifier = Modifier.fillMaxWidth().bibleListCard().padding(spacing16),
+            verticalArrangement = Arrangement.spacedBy(spacing12)
         ) {
             AnnouncementsPositionCard(viewModel)
             AnnouncementsBackgroundCard(viewModel)
@@ -332,7 +336,7 @@ private fun AnnouncementsTabScope.StaticPreview(
 private fun AnnouncementsTabScope.AnnouncementsPositionCard(viewModel: AnnouncementsViewModel) {
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        verticalArrangement = Arrangement.spacedBy(spacing04)
     ) {
         // Position on screen; the kit's nine spots are in the same order as [positions].
         val index = positions.indexOfFirst { it.first == viewModel.position }.coerceAtLeast(0)
@@ -352,7 +356,7 @@ private fun AnnouncementsTabScope.AnnouncementsPositionCard(viewModel: Announcem
 private fun AnnouncementsTabScope.AnnouncementsBackgroundCard(viewModel: AnnouncementsViewModel) {
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         // Background color; at no opacity the text sits on nothing.
         HexColorField(
@@ -373,19 +377,19 @@ private fun AnnouncementsTabScope.AnnouncementsBackgroundCard(viewModel: Announc
 private fun AnnouncementsTabScope.AnnouncementsAnimationCard(viewModel: AnnouncementsViewModel) {
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         // Animation and loop count, with the speed slider under them
         Column(
             modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(spacing08)
         ) {
             // Wraps the loop count under the animation when the card is too narrow
             // for both, rather than squeezing it until its label is cut off.
             @OptIn(ExperimentalLayoutApi::class)
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing04),
+                verticalArrangement = Arrangement.spacedBy(spacing08),
                 itemVerticalAlignment = Alignment.CenterVertically
             ) {
             Dropdown(

@@ -52,13 +52,20 @@ import org.churchpresenter.strings.generated.resources.ccli_stat_busiest
 import org.churchpresenter.strings.generated.resources.ccli_stat_songs_presented
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing28
 
 @Composable
 internal fun ActivityContent(activity: List<ActivityPoint>) {
     val primary = AppTheme.colors.primary
     val verseColor = AppTheme.colors.success
 
-    Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+    Column(modifier = Modifier.fillMaxSize().padding(spacing16)) {
         if (activity.isEmpty() || activity.all { it.songCount + it.verseCount == 0 }) {
             EmptyState(stringResource(Res.string.ccli_no_data))
             return
@@ -68,7 +75,7 @@ internal fun ActivityContent(activity: List<ActivityPoint>) {
         val totalSongs = activity.sumOf { it.songCount }
         val totalVerses = activity.sumOf { it.verseCount }
         val busiest = activity.maxByOrNull { it.songCount + it.verseCount }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing12), modifier = Modifier.fillMaxWidth()) {
             StatCard(stringResource(Res.string.ccli_stat_songs_presented), "$totalSongs", primary)
             StatCard(stringResource(Res.string.ccli_stat_bible_verses), "$totalVerses", verseColor)
             StatCard(
@@ -81,7 +88,7 @@ internal fun ActivityContent(activity: List<ActivityPoint>) {
         Spacer(Modifier.height(16.dp))
 
         // Chart header + date range
-        Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.padding(bottom = 8.dp)) {
+        Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.padding(bottom = spacing08)) {
             Text(
                 stringResource(Res.string.ccli_activity_title),
                 style = AppTheme.typography.subtitle,
@@ -107,7 +114,7 @@ internal fun ActivityContent(activity: List<ActivityPoint>) {
         // Legend
         Row(
             horizontalArrangement = Arrangement.Center,
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+            modifier = Modifier.fillMaxWidth().padding(top = spacing08)
         ) {
             LegendDot(primary)
             Spacer(Modifier.width(4.dp))
@@ -132,7 +139,7 @@ internal fun ActivityContent(activity: List<ActivityPoint>) {
 
 @Composable
 internal fun ChartPanelHeader(title: String, subtitle: String) {
-    Column(modifier = Modifier.padding(bottom = 12.dp)) {
+    Column(modifier = Modifier.padding(bottom = spacing12)) {
         Text(
             title,
             style = AppTheme.typography.subtitle,
@@ -143,7 +150,7 @@ internal fun ChartPanelHeader(title: String, subtitle: String) {
             subtitle,
             style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurfaceVariant,
-            modifier = Modifier.padding(top = 2.dp)
+            modifier = Modifier.padding(top = spacing02)
         )
     }
 }
@@ -167,11 +174,11 @@ internal fun TopItemsChart(
 
     Box(modifier = modifier) {
         Column(
-            modifier = Modifier.fillMaxSize().verticalScroll(scrollState).padding(end = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(11.dp)
+            modifier = Modifier.fillMaxSize().verticalScroll(scrollState).padding(end = spacing12),
+            verticalArrangement = Arrangement.spacedBy(spacing10)
         ) {
             data.forEach { (label, value) ->
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.fillMaxWidth()) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing04), modifier = Modifier.fillMaxWidth()) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             label,
@@ -244,7 +251,7 @@ private fun ActivityBarChart(
             ActivityYAxis(maxTotal, labelColor)
 
             // Plot area: grid lines behind grouped bars
-            Box(modifier = Modifier.weight(1f).fillMaxHeight().padding(bottom = 4.dp)) {
+            Box(modifier = Modifier.weight(1f).fillMaxHeight().padding(bottom = spacing04)) {
                 Canvas(modifier = Modifier.fillMaxSize()) {
                     for (i in 0..4) {
                         val y = size.height * (1f - i / 4f)
@@ -266,7 +273,7 @@ private fun ActivityBarChart(
                             Row(
                                 modifier = Modifier.fillMaxSize(),
                                 verticalAlignment = Alignment.Bottom,
-                                horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterHorizontally)
+                                horizontalArrangement = Arrangement.spacedBy(spacing02, Alignment.CenterHorizontally)
                             ) {
                                 if (pt.songCount > 0) {
                                     Box(
@@ -295,7 +302,7 @@ private fun ActivityBarChart(
 
         // X-axis labels (aligned under the plot area, past the 30dp y-axis gutter)
         Row(
-            modifier = Modifier.fillMaxWidth().padding(start = 30.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = spacing28),
             horizontalArrangement = Arrangement.Start
         ) {
             data.forEachIndexed { idx, pt ->
@@ -325,7 +332,7 @@ private fun RowScope.StatCard(label: String, value: String, color: Color) {
             .weight(1f)
             .background(color.copy(alpha = 0.10f), AppTheme.shapes.card)
             .border(1.dp, color.copy(alpha = 0.35f), AppTheme.shapes.card)
-            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .padding(horizontal = spacing16, vertical = spacing12)
     ) {
         Text(
             value,
@@ -339,7 +346,7 @@ private fun RowScope.StatCard(label: String, value: String, color: Color) {
             label,
             style = AppTheme.typography.captionStrong,
             color = AppTheme.colors.onSurfaceVariant,
-            modifier = Modifier.padding(top = 2.dp)
+            modifier = Modifier.padding(top = spacing02)
         )
     }
 }
@@ -363,7 +370,7 @@ private fun ActivityTooltip(point: ActivityPoint, songsLabel: String, versesLabe
         shape = AppTheme.shapes.xs,
         tonalElevation = 4.dp
     ) {
-        Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
+        Column(modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04)) {
             Text(
                 point.label,
                 color = AppTheme.colors.inverseOnSurface,
@@ -388,7 +395,7 @@ private fun ActivityTooltip(point: ActivityPoint, songsLabel: String, versesLabe
 @Composable
 private fun ActivityYAxis(maxTotal: Int, labelColor: Color) {
     Column(
-        modifier = Modifier.width(30.dp).fillMaxHeight().padding(bottom = 4.dp),
+        modifier = Modifier.width(30.dp).fillMaxHeight().padding(bottom = spacing04),
         verticalArrangement = Arrangement.SpaceBetween
     ) {
         for (i in AXIS_TICK_COUNT downTo 0) {

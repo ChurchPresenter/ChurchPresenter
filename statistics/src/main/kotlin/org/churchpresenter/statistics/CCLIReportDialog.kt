@@ -69,6 +69,11 @@ import java.time.LocalDate
 import java.time.ZoneId
 import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing32
 
 /** The tab indices, so the filter row can tell which library it is narrowing. */
 private const val SONGS_TAB = 0
@@ -295,7 +300,7 @@ private fun ColumnScope.NoEventsMessage() {
             style = AppTheme.typography.body,
             color = AppTheme.colors.onSurfaceVariant,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(32.dp)
+            modifier = Modifier.padding(spacing32)
         )
     }
 }
@@ -319,15 +324,15 @@ private fun ReportFooter(
             } else {
                 AppTheme.colors.error
             },
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)
+            modifier = Modifier.padding(horizontal = spacing16, vertical = spacing02)
         )
     }
 
     // ── Bottom buttons ───────────────────────────────────────
     HorizontalDivider()
     Row(
-        modifier = Modifier.fillMaxWidth().background(AppTheme.colors.surface).padding(12.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth().background(AppTheme.colors.surface).padding(spacing12),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically
     ) {
         exports()

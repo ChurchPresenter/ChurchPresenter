@@ -12,7 +12,6 @@ import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.lottiegen.editor.ImageImport
 import org.churchpresenter.lottiegen.spec.ColorRole
 import org.churchpresenter.lottiegen.spec.FillSpec
@@ -42,6 +41,7 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 
 /** A keyframe track runs 0..100% of the animation; the end is where every default lands. */
 
@@ -60,14 +60,16 @@ private const val BYTES_PER_KB = 1024
 
 @Composable
 internal fun PolygonEditor(element: PolygonElement, onChange: (PolygonElement) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         Text(
             Strings.editorVertices,
             style = AppTheme.typography.captionStrong,
             color = AppTheme.colors.onSurfaceVariant
         )
         element.verticesEm.forEachIndexed { index, vertex ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(spacing08), verticalAlignment = Alignment.CenterVertically,
+            ) {
                 NumberField(
                     Strings.editorOffsetX, vertex.getOrElse(0) { 0.0 },
                     onCommit = { new ->
@@ -143,7 +145,7 @@ internal fun <T> List<T>.replaceAt(index: Int, transform: (T) -> T): List<T> =
 @Composable
 internal fun ImageOptionsEditor(element: ImageElement, onChange: (ImageElement) -> Unit) {
     val pickers = LocalLottieGenPickers.current
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         Text(
             if (element.dataUri.isEmpty()) {
                 Strings.editorImageNone
@@ -194,7 +196,7 @@ internal fun ImageOptionsEditor(element: ImageElement, onChange: (ImageElement) 
 
 @Composable
 internal fun PathVerticesEditor(element: PathElement, onChange: (PathElement) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         Text(
             Strings.editorVertices,
             style = AppTheme.typography.captionStrong,
@@ -204,7 +206,9 @@ internal fun PathVerticesEditor(element: PathElement, onChange: (PathElement) ->
             fun edit(transform: (CurveVertex) -> CurveVertex) {
                 onChange(element.copy(verticesEm = element.verticesEm.replaceAt(index, transform)))
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(spacing08), verticalAlignment = Alignment.CenterVertically,
+            ) {
                 NumberField(
                     Strings.editorOffsetX, vertex.x,
                     onCommit = { new -> edit { it.copy(x = new) } },
@@ -226,7 +230,7 @@ internal fun PathVerticesEditor(element: PathElement, onChange: (PathElement) ->
                     intent = ButtonIntent.Critical,
                 )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 NumberField(
                     "${Strings.editorVertexIn} X", vertex.inX,
                     onCommit = { new -> edit { it.copy(inX = new) } },
@@ -267,14 +271,14 @@ internal fun PathVerticesEditor(element: PathElement, onChange: (PathElement) ->
 
 @Composable
 internal fun RepeatEditor(repeat: RepeatSpec?, onChange: (RepeatSpec?) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         CheckboxRow(
             label = Strings.editorRepeat,
             checked = repeat != null,
             onCheckedChange = { onChange(if (it) RepeatSpec() else null) }
         )
         if (repeat != null) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 NumberField(
                     Strings.editorRepeatCopies, repeat.copies.toDouble(),
                     onCommit = { onChange(repeat.copy(copies = it.toInt().coerceAtLeast(1))) },
@@ -291,7 +295,7 @@ internal fun RepeatEditor(repeat: RepeatSpec?, onChange: (RepeatSpec?) -> Unit) 
                     modifier = Modifier.weight(1f)
                 )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 NumberField(
                     Strings.editorRepeatOffsetX, repeat.offsetXEm,
                     onCommit = { onChange(repeat.copy(offsetXEm = it)) },
@@ -319,7 +323,7 @@ internal fun RepeatEditor(repeat: RepeatSpec?, onChange: (RepeatSpec?) -> Unit) 
 
 @Composable
 internal fun PaintEditor(paint: PaintSpec, onChange: (PaintSpec) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         FillEditor(paint, onChange)
         StrokeEditor(paint, onChange)
     }
@@ -328,7 +332,7 @@ internal fun PaintEditor(paint: PaintSpec, onChange: (PaintSpec) -> Unit) {
 /** The fill: its colour role, and the gradient it optionally carries. */
 @Composable
 private fun FillEditor(paint: PaintSpec, onChange: (PaintSpec) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         val fill = paint.fill
         CheckboxRow(
             label = Strings.editorFill,
@@ -357,7 +361,7 @@ private fun FillEditor(paint: PaintSpec, onChange: (PaintSpec) -> Unit) {
                 }
             )
             fill.gradient?.let { gradient ->
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                     NumberField(
                         Strings.editorStartX, gradient.startXEm,
                         onCommit = { onChange(paint.copy(fill = fill.copy(gradient = gradient.copy(startXEm = it)))) },
@@ -369,7 +373,7 @@ private fun FillEditor(paint: PaintSpec, onChange: (PaintSpec) -> Unit) {
                         modifier = Modifier.weight(1f)
                     )
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                     NumberField(
                         Strings.editorEndX, gradient.endXEm,
                         onCommit = { onChange(paint.copy(fill = fill.copy(gradient = gradient.copy(endXEm = it)))) },
@@ -389,7 +393,7 @@ private fun FillEditor(paint: PaintSpec, onChange: (PaintSpec) -> Unit) {
 /** The stroke: its colour role, width and dash. */
 @Composable
 private fun StrokeEditor(paint: PaintSpec, onChange: (PaintSpec) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         val stroke = paint.stroke
         CheckboxRow(
             label = Strings.editorStroke,
@@ -443,7 +447,7 @@ private fun StrokeEditor(paint: PaintSpec, onChange: (PaintSpec) -> Unit) {
 
 @Composable
 internal fun TextOptionsEditor(element: TextElement, onChange: (TextElement) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
         OptionDropdown(
             label = Strings.editorTextFieldRef,
             options = TextFieldRef.entries,
@@ -459,7 +463,7 @@ internal fun TextOptionsEditor(element: TextElement, onChange: (TextElement) -> 
             onCheckedChange = { onChange(element.copy(maskReveal = if (it) MaskRevealSpec() else null)) }
         )
         if (mask != null) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 NumberField(
                     Strings.editorMaskPad, mask.padPx,
                     onCommit = { onChange(element.copy(maskReveal = mask.copy(padPx = it))) },
@@ -501,7 +505,7 @@ internal fun TextOptionsEditor(element: TextElement, onChange: (TextElement) -> 
                 display = { TrackLabels.animatorKind(it) },
                 onSelect = { onChange(element.copy(animator = animator.copy(kind = it))) }
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 NumberField(
                     Strings.editorStartPct, animator.startPct,
                     onCommit = { onChange(element.copy(animator = animator.copy(startPct = it))) },

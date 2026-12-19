@@ -75,20 +75,27 @@ import org.churchpresenter.icons.generated.resources.ic_stop
 import org.churchpresenter.icons.generated.resources.ic_play
 import org.churchpresenter.icons.generated.resources.ic_delete
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /** Session, counts, the display and voting toggles and Clear All, above the questions. */
 @Composable
 internal fun QATabScope.TopBar() {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 12.dp, top = 10.dp, end = 12.dp, bottom = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.fillMaxWidth().padding(
+            start = spacing12, top = spacing10, end = spacing12, bottom = spacing04,
+        ),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically
     ) {
         // The session controls take the leftover width, so the trailing badges and
         // buttons keep their intrinsic size instead of being squeezed to one glyph.
         Row(
             modifier = Modifier.weight(1f),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing08),
             verticalAlignment = Alignment.CenterVertically
         ) {
             SessionButtons(this@TopBar)
@@ -234,9 +241,9 @@ val filterCounts = listOf(allCount, pendingCount, approvedCount, incomingApprove
     )
     val filterItemsWithCount = filterLabels.mapIndexed { i, label -> "$label (${filterCounts[i]})" }
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing12, vertical = spacing04),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         Dropdown(
             entries = filterItemsWithCount.map { MenuEntry.Item(key = it, label = it) },
@@ -276,9 +283,9 @@ val filterCounts = listOf(allCount, pendingCount, approvedCount, incomingApprove
 @Composable
 internal fun QATabScope.AddQuestionField() {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing16, vertical = spacing04),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         TextField(
             value = addQuestionText,
@@ -315,7 +322,7 @@ internal fun QATabScope.DisplayingBar(displayedQuestion: Question) {
         modifier = Modifier
             .fillMaxWidth()
             .background(AppTheme.colors.inverseSurface.copy(alpha = 0.12f))
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(horizontal = spacing16, vertical = spacing08),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(

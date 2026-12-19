@@ -3,6 +3,10 @@ package org.churchpresenter.liveoutput.preview
 import org.churchpresenter.hosanna.composables.model.IconTone
 import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing00
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -113,7 +117,7 @@ fun PreviewGroupsPopover(
                 )
             }
             HorizontalDivider(
-                modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                modifier = Modifier.padding(horizontal = spacing08, vertical = spacing04),
                 color = AppTheme.colors.outlineVariant,
             )
             LayoutHeader(proj, onChange)
@@ -127,7 +131,7 @@ fun PreviewGroupsPopover(
                         onEditLayout()
                         onDismiss()
                     },
-                    modifier = Modifier.fillMaxWidth().padding(6.dp).testTag(TAG_EDIT_LAYOUT),
+                    modifier = Modifier.fillMaxWidth().padding(spacing04).testTag(TAG_EDIT_LAYOUT),
                     hierarchy = ButtonHierarchy.Secondary,
                     intent = ButtonIntent.Neutral,
                     leading = {
@@ -167,9 +171,9 @@ private fun LayoutHeader(proj: ProjectionSettings, onChange: (ProjectionSettings
         modifier = Modifier
             .fillMaxWidth()
             .then(if (active != null) Modifier.testTag(previewLayoutTag(active.id)) else Modifier)
-            .padding(end = 4.dp, top = 4.dp, bottom = 6.dp),
+            .padding(end = spacing04, top = spacing04, bottom = spacing04),
     ) {
-        SectionLabel(stringResource(Res.string.preview_section_layout), Modifier.padding(top = 0.dp))
+        SectionLabel(stringResource(Res.string.preview_section_layout), Modifier.padding(top = spacing00))
         if (active == null) {
             Spacer(Modifier.weight(1f))
             return@Row
@@ -207,7 +211,7 @@ private fun LayoutHeader(proj: ProjectionSettings, onChange: (ProjectionSettings
             stringResource(Res.string.preview_layout_none),
             style = AppTheme.typography.caption,
             color = AppTheme.colors.onSurfaceVariant,
-            modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 6.dp),
+            modifier = Modifier.padding(start = spacing08, end = spacing08, bottom = spacing04),
         )
     }
 }
@@ -261,8 +265,8 @@ private fun NewLayout(proj: ProjectionSettings, onChange: (ProjectionSettings) -
     val outputs = previewOutputKeys(proj)
     var hovered by remember { mutableStateOf(-1) }
     Row(
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = spacing04),
     ) {
         templates.forEachIndexed { index, template ->
             TemplateButton(
@@ -282,6 +286,6 @@ private fun NewLayout(proj: ProjectionSettings, onChange: (ProjectionSettings) -
         fontSize = AppTheme.typography.captionSmall.fontSize,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
-        modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 5.dp, bottom = 2.dp),
+        modifier = Modifier.padding(start = spacing08, end = spacing08, top = spacing04, bottom = spacing02),
     )
 }

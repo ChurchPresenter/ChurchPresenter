@@ -54,6 +54,8 @@ import org.churchpresenter.core.models.songs.SongBackgroundType
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
 
 /** The name over the preview: the file, the swatch, or the fact that nothing is overridden. */
 @Composable
@@ -199,7 +201,7 @@ fun SongBackgroundVideoBadge(background: SongBackground, modifier: Modifier = Mo
             .testTag(SONG_BACKGROUND_VIDEO_BADGE_TAG)
             .clip(AppTheme.shapes.badge)
             .background(AppTheme.colors.projector.copy(alpha = VIDEO_BADGE_SCRIM_ALPHA))
-            .padding(horizontal = 2.dp, vertical = 1.dp),
+            .padding(horizontal = spacing02, vertical = spacing01),
         contentAlignment = Alignment.Center,
     ) {
         Icon(

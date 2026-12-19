@@ -71,6 +71,11 @@ import org.churchpresenter.settings.operatorBibleSettings
 import org.churchpresenter.settings.operatorSongSettings
 import org.churchpresenter.sharedui.composables.HintTooltip
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /** The one editor, for whichever surface the rail has open. */
 @Composable
@@ -89,9 +94,9 @@ internal fun BackgroundControlsColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
-                .padding(start = 13.dp, top = 12.dp, bottom = 14.dp)
+                .padding(start = spacing12, top = spacing12, bottom = spacing12)
                 .padding(end = SettingsScrollbarGutter),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(spacing12)
         ) {
             BackgroundTypeSegments(scope = scope, config = config, onConfigChange = onConfigChange)
             BackgroundSourceSection(
@@ -191,15 +196,15 @@ internal fun BackgroundTypeRow(
     segmentFor: @Composable (type: String, draw: @Composable (enabled: Boolean) -> Unit) -> Unit =
         { _, draw -> draw(true) },
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
         PanelCaption(caption)
         FlowRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .sunken(AppTheme.shapes.control, elevationPalette())
-                .padding(2.dp),
-            horizontalArrangement = Arrangement.spacedBy(2.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
+                .padding(spacing02),
+            horizontalArrangement = Arrangement.spacedBy(spacing02),
+            verticalArrangement = Arrangement.spacedBy(spacing02)
         ) {
             options.forEach { type ->
                 segmentFor(type) { enabled ->
@@ -233,7 +238,7 @@ private fun BackgroundSourceSection(
     }
     when (config.backgroundType) {
         Constants.BACKGROUND_COLOR -> BackgroundColorSection(config, onConfigChange)
-        Constants.BACKGROUND_IMAGE -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Constants.BACKGROUND_IMAGE -> Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
             PanelCaption(stringResource(Res.string.background_image_file))
             ImagePickerRow(
                 imagePath = config.backgroundImage,
@@ -246,7 +251,7 @@ private fun BackgroundSourceSection(
                 modifier = Modifier.fillMaxWidth()
             )
         }
-        Constants.BACKGROUND_VIDEO -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Constants.BACKGROUND_VIDEO -> Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
             PanelCaption(stringResource(Res.string.background_video_file))
             VideoPickerRow(
                 videoPath = config.backgroundVideo,
@@ -294,7 +299,7 @@ internal fun BackgroundColorPicker(
     opacity: Float? = null,
     onColorAndOpacityChange: (String, Float) -> Unit = { hex, _ -> onColorChange(hex) },
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
         PanelCaption(caption)
         if (opacity == null) {
             HexColorField(
@@ -312,7 +317,7 @@ internal fun BackgroundColorPicker(
                 modifier = Modifier.width(COLOR_FIELD_WIDTH),
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.fillMaxWidth()) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing04), modifier = Modifier.fillMaxWidth()) {
             backgroundSwatches(RecentColors.colors).forEach { hex ->
                 val selected = color.equals(hex, ignoreCase = true)
                 Box(
@@ -337,8 +342,8 @@ internal fun BackgroundColorPicker(
 /** A lower third's fade: two colors, their two opacities, and where the transition sits. */
 @Composable
 private fun BackgroundGradientSection(config: BackgroundConfig, onConfigChange: (BackgroundConfig) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             OpacityColorField(
                 label = stringResource(Res.string.top),
                 color = config.gradientTopColor,
@@ -377,10 +382,10 @@ private fun BackgroundGradientSection(config: BackgroundConfig, onConfigChange: 
  */
 @Composable
 private fun BackgroundLookSliders(config: BackgroundConfig, onConfigChange: (BackgroundConfig) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(11.dp)) {
-        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing10)) {
+        Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
             PanelCaption(stringResource(Res.string.song_background_look))
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.fillMaxWidth()) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing04), modifier = Modifier.fillMaxWidth()) {
                 SONG_BACKGROUND_LOOKS.forEach { preset ->
                     PresetButton(
                         label = stringResource(preset.label),
@@ -425,7 +430,7 @@ internal fun CaptionedSlider(
     val start = valueRange.start.toDouble()
     val end = valueRange.endInclusive.toDouble()
     val step = if (end - start <= 1.0) FRACTION_STEP else 1.0
-    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing02)) {
         PanelCaption(caption)
         Slider(
             value = value.toDouble(),

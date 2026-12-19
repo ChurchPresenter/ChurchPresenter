@@ -38,6 +38,7 @@ import org.churchpresenter.settings.OutputProfile
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
 
 private val CHECK_SIZE = 14.dp
 private val ROUTE_INDENT = 18.dp
@@ -174,7 +175,7 @@ private fun RoutingHandle(index: Int, summary: String, open: Boolean, onToggle: 
         modifier = Modifier
             .testTag(subtitleShowOnTag(index))
             .buttonClick(onClick = onToggle)
-            .padding(horizontal = 4.dp),
+            .padding(horizontal = spacing04),
     ) {
         Text(
             text = summary,

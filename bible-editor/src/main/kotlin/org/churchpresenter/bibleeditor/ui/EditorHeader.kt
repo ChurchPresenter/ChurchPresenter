@@ -50,15 +50,21 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
+import org.churchpresenter.theme.spacing20
 
 /** The top bar: the title, the Bible, book and chapter pickers, Validate and History. */
 @Composable
 internal fun EditorHeader(state: BibleEditorState, openMissing: Int) {
     val colors = editorColors()
     Row(
-        Modifier.fillMaxWidth().padding(start = 22.dp, end = 16.dp, top = 14.dp, bottom = 14.dp),
+        Modifier.fillMaxWidth().padding(start = spacing20, end = spacing16, top = spacing12, bottom = spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
     ) {
         Text(stringResource(Res.string.bible_editor_title), color = colors.ink,
             fontSize = AppTheme.typography.title.fontSize,
@@ -95,9 +101,9 @@ private fun IssueButtons(state: BibleEditorState) {
     val colors = editorColors()
     val any = state.openIssues.isNotEmpty()
     Row(
-        Modifier.height(34.dp).clip(ButtonShape).background(colors.well).padding(2.dp),
+        Modifier.height(34.dp).clip(ButtonShape).background(colors.well).padding(spacing02),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing02),
     ) {
         EditorIconButton(
             painterResource(IconRes.drawable.ic_arrow_up), stringResource(Res.string.bible_editor_previous_issue),
@@ -117,7 +123,7 @@ private fun CountBadge(count: Int) {
     val colors = editorColors()
     Box(
         Modifier.heightIn(min = 18.dp).widthIn(min = 19.dp).clip(AppTheme.shapes.m).background(colors.warn)
-            .padding(horizontal = 5.dp),
+            .padding(horizontal = spacing04),
         contentAlignment = Alignment.Center,
     ) {
         Text(count.toString(), color = colors.shell, fontSize = AppTheme.typography.captionSmall.fontSize,

@@ -1,6 +1,7 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.foundation.layout.Arrangement
+import org.churchpresenter.theme.spacing04
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -177,7 +178,9 @@ private fun DictionaryStyleRow(
             )
         } else {
             // No weight to set: only the outline and highlight, spaced as the style buttons are.
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(spacing04), verticalAlignment = Alignment.CenterVertically,
+            ) {
                 look.outline?.let {
                     TextOutlineButton(it, { v -> onChange(look.copy(outline = v)) }, DICT_STYLE_BUTTON)
                 }

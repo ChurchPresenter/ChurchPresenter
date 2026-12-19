@@ -11,10 +11,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.sectionOrderAbbreviation
 import org.churchpresenter.core.models.songs.sectionOrderLabel
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
 
 /** How many sections a song list's Order cell shows before it says how many more there are. */
 const val ORDER_TOKENS_SHOWN = 5
@@ -28,7 +30,7 @@ fun SectionOrderTokens(order: List<String>, asWrittenLabel: String, modifier: Mo
     val muted = AppTheme.colors.onSurfaceVariant
     Row(
         modifier = modifier.clipToBounds(),
-        horizontalArrangement = Arrangement.spacedBy(3.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing02),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (order.isEmpty()) {
@@ -47,7 +49,7 @@ fun SectionOrderTokens(order: List<String>, asWrittenLabel: String, modifier: Mo
                 maxLines = 1,
                 softWrap = false,
                 modifier = Modifier.background(ink.copy(alpha = TOKEN_FILL_ALPHA), AppTheme.shapes.badge)
-                    .padding(horizontal = 4.dp, vertical = 1.dp),
+                    .padding(horizontal = spacing04, vertical = spacing01),
             )
         }
         if (order.size > ORDER_TOKENS_SHOWN) {

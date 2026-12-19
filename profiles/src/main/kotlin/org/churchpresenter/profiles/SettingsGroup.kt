@@ -54,15 +54,22 @@ import org.churchpresenter.strings.generated.resources.profile_group_fold
 import org.churchpresenter.strings.generated.resources.profile_group_open
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
-private val GROUP_GAP = 16.dp
-private val CAPTION_GAP = 6.dp
+private val GROUP_GAP = spacing16
+private val CAPTION_GAP = spacing04
 private val ROW_MIN_HEIGHT = 46.dp
-private val ROW_PADDING_H = 14.dp
-private val ROW_PADDING_V = 6.dp
+private val ROW_PADDING_H = spacing12
+private val ROW_PADDING_V = spacing04
 private val LABEL_MIN_WIDTH = 150.dp
-private val LABEL_CONTROL_GAP = 12.dp
-private val WRAP_GAP = 6.dp
+private val LABEL_CONTROL_GAP = spacing12
+private val WRAP_GAP = spacing04
 
 /**
  * One titled card of settings: an uppercase caption with an optional action at its end (a reset
@@ -129,7 +136,7 @@ internal fun SettingsGroup(
             {
                 when {
                     folds == null -> Row(
-                        modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp),
+                        modifier = Modifier.fillMaxWidth().padding(start = spacing04, end = spacing04),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         GroupCaption(caption, Modifier.weight(1f))
@@ -151,7 +158,7 @@ internal fun SettingsGroup(
                         .fillMaxWidth()
                         .clip(bodyShape)
                         .background(palette.rowDivider),
-                    verticalArrangement = Arrangement.spacedBy(1.dp),
+                    verticalArrangement = Arrangement.spacedBy(spacing01),
                     content = content,
                 )
             },
@@ -220,7 +227,9 @@ private fun FoldableCaption(
     key: String,
     end: @Composable RowScope.() -> Unit,
 ) {
-    val padding = if (folded) Modifier.padding(horizontal = 12.dp, vertical = 11.dp) else Modifier.padding(4.dp)
+    val padding = if (folded) Modifier.padding(
+        horizontal = spacing12, vertical = spacing10,
+    ) else Modifier.padding(spacing04)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -229,7 +238,7 @@ private fun FoldableCaption(
             .testTag(groupFoldTag(key))
             .then(padding),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Icon(
             if (folded) Icons.Filled.ChevronRight else Icons.Filled.KeyboardArrowDown,
@@ -290,9 +299,9 @@ internal fun GroupCaptionAction(
         modifier = modifier
             .clip(AppTheme.shapes.chip)
             .linkClick(onClick = onClick)
-            .padding(horizontal = 4.dp, vertical = 2.dp),
+            .padding(horizontal = spacing04, vertical = spacing02),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         Icon(icon, contentDescription = null, modifier = Modifier.size(13.dp), tint = profilesPalette().faintText)
         Text(label, fontSize = AppTheme.typography.captionSmall.fontSize, color = AppTheme.colors.onSurfaceVariant,
@@ -388,7 +397,7 @@ internal fun SettingsRowBody(
             control = {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing08),
                 ) {
                     TargetChip(paths)
                     LinkedControl(link, paths, control)
@@ -446,8 +455,8 @@ internal fun SettingsWideRow(
             .fillMaxWidth()
             .background(profilesPalette().card)
             .heightIn(min = ROW_MIN_HEIGHT)
-            .padding(horizontal = ROW_PADDING_H, vertical = ROW_PADDING_V + 2.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+            .padding(horizontal = ROW_PADDING_H, vertical = ROW_PADDING_V + spacing02),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
         content = content,
     )
 }

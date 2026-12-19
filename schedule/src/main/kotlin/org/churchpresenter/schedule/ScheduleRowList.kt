@@ -74,6 +74,11 @@ import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.unit.IntOffset
 import kotlin.math.roundToInt
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing20
 
 /** How every row is drawn: its density and layout, when it is due, and the live row's drift. */
 internal class ScheduleRowLook(
@@ -136,7 +141,7 @@ internal fun ScheduleRowList(
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize()
-                .padding(start = 4.dp, top = LIST_TOP_PADDING, bottom = 10.dp)
+                .padding(start = spacing04, top = LIST_TOP_PADDING, bottom = spacing10)
                 .onGloballyPositioned { viewportOrigin.value = it.positionInRoot() }
         ) {
             itemsIndexed(rows, key = { index, _ -> rowKeys[index] }) { index, item ->
@@ -145,7 +150,7 @@ internal fun ScheduleRowList(
                     modifier = Modifier
                         .fillMaxWidth()
                         .animateItem()
-                        .padding(bottom = 4.dp)
+                        .padding(bottom = spacing04)
                         .alpha(if (isDraggingThis) DRAGGED_ITEM_ALPHA else 1f)
                         .reorderGesture(index, requireShift = true, drag, geometry)
                         // The first row is the one the helper's schedule tours point at.
@@ -360,7 +365,7 @@ private fun BoxScope.ScheduleDeleteZone(isOverDeleteZone: Boolean) {
                 AppTheme.colors.error.copy(alpha = if (isOverDeleteZone) 0.9f else 0.25f),
                 AppTheme.shapes.tag
             ),
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        horizontalArrangement = Arrangement.spacedBy(spacing08, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -484,8 +489,8 @@ private fun ScheduleDragGhost(item: ScheduleItem, drag: ScheduleDragState) {
                 shadowElevation = DRAGGED_ITEM_ELEVATION
             }
             .background(AppTheme.colors.surfaceContainerHigh, CARD_SHAPE)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(horizontal = spacing12, vertical = spacing08),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -525,23 +530,23 @@ private const val FILE_DROP_SCRIM_ALPHA = 0.16f
 private val FILE_DROP_BORDER = 3.dp
 
 /** The list's inset above its first row, which the insertion mark is measured from. */
-private val LIST_TOP_PADDING = 6.dp
+private val LIST_TOP_PADDING = spacing04
 
 /** The insertion mark: over the drop scrim, so it reads as where the drop lands. */
 private const val DROP_MARK_Z_INDEX = 6f
 
 private val DROP_MARK_HEIGHT = 3.dp
 
-private val DROP_MARK_INSET = 8.dp
+private val DROP_MARK_INSET = spacing08
 
 /** Test handle for the line a drop will land on. */
 internal const val SCHEDULE_DROP_MARK_TAG = "schedule_drop_mark"
 
 private val FILE_DROP_CALLOUT_ELEVATION = 6.dp
 
-private val FILE_DROP_CALLOUT_PADDING_H = 20.dp
+private val FILE_DROP_CALLOUT_PADDING_H = spacing20
 
-private val FILE_DROP_CALLOUT_PADDING_V = 14.dp
+private val FILE_DROP_CALLOUT_PADDING_V = spacing12
 
 private val SKIPPED_FILES_MARGIN = 16.dp
 

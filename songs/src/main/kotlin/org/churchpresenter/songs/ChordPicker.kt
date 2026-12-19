@@ -45,6 +45,9 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 
 /**
  * Any chord at all, built from a root and a type — for the chords a key's seven do not cover.
@@ -65,9 +68,9 @@ internal fun ChordPicker(songKey: String, flats: Boolean, onInsertChord: (String
     val chord = ChordTransposer.nameOf(root, useFlats) + quality
 
     Row(
-        modifier = Modifier.clickable { open = !open }.padding(vertical = 2.dp),
+        modifier = Modifier.clickable { open = !open }.padding(vertical = spacing02),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         ZoneLabel(stringResource(Res.string.song_chord_build))
         Icon(
@@ -79,11 +82,11 @@ internal fun ChordPicker(songKey: String, flats: Boolean, onInsertChord: (String
     }
     if (!open) return
 
-    Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(top = 3.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = spacing02),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
         ) {
             ZoneLabel(stringResource(Res.string.song_chord_root), modifier = Modifier.weight(1f))
             TooltipWrapper(tooltip = stringResource(Res.string.song_chord_prefer_sharps)) {
@@ -94,18 +97,18 @@ internal fun ChordPicker(songKey: String, flats: Boolean, onInsertChord: (String
             }
         }
         FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
-            verticalArrangement = Arrangement.spacedBy(5.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
+            verticalArrangement = Arrangement.spacedBy(spacing04),
         ) {
             for (pitch in 0 until PITCH_CLASSES) {
                 val name = ChordTransposer.nameOf(pitch, useFlats)
                 ChordChip(name, highlighted = pitch == root, onClick = { root = pitch })
             }
         }
-        ZoneLabel(stringResource(Res.string.song_chord_type), modifier = Modifier.padding(top = 3.dp))
+        ZoneLabel(stringResource(Res.string.song_chord_type), modifier = Modifier.padding(top = spacing02))
         FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
-            verticalArrangement = Arrangement.spacedBy(5.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing04),
+            verticalArrangement = Arrangement.spacedBy(spacing04),
         ) {
             val major = stringResource(Res.string.song_chord_major)
             ChordTransposer.CHORD_QUALITIES.forEach { q ->
@@ -115,7 +118,7 @@ internal fun ChordPicker(songKey: String, flats: Boolean, onInsertChord: (String
         StandardButton(
             text = stringResource(Res.string.song_insert_named_chord, chord),
             onClick = { onInsertChord(chord) },
-            modifier = Modifier.padding(top = 3.dp),
+            modifier = Modifier.padding(top = spacing02),
             hierarchy = ButtonHierarchy.Secondary,
             intent = ButtonIntent.Neutral,
         )
@@ -157,6 +160,6 @@ internal fun ChordChip(text: String, highlighted: Boolean, onClick: () -> Unit) 
                 AppTheme.shapes.tile,
             )
             .chipClick(onClick = onClick)
-            .padding(horizontal = 9.dp, vertical = 5.dp),
+            .padding(horizontal = spacing08, vertical = spacing04),
     )
 }

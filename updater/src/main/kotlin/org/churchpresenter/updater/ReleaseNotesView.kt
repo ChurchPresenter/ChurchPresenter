@@ -47,6 +47,11 @@ import org.churchpresenter.sharedui.composables.SettingsScrollbar
 import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
 import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 private val PanelShape = DefaultAppShapes.panel
 private val GroupChipShape = DefaultAppShapes.tile
@@ -75,18 +80,20 @@ internal fun ReleaseNotesPanel(groups: List<NotesGroup>, onOpenUrl: (String) -> 
             modifier = Modifier
                 .fillMaxWidth()
                 .verticalScroll(scrollState)
-                .padding(start = 14.dp, end = 14.dp + SettingsScrollbarGutter, top = 4.dp, bottom = 10.dp),
+                .padding(
+                    start = spacing12, end = spacing12 + SettingsScrollbarGutter, top = spacing04, bottom = spacing10,
+                ),
         ) {
             groups.forEachIndexed { index, group ->
                 val (icon, accent) = groupStyle(group.title, index)
-                Column(modifier = Modifier.padding(top = 12.dp)) {
+                Column(modifier = Modifier.padding(top = spacing12)) {
                     if (group.title != null) GroupTitle(group.title, icon, accent)
                     group.lines.forEach { line -> NotesLineRow(line, accent, onOpenUrl) }
                 }
             }
         }
         // Inset from the panel's rounded border so the bar's ends stay inside the corners.
-        Box(modifier = Modifier.matchParentSize().padding(vertical = 6.dp, horizontal = 3.dp)) {
+        Box(modifier = Modifier.matchParentSize().padding(vertical = spacing04, horizontal = spacing02)) {
             SettingsScrollbar(scrollState)
         }
     }
@@ -95,8 +102,8 @@ internal fun ReleaseNotesPanel(groups: List<NotesGroup>, onOpenUrl: (String) -> 
 @Composable
 private fun GroupTitle(title: String, icon: ImageVector, accent: Color) {
     Row(
-        modifier = Modifier.padding(bottom = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.padding(bottom = spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
@@ -117,13 +124,13 @@ private fun GroupTitle(title: String, icon: ImageVector, accent: Color) {
 @Composable
 private fun NotesLineRow(line: NotesLine, accent: Color, onOpenUrl: (String) -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 3.dp, top = 4.dp, bottom = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(9.dp),
+        modifier = Modifier.fillMaxWidth().padding(start = spacing02, top = spacing04, bottom = spacing04),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         if (line.bullet) {
             Box(
                 modifier = Modifier
-                    .padding(top = 7.dp)
+                    .padding(top = spacing08)
                     .size(5.dp)
                     .background(accent.copy(alpha = BULLET_ALPHA), CircleShape),
             )

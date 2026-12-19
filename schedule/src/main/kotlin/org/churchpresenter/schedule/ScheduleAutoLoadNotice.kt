@@ -47,6 +47,7 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing08
 
 /**
  * `Loading Sunday Morning in 1 h 20 min` and a **Load now** button: the calendar's next planned
@@ -136,7 +137,7 @@ internal fun LoadServiceNowConfirm(
             )
         },
         dismissButton = {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
                 StandardButton(
                     text = stringResource(Res.string.cancel),
                     onClick = onDismiss,
@@ -159,7 +160,7 @@ private fun NoticeRow(icon: Painter, text: String, action: String, onAction: () 
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(spacing08)
     ) {
         Icon(painter = icon, contentDescription = null, tint = scheme.primary, modifier = Modifier.size(14.dp))
         Text(

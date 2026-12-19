@@ -59,6 +59,10 @@ import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing16
 
 // =============================================================================
 // Duplicate Finder Tab
@@ -74,7 +78,9 @@ fun DuplicateFinderTab() {
         // When keep folder changes, auto-mark files outside it for deletion
         LaunchedEffect(keepFolder, filteredGroups) { autoMark() }
 
-        Row(modifier = Modifier.fillMaxSize().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(modifier = Modifier.fillMaxSize().padding(
+            spacing16,
+        ), horizontalArrangement = Arrangement.spacedBy(spacing16)) {
             // Left panel — controls
             DuplicateControlsPanel()
 
@@ -307,7 +313,7 @@ private fun DuplicateFinderState.DuplicateControlsPanel() {
     val leftScrollState = rememberScrollState()
     Column(
         modifier = Modifier.width(360.dp).fillMaxHeight().verticalScroll(leftScrollState),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+        verticalArrangement = Arrangement.spacedBy(spacing10)
     ) {
         Text(
             Strings.dupesTitle,
@@ -339,7 +345,7 @@ private fun DuplicateFinderState.DuplicateControlsPanel() {
 private fun DuplicateFinderState.DuplicateScanControls() {
     val pickers = LocalConverterPickers.current
     // Folder picker
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         StandardButton(
             text = Strings.selectFolder,
             icon = rememberVectorPainter(Icons.Default.Folder),
@@ -509,7 +515,7 @@ private fun DuplicateFinderState.DuplicateHomoglyphSection() {
         homoglyphFiles!!.take(5).forEach { f ->
             Text(f.name, style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
-                modifier = Modifier.padding(start = 8.dp))
+                modifier = Modifier.padding(start = spacing08))
         }
         if (homoglyphFiles!!.size > 5) {
             Text(Strings.andNMore(homoglyphFiles!!.size - 5),
@@ -560,7 +566,7 @@ private fun DuplicateFinderState.DuplicateSanitizeSection() {
         sanitizeFiles!!.take(5).forEach { f ->
             Text(f.name, style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
-                modifier = Modifier.padding(start = 8.dp))
+                modifier = Modifier.padding(start = spacing08))
         }
         if (sanitizeFiles!!.size > 5) {
             Text(Strings.andNMore(sanitizeFiles!!.size - 5),
@@ -593,7 +599,7 @@ private fun DuplicateFinderState.DuplicateFilters() {
     val allCategories = listOf("Same song number", "Same title", "Similar lyrics")
     val categoryLabels = mapOf("Same song number" to Strings.catSameNumber, "Same title" to Strings.catSameTitle,
         "Similar lyrics" to Strings.catSimilarLyrics)
-    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
         allCategories.forEach { cat ->
             FilterChip(
                 label = categoryLabels[cat] ?: cat,
@@ -606,7 +612,7 @@ private fun DuplicateFinderState.DuplicateFilters() {
         }
     }
 
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         Text(Strings.minSim, style = AppTheme.typography.caption)
         Slider(
             value = filterMinSimilarity.toDouble(),
@@ -618,7 +624,7 @@ private fun DuplicateFinderState.DuplicateFilters() {
         )
     }
 
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
         Text(Strings.filesPerGroup, style = AppTheme.typography.caption)
         TextField(value = filterMinFiles.toString(),
             onValueChange = { v -> v.filter { it.isDigit() }.toIntOrNull()?.let { if (it >= 2) filterMinFiles = it } },

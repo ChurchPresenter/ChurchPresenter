@@ -65,6 +65,10 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing32
 
 /** How many pictures or slides a preview shows -- the first ten, and it says so. */
 const val PREVIEW_CAP: Int = 10
@@ -93,8 +97,10 @@ private val PICTURE_EXTENSIONS = setOf("jpg", "jpeg", "png", "gif", "webp", "bmp
 @Composable
 fun PresetPreview(item: ScheduleItem, sources: PreviewSources, modifier: Modifier = Modifier) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-        modifier = modifier.fillMaxWidth().padding(start = 34.dp, end = 10.dp, top = 4.dp, bottom = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
+        modifier = modifier.fillMaxWidth().padding(
+            start = spacing32, end = spacing10, top = spacing04, bottom = spacing08,
+        ),
     ) {
         when (item) {
             is ScheduleItem.PictureItem -> PicturePreview(item)
@@ -317,7 +323,9 @@ private fun PreviewFrame(background: Color? = null, content: @Composable () -> U
 @Composable
 private fun ThumbnailStrip(thumbs: List<ImageBitmap>) {
     val scheme = AppTheme.colors
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(spacing04), verticalArrangement = Arrangement.spacedBy(spacing04),
+    ) {
         thumbs.forEach { bitmap ->
             Image(
                 bitmap = bitmap,

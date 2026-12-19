@@ -71,6 +71,11 @@ import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /**
  * Switches props on and off air, and keeps them (`docs/SHOW_CONTROL.md`, Props): a logo bug, a
@@ -129,15 +134,15 @@ internal fun PropsDialogContent(
                 modifier = Modifier
                     .weight(1f)
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = LIVE_TOOL_BODY_PADDING, vertical = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                    .padding(horizontal = LIVE_TOOL_BODY_PADDING, vertical = spacing16),
+                verticalArrangement = Arrangement.spacedBy(spacing04),
             ) {
                 if (props.isEmpty() && editing == null) {
                     Text(
                         stringResource(Res.string.props_empty),
                         style = AppTheme.typography.body,
                         color = AppTheme.colors.onSurfaceVariant,
-                        modifier = Modifier.fillMaxWidth().liveToolPanel().padding(14.dp),
+                        modifier = Modifier.fillMaxWidth().liveToolPanel().padding(spacing12),
                     )
                 }
                 props.forEach { prop ->
@@ -187,13 +192,13 @@ private fun PropRow(
     val shape = AppTheme.shapes.m
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing10),
         modifier = Modifier
             .fillMaxWidth()
             .height(PROP_ROW_HEIGHT)
             .liveToolPanel()
             .then(if (editing) Modifier.border(1.5.dp, AppTheme.colors.primary, shape) else Modifier)
-            .padding(start = 10.dp, end = 6.dp),
+            .padding(start = spacing10, end = spacing04),
     ) {
         LiveToolChip(LiveTool.PROPS, rememberVectorPainter(Icons.Outlined.Layers), onAir = on)
         Row(
@@ -234,14 +239,14 @@ private fun PropEditor(
     onChoosePicture: suspend () -> String?,
 ) {
     val scope = rememberCoroutineScope()
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing10)) {
         TextField(
             value = draft.name,
             onValueChange = { onChange(draft.copy(name = it)) },
             label = stringResource(Res.string.props_name),
             modifier = Modifier.fillMaxWidth().testTag(PROP_NAME_TAG),
         )
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             PropKind.entries.forEach { kind ->
                 FilterChip(
                     label = stringResource(kind.label),
@@ -251,7 +256,7 @@ private fun PropEditor(
                 )
             }
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             PropCorner.entries.forEach { corner ->
                 FilterChip(
                     label = stringResource(corner.label),

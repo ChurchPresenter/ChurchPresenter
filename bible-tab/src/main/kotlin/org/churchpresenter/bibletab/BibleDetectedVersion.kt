@@ -52,6 +52,9 @@ import org.jetbrains.compose.resources.stringResource
 import org.json.JSONObject
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 private val VERSION_POPOVER_WIDTH = 240.dp
 private const val FIRST_ROW_TINT = 0.14f
@@ -102,7 +105,7 @@ internal fun DetectedVersion(label: String) {
                 .keyboardFocusRing(shape)
                 .clip(shape)
                 .chipClick(role = Role.Button) { open = !open }
-                .padding(horizontal = 4.dp),
+                .padding(horizontal = spacing04),
         )
         if (open) {
             Popup(
@@ -137,9 +140,11 @@ private fun DetectedVersionPopover(versions: List<VersionGuess>, onClose: () -> 
     ) {
         Column(modifier = Modifier.width(VERSION_POPOVER_WIDTH)) {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(start = 10.dp, end = 6.dp, top = 5.dp, bottom = 5.dp),
+                modifier = Modifier.fillMaxWidth().padding(
+                    start = spacing10, end = spacing04, top = spacing04, bottom = spacing04,
+                ),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(7.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing08),
             ) {
                 Icon(
                     painter = painterResource(IconRes.drawable.ic_storage_bible),
@@ -162,11 +167,11 @@ private fun DetectedVersionPopover(versions: List<VersionGuess>, onClose: () -> 
                 )
             }
             HorizontalDivider(color = AppTheme.colors.outlineVariant)
-            Column(modifier = Modifier.padding(4.dp)) {
+            Column(modifier = Modifier.padding(spacing04)) {
                 versions.forEachIndexed { index, version -> DetectedVersionRow(index + 1, version) }
             }
             HorizontalDivider(color = AppTheme.colors.outlineVariant)
-            Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)) {
+            Column(modifier = Modifier.padding(horizontal = spacing10, vertical = spacing04)) {
                 listOf(
                     Res.string.bible_stt_detected_version_tooltip,
                     Res.string.bible_cross_references_dismiss_hint,
@@ -191,9 +196,9 @@ private fun DetectedVersionRow(rank: Int, version: VersionGuess) {
                 if (first) AppTheme.colors.primary.copy(alpha = FIRST_ROW_TINT) else Color.Transparent,
                 AppTheme.shapes.chip,
             )
-            .padding(horizontal = 6.dp, vertical = 5.dp),
+            .padding(horizontal = spacing04, vertical = spacing04),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(9.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
     ) {
         Text(
             text = rank.toString(),

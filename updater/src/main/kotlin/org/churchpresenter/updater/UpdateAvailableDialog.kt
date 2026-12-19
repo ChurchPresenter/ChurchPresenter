@@ -46,6 +46,9 @@ import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import androidx.compose.foundation.layout.width
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing28
 
 /**
  * The temp-file suffix for a downloaded installer, inferred from the release asset's URL so the
@@ -228,7 +231,7 @@ internal fun UpdateAvailableContent(
             BetaRow(participateInPrereleases, onParticipateInPrereleasesChange)
             if (isManualCheck) {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 28.dp, vertical = 6.dp),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = spacing28, vertical = spacing04),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
@@ -244,7 +247,7 @@ internal fun UpdateAvailableContent(
                 }
             }
             HorizontalDivider(
-                modifier = Modifier.padding(top = 12.dp),
+                modifier = Modifier.padding(top = spacing12),
                 color = AppTheme.colors.outlineVariant,
             )
 

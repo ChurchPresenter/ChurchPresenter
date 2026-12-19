@@ -46,6 +46,10 @@ import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
 
 private const val BADGE_FILL_ALPHA = 0.16f
 
@@ -73,13 +77,15 @@ internal fun ProfilePageHeader(
 ) {
     val palette = profilesPalette()
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing04)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing10),
+            ) {
                 // The title and its badge take the line, the title giving way only when it must.
                 Row(
                     modifier = Modifier.weight(1f),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing10),
                 ) {
                     Text(
                         text = stringResource(Res.string.profile_page_title, profile.displayName(), page.label()),
@@ -97,13 +103,13 @@ internal fun ProfilePageHeader(
                 if (!page.hasDetailSwitch) FoldLinks(onFoldAll, onOpenAll)
             }
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(spacing04),
+                verticalArrangement = Arrangement.spacedBy(spacing04),
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing04),
                 ) {
                     linkState()
                 }
@@ -118,7 +124,7 @@ internal fun ProfilePageHeader(
             }
         }
         if (page.hasDetailSwitch) {
-            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(spacing04)) {
                 RowSegmented(
                     options = listOf(
                         RowOption(
@@ -167,9 +173,9 @@ internal fun OutputChip(label: String) {
             .height(22.dp)
             .clip(AppTheme.shapes.full)
             .background(AppTheme.colors.primaryContainer)
-            .padding(horizontal = 9.dp),
+            .padding(horizontal = spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(5.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         Box(Modifier.size(6.dp).background(AppTheme.colors.success, CircleShape))
         Text(
@@ -192,9 +198,9 @@ private fun AssignOutputChip(onClick: () -> Unit) {
             .clip(AppTheme.shapes.full)
             .chipClick(onClick = onClick)
             .testTag(ASSIGN_OUTPUT_TAG)
-            .padding(horizontal = 8.dp),
+            .padding(horizontal = spacing08),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(3.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing02),
     ) {
         Icon(Icons.Filled.Add, contentDescription = null, tint = palette.faintText, modifier = Modifier.size(12.dp))
         Text(
@@ -239,7 +245,7 @@ internal fun ProfileModeBadge(displayMode: String) {
         maxLines = 1,
         modifier = Modifier
             .background(color.copy(alpha = BADGE_FILL_ALPHA), AppTheme.shapes.tag)
-            .padding(horizontal = 5.dp, vertical = 2.dp),
+            .padding(horizontal = spacing04, vertical = spacing02),
     )
 }
 

@@ -1,6 +1,8 @@
 package org.churchpresenter.schedule
 
 import androidx.compose.foundation.layout.Arrangement
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -10,7 +12,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.field.TextField
@@ -50,8 +51,8 @@ fun RowActionFields(
     onChange: (Action) -> Unit,
 ) {
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         when (action) {

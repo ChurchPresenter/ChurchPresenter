@@ -39,6 +39,8 @@ import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing24
 
 private val DIALOG_SIZE = DpSize(440.dp, 190.dp)
 
@@ -70,7 +72,7 @@ fun showAlreadyRunningDialog(
 @Composable
 internal fun AlreadyRunningContent(onDismiss: () -> Unit) {
     Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
-        Column(modifier = Modifier.padding(24.dp)) {
+        Column(modifier = Modifier.padding(spacing24)) {
             Row(verticalAlignment = Alignment.Top) {
                 Icon(
                     painter = painterResource(IconRes.drawable.ic_app_icon),
@@ -79,7 +81,7 @@ internal fun AlreadyRunningContent(onDismiss: () -> Unit) {
                     modifier = Modifier.size(44.dp),
                 )
                 Spacer(Modifier.width(16.dp))
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
                     Text(
                         text = stringResource(Res.string.already_running_title),
                         style = AppTheme.typography.title,

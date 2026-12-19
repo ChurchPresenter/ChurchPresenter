@@ -35,6 +35,8 @@ import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing16
 
 private const val DARK_LUMINANCE = 0.5f
 
@@ -96,9 +98,9 @@ internal fun ScheduleViewQrContent(url: String, onDismiss: () -> Unit) {
     val qrBitmap = remember(url) { connectionQrBitmap(url) }
     Panel(modifier = Modifier.fillMaxSize(), color = AppTheme.colors.background) {
         Column(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
+            modifier = Modifier.fillMaxSize().padding(spacing16),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            verticalArrangement = Arrangement.spacedBy(spacing10)
         ) {
             if (qrBitmap != null) {
                 Image(

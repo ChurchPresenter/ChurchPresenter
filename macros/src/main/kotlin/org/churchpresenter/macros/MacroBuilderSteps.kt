@@ -63,12 +63,17 @@ import org.churchpresenter.strings.generated.resources.macro_builder_undo
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 
 /** The macro's steps, top to bottom: picked to edit, dragged to reorder, removed with an Undo. */
 @Composable
 internal fun MacroBuilderSteps(model: MacroBuilderModel, rows: List<ScheduleItem>, modifier: Modifier = Modifier) {
     val macro = model.selected ?: return
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = modifier) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing08), modifier = modifier) {
         HorizontalDivider(color = AppTheme.colors.outlineVariant)
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(Res.string.macro_builder_steps), fontSize = AppTheme.typography.subtitle.fontSize,
@@ -89,7 +94,7 @@ internal fun MacroBuilderSteps(model: MacroBuilderModel, rows: List<ScheduleItem
                     stringResource(Res.string.macro_builder_no_steps),
                     fontSize = AppTheme.typography.caption.fontSize,
                     color = AppTheme.colors.onSurfaceVariant,
-                    modifier = Modifier.padding(vertical = 12.dp),
+                    modifier = Modifier.padding(vertical = spacing12),
                 )
             }
             val pitch = with(LocalDensity.current) { (STEP_HEIGHT + STEP_GAP).toPx() }
@@ -119,12 +124,12 @@ private fun StepRow(
     val detail = actionDetail(action, rows)
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing08),
         modifier = Modifier.reorderPlacement(reorder, index, shape).fillMaxWidth(),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing10),
             modifier = Modifier
                 .weight(1f)
                 .height(STEP_HEIGHT)
@@ -148,7 +153,7 @@ private fun StepRow(
                     if (by != 0) model.moveStep(index, index + by)
                     by != 0
                 }
-                .padding(start = 10.dp, end = 6.dp),
+                .padding(start = spacing10, end = spacing04),
         ) {
             val handle = stringResource(Res.string.macro_builder_drag_step, index + 1)
             Icon(
@@ -164,7 +169,7 @@ private fun StepRow(
             ) { Text((index + 1).toString(), fontSize = AppTheme.typography.captionSmall.fontSize,
                 fontWeight = FontWeight.Bold) }
             GroupBadge(group)
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(spacing02)) {
                 Text(
                     title,
                     fontSize = AppTheme.typography.label.fontSize,
@@ -208,7 +213,7 @@ internal fun GroupBadge(group: MacroActionGroup) {
         color = group.color,
         textAlign = TextAlign.Center,
         modifier = Modifier.widthIn(min = BADGE_MIN_WIDTH).clip(AppTheme.shapes.xs)
-            .background(group.badge).padding(horizontal = 7.dp, vertical = 3.dp),
+            .background(group.badge).padding(horizontal = spacing08, vertical = spacing02),
     )
 }
 
@@ -220,7 +225,7 @@ private fun UndoBar(text: String, onUndo: () -> Unit) {
         modifier = Modifier.fillMaxWidth().height(UNDO_HEIGHT).clip(shape)
             .background(AppTheme.colors.surfaceContainerHigh)
             .border(1.dp, AppTheme.colors.outlineVariant, shape)
-            .padding(start = 12.dp, end = 4.dp),
+            .padding(start = spacing12, end = spacing04),
     ) {
         Text(text, fontSize = AppTheme.typography.caption.fontSize, color = AppTheme.colors.onSurface,
             modifier = Modifier.weight(1f))
@@ -233,7 +238,7 @@ private fun UndoBar(text: String, onUndo: () -> Unit) {
 }
 
 private val STEP_HEIGHT = 52.dp
-private val STEP_GAP = 6.dp
+private val STEP_GAP = spacing04
 private val UNDO_HEIGHT = 34.dp
 private val BADGE_MIN_WIDTH = 74.dp
 private const val SELECTED_ALPHA = 0.14f

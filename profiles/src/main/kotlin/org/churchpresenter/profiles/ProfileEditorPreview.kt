@@ -21,7 +21,6 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_adjust
@@ -47,6 +46,8 @@ import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing10
 
 /**
  * What the Adjust handles can reach on the page being edited, pointed where its Text rows are --
@@ -214,13 +215,13 @@ internal fun AdjustSwitch(
     /** On such a page, whether none of its boxes is on yet -- the note says where to turn one on. */
     noBoxes: Boolean = false,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(spacing04)) {
         Row(
             modifier = Modifier
                 .toggleRow(value = checked, role = Role.Switch, onValueChange = onChange)
                 .testTag(ADJUST_SWITCH_TAG),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing10),
         ) {
             SwitchControl(checked = checked, onCheckedChange = null)
             Text(
@@ -276,7 +277,7 @@ internal fun ResetPositionsKey(
     /** Its explanation beside it -- left off in a toolbar, where the key sits among others. */
     note: Boolean = true,
 ) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing10)) {
         StandardButton(
             text = stringResource(Res.string.profile_reset_positions),
             onClick = positions.onReset,

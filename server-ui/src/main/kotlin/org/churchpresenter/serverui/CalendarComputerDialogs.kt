@@ -1,6 +1,10 @@
 package org.churchpresenter.serverui
 
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.selection.RadioControl
 import androidx.compose.foundation.background
@@ -159,7 +163,7 @@ private fun AddComputerForm(
             label = stringResource(Res.string.calendar_computer_add_name),
             placeholder = stringResource(Res.string.calendar_computer_add_name_placeholder),
         )
-        FieldHeading(stringResource(Res.string.calendar_computer_add_role), Modifier.padding(top = 6.dp))
+        FieldHeading(stringResource(Res.string.calendar_computer_add_role), Modifier.padding(top = spacing04))
         RoleCard(
             value = CalendarSyncSettings.ROLE_FOLLOWER,
             selected = role,
@@ -227,9 +231,9 @@ private fun RoleCard(
             .background(if (on) primary.copy(alpha = SELECTED_ALPHA) else Color.Transparent, shape)
             .border(1.5.dp, if (on) primary else AppTheme.colors.outlineVariant, shape)
             .selectable(selected = on, role = Role.RadioButton, onClick = { onSelect(value) })
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = spacing12, vertical = spacing12),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(spacing12),
     ) {
         IconChip(icon, tint, size = 32.dp)
         Column(modifier = Modifier.weight(1f)) {
@@ -253,7 +257,7 @@ private fun JoinReady(join: CalendarJoin, name: String, io: JoinCodeIo, onDone: 
     val subject = stringResource(Res.string.calendar_computer_email_subject)
     val body = stringResource(Res.string.calendar_computer_email_body, code)
     DialogBody {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             FieldHeading(
                 stringResource(
                     Res.string.calendar_computer_code_for,
@@ -268,8 +272,8 @@ private fun JoinReady(join: CalendarJoin, name: String, io: JoinCodeIo, onDone: 
                 .fillMaxWidth()
                 .background(AppTheme.colors.surfaceContainerLowest, AppTheme.shapes.card)
                 .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.card)
-                .padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+                .padding(spacing12),
+            verticalArrangement = Arrangement.spacedBy(spacing10),
         ) {
             Text(
                 code,
@@ -287,7 +291,7 @@ private fun JoinReady(join: CalendarJoin, name: String, io: JoinCodeIo, onDone: 
                 icon = rememberVectorPainter(Icons.Outlined.ContentCopy),
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             WideKey(text = saveTitle, icon = Icons.Outlined.FolderOpen) {
                 scope.launch { io.save(join, saveTitle, filter)?.let { note = savedFormat.format(it) } }
             }
@@ -305,7 +309,7 @@ private fun JoinReady(join: CalendarJoin, name: String, io: JoinCodeIo, onDone: 
             modifier = Modifier
                 .fillMaxWidth()
                 .background(AppTheme.colors.surfaceContainerHigh, AppTheme.shapes.card)
-                .padding(horizontal = 12.dp, vertical = 10.dp),
+                .padding(horizontal = spacing12, vertical = spacing10),
         )
     }
     DialogFooter {
@@ -441,7 +445,7 @@ private fun CodeField(
     Column(
         modifier = Modifier
             .fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(spacing04),
     ) {
         TextField(
             value = text,
@@ -453,7 +457,7 @@ private fun CodeField(
             invalid = parsed != null && parsed !is JoinParse.Ok,
             name = label,
         )
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing08)) {
             Text(
                 hint,
                 style = AppTheme.typography.captionSmall,

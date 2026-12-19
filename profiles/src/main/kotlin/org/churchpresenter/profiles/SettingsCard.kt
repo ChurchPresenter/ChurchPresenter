@@ -21,6 +21,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing08
+import org.churchpresenter.theme.spacing10
+import org.churchpresenter.theme.spacing12
+import org.churchpresenter.theme.spacing16
 
 /** The corner radius every System settings card is drawn with. */
 private val SettingsCardShape = DefaultAppShapes.panel
@@ -50,9 +55,11 @@ fun SettingsCard(
             .border(1.dp, AppTheme.colors.outlineVariant, SettingsCardShape)
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 11.dp),
+            modifier = Modifier.fillMaxWidth().padding(
+                start = spacing16, end = spacing16, top = spacing12, bottom = spacing10,
+            ),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing12),
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -66,14 +73,14 @@ fun SettingsCard(
                         text = subtitle,
                         style = AppTheme.typography.caption,
                         color = AppTheme.colors.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 2.dp),
+                        modifier = Modifier.padding(top = spacing02),
                     )
                 }
             }
             if (headerTrailing != null) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(7.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing08),
                     content = headerTrailing,
                 )
             }
@@ -94,6 +101,6 @@ fun SettingsCardBadge(text: String, container: Color, content: Color) {
         modifier = Modifier
             .clip(CircleShape)
             .background(container)
-            .padding(horizontal = 9.dp, vertical = 3.dp),
+            .padding(horizontal = spacing08, vertical = spacing02),
     )
 }

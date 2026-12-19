@@ -1,6 +1,10 @@
 package org.churchpresenter.theme.components
 
 import androidx.compose.foundation.Canvas
+import org.churchpresenter.theme.spacing01
+import org.churchpresenter.theme.spacing02
+import org.churchpresenter.theme.spacing04
+import org.churchpresenter.theme.spacing10
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
@@ -62,10 +66,10 @@ private const val HOVER_RIM_ALPHA = 0.55f
 private val BOX_SIZE = 18.dp
 
 /** Material draws its checkbox and radio 18dp inside a 20dp box; this is the difference. */
-private val CONTROL_PADDING = 1.dp
+private val CONTROL_PADDING = spacing01
 private val RADIO_DOT = 7.dp
 private val CHIP_HEIGHT = 32.dp
-private val SEGMENT_INSET = 3.dp
+private val SEGMENT_INSET = spacing02
 
 // The check mark, as fractions of the box.
 private const val CHECK_START_X = 0.24f
@@ -300,8 +304,8 @@ fun RaisedChip(
                 role = Role.Checkbox,
                 onClick = onClick,
             )
-            .padding(horizontal = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+            .padding(horizontal = spacing10),
+        horizontalArrangement = Arrangement.spacedBy(spacing04),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         CompositionLocalProvider(LocalContentColor provides fill.ink) {

@@ -1,6 +1,7 @@
 package org.churchpresenter.calendar.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import org.churchpresenter.theme.spacing04
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -10,7 +11,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_pick_all_books
 import org.churchpresenter.calendar.generated.resources.calendar_preset_kind_all
@@ -69,7 +69,7 @@ private fun presetKindLabel(kind: PresetKind): String = stringResource(
 @Composable
 internal fun PresetKindScope(presets: List<ItemPreset>, selected: PresetKind?, onSelect: (PresetKind?) -> Unit) {
     val counts = remember(presets) { presets.groupingBy { presetKindOf(it.item) }.eachCount() }
-    Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(spacing04)) {
         PickChip(
             label = stringResource(Res.string.calendar_preset_kind_all) + "  " + presets.size,
             selected = selected == null,
