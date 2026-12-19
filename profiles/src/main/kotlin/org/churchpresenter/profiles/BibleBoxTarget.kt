@@ -1,15 +1,15 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.presenter.styleElement
-import org.churchpresenter.presenter.BibleStyleElement
 import androidx.compose.runtime.Composable
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.profile_box
-import org.churchpresenter.strings.generated.resources.profile_box_pick_translation
+import org.churchpresenter.presenter.BibleStyleElement
 import org.churchpresenter.presenter.bibleBoxKey
+import org.churchpresenter.presenter.styleElement
 import org.churchpresenter.settings.TextBox
 import org.churchpresenter.settings.boxAt
 import org.churchpresenter.settings.withBox
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.profile_box
+import org.churchpresenter.strings.generated.resources.profile_box_pick_translation
 import org.jetbrains.compose.resources.stringResource
 
 /**

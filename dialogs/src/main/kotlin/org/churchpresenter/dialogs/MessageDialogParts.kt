@@ -1,10 +1,5 @@
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.hosanna.composables.interaction.chipClick
-import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
-import org.churchpresenter.hosanna.composables.model.SegmentedOption
-import org.churchpresenter.hosanna.composables.button.SegmentedButton
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,6 +23,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.SegmentedButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.interaction.chipClick
+import org.churchpresenter.hosanna.composables.model.SegmentedButtonSize
+import org.churchpresenter.hosanna.composables.model.SegmentedOption
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.message_duration
 import org.churchpresenter.strings.generated.resources.message_duration_custom
@@ -37,8 +37,8 @@ import org.churchpresenter.strings.generated.resources.message_insert_blank
 import org.churchpresenter.strings.generated.resources.message_one_minute
 import org.churchpresenter.strings.generated.resources.message_preview_empty
 import org.churchpresenter.strings.generated.resources.message_seconds_short
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /** The blanks a message is most often written with, one click each to add to the text. */
 @Composable

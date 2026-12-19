@@ -1,12 +1,12 @@
 package org.churchpresenter.app.churchpresenter.remote
 
-import java.io.File
-import org.churchpresenter.core.models.songs.SongItem
 import kotlinx.coroutines.flow.MutableSharedFlow
 import org.churchpresenter.app.churchpresenter.ScheduleActions
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.server.RemoteEventType
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.server.RemoteEventType
+import org.churchpresenter.settings.AppSettings
+import java.io.File
 
 private const val SUMMARY_PREVIEW_CHARS = 60
 

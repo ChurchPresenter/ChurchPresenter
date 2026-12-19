@@ -1,8 +1,6 @@
 package org.churchpresenter.helper.intent
 
 import org.churchpresenter.helper.action.GuideStep
-import org.churchpresenter.strings.generated.resources.bible_catalog_download
-import org.churchpresenter.strings.generated.resources.helper_hint_bible_catalog
 import org.churchpresenter.helper.action.GuideTour
 import org.churchpresenter.helper.action.HelperAction
 import org.churchpresenter.helper.helperText
@@ -10,17 +8,19 @@ import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.SettingsPage
 import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.edit_song
-import org.churchpresenter.strings.generated.resources.helper_hint_add_song_language
-import org.churchpresenter.strings.generated.resources.helper_hint_settings
 import org.churchpresenter.strings.generated.resources.add_bible_translation
 import org.churchpresenter.strings.generated.resources.bible_catalog_button
+import org.churchpresenter.strings.generated.resources.bible_catalog_download
+import org.churchpresenter.strings.generated.resources.edit_song
+import org.churchpresenter.strings.generated.resources.helper_hint_add_song_language
 import org.churchpresenter.strings.generated.resources.helper_hint_bible_add_translation
+import org.churchpresenter.strings.generated.resources.helper_hint_bible_catalog
 import org.churchpresenter.strings.generated.resources.helper_hint_bible_download
 import org.churchpresenter.strings.generated.resources.helper_hint_bible_page
 import org.churchpresenter.strings.generated.resources.helper_hint_chord_palette
 import org.churchpresenter.strings.generated.resources.helper_hint_chords_switch
 import org.churchpresenter.strings.generated.resources.helper_hint_pick_and_edit
+import org.churchpresenter.strings.generated.resources.helper_hint_settings
 import org.churchpresenter.strings.generated.resources.song_add_translation
 import org.churchpresenter.strings.generated.resources.song_chords
 

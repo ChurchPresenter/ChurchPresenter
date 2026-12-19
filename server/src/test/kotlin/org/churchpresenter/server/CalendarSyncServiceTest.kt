@@ -1,8 +1,8 @@
 package org.churchpresenter.server
 
 import kotlinx.coroutines.cancelAndJoin
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -17,11 +17,11 @@ import org.churchpresenter.core.models.songs.SongFileParser
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.settings.CalendarSyncSettings
 import java.io.File
-import java.time.Instant
-import java.time.Duration
 import java.io.IOException
 import java.nio.file.Files
 import java.security.MessageDigest
+import java.time.Duration
+import java.time.Instant
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals

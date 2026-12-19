@@ -1,9 +1,5 @@
 package org.churchpresenter.server
 
-import org.churchpresenter.lowerthird.LowerThirdClip
-import org.churchpresenter.lowerthird.LowerThirdKey
-import org.churchpresenter.lowerthird.LowerThirdSequencer
-import org.churchpresenter.lowerthird.render.LottieRenderCache
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
@@ -12,17 +8,21 @@ import io.ktor.server.application.ApplicationCall
 import io.ktor.server.response.respond
 import io.ktor.server.response.respondText
 import io.ktor.websocket.readText
-import java.io.File
-import java.io.IOException
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
-import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.Json
-import org.churchpresenter.settings.AtemSettings
-import org.churchpresenter.lowerthird.render.isLottieFile
 import org.churchpresenter.atem.AtemClient
 import org.churchpresenter.atem.AtemConnectionManager
 import org.churchpresenter.atem.AtemKey
+import org.churchpresenter.lowerthird.LowerThirdClip
+import org.churchpresenter.lowerthird.LowerThirdKey
+import org.churchpresenter.lowerthird.LowerThirdSequencer
+import org.churchpresenter.lowerthird.render.LottieRenderCache
+import org.churchpresenter.lowerthird.render.isLottieFile
+import org.churchpresenter.settings.AtemSettings
+import java.io.File
+import java.io.IOException
 
 /**
  * Everything the companion API does with ATEM hardware and the lower-third folder: which files are

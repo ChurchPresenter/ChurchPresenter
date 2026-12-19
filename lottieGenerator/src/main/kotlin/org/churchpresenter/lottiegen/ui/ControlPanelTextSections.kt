@@ -1,25 +1,11 @@
 package org.churchpresenter.lottiegen.ui
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.interaction.rowClick
-import org.churchpresenter.lottiegen.editor.ui.OptionDropdown
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
-import java.text.MessageFormat
-import org.churchpresenter.lottiegen.ControlTag
-import org.churchpresenter.lottiegen.GuidedControl
-import org.churchpresenter.lottiegen.NoControlTag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -28,8 +14,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.lottiegen.ControlTag
+import org.churchpresenter.lottiegen.GuidedControl
 import org.churchpresenter.lottiegen.LottieGenState
+import org.churchpresenter.lottiegen.NoControlTag
 import org.churchpresenter.lottiegen.band.BandFontPicker
+import org.churchpresenter.lottiegen.editor.ui.OptionDropdown
 import org.churchpresenter.lottiegen.lottie.TextShaping
 import org.churchpresenter.lottiegen.lottie.rememberSystemFonts
 import org.churchpresenter.lottiegen.model.LottieFont
@@ -41,6 +40,7 @@ import org.churchpresenter.lottiegen.ui.components.LottieIntField
 import org.churchpresenter.lottiegen.ui.components.LottieTextField
 import org.churchpresenter.lottiegen.ui.components.SectionCard
 import org.churchpresenter.theme.AppTheme
+import java.text.MessageFormat
 
 private const val BOLD_WEIGHT = 700
 private const val NORMAL_WEIGHT = 400

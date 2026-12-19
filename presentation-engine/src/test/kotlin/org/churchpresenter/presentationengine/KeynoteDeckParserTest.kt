@@ -1,6 +1,7 @@
 package org.churchpresenter.presentationengine
 
 import org.churchpresenter.presentationengine.keynote.KeynoteDeckParser
+import org.churchpresenter.presentationengine.keynote.KeynoteSceneRasterizer
 import java.awt.Color
 import java.io.File
 import java.nio.file.Files
@@ -10,7 +11,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.presentationengine.keynote.KeynoteSceneRasterizer
 
 /**
  * Walking a Keynote IWA object graph into a renderable scene:

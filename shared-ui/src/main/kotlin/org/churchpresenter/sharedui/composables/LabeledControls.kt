@@ -1,15 +1,15 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.hosanna.composables.selection.Switch
-import org.churchpresenter.hosanna.composables.selection.RadioButton
-import org.churchpresenter.hosanna.composables.selection.Checkbox
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.selection.Checkbox
+import org.churchpresenter.hosanna.composables.selection.RadioButton
+import org.churchpresenter.hosanna.composables.selection.Switch
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
 
 /** The design's gap between a checkbox or radio and its label; the box used to touch the text. */

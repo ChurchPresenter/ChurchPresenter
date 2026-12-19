@@ -5,11 +5,14 @@ package org.churchpresenter.bibleeditor.screenshot
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.text.font.FontFamily
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
-import org.churchpresenter.bibleedits.EditEntry
 import org.churchpresenter.bibleeditor.EditorFixture
 import org.churchpresenter.bibleeditor.ui.BibleEditorApp
 import org.churchpresenter.bibleeditor.ui.LocalScriptureFont
@@ -17,16 +20,13 @@ import org.churchpresenter.bibleeditor.ui.WINDOW_HEIGHT
 import org.churchpresenter.bibleeditor.ui.WINDOW_WIDTH
 import org.churchpresenter.bibleeditor.ui.awaitText
 import org.churchpresenter.bibleeditor.ui.goToChapter
+import org.churchpresenter.bibleedits.EditEntry
 import org.churchpresenter.sharedui.screenshot.PinnedFonts
-import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.theme.ChurchPresenterTheme
 import java.io.File
 import java.util.Locale
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onLast
-import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performClick
 
 private const val EMPTY_SHELF = "build/screenshot-empty-bible-folder"
 

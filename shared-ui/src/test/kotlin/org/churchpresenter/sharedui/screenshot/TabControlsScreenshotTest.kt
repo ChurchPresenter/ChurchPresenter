@@ -2,17 +2,11 @@
 
 package org.churchpresenter.sharedui.screenshot
 
-import org.churchpresenter.hosanna.composables.model.IconTone
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.icons.generated.resources.Res
-import org.churchpresenter.icons.generated.resources.ic_add
-import org.churchpresenter.icons.generated.resources.ic_edit
-import org.churchpresenter.icons.generated.resources.ic_refresh
-import org.jetbrains.compose.resources.painterResource
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.MaterialTheme
@@ -21,12 +15,18 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import org.churchpresenter.hosanna.composables.model.IconTone
+import org.churchpresenter.icons.generated.resources.Res
+import org.churchpresenter.icons.generated.resources.ic_add
+import org.churchpresenter.icons.generated.resources.ic_edit
+import org.churchpresenter.icons.generated.resources.ic_refresh
 import org.churchpresenter.sharedui.composables.ActionIconButton
 import org.churchpresenter.sharedui.composables.AddToScheduleButton
 import org.churchpresenter.sharedui.composables.FocusLostBanner
 import org.churchpresenter.sharedui.composables.FocusLostRescueState
 import org.churchpresenter.sharedui.composables.GoLiveButton
 import org.churchpresenter.sharedui.composables.TooltipIconButton
+import org.jetbrains.compose.resources.painterResource
 import kotlin.test.Test
 
 class TabControlsScreenshotTest {

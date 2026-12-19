@@ -3,7 +3,6 @@ package org.churchpresenter.presentationengine
 import org.churchpresenter.presentationengine.Fixtures.ProtoWriter
 import org.churchpresenter.presentationengine.keynote.KeynoteDrawableParser
 import org.churchpresenter.presentationengine.keynote.KnDrawable
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import org.churchpresenter.presentationengine.keynote.KnGate
 import org.churchpresenter.presentationengine.keynote.ObjectIndex
 import java.awt.geom.Path2D
@@ -16,6 +15,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 class KeynoteDrawableEdgeTest {
 

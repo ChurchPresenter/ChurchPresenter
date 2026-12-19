@@ -1,8 +1,8 @@
 package org.churchpresenter.bibleengine.replay
 
 import org.churchpresenter.bibleengine.AppConfig
-import java.io.File
 import org.churchpresenter.bibleengine.engine.ScriptureEvent
+import java.io.File
 
 /**
  * Scores a replayed session against operator ground truth — run via `./gradlew replayEval`:

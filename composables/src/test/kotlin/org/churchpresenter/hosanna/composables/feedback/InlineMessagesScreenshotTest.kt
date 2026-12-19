@@ -6,10 +6,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.model.MessageAction
 import org.churchpresenter.hosanna.composables.model.MessageIntent
 import org.churchpresenter.hosanna.composables.testing.hosannaComponent
+import org.churchpresenter.theme.AppTheme
 import kotlin.test.Test
 
 class InlineMessagesScreenshotTest {

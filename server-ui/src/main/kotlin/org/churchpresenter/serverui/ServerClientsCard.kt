@@ -1,8 +1,5 @@
 package org.churchpresenter.serverui
 
-import org.churchpresenter.hosanna.composables.model.IconTone
-import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -23,9 +20,6 @@ import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.PhoneIphone
 import androidx.compose.material.icons.outlined.Tune
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -42,13 +36,21 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.sharedui.utils.OwnedDialogWindow
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
+import org.churchpresenter.hosanna.composables.model.IconTone
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.server.DevicePermission
 import org.churchpresenter.server.DevicePermissions
 import org.churchpresenter.sharedui.composables.TooltipIconButton
 import org.churchpresenter.sharedui.utils.AppWindowRoot
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.sharedui.utils.OwnedDialogWindow
+import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.allowed_clients_description
 import org.churchpresenter.strings.generated.resources.blocked_clients_description
@@ -69,11 +71,9 @@ import org.churchpresenter.strings.generated.resources.remote_clients_title
 import org.churchpresenter.strings.generated.resources.remote_clients_unnamed
 import org.churchpresenter.strings.generated.resources.remove
 import org.churchpresenter.strings.generated.resources.save
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.utils.rememberCenteredDialogState
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.theme.AppTheme
 
 @Composable
 internal fun RemoteClientsCard(companionServer: CompanionServer, remoteClientManager: RemoteClientManager) {

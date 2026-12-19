@@ -15,7 +15,6 @@ import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.settings.MergeKind
 import org.churchpresenter.settings.OutputMerge
 import org.churchpresenter.settings.TestPattern
@@ -43,6 +42,7 @@ import org.churchpresenter.strings.generated.resources.wall_test_numbers
 import org.churchpresenter.strings.generated.resources.wall_test_off
 import org.churchpresenter.strings.generated.resources.wall_test_ruler
 import org.churchpresenter.strings.generated.resources.wall_test_white
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 

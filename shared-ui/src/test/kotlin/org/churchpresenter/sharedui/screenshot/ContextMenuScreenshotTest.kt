@@ -10,13 +10,13 @@ import org.churchpresenter.icons.generated.resources.ic_edit
 import org.churchpresenter.icons.generated.resources.ic_go_live
 import org.churchpresenter.icons.generated.resources.ic_playlist_add
 import org.churchpresenter.icons.generated.resources.ic_star
+import org.churchpresenter.settings.BackgroundContent
+import org.churchpresenter.sharedui.composables.BackgroundTarget
 import org.churchpresenter.sharedui.composables.ContextMenu
 import org.churchpresenter.sharedui.composables.ContextMenuDivider
 import org.churchpresenter.sharedui.composables.ContextMenuHeader
 import org.churchpresenter.sharedui.composables.ContextMenuItem
-import org.churchpresenter.sharedui.composables.BackgroundTarget
 import org.churchpresenter.sharedui.composables.SetAsBackgroundItems
-import org.churchpresenter.settings.BackgroundContent
 import org.churchpresenter.theme.semantic
 import org.jetbrains.compose.resources.painterResource
 import kotlin.test.Test

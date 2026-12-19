@@ -1,6 +1,5 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.songs.ScheduleSongAction
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.Stable
@@ -10,8 +9,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.FocusRequester
-import org.churchpresenter.schedule.ScheduleTabActions
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.schedule.ScheduleTabActions
+import org.churchpresenter.songs.ScheduleSongAction
 
 /**
  * The main screen's own UI state: which tab is showing, which schedule row each tab was last handed,

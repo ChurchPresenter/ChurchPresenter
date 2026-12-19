@@ -1,9 +1,9 @@
 package org.churchpresenter.songs
 
 import kotlinx.coroutines.Dispatchers
+import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.songs.SongFileParser
 import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.SongSettings
 import java.io.File

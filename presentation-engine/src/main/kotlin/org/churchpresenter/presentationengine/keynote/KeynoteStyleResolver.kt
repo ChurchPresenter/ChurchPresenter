@@ -1,7 +1,7 @@
 package org.churchpresenter.presentationengine.keynote
 
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import java.awt.Color
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 /** Shape and character styles, fills and colours, resolved through the TSS parent chain. */
 internal object KeynoteStyleResolver {

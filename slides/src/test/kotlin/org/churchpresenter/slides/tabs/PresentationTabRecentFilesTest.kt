@@ -2,6 +2,8 @@
 
 package org.churchpresenter.slides.tabs
 
+import org.churchpresenter.sharedui.testing.renderedText
+import org.churchpresenter.sharedui.testing.showsExactly
 import org.churchpresenter.slides.data.RecentPresentationFiles
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -9,8 +11,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.renderedText
-import org.churchpresenter.sharedui.testing.showsExactly
 
 /**
  * The recent-files bar: which decks it offers and in what order.

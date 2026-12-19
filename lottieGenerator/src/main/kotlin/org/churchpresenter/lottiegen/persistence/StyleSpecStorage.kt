@@ -1,9 +1,9 @@
 package org.churchpresenter.lottiegen.persistence
 
-import java.io.IOException
 import org.churchpresenter.lottiegen.spec.SpecJson
 import org.churchpresenter.lottiegen.spec.StyleSpec
 import java.io.File
+import java.io.IOException
 
 /**
  * Disk storage for Style Editor projects: one spec JSON per file under

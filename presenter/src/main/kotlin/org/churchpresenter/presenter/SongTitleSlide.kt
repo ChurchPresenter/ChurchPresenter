@@ -2,8 +2,8 @@ package org.churchpresenter.presenter
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.wrapContentHeight
@@ -18,24 +18,24 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.core.models.songs.shownNumber
+import org.churchpresenter.core.models.text.TextOutline
+import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
 import org.churchpresenter.sharedui.utils.combinedTextDecoration
 import org.churchpresenter.sharedui.utils.spacingEm
 import org.churchpresenter.sharedui.utils.styledDisplayText
-import org.churchpresenter.core.models.songs.LyricSection
-import org.churchpresenter.core.models.text.TextOutline
-import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.core.models.songs.shownNumber
 
 /** In the presenter's 1920x1080 reference space: between the heading and the credits, and between credits. */
 private const val HEADING_GAP_PX = 22

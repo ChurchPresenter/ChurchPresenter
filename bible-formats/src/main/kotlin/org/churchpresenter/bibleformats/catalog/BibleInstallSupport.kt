@@ -11,12 +11,14 @@ import io.ktor.client.request.prepareGet
 import io.ktor.client.statement.HttpResponse
 import io.ktor.client.statement.bodyAsChannel
 import io.ktor.http.HttpHeaders
+import io.ktor.utils.io.ByteReadChannel
 import io.ktor.utils.io.readAvailable
+import io.sentry.SentryLevel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
-import io.ktor.utils.io.ByteReadChannel
+import org.churchpresenter.diagnostics.CrashReporter
 import java.io.EOFException
 import java.io.File
 import java.io.FileOutputStream
@@ -33,8 +35,6 @@ import java.util.zip.ZipFile
 import javax.net.ssl.SSLException
 import javax.net.ssl.SSLHandshakeException
 import kotlin.random.Random
-import io.sentry.SentryLevel
-import org.churchpresenter.diagnostics.CrashReporter
 
 private const val JITTER_MIN = 0.8
 private const val JITTER_MAX = 1.2

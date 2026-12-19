@@ -1,6 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.linkClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -13,8 +12,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ChevronRight
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -25,6 +22,15 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.linkClick
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BackgroundConfig
+import org.churchpresenter.settings.BackgroundSettings
+import org.churchpresenter.settings.BackgroundSurface
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.fieldKeys
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_bg_app_default
 import org.churchpresenter.strings.generated.resources.profile_bg_comes_from
@@ -39,14 +45,8 @@ import org.churchpresenter.strings.generated.resources.profile_bg_set_for
 import org.churchpresenter.strings.generated.resources.profile_bg_sub_app
 import org.churchpresenter.strings.generated.resources.profile_bg_sub_app_surface
 import org.churchpresenter.strings.generated.resources.profile_bg_sub_profile
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.BackgroundConfig
-import org.churchpresenter.settings.BackgroundSettings
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.BackgroundSurface
-import org.churchpresenter.settings.fieldKeys
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * [profile] carrying its own copy of [scope], set to [config].

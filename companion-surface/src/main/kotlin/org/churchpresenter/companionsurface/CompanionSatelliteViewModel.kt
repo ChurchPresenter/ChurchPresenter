@@ -5,19 +5,19 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
+import io.sentry.SentryLevel
 import org.churchpresenter.companionsatellite.CompanionConnectionStatus
 import org.churchpresenter.companionsatellite.CompanionSatelliteClient
 import org.churchpresenter.companionsatellite.SurfaceSpec
-import io.sentry.SentryLevel
-import org.churchpresenter.settings.CompanionSatelliteSettings
 import org.churchpresenter.core.models.companion.CompanionSurfacePlacement
 import org.churchpresenter.core.models.companion.CompanionSurfaceSlot
 import org.churchpresenter.diagnostics.CrashReporter
-import org.churchpresenter.sharedui.utils.UsageEvents
+import org.churchpresenter.settings.CompanionSatelliteSettings
 import org.churchpresenter.sharedui.utils.UsageEvent
+import org.churchpresenter.sharedui.utils.UsageEvents
 import org.jetbrains.skia.Bitmap
-import org.jetbrains.skia.Image as SkiaImage
 import java.util.concurrent.ConcurrentHashMap
+import org.jetbrains.skia.Image as SkiaImage
 
 private const val ALPHA_BYTE_OFFSET = 3
 private const val RGB_BYTES_PER_PIXEL = 3

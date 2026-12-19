@@ -1,20 +1,20 @@
 package org.churchpresenter.app.churchpresenter
 
-import java.io.File
 import kotlinx.coroutines.CoroutineScope
-import org.churchpresenter.statistics.StatisticsManager
 import org.churchpresenter.bibletab.VerseSequenceLog
+import org.churchpresenter.companionsurface.CompanionSatelliteViewModel
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.media.viewmodel.MediaViewModel
+import org.churchpresenter.qa.QAManager
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.QuickBackground
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.sharedui.utils.ShortcutMap
-import org.churchpresenter.companionsurface.CompanionSatelliteViewModel
-import org.churchpresenter.media.viewmodel.MediaViewModel
-import org.churchpresenter.liveoutput.PresenterManager
-import org.churchpresenter.qa.QAManager
+import org.churchpresenter.statistics.StatisticsManager
 import org.churchpresenter.stt.STTManager
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.QuickBackground
 import org.churchpresenter.theme.ThemeMode
+import java.io.File
 import java.awt.Window as AwtWindow
 
 /** What the main screen owns rather than takes: its state, its ViewModels, and the values derived per composition. */

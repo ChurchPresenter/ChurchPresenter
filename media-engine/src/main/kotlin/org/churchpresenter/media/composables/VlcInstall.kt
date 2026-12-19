@@ -1,11 +1,11 @@
 package org.churchpresenter.media.composables
 
+import org.churchpresenter.sharedui.utils.CommandRunner
+import org.churchpresenter.sharedui.utils.readCommandOutput
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.Paths
-import org.churchpresenter.sharedui.utils.CommandRunner
-import org.churchpresenter.sharedui.utils.readCommandOutput
 
 /** If a custom VLC path is set and valid, adds it to jna.library.path so VLCJ/JNA can find native libs. */
 internal fun applyCustomVlcPath() {

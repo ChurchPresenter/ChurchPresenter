@@ -11,13 +11,15 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
-import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.app.churchpresenter.screenshot.LIBRARY
+import org.churchpresenter.app.churchpresenter.screenshot.library
 import org.churchpresenter.appsettings.SystemSettingsTab
 import org.churchpresenter.bibleformats.catalog.EBibleSource
 import org.churchpresenter.bibletab.catalog.BibleCatalogBrowserDialogContent
@@ -27,8 +29,6 @@ import org.churchpresenter.profiles.ProfilesSettingsTab
 import org.churchpresenter.settings.withInstalledBible
 import java.io.File
 import kotlin.test.Test
-import org.churchpresenter.app.churchpresenter.screenshot.LIBRARY
-import org.churchpresenter.app.churchpresenter.screenshot.library
 
 /** Adding a Bible: where they are kept, downloading one, naming and ordering them, splitting long verses. */
 class AddBibleDemoTour {

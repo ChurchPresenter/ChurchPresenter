@@ -1,7 +1,5 @@
 package org.churchpresenter.obs
 
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.guide.GuideTargets
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,18 +14,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.field.NumberField
-import org.churchpresenter.hosanna.composables.model.NumberFieldActions
-import org.churchpresenter.hosanna.composables.model.NumberRange
-import org.churchpresenter.strings.generated.resources.server_port
-import org.churchpresenter.strings.generated.resources.timer_step_decrease
-import org.churchpresenter.strings.generated.resources.timer_step_increase
-import kotlin.math.roundToInt
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,7 +23,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.NumberField
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.NumberFieldActions
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.OBSSettings
+import org.churchpresenter.sharedui.composables.SettingRow
+import org.churchpresenter.sharedui.composables.SettingSwitchRow
+import org.churchpresenter.sharedui.composables.SettingsScrollbar
+import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
+import org.churchpresenter.sharedui.composables.SettingsSection
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.obs_connect
 import org.churchpresenter.strings.generated.resources.obs_default_scene
@@ -54,7 +57,6 @@ import org.churchpresenter.strings.generated.resources.obs_mode_lower_third
 import org.churchpresenter.strings.generated.resources.obs_mode_media
 import org.churchpresenter.strings.generated.resources.obs_mode_none
 import org.churchpresenter.strings.generated.resources.obs_mode_pictures
-import org.churchpresenter.strings.generated.resources.presentation
 import org.churchpresenter.strings.generated.resources.obs_mode_qa
 import org.churchpresenter.strings.generated.resources.obs_mode_songs
 import org.churchpresenter.strings.generated.resources.obs_mode_stt
@@ -69,15 +71,13 @@ import org.churchpresenter.strings.generated.resources.obs_status_connected
 import org.churchpresenter.strings.generated.resources.obs_status_connecting
 import org.churchpresenter.strings.generated.resources.obs_status_disconnected
 import org.churchpresenter.strings.generated.resources.obs_status_error
-import org.churchpresenter.sharedui.composables.SettingRow
-import org.churchpresenter.sharedui.composables.SettingSwitchRow
-import org.churchpresenter.sharedui.composables.SettingsScrollbar
-import org.churchpresenter.sharedui.composables.SettingsScrollbarGutter
-import org.churchpresenter.sharedui.composables.SettingsSection
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.OBSSettings
-import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.strings.generated.resources.presentation
+import org.churchpresenter.strings.generated.resources.server_port
+import org.churchpresenter.strings.generated.resources.timer_step_decrease
+import org.churchpresenter.strings.generated.resources.timer_step_increase
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
+import kotlin.math.roundToInt
 
 private const val MIN_PORT = 1
 private const val MAX_PORT = 65535

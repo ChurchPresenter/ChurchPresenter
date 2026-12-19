@@ -11,18 +11,18 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.test.v2.runSkikoComposeUiTest
 import androidx.compose.ui.unit.Density
 import org.churchpresenter.settings.utils.UpdateCheckInterval
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
+import org.churchpresenter.theme.ChurchPresenterTheme
 import org.churchpresenter.updater.DownloadState
 import org.churchpresenter.updater.UpdateAvailableContent
 import org.churchpresenter.updater.UpdateCheckResult
 import org.churchpresenter.updater.UpdateInfo
 import org.churchpresenter.updater.updateDialogHeight
-import org.churchpresenter.theme.ChurchPresenterTheme
 import java.io.File
 import java.time.Instant
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * The update dialog in every state it can be in, at the size its window opens at.

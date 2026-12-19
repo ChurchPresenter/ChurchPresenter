@@ -3,12 +3,12 @@ package org.churchpresenter.songs
 import org.churchpresenter.core.models.songs.SongBackgroundType
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.utils.Constants
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.settings.SongSettings
 
 /**
  * `SongsViewModel.getLyricSections(song)` turns a stored song into the ordered sections the

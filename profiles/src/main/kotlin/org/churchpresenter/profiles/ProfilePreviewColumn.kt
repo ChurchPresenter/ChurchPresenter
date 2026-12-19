@@ -19,8 +19,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Tv
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,16 +28,18 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.sharedui.composables.SettingsScrollbar
+import org.churchpresenter.sharedui.utils.OutputSize
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.profile_live_none
 import org.churchpresenter.strings.generated.resources.profile_live_on
 import org.churchpresenter.strings.generated.resources.profile_outputs_group
-import org.churchpresenter.sharedui.composables.SettingsScrollbar
-import org.churchpresenter.sharedui.utils.OutputSize
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.OutputProfile
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /** The preview column's width: a 400dp picture and its padding. */
 private val PREVIEW_COLUMN_WIDTH = 440.dp

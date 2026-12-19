@@ -13,12 +13,12 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.profiles.ProfilesSettingsTab
 import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.OutputLook
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ProfileSet
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.SlideLook
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.withLinksResolved
 import kotlin.math.abs
 import kotlin.test.Test

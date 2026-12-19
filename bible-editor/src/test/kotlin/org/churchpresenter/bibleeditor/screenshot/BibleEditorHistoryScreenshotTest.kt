@@ -2,16 +2,16 @@
 
 package org.churchpresenter.bibleeditor.screenshot
 
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToIndex
 import org.churchpresenter.bibleeditor.EditorFixture
 import org.churchpresenter.bibleeditor.ui.click
 import org.churchpresenter.bibleeditor.ui.press
 import kotlin.test.Test
-import androidx.compose.ui.test.hasScrollToIndexAction
-import androidx.compose.ui.test.performScrollToIndex
 
 /** The History panel: empty, every kind of change, one verse, and its three scopes. */
 class BibleEditorHistoryScreenshotTest {

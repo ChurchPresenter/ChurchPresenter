@@ -2,10 +2,10 @@ package org.churchpresenter.app.churchpresenter
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.input.key.Key
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.schedule.ScheduleToolbarButton
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.models.Tabs
 
 /**

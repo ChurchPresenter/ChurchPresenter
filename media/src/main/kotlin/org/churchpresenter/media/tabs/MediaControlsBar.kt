@@ -5,22 +5,6 @@
 
 package org.churchpresenter.media.tabs
 
-import org.churchpresenter.hosanna.composables.selection.Slider
-import org.churchpresenter.strings.generated.resources.canvas_video_volume
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.button.CircularToggleButton
-import org.churchpresenter.hosanna.composables.button.CircularButtonGroup
-import org.churchpresenter.hosanna.composables.button.CircularButton
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.field.Menu
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.media.viewmodel.MediaViewModel
-import org.churchpresenter.sharedui.utils.sharedScaleMode
-import org.churchpresenter.sharedui.utils.ScaleButtonContent
-import org.churchpresenter.sharedui.utils.scaleButtonLabel
-import org.churchpresenter.sharedui.utils.withMediaScaleEverywhere
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -40,8 +24,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import kotlinx.coroutines.launch
+import org.churchpresenter.hosanna.composables.button.CircularButton
+import org.churchpresenter.hosanna.composables.button.CircularButtonGroup
+import org.churchpresenter.hosanna.composables.button.CircularToggleButton
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.selection.Slider
 import org.churchpresenter.icons.generated.resources.ic_fast_forward
 import org.churchpresenter.icons.generated.resources.ic_fast_rewind
 import org.churchpresenter.icons.generated.resources.ic_pause
@@ -51,31 +44,38 @@ import org.churchpresenter.icons.generated.resources.ic_stop
 import org.churchpresenter.icons.generated.resources.ic_subtitles
 import org.churchpresenter.icons.generated.resources.ic_volume_off
 import org.churchpresenter.icons.generated.resources.ic_volume_up
+import org.churchpresenter.media.viewmodel.MediaViewModel
+import org.churchpresenter.settings.OutputScaleMode
+import org.churchpresenter.sharedui.composables.NumberSettingsTextField
+import org.churchpresenter.sharedui.utils.ScaleButtonContent
+import org.churchpresenter.sharedui.utils.icon
+import org.churchpresenter.sharedui.utils.label
+import org.churchpresenter.sharedui.utils.scaleButtonLabel
+import org.churchpresenter.sharedui.utils.sharedScaleMode
+import org.churchpresenter.sharedui.utils.withMediaScaleEverywhere
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.canvas_video_volume
 import org.churchpresenter.strings.generated.resources.loop_off
 import org.churchpresenter.strings.generated.resources.loop_on
 import org.churchpresenter.strings.generated.resources.media_loop_count
 import org.churchpresenter.strings.generated.resources.media_loop_count_tooltip
 import org.churchpresenter.strings.generated.resources.media_mute
+import org.churchpresenter.strings.generated.resources.media_seek_backward
+import org.churchpresenter.strings.generated.resources.media_seek_forward
 import org.churchpresenter.strings.generated.resources.media_subtitles
 import org.churchpresenter.strings.generated.resources.media_subtitles_files
 import org.churchpresenter.strings.generated.resources.media_subtitles_load_file
-import org.churchpresenter.strings.generated.resources.media_seek_backward
-import org.churchpresenter.strings.generated.resources.media_seek_forward
 import org.churchpresenter.strings.generated.resources.media_unmute
 import org.churchpresenter.strings.generated.resources.pause
 import org.churchpresenter.strings.generated.resources.play
 import org.churchpresenter.strings.generated.resources.stop
-import org.churchpresenter.sharedui.composables.NumberSettingsTextField
-import org.churchpresenter.settings.OutputScaleMode
-import org.churchpresenter.sharedui.utils.icon
-import org.churchpresenter.sharedui.utils.label
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
-import kotlinx.coroutines.launch
-import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** Transport, loop, scale, subtitles and volume. */
 @Composable

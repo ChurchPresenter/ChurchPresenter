@@ -3,14 +3,14 @@ package org.churchpresenter.app.churchpresenter
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.minutes
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import org.churchpresenter.liveoutput.shouldShowPresenterWindowFor
 import org.churchpresenter.settings.STTSettings
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.stt.STTManager
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.minutes
 
 /** How long after launch captions may still put themselves on air. Later, a service may be under way. */
 private val GO_LIVE_WINDOW = 5.minutes

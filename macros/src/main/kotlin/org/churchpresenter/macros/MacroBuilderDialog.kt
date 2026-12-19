@@ -1,12 +1,5 @@
 package org.churchpresenter.macros
 
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.field.SearchField
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.dialogs.DialogFrame
-import org.churchpresenter.dialogs.DialogFrameSpec
-import org.churchpresenter.dialogs.appDialogFrame
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,10 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Bolt
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,18 +25,29 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.WindowPosition
+import androidx.compose.ui.window.rememberDialogState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.churchpresenter.dialogs.DialogFrame
+import org.churchpresenter.dialogs.DialogFrameSpec
+import org.churchpresenter.dialogs.appDialogFrame
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.SearchField
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.Macro
 import org.churchpresenter.settings.macrosFromJson
 import org.churchpresenter.settings.macrosToJson
 import org.churchpresenter.sharedui.filechooser.FileChooser
 import org.churchpresenter.sharedui.utils.LocalMainWindowState
-import androidx.compose.ui.unit.DpSize
-import androidx.compose.ui.window.WindowPosition
-import androidx.compose.ui.window.rememberDialogState
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.apply
 import org.churchpresenter.strings.generated.resources.cancel
@@ -55,17 +55,17 @@ import org.churchpresenter.strings.generated.resources.macro_builder_export
 import org.churchpresenter.strings.generated.resources.macro_builder_import
 import org.churchpresenter.strings.generated.resources.macro_builder_import_failed
 import org.churchpresenter.strings.generated.resources.macro_builder_search
-import org.churchpresenter.strings.generated.resources.search_clear
 import org.churchpresenter.strings.generated.resources.macro_builder_subtitle
 import org.churchpresenter.strings.generated.resources.macro_builder_title
 import org.churchpresenter.strings.generated.resources.macros_title
 import org.churchpresenter.strings.generated.resources.ok
+import org.churchpresenter.strings.generated.resources.search_clear
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.ProvideUiScale
 import org.jetbrains.compose.resources.stringResource
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.readText
 import kotlin.io.path.writeText
-import org.churchpresenter.theme.AppTheme
 
 /**
  * The Macro Builder (`docs/SHOW_CONTROL.md`, Macros): every macro in a list, the one picked with its

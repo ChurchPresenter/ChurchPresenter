@@ -5,13 +5,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -28,6 +27,12 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.progress.LinearProgress
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.utils.AppWindowRoot
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.memory_monitor_committed
 import org.churchpresenter.strings.generated.resources.memory_monitor_force_gc
@@ -38,17 +43,12 @@ import org.churchpresenter.strings.generated.resources.memory_monitor_native_not
 import org.churchpresenter.strings.generated.resources.memory_monitor_non_heap
 import org.churchpresenter.strings.generated.resources.memory_monitor_used
 import org.churchpresenter.strings.generated.resources.memory_monitor_window_title
-import kotlinx.coroutines.delay
-import org.churchpresenter.sharedui.utils.AppWindowRoot
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.ThemeMode
 import org.jetbrains.compose.resources.stringResource
 import java.lang.management.GarbageCollectorMXBean
 import java.lang.management.ManagementFactory
 import java.lang.management.MemoryMXBean
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.progress.LinearProgress
-import androidx.compose.foundation.layout.fillMaxSize
-import org.churchpresenter.theme.AppTheme
 
 private const val BYTES_PER_MB = 1024L * 1024L
 private const val REFRESH_INTERVAL_MS = 1000L

@@ -1,6 +1,7 @@
 package org.churchpresenter.presenter
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
@@ -8,16 +9,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.graphics.Shadow
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
-import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
-import org.churchpresenter.sharedui.utils.combinedTextDecoration
-import org.churchpresenter.sharedui.utils.spacingEm
 import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.SongTextStyle
 import org.churchpresenter.settings.translationSettings
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
+import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
+import org.churchpresenter.sharedui.utils.combinedTextDecoration
+import org.churchpresenter.sharedui.utils.spacingEm
 import org.churchpresenter.songchords.SecondVoice
 
 /**

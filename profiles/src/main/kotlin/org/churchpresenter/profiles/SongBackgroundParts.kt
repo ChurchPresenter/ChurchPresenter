@@ -4,9 +4,6 @@
  */
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.tabClick
-import org.churchpresenter.hosanna.composables.interaction.chipClick
-import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -23,16 +20,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.icons.generated.resources.Res
-import org.churchpresenter.icons.generated.resources.ic_check
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.PlayArrow
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -44,10 +37,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.buttonClick
+import org.churchpresenter.hosanna.composables.interaction.chipClick
+import org.churchpresenter.hosanna.composables.interaction.tabClick
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.Res
+import org.churchpresenter.icons.generated.resources.ic_check
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.elevationPalette
 import org.churchpresenter.theme.sunken
 import org.jetbrains.compose.resources.painterResource
-import org.churchpresenter.theme.AppTheme
 
 /** The design's section caption: 9px, bold, wide-tracked, upper case. */
 @Composable

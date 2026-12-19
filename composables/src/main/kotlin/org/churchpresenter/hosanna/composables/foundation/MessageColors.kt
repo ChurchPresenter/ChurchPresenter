@@ -2,8 +2,8 @@ package org.churchpresenter.hosanna.composables.foundation
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
-import org.churchpresenter.theme.ThemeColors
 import org.churchpresenter.hosanna.composables.model.MessageIntent
+import org.churchpresenter.theme.ThemeColors
 
 @Immutable
 internal data class MessageColors(val container: Color, val content: Color, val icon: Color, val edge: Color)

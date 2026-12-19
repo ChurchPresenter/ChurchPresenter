@@ -1,5 +1,6 @@
 package org.churchpresenter.lottiegen.editor
 
+import org.churchpresenter.lottiegen.spec.ImageElement
 import java.awt.RenderingHints
 import java.awt.image.BufferedImage
 import java.io.ByteArrayOutputStream
@@ -7,7 +8,6 @@ import java.io.File
 import java.io.IOException
 import java.util.Base64
 import javax.imageio.ImageIO
-import org.churchpresenter.lottiegen.spec.ImageElement
 
 /** An image prepared for embedding in a spec (see [ImageElement]). */
 data class ImportedImage(val dataUri: String, val width: Int, val height: Int, val encodedBytes: Int)

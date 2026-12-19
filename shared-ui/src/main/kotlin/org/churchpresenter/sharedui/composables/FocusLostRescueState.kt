@@ -11,8 +11,8 @@ import kotlinx.coroutines.launch
 import java.awt.EventQueue
 import java.awt.KeyboardFocusManager
 import java.awt.Toolkit
-import java.awt.Window as AwtWindow
 import java.awt.event.WindowEvent
+import java.awt.Window as AwtWindow
 
 private const val FOCUS_SETTLE_MS = 300L
 private const val FOCUS_WAIT_TIMEOUT_MS = 1500

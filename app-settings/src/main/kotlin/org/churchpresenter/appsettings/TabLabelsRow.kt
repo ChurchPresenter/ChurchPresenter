@@ -1,6 +1,5 @@
 package org.churchpresenter.appsettings
 
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,18 +9,25 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.automirrored.filled.Label
+import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.SpaceBar
 import androidx.compose.material.icons.filled.TextFields
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.TabLabelMargin
+import org.churchpresenter.settings.TabLabelStyle
+import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.tab_label_margin_hint
 import org.churchpresenter.strings.generated.resources.tab_label_margin_large
@@ -35,14 +41,8 @@ import org.churchpresenter.strings.generated.resources.tab_label_style_hint
 import org.churchpresenter.strings.generated.resources.tab_label_style_icons
 import org.churchpresenter.strings.generated.resources.tab_label_style_icons_and_text
 import org.churchpresenter.strings.generated.resources.tab_label_style_text
-import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
-import org.churchpresenter.settings.TabLabelMargin
-import org.churchpresenter.settings.TabLabelStyle
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 private fun tabLabelStyleName(style: TabLabelStyle): String = when (style) {

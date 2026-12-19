@@ -2,19 +2,14 @@
 
 package org.churchpresenter.lowerthird
 
-import org.churchpresenter.sharedui.composables.goLiveKeyTarget
-import java.awt.Window
-import javax.swing.JOptionPane
-import javax.swing.SwingUtilities
-import org.churchpresenter.sharedui.utils.PreviewOutput
-import androidx.compose.ui.window.WindowPlacement
-import org.churchpresenter.sharedui.utils.LocalMainWindowState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
@@ -22,26 +17,31 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.atem.AtemState
-import androidx.compose.runtime.produceState
+import androidx.compose.ui.window.WindowPlacement
 import io.github.alexzhirkevich.compottie.LottieCompositionSpec
 import io.github.alexzhirkevich.compottie.rememberLottieComposition
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
+import org.churchpresenter.atem.AtemClient
+import org.churchpresenter.atem.AtemState
+import org.churchpresenter.atem.AtemUploadStatus
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.lowerthird.render.LottieRenderCache
+import org.churchpresenter.lowerthird.render.isLottieFile
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.AtemSettings
+import org.churchpresenter.sharedui.composables.goLiveKeyTarget
+import org.churchpresenter.sharedui.utils.LocalMainWindowState
+import org.churchpresenter.sharedui.utils.PreviewOutput
+import java.awt.Window
+import java.io.File
 import java.nio.file.FileSystems
 import java.nio.file.StandardWatchEventKinds
 import java.nio.file.WatchEvent
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.AtemSettings
-import org.churchpresenter.atem.AtemClient
-import org.churchpresenter.lowerthird.render.LottieRenderCache
-import org.churchpresenter.atem.AtemUploadStatus
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.lowerthird.render.isLottieFile
-import java.io.File
-import androidx.compose.runtime.State
+import javax.swing.JOptionPane
+import javax.swing.SwingUtilities
 
 internal const val LOWER_THIRD_ATEM_REACHABLE_POLL_MS = 30_000L
 internal const val LOWER_THIRD_ATEM_UNREACHABLE_POLL_MS = 10_000L

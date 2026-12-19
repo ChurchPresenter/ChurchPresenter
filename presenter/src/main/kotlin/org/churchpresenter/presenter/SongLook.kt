@@ -15,19 +15,19 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.em
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
-import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
-import org.churchpresenter.sharedui.utils.combinedTextDecoration
-import org.churchpresenter.sharedui.utils.spacingEm
 import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.songs.SectionTranslation
 import org.churchpresenter.core.models.text.TextOutline
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.languageDisplayOrder
 import org.churchpresenter.settings.songLanguagePicks
 import org.churchpresenter.settings.titleSlideHidesBackground
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
+import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
+import org.churchpresenter.sharedui.utils.combinedTextDecoration
+import org.churchpresenter.sharedui.utils.spacingEm
 
 /**
  * How a song is drawn on one output, before any sizes are known: which languages, and the fonts,

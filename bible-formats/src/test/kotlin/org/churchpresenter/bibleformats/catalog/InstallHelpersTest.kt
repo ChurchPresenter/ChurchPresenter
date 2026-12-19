@@ -3,21 +3,21 @@ package org.churchpresenter.bibleformats.catalog
 import io.ktor.client.plugins.HttpRequestTimeoutException
 import kotlinx.coroutines.CancellationException
 import java.io.File
-import java.nio.file.Files
-import javax.net.ssl.SSLException
-import java.nio.channels.UnresolvedAddressException
-import java.net.SocketTimeoutException
-import java.net.ConnectException
 import java.io.IOException
+import java.net.ConnectException
+import java.net.SocketTimeoutException
+import java.nio.channels.UnresolvedAddressException
+import java.nio.file.Files
+import java.security.cert.CertificateException
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
+import javax.net.ssl.SSLException
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import java.security.cert.CertificateException
 
 /**
  * The small decisions the install pipelines are built from: is this file a Bible module, what comes

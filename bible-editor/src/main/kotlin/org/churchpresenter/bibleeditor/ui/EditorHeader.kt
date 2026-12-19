@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.History
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DontMemoize
 import androidx.compose.runtime.getValue
@@ -33,7 +31,9 @@ import org.churchpresenter.bibleeditor.goToIssue
 import org.churchpresenter.bibleeditor.openIssues
 import org.churchpresenter.bibleeditor.openMissing
 import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.icons.generated.resources.ic_arrow_up
 import org.churchpresenter.icons.generated.resources.ic_check
@@ -46,10 +46,10 @@ import org.churchpresenter.strings.generated.resources.bible_editor_next_issue
 import org.churchpresenter.strings.generated.resources.bible_editor_previous_issue
 import org.churchpresenter.strings.generated.resources.bible_editor_title
 import org.churchpresenter.strings.generated.resources.bible_editor_validate
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.theme.AppTheme
 
 /** The top bar: the title, the Bible, book and chapter pickers, Validate and History. */
 @Composable

@@ -1,16 +1,16 @@
 package org.churchpresenter.lottiegen.ui.components
 
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
-import org.churchpresenter.hosanna.composables.icon.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.theme.AppTheme
 
 /** Hover tooltip wrapper for control-panel widgets. */

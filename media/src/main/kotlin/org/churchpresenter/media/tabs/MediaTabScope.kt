@@ -1,32 +1,32 @@
 package org.churchpresenter.media.tabs
 
-import org.churchpresenter.settings.BackgroundContent
-import org.churchpresenter.sharedui.composables.BackgroundTarget
-import java.io.File
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.type
-import org.churchpresenter.strings.generated.resources.pause
-import org.churchpresenter.sharedui.composables.SegmentedButtonItem
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.media.utils.followerMediaUrl
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.media.MediaOutput
-import androidx.compose.runtime.Stable
 import kotlinx.coroutines.CoroutineScope
-import org.churchpresenter.sharedui.utils.ShortcutMap
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.media.MediaOutput
+import org.churchpresenter.media.utils.followerMediaUrl
 import org.churchpresenter.media.viewmodel.MediaViewModel
-import androidx.compose.ui.input.key.KeyEvent
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BackgroundContent
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.BackgroundTarget
+import org.churchpresenter.sharedui.composables.SegmentedButtonItem
 import org.churchpresenter.sharedui.filechooser.FileChooser
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.ShortcutMap
+import org.churchpresenter.strings.generated.resources.pause
+import java.io.File
 
 /** Which kind of source the tab is choosing, and the address typed for a network one. */
 @Stable

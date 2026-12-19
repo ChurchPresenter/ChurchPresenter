@@ -10,18 +10,18 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.profileFor
-import org.churchpresenter.settings.drivesNothing
 import org.churchpresenter.profiles.FileManager
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.drivesNothing
+import org.churchpresenter.settings.profileFor
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.utils.UpdateCheckInterval
+import org.churchpresenter.sharedui.utils.UsageEvent
+import org.churchpresenter.sharedui.utils.UsageEventStore
 import java.awt.GraphicsEnvironment
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
-import org.churchpresenter.sharedui.utils.UsageEvent
-import org.churchpresenter.sharedui.utils.UsageEventStore
 
 /**
  * Sends an anonymous, city-level ping to the ChurchPresenter live world map

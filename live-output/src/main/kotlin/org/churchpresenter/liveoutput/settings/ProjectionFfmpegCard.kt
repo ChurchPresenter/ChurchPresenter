@@ -1,10 +1,8 @@
 package org.churchpresenter.liveoutput.settings
 
-import org.churchpresenter.hosanna.composables.field.TextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -19,16 +17,20 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.composables.CopyLinkIconButton
-import org.churchpresenter.sharedui.utils.FfmpegBinary
 import org.churchpresenter.sharedui.composables.SettingsSection
+import org.churchpresenter.sharedui.utils.FfmpegBinary
 import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.sharedui.utils.UrlOpener
-import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.ffmpeg_browse
 import org.churchpresenter.strings.generated.resources.ffmpeg_bundled_ready
-import org.churchpresenter.strings.generated.resources.ndi_runtime_check_again
 import org.churchpresenter.strings.generated.resources.ffmpeg_clear
 import org.churchpresenter.strings.generated.resources.ffmpeg_download_link
 import org.churchpresenter.strings.generated.resources.ffmpeg_missing_help
@@ -37,13 +39,11 @@ import org.churchpresenter.strings.generated.resources.ffmpeg_path_help
 import org.churchpresenter.strings.generated.resources.ffmpeg_path_hint
 import org.churchpresenter.strings.generated.resources.ffmpeg_ready
 import org.churchpresenter.strings.generated.resources.ffmpeg_section_title
+import org.churchpresenter.strings.generated.resources.ndi_runtime_check_again
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.theme.AppTheme
 
 /** Where an operator who wants their own build gets one. Only shown when we could not find any. */
 internal const val FFMPEG_DOWNLOAD_URL = "https://ffmpeg.org/download.html"

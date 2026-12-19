@@ -6,10 +6,10 @@ import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.action_field_bible_n
 import org.churchpresenter.strings.generated.resources.action_field_bible_none
+import org.churchpresenter.strings.generated.resources.action_field_passage
 import org.churchpresenter.strings.generated.resources.book
 import org.churchpresenter.strings.generated.resources.chapter
 import org.churchpresenter.strings.generated.resources.verse
-import org.churchpresenter.strings.generated.resources.action_field_passage
 import org.jetbrains.compose.resources.stringResource
 
 /**

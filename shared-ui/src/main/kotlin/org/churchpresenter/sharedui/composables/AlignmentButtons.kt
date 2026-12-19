@@ -1,7 +1,5 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.hosanna.composables.interaction.tabSelect
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -13,7 +11,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.theme.keyboardFocusRing
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -25,27 +22,30 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.interaction.tabSelect
 import org.churchpresenter.icons.generated.resources.ic_align_bottom
 import org.churchpresenter.icons.generated.resources.ic_align_center
 import org.churchpresenter.icons.generated.resources.ic_align_left
 import org.churchpresenter.icons.generated.resources.ic_align_middle
 import org.churchpresenter.icons.generated.resources.ic_align_right
 import org.churchpresenter.icons.generated.resources.ic_align_top
-import org.churchpresenter.strings.generated.resources.align_left
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.align_bottom
 import org.churchpresenter.strings.generated.resources.align_center
+import org.churchpresenter.strings.generated.resources.align_left
+import org.churchpresenter.strings.generated.resources.align_middle
 import org.churchpresenter.strings.generated.resources.align_right
 import org.churchpresenter.strings.generated.resources.align_top
-import org.churchpresenter.strings.generated.resources.align_middle
-import org.churchpresenter.strings.generated.resources.align_bottom
-import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.drawShiftedY
 import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.keyboardFocusRing
 import org.churchpresenter.theme.raised
 import org.churchpresenter.theme.sunken
-import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private val TRACK_INSET = 2.dp
 private const val ICON_FRACTION = 0.7f

@@ -5,17 +5,17 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import org.churchpresenter.lottiegen.band.BandTextAlign as GenAlign
 import org.churchpresenter.lottiegen.band.BibleLottieGenConfig
 import org.churchpresenter.lottiegen.band.SlotLayout
 import org.churchpresenter.lottiegen.band.TextAnimation
+import org.churchpresenter.lottiegen.lottie.TextShaping
 import java.nio.file.Files
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.lottiegen.lottie.TextShaping
+import org.churchpresenter.lottiegen.band.BandTextAlign as GenAlign
 
 class BibleLottieTemplateTest {
 

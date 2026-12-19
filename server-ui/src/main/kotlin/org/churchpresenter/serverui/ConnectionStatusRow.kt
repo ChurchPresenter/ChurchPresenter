@@ -6,20 +6,20 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.server.InstanceLinkStatus
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.instance_link_status_connected
 import org.churchpresenter.strings.generated.resources.instance_link_status_connecting
 import org.churchpresenter.strings.generated.resources.instance_link_status_disconnected
 import org.churchpresenter.strings.generated.resources.instance_link_status_error
-import org.churchpresenter.server.InstanceLinkStatus
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Colored dot + label showing an [InstanceLinkStatus]. Used both inside [org.churchpresenter.app.churchpresenter.dialogs.InstanceLinkDialog]

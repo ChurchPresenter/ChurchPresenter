@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -15,11 +17,9 @@ import androidx.compose.ui.unit.Dp
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.STTSettings
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
 import org.churchpresenter.theme.ChurchPresenterTheme
 import org.churchpresenter.theme.ThemeMode
-import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.mutableStateOf
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * Harness and fixtures shared by the `STTTab` test classes.

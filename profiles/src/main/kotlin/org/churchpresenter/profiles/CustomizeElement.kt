@@ -1,6 +1,7 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.runtime.Composable
+import org.churchpresenter.settings.OutputStyleScope
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.customize_group_reference
 import org.churchpresenter.strings.generated.resources.customize_group_verse_text
@@ -8,9 +9,8 @@ import org.churchpresenter.strings.generated.resources.song_element_look_ahead
 import org.churchpresenter.strings.generated.resources.song_element_lyrics
 import org.churchpresenter.strings.generated.resources.song_element_number
 import org.churchpresenter.strings.generated.resources.song_element_section_label_short
-import org.churchpresenter.strings.generated.resources.title
 import org.churchpresenter.strings.generated.resources.song_target_title_slide
-import org.churchpresenter.settings.OutputStyleScope
+import org.churchpresenter.strings.generated.resources.title
 import org.jetbrains.compose.resources.stringResource
 
 /**

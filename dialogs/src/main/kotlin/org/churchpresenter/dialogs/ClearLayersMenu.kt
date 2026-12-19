@@ -1,10 +1,10 @@
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.hosanna.composables.field.MenuItem
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import org.churchpresenter.hosanna.composables.field.MenuItem
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.liveshow.Layer
 import org.churchpresenter.settings.ClearGroup
 import org.churchpresenter.strings.generated.resources.Res

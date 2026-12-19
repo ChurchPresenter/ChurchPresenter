@@ -3,13 +3,13 @@ package org.churchpresenter.server
 import org.churchpresenter.bible.Bible
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.sectionKeysOf
-import org.churchpresenter.songs.songPlayOrder
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.isChorusHeader
 import org.churchpresenter.sharedui.utils.isHeaderLine
 import org.churchpresenter.sharedui.utils.isLyricDirective
 import org.churchpresenter.sharedui.utils.plainLyricLine
 import org.churchpresenter.sharedui.utils.sectionLabelOf
+import org.churchpresenter.songs.songPlayOrder
 
 /**
  * Builders that turn the desktop's own song/Bible/presentation models into the wire catalogues the

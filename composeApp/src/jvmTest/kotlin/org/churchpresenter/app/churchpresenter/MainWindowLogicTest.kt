@@ -3,9 +3,9 @@ package org.churchpresenter.app.churchpresenter
 import org.churchpresenter.server.RemoteEvent
 import org.churchpresenter.server.RemoteEventType
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.theme.ThemeMode
 import org.churchpresenter.updater.UpdateCheckResult
 import org.churchpresenter.updater.UpdateInfo
-import org.churchpresenter.theme.ThemeMode
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

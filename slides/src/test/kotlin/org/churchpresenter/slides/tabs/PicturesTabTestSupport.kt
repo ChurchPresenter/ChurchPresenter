@@ -2,7 +2,6 @@
 
 package org.churchpresenter.slides.tabs
 
-import kotlinx.coroutines.runBlocking
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
@@ -14,31 +13,32 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasAnySibling
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.hasAnySibling
-import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.Dp
+import kotlinx.coroutines.runBlocking
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.PictureSettings
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.theme.ChurchPresenterTheme
-import org.churchpresenter.theme.ThemeMode
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
 import org.churchpresenter.sharedui.utils.LocalShortcuts
 import org.churchpresenter.sharedui.utils.ShortcutMap
-import org.churchpresenter.slides.viewmodel.PicturesViewModel
 import org.churchpresenter.slides.SlidesOutput
 import org.churchpresenter.slides.SoundtrackOutput
 import org.churchpresenter.slides.data.SoundtrackStore
+import org.churchpresenter.slides.viewmodel.PicturesViewModel
+import org.churchpresenter.theme.ChurchPresenterTheme
+import org.churchpresenter.theme.ThemeMode
 import java.awt.image.BufferedImage
 import java.io.File
 import java.nio.file.Files
 import javax.imageio.ImageIO
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * Harness and fixtures shared by the `PicturesTab` test classes.

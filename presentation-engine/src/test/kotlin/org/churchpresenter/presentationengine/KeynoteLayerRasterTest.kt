@@ -2,8 +2,8 @@ package org.churchpresenter.presentationengine
 
 import org.churchpresenter.presentationengine.Fixtures.ProtoWriter
 import org.churchpresenter.presentationengine.keynote.KeynoteDeckParser
+import org.churchpresenter.presentationengine.keynote.KeynoteScene
 import org.churchpresenter.presentationengine.keynote.KeynoteSceneRasterizer
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import org.churchpresenter.presentationengine.model.LayerSpec
 import org.churchpresenter.presentationengine.model.RectPt
 import java.awt.Color
@@ -19,7 +19,7 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.presentationengine.keynote.KeynoteScene
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 /**
  * Rendering **one layer at a time** out of a Keynote scene.

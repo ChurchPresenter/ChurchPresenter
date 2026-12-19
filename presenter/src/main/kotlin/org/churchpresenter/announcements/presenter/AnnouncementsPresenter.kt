@@ -1,6 +1,5 @@
 package org.churchpresenter.announcements.presenter
 
-import org.churchpresenter.settings.AnnouncementsSettings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -12,7 +11,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import org.churchpresenter.sharedui.presenter.ReferenceScaledBox
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
@@ -25,15 +23,17 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
+import org.churchpresenter.settings.AnnouncementsSettings
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.composables.OutlinedText
 import org.churchpresenter.sharedui.composables.SlideAcross
-import org.churchpresenter.sharedui.utils.announcementSecondsMs
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.sharedui.utils.calculateAutoFitFontSize
-import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
+import org.churchpresenter.sharedui.presenter.ReferenceScaledBox
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
+import org.churchpresenter.sharedui.utils.announcementSecondsMs
+import org.churchpresenter.sharedui.utils.calculateAutoFitFontSize
 
 /** The inset the announcement text is drawn inside, and so the inset auto-fit measures against. */
 val ANNOUNCEMENT_TEXT_INSET = 32.dp

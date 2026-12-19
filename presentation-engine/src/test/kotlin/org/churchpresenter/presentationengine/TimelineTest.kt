@@ -1,8 +1,6 @@
 package org.churchpresenter.presentationengine
 
 import org.apache.poi.xslf.usermodel.XMLSlideShow
-import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.io.TempDir
 import org.churchpresenter.presentationengine.model.Deck
 import org.churchpresenter.presentationengine.model.Direction
 import org.churchpresenter.presentationengine.model.EffectInterval
@@ -12,6 +10,8 @@ import org.churchpresenter.presentationengine.model.RectPt
 import org.churchpresenter.presentationengine.model.Step
 import org.churchpresenter.presentationengine.model.Timeline
 import org.churchpresenter.presentationengine.timeline.TimelineEvaluator
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.io.TempDir
 import java.awt.Color
 import java.awt.Rectangle
 import java.io.File

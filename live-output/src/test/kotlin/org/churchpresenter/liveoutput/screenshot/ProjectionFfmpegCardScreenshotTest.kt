@@ -6,8 +6,8 @@ import org.churchpresenter.liveoutput.settings.FfmpegCard
 import org.churchpresenter.liveoutput.settings.FfmpegStatus
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.ProjectionSettings
-import kotlin.test.Test
 import org.churchpresenter.sharedui.screenshot.captureComponent
+import kotlin.test.Test
 
 /**
  * The Camera Capture card, in each of the three states it can report.

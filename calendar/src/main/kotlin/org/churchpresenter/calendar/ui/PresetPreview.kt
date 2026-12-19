@@ -14,12 +14,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -34,19 +33,19 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import org.churchpresenter.calendar.generated.resources.Res
-import org.churchpresenter.calendar.generated.resources.calendar_preview_missing
 import org.churchpresenter.calendar.generated.resources.calendar_preview_audio
 import org.churchpresenter.calendar.generated.resources.calendar_preview_audio_fit
+import org.churchpresenter.calendar.generated.resources.calendar_preview_missing
 import org.churchpresenter.calendar.generated.resources.calendar_preview_none
 import org.churchpresenter.calendar.generated.resources.calendar_preview_pictures
 import org.churchpresenter.calendar.generated.resources.calendar_preview_pictures_cap
 import org.churchpresenter.calendar.generated.resources.calendar_preview_play_again
 import org.churchpresenter.calendar.generated.resources.calendar_preview_scene_unavailable
-import org.churchpresenter.calendar.generated.resources.calendar_preview_stream
 import org.churchpresenter.calendar.generated.resources.calendar_preview_slides
 import org.churchpresenter.calendar.generated.resources.calendar_preview_slides_cap
-import org.churchpresenter.calendar.generated.resources.calendar_preview_timer_clock_display
+import org.churchpresenter.calendar.generated.resources.calendar_preview_stream
 import org.churchpresenter.calendar.generated.resources.calendar_preview_timer_clock
+import org.churchpresenter.calendar.generated.resources.calendar_preview_timer_clock_display
 import org.churchpresenter.calendar.generated.resources.calendar_preview_timer_duration
 import org.churchpresenter.calendar.generated.resources.calendar_preview_timer_then
 import org.churchpresenter.calendar.generated.resources.calendar_preview_timer_up
@@ -57,14 +56,15 @@ import org.churchpresenter.calendar.model.formatDuration
 import org.churchpresenter.calendar.model.secondsUntil
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.schedule.TimerModes
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 import java.net.URI
 import java.time.LocalTime
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.theme.AppTheme
 
 /** How many pictures or slides a preview shows -- the first ten, and it says so. */
 const val PREVIEW_CAP: Int = 10

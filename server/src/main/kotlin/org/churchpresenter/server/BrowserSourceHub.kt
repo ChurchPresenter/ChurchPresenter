@@ -6,15 +6,15 @@ import io.ktor.server.response.respond
 import io.ktor.server.websocket.DefaultWebSocketServerSession
 import io.ktor.websocket.CloseReason
 import io.ktor.websocket.close
-import java.security.MessageDigest
-import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
+import org.churchpresenter.core.models.output.BrowserSourceFrame
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.core.models.output.BrowserSourceFrame
+import java.security.MessageDigest
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * The OBS/vMix Browser Source outputs: which outputs exist, the frame stream each renderer

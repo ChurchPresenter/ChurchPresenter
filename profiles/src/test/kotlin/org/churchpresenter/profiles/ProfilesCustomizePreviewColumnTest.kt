@@ -2,10 +2,10 @@
 
 package org.churchpresenter.profiles
 
-import org.churchpresenter.canvas.PreviewShapePreset
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import org.churchpresenter.canvas.PreviewShapePreset
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.OutputProfile

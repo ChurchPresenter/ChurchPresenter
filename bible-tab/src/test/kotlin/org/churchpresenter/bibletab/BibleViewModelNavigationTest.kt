@@ -1,11 +1,11 @@
 package org.churchpresenter.bibletab
 
+import org.churchpresenter.bible.BibleSearch
 import org.churchpresenter.bible.SpbFixture
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import java.io.File
 import java.nio.file.Files
-import org.churchpresenter.bible.BibleSearch
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test

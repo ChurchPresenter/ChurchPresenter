@@ -1,9 +1,9 @@
 package org.churchpresenter.lottiegen.lottie
 
-import java.awt.FontFormatException
-import java.io.IOException
 import java.awt.Font
+import java.awt.FontFormatException
 import java.awt.GraphicsEnvironment
+import java.io.IOException
 
 object FontRegistry {
 

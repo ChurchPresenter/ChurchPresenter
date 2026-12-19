@@ -1,7 +1,7 @@
 package org.churchpresenter.appsettings
 
-import org.churchpresenter.songs.Songs
 import org.churchpresenter.core.models.songs.SongFileParser
+import org.churchpresenter.songs.Songs
 import java.io.File
 import java.io.IOException
 import java.sql.SQLException

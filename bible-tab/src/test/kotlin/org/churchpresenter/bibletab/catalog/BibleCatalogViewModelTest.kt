@@ -1,16 +1,17 @@
 package org.churchpresenter.bibletab.catalog
 
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
 import org.churchpresenter.bibleformats.catalog.BibleCatalogOutcome
 import org.churchpresenter.bibleformats.catalog.BibleInstallOutcome
-import org.churchpresenter.sharedui.utils.UsageEvent
-import org.churchpresenter.sharedui.utils.UsageEventStore
 import org.churchpresenter.bibleformats.catalog.BibleModule
 import org.churchpresenter.bibleformats.catalog.BibleSource
 import org.churchpresenter.bibleformats.catalog.BibleSourceId
 import org.churchpresenter.bibleformats.catalog.InstallPhase
 import org.churchpresenter.bibleformats.catalog.InstallProgress
+import org.churchpresenter.sharedui.utils.UsageEvent
+import org.churchpresenter.sharedui.utils.UsageEventStore
 import java.io.File
 import java.nio.file.Files
 import java.security.cert.CertificateException
@@ -18,7 +19,6 @@ import java.util.concurrent.atomic.AtomicInteger
 import javax.swing.SwingUtilities
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
-import kotlinx.coroutines.Dispatchers
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

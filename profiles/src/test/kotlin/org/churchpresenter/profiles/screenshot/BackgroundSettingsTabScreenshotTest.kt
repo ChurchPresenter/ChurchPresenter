@@ -15,23 +15,27 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.v2.runComposeUiTest
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.QuickBackground
-import org.churchpresenter.core.models.songs.SongBackgroundType
 import org.churchpresenter.core.models.songs.SongBackground
-import org.churchpresenter.settings.BackgroundConfig
-import org.churchpresenter.settings.BackgroundSettings
+import org.churchpresenter.core.models.songs.SongBackgroundType
+import org.churchpresenter.profiles.BackgroundSettingsTab
 import org.churchpresenter.profiles.SONG_BACKGROUND_PANEL_TAG
 import org.churchpresenter.profiles.SONG_BACKGROUND_VIDEO_STILL_TAG
 import org.churchpresenter.profiles.seedVideoFrame
-import androidx.compose.ui.test.onAllNodesWithTag
-import org.churchpresenter.profiles.BackgroundSettingsTab
-import org.churchpresenter.theme.ChurchPresenterTheme
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BackgroundConfig
+import org.churchpresenter.settings.BackgroundSettings
+import org.churchpresenter.settings.QuickBackground
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.PinnedRecentColors
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
+import org.churchpresenter.theme.ChurchPresenterTheme
 import java.awt.Color
 import java.awt.GradientPaint
 import java.awt.image.BufferedImage
@@ -40,10 +44,6 @@ import javax.imageio.ImageIO
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.PinnedRecentColors
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * The Background tab of the settings dialog, in both themes.

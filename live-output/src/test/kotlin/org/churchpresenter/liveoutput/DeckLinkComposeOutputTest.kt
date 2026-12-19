@@ -9,9 +9,9 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.canvas.FakeDeckLinkCard
 import org.churchpresenter.canvas.bridgeOver
 import org.churchpresenter.canvas.outputsOver
+import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.media.viewmodel.MediaViewModel
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit

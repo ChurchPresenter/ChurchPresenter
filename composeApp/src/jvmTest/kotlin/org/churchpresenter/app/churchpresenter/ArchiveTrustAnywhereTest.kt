@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.junit.Assume.assumeTrue
 import java.io.File
 import java.nio.file.Files
 import java.util.concurrent.CountDownLatch
@@ -12,7 +13,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.junit.Assume.assumeTrue
 
 /**
  * What [WindowsArchiveTrust] and the archive's wiring do on any machine: the tool that closes a folder to

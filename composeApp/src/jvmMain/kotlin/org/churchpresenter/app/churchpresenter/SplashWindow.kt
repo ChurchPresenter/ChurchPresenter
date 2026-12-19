@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -28,21 +27,17 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.rememberWindowState
-import java.awt.GraphicsEnvironment
-import java.awt.Rectangle
-import java.awt.SplashScreen
-import java.util.Locale
-import kotlin.random.Random
 import kotlinx.coroutines.delay
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_app_icon
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.app_name
@@ -65,12 +60,17 @@ import org.churchpresenter.strings.generated.resources.splash_message_pews
 import org.churchpresenter.strings.generated.resources.splash_message_plants
 import org.churchpresenter.strings.generated.resources.splash_message_projector
 import org.churchpresenter.strings.generated.resources.splash_message_seat
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import java.awt.GraphicsEnvironment
+import java.awt.Rectangle
+import java.awt.SplashScreen
+import java.util.Locale
+import kotlin.random.Random
 import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.theme.AppTheme
 
 // The splash looks the same whatever the theme: the launcher shows a picture of it
 // (appResources/common/splash.png) before any setting has been read, and this takes its place.

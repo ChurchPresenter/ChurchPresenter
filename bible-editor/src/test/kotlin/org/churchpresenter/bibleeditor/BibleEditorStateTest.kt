@@ -4,11 +4,11 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
-import org.churchpresenter.bibleedits.BibleEditsStore
-import org.churchpresenter.bibleedits.VerseChange
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.KJV_17
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.MATTHEW
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.NOW
+import org.churchpresenter.bibleedits.BibleEditsStore
+import org.churchpresenter.bibleedits.VerseChange
 import java.io.File
 import kotlin.test.AfterTest
 import kotlin.test.Test

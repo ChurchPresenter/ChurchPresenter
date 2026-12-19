@@ -8,8 +8,8 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
-import org.churchpresenter.sharedui.utils.withMediaScaleEverywhere
 import org.churchpresenter.settings.OutputScaleMode
+import org.churchpresenter.sharedui.utils.withMediaScaleEverywhere
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

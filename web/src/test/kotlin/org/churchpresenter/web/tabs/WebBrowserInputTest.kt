@@ -21,21 +21,21 @@ import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import io.mockk.every
+import io.mockk.mockk
+import org.cef.browser.CefBrowser
 import java.awt.Component
 import java.awt.event.InputEvent
-import java.awt.event.KeyEvent as AwtKeyEvent
 import java.awt.event.MouseEvent
 import java.awt.event.MouseWheelEvent
 import java.util.concurrent.CountDownLatch
 import javax.swing.SwingUtilities
-import io.mockk.every
-import io.mockk.mockk
-import org.cef.browser.CefBrowser
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
+import java.awt.event.KeyEvent as AwtKeyEvent
 
 /** A [BrowserInput] that records what it is sent, on a component of [size] (null: not on screen). */
 private class FakeBrowserInput(var size: IntSize? = IntSize(200, 100)) : BrowserInput {

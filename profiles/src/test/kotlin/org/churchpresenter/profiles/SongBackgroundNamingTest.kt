@@ -2,9 +2,9 @@
 
 package org.churchpresenter.profiles
 
-import androidx.compose.runtime.Composable
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PixelMap
@@ -20,7 +20,6 @@ import org.churchpresenter.core.models.camera.CameraDeviceRef
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongBackgroundType
 import java.awt.image.BufferedImage
-import java.awt.Color as AwtColor
 import java.io.File
 import java.nio.file.Files
 import javax.imageio.ImageIO
@@ -29,6 +28,7 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import java.awt.Color as AwtColor
 
 /**
  * What the Background panel calls the thing it is showing, and what its preview tile paints. The

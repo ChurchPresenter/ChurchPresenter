@@ -1,15 +1,15 @@
 package org.churchpresenter.presenter
 
 import androidx.compose.runtime.Composable
+import org.churchpresenter.settings.SongNumberOffset
+import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bottom_left
 import org.churchpresenter.strings.generated.resources.bottom_right
 import org.churchpresenter.strings.generated.resources.song_number_corner_off
 import org.churchpresenter.strings.generated.resources.top_left
 import org.churchpresenter.strings.generated.resources.top_right
-import org.churchpresenter.settings.SongNumberOffset
-import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.settings.utils.Constants
 import org.jetbrains.compose.resources.stringResource
 
 /**

@@ -1,21 +1,21 @@
 package org.churchpresenter.signage.tab
 
-import org.jetbrains.compose.resources.StringResource
-import org.churchpresenter.hosanna.composables.field.MenuItem
-import org.churchpresenter.hosanna.composables.field.Menu
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.Menu
+import org.churchpresenter.hosanna.composables.field.MenuItem
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.signage_add_file
 import org.churchpresenter.strings.generated.resources.signage_add_file_desc
@@ -31,8 +31,8 @@ import org.churchpresenter.strings.generated.resources.signage_add_smugmug_desc
 import org.churchpresenter.strings.generated.resources.signage_choose_file
 import org.churchpresenter.strings.generated.resources.signage_choose_playlist_folder
 import org.churchpresenter.strings.generated.resources.signage_pictures_and_videos
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
 
 private val ADD_MENU_WIDTH = 340.dp
 private val ADD_MENU_MAX_HEIGHT = 560.dp

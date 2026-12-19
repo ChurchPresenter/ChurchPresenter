@@ -7,8 +7,8 @@ import org.churchpresenter.helper.action.GuideTour
 import org.churchpresenter.helper.action.HelperAction
 import org.churchpresenter.helper.action.Persistence
 import org.churchpresenter.helper.action.UndoEntry
-import org.churchpresenter.helper.display.DisplayStep
 import org.churchpresenter.helper.display.DisplaySetupFlow
+import org.churchpresenter.helper.display.DisplayStep
 import org.churchpresenter.helper.intent.Resolution
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.SettingsPage

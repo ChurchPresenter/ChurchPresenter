@@ -26,11 +26,9 @@ import org.churchpresenter.bibleeditor.BibleEditorState
 import org.churchpresenter.bibleeditor.ChapterRow
 import org.churchpresenter.bibleeditor.bringBackDamaged
 import org.churchpresenter.bibleeditor.removeDamaged
+import org.churchpresenter.bibleeditor.useDamagedAsVerse
 import org.churchpresenter.bibleeditor.verseTextAt
 import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.bibleeditor.useDamagedAsVerse
 import org.churchpresenter.icons.generated.resources.ic_arrow_left
 import org.churchpresenter.icons.generated.resources.ic_arrow_right
 import org.churchpresenter.strings.generated.resources.Res
@@ -45,6 +43,8 @@ import org.churchpresenter.strings.generated.resources.bible_editor_damaged_remo
 import org.churchpresenter.strings.generated.resources.bible_editor_damaged_replace
 import org.churchpresenter.strings.generated.resources.bible_editor_damaged_title
 import org.churchpresenter.strings.generated.resources.bible_editor_damaged_use
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes

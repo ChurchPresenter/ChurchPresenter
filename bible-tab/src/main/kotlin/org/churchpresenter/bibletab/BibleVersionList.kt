@@ -1,6 +1,5 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.theme.AppTheme
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipArea
 import androidx.compose.foundation.TooltipPlacement
@@ -26,8 +25,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.shape.CircleShape
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -46,6 +43,8 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.churchpresenter.bible.bibleTitles
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.sharedui.composables.BibleListRowShape
 import org.churchpresenter.sharedui.composables.DragHandle
@@ -64,6 +63,7 @@ import org.churchpresenter.strings.generated.resources.bible_list_target_place
 import org.churchpresenter.strings.generated.resources.bible_list_target_primary
 import org.churchpresenter.strings.generated.resources.bible_list_target_secondary
 import org.churchpresenter.strings.generated.resources.bible_list_title
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.components.RaisedFilterChip
 import org.jetbrains.compose.resources.stringResource
 

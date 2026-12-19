@@ -6,10 +6,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.profiles.FileManager
+import org.junit.jupiter.api.Assumptions
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
-import org.junit.jupiter.api.Assumptions
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

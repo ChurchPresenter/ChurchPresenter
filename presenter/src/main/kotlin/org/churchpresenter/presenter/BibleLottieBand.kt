@@ -1,6 +1,5 @@
 package org.churchpresenter.presenter
 
-import org.churchpresenter.settings.BackgroundConfig
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -19,14 +18,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
-import org.churchpresenter.sharedui.utils.VoiceColors
-import org.churchpresenter.sharedui.utils.VoicedRange
-import org.churchpresenter.songchords.VoiceKey
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalFontFamilyResolver
 import androidx.compose.ui.text.TextMeasurer
@@ -45,12 +41,16 @@ import io.github.alexzhirkevich.compottie.dynamic.rememberLottieDynamicPropertie
 import io.github.alexzhirkevich.compottie.internal.helpers.text.TextJustify
 import io.github.alexzhirkevich.compottie.rememberLottieComposition
 import io.github.alexzhirkevich.compottie.rememberLottiePainter
-import org.churchpresenter.sharedui.composables.keyColorFilter
-import org.churchpresenter.lowerthird.render.LottieFonts
 import org.churchpresenter.lottiegen.band.BandLayerNames
 import org.churchpresenter.lottiegen.lottie.LottieTextShaping
 import org.churchpresenter.lottiegen.lottie.ShapedLines
+import org.churchpresenter.lowerthird.render.LottieFonts
+import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.keyColorFilter
+import org.churchpresenter.sharedui.utils.VoiceColors
+import org.churchpresenter.sharedui.utils.VoicedRange
+import org.churchpresenter.songchords.VoiceKey
 
 /** The output height the Bible font sizes are specified against, as the classic band scales them. */
 private const val REFERENCE_OUTPUT_HEIGHT = 1080f

@@ -1,6 +1,5 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.hosanna.composables.interaction.chipClick
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
@@ -13,10 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -39,6 +34,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import org.churchpresenter.bibleengine.version.VERSION_LABEL_SEPARATOR
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.chipClick
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.icons.generated.resources.ic_storage_bible
 import org.churchpresenter.strings.generated.resources.Res
@@ -46,12 +46,12 @@ import org.churchpresenter.strings.generated.resources.bible_cross_references_di
 import org.churchpresenter.strings.generated.resources.bible_stt_detected_version_title
 import org.churchpresenter.strings.generated.resources.bible_stt_detected_version_tooltip
 import org.churchpresenter.strings.generated.resources.close
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.json.JSONObject
 import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.theme.AppTheme
 
 private val VERSION_POPOVER_WIDTH = 240.dp
 private const val FIRST_ROW_TINT = 0.14f

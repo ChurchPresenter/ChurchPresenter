@@ -4,7 +4,6 @@ import org.churchpresenter.presentationengine.Fixtures.ProtoWriter
 import org.churchpresenter.presentationengine.keynote.KeynoteDeckParser
 import org.churchpresenter.presentationengine.keynote.KeynoteSceneRasterizer
 import org.churchpresenter.presentationengine.keynote.KnDrawable
-import org.churchpresenter.presentationengine.keynote.KnFields as F
 import java.awt.Color
 import java.awt.image.BufferedImage
 import java.io.File
@@ -16,6 +15,7 @@ import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import org.churchpresenter.presentationengine.keynote.KnFields as F
 
 /**
  * How one Keynote slide is assembled: its master chain, its placeholders, its z-order, its notes

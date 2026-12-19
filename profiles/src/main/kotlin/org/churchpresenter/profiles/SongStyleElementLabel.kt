@@ -1,11 +1,11 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.presenter.SongStyleElement
 import androidx.compose.runtime.Composable
+import org.churchpresenter.presenter.SongStyleElement
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.author
-import org.churchpresenter.strings.generated.resources.song_element_ccli
 import org.churchpresenter.strings.generated.resources.composer
+import org.churchpresenter.strings.generated.resources.song_element_ccli
 import org.churchpresenter.strings.generated.resources.song_element_look_ahead
 import org.churchpresenter.strings.generated.resources.song_element_lyrics
 import org.churchpresenter.strings.generated.resources.song_element_number

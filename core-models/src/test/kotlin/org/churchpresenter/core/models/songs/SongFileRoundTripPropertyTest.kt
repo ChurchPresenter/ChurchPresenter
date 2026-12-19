@@ -11,8 +11,8 @@ import io.kotest.property.arbitrary.orNull
 import io.kotest.property.checkAll
 import kotlinx.coroutines.runBlocking
 import java.nio.file.Files
-import kotlin.io.path.deleteRecursively
 import kotlin.io.path.ExperimentalPathApi
+import kotlin.io.path.deleteRecursively
 import kotlin.io.path.readText
 import kotlin.test.AfterTest
 import kotlin.test.Test

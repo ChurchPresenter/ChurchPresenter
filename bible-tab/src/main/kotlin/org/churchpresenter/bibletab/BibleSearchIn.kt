@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.churchpresenter.bible.bibleDisplayNames
 import org.churchpresenter.hosanna.composables.field.Dropdown
@@ -12,12 +13,11 @@ import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.SEARCH_ALL_TRANSLATIONS
 import org.churchpresenter.sharedui.utils.bibleFilesIn
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.bible_search_all_bibles
 import org.churchpresenter.strings.generated.resources.bible_search_in
 import org.churchpresenter.strings.generated.resources.bible_search_in_primary
-import org.churchpresenter.strings.generated.resources.bible_search_all_bibles
 import org.churchpresenter.strings.generated.resources.bible_search_scope_in_translation
 import org.jetbrains.compose.resources.stringResource
-import kotlinx.coroutines.Dispatchers
 
 /**
  * What Search in offers, read off the event thread: All Bibles, the primary, then every other

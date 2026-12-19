@@ -19,26 +19,26 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.server.CompanionServer
+import org.churchpresenter.server.DevicePermission
+import org.churchpresenter.serverui.ConnectionQrDialogContent
 import org.churchpresenter.serverui.RemoteClientManager
+import org.churchpresenter.serverui.ServerLabel
+import org.churchpresenter.serverui.ServerSettingsTab
+import org.churchpresenter.serverui.withIsolatedHome
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.AtemSettings
 import org.churchpresenter.settings.ServerSettings
 import org.churchpresenter.settings.StreamingSettings
-import org.churchpresenter.serverui.ConnectionQrDialogContent
-import org.churchpresenter.serverui.ServerLabel
-import org.churchpresenter.serverui.ServerSettingsTab
-import org.churchpresenter.serverui.withIsolatedHome
-import org.churchpresenter.server.CompanionServer
-import org.churchpresenter.server.DevicePermission
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureComponent
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.theme.ChurchPresenterTheme
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
 import java.io.File
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureComponent
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * The Server tab of the settings dialog, in both themes.

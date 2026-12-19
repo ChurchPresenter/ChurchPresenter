@@ -6,11 +6,11 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import org.churchpresenter.settings.DictionarySettings
 import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.sharedui.testing.retypeNumberField
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.retypeNumberField
 
 @OptIn(ExperimentalTestApi::class)
 class ProfileDictionaryControlsTest {

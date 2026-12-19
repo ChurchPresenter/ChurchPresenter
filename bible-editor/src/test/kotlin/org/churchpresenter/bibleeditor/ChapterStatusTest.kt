@@ -3,11 +3,11 @@ package org.churchpresenter.bibleeditor
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import org.churchpresenter.bibleedits.VerseAddress
-import org.churchpresenter.bibleedits.VerseChange
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.KJV_17
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.MARK
 import org.churchpresenter.bibleeditor.EditorFixture.Companion.MATTHEW
+import org.churchpresenter.bibleedits.VerseAddress
+import org.churchpresenter.bibleedits.VerseChange
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals

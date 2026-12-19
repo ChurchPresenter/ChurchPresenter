@@ -4,11 +4,11 @@ import org.apache.poi.sl.usermodel.PictureData
 import org.apache.poi.xslf.usermodel.XMLSlideShow
 import org.apache.poi.xslf.usermodel.XSLFRelation
 import org.apache.poi.xslf.usermodel.XSLFTextShape
-import org.openxmlformats.schemas.presentationml.x2006.main.CTPicture
 import org.churchpresenter.presentationengine.model.Deck
 import org.churchpresenter.presentationengine.model.DeckFormat
 import org.churchpresenter.presentationengine.model.Fidelity
 import org.churchpresenter.presentationengine.model.LayerSpec
+import org.openxmlformats.schemas.presentationml.x2006.main.CTPicture
 import java.awt.Color
 import java.awt.Rectangle
 import java.awt.image.BufferedImage

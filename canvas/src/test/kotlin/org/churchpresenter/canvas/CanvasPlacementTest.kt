@@ -1,9 +1,9 @@
 package org.churchpresenter.canvas
 
+import org.churchpresenter.core.models.scene.Scene
 import org.churchpresenter.core.models.scene.SourceTransform
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import org.churchpresenter.core.models.scene.Scene
 
 /**
  * Where a layer sits against its canvas, and pulling one back inside (#608).

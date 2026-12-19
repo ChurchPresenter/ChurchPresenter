@@ -13,11 +13,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.LibraryBooks
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.automirrored.filled.LibraryBooks
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -35,16 +33,24 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.churchpresenter.core.models.songs.SongField
 import org.churchpresenter.core.models.songs.SongItem
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.field.TextField
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.selection.Checkbox
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.songlibrary.generated.resources.Res
-import org.churchpresenter.songlibrary.generated.resources.new_song_book_invalid
-import org.churchpresenter.songlibrary.generated.resources.new_song_book_exists
 import org.churchpresenter.songlibrary.generated.resources.batch_edit
 import org.churchpresenter.songlibrary.generated.resources.batch_edit_apply
 import org.churchpresenter.songlibrary.generated.resources.batch_edit_hint
 import org.churchpresenter.songlibrary.generated.resources.batch_edit_nothing
 import org.churchpresenter.songlibrary.generated.resources.batch_edit_subhead
 import org.churchpresenter.songlibrary.generated.resources.cancel
+import org.churchpresenter.songlibrary.generated.resources.close
 import org.churchpresenter.songlibrary.generated.resources.column_author
 import org.churchpresenter.songlibrary.generated.resources.column_ccli
 import org.churchpresenter.songlibrary.generated.resources.column_composer
@@ -59,21 +65,15 @@ import org.churchpresenter.songlibrary.generated.resources.delete_confirm_title
 import org.churchpresenter.songlibrary.generated.resources.name
 import org.churchpresenter.songlibrary.generated.resources.new_song_book
 import org.churchpresenter.songlibrary.generated.resources.new_song_book_assign
+import org.churchpresenter.songlibrary.generated.resources.new_song_book_exists
+import org.churchpresenter.songlibrary.generated.resources.new_song_book_invalid
 import org.churchpresenter.songlibrary.generated.resources.new_song_book_placeholder
 import org.churchpresenter.songlibrary.generated.resources.new_song_book_subhead
 import org.churchpresenter.songlibrary.generated.resources.song_count
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.field.TextField
-import org.churchpresenter.hosanna.composables.selection.Checkbox
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.icons.generated.resources.ic_close
-import org.churchpresenter.songlibrary.generated.resources.close
-import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /**
  * The panel every dialog in this window is: an icon, a title and a line under it, a body, and a

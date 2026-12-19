@@ -12,8 +12,8 @@ import javax.sound.midi.Receiver
 import javax.sound.midi.ShortMessage
 import javax.sound.midi.Transmitter
 import kotlin.test.Test
-import kotlin.test.assertFalse
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue

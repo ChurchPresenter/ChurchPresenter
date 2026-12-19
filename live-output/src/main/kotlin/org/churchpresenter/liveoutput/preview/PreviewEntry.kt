@@ -1,31 +1,31 @@
 package org.churchpresenter.liveoutput.preview
 
-import androidx.compose.runtime.getValue
-import org.churchpresenter.canvas.liveMerges
-import org.churchpresenter.presenter.sizedAs
-import org.churchpresenter.strings.generated.resources.preview_merged_label
-import org.churchpresenter.strings.generated.resources.preview_bus_label
 import androidx.compose.foundation.layout.aspectRatio
-import org.churchpresenter.settings.drivesNothing
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import org.churchpresenter.canvas.liveMerges
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.presenter.sizedAs
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.drivesNothing
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.mode
+import org.churchpresenter.sharedui.utils.OutputKind
+import org.churchpresenter.sharedui.utils.outputSizeOf
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.browser_source_output_label
 import org.churchpresenter.strings.generated.resources.ndi_output_numbered
 import org.churchpresenter.strings.generated.resources.omt_output_numbered
+import org.churchpresenter.strings.generated.resources.preview_bus_label
+import org.churchpresenter.strings.generated.resources.preview_merged_label
 import org.churchpresenter.strings.generated.resources.screen_number
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.utils.OutputKind
-import org.churchpresenter.settings.ProjectionSettings
-import org.churchpresenter.sharedui.utils.outputSizeOf
-import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.stt.STTManager
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.mode
 
 // Which previews the panel draws, one per output, and what each is drawn with.
 

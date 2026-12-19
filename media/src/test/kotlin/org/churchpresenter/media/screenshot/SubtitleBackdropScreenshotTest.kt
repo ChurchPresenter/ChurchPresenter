@@ -14,11 +14,11 @@ import org.churchpresenter.media.presenter.SubtitleOverlay
 import org.churchpresenter.media.subtitles.SubtitleCue
 import org.churchpresenter.settings.MediaSettings
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
-import kotlin.test.Test
 import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
 import org.churchpresenter.sharedui.screenshot.captureTo
 import java.io.File
+import kotlin.test.Test
 
 /**
  * Video subtitles carrying a backdrop, on a full output, so a clip at the parent of the text shows.

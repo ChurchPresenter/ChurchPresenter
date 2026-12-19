@@ -6,9 +6,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleTranslationSettings
@@ -19,7 +19,7 @@ import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.SongLayoutExtras
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.Test
 import kotlin.test.assertTrue
 

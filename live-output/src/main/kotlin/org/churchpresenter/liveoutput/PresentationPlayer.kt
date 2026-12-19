@@ -8,8 +8,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
-import org.churchpresenter.slides.utils.reportDegradedSlide
 import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.media.presenter.EmbeddedVideoDecoder
 import org.churchpresenter.presentationengine.DeckRasterizer
 import org.churchpresenter.presentationengine.model.Deck
 import org.churchpresenter.presentationengine.model.LayerSpec
@@ -17,13 +17,13 @@ import org.churchpresenter.presentationengine.model.LayerState
 import org.churchpresenter.presentationengine.model.SlideTransitionSpec
 import org.churchpresenter.presentationengine.model.TransitionType
 import org.churchpresenter.presentationengine.timeline.TimelineEvaluator
-import java.awt.Rectangle
-import java.awt.image.BufferedImage
-import java.util.concurrent.ConcurrentHashMap
 import org.churchpresenter.slides.presenter.PlacedLayer
 import org.churchpresenter.slides.presenter.PresentationFrame
 import org.churchpresenter.slides.presenter.TransitionOverlay
-import org.churchpresenter.media.presenter.EmbeddedVideoDecoder
+import org.churchpresenter.slides.utils.reportDegradedSlide
+import java.awt.Rectangle
+import java.awt.image.BufferedImage
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Playback runtime for animated decks. Owns the layer bitmaps of the current slide (rasterized

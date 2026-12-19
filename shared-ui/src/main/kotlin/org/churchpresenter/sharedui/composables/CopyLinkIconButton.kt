@@ -1,15 +1,15 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.hosanna.composables.model.IconTone
-import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
+import org.churchpresenter.hosanna.composables.model.IconTone
 import org.churchpresenter.icons.generated.resources.ic_copy
+import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.tooltip_copy_link
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /**
  * Copies [url] to the clipboard, shown beside a button that opens the same address.

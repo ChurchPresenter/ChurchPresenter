@@ -5,13 +5,13 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
-import java.io.File
-import org.churchpresenter.theme.AppThemeWrapper
-import org.churchpresenter.theme.ThemeMode
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.songlibrary.generated.resources.Res
 import org.churchpresenter.songlibrary.generated.resources.window_title
 import org.churchpresenter.songlibrary.ui.SongLibraryApp
+import org.churchpresenter.theme.AppThemeWrapper
+import org.churchpresenter.theme.ThemeMode
+import org.jetbrains.compose.resources.stringResource
+import java.io.File
 
 /**
  * The library on its own, for working on a folder of songs without opening the app.

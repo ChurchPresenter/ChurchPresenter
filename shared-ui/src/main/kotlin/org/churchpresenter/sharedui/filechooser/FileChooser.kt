@@ -1,5 +1,8 @@
 package org.churchpresenter.sharedui.filechooser
 
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.settings.utils.Constants
 import org.freedesktop.dbus.errors.ServiceUnknown
@@ -7,9 +10,6 @@ import org.freedesktop.dbus.exceptions.AddressResolvingException
 import java.nio.file.Path
 import javax.swing.filechooser.FileNameExtensionFilter
 import kotlin.io.path.Path
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import kotlin.io.path.exists
 
 abstract class FileChooser {

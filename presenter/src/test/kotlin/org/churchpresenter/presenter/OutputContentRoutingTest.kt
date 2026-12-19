@@ -2,10 +2,10 @@ package org.churchpresenter.presenter
 
 import org.churchpresenter.settings.MediaLook
 import org.churchpresenter.settings.OutputLook
-import org.churchpresenter.settings.SlideLook
-import org.churchpresenter.settings.withLook
 import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.SlideLook
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.withLook
 import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.Test
 import kotlin.test.assertEquals

@@ -1,7 +1,5 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
-import org.churchpresenter.hosanna.composables.field.SearchField as HosannaSearchField
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.hoverable
@@ -17,8 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -33,7 +29,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_check
+import org.churchpresenter.icons.generated.resources.ic_warning
+import org.churchpresenter.sharedui.utils.FontCategory
+import org.churchpresenter.sharedui.utils.FontFace
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.font_category_display
 import org.churchpresenter.strings.generated.resources.font_category_mono
@@ -42,16 +44,14 @@ import org.churchpresenter.strings.generated.resources.font_category_serif
 import org.churchpresenter.strings.generated.resources.font_picker_clear_search
 import org.churchpresenter.strings.generated.resources.font_picker_keys
 import org.churchpresenter.strings.generated.resources.font_picker_search
-import org.churchpresenter.strings.generated.resources.preview
 import org.churchpresenter.strings.generated.resources.font_warning_no_cyrillic
 import org.churchpresenter.strings.generated.resources.font_warning_no_hebrew
-import org.churchpresenter.icons.generated.resources.ic_check
-import org.churchpresenter.icons.generated.resources.ic_warning
-import org.churchpresenter.sharedui.utils.FontCategory
-import org.churchpresenter.sharedui.utils.FontFace
+import org.churchpresenter.strings.generated.resources.preview
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.hosanna.composables.field.SearchField as HosannaSearchField
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** The panel is a fixed slab: the names it lists are long and must not resize as they are filtered. */
 internal val FONT_PANEL_WIDTH = 378.dp

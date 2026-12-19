@@ -1,13 +1,13 @@
 package org.churchpresenter.signage.tab
 
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.signage.core.BlockAction
 import org.churchpresenter.signage.core.Features
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.signage_cannot_play
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * The links [plan] asks a screen to play that its player cannot, by name. The manifest leaves them

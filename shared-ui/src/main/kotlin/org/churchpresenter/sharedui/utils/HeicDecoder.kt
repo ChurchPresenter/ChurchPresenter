@@ -1,12 +1,12 @@
 package org.churchpresenter.sharedui.utils
 
+import org.churchpresenter.diagnostics.CrashReporter
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
 import java.nio.file.Files
 import java.util.concurrent.TimeUnit
 import javax.imageio.ImageIO
-import org.churchpresenter.diagnostics.CrashReporter
 
 /**
  * Decodes HEIC/HEIF image files into JPEG bytes.

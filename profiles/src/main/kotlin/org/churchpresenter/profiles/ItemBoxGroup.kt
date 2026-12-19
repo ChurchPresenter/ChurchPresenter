@@ -5,14 +5,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.profile_box_item
-import org.churchpresenter.strings.generated.resources.profile_group_boxes
 import org.churchpresenter.settings.TextBox
 import org.churchpresenter.settings.TextBoxOptions
 import org.churchpresenter.settings.boxAt
 import org.churchpresenter.settings.textBoxKey
 import org.churchpresenter.settings.withBox
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.profile_box_item
+import org.churchpresenter.strings.generated.resources.profile_group_boxes
 import org.jetbrains.compose.resources.stringResource
 
 /**

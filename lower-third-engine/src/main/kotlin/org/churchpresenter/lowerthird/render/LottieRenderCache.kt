@@ -2,8 +2,8 @@ package org.churchpresenter.lowerthird.render
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -11,11 +11,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import org.churchpresenter.diagnostics.Log
-import org.churchpresenter.settings.AtemSettings
-import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.atem.AtemFrameEncoder
 import org.churchpresenter.atem.EncodedFrame
+import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.diagnostics.Log
+import org.churchpresenter.settings.AtemSettings
 import java.io.BufferedOutputStream
 import java.io.Closeable
 import java.io.DataOutputStream

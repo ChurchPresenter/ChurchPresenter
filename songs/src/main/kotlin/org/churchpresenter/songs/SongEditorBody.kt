@@ -1,7 +1,5 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.keyboardFocusRing
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -23,8 +21,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -45,11 +41,13 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.sharedui.composables.PaneTab
-import org.churchpresenter.sharedui.composables.PaneTabRow
 import org.churchpresenter.settings.resolvedFor
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.PaneTab
+import org.churchpresenter.sharedui.composables.PaneTabRow
 import org.churchpresenter.sharedui.utils.previewOutputSize
 import org.churchpresenter.sharedui.utils.sectionLabelOf
 import org.churchpresenter.songchords.SecondVoice
@@ -61,6 +59,8 @@ import org.churchpresenter.strings.generated.resources.simple_editor_untitled_se
 import org.churchpresenter.strings.generated.resources.song_editor_no_preview
 import org.churchpresenter.strings.generated.resources.song_editor_slides
 import org.churchpresenter.strings.generated.resources.song_editor_words
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.keyboardFocusRing
 import org.jetbrains.compose.resources.stringResource
 
 /** The lyrics box, for tests to type into. */

@@ -1,33 +1,33 @@
 package org.churchpresenter.app.churchpresenter.tabs
 
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import org.churchpresenter.songs.SimpleSongEditorDialog
-import org.churchpresenter.helper.ui.GuideSpotlightHost
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
-import org.churchpresenter.statistics.StatisticsManager
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.dialogs.songEditorBackgroundButton
+import org.churchpresenter.helper.ui.GuideSpotlightHost
+import org.churchpresenter.liveoutput.lottieBandPath
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.profileFor
+import org.churchpresenter.settings.stageMonitorScreenIndices
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.UsageEvent
+import org.churchpresenter.sharedui.utils.UsageEvents
 import org.churchpresenter.songs.EditSongDialog
 import org.churchpresenter.songs.EditorWindowHost
+import org.churchpresenter.songs.SimpleSongEditorDialog
+import org.churchpresenter.songs.SongEditorRequest
 import org.churchpresenter.songs.modelessEditorWindow
 import org.churchpresenter.songs.ownedEditorWindow
-import org.churchpresenter.liveoutput.lottieBandPath
-import org.churchpresenter.settings.stageMonitorScreenIndices
+import org.churchpresenter.statistics.StatisticsManager
 import org.churchpresenter.telemetry.isChordChartPresentation
 import org.churchpresenter.telemetry.isLiveOutput
 import org.churchpresenter.telemetry.isSplitScreenSong
 import org.churchpresenter.telemetry.songLanguageEvent
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.profileFor
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.sharedui.utils.UsageEvent
-import org.churchpresenter.sharedui.utils.UsageEvents
-import org.churchpresenter.songs.SongEditorRequest
 import org.churchpresenter.theme.ThemeMode
 
 /**

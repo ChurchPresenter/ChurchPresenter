@@ -44,7 +44,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.defaults.SeekBarDefaults
 import org.churchpresenter.hosanna.composables.defaults.SliderDefaults
 import org.churchpresenter.hosanna.composables.foundation.ButtonState
@@ -52,14 +51,15 @@ import org.churchpresenter.hosanna.composables.foundation.SliderBubble
 import org.churchpresenter.hosanna.composables.foundation.SliderColors
 import org.churchpresenter.hosanna.composables.foundation.SliderThumb
 import org.churchpresenter.hosanna.composables.foundation.buttonState
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 import org.churchpresenter.hosanna.composables.foundation.sliderColors
 import org.churchpresenter.hosanna.composables.model.applySeekKey
 import org.churchpresenter.hosanna.composables.model.clockText
 import org.churchpresenter.hosanna.composables.model.seekFraction
 import org.churchpresenter.hosanna.composables.model.seekTimeAt
 import org.churchpresenter.hosanna.composables.model.sliderKey
+import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.tabular
-import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 
 /**
  * A media seek bar with the elapsed and total time either side. Hovering shows the time under the pointer.

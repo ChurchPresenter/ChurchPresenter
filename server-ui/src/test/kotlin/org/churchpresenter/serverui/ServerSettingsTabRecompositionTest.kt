@@ -19,9 +19,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.v2.runComposeUiTest
+import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.ServerSettings
-import org.churchpresenter.server.CompanionServer
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

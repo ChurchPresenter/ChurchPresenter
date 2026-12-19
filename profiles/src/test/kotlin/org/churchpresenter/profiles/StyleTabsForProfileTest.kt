@@ -1,10 +1,10 @@
 package org.churchpresenter.profiles
 
 import org.churchpresenter.settings.OutputLook
-import org.churchpresenter.settings.SlideLook
-import org.churchpresenter.settings.withLook
 import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.SlideLook
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.settings.withLook
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

@@ -14,15 +14,15 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.sharedui.models.ShortcutScope
 import org.churchpresenter.hosanna.composables.list.ListRow
-import androidx.compose.ui.draw.alpha
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.models.ShortcutScope
 import org.churchpresenter.theme.AppTheme
 
 /** Wide enough for "Presentation Tab" at the rail's text size without ellipsis. */

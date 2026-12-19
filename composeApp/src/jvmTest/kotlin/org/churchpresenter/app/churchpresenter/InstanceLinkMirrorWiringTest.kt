@@ -10,13 +10,13 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.companionsurface.CompanionSatelliteViewModel
 import org.churchpresenter.liveoutput.PresenterManager
-import org.churchpresenter.settings.InstanceLinkRole
 import org.churchpresenter.server.InstanceLinkStatus
 import org.churchpresenter.server.SongCatalogResponse
 import org.churchpresenter.server.SongDetailDto
 import org.churchpresenter.server.SongDto
 import org.churchpresenter.server.SongSectionDto
 import org.churchpresenter.server.SongbookEntry
+import org.churchpresenter.settings.InstanceLinkRole
 import org.churchpresenter.sharedui.models.Tabs
 import java.util.Collections
 import kotlin.test.Test

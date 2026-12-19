@@ -31,8 +31,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
-import org.churchpresenter.theme.StateAlpha
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.button.icon
 import org.churchpresenter.hosanna.composables.defaults.FieldDefaults
@@ -48,10 +46,12 @@ import org.churchpresenter.hosanna.composables.model.spinValues
 import org.churchpresenter.hosanna.composables.model.stepTime
 import org.churchpresenter.hosanna.composables.model.timeParts
 import org.churchpresenter.hosanna.composables.model.wrapDay
-import org.churchpresenter.theme.tabular
 import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.icons.generated.resources.ic_arrow_up
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.StateAlpha
+import org.churchpresenter.theme.tabular
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 

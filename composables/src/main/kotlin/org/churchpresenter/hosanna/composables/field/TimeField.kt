@@ -40,11 +40,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import java.time.LocalTime
-import org.churchpresenter.theme.AppRadius
-import org.churchpresenter.theme.StateAlpha
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.asOverline
 import org.churchpresenter.hosanna.composables.button.icon
 import org.churchpresenter.hosanna.composables.defaults.FieldDefaults
 import org.churchpresenter.hosanna.composables.defaults.TimeFieldDefaults
@@ -66,12 +61,17 @@ import org.churchpresenter.hosanna.composables.model.stepTime
 import org.churchpresenter.hosanna.composables.model.timeKey
 import org.churchpresenter.hosanna.composables.model.timeParts
 import org.churchpresenter.hosanna.composables.model.typeDigit
-import org.churchpresenter.theme.tabular
 import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.icons.generated.resources.ic_arrow_up
+import org.churchpresenter.theme.AppRadius
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.StateAlpha
+import org.churchpresenter.theme.asOverline
+import org.churchpresenter.theme.tabular
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
+import java.time.LocalTime
 
 private fun nowMinutes(): Int = LocalTime.now().let { it.hour * MINUTES_PER_HOUR + it.minute }
 

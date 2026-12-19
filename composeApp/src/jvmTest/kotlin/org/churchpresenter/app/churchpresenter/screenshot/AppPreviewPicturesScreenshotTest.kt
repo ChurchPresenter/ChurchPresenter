@@ -6,8 +6,8 @@ import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
 import org.churchpresenter.sharedui.models.Tabs
-import kotlin.test.Test
 import org.churchpresenter.sharedui.screenshot.RENDER_TIMEOUT_MS
+import kotlin.test.Test
 
 class AppPreviewPicturesScreenshotTest {
 

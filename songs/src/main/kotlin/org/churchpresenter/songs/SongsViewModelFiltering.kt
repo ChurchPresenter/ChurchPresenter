@@ -2,11 +2,11 @@ package org.churchpresenter.songs
 
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.songchords.ChordTransposer
 import org.churchpresenter.sharedui.utils.isHeaderLine
-import org.churchpresenter.sharedui.utils.isSlideBreak
 import org.churchpresenter.sharedui.utils.isLyricDirective
+import org.churchpresenter.sharedui.utils.isSlideBreak
 import org.churchpresenter.sharedui.utils.plainLyricLine
+import org.churchpresenter.songchords.ChordTransposer
 
 private val WHITESPACE_RUN = Regex("\\s+")
 

@@ -7,22 +7,22 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.media.FakeMediaOutput
 import org.churchpresenter.media.tabs.MediaLabel
 import org.churchpresenter.media.tabs.RecentMediaFiles
 import org.churchpresenter.media.tabs.mediaButton
 import org.churchpresenter.media.tabs.mediaTab
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.sharedui.utils.withMediaScaleEverywhere
-import org.churchpresenter.settings.OutputScaleMode
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.media.viewmodel.SubtitleTrack
-import org.churchpresenter.media.FakeMediaOutput
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.OutputScaleMode
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
+import org.churchpresenter.sharedui.utils.withMediaScaleEverywhere
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
 
 /**
  * The Media tab's states, in both themes.

@@ -2,6 +2,8 @@ package org.churchpresenter.lottiegen.band
 
 import org.churchpresenter.lottiegen.band.BandGeometry.ARCH_QUARTER_H
 import org.churchpresenter.lottiegen.band.BandGeometry.ARCH_QUARTER_W
+import org.churchpresenter.lottiegen.band.BandGeometry.BLOCK_EDGE
+import org.churchpresenter.lottiegen.band.BandGeometry.BLOCK_W
 import org.churchpresenter.lottiegen.band.BandGeometry.BOOKMARK_NOTCH
 import org.churchpresenter.lottiegen.band.BandGeometry.BOOKMARK_STRIPE
 import org.churchpresenter.lottiegen.band.BandGeometry.BOOKMARK_W
@@ -10,8 +12,6 @@ import org.churchpresenter.lottiegen.band.BandGeometry.BOTTOM_BAND_H
 import org.churchpresenter.lottiegen.band.BandGeometry.BOTTOM_BAND_RULE
 import org.churchpresenter.lottiegen.band.BandGeometry.BRACKET_ARM_H
 import org.churchpresenter.lottiegen.band.BandGeometry.BRACKET_ARM_W
-import org.churchpresenter.lottiegen.band.BandGeometry.BLOCK_EDGE
-import org.churchpresenter.lottiegen.band.BandGeometry.BLOCK_W
 import org.churchpresenter.lottiegen.band.BandGeometry.CHAMFER_CUT
 import org.churchpresenter.lottiegen.band.BandGeometry.CHAMFER_STRIPE
 import org.churchpresenter.lottiegen.band.BandGeometry.CHECKER_ROWS

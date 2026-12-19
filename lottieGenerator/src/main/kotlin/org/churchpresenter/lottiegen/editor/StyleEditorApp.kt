@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,6 +28,9 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.chip.FilterChip
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.editor.ui.EditorPreview
 import org.churchpresenter.lottiegen.editor.ui.EditorTooltip
 import org.churchpresenter.lottiegen.editor.ui.ElementInspector
@@ -39,12 +40,11 @@ import org.churchpresenter.lottiegen.editor.ui.TestConfigPanel
 import org.churchpresenter.lottiegen.editor.ui.TestMatrixView
 import org.churchpresenter.lottiegen.editor.ui.TimelinePanel
 import org.churchpresenter.lottiegen.ui.LottieGenTheme
-import org.churchpresenter.lottiegen.ui.Strings
-import java.awt.Cursor
-import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.lottiegen.ui.ProvideLottieGenPalette
+import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.ui.paletteFrom
 import org.churchpresenter.theme.AppTheme
+import java.awt.Cursor
 
 /** How far the spec/timeline splitter may be dragged, in dp. */
 private const val MIN_LEFT_PANE_DP = 300f

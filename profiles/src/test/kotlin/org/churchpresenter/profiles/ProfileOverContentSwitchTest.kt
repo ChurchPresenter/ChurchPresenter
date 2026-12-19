@@ -2,8 +2,6 @@
 
 package org.churchpresenter.profiles
 
-import org.churchpresenter.settings.OutputLook
-import org.churchpresenter.settings.SlideLook
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -18,7 +16,9 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.OutputLook
 import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.SlideLook
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

@@ -3,9 +3,9 @@ package org.churchpresenter.bible
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.diagnostics.Log
 import java.nio.charset.CharacterCodingException
+import java.nio.charset.StandardCharsets
 import java.nio.file.Files
 import java.nio.file.Paths
-import java.nio.charset.StandardCharsets
 
 internal const val MIN_SHORTENABLE_WORD_LENGTH = 3
 internal const val MAX_ACRONYM_WORDS = 4

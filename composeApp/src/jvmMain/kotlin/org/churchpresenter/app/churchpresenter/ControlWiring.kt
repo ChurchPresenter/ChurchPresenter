@@ -1,8 +1,5 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.controlin.ControlHub
-import org.churchpresenter.controlin.ControlSettings
-import org.churchpresenter.liveoutput.PresenterManager
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -10,8 +7,11 @@ import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.withContext
+import org.churchpresenter.controlin.ControlHub
 import org.churchpresenter.controlin.ControlMapping
+import org.churchpresenter.controlin.ControlSettings
 import org.churchpresenter.controlin.OutputEvents
+import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.sharedui.models.Presenting
 
 /**

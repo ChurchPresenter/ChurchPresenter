@@ -20,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.defaults.FabDefaults
 import org.churchpresenter.hosanna.composables.foundation.ButtonFrame
 import org.churchpresenter.hosanna.composables.foundation.ButtonIcon
@@ -28,6 +27,7 @@ import org.churchpresenter.hosanna.composables.foundation.ButtonLook
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
 import org.churchpresenter.hosanna.composables.model.FabSize
+import org.churchpresenter.theme.AppTheme
 
 internal fun fabHierarchy(tonal: Boolean): ButtonHierarchy =
     if (tonal) ButtonHierarchy.Secondary else ButtonHierarchy.Primary

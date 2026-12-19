@@ -1,18 +1,19 @@
 package org.churchpresenter.app.churchpresenter.remote
 
-import org.churchpresenter.server.CompanionServer
-import org.churchpresenter.server.InstanceLinkStatus
-import org.churchpresenter.server.LiveStateDto
-import org.churchpresenter.server.updateAtemConfig
-import org.churchpresenter.server.updatePictures
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
 import org.churchpresenter.app.churchpresenter.TestSingletons
+import org.churchpresenter.app.churchpresenter.testPort
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.server.CompanionServer
+import org.churchpresenter.server.InstanceLinkStatus
+import org.churchpresenter.server.InstanceLinkViewModel
+import org.churchpresenter.server.LiveStateDto
+import org.churchpresenter.server.updateAtemConfig
+import org.churchpresenter.server.updatePictures
 import org.churchpresenter.settings.AtemSettings
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.server.InstanceLinkViewModel
-import org.churchpresenter.liveoutput.PresenterManager
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -21,7 +22,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.app.churchpresenter.testPort
 
 /**
  * The two [applyRemoteLiveState] branches [ApplyRemoteLiveStateTest] deliberately leaves out:

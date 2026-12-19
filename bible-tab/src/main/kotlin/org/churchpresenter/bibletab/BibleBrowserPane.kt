@@ -6,12 +6,12 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
@@ -20,8 +20,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -29,33 +29,33 @@ import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.isSecondary
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.flow.first
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.icons.generated.resources.ic_copy
+import org.churchpresenter.icons.generated.resources.ic_go_live
+import org.churchpresenter.icons.generated.resources.ic_link
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.sharedui.composables.ContextMenu
+import org.churchpresenter.sharedui.composables.ContextMenuHeader
+import org.churchpresenter.sharedui.composables.ContextMenuItem
+import org.churchpresenter.sharedui.composables.DragHandle
+import org.churchpresenter.sharedui.composables.bibleListCard
+import org.churchpresenter.sharedui.composables.contextMenuShortcut
+import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_to_schedule
+import org.churchpresenter.strings.generated.resources.bible_cross_references
 import org.churchpresenter.strings.generated.resources.book
 import org.churchpresenter.strings.generated.resources.chapter
 import org.churchpresenter.strings.generated.resources.copy_verse
 import org.churchpresenter.strings.generated.resources.go_live
-import org.churchpresenter.icons.generated.resources.ic_copy
-import org.churchpresenter.icons.generated.resources.ic_go_live
-import org.churchpresenter.icons.generated.resources.ic_link
-import org.churchpresenter.strings.generated.resources.bible_cross_references
-import org.churchpresenter.sharedui.composables.ContextMenu
-import org.churchpresenter.sharedui.composables.ContextMenuHeader
-import org.churchpresenter.sharedui.composables.ContextMenuItem
-import org.churchpresenter.sharedui.composables.contextMenuShortcut
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.icons.generated.resources.ic_playlist_add
-import kotlinx.coroutines.flow.first
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.sharedui.composables.DragHandle
-import org.churchpresenter.sharedui.composables.bibleListCard
-import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /**
  * The three-column browser: books, chapters, verses, and whatever is docked beside them.

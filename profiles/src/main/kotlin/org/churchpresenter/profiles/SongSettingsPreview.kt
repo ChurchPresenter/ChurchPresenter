@@ -1,15 +1,11 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.presenter.SongStyleTarget
-import org.churchpresenter.presenter.isLowerThird
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.presenter.textOnly
-import org.churchpresenter.presenter.wholeOutputRegion
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
@@ -17,24 +13,28 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.bible_preview_full_screen
-import org.churchpresenter.strings.generated.resources.bible_preview_lower_third
-import org.churchpresenter.strings.generated.resources.song_preview_sample_title
-import org.churchpresenter.strings.generated.resources.song_preview_title_slide
-import org.churchpresenter.presenter.SongPresenter
-import org.churchpresenter.presenter.usesBibleLottieBand
-import org.churchpresenter.presenter.titleSlideSection
 import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.songs.SectionTranslation
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.SongTuning
 import org.churchpresenter.core.models.songs.withSecondaryLines
 import org.churchpresenter.presenter.LocalTransparentBlanking
+import org.churchpresenter.presenter.SongPresenter
+import org.churchpresenter.presenter.SongStyleTarget
+import org.churchpresenter.presenter.isLowerThird
+import org.churchpresenter.presenter.textOnly
+import org.churchpresenter.presenter.titleSlideSection
+import org.churchpresenter.presenter.usesBibleLottieBand
+import org.churchpresenter.presenter.wholeOutputRegion
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.SongSettings
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.bible_preview_full_screen
+import org.churchpresenter.strings.generated.resources.bible_preview_lower_third
+import org.churchpresenter.strings.generated.resources.song_preview_sample_title
+import org.churchpresenter.strings.generated.resources.song_preview_title_slide
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /** The song number the sample slide carries, chosen to be three digits like a real songbook. */
 private const val SAMPLE_SONG_NUMBER = 427

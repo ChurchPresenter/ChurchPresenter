@@ -1,6 +1,5 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.diagnostics.LogRetention
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -19,6 +18,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import org.churchpresenter.diagnostics.Log
+import org.churchpresenter.diagnostics.LogRetention
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.liveoutput.PresenterManager.LiveStateSnapshot
 import org.churchpresenter.liveoutput.findSkiaLayer

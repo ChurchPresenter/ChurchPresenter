@@ -2,10 +2,9 @@ package org.churchpresenter.canvas
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import java.awt.Rectangle
-
 import org.churchpresenter.sharedui.utils.CommandRunner
 import org.churchpresenter.sharedui.utils.readCommandOutput
+import java.awt.Rectangle
 
 internal fun findWindowBounds(windowTitle: String): Rectangle? =
     windowBoundsFor(System.getProperty("os.name", "").lowercase(), windowTitle, ::readCommandOutput)

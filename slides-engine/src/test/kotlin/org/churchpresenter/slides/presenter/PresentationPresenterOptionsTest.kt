@@ -16,9 +16,9 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.presentationengine.model.Direction
+import org.churchpresenter.presentationengine.model.LayerState
 import org.churchpresenter.presentationengine.model.TransitionType
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.presentationengine.model.LayerState
 import org.churchpresenter.sharedui.testing.assertColorAt
 import kotlin.test.Test
 import kotlin.test.assertEquals

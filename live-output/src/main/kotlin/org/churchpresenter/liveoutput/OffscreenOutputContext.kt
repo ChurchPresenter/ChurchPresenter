@@ -1,12 +1,12 @@
 package org.churchpresenter.liveoutput
 
-import org.churchpresenter.settings.utils.Constants
 import androidx.compose.runtime.State
 import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.stt.STTManager
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.stt.STTManager
 
 /**
  * Everything an off-screen output needs in order to draw the live content.

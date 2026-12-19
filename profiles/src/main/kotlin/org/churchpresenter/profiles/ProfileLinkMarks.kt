@@ -1,7 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.linkClick
-import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -15,8 +13,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Link
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,17 +20,21 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.linkClick
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.profile_inherited_tooltip
 import org.churchpresenter.strings.generated.resources.canvas_layer_placement_in
+import org.churchpresenter.strings.generated.resources.profile_inherited_tooltip
 import org.churchpresenter.strings.generated.resources.profile_revert
 import org.churchpresenter.strings.generated.resources.profile_revert_to
 import org.churchpresenter.strings.generated.resources.profile_value_off
 import org.churchpresenter.strings.generated.resources.profile_value_on
-import org.churchpresenter.sharedui.composables.ConditionalTooltipArea
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.components.ControlTooltip
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.theme.AppTheme
 
 private const val INHERITED_ALPHA = 0.75f
 private val MASTER_VALUE_MAX = 140.dp

@@ -1,6 +1,5 @@
 package org.churchpresenter.presenter
 
-import org.churchpresenter.core.models.bible.TextSpan
 import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -12,22 +11,23 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import org.churchpresenter.sharedui.utils.spacingEm
-import org.churchpresenter.sharedui.utils.combinedTextDecoration
-import org.churchpresenter.sharedui.utils.styledDisplayText
 import androidx.compose.ui.unit.em
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
-import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.core.models.bible.TextSpan
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BibleTranslationSettings
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.TextBackdropPainter
+import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
-import androidx.compose.ui.text.font.FontFamily
-import org.churchpresenter.sharedui.composables.TextBackdropPainter
+import org.churchpresenter.sharedui.utils.combinedTextDecoration
+import org.churchpresenter.sharedui.utils.spacingEm
+import org.churchpresenter.sharedui.utils.styledDisplayText
 
 /**
  * Which verses one output draws and the translation styles it draws them in, resolved before

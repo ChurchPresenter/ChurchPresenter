@@ -15,17 +15,17 @@ import kotlinx.coroutines.runBlocking
 import java.io.File
 import java.io.IOException
 import java.nio.file.Files
+import java.security.cert.CertificateException
+import javax.net.ssl.SSLHandshakeException
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
-import java.security.cert.CertificateException
-import javax.net.ssl.SSLHandshakeException
-import kotlin.test.assertIs
 
 /**
  * [BibleInstallSupport.downloadTo]'s behaviour when the body stops arriving part-way.

@@ -2,7 +2,6 @@
 
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.liveoutput.CLEARABLE_LAYERS
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -24,6 +23,7 @@ import org.churchpresenter.controlin.OutputEvents
 import org.churchpresenter.controlin.Trigger
 import org.churchpresenter.controlin.TriggerKinds
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.liveoutput.CLEARABLE_LAYERS
 import org.churchpresenter.liveshow.Cue
 import org.churchpresenter.liveshow.Layer
 import org.churchpresenter.settings.ClearGroup

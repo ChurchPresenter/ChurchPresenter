@@ -2,9 +2,9 @@
 
 package org.churchpresenter.web.tabs
 
-import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText

@@ -1,9 +1,6 @@
 package org.churchpresenter.sharedui.composables
 
 import androidx.compose.foundation.layout.IntrinsicSize
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.hosanna.composables.model.MenuEntry
-import org.churchpresenter.hosanna.composables.field.Dropdown
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
@@ -15,6 +12,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.field.Dropdown
+import org.churchpresenter.hosanna.composables.model.MenuEntry
+import org.churchpresenter.theme.AppTheme
 
 /** Everything in the field that is not the value text: its two sides, the gap before the chevron, and
  *  the chevron itself. */

@@ -1,7 +1,5 @@
 package org.churchpresenter.liveoutput
 
-import org.churchpresenter.lowerthird.presenter.LowerThirdPresenter
-import org.churchpresenter.presenter.LocalInMergedTile
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -18,11 +16,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.IntSize
 import io.github.alexzhirkevich.compottie.LottieCompositionSpec
 import io.github.alexzhirkevich.compottie.rememberLottieComposition
+import org.churchpresenter.lowerthird.presenter.LowerThirdPresenter
 import org.churchpresenter.media.presenter.MediaPresenter
+import org.churchpresenter.presenter.LocalInMergedTile
 import org.churchpresenter.settings.WebPageView
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.contentScale

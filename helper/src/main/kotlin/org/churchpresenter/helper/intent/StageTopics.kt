@@ -1,9 +1,6 @@
 package org.churchpresenter.helper.intent
 
 import org.churchpresenter.helper.HelperText
-import org.churchpresenter.strings.generated.resources.helper_hint_stage_mode
-import org.churchpresenter.strings.generated.resources.profile_display_mode
-import org.churchpresenter.strings.generated.resources.profile_mode_stage
 import org.churchpresenter.helper.action.GuideStep
 import org.churchpresenter.helper.action.GuideTour
 import org.churchpresenter.helper.action.HelperAction
@@ -22,6 +19,7 @@ import org.churchpresenter.strings.generated.resources.helper_hint_stage_chords
 import org.churchpresenter.strings.generated.resources.helper_hint_stage_content
 import org.churchpresenter.strings.generated.resources.helper_hint_stage_message_send
 import org.churchpresenter.strings.generated.resources.helper_hint_stage_message_text
+import org.churchpresenter.strings.generated.resources.helper_hint_stage_mode
 import org.churchpresenter.strings.generated.resources.helper_hint_stage_open_page
 import org.churchpresenter.strings.generated.resources.helper_hint_stage_profile
 import org.churchpresenter.strings.generated.resources.helper_hint_stage_text
@@ -30,7 +28,9 @@ import org.churchpresenter.strings.generated.resources.helper_hint_stage_what_go
 import org.churchpresenter.strings.generated.resources.helper_hint_stage_zones
 import org.churchpresenter.strings.generated.resources.helper_hint_timer_countdown
 import org.churchpresenter.strings.generated.resources.profile_applies_to
+import org.churchpresenter.strings.generated.resources.profile_display_mode
 import org.churchpresenter.strings.generated.resources.profile_group_what_goes_where
+import org.churchpresenter.strings.generated.resources.profile_mode_stage
 import org.churchpresenter.strings.generated.resources.profile_nav_content
 import org.churchpresenter.strings.generated.resources.profile_nav_stage_layout
 import org.churchpresenter.strings.generated.resources.profile_stage_arrangement

@@ -2,7 +2,6 @@
 
 package org.churchpresenter.profiles
 
-import org.churchpresenter.sharedui.utils.FALLBACK_STAGE_ASPECT
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -10,19 +9,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.click
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.runBlocking
-import org.churchpresenter.media.data.StockMediaClient
 import org.churchpresenter.canvas.CameraDevice
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongBackgroundType
+import org.churchpresenter.media.data.StockMediaClient
+import org.churchpresenter.sharedui.utils.FALLBACK_STAGE_ASPECT
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

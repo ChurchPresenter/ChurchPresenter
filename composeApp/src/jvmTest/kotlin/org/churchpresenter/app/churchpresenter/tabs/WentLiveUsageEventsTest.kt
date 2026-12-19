@@ -1,7 +1,6 @@
 package org.churchpresenter.app.churchpresenter.tabs
 
 import org.churchpresenter.app.churchpresenter.TestSingletons
-import org.churchpresenter.statistics.StatisticsManager
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BackgroundConfig
@@ -14,6 +13,7 @@ import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.sharedui.utils.UsageEvents
+import org.churchpresenter.statistics.StatisticsManager
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest

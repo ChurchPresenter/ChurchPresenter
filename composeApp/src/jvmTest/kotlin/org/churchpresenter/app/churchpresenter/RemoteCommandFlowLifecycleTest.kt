@@ -1,11 +1,9 @@
 package org.churchpresenter.app.churchpresenter
 
-import kotlinx.coroutines.runBlocking
-import androidx.compose.ui.test.ComposeUiTest
-import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import kotlinx.coroutines.Dispatchers
@@ -14,17 +12,19 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.yield
-import org.churchpresenter.statistics.StatisticsManager
-import org.churchpresenter.server.SelectBibleVerseRequest
+import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
 import org.churchpresenter.bibletab.BibleViewModel
-import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.server.SelectBibleVerseRequest
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.slides.viewmodel.PicturesViewModel
 import org.churchpresenter.slides.viewmodel.PresentationViewModel
+import org.churchpresenter.statistics.StatisticsManager
 import java.awt.image.BufferedImage
 import java.io.ByteArrayOutputStream
 import java.io.File

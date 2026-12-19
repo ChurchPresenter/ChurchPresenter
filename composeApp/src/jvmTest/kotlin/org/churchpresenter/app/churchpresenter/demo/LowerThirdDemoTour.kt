@@ -10,15 +10,15 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.lottiegen.App as LottieGenApp
+import org.churchpresenter.app.churchpresenter.screenshot.LIBRARY
+import org.churchpresenter.app.churchpresenter.screenshot.library
 import org.churchpresenter.lottiegen.band.BibleLottieGenApp
 import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.serverui.RemoteClientManager
 import org.churchpresenter.serverui.ServerSettingsTab
 import java.io.File
 import kotlin.test.Test
-import org.churchpresenter.app.churchpresenter.screenshot.LIBRARY
-import org.churchpresenter.app.churchpresenter.screenshot.library
+import org.churchpresenter.lottiegen.App as LottieGenApp
 
 /** The Lower Third tour: a speaker's lower third designed in the generator, saved, and put live. */
 class LowerThirdDemoTour {

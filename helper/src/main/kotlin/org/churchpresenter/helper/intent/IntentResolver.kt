@@ -1,8 +1,8 @@
 package org.churchpresenter.helper.intent
 
-import org.churchpresenter.helper.suggest.SuggestedRequest
 import org.churchpresenter.helper.HelperText
 import org.churchpresenter.helper.action.HelperAction
+import org.churchpresenter.helper.suggest.SuggestedRequest
 import org.churchpresenter.sharedui.models.Tabs
 import java.util.Locale
 

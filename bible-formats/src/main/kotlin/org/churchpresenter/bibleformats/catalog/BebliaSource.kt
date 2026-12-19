@@ -1,17 +1,17 @@
 package org.churchpresenter.bibleformats.catalog
 
-import org.churchpresenter.bibleformats.BookNames
-import org.churchpresenter.bibleformats.XmlToSpbConverter
 import io.ktor.client.HttpClient
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.churchpresenter.bibleformats.BookNames
+import org.churchpresenter.bibleformats.XmlToSpbConverter
 import org.churchpresenter.diagnostics.CrashReporter
-import java.io.File
-import javax.xml.stream.XMLStreamException
-import java.io.IOException
 import org.xml.sax.SAXException
+import java.io.File
+import java.io.IOException
 import java.nio.channels.UnresolvedAddressException
+import javax.xml.stream.XMLStreamException
 
 /**
  * The Holy Bible XML archive: 1048 translations across more than 200 languages, many of which

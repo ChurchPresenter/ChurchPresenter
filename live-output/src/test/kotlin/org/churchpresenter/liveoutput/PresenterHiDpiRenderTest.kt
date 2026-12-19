@@ -1,9 +1,5 @@
 package org.churchpresenter.liveoutput
 
-import org.churchpresenter.presenter.BiblePresenter
-import org.churchpresenter.presenter.SongPresenter
-import org.churchpresenter.announcements.presenter.ANNOUNCEMENT_TEXT_INSET
-import org.churchpresenter.announcements.presenter.AnnouncementsPresenter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -21,8 +17,12 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.announcements.presenter.ANNOUNCEMENT_TEXT_INSET
+import org.churchpresenter.announcements.presenter.AnnouncementsPresenter
 import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.presenter.BiblePresenter
+import org.churchpresenter.presenter.SongPresenter
 import org.churchpresenter.settings.AnnouncementsSettings
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings

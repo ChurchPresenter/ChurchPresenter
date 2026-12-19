@@ -2,8 +2,8 @@
 
 package org.churchpresenter.liveoutput.screenshot
 
-import java.time.LocalTime
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Canvas
@@ -12,8 +12,17 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onAllNodesWithTag
-import org.churchpresenter.liveoutput.StageMonitorScreen
+import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.core.models.dictionary.StrongsEntry
+import org.churchpresenter.core.models.qa.Question
+import org.churchpresenter.core.models.qa.QuestionStatus
+import org.churchpresenter.core.models.scene.Scene
+import org.churchpresenter.core.models.scene.SceneSource
+import org.churchpresenter.core.models.scene.SourceTransform
+import org.churchpresenter.core.models.songs.LyricSection
+import org.churchpresenter.core.models.text.TextBackdrop
+import org.churchpresenter.liveoutput.StageMonitorScreen
 import org.churchpresenter.settings.DictionarySettings
 import org.churchpresenter.settings.MetronomePosition
 import org.churchpresenter.settings.QASettings
@@ -22,28 +31,19 @@ import org.churchpresenter.settings.StageMonitorLayout
 import org.churchpresenter.settings.StageMonitorSettings
 import org.churchpresenter.settings.StageMonitorStyleZone
 import org.churchpresenter.settings.StageMonitorZone
-import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.settings.StageMonitorZoneStyle
 import org.churchpresenter.settings.toZone
-import org.churchpresenter.core.models.songs.LyricSection
-import org.churchpresenter.core.models.qa.Question
-import org.churchpresenter.core.models.qa.QuestionStatus
-import org.churchpresenter.core.models.scene.Scene
-import org.churchpresenter.core.models.scene.SceneSource
-import org.churchpresenter.core.models.bible.SelectedVerse
-import org.churchpresenter.core.models.scene.SourceTransform
-import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.settings.utils.Constants
-import kotlin.test.Test
-import org.churchpresenter.settings.withZoneWidth
 import org.churchpresenter.settings.withZoneHeight
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import org.churchpresenter.settings.withZoneWidth
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
 import org.churchpresenter.sharedui.screenshot.RENDER_TIMEOUT_MS
 import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 import org.churchpresenter.sharedui.screenshot.captureTo
 import java.io.File
+import java.time.LocalTime
+import kotlin.test.Test
 
 /**
  * The stage monitor — the screen the worship leader and the speaker read from.

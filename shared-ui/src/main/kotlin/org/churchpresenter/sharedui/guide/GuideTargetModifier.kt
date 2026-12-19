@@ -1,24 +1,24 @@
 package org.churchpresenter.sharedui.guide
 
-import org.churchpresenter.theme.AppRadius
-import androidx.compose.ui.relocation.bringIntoView
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.isUnspecified
-import androidx.compose.ui.node.DrawModifierNode
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
+import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.node.GlobalPositionAwareModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.node.ObserverModifierNode
 import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.node.observeReads
 import androidx.compose.ui.platform.InspectorInfo
+import androidx.compose.ui.relocation.bringIntoView
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import org.churchpresenter.theme.AppRadius
 
 /**
  * Tags this control as [target], so the helper can ring it.

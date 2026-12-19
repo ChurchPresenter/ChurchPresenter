@@ -22,23 +22,23 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.v2.runSkikoComposeUiTest
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.diagnostics.HungTestReporter
+import org.churchpresenter.diagnostics.ThreadDump
 import org.churchpresenter.lottiegen.model.LottieGenConfig
 import org.churchpresenter.lottiegen.model.Preset
 import org.churchpresenter.lottiegen.persistence.PresetStorage
 import org.churchpresenter.lottiegen.ui.LOWER_THIRD_STYLE_THUMBNAIL_TAG
 import org.churchpresenter.lottiegen.ui.Strings
 import org.churchpresenter.lottiegen.viewmodel.ThumbnailDiagnostics
-import org.churchpresenter.diagnostics.HungTestReporter
-import org.churchpresenter.diagnostics.ThreadDump
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.RENDER_TIMEOUT_MS
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.theme.ChurchPresenterTheme
-import org.churchpresenter.lottiegen.App as LottieGenApp
 import java.util.Locale
 import kotlin.test.AfterTest
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.RENDER_TIMEOUT_MS
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.lottiegen.App as LottieGenApp
 
 /**
  * The bundled Lottie lower-third generator, reached from the Help menu and from the Lower Third tab.

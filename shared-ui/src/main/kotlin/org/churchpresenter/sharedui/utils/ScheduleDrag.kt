@@ -10,11 +10,11 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.diagnostics.UiActivity
 import java.awt.datatransfer.DataFlavor
 import java.awt.datatransfer.Transferable
 import java.awt.datatransfer.UnsupportedFlavorException
 import java.io.File
-import org.churchpresenter.diagnostics.UiActivity
 
 /**
  * What a tab drags onto the schedule from inside the app: a ready-made row. JVM-local, so it never

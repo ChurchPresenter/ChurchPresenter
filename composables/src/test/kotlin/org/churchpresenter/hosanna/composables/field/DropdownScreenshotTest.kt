@@ -21,7 +21,6 @@ import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.unit.dp
-import kotlin.test.Test
 import org.churchpresenter.hosanna.composables.foundation.ButtonState
 import org.churchpresenter.hosanna.composables.model.MenuEntry
 import org.churchpresenter.hosanna.composables.model.MenuSearch
@@ -29,6 +28,7 @@ import org.churchpresenter.hosanna.composables.model.menuKey
 import org.churchpresenter.hosanna.composables.testing.frozenSource
 import org.churchpresenter.hosanna.composables.testing.hosannaComponent
 import org.churchpresenter.hosanna.composables.testing.hosannaPopup
+import kotlin.test.Test
 
 class DropdownScreenshotTest {
 

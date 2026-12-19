@@ -4,13 +4,14 @@ import com.sun.net.httpserver.HttpServer
 import kotlinx.coroutines.runBlocking
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
-import org.churchpresenter.settings.InstanceLinkSettings
 import org.churchpresenter.settings.BibleTranslationSettings
-import org.churchpresenter.settings.ProjectionSettings
+import org.churchpresenter.settings.InstanceLinkSettings
 import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.settings.utils.UpdateCheckInterval
+import org.churchpresenter.sharedui.utils.UsageEvent
 import java.net.InetSocketAddress
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -18,7 +19,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration
-import org.churchpresenter.sharedui.utils.UsageEvent
 
 /**
  * [LiveMapReporter] fires an anonymous city-level ping on launch. The launch/retry is network and

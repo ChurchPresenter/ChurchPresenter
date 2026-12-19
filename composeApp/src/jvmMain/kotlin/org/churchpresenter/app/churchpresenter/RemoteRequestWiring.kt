@@ -1,36 +1,36 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
-import org.churchpresenter.dialogs.text
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.size
-import androidx.compose.ui.input.key.type
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.remote_api_calendar_enroll_code
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.input.key.type
 import kotlinx.coroutines.launch
-import org.churchpresenter.server.RemoteEvent
-import org.churchpresenter.server.RemoteEventType
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.server.CalendarEnrollDecision
-import org.churchpresenter.server.asReply
-import org.churchpresenter.serverui.enrollCodeText
-import org.churchpresenter.sharedui.utils.UsageEvent
-import org.churchpresenter.sharedui.utils.UsageEvents
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.server.remoteAccessDecision
+import org.churchpresenter.app.churchpresenter.remote.RemoteSongSelection
 import org.churchpresenter.app.churchpresenter.remote.addScheduleItem
 import org.churchpresenter.app.churchpresenter.remote.batchEventSummary
 import org.churchpresenter.app.churchpresenter.remote.emitRemoteTabSelection
-import org.churchpresenter.server.RemoteApproval
-import org.churchpresenter.server.remoteApproval
 import org.churchpresenter.app.churchpresenter.remote.executeProjectItem
-import org.churchpresenter.app.churchpresenter.remote.scheduledRowFor
 import org.churchpresenter.app.churchpresenter.remote.qaActionType
 import org.churchpresenter.app.churchpresenter.remote.remoteEventLabel
+import org.churchpresenter.app.churchpresenter.remote.scheduledRowFor
 import org.churchpresenter.app.churchpresenter.remote.withAnnouncement
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.dialogs.text
+import org.churchpresenter.server.CalendarEnrollDecision
+import org.churchpresenter.server.RemoteApproval
+import org.churchpresenter.server.RemoteEvent
+import org.churchpresenter.server.RemoteEventType
+import org.churchpresenter.server.asReply
+import org.churchpresenter.server.remoteAccessDecision
+import org.churchpresenter.server.remoteApproval
+import org.churchpresenter.serverui.enrollCodeText
+import org.churchpresenter.sharedui.utils.UsageEvent
+import org.churchpresenter.sharedui.utils.UsageEvents
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.remote_api_calendar_enroll_code
+import org.jetbrains.compose.resources.stringResource
 
 /*
  * The requests remote devices make of this app, each allowed, refused or put to the operator

@@ -1,5 +1,14 @@
 package org.churchpresenter.bibleengine
 
+import io.ktor.server.application.install
+import io.ktor.server.engine.embeddedServer
+import io.ktor.server.netty.Netty
+import io.ktor.server.routing.routing
+import io.ktor.server.websocket.WebSockets
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.cancel
 import org.churchpresenter.bibleengine.bible.EngineTranslation
 import org.churchpresenter.bibleengine.bible.SpbLoader
 import org.churchpresenter.bibleengine.detection.BookResolver
@@ -10,20 +19,11 @@ import org.churchpresenter.bibleengine.socket.SttSocketClient
 import org.churchpresenter.bibleengine.socket.bibleEngineSocket
 import org.churchpresenter.bibleengine.version.VersionCorpus
 import org.churchpresenter.bibleengine.version.VersionCorpusLoader
-import io.ktor.server.application.install
-import io.ktor.server.engine.embeddedServer
-import io.ktor.server.netty.Netty
-import io.ktor.server.routing.routing
-import io.ktor.server.websocket.WebSockets
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.asCoroutineDispatcher
-import kotlinx.coroutines.cancel
+import org.churchpresenter.bibleengine.version.VersionScorer
 import java.io.File
 import java.net.URISyntaxException
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicReference
-import org.churchpresenter.bibleengine.version.VersionScorer
 
 /**
  * Handle to a running engine instance; call [stop] to shut it (and its STT client) down.

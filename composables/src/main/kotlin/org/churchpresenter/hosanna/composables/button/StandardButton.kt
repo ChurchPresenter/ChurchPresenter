@@ -17,8 +17,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import org.churchpresenter.theme.AppRadius
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.defaults.StandardButtonDefaults
 import org.churchpresenter.hosanna.composables.foundation.ButtonFrame
 import org.churchpresenter.hosanna.composables.foundation.ButtonIcon
@@ -26,6 +24,8 @@ import org.churchpresenter.hosanna.composables.foundation.ButtonLook
 import org.churchpresenter.hosanna.composables.foundation.Spinner
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.theme.AppRadius
+import org.churchpresenter.theme.AppTheme
 
 private fun look(hierarchy: ButtonHierarchy, intent: ButtonIntent) =
     ButtonLook(hierarchy, intent, StandardButtonDefaults.Height, AppRadius.M)

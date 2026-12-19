@@ -5,6 +5,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.serialization.json.Json
 import org.churchpresenter.presentationengine.model.DeckFormat
+import org.churchpresenter.settings.utils.Constants
 import org.junit.Rule
 import org.junit.rules.TemporaryFolder
 import java.io.File
@@ -13,7 +14,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.settings.utils.Constants
 
 /**
  * `renderSlidesForServer`'s `FileNotFoundException` catch (Sentry CHURCH-PRESENTER-DESKTOP-6J) is

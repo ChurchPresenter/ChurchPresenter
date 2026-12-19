@@ -1,5 +1,6 @@
 package org.churchpresenter.slides.utils
 
+import org.churchpresenter.sharedui.utils.HeicDecoder
 import org.jetbrains.skia.Image
 import org.jetbrains.skia.Paint
 import org.jetbrains.skia.Rect
@@ -11,7 +12,6 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
 import javax.imageio.ImageIO
-import org.churchpresenter.sharedui.utils.HeicDecoder
 
 /**
  * Decodes a picture file into a Skia [Image], falling back when Skia's own decoders reject it.

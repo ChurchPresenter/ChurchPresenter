@@ -1,11 +1,10 @@
 package org.churchpresenter.lottiegen.viewmodel
 
-import org.churchpresenter.lottiegen.model.startingCanvas
-import kotlinx.coroutines.CancellationException
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -20,6 +19,7 @@ import org.churchpresenter.lottiegen.model.ColorTheme
 import org.churchpresenter.lottiegen.model.ColorThemeColors
 import org.churchpresenter.lottiegen.model.LottieGenConfig
 import org.churchpresenter.lottiegen.model.Preset
+import org.churchpresenter.lottiegen.model.startingCanvas
 import org.churchpresenter.lottiegen.persistence.ColorThemeStorage
 import org.churchpresenter.lottiegen.persistence.LogoStorage
 import org.churchpresenter.lottiegen.persistence.PresetStorage

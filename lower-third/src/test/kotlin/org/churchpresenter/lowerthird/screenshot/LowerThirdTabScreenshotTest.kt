@@ -2,22 +2,16 @@
 
 package org.churchpresenter.lowerthird.screenshot
 
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.profiles.rememberPreviewOutput
-import org.churchpresenter.profiles.PreviewOutputPicker
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.ScreenAssignment
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.atem.AtemMediaSlot
 import org.churchpresenter.atem.AtemState
 import org.churchpresenter.atem.AtemUploadStatus
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.lowerthird.LowerThirdLabel
 import org.churchpresenter.lowerthird.lottieFolder
 import org.churchpresenter.lowerthird.lottieFolderWithContent
@@ -25,14 +19,20 @@ import org.churchpresenter.lowerthird.lottieSized
 import org.churchpresenter.lowerthird.lowerThirdTab
 import org.churchpresenter.lowerthird.ltButton
 import org.churchpresenter.lowerthird.openAtemDialog
-import org.churchpresenter.lowerthird.waitForAtemPrepared
 import org.churchpresenter.lowerthird.selectPreset
+import org.churchpresenter.lowerthird.waitForAtemPrepared
+import org.churchpresenter.profiles.PreviewOutputPicker
+import org.churchpresenter.profiles.rememberPreviewOutput
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.ScreenAssignment
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.screenshot.RENDER_TIMEOUT_MS
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import java.io.File
 import kotlin.test.AfterTest
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.RENDER_TIMEOUT_MS
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
 
 /**
  * Every state of the Lower Third tab, in both themes.

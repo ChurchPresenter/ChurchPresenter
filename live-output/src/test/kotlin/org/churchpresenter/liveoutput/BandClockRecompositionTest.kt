@@ -1,12 +1,12 @@
 package org.churchpresenter.liveoutput
 
-import org.churchpresenter.presenter.BibleBandClock
-import org.churchpresenter.presenter.BibleBandPhase
-import org.churchpresenter.presenter.LocalLottieBandClock
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
+import org.churchpresenter.presenter.BibleBandClock
+import org.churchpresenter.presenter.BibleBandPhase
+import org.churchpresenter.presenter.LocalLottieBandClock
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

@@ -11,14 +11,14 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.sharedui.utils.contentScale
 import org.churchpresenter.settings.OutputScaleMode
+import org.churchpresenter.sharedui.testing.OutputScaleFixture
+import org.churchpresenter.sharedui.utils.contentScale
 import java.io.File
 import javax.imageio.ImageIO
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
-import org.churchpresenter.sharedui.testing.OutputScaleFixture
 
 /**
  * The Pictures tab's scale button, as the output draws it: a 4:3 picture on a 16:9 screen, once per

@@ -3,10 +3,10 @@ package org.churchpresenter.lottiegen.spec
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import org.churchpresenter.lottiegen.lottie.LottieGenerator
 import org.churchpresenter.lottiegen.model.AnimationStyle
 import org.churchpresenter.lottiegen.model.LottieGenConfig
 import org.churchpresenter.lottiegen.model.StyleCatalog
-import org.churchpresenter.lottiegen.lottie.LottieGenerator
 import org.churchpresenter.lottiegen.ui.Strings
 import kotlin.test.Test
 import kotlin.test.assertEquals

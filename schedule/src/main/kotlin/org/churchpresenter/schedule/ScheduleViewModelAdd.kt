@@ -1,11 +1,11 @@
 package org.churchpresenter.schedule
 
-import java.io.File
-import java.util.UUID
 import org.churchpresenter.core.models.schedule.PictureSoundtrack
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.core.models.text.TextOutline
+import java.io.File
+import java.util.UUID
 
 fun ScheduleViewModel.addSong(songNumber: Int, title: String, songbook: String, songId: String = "") {
     addOrPush(

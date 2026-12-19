@@ -31,17 +31,17 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import org.churchpresenter.theme.ElevationLevel
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.chip.Tag
 import org.churchpresenter.hosanna.composables.defaults.ListDefaults
 import org.churchpresenter.hosanna.composables.foundation.ButtonState
 import org.churchpresenter.hosanna.composables.foundation.ListRowColors
 import org.churchpresenter.hosanna.composables.foundation.buttonState
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 import org.churchpresenter.hosanna.composables.foundation.listRowColors
 import org.churchpresenter.hosanna.composables.model.ChipColor
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ElevationLevel
 import org.churchpresenter.theme.elevationShadow
-import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 
 /**
  * A list row with one to three lines, optional leading and trailing parts, and actions that show on hover.

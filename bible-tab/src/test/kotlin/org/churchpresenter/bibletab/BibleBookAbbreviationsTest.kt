@@ -1,7 +1,7 @@
 package org.churchpresenter.bibletab
 
-import org.churchpresenter.sharedui.testing.ComposeResourceEnvironmentTestSupport
 import kotlinx.coroutines.runBlocking
+import org.churchpresenter.sharedui.testing.ComposeResourceEnvironmentTestSupport
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

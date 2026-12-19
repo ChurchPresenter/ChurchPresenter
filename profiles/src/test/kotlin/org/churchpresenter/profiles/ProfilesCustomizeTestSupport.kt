@@ -3,23 +3,20 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.runtime.CompositionLocalProvider
-import org.churchpresenter.sharedui.guide.GuideSession
-import org.churchpresenter.sharedui.guide.LocalGuideSession
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.test.ComposeUiTest
-import kotlin.math.roundToInt
-import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.SkikoComposeUiTest
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasTextExactly
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasTextExactly
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -33,7 +30,10 @@ import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.settings.resolvedFor
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.guide.GuideSession
+import org.churchpresenter.sharedui.guide.LocalGuideSession
 import org.churchpresenter.sharedui.testing.retypeNumberField
+import kotlin.math.roundToInt
 
 /**
  * Driving the Customize surface on the Profiles tab.

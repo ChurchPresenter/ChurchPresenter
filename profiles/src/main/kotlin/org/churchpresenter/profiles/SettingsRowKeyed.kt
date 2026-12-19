@@ -1,11 +1,11 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.interaction.toggleRow
-import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import org.churchpresenter.hosanna.composables.interaction.toggleRow
+import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource

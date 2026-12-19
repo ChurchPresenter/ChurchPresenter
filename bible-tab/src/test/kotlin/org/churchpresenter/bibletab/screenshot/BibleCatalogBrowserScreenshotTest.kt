@@ -23,16 +23,16 @@ import org.churchpresenter.bibleformats.catalog.BibleSourceId
 import org.churchpresenter.bibleformats.catalog.InstallPhase
 import org.churchpresenter.bibleformats.catalog.InstallProgress
 import org.churchpresenter.bibletab.catalog.BibleCatalogBrowserDialogContent
+import org.churchpresenter.bibletab.catalog.BibleCatalogViewModel
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.theme.ChurchPresenterTheme
 import org.churchpresenter.theme.ThemeMode
-import org.churchpresenter.bibletab.catalog.BibleCatalogViewModel
 import java.io.File
 import javax.swing.SwingUtilities
 import kotlin.test.AfterTest
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.bothThemes
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * The Download Bibles browser, in both themes.

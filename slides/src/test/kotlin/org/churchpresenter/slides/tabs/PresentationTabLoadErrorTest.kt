@@ -3,16 +3,16 @@
 package org.churchpresenter.slides.tabs
 
 import androidx.compose.ui.test.ComposeUiTest
-import org.churchpresenter.slides.viewmodel.PresentationViewModel
 import org.churchpresenter.presentationengine.LoadResult
 import org.churchpresenter.presentationengine.model.DeckLoadError
+import org.churchpresenter.sharedui.testing.renderedText
+import org.churchpresenter.sharedui.testing.showsContainingText
+import org.churchpresenter.slides.viewmodel.PresentationViewModel
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.renderedText
-import org.churchpresenter.sharedui.testing.showsContainingText
 
 class PresentationTabLoadErrorTest {
 

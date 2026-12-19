@@ -1,8 +1,8 @@
 package org.churchpresenter.settings
 
-import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
 import kotlinx.serialization.Serializable
 import org.churchpresenter.core.models.songs.MAX_SONG_EXTRA_TRANSLATIONS
+import org.churchpresenter.core.models.songs.MAX_SONG_TRANSLATIONS
 import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.settings.utils.Constants
 

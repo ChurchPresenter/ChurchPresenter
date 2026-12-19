@@ -1,23 +1,23 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.settings.forKeySlot
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
+import org.churchpresenter.liveoutput.ScreenHold
 import org.churchpresenter.profiles.quickBackgroundSlotFor
 import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.liveoutput.ScreenHold
 import org.churchpresenter.settings.ClearGroup
 import org.churchpresenter.settings.Macro
 import org.churchpresenter.settings.QuickBackground
-import org.churchpresenter.sharedui.utils.ShortcutMap
+import org.churchpresenter.settings.forKeySlot
 import org.churchpresenter.sharedui.models.CLEAR_GROUP_ACTIONS
 import org.churchpresenter.sharedui.models.MACRO_ACTIONS
 import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.sharedui.models.ShortcutScope
 import org.churchpresenter.sharedui.models.Tabs
+import org.churchpresenter.sharedui.utils.ShortcutMap
 
 /** Konami code: ↑↑↓↓←→←→BA */
 private val KONAMI_SEQUENCE = listOf(

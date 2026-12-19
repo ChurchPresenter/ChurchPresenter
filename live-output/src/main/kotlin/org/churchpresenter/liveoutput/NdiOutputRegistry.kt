@@ -7,8 +7,8 @@ import org.churchpresenter.ndi.NdiBandwidth
 import org.churchpresenter.ndi.NdiFinder
 import org.churchpresenter.ndi.NdiReceiver
 import org.churchpresenter.ndi.NdiRuntimeHost
-import org.churchpresenter.ndi.NdiSourceInfo
 import org.churchpresenter.ndi.NdiRuntimeStatus
+import org.churchpresenter.ndi.NdiSourceInfo
 import org.churchpresenter.settings.ScreenAssignment
 import java.util.concurrent.ConcurrentHashMap
 

@@ -13,7 +13,6 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import io.github.takahirom.roborazzi.captureRoboImage
-import org.churchpresenter.stt.presenter.STTPresenter
 import org.churchpresenter.core.models.stt.STTSegment
 import org.churchpresenter.core.models.text.TextOutline
 import org.churchpresenter.settings.CAPTION_BOX_BAND
@@ -21,9 +20,10 @@ import org.churchpresenter.settings.CAPTION_BREAK_SENTENCE
 import org.churchpresenter.settings.CAPTION_STYLE_POP_ON
 import org.churchpresenter.settings.CaptionReading
 import org.churchpresenter.settings.STTSettings
-import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
 import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
+import org.churchpresenter.stt.presenter.STTPresenter
+import kotlin.test.Test
 
 /**
  * The ways captions can be put on screen: pop-on, a full-width band (flush and floating), the two

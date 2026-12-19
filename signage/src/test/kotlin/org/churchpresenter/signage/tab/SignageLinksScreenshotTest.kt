@@ -2,7 +2,6 @@
 
 package org.churchpresenter.signage.tab
 
-import org.churchpresenter.signage.smugmug.SmugMugProgress
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -23,15 +22,16 @@ import org.churchpresenter.signage.core.PlayerMessage
 import org.churchpresenter.signage.core.WebTestRun
 import org.churchpresenter.signage.hub.PairedScreen
 import org.churchpresenter.signage.hub.ScreenLink
-import kotlin.io.path.Path
-import kotlin.test.Test
 import org.churchpresenter.signage.smugmug.SmugMugAlbum
+import org.churchpresenter.signage.smugmug.SmugMugProgress
 import org.churchpresenter.signage.smugmug.SmugMugSite
 import org.churchpresenter.signage.smugmug.SmugMugState
 import org.churchpresenter.signage.smugmug.SmugMugSync
 import java.time.Clock
 import java.time.Instant
 import java.time.ZoneOffset
+import kotlin.io.path.Path
+import kotlin.test.Test
 
 /**
  * Playlists added by hand and the web page test, in both themes: the list with every kind and a

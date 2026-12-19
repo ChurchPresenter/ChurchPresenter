@@ -1,16 +1,16 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.full_screen
 import org.churchpresenter.strings.generated.resources.display_lower_third
 import org.churchpresenter.strings.generated.resources.display_stage_monitor
-import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.strings.generated.resources.full_screen
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Small shared pieces of the Profiles tab's editor: the display mode's name and the section caption.

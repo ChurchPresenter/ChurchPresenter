@@ -4,9 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.awt.SwingPanel
+import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.media.viewmodel.MediaViewModel
 import org.churchpresenter.media.viewmodel.SubtitleTrack
-import org.churchpresenter.diagnostics.Log
 import uk.co.caprica.vlcj.player.base.MediaPlayer
 import uk.co.caprica.vlcj.player.component.CallbackMediaPlayerComponent
 import uk.co.caprica.vlcj.player.component.EmbeddedMediaPlayerComponent

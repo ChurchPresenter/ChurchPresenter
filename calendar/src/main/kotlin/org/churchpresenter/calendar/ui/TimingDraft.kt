@@ -12,7 +12,6 @@ import org.churchpresenter.calendar.generated.resources.calendar_sum_starts_cued
 import org.churchpresenter.calendar.generated.resources.calendar_sum_then_blank
 import org.churchpresenter.calendar.generated.resources.calendar_sum_then_hold
 import org.churchpresenter.calendar.generated.resources.calendar_sum_then_next
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.calendar.model.clockText
 import org.churchpresenter.calendar.model.formatDuration
 import org.churchpresenter.calendar.model.parseClockText
@@ -20,6 +19,7 @@ import org.churchpresenter.calendar.model.parseDuration
 import org.churchpresenter.calendar.model.storedTime
 import org.churchpresenter.core.models.schedule.RowEnd
 import org.churchpresenter.core.models.schedule.RowTiming
+import org.jetbrains.compose.resources.stringResource
 import java.time.LocalTime
 
 /**

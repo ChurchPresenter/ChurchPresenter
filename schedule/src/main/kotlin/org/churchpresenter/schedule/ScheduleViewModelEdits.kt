@@ -1,8 +1,8 @@
 package org.churchpresenter.schedule
 
-import java.util.UUID
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.schedule.websiteDisplayText
+import java.util.UUID
 
 fun ScheduleViewModel.addWebsite(url: String, title: String) {
     addOrPush(ScheduleItem.WebsiteItem(id = UUID.randomUUID().toString(), url = url, title = title.ifBlank { url }))

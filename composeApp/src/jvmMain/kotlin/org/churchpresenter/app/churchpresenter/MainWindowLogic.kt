@@ -3,8 +3,8 @@ package org.churchpresenter.app.churchpresenter
 import org.churchpresenter.server.RemoteEvent
 import org.churchpresenter.server.RemoteEventType
 import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.updater.UpdateCheckResult
 import org.churchpresenter.theme.ThemeMode
+import org.churchpresenter.updater.UpdateCheckResult
 
 /*
  * The main window's decisions, held apart from AppRootState and the composables that act on them:

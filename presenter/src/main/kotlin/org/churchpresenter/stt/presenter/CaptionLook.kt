@@ -2,25 +2,19 @@ package org.churchpresenter.stt.presenter
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import org.churchpresenter.sharedui.composables.BottomAlignedText
-import org.churchpresenter.settings.CAPTION_BOX_BAND
-import org.churchpresenter.settings.CAPTION_STYLE_POP_ON
-import org.churchpresenter.settings.CAPTION_STYLE_ROLL_UP
-import org.churchpresenter.settings.CAPTION_STYLE_RSVP
-import org.churchpresenter.settings.CAPTION_STYLE_TICKER
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -28,10 +22,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
-import org.churchpresenter.sharedui.utils.spacingEm
+import org.churchpresenter.settings.CAPTION_BOX_BAND
+import org.churchpresenter.settings.CAPTION_STYLE_POP_ON
+import org.churchpresenter.settings.CAPTION_STYLE_ROLL_UP
+import org.churchpresenter.settings.CAPTION_STYLE_RSVP
+import org.churchpresenter.settings.CAPTION_STYLE_TICKER
 import org.churchpresenter.settings.CaptionReading
 import org.churchpresenter.settings.STTSettings
+import org.churchpresenter.sharedui.composables.BottomAlignedText
 import org.churchpresenter.sharedui.presenter.sttPositionToAlignment
+import org.churchpresenter.sharedui.utils.spacingEm
 
 /**
  * Fades the captions out once [shown] has stayed the same for [CaptionReading.clearAfterSeconds],

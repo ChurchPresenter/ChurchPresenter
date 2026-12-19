@@ -1,13 +1,10 @@
 package org.churchpresenter.bibletab.catalog
 
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import org.churchpresenter.strings.generated.resources.search_clear
-import org.churchpresenter.hosanna.composables.field.SearchField as HosannaSearchField
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -17,9 +14,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.Language
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -28,9 +22,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.button.StandardButton
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.composables.PaneTab
+import org.churchpresenter.sharedui.composables.PaneTabRow
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_catalog_installed_count
 import org.churchpresenter.strings.generated.resources.bible_catalog_language_all
@@ -42,12 +44,10 @@ import org.churchpresenter.strings.generated.resources.bible_catalog_search_plac
 import org.churchpresenter.strings.generated.resources.bible_catalog_stale_notice
 import org.churchpresenter.strings.generated.resources.bible_catalog_subtitle
 import org.churchpresenter.strings.generated.resources.bible_catalog_title
-import org.churchpresenter.sharedui.composables.PaneTab
-import org.churchpresenter.sharedui.composables.PaneTabRow
-import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.hosanna.composables.button.StandardButton
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.strings.generated.resources.search_clear
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.hosanna.composables.field.SearchField as HosannaSearchField
 
 @Composable
 internal fun IconBadge(

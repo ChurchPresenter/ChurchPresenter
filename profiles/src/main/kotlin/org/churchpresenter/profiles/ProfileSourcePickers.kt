@@ -2,11 +2,11 @@ package org.churchpresenter.profiles
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.bible
-import org.churchpresenter.strings.generated.resources.songs
-import org.churchpresenter.strings.generated.resources.output_profile_add_language
 import org.churchpresenter.strings.generated.resources.add_bible_translation
+import org.churchpresenter.strings.generated.resources.bible
+import org.churchpresenter.strings.generated.resources.output_profile_add_language
 import org.churchpresenter.strings.generated.resources.output_profile_bible_count
 import org.churchpresenter.strings.generated.resources.output_profile_bible_none_loaded
 import org.churchpresenter.strings.generated.resources.output_profile_bible_off
@@ -14,7 +14,7 @@ import org.churchpresenter.strings.generated.resources.output_profile_bible_orde
 import org.churchpresenter.strings.generated.resources.output_profile_song_count
 import org.churchpresenter.strings.generated.resources.output_profile_song_order_header
 import org.churchpresenter.strings.generated.resources.output_profile_songs_off
-import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.strings.generated.resources.songs
 import org.jetbrains.compose.resources.stringResource
 
 /**

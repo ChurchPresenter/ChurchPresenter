@@ -2,11 +2,11 @@ package org.churchpresenter.liveoutput
 
 import org.churchpresenter.presenter.usesBibleLottieBand
 import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.profileFor
 import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.SongSettings
+import org.churchpresenter.settings.profileFor
 import org.churchpresenter.sharedui.models.Presenting
 
 private const val DEFAULT_FADE_OUT_MS = 500

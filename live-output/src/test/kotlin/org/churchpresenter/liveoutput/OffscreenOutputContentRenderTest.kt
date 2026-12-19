@@ -14,19 +14,19 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.core.models.bible.SelectedVerse
+import org.churchpresenter.core.models.dictionary.StrongsEntry
+import org.churchpresenter.core.models.qa.Question
+import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.ScreenAssignment
 import org.churchpresenter.settings.SongSettings
-import org.churchpresenter.settings.BibleSettings
-import org.churchpresenter.core.models.dictionary.StrongsEntry
-import org.churchpresenter.core.models.songs.LyricSection
-import org.churchpresenter.core.models.qa.Question
-import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.Test
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.models.Presenting
 
 /**
  * What a Browser Source output actually draws.

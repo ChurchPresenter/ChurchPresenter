@@ -19,13 +19,13 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BibleSettings
 import org.churchpresenter.settings.BibleTranslationSettings
+import org.churchpresenter.sharedui.composables.SCANNING_ROW_TAG
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.composables.SCANNING_ROW_TAG
 
 /**
  * Swapping, clearing and promoting slots in the Bible tab's translation stack.

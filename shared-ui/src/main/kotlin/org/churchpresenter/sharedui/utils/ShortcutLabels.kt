@@ -2,6 +2,8 @@ package org.churchpresenter.sharedui.utils
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.input.key.Key
+import org.churchpresenter.core.models.shortcuts.KeyChord
+import org.churchpresenter.sharedui.models.ShortcutAction
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.key_alias_down
 import org.churchpresenter.strings.generated.resources.key_alias_left
@@ -23,8 +25,6 @@ import org.churchpresenter.strings.generated.resources.key_name_page_up
 import org.churchpresenter.strings.generated.resources.key_name_space
 import org.churchpresenter.strings.generated.resources.key_name_tab
 import org.churchpresenter.strings.generated.resources.shortcut_unbound
-import org.churchpresenter.core.models.shortcuts.KeyChord
-import org.churchpresenter.sharedui.models.ShortcutAction
 import org.jetbrains.compose.resources.stringResource
 
 /** Chords of a multi-key binding are shown separated by this, e.g. `← / ↑`. */

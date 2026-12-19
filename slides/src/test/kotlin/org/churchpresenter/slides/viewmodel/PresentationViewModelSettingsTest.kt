@@ -1,13 +1,13 @@
 package org.churchpresenter.slides.viewmodel
 
+import androidx.compose.runtime.mutableStateOf
 import io.mockk.every
 import io.mockk.mockk
-import androidx.compose.runtime.mutableStateOf
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.PresentationSettings
 import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.presentationengine.model.Deck
 import org.churchpresenter.presentationengine.model.DeckFormat
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.PresentationSettings
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

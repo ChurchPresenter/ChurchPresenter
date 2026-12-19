@@ -13,6 +13,7 @@ import org.churchpresenter.lottiegen.editor.addElement
 import org.churchpresenter.lottiegen.spec.AnimProperty
 import org.churchpresenter.lottiegen.spec.AnimTrack
 import org.churchpresenter.lottiegen.spec.RectElement
+import org.churchpresenter.lottiegen.spec.SpecJson
 import org.churchpresenter.lottiegen.spec.SpecKeyframe
 import org.churchpresenter.lottiegen.spec.StyleSpec
 import java.io.File
@@ -24,7 +25,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.lottiegen.spec.SpecJson
 
 /**
  * The Style Editor's view model — the draft spec, project open/save, and export validation.

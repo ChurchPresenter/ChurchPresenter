@@ -6,32 +6,32 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import org.churchpresenter.companionsatellite.CompanionConnectionStatus
-import org.churchpresenter.companionsurface.CompanionConnectionUiState
-import org.churchpresenter.companionsurface.CompanionSurfacePanel
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.unit.dp
 import io.mockk.every
 import io.mockk.mockkConstructor
 import io.mockk.unmockkConstructor
+import org.churchpresenter.companionsatellite.CompanionConnectionStatus
 import org.churchpresenter.companionsatellite.CompanionSatelliteClient
 import org.churchpresenter.companionsurface.CompanionButtonState
+import org.churchpresenter.companionsurface.CompanionConnectionUiState
 import org.churchpresenter.companionsurface.CompanionSatelliteViewModel
+import org.churchpresenter.companionsurface.CompanionSurfacePanel
 import org.churchpresenter.companionsurface.CompanionSurfaceTab
 import org.churchpresenter.core.models.companion.CompanionSurfacePlacement
 import org.churchpresenter.core.models.companion.CompanionSurfaceSlot
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.CompanionSatelliteSettings
-import org.churchpresenter.sharedui.screenshot.captureTo
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
 import org.churchpresenter.sharedui.screenshot.bothThemes
+import org.churchpresenter.sharedui.screenshot.captureTo
 import org.churchpresenter.theme.ChurchPresenterTheme
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * The Companion Surface tab: the hint with nothing configured, one surface's button grid, and the

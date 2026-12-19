@@ -1,13 +1,13 @@
 package org.churchpresenter.app.churchpresenter.remote
 
-import org.churchpresenter.core.models.dictionary.StrongsEntry
 import org.churchpresenter.app.churchpresenter.ScheduleActions
-import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.bible.SelectedVerse
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.core.models.dictionary.StrongsEntry
+import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.liveoutput.PresenterManager
 import org.churchpresenter.server.ScheduleSongDto
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
 /**
  * Executes a project request — adds to schedule and sets presenter state.
  * Fixes the original bug where SongItem projection never selected the song in the Songs tab.

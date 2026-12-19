@@ -4,13 +4,13 @@ import org.churchpresenter.bibleengine.bible.EngineBook
 import org.churchpresenter.bibleengine.bible.EngineTranslation
 import org.churchpresenter.bibleengine.bible.EngineVerse
 import org.churchpresenter.bibleengine.detection.ContinuationEngine
+import org.churchpresenter.bibleengine.engine.UtteranceLastRef
 import org.churchpresenter.bibleengine.engine.UtteranceState
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.bibleengine.engine.UtteranceLastRef
 
 class ContinuationEngineTest {
 

@@ -1,12 +1,12 @@
 package org.churchpresenter.stt
 
-import kotlin.test.assertNull
 import org.churchpresenter.sharedui.utils.SttClock
 import org.churchpresenter.sharedui.utils.TrainingDataLogger
 import org.json.JSONObject
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**

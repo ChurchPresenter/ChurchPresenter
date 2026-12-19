@@ -2,24 +2,24 @@
 
 package org.churchpresenter.lowerthird
 
-import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.click
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.test.onLast
-import androidx.compose.ui.test.isRoot
-import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.isSelectable
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
 import kotlinx.coroutines.CompletableDeferred
 import org.churchpresenter.atem.AtemMediaSlot
 import org.churchpresenter.atem.AtemState
-import kotlin.test.Test
-import kotlin.test.assertTrue
 import org.churchpresenter.sharedui.testing.renderedText
 import org.churchpresenter.sharedui.testing.showsContainingText
+import kotlin.test.Test
+import kotlin.test.assertTrue
 
 /**
  * The ATEM upload dialog — where a lower third is sent into a switcher's media pool before it can be

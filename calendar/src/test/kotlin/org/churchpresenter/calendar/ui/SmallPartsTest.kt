@@ -9,6 +9,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.calendar.CalendarBibleBook
 import org.churchpresenter.calendar.model.ItemPreset
@@ -22,8 +24,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.performClick
 
 /**
  * The small pieces the sheets are built from, each on its own: how a pinned start reads against

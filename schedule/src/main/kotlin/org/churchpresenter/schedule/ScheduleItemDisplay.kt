@@ -1,24 +1,5 @@
 package org.churchpresenter.schedule
 
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.announcements
-import org.churchpresenter.strings.generated.resources.bible
-import org.churchpresenter.strings.generated.resources.media
-import org.churchpresenter.strings.generated.resources.pictures
-import org.churchpresenter.strings.generated.resources.presentation
-import org.churchpresenter.strings.generated.resources.schedule_kind_cue
-import org.churchpresenter.strings.generated.resources.schedule_kind_ministry
-import org.churchpresenter.strings.generated.resources.display_lower_third
-import org.churchpresenter.strings.generated.resources.songs
-import org.churchpresenter.strings.generated.resources.tab_canvas
-import org.churchpresenter.strings.generated.resources.tab_dictionary
-import org.churchpresenter.strings.generated.resources.tab_web
-import org.churchpresenter.calendar.model.clockText
-import org.churchpresenter.calendar.model.localeUses24HourClock
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.StringResource
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Label
 import androidx.compose.material.icons.automirrored.filled.MenuBook
@@ -34,6 +15,25 @@ import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.Slideshow
 import androidx.compose.material.icons.filled.Subtitles
 import androidx.compose.ui.graphics.vector.ImageVector
+import org.churchpresenter.calendar.model.clockText
+import org.churchpresenter.calendar.model.localeUses24HourClock
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.announcements
+import org.churchpresenter.strings.generated.resources.bible
+import org.churchpresenter.strings.generated.resources.display_lower_third
+import org.churchpresenter.strings.generated.resources.media
+import org.churchpresenter.strings.generated.resources.pictures
+import org.churchpresenter.strings.generated.resources.presentation
+import org.churchpresenter.strings.generated.resources.schedule_kind_cue
+import org.churchpresenter.strings.generated.resources.schedule_kind_ministry
+import org.churchpresenter.strings.generated.resources.songs
+import org.churchpresenter.strings.generated.resources.tab_canvas
+import org.churchpresenter.strings.generated.resources.tab_dictionary
+import org.churchpresenter.strings.generated.resources.tab_web
+import org.jetbrains.compose.resources.StringResource
 
 private const val VERSE_PREVIEW_CHARS = 100
 private const val PALETTE_INDEX_FOURTH = 3

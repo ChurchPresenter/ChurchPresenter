@@ -3,30 +3,30 @@ package org.churchpresenter.slides.tabs
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.input.key.KeyEvent
-import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.type
-import org.churchpresenter.slides.data.RecentPresentationFiles
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.sharedui.utils.ShortcutMap
-import org.churchpresenter.slides.viewmodel.PresentationViewModel
-import org.churchpresenter.slides.viewmodel.loadSlideBitmap
-import org.churchpresenter.slides.SlidesOutput
-import java.io.File
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
-import androidx.compose.runtime.MutableState
-import kotlinx.coroutines.CoroutineScope
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.composables.FocusLostRescueState
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.ShortcutMap
 import org.churchpresenter.slides.PresentationSlidesLoaded
+import org.churchpresenter.slides.SlidesOutput
+import org.churchpresenter.slides.data.RecentPresentationFiles
+import org.churchpresenter.slides.viewmodel.PresentationViewModel
+import org.churchpresenter.slides.viewmodel.loadSlideBitmap
+import java.io.File
 
 /**
  * Everything the Presentation tab's pieces read, for one composition: its parameters, the focus

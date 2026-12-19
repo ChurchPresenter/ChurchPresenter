@@ -1,7 +1,5 @@
 package org.churchpresenter.liveoutput
 
-import androidx.compose.ui.unit.IntSize
-import androidx.compose.foundation.Image
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.EnterTransition
@@ -10,14 +8,14 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -29,30 +27,32 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.sharedui.composables.OutlinedText
-import org.churchpresenter.sharedui.composables.backdropRoom
-import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
+import org.churchpresenter.canvas.ScenePresenter
+import org.churchpresenter.dictionary.presenter.DictionaryPresenter
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.media.composables.SoftwareVideoPlayer
+import org.churchpresenter.media.viewmodel.MediaViewModel
+import org.churchpresenter.presenter.ChordChart
+import org.churchpresenter.qa.presenter.QAPresenter
 import org.churchpresenter.settings.StageMonitorContentType
 import org.churchpresenter.settings.StageMonitorSettings
 import org.churchpresenter.settings.StageMonitorZoneStyle
-import org.churchpresenter.dictionary.presenter.DictionaryPresenter
-import org.churchpresenter.qa.presenter.QAPresenter
-import org.churchpresenter.canvas.ScenePresenter
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.songchords.ChordTransposer
+import org.churchpresenter.sharedui.composables.OutlinedText
+import org.churchpresenter.sharedui.composables.backdropRoom
+import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.sharedui.utils.calculateAutoFitFontSize
 import org.churchpresenter.sharedui.utils.calculateChordChartFontSize
-import org.churchpresenter.presenter.ChordChart
-import org.churchpresenter.media.composables.SoftwareVideoPlayer
-import org.churchpresenter.media.viewmodel.MediaViewModel
+import org.churchpresenter.songchords.ChordTransposer
 
 /**
  * [lines] with every chord moved by [steps] semitones, spelled the way the key they land in is

@@ -12,13 +12,13 @@ import androidx.compose.ui.unit.dp
 import org.churchpresenter.app.churchpresenter.TestSingletons
 import org.churchpresenter.dialogs.ContactUsDialogContent
 import org.churchpresenter.dialogs.SendStatus
-import org.churchpresenter.theme.ChurchPresenterTheme
-import java.io.File
-import kotlin.test.Test
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
 import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
 import org.churchpresenter.sharedui.screenshot.THEMES
 import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.theme.ChurchPresenterTheme
+import java.io.File
+import kotlin.test.Test
 
 class AppPreviewContactScreenshotTest {
 

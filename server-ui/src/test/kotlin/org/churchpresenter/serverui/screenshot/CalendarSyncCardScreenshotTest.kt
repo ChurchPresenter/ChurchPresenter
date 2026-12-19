@@ -12,14 +12,16 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.serverui.CalendarEnrollQrContent
-import org.churchpresenter.serverui.CalendarSyncCardContent
-import org.churchpresenter.server.CalendarEnrollment
-import org.churchpresenter.server.CalendarSyncStatus
 import org.churchpresenter.calendar.sync.PairedDevice
 import org.churchpresenter.calendar.sync.SyncOutcome
+import org.churchpresenter.server.CalendarEnrollment
+import org.churchpresenter.server.CalendarSyncStatus
+import org.churchpresenter.serverui.CalendarEnrollQrContent
+import org.churchpresenter.serverui.CalendarSyncCardContent
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.CalendarSyncSettings
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import org.churchpresenter.sharedui.screenshot.captureComponent
 import org.churchpresenter.theme.ChurchPresenterTheme
 import org.churchpresenter.theme.ThemeMode
 import java.time.Instant
@@ -27,8 +29,6 @@ import java.time.ZoneId
 import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import org.churchpresenter.sharedui.screenshot.captureComponent
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
 
 /**
  * The "Calendar on phones" card of the Server tab, in each state it reports, and the QR the

@@ -22,12 +22,12 @@ import org.cef.browser.CefBrowser
 import org.cef.browser.CefFrame
 import org.cef.network.CefRequest
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.testing.assertColorAt
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.assertColorAt
 
 class WebsitePresenterComposeTest {
 

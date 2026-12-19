@@ -13,10 +13,10 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.presentationengine.model.RevealClip
 import org.churchpresenter.presentationengine.model.LayerState
-import kotlin.test.Test
+import org.churchpresenter.presentationengine.model.RevealClip
 import org.churchpresenter.sharedui.testing.assertColorAt
+import kotlin.test.Test
 
 class PresentationPresenterDrawTest {
 

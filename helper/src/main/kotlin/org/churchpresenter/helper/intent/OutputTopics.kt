@@ -1,28 +1,28 @@
 package org.churchpresenter.helper.intent
 
 import org.churchpresenter.helper.action.GuideStep
-import org.churchpresenter.strings.generated.resources.helper_hint_output_profile_name
-import org.churchpresenter.strings.generated.resources.profile_name
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.strings.generated.resources.helper_example_lower_third
-import org.churchpresenter.strings.generated.resources.helper_example_lower_third_output
-import org.churchpresenter.strings.generated.resources.helper_clarify_lower_third
 import org.churchpresenter.helper.action.GuideTour
 import org.churchpresenter.helper.action.HelperAction
 import org.churchpresenter.helper.helperText
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.guide.SettingsPage
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.helper_clarify_lower_third
+import org.churchpresenter.strings.generated.resources.helper_example_lower_third
+import org.churchpresenter.strings.generated.resources.helper_example_lower_third_output
 import org.churchpresenter.strings.generated.resources.helper_hint_output_assign
 import org.churchpresenter.strings.generated.resources.helper_hint_output_assign_lower_third
 import org.churchpresenter.strings.generated.resources.helper_hint_output_display_mode
 import org.churchpresenter.strings.generated.resources.helper_hint_output_new_profile
+import org.churchpresenter.strings.generated.resources.helper_hint_output_profile_name
 import org.churchpresenter.strings.generated.resources.helper_hint_output_profiles
 import org.churchpresenter.strings.generated.resources.helper_hint_output_projection_page
 import org.churchpresenter.strings.generated.resources.profile_display_mode
 import org.churchpresenter.strings.generated.resources.profile_mode_full
 import org.churchpresenter.strings.generated.resources.profile_mode_lower_third
 import org.churchpresenter.strings.generated.resources.profile_mode_stage
+import org.churchpresenter.strings.generated.resources.profile_name
 import org.churchpresenter.strings.generated.resources.screen_assignment
 import org.jetbrains.compose.resources.StringResource
 

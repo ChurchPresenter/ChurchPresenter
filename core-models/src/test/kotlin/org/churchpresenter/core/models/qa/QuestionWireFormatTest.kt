@@ -1,10 +1,10 @@
 package org.churchpresenter.core.models.qa
 
+import kotlinx.serialization.json.Json
+import org.churchpresenter.core.models.scene.PathPoint
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import kotlinx.serialization.json.Json
-import org.churchpresenter.core.models.scene.PathPoint
 
 /**
  * What a phone sends and receives when someone asks a question.

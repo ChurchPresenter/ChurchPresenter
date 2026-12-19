@@ -11,12 +11,12 @@ import androidx.compose.ui.test.performTextInput
 import org.churchpresenter.settings.STTSettings
 import org.churchpresenter.settings.STTTabView
 import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.testing.renderedText
+import org.churchpresenter.sharedui.testing.showsExactly
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import org.churchpresenter.sharedui.testing.renderedText
-import org.churchpresenter.sharedui.testing.showsExactly
 
 /**
  * What the STT tab shows and what its controls do.

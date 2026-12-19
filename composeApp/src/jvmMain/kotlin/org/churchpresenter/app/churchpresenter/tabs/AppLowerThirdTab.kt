@@ -2,10 +2,10 @@ package org.churchpresenter.app.churchpresenter.tabs
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import org.churchpresenter.profiles.PreviewOutputPicker
-import org.churchpresenter.profiles.rememberPreviewOutput
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.lowerthird.LowerThirdTab
+import org.churchpresenter.profiles.PreviewOutputPicker
+import org.churchpresenter.profiles.rememberPreviewOutput
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.models.Presenting

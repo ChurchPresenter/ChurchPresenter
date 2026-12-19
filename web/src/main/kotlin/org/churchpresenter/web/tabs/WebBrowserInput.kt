@@ -7,11 +7,11 @@ import androidx.compose.ui.unit.IntSize
 import org.cef.browser.CefBrowser
 import java.awt.Component
 import java.awt.event.InputEvent
-import java.awt.event.KeyEvent as AwtKeyEvent
 import java.awt.event.MouseEvent
 import java.awt.event.MouseWheelEvent
 import java.lang.reflect.Method
 import javax.swing.SwingUtilities
+import java.awt.event.KeyEvent as AwtKeyEvent
 
 /** The shortest gap between two pointer moves forwarded to the browser: about 20 a second. */
 private const val MOUSE_MOVE_THROTTLE_MS = 50L

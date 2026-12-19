@@ -29,20 +29,20 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.state.ToggleableState
-import org.churchpresenter.theme.AppTheme
+import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.defaults.CheckboxDefaults
 import org.churchpresenter.hosanna.composables.foundation.CheckboxColors
 import org.churchpresenter.hosanna.composables.foundation.buttonState
 import org.churchpresenter.hosanna.composables.foundation.checkboxColors
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 import org.churchpresenter.hosanna.composables.foundation.focusRing
-import org.churchpresenter.theme.tabular
 import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_check
 import org.churchpresenter.icons.generated.resources.ic_remove
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.tabular
 import org.jetbrains.compose.resources.painterResource
-import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 
 /**
  * A checkbox with its label. The whole row toggles it.

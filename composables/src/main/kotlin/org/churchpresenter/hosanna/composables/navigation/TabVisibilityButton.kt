@@ -39,10 +39,9 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.window.Popup
-import androidx.compose.ui.zIndex
 import androidx.compose.ui.window.PopupProperties
+import androidx.compose.ui.zIndex
 import kotlinx.coroutines.awaitCancellation
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -66,6 +65,7 @@ import org.churchpresenter.hosanna.composables.selection.Checkbox
 import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_drag_handle
 import org.churchpresenter.icons.generated.resources.ic_visibility
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
 
 /**

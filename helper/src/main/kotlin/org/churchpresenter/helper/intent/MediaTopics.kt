@@ -1,12 +1,6 @@
 package org.churchpresenter.helper.intent
 
 import org.churchpresenter.helper.action.GuideStep
-import org.churchpresenter.strings.generated.resources.helper_hint_lower_third_info
-import org.churchpresenter.strings.generated.resources.helper_hint_lower_third_name
-import org.churchpresenter.strings.generated.resources.helper_hint_lower_third_save
-import org.churchpresenter.strings.generated.resources.generate_lower_third
-import org.churchpresenter.strings.generated.resources.helper_hint_lower_third_generate
-import org.churchpresenter.strings.generated.resources.helper_hint_lower_third_go_live
 import org.churchpresenter.helper.action.GuideTour
 import org.churchpresenter.helper.action.HelperAction
 import org.churchpresenter.helper.helperText
@@ -14,7 +8,13 @@ import org.churchpresenter.sharedui.guide.GuideTarget
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.generate_lower_third
 import org.churchpresenter.strings.generated.resources.go_live
+import org.churchpresenter.strings.generated.resources.helper_hint_lower_third_generate
+import org.churchpresenter.strings.generated.resources.helper_hint_lower_third_go_live
+import org.churchpresenter.strings.generated.resources.helper_hint_lower_third_info
+import org.churchpresenter.strings.generated.resources.helper_hint_lower_third_name
+import org.churchpresenter.strings.generated.resources.helper_hint_lower_third_save
 import org.churchpresenter.strings.generated.resources.helper_hint_media_file
 import org.churchpresenter.strings.generated.resources.helper_hint_media_go_live
 import org.churchpresenter.strings.generated.resources.helper_hint_pictures_folder

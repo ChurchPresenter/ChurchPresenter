@@ -1,16 +1,16 @@
 package org.churchpresenter.app.churchpresenter.remote
 
-import org.churchpresenter.server.LiveStateDto
 import kotlinx.coroutines.runBlocking
 import org.churchpresenter.app.churchpresenter.TestSingletons
+import org.churchpresenter.app.churchpresenter.testPort
 import org.churchpresenter.core.models.scene.Scene
 import org.churchpresenter.core.models.scene.SceneSource
 import org.churchpresenter.core.models.scene.SourceTransform
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.server.InstanceLinkViewModel
 import org.churchpresenter.liveoutput.PresenterManager
+import org.churchpresenter.server.InstanceLinkViewModel
+import org.churchpresenter.server.LiveStateDto
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.app.churchpresenter.testPort
+import org.churchpresenter.sharedui.models.Presenting
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals

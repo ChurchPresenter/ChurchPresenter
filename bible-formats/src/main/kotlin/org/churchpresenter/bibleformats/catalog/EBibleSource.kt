@@ -1,21 +1,21 @@
 package org.churchpresenter.bibleformats.catalog
 
-import org.churchpresenter.bibleformats.BibleCatalogNaming
-import org.churchpresenter.bibleformats.UsfxToSpbConverter
-import org.churchpresenter.bibleformats.XmlToSpbConverter
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
 import io.ktor.client.request.header
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import org.churchpresenter.bibleformats.BibleCatalogNaming
+import org.churchpresenter.bibleformats.UsfxToSpbConverter
+import org.churchpresenter.bibleformats.XmlToSpbConverter
 import org.churchpresenter.diagnostics.CrashReporter
+import org.xml.sax.SAXException
 import java.io.File
 import java.io.IOException
-import org.xml.sax.SAXException
 import java.nio.channels.UnresolvedAddressException
 import java.security.GeneralSecurityException
 

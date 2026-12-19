@@ -1,14 +1,14 @@
 package org.churchpresenter.app.churchpresenter.tabs
 
 import org.churchpresenter.liveoutput.lottieBandPath
-import org.churchpresenter.telemetry.isLiveOutput
-import org.churchpresenter.telemetry.isMultiTranslationPresentation
-import org.churchpresenter.telemetry.isSplitScreenBible
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.profileFor
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.utils.UsageEvent
 import org.churchpresenter.sharedui.utils.UsageEvents
+import org.churchpresenter.telemetry.isLiveOutput
+import org.churchpresenter.telemetry.isMultiTranslationPresentation
+import org.churchpresenter.telemetry.isSplitScreenBible
 
 /**
  * A verse has just gone live from the Bible tab: the multi-translation, split-screen, lottie-band and

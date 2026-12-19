@@ -1,12 +1,13 @@
 package org.churchpresenter.slides.viewmodel
 
 import kotlinx.coroutines.runBlocking
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.PictureSettings
 import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.PictureSettings
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.slides.FakeSlidesOutput
 import java.awt.image.BufferedImage
 import java.io.File
 import java.nio.file.Files
@@ -18,7 +19,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.churchpresenter.slides.FakeSlidesOutput
 
 /**
  * The image slideshow: which files a folder offers, where next/previous land, and what reaches the

@@ -1,14 +1,7 @@
 package org.churchpresenter.slides.tabs
 
-import org.churchpresenter.settings.BackgroundContent
-import org.churchpresenter.sharedui.composables.BackgroundTarget
 import androidx.compose.foundation.ExperimentalFoundationApi
-import org.churchpresenter.sharedui.composables.FocusLostBanner
-import org.churchpresenter.sharedui.composables.LocalWentLive
-import org.churchpresenter.sharedui.composables.focusRescuePressHook
-import org.churchpresenter.sharedui.composables.handleGoLiveKey
-import org.churchpresenter.sharedui.models.Presenting
-import org.churchpresenter.sharedui.composables.rememberFocusLostRescue
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,28 +13,35 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
-import org.churchpresenter.theme.keyboardFocusRing
-import androidx.compose.foundation.focusable
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.tab_focus_lost
-import org.churchpresenter.strings.generated.resources.select_image_folder_dialog
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.churchpresenter.sharedui.utils.LocalShortcuts
-import org.churchpresenter.slides.viewmodel.PicturesViewModel
-import org.churchpresenter.slides.SlidesOutput
-import org.jetbrains.compose.resources.stringResource
-import java.awt.Window as AwtWindow
-import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BackgroundContent
+import org.churchpresenter.sharedui.composables.BackgroundTarget
+import org.churchpresenter.sharedui.composables.FocusLostBanner
+import org.churchpresenter.sharedui.composables.LocalWentLive
+import org.churchpresenter.sharedui.composables.focusRescuePressHook
+import org.churchpresenter.sharedui.composables.handleGoLiveKey
+import org.churchpresenter.sharedui.composables.rememberFocusLostRescue
+import org.churchpresenter.sharedui.models.Presenting
+import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.slides.SlidesOutput
+import org.churchpresenter.slides.viewmodel.PicturesViewModel
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.select_image_folder_dialog
+import org.churchpresenter.strings.generated.resources.tab_focus_lost
+import org.churchpresenter.theme.keyboardFocusRing
+import org.jetbrains.compose.resources.stringResource
+import java.io.File
+import java.awt.Window as AwtWindow
 
 internal const val PICTURES_MILLIS_PER_SECOND = 1000
 internal const val PICTURES_CAPTION_FONT_SP = 12.5f

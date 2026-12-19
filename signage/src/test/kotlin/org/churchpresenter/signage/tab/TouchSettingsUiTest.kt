@@ -1,6 +1,5 @@
 package org.churchpresenter.signage.tab
 
-import org.churchpresenter.signage.core.CecState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -21,6 +20,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
+import org.churchpresenter.signage.core.CecState
 import org.churchpresenter.signage.core.Features
 import org.churchpresenter.signage.core.Orientation
 import org.churchpresenter.signage.core.Platform

@@ -9,12 +9,12 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
+import kotlinx.coroutines.CompletableDeferred
+import org.churchpresenter.core.models.scene.SceneSource
 import java.awt.image.BufferedImage
 import java.io.File
 import javax.imageio.ImageIO
 import kotlin.test.Test
-import kotlinx.coroutines.CompletableDeferred
-import org.churchpresenter.core.models.scene.SceneSource
 
 /**
  * A scene's picture source: read off the event thread, drawn once read, a placeholder for a file

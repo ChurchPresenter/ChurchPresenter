@@ -37,15 +37,15 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import kotlinx.coroutines.delay
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.defaults.ListDefaults
 import org.churchpresenter.hosanna.composables.foundation.buttonState
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 import org.churchpresenter.hosanna.composables.foundation.listRowColors
 import org.churchpresenter.hosanna.composables.model.NavigationItem
 import org.churchpresenter.hosanna.composables.model.jumpTarget
 import org.churchpresenter.hosanna.composables.model.listKey
 import org.churchpresenter.hosanna.composables.model.moveIndex
-import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
+import org.churchpresenter.theme.AppTheme
 
 /**
  * A list to pick one item from, such as Bible books or chapters. ↑ ↓, Home, End and the page keys move the

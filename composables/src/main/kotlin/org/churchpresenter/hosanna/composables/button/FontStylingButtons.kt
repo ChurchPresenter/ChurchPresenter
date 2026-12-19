@@ -27,10 +27,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.Dp
-import org.churchpresenter.theme.ThemeColors
-import org.churchpresenter.theme.ElevationLevel
-import org.churchpresenter.theme.StateAlpha
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.defaults.IconSegmentDefaults
 import org.churchpresenter.hosanna.composables.defaults.SplitButtonDefaults
 import org.churchpresenter.hosanna.composables.foundation.ButtonState
@@ -40,9 +36,9 @@ import org.churchpresenter.hosanna.composables.foundation.IconSegmentTrack
 import org.churchpresenter.hosanna.composables.foundation.SegmentGlyph
 import org.churchpresenter.hosanna.composables.foundation.SegmentRole
 import org.churchpresenter.hosanna.composables.foundation.buttonState
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 import org.churchpresenter.hosanna.composables.foundation.focusRing
 import org.churchpresenter.hosanna.composables.model.TextStyleToggle
-import org.churchpresenter.theme.elevationShadow
 import org.churchpresenter.icons.generated.resources.Res
 import org.churchpresenter.icons.generated.resources.ic_arrow_down
 import org.churchpresenter.icons.generated.resources.ic_format_bold
@@ -51,9 +47,13 @@ import org.churchpresenter.icons.generated.resources.ic_format_outline
 import org.churchpresenter.icons.generated.resources.ic_format_shadow
 import org.churchpresenter.icons.generated.resources.ic_format_strikethrough
 import org.churchpresenter.icons.generated.resources.ic_format_underline
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ElevationLevel
+import org.churchpresenter.theme.StateAlpha
+import org.churchpresenter.theme.ThemeColors
+import org.churchpresenter.theme.elevationShadow
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
-import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 
 internal fun TextStyleToggle.icon(): DrawableResource = when (this) {
     TextStyleToggle.Bold -> Res.drawable.ic_format_bold

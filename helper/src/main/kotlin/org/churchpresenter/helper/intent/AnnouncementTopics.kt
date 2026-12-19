@@ -1,11 +1,11 @@
 package org.churchpresenter.helper.intent
 
 import org.churchpresenter.helper.HelperText
-import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.helper.action.GuideStep
 import org.churchpresenter.helper.action.GuideTour
 import org.churchpresenter.helper.action.HelperAction
 import org.churchpresenter.helper.helperText
+import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.guide.GuideTargets
 import org.churchpresenter.sharedui.models.Tabs
 import org.churchpresenter.strings.generated.resources.Res

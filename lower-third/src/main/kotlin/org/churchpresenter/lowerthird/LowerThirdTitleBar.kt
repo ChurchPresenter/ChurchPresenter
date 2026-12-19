@@ -2,66 +2,66 @@
 
 package org.churchpresenter.lowerthird
 
-import org.churchpresenter.sharedui.models.ShortcutAction
-import org.churchpresenter.sharedui.utils.label
-import org.churchpresenter.sharedui.utils.LocalShortcuts
-import org.churchpresenter.icons.generated.resources.ic_playlist_add
-import androidx.compose.material.icons.filled.Tv
-import org.churchpresenter.hosanna.composables.feedback.Tooltip as KitTooltip
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.button.IconButton
 import androidx.compose.foundation.Image
-import org.churchpresenter.sharedui.guide.GuideTargets
-import org.churchpresenter.sharedui.guide.guideTarget
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
-import org.churchpresenter.hosanna.composables.text.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.Tv
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.Movie
-import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.strings.generated.resources.Res
+import kotlinx.coroutines.launch
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_key
 import org.churchpresenter.icons.generated.resources.ic_pause
 import org.churchpresenter.icons.generated.resources.ic_play
+import org.churchpresenter.icons.generated.resources.ic_playlist_add
+import org.churchpresenter.icons.generated.resources.ic_upload
+import org.churchpresenter.lowerthird.render.LottieRenderCache
+import org.churchpresenter.sharedui.composables.topBarCard
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
+import org.churchpresenter.sharedui.models.ShortcutAction
+import org.churchpresenter.sharedui.utils.LocalShortcuts
+import org.churchpresenter.sharedui.utils.PreviewOutput
+import org.churchpresenter.sharedui.utils.formatAspectRatio
+import org.churchpresenter.sharedui.utils.label
+import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.add_to_schedule
+import org.churchpresenter.strings.generated.resources.aspect_ratio_mismatch
 import org.churchpresenter.strings.generated.resources.atem_clip_too_long
 import org.churchpresenter.strings.generated.resources.atem_golive_key
-import org.churchpresenter.strings.generated.resources.atem_unreachable
 import org.churchpresenter.strings.generated.resources.atem_quick_clip_tooltip
 import org.churchpresenter.strings.generated.resources.atem_quick_still_tooltip
 import org.churchpresenter.strings.generated.resources.atem_send_to_atem
+import org.churchpresenter.strings.generated.resources.atem_unreachable
 import org.churchpresenter.strings.generated.resources.cancel
 import org.churchpresenter.strings.generated.resources.go_live
-import org.churchpresenter.icons.generated.resources.ic_key
-import org.churchpresenter.icons.generated.resources.ic_upload
 import org.churchpresenter.strings.generated.resources.lottie_select_preset
 import org.churchpresenter.strings.generated.resources.pause
 import org.churchpresenter.strings.generated.resources.play
-import kotlinx.coroutines.launch
-import org.churchpresenter.lowerthird.render.LottieRenderCache
-import org.churchpresenter.sharedui.utils.formatAspectRatio
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.churchpresenter.strings.generated.resources.aspect_ratio_mismatch
-import org.churchpresenter.sharedui.utils.PreviewOutput
-import org.churchpresenter.sharedui.composables.topBarCard
-import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.hosanna.composables.feedback.Tooltip as KitTooltip
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 /** The one bar over the preview: the preset name, then ATEM, then Play, Add to Schedule and Go Live. */
 @Composable

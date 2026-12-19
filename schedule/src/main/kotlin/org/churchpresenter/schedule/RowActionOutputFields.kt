@@ -1,10 +1,10 @@
 package org.churchpresenter.schedule
 
-import org.churchpresenter.hosanna.composables.model.NumberRange
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.Modifier
-import org.churchpresenter.hosanna.composables.selection.Switch
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.hosanna.composables.selection.Switch
 import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.action_field_fade_seconds

@@ -32,10 +32,10 @@ import org.churchpresenter.hosanna.composables.defaults.CheckboxDefaults
 import org.churchpresenter.hosanna.composables.foundation.CheckboxColors
 import org.churchpresenter.hosanna.composables.foundation.buttonState
 import org.churchpresenter.hosanna.composables.foundation.checkboxColors
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 import org.churchpresenter.hosanna.composables.foundation.focusRing
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.tabular
-import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 
 /**
  * A radio button with its label. The whole row selects it.

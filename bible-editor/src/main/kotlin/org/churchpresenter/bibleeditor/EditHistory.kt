@@ -1,15 +1,15 @@
 package org.churchpresenter.bibleeditor
 
-import org.churchpresenter.bibleedits.EditEntry
-import org.churchpresenter.bibleedits.VerseAddress
-import org.churchpresenter.bibleedits.VerseChange
-import org.churchpresenter.bibleedits.address
-import org.churchpresenter.bibleedits.currentChanges
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import org.churchpresenter.bibleedits.EditEntry
+import org.churchpresenter.bibleedits.VerseAddress
+import org.churchpresenter.bibleedits.VerseChange
+import org.churchpresenter.bibleedits.address
+import org.churchpresenter.bibleedits.currentChanges
 
 /**
  * Every change made in the editor, in order, and how many of them are saved.

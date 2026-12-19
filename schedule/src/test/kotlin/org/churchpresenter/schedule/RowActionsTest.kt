@@ -3,8 +3,8 @@
 package org.churchpresenter.schedule
 
 import androidx.compose.material3.Text
-import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.v2.runComposeUiTest
 import kotlinx.serialization.json.JsonObject
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.core.models.schedule.TimerModes

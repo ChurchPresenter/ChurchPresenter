@@ -1,27 +1,27 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.sharedui.utils.sectionLabelOf
-import org.churchpresenter.songchords.SongSectionWordGroup
-import org.churchpresenter.songchords.SongSectionWords
-import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.LyricSection
-import org.churchpresenter.core.models.songs.SectionTranslation
 import org.churchpresenter.core.models.songs.SONG_BACKGROUND_PREFIX
 import org.churchpresenter.core.models.songs.SONG_LOWER_THIRD_BACKGROUND_PREFIX
+import org.churchpresenter.core.models.songs.SectionTranslation
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.core.models.songs.songBackgroundFrom
 import org.churchpresenter.core.models.songs.withAliasOf
 import org.churchpresenter.core.models.songs.withBackgroundsOf
 import org.churchpresenter.core.models.songs.withTextOverridesOf
 import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.songchords.ChordTransposer
-import org.churchpresenter.songchords.SecondVoice
-import org.churchpresenter.songchords.blockKeyOf
-import org.churchpresenter.songchords.VoiceKey
 import org.churchpresenter.sharedui.utils.isChorusHeader
 import org.churchpresenter.sharedui.utils.isHeaderLine
 import org.churchpresenter.sharedui.utils.isSlideBreak
-import org.churchpresenter.sharedui.utils.songBackgroundDirectiveOf
 import org.churchpresenter.sharedui.utils.isVerseHeader
+import org.churchpresenter.sharedui.utils.sectionLabelOf
+import org.churchpresenter.sharedui.utils.songBackgroundDirectiveOf
+import org.churchpresenter.songchords.ChordTransposer
+import org.churchpresenter.songchords.SecondVoice
+import org.churchpresenter.songchords.SongSectionWordGroup
+import org.churchpresenter.songchords.SongSectionWords
+import org.churchpresenter.songchords.VoiceKey
+import org.churchpresenter.songchords.blockKeyOf
 
 fun SongsViewModel.getLyricSections(): List<LyricSection> {
     val items = filteredSongItemsState.value

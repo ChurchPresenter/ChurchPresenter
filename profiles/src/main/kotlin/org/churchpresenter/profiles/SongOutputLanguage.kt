@@ -1,18 +1,18 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.presenter.SongStyleTarget
-import org.churchpresenter.presenter.isLowerThird
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.song_language_both
-import org.churchpresenter.sharedui.composables.SegmentedButton
-import org.churchpresenter.sharedui.composables.SegmentedButtonItem
+import org.churchpresenter.presenter.SongStyleTarget
+import org.churchpresenter.presenter.isLowerThird
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.stringResource
+import org.churchpresenter.sharedui.composables.SegmentedButton
+import org.churchpresenter.sharedui.composables.SegmentedButtonItem
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.song_language_both
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * Which languages a song is presented in -- read and written where it actually lives.

@@ -8,8 +8,6 @@
  */
 package org.churchpresenter.presenter
 
-import org.churchpresenter.sharedui.utils.rememberFileExists
-import org.churchpresenter.sharedui.utils.FileExists
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -44,8 +42,6 @@ import kotlinx.coroutines.withContext
 import org.churchpresenter.canvas.CameraBackground
 import org.churchpresenter.canvas.CameraDevice
 import org.churchpresenter.canvas.CameraDeviceCatalog
-import org.churchpresenter.slides.utils.PictureDecoder
-import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.core.models.camera.CameraDeviceRef
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongBackgroundType
@@ -53,11 +49,15 @@ import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.settings.BackgroundConfig
 import org.churchpresenter.settings.BackgroundSettings
 import org.churchpresenter.settings.utils.Constants
-import java.io.File
 import org.churchpresenter.sharedui.models.Presenting
 import org.churchpresenter.sharedui.presenter.BACKGROUND_REFERENCE_WIDTH
 import org.churchpresenter.sharedui.presenter.REFERENCE_HEIGHT
 import org.churchpresenter.sharedui.presenter.presenterScale
+import org.churchpresenter.sharedui.utils.FileExists
+import org.churchpresenter.sharedui.utils.Utils.parseHexColor
+import org.churchpresenter.sharedui.utils.rememberFileExists
+import org.churchpresenter.slides.utils.PictureDecoder
+import java.io.File
 
 /** How far a blurred background is scaled up so its faded edge lands off screen. */
 const val BACKGROUND_BLUR_OVERSCAN = 1.08f

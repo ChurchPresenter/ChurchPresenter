@@ -3,7 +3,6 @@ package org.churchpresenter.theme.components
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
-import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.LocalTextStyle
@@ -19,6 +18,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.VisualTransformation
+import org.churchpresenter.theme.DefaultAppShapes
 import org.churchpresenter.theme.HOVER_TINT_ALPHA
 import org.churchpresenter.theme.elevationPalette
 

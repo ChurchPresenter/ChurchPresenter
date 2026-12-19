@@ -30,11 +30,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.hosanna.composables.defaults.ThumbnailDefaults
 import org.churchpresenter.hosanna.composables.foundation.ButtonState
 import org.churchpresenter.hosanna.composables.foundation.ThumbnailLook
 import org.churchpresenter.hosanna.composables.foundation.buttonState
+import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
 import org.churchpresenter.hosanna.composables.foundation.focusRing
 import org.churchpresenter.hosanna.composables.foundation.thumbnailColors
 import org.churchpresenter.hosanna.composables.model.ThumbnailLabels
@@ -42,7 +42,7 @@ import org.churchpresenter.hosanna.composables.model.ThumbnailSize
 import org.churchpresenter.hosanna.composables.model.ThumbnailStatus
 import org.churchpresenter.hosanna.composables.model.canGoLive
 import org.churchpresenter.hosanna.composables.model.showsHoverActions
-import org.churchpresenter.hosanna.composables.foundation.collectIsKeyboardFocusedAsState
+import org.churchpresenter.theme.AppTheme
 
 private fun ThumbnailStatus.showsImage() = this == ThumbnailStatus.Ready || this == ThumbnailStatus.Offline
 

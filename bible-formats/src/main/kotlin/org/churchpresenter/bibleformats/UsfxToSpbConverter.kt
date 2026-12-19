@@ -1,9 +1,9 @@
 package org.churchpresenter.bibleformats
 
-import java.io.File
-import javax.xml.parsers.DocumentBuilderFactory
 import org.w3c.dom.Element
 import org.w3c.dom.Node
+import java.io.File
+import javax.xml.parsers.DocumentBuilderFactory
 
 /**
  * Reads USFX — the XML scripture format published by eBible.org — into the same [ParsedBible] the

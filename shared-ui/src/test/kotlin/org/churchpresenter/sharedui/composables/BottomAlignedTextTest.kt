@@ -9,14 +9,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithTag
-import kotlin.test.assertTrue
-import org.churchpresenter.core.models.text.TextBackdrop
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.core.models.text.TextBackdrop
 import kotlin.test.Test
+import kotlin.test.assertTrue
 
 /**
  * [BottomAlignedText] is shared between `STTPresenter` and `SubtitleOverlay`, both of which always

@@ -17,12 +17,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toComposeImageBitmap
-import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalWindowInfo
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.churchpresenter.core.models.presentation.AnimationType
+import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.slides.utils.PictureDecoder
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.failed_to_load_image
 import org.churchpresenter.strings.generated.resources.no_images
@@ -30,14 +36,8 @@ import org.churchpresenter.strings.generated.resources.presented_image
 import org.churchpresenter.strings.generated.resources.presented_slide
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.skia.Image
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
-import org.churchpresenter.core.models.presentation.AnimationType
-import org.churchpresenter.settings.utils.Constants
-import org.churchpresenter.slides.utils.PictureDecoder
-import org.churchpresenter.diagnostics.CrashReporter
 
 /** The white key-output's alpha for [PicturePresenter]/[SlidePresenter] — a slide's own translation
  *  carries the transition, not a fade, so slides always key fully opaque. */

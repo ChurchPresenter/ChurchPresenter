@@ -6,15 +6,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.app.churchpresenter.TestSingletons
+import org.churchpresenter.media.tabs.MediaTab
+import org.churchpresenter.sharedui.testing.renderedText
+import org.churchpresenter.slides.tabs.PicturesTab
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertTrue
-import org.churchpresenter.slides.tabs.PicturesTab
-import org.churchpresenter.sharedui.testing.renderedText
-import org.churchpresenter.media.tabs.MediaTab
 
 class TabDefaultArgumentsTest {
 

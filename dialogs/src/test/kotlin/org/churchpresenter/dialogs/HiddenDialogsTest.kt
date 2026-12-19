@@ -2,12 +2,12 @@
 
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.liveoutput.CLEARABLE_LAYERS
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import org.churchpresenter.controlin.ControlSettings
+import org.churchpresenter.liveoutput.CLEARABLE_LAYERS
 import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.theme.ThemeMode
 import kotlin.test.Test

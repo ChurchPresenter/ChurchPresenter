@@ -1,5 +1,6 @@
 package org.churchpresenter.statistics
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.hoverable
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,10 +23,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
-import androidx.compose.animation.core.animateFloatAsState
-import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
-import org.churchpresenter.hosanna.composables.text.Text
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -34,18 +32,24 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.icons.generated.resources.Res as IconRes
+import org.churchpresenter.hosanna.composables.button.IconButton
+import org.churchpresenter.hosanna.composables.feedback.Tooltip
+import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
+import org.churchpresenter.hosanna.composables.model.ButtonIntent
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
+import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.icons.generated.resources.ic_delete
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.ccli_bible_books_chart
 import org.churchpresenter.strings.generated.resources.ccli_bible_summary
 import org.churchpresenter.strings.generated.resources.ccli_col_author
-import org.churchpresenter.strings.generated.resources.obs_mode_bible
 import org.churchpresenter.strings.generated.resources.ccli_col_ccli
 import org.churchpresenter.strings.generated.resources.ccli_col_first
 import org.churchpresenter.strings.generated.resources.ccli_col_last
@@ -55,21 +59,17 @@ import org.churchpresenter.strings.generated.resources.ccli_col_title
 import org.churchpresenter.strings.generated.resources.ccli_col_used
 import org.churchpresenter.strings.generated.resources.ccli_col_verse
 import org.churchpresenter.strings.generated.resources.ccli_no_data
-import org.churchpresenter.icons.generated.resources.ic_delete
-import org.churchpresenter.strings.generated.resources.stats_clear_item
 import org.churchpresenter.strings.generated.resources.ccli_songs_chart
 import org.churchpresenter.strings.generated.resources.ccli_songs_summary
+import org.churchpresenter.strings.generated.resources.obs_mode_bible
+import org.churchpresenter.strings.generated.resources.stats_clear_item
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import org.churchpresenter.hosanna.composables.feedback.Tooltip
-import org.churchpresenter.hosanna.composables.button.IconButton
-import org.churchpresenter.hosanna.composables.model.IconButtonSize
-import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
-import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 @Composable
 internal fun SongsReportContent(songs: List<SongSummary>, onClear: (SongSummary) -> Unit) {

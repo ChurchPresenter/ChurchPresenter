@@ -2,24 +2,24 @@
 
 package org.churchpresenter.app.churchpresenter.tabs
 
-import org.churchpresenter.songs.navigateNextSection
-import org.churchpresenter.core.models.songs.SongItem
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.songs.songsTab
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import org.churchpresenter.app.churchpresenter.TestSingletons
-import org.churchpresenter.statistics.StatisticsManager
-import androidx.compose.runtime.mutableStateOf
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import org.churchpresenter.app.churchpresenter.TestSingletons
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.sharedui.utils.LiveHistoryEntry
 import org.churchpresenter.sharedui.utils.LiveHistoryLogger
 import org.churchpresenter.sharedui.utils.TrainingDataLogger
-import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.songs.navigateNextSection
+import org.churchpresenter.songs.songsTab
+import org.churchpresenter.statistics.StatisticsManager
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest

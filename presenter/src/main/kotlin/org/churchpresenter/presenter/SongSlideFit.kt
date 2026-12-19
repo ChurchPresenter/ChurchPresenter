@@ -1,8 +1,8 @@
 package org.churchpresenter.presenter
 
-import org.churchpresenter.songchords.SecondVoice
 import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.core.models.songs.SectionTranslation
+import org.churchpresenter.songchords.SecondVoice
 
 /**
  * The part of a song the "each slide" auto-fit measures, lifted out of `SongPresenter.kt` for the

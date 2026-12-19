@@ -1,17 +1,17 @@
 package org.churchpresenter.liveoutput.preview
 
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.Composable
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.preview_layout_template_one
-import org.churchpresenter.strings.generated.resources.preview_layout_template_tall_first
-import org.churchpresenter.strings.generated.resources.preview_layout_template_tall_last
+import androidx.compose.runtime.getValue
 import org.churchpresenter.settings.PreviewArea
 import org.churchpresenter.settings.ProjectionSettings
 import org.churchpresenter.settings.SPLIT_ACROSS
 import org.churchpresenter.settings.SPLIT_DOWN
 import org.churchpresenter.settings.splitArea
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.preview_layout_template_one
+import org.churchpresenter.strings.generated.resources.preview_layout_template_tall_first
+import org.churchpresenter.strings.generated.resources.preview_layout_template_tall_last
 import org.jetbrains.compose.resources.stringResource
 
 /** A starting point for a new layout: what the template is called, and the areas it builds. */

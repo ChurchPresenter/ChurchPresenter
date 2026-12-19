@@ -1,8 +1,8 @@
 package org.churchpresenter.liveoutput
 
-import org.churchpresenter.bibletab.BibleOutput
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
+import org.churchpresenter.bibletab.BibleOutput
 import org.churchpresenter.core.models.bible.SelectedVerse
 import org.churchpresenter.core.models.bible.unbracketed
 import org.churchpresenter.settings.BracketMarkupFeature

@@ -1,8 +1,8 @@
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.sharedui.testing.ComposeResourceEnvironmentTestSupport
 import kotlinx.coroutines.runBlocking
 import org.churchpresenter.server.RemoteLabel
+import org.churchpresenter.sharedui.testing.ComposeResourceEnvironmentTestSupport
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

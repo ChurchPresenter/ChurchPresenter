@@ -1,7 +1,7 @@
 package org.churchpresenter.lottiegen.spec
 
-import org.churchpresenter.lottiegen.lottie.TextSize
 import org.churchpresenter.lottiegen.lottie.TextMeasurer
+import org.churchpresenter.lottiegen.lottie.TextSize
 import org.churchpresenter.lottiegen.lottie.emToPx
 import org.churchpresenter.lottiegen.lottie.hexToLottie
 import org.churchpresenter.lottiegen.lottie.remToPx

@@ -13,6 +13,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.core.models.dictionary.StrongsEntry
+import org.churchpresenter.core.models.qa.Question
+import org.churchpresenter.core.models.stt.STTSegment
+import org.churchpresenter.dictionary.presenter.DictionaryPresenter
+import org.churchpresenter.media.presenter.SubtitleOverlay
+import org.churchpresenter.media.subtitles.SubtitleCue
+import org.churchpresenter.qa.presenter.QAPresenter
+import org.churchpresenter.settings.AppSettings
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.media_subtitles
 import org.churchpresenter.strings.generated.resources.output_profile_sample_caption
@@ -25,17 +33,9 @@ import org.churchpresenter.strings.generated.resources.output_profile_sample_sub
 import org.churchpresenter.strings.generated.resources.tab_dictionary
 import org.churchpresenter.strings.generated.resources.tab_qa
 import org.churchpresenter.strings.generated.resources.tab_stt
-import org.churchpresenter.core.models.dictionary.StrongsEntry
-import org.churchpresenter.dictionary.presenter.DictionaryPresenter
-import org.churchpresenter.qa.presenter.QAPresenter
 import org.churchpresenter.stt.presenter.STTPresenter
-import org.churchpresenter.media.presenter.SubtitleOverlay
-import org.churchpresenter.media.subtitles.SubtitleCue
-import org.churchpresenter.core.models.stt.STTSegment
-import org.churchpresenter.core.models.qa.Question
-import org.churchpresenter.settings.AppSettings
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * The pictures beside the whole-form style tabs: captions, subtitles, a Q&A question and a

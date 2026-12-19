@@ -1,15 +1,15 @@
 package org.churchpresenter.settings
 
-import org.churchpresenter.settings.utils.Constants
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import org.churchpresenter.settings.utils.Constants
 
 // The raw-JSON steps that reshape song and Bible styling: the title slide's number (16), the
 // section label (18), Bible offsets to boxes (19).

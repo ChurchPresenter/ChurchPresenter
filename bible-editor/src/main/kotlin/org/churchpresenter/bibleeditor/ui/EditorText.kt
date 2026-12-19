@@ -1,8 +1,5 @@
 package org.churchpresenter.bibleeditor.ui
 
-import org.churchpresenter.theme.ScriptureFontFamily
-import org.churchpresenter.bibleedits.EditKind
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
@@ -15,6 +12,8 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.bibleeditor.DiffKind
 import org.churchpresenter.bibleeditor.DiffSpan
+import org.churchpresenter.bibleedits.EditKind
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_editor_day_time
 import org.churchpresenter.strings.generated.resources.bible_editor_just_now
@@ -26,6 +25,8 @@ import org.churchpresenter.strings.generated.resources.bible_editor_kind_reverte
 import org.churchpresenter.strings.generated.resources.bible_editor_minutes_ago
 import org.churchpresenter.strings.generated.resources.bible_editor_today
 import org.churchpresenter.strings.generated.resources.bible_editor_yesterday
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.ScriptureFontFamily
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import java.time.Instant
@@ -33,7 +34,6 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
-import org.churchpresenter.theme.AppTheme
 
 private const val MINUTE_MS = 60_000L
 private const val HOUR_MS = 3_600_000L

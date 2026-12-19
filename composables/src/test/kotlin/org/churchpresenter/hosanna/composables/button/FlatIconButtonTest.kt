@@ -18,9 +18,6 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
-import kotlin.test.Test
-import kotlin.test.assertContentEquals
-import kotlin.test.assertEquals
 import org.churchpresenter.hosanna.composables.defaults.FlatIconButtonDefaults
 import org.churchpresenter.hosanna.composables.foundation.ButtonState
 import org.churchpresenter.hosanna.composables.foundation.ink
@@ -33,6 +30,9 @@ import org.churchpresenter.hosanna.composables.testing.testIcon
 import org.churchpresenter.theme.StateAlpha
 import org.churchpresenter.theme.ThemeMode
 import org.churchpresenter.theme.themeColorsFor
+import kotlin.test.Test
+import kotlin.test.assertContentEquals
+import kotlin.test.assertEquals
 
 class FlatIconButtonTest {
 

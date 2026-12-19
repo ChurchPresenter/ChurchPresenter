@@ -1,21 +1,9 @@
 package org.churchpresenter.schedule
 
-import kotlinx.serialization.EncodeDefault
-import org.churchpresenter.showcontrol.Action
-import java.io.File
-import java.io.IOException
-import java.time.LocalDate
-import javax.swing.filechooser.FileNameExtensionFilter
-import java.nio.file.Path
-import kotlin.io.path.Path
-import kotlin.io.path.absolutePathString
-import kotlin.io.path.exists
-import kotlin.io.path.isDirectory
-import kotlin.io.path.readText
-import kotlin.io.path.writeText
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import org.churchpresenter.core.models.schedule.RowTiming
@@ -24,6 +12,18 @@ import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.filechooser.FileChooser
+import org.churchpresenter.showcontrol.Action
+import java.io.File
+import java.io.IOException
+import java.nio.file.Path
+import java.time.LocalDate
+import javax.swing.filechooser.FileNameExtensionFilter
+import kotlin.io.path.Path
+import kotlin.io.path.absolutePathString
+import kotlin.io.path.exists
+import kotlin.io.path.isDirectory
+import kotlin.io.path.readText
+import kotlin.io.path.writeText
 
 /** Saves to the current file if known, otherwise prompts like Save As. */
 suspend fun ScheduleViewModel.saveSchedule(

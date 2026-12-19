@@ -1,5 +1,6 @@
 package org.churchpresenter.converter.song
 
+import org.apache.poi.xwpf.usermodel.XWPFDocument
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.nio.ByteBuffer
@@ -8,7 +9,6 @@ import java.nio.file.Files
 import java.sql.DriverManager
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
-import org.apache.poi.xwpf.usermodel.XWPFDocument
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals

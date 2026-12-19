@@ -1,14 +1,24 @@
 package org.churchpresenter.app.churchpresenter
 
-import org.churchpresenter.sharedui.guide.SettingsPage
-import org.churchpresenter.app.churchpresenter.dialogs.optionsTabIndexOf
-import org.churchpresenter.schedule.LocalShowControlEnabled
-import org.churchpresenter.showcontrol.Action
-import org.churchpresenter.schedule.LocalShowControlDevMode
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import org.churchpresenter.schedule.LocalActionChoices
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
+import org.churchpresenter.app.churchpresenter.dialogs.optionsTabIndexOf
+import org.churchpresenter.app.churchpresenter.remote.shouldUseRemoteContent
+import org.churchpresenter.calendar.ScheduleServiceLink
+import org.churchpresenter.calendar.model.UpcomingLoad
+import org.churchpresenter.converter.ui.ConverterTab
+import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.liveoutput.cuedModeOf
 import org.churchpresenter.liveoutput.shouldShowPresenterWindowFor
+import org.churchpresenter.schedule.LocalActionChoices
+import org.churchpresenter.schedule.LocalShowControlDevMode
+import org.churchpresenter.schedule.LocalShowControlEnabled
 import org.churchpresenter.server.broadcastFreezeChange
 import org.churchpresenter.server.broadcastSlideChange
 import org.churchpresenter.server.clearPresentationState
@@ -21,23 +31,13 @@ import org.churchpresenter.server.updatePresentation
 import org.churchpresenter.server.updateSchedule
 import org.churchpresenter.server.updateScheduleView
 import org.churchpresenter.server.updateSecondaryBibleFilePath
-import org.churchpresenter.core.models.songs.SongItem
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.setValue
-import androidx.compose.foundation.layout.size
-import androidx.compose.runtime.Composable
-import kotlinx.coroutines.launch
-import org.churchpresenter.converter.ui.ConverterTab
-import org.churchpresenter.core.models.schedule.ScheduleItem
+import org.churchpresenter.settings.InstanceLinkSettings
+import org.churchpresenter.sharedui.guide.SettingsPage
+import org.churchpresenter.sharedui.utils.UrlOpener
+import org.churchpresenter.showcontrol.Action
 import org.churchpresenter.updater.UpdateChecker
 import java.io.File
 import java.util.Locale
-import org.churchpresenter.app.churchpresenter.remote.shouldUseRemoteContent
-import org.churchpresenter.sharedui.utils.UrlOpener
-import org.churchpresenter.calendar.model.UpcomingLoad
-import org.churchpresenter.settings.InstanceLinkSettings
-import org.churchpresenter.calendar.ScheduleServiceLink
 
 /** The menu bar. */
 @Composable

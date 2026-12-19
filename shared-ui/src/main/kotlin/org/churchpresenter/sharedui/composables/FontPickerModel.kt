@@ -1,7 +1,7 @@
 package org.churchpresenter.sharedui.composables
 
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import org.churchpresenter.sharedui.utils.FontFace
 

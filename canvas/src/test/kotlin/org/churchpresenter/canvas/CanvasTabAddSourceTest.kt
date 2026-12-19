@@ -3,11 +3,11 @@
 package org.churchpresenter.canvas
 
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performClick
 import org.churchpresenter.core.models.scene.SceneSource
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import androidx.compose.ui.test.performClick
 
 /**
  * Every type the Add-source menu offers, and what each one actually adds.

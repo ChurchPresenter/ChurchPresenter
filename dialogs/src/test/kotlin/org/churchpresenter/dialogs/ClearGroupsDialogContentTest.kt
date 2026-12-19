@@ -2,7 +2,6 @@
 
 package org.churchpresenter.dialogs
 
-import org.churchpresenter.liveoutput.CLEARABLE_LAYERS
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.ComposeUiTest
@@ -17,6 +16,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runComposeUiTest
+import org.churchpresenter.liveoutput.CLEARABLE_LAYERS
 import org.churchpresenter.liveshow.Layer
 import org.churchpresenter.settings.ClearGroup
 import kotlin.test.Test

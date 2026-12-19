@@ -5,12 +5,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -18,15 +18,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import org.churchpresenter.sharedui.presenter.ReferenceScaledBox
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
@@ -38,11 +37,6 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.qa_qr_message_default
-import org.churchpresenter.strings.generated.resources.qr_code
-import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
-import org.churchpresenter.sharedui.composables.OutlinedText
 import org.churchpresenter.core.models.qa.Question
 import org.churchpresenter.settings.QASettings
 import org.churchpresenter.settings.QA_QR_CODE_BOX
@@ -51,16 +45,22 @@ import org.churchpresenter.settings.QA_QUESTION_BOX
 import org.churchpresenter.settings.TextBox
 import org.churchpresenter.settings.boxAt
 import org.churchpresenter.settings.textBoxKey
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.composables.OutlinedText
+import org.churchpresenter.sharedui.composables.rememberTextBackdropPainter
+import org.churchpresenter.sharedui.presenter.BoxFitText
+import org.churchpresenter.sharedui.presenter.BoxedItem
+import org.churchpresenter.sharedui.presenter.ReferenceScaledBox
+import org.churchpresenter.sharedui.presenter.fitInBox
+import org.churchpresenter.sharedui.presenter.rectIn
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
 import org.churchpresenter.sharedui.utils.Utils.systemFontFamilyOrDefault
 import org.churchpresenter.sharedui.utils.calculateAutoFitFontSize
 import org.churchpresenter.sharedui.utils.generateQRCodeBitmap
-import org.churchpresenter.sharedui.presenter.BoxFitText
-import org.churchpresenter.sharedui.presenter.BoxedItem
-import org.churchpresenter.sharedui.presenter.fitInBox
-import org.churchpresenter.sharedui.presenter.rectIn
+import org.churchpresenter.strings.generated.resources.Res
+import org.churchpresenter.strings.generated.resources.qa_qr_message_default
+import org.churchpresenter.strings.generated.resources.qr_code
+import org.jetbrains.compose.resources.stringResource
 
 /** The card the question is drawn in, and so the space auto-fit measures against. */
 private val CARD_PADDING = 64.dp

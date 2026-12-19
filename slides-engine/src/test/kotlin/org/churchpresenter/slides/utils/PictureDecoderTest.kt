@@ -3,8 +3,8 @@ package org.churchpresenter.slides.utils
 import java.awt.Color
 import java.awt.image.BufferedImage
 import java.io.File
-import java.util.Random
 import java.nio.file.Files
+import java.util.Random
 import javax.imageio.ImageIO
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest

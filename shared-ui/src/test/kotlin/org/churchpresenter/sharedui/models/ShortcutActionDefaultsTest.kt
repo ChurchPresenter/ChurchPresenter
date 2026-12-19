@@ -1,10 +1,10 @@
 package org.churchpresenter.sharedui.models
 
 import androidx.compose.ui.input.key.Key
+import org.churchpresenter.core.models.shortcuts.KeyChord
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import org.churchpresenter.core.models.shortcuts.KeyChord
 
 /**
  * Guards the shipped bindings.

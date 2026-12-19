@@ -1,15 +1,15 @@
 package org.churchpresenter.signage.tab
 
-import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
-import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.model.ProgressSpinnerSize
+import org.churchpresenter.hosanna.composables.progress.ProgressSpinner
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.signage.core.Features
 import org.churchpresenter.signage.core.PlayerMessage
 import org.churchpresenter.strings.generated.resources.Res
@@ -23,9 +23,9 @@ import org.churchpresenter.strings.generated.resources.signage_web_test_running
 import org.churchpresenter.strings.generated.resources.signage_web_test_smooth
 import org.churchpresenter.strings.generated.resources.signage_web_test_software
 import org.churchpresenter.strings.generated.resources.signage_web_test_too_slow
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 import java.util.Locale
-import org.churchpresenter.theme.AppTheme
 
 /**
  * For a connected screen that can draw web pages: the web page test running, then what it found (the

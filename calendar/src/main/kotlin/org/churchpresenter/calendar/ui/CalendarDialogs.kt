@@ -1,15 +1,21 @@
 package org.churchpresenter.calendar.ui
 
-import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.calendar.generated.resources.calendar_copy_sub
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.launch
+import org.churchpresenter.calendar.CalendarBibleBook
 import org.churchpresenter.calendar.CalendarHost
-import org.churchpresenter.calendar.CalendarUsage
 import org.churchpresenter.calendar.CalendarState
+import org.churchpresenter.calendar.CalendarUsage
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_cancel
+import org.churchpresenter.calendar.generated.resources.calendar_copy_sub
 import org.churchpresenter.calendar.generated.resources.calendar_load_append
 import org.churchpresenter.calendar.generated.resources.calendar_load_body
 import org.churchpresenter.calendar.generated.resources.calendar_load_replace
@@ -22,28 +28,22 @@ import org.churchpresenter.calendar.generated.resources.calendar_template_schedu
 import org.churchpresenter.calendar.model.PlannedService
 import org.churchpresenter.calendar.model.ServiceRepeat
 import org.churchpresenter.calendar.model.ServiceTemplate
-import org.churchpresenter.calendar.model.storedDate
-import java.time.LocalDate
 import org.churchpresenter.calendar.model.parseStoredDate
 import org.churchpresenter.calendar.model.rowsForSchedule
 import org.churchpresenter.calendar.model.sectionItem
+import org.churchpresenter.calendar.model.storedDate
 import org.churchpresenter.calendar.model.timerSeconds
 import org.churchpresenter.calendar.model.timingForSchedule
-import org.churchpresenter.core.models.schedule.RowTiming
-import org.churchpresenter.calendar.CalendarBibleBook
 import org.churchpresenter.calendar.model.withBook
+import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.schedule.ScheduleItem
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
+import java.time.LocalDate
 
 /**
  * The window's dialogs, lifted out of [CalendarApp].

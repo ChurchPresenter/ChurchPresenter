@@ -1,14 +1,11 @@
 package org.churchpresenter.bibleeditor.ui
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
-import org.churchpresenter.bibleedits.EditEntry
-import org.churchpresenter.bibleedits.kind
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -21,8 +18,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.History
-import org.churchpresenter.hosanna.composables.icon.Icon
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,6 +33,11 @@ import org.churchpresenter.bibleeditor.bookNameIn
 import org.churchpresenter.bibleeditor.textOf
 import org.churchpresenter.bibleeditor.visibleHistory
 import org.churchpresenter.bibleeditor.wordDiff
+import org.churchpresenter.bibleedits.EditEntry
+import org.churchpresenter.bibleedits.kind
+import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_close
 import org.churchpresenter.icons.generated.resources.ic_undo
 import org.churchpresenter.strings.generated.resources.Res
@@ -56,11 +56,11 @@ import org.churchpresenter.strings.generated.resources.bible_editor_scope_bible
 import org.churchpresenter.strings.generated.resources.bible_editor_scope_chapter
 import org.churchpresenter.strings.generated.resources.bible_editor_show_all
 import org.churchpresenter.strings.generated.resources.bible_editor_undid
+import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.DefaultAppShapes
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
-import org.churchpresenter.theme.AppTheme
-import org.churchpresenter.theme.DefaultAppShapes
 
 private val ItemShape = DefaultAppShapes.l
 

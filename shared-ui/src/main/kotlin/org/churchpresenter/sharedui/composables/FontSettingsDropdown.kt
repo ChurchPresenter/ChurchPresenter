@@ -1,7 +1,5 @@
 package org.churchpresenter.sharedui.composables
 
-import org.churchpresenter.hosanna.composables.interaction.rowClick
-import org.churchpresenter.hosanna.composables.field.DropdownTrigger
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -17,8 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import org.churchpresenter.hosanna.composables.surface.Panel
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -47,6 +43,12 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
+import org.churchpresenter.hosanna.composables.field.DropdownTrigger
+import org.churchpresenter.hosanna.composables.interaction.rowClick
+import org.churchpresenter.hosanna.composables.surface.Panel
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.sharedui.utils.FontCatalogSnapshot
+import org.churchpresenter.sharedui.utils.rememberFontCatalog
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.font_group_all
 import org.churchpresenter.strings.generated.resources.font_group_matches
@@ -56,10 +58,8 @@ import org.churchpresenter.strings.generated.resources.font_hidden_note
 import org.churchpresenter.strings.generated.resources.font_picker_clear_search
 import org.churchpresenter.strings.generated.resources.font_shown_note
 import org.churchpresenter.strings.generated.resources.no_results_found
-import org.churchpresenter.sharedui.utils.FontCatalogSnapshot
-import org.churchpresenter.sharedui.utils.rememberFontCatalog
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /** Room left around the panel so it never runs off the top or the bottom of the window. */
 private val PANEL_WINDOW_MARGIN = 32.dp

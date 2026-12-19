@@ -1,6 +1,5 @@
 package org.churchpresenter.bibleeditor.ui
 
-import org.churchpresenter.bibleedits.BibleEditsStore
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -28,9 +26,11 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import org.churchpresenter.bibleeditor.BibleEditorState
-import org.churchpresenter.bibleeditor.pickPreferred
 import org.churchpresenter.bibleeditor.chapterRows
 import org.churchpresenter.bibleeditor.openMissing
+import org.churchpresenter.bibleeditor.pickPreferred
+import org.churchpresenter.bibleedits.BibleEditsStore
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.strings.generated.resources.Res
 import org.churchpresenter.strings.generated.resources.bible_editor_all_saved
 import org.churchpresenter.strings.generated.resources.bible_editor_close
@@ -43,9 +43,9 @@ import org.churchpresenter.strings.generated.resources.bible_editor_save_changes
 import org.churchpresenter.strings.generated.resources.bible_editor_saved
 import org.churchpresenter.strings.generated.resources.bible_editor_unsaved_one
 import org.churchpresenter.strings.generated.resources.bible_editor_unsaved_other
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
-import org.churchpresenter.theme.AppTheme
 
 private const val CLOCK_TICK_MS = 30_000L
 

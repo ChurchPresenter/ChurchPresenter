@@ -1,7 +1,5 @@
 package org.churchpresenter.profiles
 
-import org.churchpresenter.sharedui.guide.guideTarget
-import org.churchpresenter.sharedui.guide.GuideTargets
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -10,15 +8,21 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import org.churchpresenter.hosanna.composables.text.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import org.churchpresenter.hosanna.composables.text.Text
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.BackgroundConfig
+import org.churchpresenter.settings.ContentRegion
+import org.churchpresenter.settings.ElementOffset
+import org.churchpresenter.settings.OutputProfile
+import org.churchpresenter.settings.utils.Constants
+import org.churchpresenter.sharedui.guide.GuideTargets
+import org.churchpresenter.sharedui.guide.guideTarget
 import org.churchpresenter.strings.generated.resources.Res
-import org.churchpresenter.strings.generated.resources.profile_summary_margins
-import org.churchpresenter.strings.generated.resources.profile_text_size_unit
 import org.churchpresenter.strings.generated.resources.bilingual_grid_1x3
 import org.churchpresenter.strings.generated.resources.bilingual_grid_1x4
 import org.churchpresenter.strings.generated.resources.bilingual_grid_2x2
@@ -26,6 +30,7 @@ import org.churchpresenter.strings.generated.resources.bilingual_grid_3x1
 import org.churchpresenter.strings.generated.resources.bilingual_grid_4x1
 import org.churchpresenter.strings.generated.resources.bottom
 import org.churchpresenter.strings.generated.resources.center
+import org.churchpresenter.strings.generated.resources.customize_theme_reset
 import org.churchpresenter.strings.generated.resources.left
 import org.churchpresenter.strings.generated.resources.middle
 import org.churchpresenter.strings.generated.resources.percent_suffix
@@ -52,20 +57,15 @@ import org.churchpresenter.strings.generated.resources.profile_place_freely
 import org.churchpresenter.strings.generated.resources.profile_place_freely_sub
 import org.churchpresenter.strings.generated.resources.profile_region_moves_background
 import org.churchpresenter.strings.generated.resources.profile_region_moves_background_sub
-import org.churchpresenter.strings.generated.resources.customize_theme_reset
+import org.churchpresenter.strings.generated.resources.profile_summary_margins
+import org.churchpresenter.strings.generated.resources.profile_text_size_unit
 import org.churchpresenter.strings.generated.resources.profile_vertical_alignment
 import org.churchpresenter.strings.generated.resources.profile_x_offset
 import org.churchpresenter.strings.generated.resources.profile_y_offset
 import org.churchpresenter.strings.generated.resources.right
 import org.churchpresenter.strings.generated.resources.top
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.settings.BackgroundConfig
-import org.churchpresenter.settings.ContentRegion
-import org.churchpresenter.settings.ElementOffset
-import org.churchpresenter.settings.OutputProfile
-import org.churchpresenter.settings.utils.Constants
-import org.jetbrains.compose.resources.stringResource
 import org.churchpresenter.theme.AppTheme
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * "Reset to defaults" at the end of a group's caption, drawn only while the group differs from them.

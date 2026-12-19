@@ -2,37 +2,37 @@
 
 package org.churchpresenter.app.churchpresenter.screenshot
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runSkikoComposeUiTest
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.Density
 import org.churchpresenter.app.churchpresenter.TestSingletons
-import org.churchpresenter.sharedui.composables.SCANNING_ROW_TAG
+import org.churchpresenter.app.churchpresenter.dialogs.OptionsDialogContent
+import org.churchpresenter.appsettings.LocalDefaultCalendarFolder
+import org.churchpresenter.server.CompanionServer
 import org.churchpresenter.serverui.RemoteClientManager
 import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.settings.OutputProfile
 import org.churchpresenter.settings.SettingsManager
 import org.churchpresenter.settings.TabLabelMargin
 import org.churchpresenter.settings.TabLabelStyle
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.text.font.FontFamily
 import org.churchpresenter.sharedui.composables.LocalFontPreviewFace
-import org.churchpresenter.appsettings.LocalDefaultCalendarFolder
-import org.churchpresenter.app.churchpresenter.dialogs.OptionsDialogContent
-import org.churchpresenter.server.CompanionServer
-import java.io.File
-import kotlin.test.AfterTest
-import kotlin.test.BeforeTest
-import kotlin.test.Test
-import org.churchpresenter.settings.OutputProfile
-import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.performClick
+import org.churchpresenter.sharedui.composables.SCANNING_ROW_TAG
+import org.churchpresenter.sharedui.screenshot.PinnedFonts
 import org.churchpresenter.sharedui.screenshot.PinnedRecentColors
 import org.churchpresenter.sharedui.screenshot.RENDER_TIMEOUT_MS
 import org.churchpresenter.sharedui.screenshot.SCREENSHOT_ROOT
 import org.churchpresenter.sharedui.screenshot.THEMES
 import org.churchpresenter.sharedui.screenshot.captureTo
-import org.churchpresenter.sharedui.screenshot.PinnedFonts
+import java.io.File
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
+import kotlin.test.Test
 
 class AppPreviewSettingsScreenshotTest {
 

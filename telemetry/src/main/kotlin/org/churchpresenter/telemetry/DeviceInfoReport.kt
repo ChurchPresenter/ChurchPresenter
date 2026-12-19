@@ -2,17 +2,17 @@ package org.churchpresenter.telemetry
 
 import org.churchpresenter.canvas.CameraDeviceCatalog
 import org.churchpresenter.canvas.DeckLinkManager
-import org.churchpresenter.media.composables.isVlcAvailable
-import org.churchpresenter.media.composables.vlcUnavailableReason
-import org.churchpresenter.settings.AppSettings
-import org.churchpresenter.web.presenter.CefManager
-import org.churchpresenter.profiles.FileManager
-import java.awt.GraphicsEnvironment
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
 import org.churchpresenter.diagnostics.CrashReporter
 import org.churchpresenter.liveoutput.NdiManager
 import org.churchpresenter.liveoutput.OmtManager
+import org.churchpresenter.media.composables.isVlcAvailable
+import org.churchpresenter.media.composables.vlcUnavailableReason
+import org.churchpresenter.profiles.FileManager
+import org.churchpresenter.settings.AppSettings
+import org.churchpresenter.web.presenter.CefManager
+import java.awt.GraphicsEnvironment
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 /**
  * Builds a plain-text snapshot of the machine/app configuration for bug reports — OS, display
  * layout, VLC/DeckLink/JCEF availability, and a redacted summary of output/integration settings

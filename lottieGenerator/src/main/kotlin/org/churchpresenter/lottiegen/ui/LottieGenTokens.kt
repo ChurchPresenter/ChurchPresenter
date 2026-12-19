@@ -1,6 +1,5 @@
 package org.churchpresenter.lottiegen.ui
 
-import org.churchpresenter.theme.DefaultAppShapes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
@@ -8,6 +7,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.churchpresenter.theme.DefaultAppShapes
 
 /**
  * One value for every colour the LottieGen control surface draws, in one of two palettes.

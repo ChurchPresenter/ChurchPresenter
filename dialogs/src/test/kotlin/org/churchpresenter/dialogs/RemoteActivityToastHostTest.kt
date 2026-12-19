@@ -1,9 +1,7 @@
 package org.churchpresenter.dialogs
 
-import androidx.compose.runtime.Composable
-import org.churchpresenter.server.RemoteActivityNotification
-import org.churchpresenter.server.RemoteEventType
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -12,6 +10,8 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
+import org.churchpresenter.server.RemoteActivityNotification
+import org.churchpresenter.server.RemoteEventType
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

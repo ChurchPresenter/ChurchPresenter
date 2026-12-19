@@ -1,5 +1,6 @@
 package org.churchpresenter.app.churchpresenter
 
+import org.junit.Assume.assumeTrue
 import java.io.File
 import java.util.concurrent.TimeUnit
 import kotlin.io.path.createTempDirectory
@@ -10,7 +11,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.junit.Assume.assumeTrue
 
 /**
  * Who the startup archive's folder may be trusted to. The rule itself ([accessProblem]) runs anywhere; the

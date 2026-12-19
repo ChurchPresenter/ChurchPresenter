@@ -3,8 +3,8 @@ package org.churchpresenter.helper
 import org.churchpresenter.helper.action.ActionOutcome
 import org.churchpresenter.helper.action.HelperAction
 import org.churchpresenter.helper.action.describe
-import org.churchpresenter.helper.intent.ResolveContext
 import org.churchpresenter.helper.intent.Resolution
+import org.churchpresenter.helper.intent.ResolveContext
 import org.churchpresenter.helper.intent.RuleIntentResolver
 import java.io.File
 import kotlin.test.Test

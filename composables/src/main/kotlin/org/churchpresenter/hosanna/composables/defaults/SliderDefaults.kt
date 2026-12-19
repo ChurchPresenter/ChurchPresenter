@@ -2,8 +2,8 @@ package org.churchpresenter.hosanna.composables.defaults
 
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import org.churchpresenter.theme.AppRadius
 import org.churchpresenter.hosanna.composables.model.NumberRange
+import org.churchpresenter.theme.AppRadius
 
 internal object SliderDefaults {
     val Percent = NumberRange(0.0, 100.0)

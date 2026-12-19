@@ -1,6 +1,5 @@
 package org.churchpresenter.songs
 
-import org.churchpresenter.theme.AppTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,8 +13,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FormatClear
 import androidx.compose.material.icons.filled.TextDecrease
 import androidx.compose.material.icons.filled.TextIncrease
-import org.churchpresenter.hosanna.composables.text.Text
-import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,6 +26,8 @@ import org.churchpresenter.hosanna.composables.button.TextStyleToggles
 import org.churchpresenter.hosanna.composables.model.TextAlignment
 import org.churchpresenter.hosanna.composables.model.TextStyleToggle
 import org.churchpresenter.hosanna.composables.selection.Checkbox
+import org.churchpresenter.hosanna.composables.surface.VerticalDivider
+import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.SongSettings
 import org.churchpresenter.sharedui.composables.FontSettingsDropdown
 import org.churchpresenter.sharedui.composables.TooltipIconButton
@@ -46,6 +45,7 @@ import org.churchpresenter.strings.generated.resources.tooltip_bold
 import org.churchpresenter.strings.generated.resources.tooltip_italic
 import org.churchpresenter.strings.generated.resources.tooltip_shadow
 import org.churchpresenter.strings.generated.resources.tooltip_underline
+import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 /** Test handles for the formatting bar. */
