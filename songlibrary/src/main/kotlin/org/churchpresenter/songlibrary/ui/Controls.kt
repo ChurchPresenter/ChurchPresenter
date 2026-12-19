@@ -123,19 +123,25 @@ internal const val SKELETON_HIGHLIGHT_ALPHA = 0.20f
 /** The type scale of the design: small, tight, and even down the table. */
 object LibraryType {
     val title: TextStyle
-        @Composable @ReadOnlyComposable get() = style(
+        @Composable @ReadOnlyComposable
+        get() = style(
             AppTheme.typography.reading.fontSize, FontWeight.ExtraBold, tracking = (-0.3).sp,
         )
     val body: TextStyle
-        @Composable @ReadOnlyComposable get() = style(AppTheme.typography.caption.fontSize)
+        @Composable @ReadOnlyComposable
+        get() = style(AppTheme.typography.caption.fontSize)
     val bodyStrong: TextStyle
-        @Composable @ReadOnlyComposable get() = style(AppTheme.typography.caption.fontSize, FontWeight.SemiBold)
+        @Composable @ReadOnlyComposable
+        get() = style(AppTheme.typography.caption.fontSize, FontWeight.SemiBold)
     val small: TextStyle
-        @Composable @ReadOnlyComposable get() = style(AppTheme.typography.captionSmall.fontSize)
+        @Composable @ReadOnlyComposable
+        get() = style(AppTheme.typography.captionSmall.fontSize)
     val button: TextStyle
-        @Composable @ReadOnlyComposable get() = style(AppTheme.typography.caption.fontSize, FontWeight.SemiBold)
+        @Composable @ReadOnlyComposable
+        get() = style(AppTheme.typography.caption.fontSize, FontWeight.SemiBold)
     val columnHead: TextStyle
-        @Composable @ReadOnlyComposable get() = style(
+        @Composable @ReadOnlyComposable
+        get() = style(
             AppTheme.typography.micro.fontSize, FontWeight.ExtraBold, tracking = 0.9.sp,
         )
 

@@ -164,7 +164,8 @@ class DbReplayTest {
     // Three nested `use` blocks: a connection, its statement, and the result set, each of which has
     // to close in order.
     @Suppress("NestedBlockDepth")
-    @Test fun `translation_ts_ms column is honored when present`() {
+    @Test
+    fun `translation_ts_ms column is honored when present`() {
         DriverManager.getConnection("jdbc:sqlite::memory:").use { conn ->
             conn.createStatement().use { st ->
                 st.executeUpdate(
