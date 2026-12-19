@@ -247,6 +247,20 @@ class CanvasTabScreenshotTest {
         ),
     )
 
+    /** A Wi-Fi code swaps the content field for the network's name, password and security. */
+    @Test
+    fun `a wifi qr source`() = selected(
+        "source_qr_wifi",
+        SceneSource.QRCodeSource(
+            id = "qr-2",
+            name = "QR Code",
+            contentType = "wifi",
+            wifiSsid = "Church Guest",
+            wifiPassword = "welcome",
+            transform = SourceTransform(x = 0.35f, y = 0.3f, width = 0.3f, height = 0.4f),
+        ),
+    )
+
     @Test
     fun `a shape source`() = selected(
         "source_shape",
