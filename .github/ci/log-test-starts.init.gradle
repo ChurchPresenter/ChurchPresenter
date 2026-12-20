@@ -1,0 +1,9 @@
+// :presenter's tests can die in native code (a segfault in Skia's font lookup), which leaves no failed
+// test to read. Printing each test as it starts makes the last line before the crash name it.
+allprojects {
+    if (path == ':presenter') {
+        tasks.withType(Test).configureEach {
+            testLogging { events 'started' }
+        }
+    }
+}
