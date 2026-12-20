@@ -107,7 +107,7 @@ internal fun ScheduleZoomPill(
             listOf(compactName, normalName, detailedName).forEach { name ->
                 Text(
                     text = name,
-                    style = AppTheme.typography.captionSmall,
+                    style = AppTheme.typography.captionSmallBold,
                     maxLines = 1,
                     softWrap = false,
                     modifier = Modifier.alpha(0f).clearAndSetSemantics {},
@@ -115,7 +115,7 @@ internal fun ScheduleZoomPill(
             }
             Text(
                 text = densityName,
-                style = AppTheme.typography.captionSmall,
+                style = AppTheme.typography.captionSmallBold,
                 color = AppTheme.colors.onSurface,
                 maxLines = 1,
                 softWrap = false,

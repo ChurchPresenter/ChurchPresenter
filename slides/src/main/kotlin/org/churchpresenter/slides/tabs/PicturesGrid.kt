@@ -45,7 +45,6 @@ import androidx.compose.ui.input.pointer.isSecondary
 import androidx.compose.ui.input.pointer.isShiftPressed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -408,13 +407,7 @@ private fun PicturesTabScope.PictureNameplate(
         Text(
             modifier = Modifier.weight(1f),
             text = imageFile.nameWithoutExtension,
-            style = AppTheme.typography.captionSmall.copy(
-                fontWeight = if (isSelected) {
-                    FontWeight.SemiBold
-                } else {
-                    FontWeight.Medium
-                },
-            ),
+            style = with(AppTheme.typography) { if (isSelected) captionSmallBold else captionSmall },
             color = if (isSelected) {
                 AppTheme.colors.onSurface
             } else {

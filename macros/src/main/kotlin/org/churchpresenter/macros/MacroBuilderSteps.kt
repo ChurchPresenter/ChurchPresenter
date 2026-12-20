@@ -164,7 +164,7 @@ private fun StepRow(
             ) {
                 Text(
                     (index + 1).toString(),
-                    style = AppTheme.typography.captionSmall,
+                    style = AppTheme.typography.captionSmallBold,
                 )
             }
             GroupBadge(group)
@@ -204,7 +204,7 @@ private fun StepRow(
 internal fun GroupBadge(group: MacroActionGroup) {
     Text(
         stringResource(group.title),
-        style = AppTheme.typography.captionSmall,
+        style = AppTheme.typography.captionSmallBold,
         maxLines = 1,
         color = group.color,
         textAlign = TextAlign.Center,

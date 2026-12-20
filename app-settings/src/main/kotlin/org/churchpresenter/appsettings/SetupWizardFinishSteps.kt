@@ -298,7 +298,7 @@ internal fun InstructionStep(number: Int, text: String, content: (@Composable ()
         ) {
             Text(
                 text = "$number",
-                style = AppTheme.typography.captionSmall,
+                style = AppTheme.typography.captionSmallBold,
                 color = AppTheme.colors.primary,
             )
         }
@@ -355,7 +355,7 @@ internal fun SettingsTabHint(highlightedTab: String) {
             ) {
                 Text(
                     text = tab,
-                    style = AppTheme.typography.captionSmall,
+                    style = if (active) AppTheme.typography.captionSmallBold else AppTheme.typography.captionSmall,
                     // A tab name is a label, not prose: wrapping "Projection" onto two lines makes
                     // the strip read as two tabs.
                     maxLines = 1,

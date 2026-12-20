@@ -224,7 +224,7 @@ private fun BackdropModeRow(backdrop: TextBackdrop, onModeChange: (TextBackdropM
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = stringResource(mode.label),
-                    style = AppTheme.typography.captionSmall,
+                    style = if (selected) AppTheme.typography.captionSmallBold else AppTheme.typography.captionSmall,
                     color = ink,
                     maxLines = 1,
                 )
@@ -443,7 +443,7 @@ private fun FieldGroup(title: String, fields: @Composable () -> Unit) {
 private fun SectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        style = AppTheme.typography.overline,
+        style = AppTheme.typography.overlineBold,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = modifier,
     )

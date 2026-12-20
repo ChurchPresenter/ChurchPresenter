@@ -196,7 +196,7 @@ internal fun BibleVerseHeader(
 internal fun BibleListHeaderLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        style = AppTheme.typography.overline,
+        style = AppTheme.typography.overlineBold,
         color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,

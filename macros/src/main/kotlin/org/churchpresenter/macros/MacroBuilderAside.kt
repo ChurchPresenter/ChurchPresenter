@@ -238,13 +238,13 @@ private fun FoldHeader(
         )
         Text(
             title,
-            style = AppTheme.typography.overline,
+            style = AppTheme.typography.overlineBold,
             color = ink,
             modifier = Modifier.weight(1f),
         )
         Text(
             count,
-            style = AppTheme.typography.captionSmall,
+            style = AppTheme.typography.captionSmallBold,
             color = AppTheme.colors.outline,
         )
     }

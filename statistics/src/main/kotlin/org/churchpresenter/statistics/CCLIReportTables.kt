@@ -321,7 +321,7 @@ private fun RowScope.TableHeader(
     val mod = if (fixedWidth != null) Modifier.width(fixedWidth.dp) else Modifier.weight(weight)
     Text(
         text.uppercase(),
-        style = AppTheme.typography.overline,
+        style = AppTheme.typography.overlineBold,
         color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
         modifier = mod,
         maxLines = 1,
@@ -353,7 +353,7 @@ private fun RowScope.UsageBadgeCell(
         ) {
             Text(
                 "$count",
-                style = AppTheme.typography.captionSmall,
+                style = AppTheme.typography.captionSmallBold,
                 color = fg,
             )
         }

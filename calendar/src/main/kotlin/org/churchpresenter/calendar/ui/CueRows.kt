@@ -75,7 +75,7 @@ internal fun CueStatusChip(status: CueStatus, cue: ScheduleItem.CueItem, startTi
     }
     Text(
         text = text,
-        style = AppTheme.typography.micro,
+        style = AppTheme.typography.microBold,
         color = color,
         maxLines = 1,
         softWrap = false,
@@ -122,7 +122,7 @@ private fun CueBadge(action: String, ink: Float) {
     val scheme = AppTheme.colors
     Text(
         text = badge.uppercase(),
-        style = AppTheme.typography.overline,
+        style = AppTheme.typography.overlineBold,
         color = scheme.tertiary.copy(alpha = ink),
         modifier = Modifier
             .clip(AppTheme.shapes.tag)
@@ -180,7 +180,7 @@ internal fun CueRow(
         )
         Text(
             text = cueTimeText(cue, startTime),
-            style = AppTheme.typography.captionSmall,
+            style = AppTheme.typography.captionSmallBold,
             color = if (on) scheme.primary else scheme.onSurfaceVariant.copy(alpha = DIM_ALPHA),
             maxLines = 1,
             modifier = Modifier.width(rowTimeColumnWidth()),

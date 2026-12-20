@@ -365,7 +365,7 @@ private fun SelectedZoneField(label: String, value: String, modifier: Modifier =
     ) {
         Text(
             text = label.uppercase(),
-            style = AppTheme.typography.overline,
+            style = AppTheme.typography.overlineBold,
             color = AppTheme.colors.onSurfaceVariant.copy(alpha = FIELD_LABEL_ALPHA),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

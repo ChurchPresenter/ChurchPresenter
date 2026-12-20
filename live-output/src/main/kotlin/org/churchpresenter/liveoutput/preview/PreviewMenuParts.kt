@@ -53,7 +53,7 @@ private val PICTURE_OUTPUTS = List(8) { "area$it" }
 internal fun SectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text.uppercase(),
-        style = AppTheme.typography.overline,
+        style = AppTheme.typography.overlineBold,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
         modifier = modifier.padding(start = 8.dp, end = 8.dp, top = 6.dp, bottom = 4.dp),

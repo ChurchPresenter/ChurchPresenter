@@ -102,7 +102,7 @@ internal fun CountedHeading(text: String, count: Int?, modifier: Modifier = Modi
         if (count != null) {
             Text(
                 count.toString(),
-                style = AppTheme.typography.captionSmall,
+                style = AppTheme.typography.captionSmallBold,
                 color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier
                     .background(AppTheme.colors.onSurface.copy(alpha = TAG_ALPHA), CircleShape)
@@ -124,7 +124,7 @@ internal fun StatusPill(text: String, color: Color) {
         Spacer(Modifier.size(5.dp))
         Text(
             text,
-            style = AppTheme.typography.captionSmall,
+            style = AppTheme.typography.captionSmallBold,
             color = color,
             maxLines = 1,
         )
@@ -148,7 +148,7 @@ internal fun HealthChip(name: String, value: String, warn: Color?) {
         Spacer(Modifier.size(5.dp))
         Text(
             value,
-            style = AppTheme.typography.captionSmall,
+            style = AppTheme.typography.captionSmallBold,
             color = warn ?: scheme.onSurface,
         )
     }

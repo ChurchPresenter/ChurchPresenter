@@ -75,9 +75,9 @@ object SheetMetrics {
  */
 @Composable
 @ReadOnlyComposable
-fun overlineStyle(): TextStyle = AppTheme.typography.overline
+fun overlineStyle(): TextStyle = AppTheme.typography.overlineBold
 
 /** The weekday headings over the month grid — smaller again than [overlineStyle]. */
 @Composable
 @ReadOnlyComposable
-fun weekdayStyle(): TextStyle = AppTheme.typography.micro
+fun weekdayStyle(): TextStyle = AppTheme.typography.microBold

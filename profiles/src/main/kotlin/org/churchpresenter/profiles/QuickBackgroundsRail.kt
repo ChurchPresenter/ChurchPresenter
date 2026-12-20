@@ -99,7 +99,7 @@ internal fun QuickBackgroundsRail(
             PanelCaption(stringResource(Res.string.quick_backgrounds))
             Text(
                 text = "${entries.size} / $QUICK_BACKGROUND_SLOTS",
-                style = AppTheme.typography.captionSmall,
+                style = AppTheme.typography.captionSmallBold,
                 color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier
                     .clip(AppTheme.shapes.swatch)
@@ -387,7 +387,7 @@ private fun SlotChip(slot: Int, modifier: Modifier = Modifier) {
     ) {
         Text(
             text = slot.toString(),
-            style = AppTheme.typography.micro,
+            style = AppTheme.typography.microBold,
             color = AppTheme.colors.shine,
         )
     }

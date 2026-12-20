@@ -270,7 +270,7 @@ private fun ScopeRow(scopes: List<String>, scopeIndex: Int, onScopeChange: (Int)
     ) {
         Text(
             text = stringResource(Res.string.song_background_applies_to).uppercase(),
-            style = AppTheme.typography.overline,
+            style = AppTheme.typography.overlineBold,
             maxLines = 1,
             color = AppTheme.colors.onSurfaceVariant,
         )
@@ -303,7 +303,7 @@ private fun PanelHeader(
     ) {
         Text(
             text = stringResource(Res.string.background).uppercase(),
-            style = AppTheme.typography.overline,
+            style = AppTheme.typography.overlineBold,
             maxLines = 1,
             color = AppTheme.colors.onSurfaceVariant,
         )

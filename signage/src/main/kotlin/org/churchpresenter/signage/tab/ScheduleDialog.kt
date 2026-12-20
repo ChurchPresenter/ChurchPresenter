@@ -236,7 +236,7 @@ private fun TimeBlock(
             if (draft.block()?.crossesMidnight == true) {
                 Text(
                     stringResource(Res.string.signage_schedule_next_day),
-                    style = AppTheme.typography.captionSmall,
+                    style = AppTheme.typography.captionSmallBold,
                     color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     modifier = Modifier.padding(bottom = 10.dp)
@@ -337,7 +337,7 @@ private fun WeekOverview(blocks: List<ScheduleBlock>, colours: ScheduleColours) 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     day.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()),
-                    style = AppTheme.typography.captionSmall,
+                    style = AppTheme.typography.captionSmallBold,
                     color = scheme.onSurfaceVariant,
                     modifier = Modifier.width(DAY_LABEL_WIDTH),
                 )

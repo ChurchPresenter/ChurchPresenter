@@ -134,7 +134,7 @@ private fun CountBadge(count: Int) {
         Text(
             count.toString(),
             color = colors.shell,
-            style = AppTheme.typography.captionSmall,
+            style = AppTheme.typography.captionSmallBold,
         )
     }
 }

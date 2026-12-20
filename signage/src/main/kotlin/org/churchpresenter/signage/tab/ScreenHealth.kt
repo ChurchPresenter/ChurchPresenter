@@ -88,7 +88,7 @@ internal fun HealthGrid(status: PlayerMessage.Status?) {
             ) {
                 Text(
                     stringResource(name),
-                    style = AppTheme.typography.captionSmall,
+                    style = AppTheme.typography.captionSmallBold,
                     color = if (strained) warn else AppTheme.colors.outline,
                 )
                 Text(

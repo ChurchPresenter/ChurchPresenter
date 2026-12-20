@@ -54,6 +54,29 @@ class CellsTest {
     }
 
     @Test
+    fun `the number pad's Enter keeps what was typed, and another key leaves the field open`() = runComposeUiTest {
+        var committed: String? = null
+        setContent { Themed { EditableCell(value = "Watts", onCommit = { committed = it }) } }
+
+        onNodeWithText("Watts").performClick()
+        onNode(hasSetTextAction()).performTextReplacement("Wesley")
+        onNode(hasSetTextAction()).performKeyInput { pressKey(Key.DirectionLeft) }
+        assertNull(committed, "an arrow key only moves the cursor")
+        onNode(hasSetTextAction()).performKeyInput { pressKey(Key.NumPadEnter) }
+
+        assertEquals("Wesley", committed)
+    }
+
+    @Test
+    fun `an empty strong cell is still one to click into`() = runComposeUiTest {
+        setContent { Themed { Column(Modifier.width(300.dp)) { EditableCell("", onCommit = {}, strong = true) } } }
+
+        onNodeWithText("").performClick()
+
+        assertEquals(1, onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size)
+    }
+
+    @Test
     fun `Escape throws it away`() = runComposeUiTest {
         var committed: String? = null
         setContent { Themed { EditableCell(value = "Watts", onCommit = { committed = it }) } }

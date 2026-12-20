@@ -238,7 +238,7 @@ private fun MediaTabScope.MediaSourceActions(viewModel: MediaViewModel) {
         if (viewModel.isLoaded) {
             Text(
                 text = stringResource(Res.string.media_now_playing),
-                style = AppTheme.typography.captionSmall,
+                style = AppTheme.typography.captionSmallBold,
                 color = AppTheme.colors.primary,
             )
         }

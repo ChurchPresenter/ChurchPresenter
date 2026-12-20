@@ -102,7 +102,7 @@ fun ContextMenuHeader(badge: String, title: String, subtitle: String, accent: Co
             ) {
                 Text(
                     badge,
-                    style = AppTheme.typography.captionSmall,
+                    style = AppTheme.typography.captionSmallBold,
                     color = accent,
                     maxLines = 1,
                     overflow = TextOverflow.Clip,

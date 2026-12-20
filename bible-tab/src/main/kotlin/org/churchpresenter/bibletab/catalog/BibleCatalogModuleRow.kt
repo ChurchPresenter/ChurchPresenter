@@ -143,7 +143,7 @@ private fun InstalledBadge() {
             Spacer(Modifier.width(3.dp))
             Text(
                 text = stringResource(Res.string.bible_catalog_installed),
-                style = AppTheme.typography.micro,
+                style = AppTheme.typography.microBold,
             )
         }
     }
@@ -214,13 +214,13 @@ internal fun ModuleAvatar(module: BibleModule) {
         ) {
             Text(
                 text = module.identifier.take(BADGE_CHARS).uppercase(),
-                style = AppTheme.typography.overline,
+                style = AppTheme.typography.overlineBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = testamentLabel,
-                style = AppTheme.typography.micro,
+                style = AppTheme.typography.microBold,
                 maxLines = 1,
             )
         }

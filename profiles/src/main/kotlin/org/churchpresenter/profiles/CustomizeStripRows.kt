@@ -88,7 +88,7 @@ internal fun StripRow(label: String, content: @Composable () -> Unit) {
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(
             text = label.uppercase(),
-            style = AppTheme.typography.overline,
+            style = AppTheme.typography.overlineBold,
             color = AppTheme.colors.tertiary,
             modifier = Modifier.width(STRIP_CAPTION_WIDTH),
         )

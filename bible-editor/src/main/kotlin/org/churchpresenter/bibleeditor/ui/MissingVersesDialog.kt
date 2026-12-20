@@ -234,7 +234,7 @@ private fun MissingList(state: BibleEditorState, shown: List<MissingVerse>) {
                                 Res.string.bible_editor_state_missing
                             },
                         ),
-                        style = AppTheme.typography.captionSmall,
+                        style = AppTheme.typography.captionSmallBold,
                         color = if (fixed) colors.good else colors.warn,
                     )
                     val typeIt = !fixed

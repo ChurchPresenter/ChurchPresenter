@@ -474,7 +474,7 @@ private fun RemoteEventHeader(
             ) {
                 Text(
                     text = "+$remaining",
-                    style = AppTheme.typography.captionSmall,
+                    style = AppTheme.typography.captionSmallBold,
                     color = AppTheme.colors.onError,
                 )
             }
@@ -552,7 +552,7 @@ private fun RemoteClientIdentity(
             Spacer(Modifier.width(4.dp))
             Text(
                 stringResource(Res.string.instance_link_follower_badge),
-                style = AppTheme.typography.captionSmall,
+                style = AppTheme.typography.captionSmallBold,
                 color = AppTheme.colors.primary,
             )
         }

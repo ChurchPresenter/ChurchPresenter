@@ -242,7 +242,7 @@ private fun WizardStepMarker(index: Int, selected: Boolean, complete: Boolean) {
         } else {
             Text(
                 text = "${index + 1}",
-                style = AppTheme.typography.captionSmall,
+                style = AppTheme.typography.captionSmallBold,
                 color = if (filled) {
                     AppTheme.colors.onPrimary
                 } else {
@@ -307,7 +307,7 @@ internal fun WizardPanelHeader(
             ) {
                 Text(
                     text = stringResource(Res.string.setup_step_count, instructionCount),
-                    style = AppTheme.typography.captionSmall,
+                    style = AppTheme.typography.captionSmallBold,
                     color = AppTheme.colors.primary,
                 )
             }

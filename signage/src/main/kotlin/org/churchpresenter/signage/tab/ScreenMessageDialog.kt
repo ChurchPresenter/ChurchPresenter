@@ -260,7 +260,7 @@ private fun MessagePreview(text: String, fullScreen: Boolean) {
                 Text(
                     text,
                     color = AppTheme.colors.shine,
-                    style = AppTheme.typography.micro,
+                    style = AppTheme.typography.microBold,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

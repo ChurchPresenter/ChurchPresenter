@@ -229,7 +229,7 @@ private fun PlaceBadge(place: Int) {
     ) {
         Text(
             text = (place + 1).toString(),
-            style = AppTheme.typography.captionSmall,
+            style = AppTheme.typography.captionSmallBold,
             modifier = Modifier.padding(horizontal = 7.dp, vertical = 1.dp),
         )
     }

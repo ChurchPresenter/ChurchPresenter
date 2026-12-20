@@ -73,7 +73,7 @@ internal fun CommandsTable(ask: Ask) {
 private fun HeaderCell(text: String, modifier: Modifier) {
     Text(
         text,
-        style = AppTheme.typography.captionSmall,
+        style = AppTheme.typography.captionSmallBold,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = modifier,
     )

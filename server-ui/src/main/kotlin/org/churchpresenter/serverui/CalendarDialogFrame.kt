@@ -186,7 +186,7 @@ internal fun ExpiryChip() {
         Icon(Icons.Outlined.Schedule, contentDescription = null, tint = warning, modifier = Modifier.size(11.dp))
         Text(
             stringResource(Res.string.calendar_computer_code_expiry),
-            style = AppTheme.typography.captionSmall,
+            style = AppTheme.typography.captionSmallBold,
             color = warning,
         )
     }

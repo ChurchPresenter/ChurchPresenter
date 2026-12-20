@@ -117,7 +117,7 @@ private fun TemplateRow(
         )
         Text(
             Strings.bandTemplateColors(count),
-            style = AppTheme.typography.micro,
+            style = AppTheme.typography.microBold,
             color = Tokens.LabelText,
         )
         SelectedMark(selected)
@@ -128,7 +128,7 @@ private fun TemplateRow(
 private fun CountBadge(text: String) {
     Text(
         text,
-        style = AppTheme.typography.micro,
+        style = AppTheme.typography.microBold,
         color = Tokens.Accent,
         maxLines = 1,
         modifier = Modifier

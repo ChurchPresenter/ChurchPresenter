@@ -120,7 +120,7 @@ internal fun MotionSection(viewModel: BibleLottieGenViewModel) {
         Caption(Strings.bandTiming, Modifier.weight(1f))
         Text(
             "%.1f".format(viewModel.timeline.totalSeconds) + Strings.bandUnitSeconds,
-            style = AppTheme.typography.captionSmall,
+            style = AppTheme.typography.captionSmallBold,
             color = Tokens.Accent,
         )
     }
@@ -172,7 +172,7 @@ internal fun PhaseBar(cfg: BibleLottieGenConfig, modifier: Modifier = Modifier) 
             ) {
                 Text(
                     "%.1f".format(seconds),
-                    style = AppTheme.typography.micro,
+                    style = AppTheme.typography.microBold,
                     maxLines = 1,
                     overflow = TextOverflow.Clip,
                     color = if (phase == BandPhase.HOLD) Color.White else Tokens.OnAccent,

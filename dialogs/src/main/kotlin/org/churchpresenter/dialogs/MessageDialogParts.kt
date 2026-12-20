@@ -52,7 +52,7 @@ internal fun InsertBlank(onInsert: (String) -> Unit) {
         COMMON_BLANKS.forEach { blank ->
             Text(
                 blank,
-                style = AppTheme.typography.captionSmall,
+                style = AppTheme.typography.captionSmallBold,
                 fontFamily = AppTheme.typography.code.fontFamily,
                 color = AppTheme.colors.primary,
                 modifier = Modifier
@@ -127,7 +127,7 @@ internal fun MessagePreview(shown: String, seconds: Int?) {
     ) {
         Text(
             seconds?.let { "$it s" } ?: stringResource(Res.string.message_duration_hint),
-            style = AppTheme.typography.captionSmall,
+            style = AppTheme.typography.captionSmallBold,
             color = AppTheme.colors.shine.copy(alpha = PREVIEW_NOTE_ALPHA),
             modifier = Modifier.align(Alignment.TopEnd).padding(top = 8.dp, end = 10.dp),
         )

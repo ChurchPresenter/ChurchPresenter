@@ -168,7 +168,7 @@ internal fun Launcher(open: Boolean, waiting: Int, animate: Boolean, mood: LampM
             ) {
                 Text(
                     waiting.toString(),
-                    style = AppTheme.typography.captionSmall,
+                    style = AppTheme.typography.captionSmallBold,
                     color = AppTheme.colors.onError,
                 )
             }

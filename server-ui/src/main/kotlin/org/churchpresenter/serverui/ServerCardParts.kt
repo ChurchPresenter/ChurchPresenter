@@ -203,7 +203,7 @@ internal fun CardTab(
             ) {
                 Text(
                     count.toString(),
-                    style = AppTheme.typography.captionSmall,
+                    style = AppTheme.typography.captionSmallBold,
                     color = if (selected) primary else AppTheme.colors.onSurfaceVariant,
                 )
             }

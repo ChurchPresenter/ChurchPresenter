@@ -64,7 +64,7 @@ internal fun DevModeBox(content: @Composable FlowRowScope.() -> Unit) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
                 stringResource(Res.string.dev_mode_only).uppercase(),
-                style = AppTheme.typography.overline,
+                style = AppTheme.typography.overlineBold,
                 color = AppTheme.colors.onSurfaceVariant,
             )
             CompositionLocalProvider(LocalLiveToolLabels provides wide) {

@@ -182,7 +182,7 @@ private fun ToastTarget(payload: ScheduleItem, plays: Int) {
         playsLabel(plays, payload.canPlayRepeatedly())?.let { label ->
             Text(
                 text = label,
-                style = AppTheme.typography.micro,
+                style = AppTheme.typography.microBold,
                 color = scheme.tertiary,
                 maxLines = 1,
                 modifier = Modifier

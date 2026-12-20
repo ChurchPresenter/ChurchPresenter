@@ -65,7 +65,7 @@ internal fun Pill(text: String, color: Color, dot: Boolean = false, round: Boole
         Text(
             text,
             color = color,
-            style = AppTheme.typography.captionSmall,
+            style = AppTheme.typography.captionSmallBold,
             maxLines = 1,
         )
     }
@@ -103,7 +103,7 @@ internal fun SubCardHeader(
                 if (count != null) {
                     Text(
                         count.toString(),
-                        style = AppTheme.typography.captionSmall,
+                        style = AppTheme.typography.captionSmallBold,
                         color = AppTheme.colors.onSurfaceVariant,
                     )
                 }
@@ -222,7 +222,7 @@ internal fun Banner(
 internal fun FieldHeading(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        style = AppTheme.typography.overline,
+        style = AppTheme.typography.overlineBold,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = modifier,
     )

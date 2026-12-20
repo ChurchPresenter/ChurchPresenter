@@ -367,7 +367,7 @@ private fun InheritToggleButton(inheriting: Boolean, onClick: () -> Unit) {
             } else {
                 stringResource(Res.string.background_use_default)
             },
-            style = AppTheme.typography.captionSmall,
+            style = AppTheme.typography.captionSmallBold,
             maxLines = 1,
             color = if (inheriting) {
                 AppTheme.colors.primary
@@ -464,7 +464,7 @@ private fun BackgroundStagePreview(
                         Res.string.display_lower_third
                     },
                 ).uppercase(),
-                style = AppTheme.typography.overline,
+                style = AppTheme.typography.overlineBold,
                 color = AppTheme.colors.shine.copy(alpha = STAGE_BADGE_ALPHA),
                 modifier = Modifier
                     .align(Alignment.TopStart)

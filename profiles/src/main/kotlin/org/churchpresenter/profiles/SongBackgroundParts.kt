@@ -52,7 +52,7 @@ import org.jetbrains.compose.resources.painterResource
 internal fun PanelCaption(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        style = AppTheme.typography.overline,
+        style = AppTheme.typography.overlineBold,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
         modifier = modifier,
@@ -86,7 +86,7 @@ internal fun Segment(label: String, selected: Boolean, enabled: Boolean = true, 
     ) {
         Text(
             text = label,
-            style = AppTheme.typography.captionSmall,
+            style = if (selected) AppTheme.typography.captionSmallBold else AppTheme.typography.captionSmall,
             maxLines = 1,
             color = if (selected) {
                 AppTheme.colors.onPrimary
@@ -125,7 +125,7 @@ internal fun CategoryPill(label: String, selected: Boolean, onClick: () -> Unit)
     ) {
         Text(
             text = label,
-            style = AppTheme.typography.captionSmall,
+            style = if (selected) AppTheme.typography.captionSmallBold else AppTheme.typography.captionSmall,
             maxLines = 1,
             color = if (selected) {
                 AppTheme.colors.onSecondaryContainer
@@ -160,7 +160,7 @@ internal fun PresetButton(label: String, selected: Boolean, modifier: Modifier =
     ) {
         Text(
             text = label,
-            style = AppTheme.typography.captionSmall,
+            style = if (selected) AppTheme.typography.captionSmallBold else AppTheme.typography.captionSmall,
             maxLines = 1,
             color = if (selected) {
                 AppTheme.colors.onSecondaryContainer
@@ -224,7 +224,7 @@ internal fun SwatchTile(
         }
         Text(
             text = label,
-            style = AppTheme.typography.captionSmall,
+            style = if (selected) AppTheme.typography.captionSmallBold else AppTheme.typography.captionSmall,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             color = if (selected) {
@@ -276,7 +276,7 @@ internal fun PanelSlider(label: String, readout: String, value: Int, max: Int, o
             PanelCaption(label, Modifier.weight(1f))
             Text(
                 text = readout,
-                style = AppTheme.typography.captionSmall,
+                style = AppTheme.typography.captionSmallBold,
                 color = AppTheme.colors.primary,
             )
         }

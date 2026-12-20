@@ -97,7 +97,9 @@ internal fun ScheduleRowTitleLine(
         if (shown != null) {
             Text(
                 text = clockText(shown, localeUses24HourClock()),
-                style = AppTheme.typography.captionSmall,
+                style = with(AppTheme.typography) {
+                    if (timing.startsOnItsOwn()) captionSmallBold else captionSmall
+                },
                 color = when {
                     timing.startsOnItsOwn() -> AppTheme.colors.tertiary
                     clock?.exact == true -> AppTheme.colors.onSurfaceVariant
@@ -142,7 +144,7 @@ private fun PlanDriftBadge(drift: PlanDrift) {
     }
     Text(
         text = text,
-        style = AppTheme.typography.captionSmall,
+        style = AppTheme.typography.captionSmallBold,
         color = tone.copy(alpha = if (drift.exact) 1f else ESTIMATE_ALPHA),
         maxLines = 1,
         softWrap = false,
@@ -330,7 +332,7 @@ internal fun ScheduleRowKindChips(item: ScheduleItem, density: ScheduleDensity) 
             ) {
                 Text(
                     text = stringResource(scheduleItemKindLabel(item)).uppercase(),
-                    style = AppTheme.typography.overline,
+                    style = AppTheme.typography.overlineBold,
                     color = chipFg,
                 )
             }

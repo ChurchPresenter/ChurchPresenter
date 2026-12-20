@@ -212,7 +212,7 @@ fun FormatChips(formats: List<String>) {
             ) {
                 Text(
                     format,
-                    style = AppTheme.typography.captionSmall.copy(fontFamily = AppTheme.typography.code.fontFamily),
+                    style = AppTheme.typography.captionSmallBold.copy(fontFamily = AppTheme.typography.code.fontFamily),
                     color = colors.onSurfaceVariant,
                 )
             }

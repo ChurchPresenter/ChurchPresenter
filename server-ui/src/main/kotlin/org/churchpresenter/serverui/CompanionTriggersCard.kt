@@ -252,7 +252,7 @@ private fun GoLiveSplit(onLive: () -> Unit, plusKey: String, keyName: String, on
 private fun VariantTag(variant: String) {
     Text(
         variant,
-        style = AppTheme.typography.captionSmall,
+        style = AppTheme.typography.captionSmallBold,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = Modifier
             .background(AppTheme.colors.surfaceContainerHighest, AppTheme.shapes.swatch)

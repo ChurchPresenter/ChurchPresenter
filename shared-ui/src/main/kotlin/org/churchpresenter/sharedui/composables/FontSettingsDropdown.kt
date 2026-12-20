@@ -387,7 +387,7 @@ private fun FontPickerNoResults(query: String, onClearSearch: () -> Unit) {
         ) {
             Text(
                 text = stringResource(Res.string.font_picker_clear_search),
-                style = AppTheme.typography.captionSmall,
+                style = AppTheme.typography.captionSmallBold,
                 color = AppTheme.colors.onPrimaryContainer,
             )
         }

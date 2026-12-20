@@ -84,7 +84,7 @@ internal fun CompareHeader(
                     song.songbook.ifBlank { stringResource(Res.string.no_song_book) },
                     languages.size,
                 ),
-                style = LibraryType.small,
+                style = AppTheme.typography.captionSmallBold,
                 color = scheme.onSurfaceVariant,
                 maxLines = 1,
             )

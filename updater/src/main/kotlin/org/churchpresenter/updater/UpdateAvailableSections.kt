@@ -177,7 +177,7 @@ internal fun ChannelBadge(isPrerelease: Boolean) {
             .clip(PillShape)
             .background(tint.copy(alpha = BADGE_ALPHA))
             .padding(horizontal = 8.dp, vertical = 2.dp),
-        style = AppTheme.typography.captionSmall,
+        style = AppTheme.typography.captionSmallBold,
         color = tint,
     )
 }
@@ -202,7 +202,7 @@ internal fun ColumnScope.WhatsNew(info: UpdateInfo, onOpenUrl: (String) -> Unit)
             Text(
                 stringResource(Res.string.update_dialog_whats_new).uppercase(),
                 modifier = Modifier.weight(1f),
-                style = AppTheme.typography.overline,
+                style = AppTheme.typography.overlineBold,
                 color = AppTheme.colors.outline,
             )
             Row(

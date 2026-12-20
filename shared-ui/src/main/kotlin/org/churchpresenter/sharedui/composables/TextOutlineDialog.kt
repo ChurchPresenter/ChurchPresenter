@@ -69,7 +69,7 @@ fun TextOutlineDialog(
                 ) {
                     Text(
                         text = stringResource(Res.string.text_outline).uppercase(),
-                        style = AppTheme.typography.overline,
+                        style = AppTheme.typography.overlineBold,
                         color = AppTheme.colors.onSurfaceVariant,
                         modifier = Modifier.weight(1f),
                     )

@@ -319,7 +319,7 @@ private fun StoryBadge() {
         Spacer(modifier = Modifier.width(8.dp))
         Text(
             text = stringResource(Res.string.story_prompt_badge).uppercase(),
-            style = AppTheme.typography.overline,
+            style = AppTheme.typography.overlineBold,
             color = AppTheme.colors.onSuccessContainer,
         )
     }

@@ -79,7 +79,7 @@ fun SourceInitialsTile(initials: String, selected: Boolean, size: Dp) {
     ) {
         Text(
             initials,
-            style = AppTheme.typography.captionSmall,
+            style = AppTheme.typography.captionSmallBold,
             color = if (selected) AppTheme.colors.onPrimaryContainer
             else AppTheme.colors.onSurfaceVariant,
         )
@@ -267,7 +267,7 @@ fun StepHeader(index: Int, complete: Boolean, label: String, hint: String = "") 
             } else {
                 Text(
                     index.toString(),
-                    style = AppTheme.typography.captionSmall,
+                    style = AppTheme.typography.captionSmallBold,
                     color = AppTheme.colors.onSurfaceVariant,
                 )
             }

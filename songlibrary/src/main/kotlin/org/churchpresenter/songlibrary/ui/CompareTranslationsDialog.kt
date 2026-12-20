@@ -309,7 +309,7 @@ private fun SectionCard(row: CompareRow, reference: CompareLanguage, onEdit: (la
                         )
                         SectionStatus.MISMATCH -> stringResource(Res.string.compare_legend_mismatch)
                     },
-                    style = LibraryType.small,
+                    style = AppTheme.typography.captionSmallBold,
                     color = tint,
                     maxLines = 1,
                 )

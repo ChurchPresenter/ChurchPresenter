@@ -48,7 +48,7 @@ internal fun ScheduleRowLiveBadge() {
     val tone = AppTheme.colors.error
     Text(
         text = stringResource(Res.string.schedule_live_badge),
-        style = AppTheme.typography.captionSmall,
+        style = AppTheme.typography.captionSmallBold,
         color = tone,
         maxLines = 1,
         softWrap = false,
@@ -83,7 +83,7 @@ internal fun ScheduleLeftOffBar() {
     ) {
         Text(
             text = stringResource(Res.string.schedule_left_off),
-            style = AppTheme.typography.captionSmall,
+            style = AppTheme.typography.captionSmallBold,
             color = tone,
             maxLines = 1,
             softWrap = false,

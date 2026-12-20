@@ -297,7 +297,7 @@ private fun DatePreview(dates: List<LocalDate>, monthly: Boolean, hasServices: (
                 ) {
                     Text(
                         text = (index + 1).toString(),
-                        style = AppTheme.typography.micro,
+                        style = AppTheme.typography.microBold,
                         color = scheme.onSurfaceVariant.copy(alpha = CARD_BORDER),
                         modifier = Modifier.width(PREVIEW_INDEX),
                     )
@@ -312,7 +312,7 @@ private fun DatePreview(dates: List<LocalDate>, monthly: Boolean, hasServices: (
                     if (clash) {
                         Text(
                             text = stringResource(Res.string.calendar_copy_clash),
-                            style = AppTheme.typography.micro,
+                            style = AppTheme.typography.microBold,
                             color = scheme.tertiary,
                             modifier = Modifier
                                 .clip(AppTheme.shapes.tag)

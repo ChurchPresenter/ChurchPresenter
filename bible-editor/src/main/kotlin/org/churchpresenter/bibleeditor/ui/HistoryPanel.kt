@@ -234,7 +234,7 @@ private fun HistoryNote(state: BibleEditorState, entry: EditEntry, unsaved: Bool
             Dot(colors.warn)
             Text(
                 stringResource(Res.string.bible_editor_not_saved),
-                style = AppTheme.typography.captionSmall,
+                style = AppTheme.typography.captionSmallBold,
                 color = colors.warn,
             )
         }

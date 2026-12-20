@@ -124,7 +124,7 @@ internal fun ScheduleHeader(
                 // The count sits in a sunken pill: it is a readout, not something to press.
                 Text(
                     text = stringResource(Res.string.schedule_item_count, itemCount),
-                    style = AppTheme.typography.captionSmall,
+                    style = AppTheme.typography.captionSmallBold,
                     color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     modifier = Modifier

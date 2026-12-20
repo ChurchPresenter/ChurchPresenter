@@ -206,7 +206,7 @@ internal fun Pill(text: String, background: Color, ink: Color, modifier: Modifie
         Text(
             text.uppercase(),
             color = ink,
-            style = AppTheme.typography.overline,
+            style = AppTheme.typography.overlineBold,
         )
     }
 }
@@ -263,7 +263,7 @@ internal fun Caption(
         text.uppercase(),
         modifier = modifier,
         color = editorColors().faint,
-        style = AppTheme.typography.overline,
+        style = AppTheme.typography.overlineBold,
     )
 }
 

@@ -189,4 +189,33 @@ class TranslationComparisonTest {
         assertFalse(TranslationProblems(untitledLanguages = listOf(2)).isEmpty)
         assertFalse(TranslationProblems(lyriclessLanguages = listOf(2)).isEmpty)
     }
+
+    @Test
+    fun `a verse typed past the last section is written under the reference header`() {
+        val original = TranslationComparison.sectionsOf(listOf("[Verse 1]", "One"))
+
+        val rebuilt = TranslationComparison.rebuild(
+            original,
+            edited = mapOf(1 to listOf("Two"), 2 to listOf("")),
+            headers = listOf("[Verse 1]", "[Verse 2]", "[Verse 3]"),
+        )
+
+        assertEquals(listOf("[Verse 1]", "One", "", "[Verse 2]", "Two"), rebuilt)
+    }
+
+    @Test
+    fun `a section the other language lacks is a mismatch, one without lyrics at all is not`() {
+        val primary = language("Song", "[Verse 1]", "One", "[Verse 2]", "Two")
+
+        assertEquals(1, TranslationComparison.mismatchCount(song(primary, language("Canto", "[Verse 1]", "Uno"))))
+        assertEquals(0, TranslationComparison.mismatchCount(song(primary, language("Canto"))))
+    }
+
+    @Test
+    fun `a primary without words and a translation without a title are problems`() {
+        val problems = TranslationComparison.problemsOf(song(language("Song"), language("", "Uno")))
+
+        assertEquals(listOf(2), problems.untitledLanguages)
+        assertEquals(listOf(1), problems.lyriclessLanguages)
+    }
 }

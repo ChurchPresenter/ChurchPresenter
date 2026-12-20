@@ -149,7 +149,7 @@ private fun ToggleFace(text: String, expanded: Boolean, modifier: Modifier) {
     ) {
         Text(
             text = text,
-            style = AppTheme.typography.captionSmall,
+            style = AppTheme.typography.captionSmallBold,
             color = AppTheme.colors.primary,
         )
         Icon(

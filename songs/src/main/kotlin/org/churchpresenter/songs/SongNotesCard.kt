@@ -76,7 +76,7 @@ internal fun SongNotesCard(notes: String, onEdit: () -> Unit) {
     ) {
         Text(
             text = stringResource(Res.string.song_notes_tag).uppercase(),
-            style = AppTheme.typography.overline,
+            style = AppTheme.typography.overlineBold,
             color = accent,
             modifier = Modifier.padding(top = 1.dp)
                 .background(accent.copy(alpha = NOTES_TAG_ALPHA), TagShape)
@@ -128,7 +128,7 @@ internal fun SectionCueChip(key: String, cue: String, modifier: Modifier = Modif
         )
         Text(
             text = cue,
-            style = AppTheme.typography.captionSmall,
+            style = AppTheme.typography.captionSmallBold,
             color = accent,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

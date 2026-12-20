@@ -157,7 +157,7 @@ private fun HintBubble(hint: String, modifier: Modifier) {
         Text(
             stringResource(Res.string.helper_name).uppercase(),
             color = spotlightGold(),
-            style = AppTheme.typography.overline,
+            style = AppTheme.typography.overlineBold,
         )
         Text(
             hint,

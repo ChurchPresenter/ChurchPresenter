@@ -182,7 +182,7 @@ private fun SectionMarkerChips(state: EditSongState) {
     ) {
         Text(
             text = stringResource(Res.string.song_insert_section).uppercase(),
-            style = AppTheme.typography.overline,
+            style = AppTheme.typography.overlineBold,
             color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.align(Alignment.CenterVertically).padding(end = 2.dp),
         )

@@ -86,7 +86,7 @@ internal fun FontGroupHeader(header: FontRow.Header) {
     ) {
         Text(
             text = groupLabel(header.kind).uppercase(),
-            style = AppTheme.typography.overline,
+            style = AppTheme.typography.overlineBold,
             color = groupColor(header.kind),
         )
         Spacer(Modifier.width(6.dp))
@@ -206,7 +206,7 @@ internal fun FontPreviewPane(face: FontFace, measured: Boolean, lines: List<Stri
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = stringResource(Res.string.preview).uppercase(),
-                style = AppTheme.typography.overline,
+                style = AppTheme.typography.overlineBold,
                 color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
             )
             Spacer(Modifier.width(6.dp))

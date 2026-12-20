@@ -26,9 +26,15 @@ data class TypeScale(
     val captionStrong: TextStyle,
     /** The smallest running text: a badge, a count, a note under a control. */
     val captionSmall: TextStyle,
+    /** A badge or count that has to stand out. */
+    val captionSmallBold: TextStyle,
     /** Chart axes and marks inside a row, where [captionSmall] does not fit. */
     val micro: TextStyle,
+    /** A mark inside a row that has to stand out. */
+    val microBold: TextStyle,
     val overline: TextStyle,
+    /** A heading heavier than [overline], which is bold already. */
+    val overlineBold: TextStyle,
     /** The clue number in the corner of a puzzle square. */
     val gridNumber: TextStyle,
     /** Text where every letter takes the same width: a code or text editor. */
@@ -78,8 +84,11 @@ private val BaseTypography = TypeScale(
     caption = style(TypeSizes.caption, 16.sp, FontWeight.Normal),
     captionStrong = style(TypeSizes.caption, 16.sp, FontWeight.SemiBold),
     captionSmall = style(11.sp, 16.sp, FontWeight.Medium),
+    captionSmallBold = style(11.sp, 16.sp, FontWeight.Bold),
     micro = style(TypeSizes.micro, 16.sp, FontWeight.Medium),
+    microBold = style(TypeSizes.micro, 16.sp, FontWeight.Bold),
     overline = style(TypeSizes.overline, 14.sp, FontWeight.Bold, 0.06.em),
+    overlineBold = style(TypeSizes.overline, 14.sp, FontWeight.ExtraBold, 0.06.em),
     gridNumber = style(7.sp, 7.sp, FontWeight.Normal),
     code = style(13.sp, 20.sp, FontWeight.Normal).copy(fontFamily = FontFamily.Monospace),
     reading = style(17.sp, 26.sp, FontWeight.Normal),
@@ -100,8 +109,11 @@ fun typeScale(family: FontFamily): TypeScale = with(BaseTypography) {
         caption = caption.copy(fontFamily = family),
         captionStrong = captionStrong.copy(fontFamily = family),
         captionSmall = captionSmall.copy(fontFamily = family),
+        captionSmallBold = captionSmallBold.copy(fontFamily = family),
         micro = micro.copy(fontFamily = family),
+        microBold = microBold.copy(fontFamily = family),
         overline = overline.copy(fontFamily = family),
+        overlineBold = overlineBold.copy(fontFamily = family),
         gridNumber = gridNumber.copy(fontFamily = family),
         code = code,
         reading = reading.copy(fontFamily = family),

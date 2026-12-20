@@ -226,7 +226,9 @@ private fun DayCell(
         ) {
             Text(
                 text = date.dayOfMonth.toString(),
-                style = AppTheme.typography.captionSmall,
+                style = with(AppTheme.typography) {
+                    if (isSelected || isToday) captionSmallBold else captionSmall
+                },
                 color = textColor,
             )
             // A fixed-height strip whether or not there are dots, so a day gaining a service does

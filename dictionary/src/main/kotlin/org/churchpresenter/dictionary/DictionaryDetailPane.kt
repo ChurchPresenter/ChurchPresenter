@@ -290,7 +290,7 @@ private fun StrongsEntrySummary(
         ) {
             Text(
                 text = languageLabel,
-                style = AppTheme.typography.captionSmall,
+                style = AppTheme.typography.captionSmallBold,
                 color = numberColor,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
             )

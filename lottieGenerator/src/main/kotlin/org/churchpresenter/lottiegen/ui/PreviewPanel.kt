@@ -193,7 +193,7 @@ private fun PreviewHeader(canvasW: Int, canvasH: Int, durationSeconds: Float, se
     ) {
         Text(
             Strings.previewLabel,
-            style = AppTheme.typography.captionSmall,
+            style = AppTheme.typography.captionSmallBold,
             color = Tokens.HintText,
         )
         if (canvasW > 0 && canvasH > 0) {

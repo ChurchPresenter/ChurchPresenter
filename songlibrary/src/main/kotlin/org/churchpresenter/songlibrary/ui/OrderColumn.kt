@@ -85,7 +85,7 @@ private fun OrderChips(order: List<String>) {
             Text(
                 sectionOrderAbbreviation(key),
                 fontFamily = AppTheme.typography.code.fontFamily,
-                style = AppTheme.typography.captionSmall,
+                style = AppTheme.typography.captionSmallBold,
                 color = ink,
                 maxLines = 1,
                 softWrap = false,

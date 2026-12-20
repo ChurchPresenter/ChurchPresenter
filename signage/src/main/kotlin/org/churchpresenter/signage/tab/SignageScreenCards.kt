@@ -427,7 +427,7 @@ private fun PlaylistPicker(row: ScreenRowState, onPlay: (String) -> Unit) {
             ) {
                 Text(
                     plays.uppercase(),
-                    style = AppTheme.typography.overline,
+                    style = AppTheme.typography.overlineBold,
                     color = AppTheme.colors.outline,
                 )
                 current?.let { KindTile(tileKindOf(it.kind), size = 18.dp) }

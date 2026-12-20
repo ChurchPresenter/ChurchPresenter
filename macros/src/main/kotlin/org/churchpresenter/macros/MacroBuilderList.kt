@@ -91,7 +91,7 @@ internal fun MacroBuilderList(model: MacroBuilderModel, shortcuts: ShortcutMap, 
     ) {
         Text(
             stringResource(Res.string.macro_builder_list_title, model.drafts.size),
-            style = AppTheme.typography.captionSmall,
+            style = AppTheme.typography.captionSmallBold,
             color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.padding(start = 8.dp, bottom = 2.dp),
         )
@@ -276,7 +276,7 @@ private fun RowScope.MacroListRowContent(row: ListRow, vector: ImageVector?) {
     )
     Text(
         row.position.toString(),
-        style = AppTheme.typography.captionSmall,
+        style = AppTheme.typography.captionSmallBold,
         textAlign = TextAlign.End,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = Modifier.width(16.dp),

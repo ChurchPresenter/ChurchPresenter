@@ -175,7 +175,7 @@ private fun RemoteActivityToast(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = actionLabel,
-                        style = AppTheme.typography.captionSmall,
+                        style = AppTheme.typography.captionSmallBold,
                         color = AppTheme.colors.onSurface.copy(alpha = 0.65f),
                     )
                     if (clientDisplay.isNotBlank()) {
@@ -192,7 +192,7 @@ private fun RemoteActivityToast(
                         Spacer(Modifier.width(4.dp))
                         Text(
                             text = stringResource(Res.string.instance_link_follower_badge),
-                            style = AppTheme.typography.captionSmall,
+                            style = AppTheme.typography.captionSmallBold,
                             color = AppTheme.colors.primary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -202,7 +202,7 @@ private fun RemoteActivityToast(
                         Spacer(Modifier.width(6.dp))
                         Text(
                             text = "+$remaining more",
-                            style = AppTheme.typography.captionSmall,
+                            style = AppTheme.typography.captionSmallBold,
                             color = AppTheme.colors.primary,
                         )
                     }

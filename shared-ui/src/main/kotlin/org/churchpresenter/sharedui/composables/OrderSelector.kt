@@ -406,7 +406,7 @@ private fun OrderIndexBadge(index: Int, isPrimary: Boolean) {
     ) {
         Text(
             text = "${index + 1}",
-            style = AppTheme.typography.captionSmall,
+            style = AppTheme.typography.captionSmallBold,
             color = if (isPrimary) {
                 AppTheme.colors.onPrimary
             } else {

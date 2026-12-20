@@ -29,7 +29,7 @@ internal fun displayModeLabel(mode: String): String = when (shownDisplayMode(mod
 internal fun CustomizeCaption(label: String) {
     Text(
         text = label.uppercase(),
-        style = AppTheme.typography.overline,
+        style = AppTheme.typography.overlineBold,
         color = AppTheme.colors.tertiary,
     )
 }

@@ -86,7 +86,7 @@ fun SettingsCard(
 fun SettingsCardBadge(text: String, container: Color, content: Color) {
     Text(
         text = text,
-        style = AppTheme.typography.captionSmall,
+        style = AppTheme.typography.captionSmallBold,
         color = content,
         modifier = Modifier
             .clip(CircleShape)

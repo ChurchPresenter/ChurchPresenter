@@ -340,7 +340,7 @@ internal fun SlideThumbnail(
             Text(
                 modifier = Modifier.weight(1f),
                 text = stringResource(Res.string.slide_number, slideNumber),
-                style = AppTheme.typography.captionSmall,
+                style = if (isSelected) AppTheme.typography.captionSmallBold else AppTheme.typography.captionSmall,
                 color = if (isSelected) {
                     AppTheme.colors.onSurface
                 } else {

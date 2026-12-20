@@ -136,7 +136,7 @@ object LibraryType {
         get() = AppTheme.typography.captionStrong
     val columnHead: TextStyle
         @Composable @ReadOnlyComposable
-        get() = AppTheme.typography.overline
+        get() = AppTheme.typography.overlineBold
 }
 
 /** Control heights and the row height the whole table is built on. */

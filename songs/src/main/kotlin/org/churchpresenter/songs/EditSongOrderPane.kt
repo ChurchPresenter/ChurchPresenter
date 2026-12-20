@@ -334,7 +334,7 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
                         Text(
                             text = section.abbreviation.ifEmpty { "·" },
                             fontFamily = AppTheme.typography.code.fontFamily,
-                            style = AppTheme.typography.captionSmall,
+                            style = AppTheme.typography.captionSmallBold,
                             color = ink,
                             modifier = Modifier.background(ink.copy(alpha = 0.16f), AppTheme.shapes.tag)
                                 .padding(horizontal = 5.dp, vertical = 3.dp),
@@ -343,7 +343,7 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
                     trailing = {
                         Text(
                             text = if (count > 0) "×$count" else stringResource(Res.string.song_order_unused),
-                            style = AppTheme.typography.captionSmall,
+                            style = AppTheme.typography.captionSmallBold,
                             color = if (count > 0) {
                                 AppTheme.colors.onSurfaceVariant
                             } else {

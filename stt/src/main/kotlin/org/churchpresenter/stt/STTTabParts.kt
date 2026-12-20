@@ -276,7 +276,7 @@ private fun TranscriptColumn(
         Column(modifier = Modifier.fillMaxSize().verticalScroll(scrollState).padding(4.dp)) {
             Text(
                 title,
-                style = AppTheme.typography.captionSmall,
+                style = AppTheme.typography.captionSmallBold,
                 color = color,
             )
             Spacer(Modifier.height(4.dp))

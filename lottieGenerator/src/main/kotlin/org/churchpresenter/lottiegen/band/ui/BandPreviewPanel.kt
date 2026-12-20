@@ -80,7 +80,7 @@ internal fun BandPreviewPanel(viewModel: BibleLottieGenViewModel) {
             Box(Modifier.weight(1f))
             Text(
                 "%.1fs / %.1fs".format(seekValue * total, total),
-                style = AppTheme.typography.captionSmall,
+                style = AppTheme.typography.captionSmallBold,
                 color = Tokens.Accent,
                 maxLines = 1,
             )
@@ -221,7 +221,7 @@ private fun Transport(
         }
         val phase = BandPhase.at(timeline, seekValue)
         // As wide as the longest phase name, so the scrubber keeps one width as the name changes.
-        val labelStyle = AppTheme.typography.captionSmall
+        val labelStyle = AppTheme.typography.captionSmallBold
         val measurer = rememberTextMeasurer()
         val density = LocalDensity.current
         val labelWidth = remember(labelStyle, density) {

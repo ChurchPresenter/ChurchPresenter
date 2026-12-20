@@ -253,7 +253,7 @@ private fun AttentionChip(count: Int) {
                 } else {
                     stringResource(Res.string.calendar_needs_attention, count)
                 },
-                style = AppTheme.typography.micro,
+                style = AppTheme.typography.microBold,
                 color = danger.ink,
                 maxLines = 1,
                 softWrap = false,
