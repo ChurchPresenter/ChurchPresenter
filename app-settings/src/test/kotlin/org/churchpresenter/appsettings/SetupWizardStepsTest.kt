@@ -10,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.text.font.FontWeight
+import org.churchpresenter.bibleformats.catalog.BibleInstallSupport
 import org.churchpresenter.profiles.FileManager
 import org.churchpresenter.sharedui.language.Language
 import org.churchpresenter.theme.ThemeMode
@@ -67,6 +68,21 @@ class SetupWizardStepsTest {
         onNodeWithText("Open Converter").performClick()
         assertEquals(1, opened)
         onNodeWithText("Settings › System › Storage", substring = true).assertExists()
+    }
+
+    @Test
+    fun `a Bible folder that stops being writable says so when a download is asked for`() = runComposeUiTest {
+        val folder = File(temp, "locked").apply { mkdirs() }
+        setContent { MaterialTheme { bibleStep(folder.path) } }
+        waitUntil(timeoutMillis = 5_000) { onAllNodesWithText("Linked").fetchSemanticsNodes().isNotEmpty() }
+        // Skipped where the permission does not hold, as for root.
+        if (!folder.setWritable(false) || BibleInstallSupport.usableDirectory(folder)) return@runComposeUiTest
+        try {
+            onNodeWithText("Download Bibles…").performClick()
+            onNodeWithText("This folder can't be written to", substring = true).assertExists()
+        } finally {
+            folder.setWritable(true)
+        }
     }
 
     // ── Step 5: song books ──────────────────────────────────────────────────────
