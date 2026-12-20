@@ -48,7 +48,6 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
@@ -373,7 +372,6 @@ private fun BoxScope.ScheduleDeleteZone(isOverDeleteZone: Boolean) {
         Text(
             text = stringResource(Res.string.schedule_drop_to_remove),
             style = AppTheme.typography.body,
-            fontWeight = FontWeight.Medium,
             color = AppTheme.colors.onError,
         )
     }
@@ -501,7 +499,6 @@ private fun ScheduleDragGhost(item: ScheduleItem, drag: ScheduleDragState) {
         Text(
             text = item.displayText,
             style = AppTheme.typography.body,
-            fontWeight = FontWeight.Medium,
             color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
         )

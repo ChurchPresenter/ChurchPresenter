@@ -133,7 +133,7 @@ fun SavePresetDialogContent(
                 Spacer(Modifier.height(6.dp))
                 Text(
                     text = stringResource(Res.string.preset_replaces, replaces),
-                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+                    style = AppTheme.typography.captionSmall,
                     color = AppTheme.colors.tertiary,
                 )
             }

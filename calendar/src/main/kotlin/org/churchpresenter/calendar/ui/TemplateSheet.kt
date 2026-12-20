@@ -77,7 +77,7 @@ fun TemplateSheet(
             footer = {
                 Text(
                     text = stringResource(Res.string.calendar_template_footer),
-                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+                    style = AppTheme.typography.captionSmall,
                     color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -108,7 +108,7 @@ fun TemplateSheet(
                         Spacer(Modifier.height(5.dp))
                         Text(
                             text = stringResource(Res.string.calendar_template_replace_note),
-                            style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+                            style = AppTheme.typography.captionSmall,
                             color = AppTheme.colors.tertiary,
                         )
                     }

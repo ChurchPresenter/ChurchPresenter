@@ -174,7 +174,7 @@ private fun StartRows(
                 )
                 Text(
                     text = stringResource(Res.string.calendar_timing_before),
-                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+                    style = AppTheme.typography.captionSmall,
                     color = AppTheme.colors.onSurfaceVariant,
                 )
             }
@@ -324,7 +324,7 @@ private fun TimingRow(label: String, fields: Boolean = true, chips: @Composable 
         ) {
             Text(
                 text = label.uppercase(),
-                style = overlineStyle().copy(fontSize = AppTheme.typography.micro.fontSize),
+                style = overlineStyle(),
                 color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.75f),
             )
         }
@@ -346,7 +346,7 @@ private fun OrField(value: String, placeholder: String, onValueChange: (String) 
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
         Text(
             text = stringResource(Res.string.calendar_timing_or),
-            style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+            style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurfaceVariant,
         )
         TextField(

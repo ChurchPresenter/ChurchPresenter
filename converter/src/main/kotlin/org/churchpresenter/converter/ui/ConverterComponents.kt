@@ -47,7 +47,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -80,9 +79,9 @@ fun SourceInitialsTile(initials: String, selected: Boolean, size: Dp) {
     ) {
         Text(
             initials,
-            style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Bold),
+            style = AppTheme.typography.captionSmall,
             color = if (selected) AppTheme.colors.onPrimaryContainer
-            else AppTheme.colors.onSurfaceVariant
+            else AppTheme.colors.onSurfaceVariant,
         )
     }
 }
@@ -126,13 +125,11 @@ fun SourceRailRow(source: SongSource, selected: Boolean, onClick: () -> Unit) {
         SourceInitialsTile(source.initials, selected, 25.dp)
         Text(
             source.name,
-            style = AppTheme.typography.caption.copy(
-                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
-            ),
+            style = if (selected) AppTheme.typography.captionStrong else AppTheme.typography.caption,
             color = AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
         )
         Text(
             source.ext,
@@ -180,12 +177,10 @@ fun ConverterTabRow(tabs: List<String>, selectedIndex: Int, onSelect: (Int) -> U
                 ) {
                     Text(
                         title,
-                        style = AppTheme.typography.caption.copy(
-                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
-                        ),
+                        style = if (selected) AppTheme.typography.captionStrong else AppTheme.typography.caption,
                         color = if (selected) AppTheme.colors.onSurface
                         else AppTheme.colors.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = 16.dp)
+                        modifier = Modifier.padding(horizontal = 16.dp),
                     )
                 }
             }
@@ -215,7 +210,7 @@ fun RequestFormatNote() {
             )
             Text(
                 Strings.requestFormatTitle,
-                style = AppTheme.typography.caption.copy(fontWeight = FontWeight.SemiBold)
+                style = AppTheme.typography.captionStrong,
             )
         }
         Spacer(Modifier.height(5.dp))
@@ -272,14 +267,14 @@ fun StepHeader(index: Int, complete: Boolean, label: String, hint: String = "") 
             } else {
                 Text(
                     index.toString(),
-                    style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Bold),
-                    color = AppTheme.colors.onSurfaceVariant
+                    style = AppTheme.typography.captionSmall,
+                    color = AppTheme.colors.onSurfaceVariant,
                 )
             }
         }
         Text(
             label,
-            style = AppTheme.typography.body.copy(fontWeight = FontWeight.SemiBold)
+            style = AppTheme.typography.bodyStrong,
         )
         if (hint.isNotEmpty()) {
             Text(hint, style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
@@ -506,9 +501,9 @@ fun SectionCard(
             ) {
                 Text(
                     title,
-                    style = AppTheme.typography.body.copy(fontWeight = FontWeight.SemiBold),
+                    style = AppTheme.typography.bodyStrong,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
                 )
                 // Takes the slack so the title keeps its natural width instead of stretching.
                 Text(

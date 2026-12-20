@@ -23,10 +23,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.chipClick
 import org.churchpresenter.hosanna.composables.text.Text
@@ -83,8 +81,7 @@ internal fun ProfilePageHeader(
                 ) {
                     Text(
                         text = stringResource(Res.string.profile_page_title, profile.displayName(), page.label()),
-                        fontSize = AppTheme.typography.headline.fontSize,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppTheme.typography.headline,
                         color = AppTheme.colors.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -107,10 +104,10 @@ internal fun ProfilePageHeader(
                 ) {
                     linkState()
                 }
-                Text("|", fontSize = AppTheme.typography.caption.fontSize, color = palette.faintText)
+                Text("|", style = AppTheme.typography.caption, color = palette.faintText)
                 Text(
                     stringResource(Res.string.profile_shown_on),
-                    fontSize = AppTheme.typography.caption.fontSize,
+                    style = AppTheme.typography.caption,
                     color = AppTheme.colors.onSurfaceVariant,
                 )
                 usedBy.forEach { OutputChip(it) }
@@ -156,7 +153,7 @@ internal fun HeaderLinkLine(icon: ImageVector, text: String) {
         tint = AppTheme.colors.onSurfaceVariant,
         modifier = Modifier.size(15.dp),
     )
-    Text(text, fontSize = AppTheme.typography.caption.fontSize, color = AppTheme.colors.onSurfaceVariant, maxLines = 1)
+    Text(text, style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant, maxLines = 1)
 }
 
 /** One output following the profile: a pill with a green dot. */
@@ -174,8 +171,7 @@ internal fun OutputChip(label: String) {
         Box(Modifier.size(6.dp).background(AppTheme.colors.success, CircleShape))
         Text(
             label,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onPrimaryContainer,
             maxLines = 1,
         )
@@ -199,7 +195,7 @@ private fun AssignOutputChip(onClick: () -> Unit) {
         Icon(Icons.Filled.Add, contentDescription = null, tint = palette.faintText, modifier = Modifier.size(12.dp))
         Text(
             stringResource(Res.string.profile_assign_output),
-            fontSize = AppTheme.typography.captionSmall.fontSize,
+            style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurfaceVariant,
         )
     }
@@ -232,9 +228,7 @@ internal fun ProfileModeBadge(displayMode: String) {
     }
     Text(
         text = label.uppercase(),
-        fontSize = AppTheme.typography.micro.fontSize,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 0.6.sp,
+        style = AppTheme.typography.overline,
         color = color,
         maxLines = 1,
         modifier = Modifier

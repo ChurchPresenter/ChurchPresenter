@@ -23,10 +23,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.menuItemToggle
@@ -55,9 +53,7 @@ fun ToggleMenuSectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text.uppercase(),
         modifier = modifier,
-        style = AppTheme.typography.captionSmall,
-        fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 0.1.em,
+        style = AppTheme.typography.overline,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
     )
@@ -153,7 +149,6 @@ fun ToggleMenuItem(
             label,
             modifier = Modifier.weight(1f),
             style = AppTheme.typography.body,
-            fontWeight = FontWeight.Medium,
             color = if (checked) scheme.onSurface else scheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

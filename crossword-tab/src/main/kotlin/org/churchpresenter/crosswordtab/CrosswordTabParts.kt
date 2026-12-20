@@ -15,7 +15,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.crosswordtab.data.RenderedCrossword
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -87,7 +86,6 @@ internal fun LevelHeader(
         Text(
             text = stringResource(Res.string.crossword_level_label, level),
             style = AppTheme.typography.title,
-            fontWeight = FontWeight.Bold,
             color = AppTheme.colors.onSurface,
         )
 
@@ -147,7 +145,6 @@ internal fun ClueList(puzzle: RenderedCrossword) {
 internal fun ClueSection(title: String, clues: List<Pair<Int, String>>) {
     Text(
         text = title,
-        fontWeight = FontWeight.Bold,
         style = AppTheme.typography.label,
         color = AppTheme.colors.onSurface,
     )
@@ -219,8 +216,7 @@ internal fun CheckBar(
                 Text(
                     text = allDoneText,
                     color = AppTheme.colors.primary,
-                    style = AppTheme.typography.body,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.bodyStrong,
                 )
                 Text(
                     text = askMoreText,

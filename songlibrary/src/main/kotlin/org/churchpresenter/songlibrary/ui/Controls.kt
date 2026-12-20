@@ -29,11 +29,8 @@ import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import org.churchpresenter.songlibrary.menuMaxHeight
@@ -120,48 +117,26 @@ internal const val ACCENT_BORDER_ALPHA = 0.28f
 internal const val SKELETON_ALPHA = 0.09f
 internal const val SKELETON_HIGHLIGHT_ALPHA = 0.20f
 
-/** The type scale of the design: small, tight, and even down the table. */
+/** The theme style each part of the table takes. */
 object LibraryType {
     val title: TextStyle
         @Composable @ReadOnlyComposable
-        get() = style(
-            AppTheme.typography.reading.fontSize,
-            FontWeight.ExtraBold,
-            tracking = (-0.3).sp,
-        )
+        get() = AppTheme.typography.title
     val body: TextStyle
         @Composable @ReadOnlyComposable
-        get() = style(AppTheme.typography.caption.fontSize)
+        get() = AppTheme.typography.caption
     val bodyStrong: TextStyle
         @Composable @ReadOnlyComposable
-        get() = style(AppTheme.typography.caption.fontSize, FontWeight.SemiBold)
+        get() = AppTheme.typography.captionStrong
     val small: TextStyle
         @Composable @ReadOnlyComposable
-        get() = style(AppTheme.typography.captionSmall.fontSize)
+        get() = AppTheme.typography.captionSmall
     val button: TextStyle
         @Composable @ReadOnlyComposable
-        get() = style(AppTheme.typography.caption.fontSize, FontWeight.SemiBold)
+        get() = AppTheme.typography.captionStrong
     val columnHead: TextStyle
         @Composable @ReadOnlyComposable
-        get() = style(
-            AppTheme.typography.micro.fontSize,
-            FontWeight.ExtraBold,
-            tracking = 0.9.sp,
-        )
-
-    /** [size] in the theme's font; what is left out is inherited from where the text is drawn. */
-    @Composable
-    @ReadOnlyComposable
-    private fun style(
-        size: TextUnit,
-        weight: FontWeight? = null,
-        tracking: TextUnit = TextUnit.Unspecified,
-    ) = TextStyle(
-        fontFamily = AppTheme.typography.body.fontFamily,
-        fontSize = size,
-        fontWeight = weight,
-        letterSpacing = tracking,
-    )
+        get() = AppTheme.typography.overline
 }
 
 /** Control heights and the row height the whole table is built on. */

@@ -47,7 +47,7 @@ fun SeriesScopeSection(
         Spacer(Modifier.height(5.dp))
         Text(
             text = stringResource(Res.string.calendar_series_note, repeatLabel(repeat), seriesSize),
-            style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+            style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurfaceVariant,
         )
     }

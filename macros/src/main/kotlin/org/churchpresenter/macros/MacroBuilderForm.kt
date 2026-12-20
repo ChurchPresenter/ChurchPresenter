@@ -18,10 +18,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.field.TextField
@@ -73,7 +71,7 @@ internal fun MacroBuilderForm(model: MacroBuilderModel, context: MacroBuilderCon
         ) {
             Text(
                 stringResource(Res.string.macro_builder_empty),
-                fontSize = AppTheme.typography.label.fontSize,
+                style = AppTheme.typography.label,
                 textAlign = TextAlign.Center,
                 color = AppTheme.colors.onSurfaceVariant,
             )
@@ -157,7 +155,7 @@ private fun RunFromRow(macro: Macro, serverUrl: String) {
             val waits = macro.actions.filterIsInstance<Action.Wait>().sumOf { it.seconds }
             Text(
                 stringResource(Res.string.macro_builder_summary, macro.actions.size, waits.roundToInt()),
-                fontSize = AppTheme.typography.caption.fontSize,
+                style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
             )
         }
@@ -174,7 +172,7 @@ private fun RunFromRow(macro: Macro, serverUrl: String) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 hint,
-                fontSize = AppTheme.typography.captionSmall.fontSize,
+                style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.weight(1f),
             )
@@ -227,9 +225,7 @@ private fun OptionBox(label: String, checked: Boolean, onChange: (Boolean) -> Un
 internal fun MacroFieldLabel(text: String) {
     Text(
         text.uppercase(),
-        fontSize = AppTheme.typography.captionSmall.fontSize,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 0.8.sp,
+        style = AppTheme.typography.overline,
         color = AppTheme.colors.onSurfaceVariant,
     )
 }

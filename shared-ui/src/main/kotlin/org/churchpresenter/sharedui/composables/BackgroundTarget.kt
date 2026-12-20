@@ -22,7 +22,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.interaction.chipClick
 import org.churchpresenter.hosanna.composables.text.Text
@@ -90,8 +89,7 @@ private fun BackgroundTargetRow(
     ) {
         Text(
             target.label,
-            style = AppTheme.typography.caption,
-            fontWeight = if (target.profileId == null) FontWeight.SemiBold else FontWeight.Normal,
+            style = if (target.profileId == null) AppTheme.typography.captionStrong else AppTheme.typography.caption,
             color = AppTheme.colors.onSurface,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -125,7 +123,6 @@ private fun ContentChip(label: String, current: Boolean, modifier: Modifier, onC
         Text(
             label,
             style = AppTheme.typography.captionSmall,
-            fontWeight = FontWeight.Medium,
             color = AppTheme.colors.onSecondaryContainer,
             maxLines = 1,
         )

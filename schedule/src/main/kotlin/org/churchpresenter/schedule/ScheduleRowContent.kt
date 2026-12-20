@@ -15,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.calendar.CueFeed
@@ -69,15 +68,13 @@ internal fun ScheduleRowTitleLine(
             Text(
                 text = item.songNumber.toString(),
                 style = AppTheme.typography.captionStrong,
-                fontWeight = FontWeight.Bold,
                 color = AppTheme.colors.primary,
             )
         }
         Text(
 
             text = if (item is ScheduleItem.SongItem) item.title else item.displayText,
-            style = AppTheme.typography.body,
-            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+            style = if (isSelected) AppTheme.typography.bodyStrong else AppTheme.typography.body,
             color = titleColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -101,7 +98,6 @@ internal fun ScheduleRowTitleLine(
             Text(
                 text = clockText(shown, localeUses24HourClock()),
                 style = AppTheme.typography.captionSmall,
-                fontWeight = if (timing.startsOnItsOwn()) FontWeight.Bold else FontWeight.Medium,
                 color = when {
                     timing.startsOnItsOwn() -> AppTheme.colors.tertiary
                     clock?.exact == true -> AppTheme.colors.onSurfaceVariant
@@ -147,7 +143,6 @@ private fun PlanDriftBadge(drift: PlanDrift) {
     Text(
         text = text,
         style = AppTheme.typography.captionSmall,
-        fontWeight = FontWeight.Bold,
         color = tone.copy(alpha = if (drift.exact) 1f else ESTIMATE_ALPHA),
         maxLines = 1,
         softWrap = false,
@@ -335,8 +330,7 @@ internal fun ScheduleRowKindChips(item: ScheduleItem, density: ScheduleDensity) 
             ) {
                 Text(
                     text = stringResource(scheduleItemKindLabel(item)).uppercase(),
-                    style = AppTheme.typography.micro,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.overline,
                     color = chipFg,
                 )
             }

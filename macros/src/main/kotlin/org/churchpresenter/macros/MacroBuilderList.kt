@@ -38,12 +38,10 @@ import androidx.compose.ui.input.pointer.isSecondaryPressed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.rowClick
@@ -93,16 +91,13 @@ internal fun MacroBuilderList(model: MacroBuilderModel, shortcuts: ShortcutMap, 
     ) {
         Text(
             stringResource(Res.string.macro_builder_list_title, model.drafts.size),
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.8.sp,
+            style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.padding(start = 8.dp, bottom = 2.dp),
         )
         Text(
             stringResource(Res.string.macro_builder_list_hint),
-            fontSize = AppTheme.typography.overline.fontSize,
-            lineHeight = 14.sp,
+            style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
         )
@@ -281,8 +276,7 @@ private fun RowScope.MacroListRowContent(row: ListRow, vector: ImageVector?) {
     )
     Text(
         row.position.toString(),
-        fontSize = AppTheme.typography.overline.fontSize,
-        fontWeight = FontWeight.Bold,
+        style = AppTheme.typography.captionSmall,
         textAlign = TextAlign.End,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = Modifier.width(16.dp),
@@ -296,8 +290,7 @@ private fun RowScope.MacroListRowContent(row: ListRow, vector: ImageVector?) {
     }
     Text(
         macro.name.ifBlank { stringResource(Res.string.macro_builder_untitled) },
-        fontSize = AppTheme.typography.caption.fontSize,
-        fontWeight = FontWeight.SemiBold,
+        style = AppTheme.typography.captionStrong,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         color = if (row.selected) {
@@ -307,7 +300,7 @@ private fun RowScope.MacroListRowContent(row: ListRow, vector: ImageVector?) {
         },
         modifier = Modifier.weight(1f),
     )
-    Text(row.keyLabel, fontSize = AppTheme.typography.overline.fontSize, color = AppTheme.colors.onSurfaceVariant)
+    Text(row.keyLabel, style = AppTheme.typography.captionSmall, color = AppTheme.colors.onSurfaceVariant)
 }
 
 /** Alt+Up and Alt+Down move the row at [index] a place; true when the key was one of them. */

@@ -14,8 +14,6 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
 
@@ -30,11 +28,7 @@ import org.churchpresenter.theme.AppTheme
 fun FieldLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        style = AppTheme.typography.captionSmall.copy(
-            fontSize = AppTheme.typography.micro.fontSize,
-            fontWeight = FontWeight.ExtraBold,
-            letterSpacing = 0.85.sp,
-        ),
+        style = AppTheme.typography.overline,
         color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.75f),
         modifier = modifier,
     )

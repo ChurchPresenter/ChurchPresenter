@@ -22,7 +22,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -77,7 +76,6 @@ internal fun InfoCard(title: String, body: String) {
         Text(
             text = title,
             style = AppTheme.typography.reading,
-            fontWeight = FontWeight.Bold,
             color = AppTheme.colors.onSurface,
         )
         Text(
@@ -119,7 +117,6 @@ internal fun ReadyStep(
             Text(
                 text = stringResource(Res.string.setup_ready_title),
                 style = AppTheme.typography.headline,
-                fontWeight = FontWeight.Bold,
                 color = AppTheme.colors.onSurface,
             )
             Text(
@@ -160,8 +157,7 @@ internal fun ReadyStep(
     }
     Text(
         text = stringResource(Res.string.setup_ready_find_again),
-        style = AppTheme.typography.caption,
-        fontWeight = FontWeight.SemiBold,
+        style = AppTheme.typography.captionStrong,
         color = AppTheme.colors.onSurfaceVariant,
     )
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -232,8 +228,7 @@ private fun SummaryRow(label: String, value: String, satisfied: Boolean = true, 
         )
         Text(
             text = value,
-            style = AppTheme.typography.body,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.bodyStrong,
             color = AppTheme.colors.onSurface,
         )
         if (onAdd != null) {
@@ -268,8 +263,7 @@ private fun FindAgainCard(icon: DrawableResource, title: String, where: String, 
         Column {
             Text(
                 text = title,
-                style = AppTheme.typography.body,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.bodyStrong,
                 color = AppTheme.colors.onSurface,
             )
             Text(
@@ -304,8 +298,7 @@ internal fun InstructionStep(number: Int, text: String, content: (@Composable ()
         ) {
             Text(
                 text = "$number",
-                fontSize = AppTheme.typography.overline.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.primary,
             )
         }
@@ -363,7 +356,6 @@ internal fun SettingsTabHint(highlightedTab: String) {
                 Text(
                     text = tab,
                     style = AppTheme.typography.captionSmall,
-                    fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
                     // A tab name is a label, not prose: wrapping "Projection" onto two lines makes
                     // the strip read as two tabs.
                     maxLines = 1,

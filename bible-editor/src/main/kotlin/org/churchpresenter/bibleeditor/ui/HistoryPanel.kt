@@ -23,10 +23,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.bibleeditor.BibleEditorState
 import org.churchpresenter.bibleeditor.HistoryScope
 import org.churchpresenter.bibleeditor.bookNameIn
@@ -75,8 +73,7 @@ internal fun HistoryPanel(state: BibleEditorState, now: Long, modifier: Modifier
                 Text(
                     stringResource(Res.string.bible_editor_history),
                     Modifier.weight(1f),
-                    fontSize = AppTheme.typography.subtitle.fontSize,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.subtitle,
                     color = colors.ink,
                 )
                 EditorIconButton(
@@ -122,8 +119,7 @@ private fun VerseFilter(state: BibleEditorState, verse: Int) {
     ) {
         Text(
             stringResource(Res.string.bible_editor_only_verse, "$book ${state.chapter}:$verse"),
-            fontSize = AppTheme.typography.caption.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionStrong,
             color = colors.accent,
         )
         EditorIconButton(
@@ -194,14 +190,13 @@ private fun HistoryItem(state: BibleEditorState, entry: EditEntry, now: Long) {
                     role = Role.Button,
                     onClickLabel = stringResource(Res.string.bible_editor_go_to_verse),
                 ) { state.goTo(entry.bible, entry.book, entry.chapter, entry.verse.takeIf { it > 0 }) },
-                fontSize = AppTheme.typography.label.fontSize,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.label,
                 color = colors.ink,
             )
             Spacer(Modifier.weight(1f))
             Text(
                 relativeTime(entry.time, now),
-                fontSize = AppTheme.typography.captionSmall.fontSize,
+                style = AppTheme.typography.captionSmall,
                 color = colors.faint,
                 maxLines = 1,
             )
@@ -217,7 +212,7 @@ private fun HistoryItem(state: BibleEditorState, entry: EditEntry, now: Long) {
                 onClick = { state.history.revert(entry) },
                 enabled = !undone,
                 height = 26.dp,
-                fontSize = AppTheme.typography.captionSmall.fontSize,
+                textStyle = AppTheme.typography.captionSmall,
                 contentPadding = PaddingValues(horizontal = 9.dp),
                 leading = {
                     Icon(painterResource(IconRes.drawable.ic_undo), null, Modifier.size(11.dp), tint = colors.ink)
@@ -239,8 +234,7 @@ private fun HistoryNote(state: BibleEditorState, entry: EditEntry, unsaved: Bool
             Dot(colors.warn)
             Text(
                 stringResource(Res.string.bible_editor_not_saved),
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmall,
                 color = colors.warn,
             )
         }
@@ -252,7 +246,7 @@ private fun HistoryNote(state: BibleEditorState, entry: EditEntry, unsaved: Bool
                     now,
                 ),
             ),
-            fontSize = AppTheme.typography.captionSmall.fontSize,
+            style = AppTheme.typography.captionSmall,
             color = colors.faint,
         )
     }
@@ -272,15 +266,13 @@ private fun HistoryEmpty() {
         Text(
             stringResource(Res.string.bible_editor_history_empty_title),
             Modifier.padding(top = 10.dp),
-            fontSize = AppTheme.typography.body.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.bodyStrong,
             color = colors.ink,
         )
         Text(
             stringResource(Res.string.bible_editor_history_empty_body),
             Modifier.padding(top = 4.dp),
-            fontSize = AppTheme.typography.caption.fontSize,
-            lineHeight = 18.sp,
+            style = AppTheme.typography.caption,
             color = colors.dim,
             textAlign = TextAlign.Center,
         )

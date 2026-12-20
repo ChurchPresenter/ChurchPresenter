@@ -36,7 +36,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -137,19 +136,17 @@ private fun ChapterButton(state: BibleEditorState, open: Boolean, onClick: () ->
     ) {
         Text(
             stringResource(Res.string.bible_editor_chapter),
-            fontSize = AppTheme.typography.label.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.label,
             color = colors.dim,
         )
         Text(
             state.chapter.toString(),
-            fontSize = AppTheme.typography.label.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.label,
             color = colors.ink,
         )
         Text(
             stringResource(Res.string.bible_editor_chapter_of, state.chapterCount),
-            fontSize = AppTheme.typography.caption.fontSize,
+            style = AppTheme.typography.caption,
             color = colors.faint,
         )
         if (state.bookHasMissing) Box(Modifier.semantics { contentDescription = flag }) { Dot(colors.warn) }
@@ -169,22 +166,21 @@ private fun ChapterPicker(state: BibleEditorState, onDone: () -> Unit) {
         ) {
             Text(
                 state.bookName,
-                fontSize = AppTheme.typography.label.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.label,
                 color = colors.ink,
                 maxLines = 1,
             )
             Text(
                 "· " + stringResource(Res.string.bible_editor_chapter_count, state.chapterCount),
                 Modifier.weight(1f),
-                fontSize = AppTheme.typography.label.fontSize,
+                style = AppTheme.typography.label,
                 color = colors.faint,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 stringResource(Res.string.bible_editor_go_to),
-                fontSize = AppTheme.typography.caption.fontSize,
+                style = AppTheme.typography.caption,
                 color = colors.dim,
             )
             GoToField(state, onDone)
@@ -209,7 +205,7 @@ private fun Legend() {
         ).forEach { (dot, label) ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 Dot(dot)
-                Text(label, fontSize = AppTheme.typography.captionSmall.fontSize, color = colors.dim)
+                Text(label, style = AppTheme.typography.captionSmall, color = colors.dim)
             }
         }
     }
@@ -279,8 +275,7 @@ private fun ChapterCell(state: BibleEditorState, chapter: Int, onPick: () -> Uni
             Text(
                 chapter.toString(),
                 color = ink,
-                fontSize = AppTheme.typography.label.fontSize,
-                fontWeight = if (current || status != ChapterStatus.COMPLETE) FontWeight.Bold else FontWeight.Medium,
+                style = AppTheme.typography.label,
             )
             Box(Modifier.align(Alignment.TopEnd).padding(4.dp)) { Dot(dot) }
         }
@@ -314,7 +309,7 @@ private fun NextMissingRow(state: BibleEditorState, onDone: () -> Unit) {
                 )
             },
             Modifier.weight(1f),
-            fontSize = AppTheme.typography.caption.fontSize,
+            style = AppTheme.typography.caption,
             color = colors.dim,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -327,7 +322,7 @@ private fun NextMissingRow(state: BibleEditorState, onDone: () -> Unit) {
             },
             enabled = next != null,
             height = 28.dp,
-            fontSize = AppTheme.typography.caption.fontSize,
+            textStyle = AppTheme.typography.captionStrong,
             trailing = {
                 Icon(painterResource(IconRes.drawable.ic_arrow_right), null, Modifier.size(11.dp), tint = colors.ink)
             },

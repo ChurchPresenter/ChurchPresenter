@@ -16,7 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.SongTextOverrides
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -92,8 +91,7 @@ internal fun SongLookCard(state: EditSongState, appSettings: AppSettings, profil
     ) {
         Text(
             text = stringResource(Res.string.song_look_title),
-            fontWeight = FontWeight.SemiBold,
-            style = AppTheme.typography.body,
+            style = AppTheme.typography.bodyStrong,
         )
         Text(
             text = stringResource(Res.string.song_look_sub),
@@ -173,8 +171,7 @@ private fun LookRow(
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             text = stringResource(label),
-            style = AppTheme.typography.caption,
-            fontWeight = if (custom) FontWeight.SemiBold else FontWeight.Normal,
+            style = if (custom) AppTheme.typography.captionStrong else AppTheme.typography.caption,
             modifier = Modifier.width(LABEL_WIDTH),
         )
         control()

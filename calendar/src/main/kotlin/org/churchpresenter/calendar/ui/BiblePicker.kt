@@ -61,7 +61,7 @@ internal fun BibleCrumbs(
                 chapter == null -> stringResource(Res.string.calendar_pick_choose_chapter)
                 else -> stringResource(Res.string.calendar_pick_verse_hint)
             },
-            style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+            style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

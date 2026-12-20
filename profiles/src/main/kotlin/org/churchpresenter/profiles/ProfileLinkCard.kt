@@ -16,7 +16,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.serialization.json.JsonElement
@@ -84,7 +83,7 @@ internal fun LinkContextCard(
                     ) {
                         Text(
                             followerLabel(follower, link.profile.id),
-                            fontSize = AppTheme.typography.caption.fontSize,
+                            style = AppTheme.typography.caption,
                             modifier = Modifier.weight(1f),
                         )
                         val changes = follower.changesFrom(link.profile.id)
@@ -125,7 +124,7 @@ private fun DefaultsCard(
         if (changes.isEmpty()) {
             Text(
                 stringResource(Res.string.profile_no_changes, defaults),
-                fontSize = AppTheme.typography.caption.fontSize,
+                style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
             )
         }
@@ -212,7 +211,7 @@ private fun DifferencesCard(
         if (changes.isEmpty()) {
             Text(
                 stringResource(Res.string.profile_no_changes, master.displayName()),
-                fontSize = AppTheme.typography.caption.fontSize,
+                style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
             )
         }
@@ -242,8 +241,7 @@ private fun CardTitle(text: String, count: Int) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             text,
-            fontSize = AppTheme.typography.label.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.label,
             modifier = Modifier.weight(1f, fill = false),
         )
         if (count > 0) ChangesChip(count, short = true)
@@ -275,8 +273,7 @@ private fun ChangeRow(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 text = label,
-                fontSize = AppTheme.typography.caption.fontSize,
-                fontWeight = FontWeight.Medium,
+                style = AppTheme.typography.caption,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
@@ -320,7 +317,7 @@ private fun InlineValue(
             )
             else -> Text(
                 value?.let { names.value(it, on, off) }.orEmpty(),
-                fontSize = AppTheme.typography.caption.fontSize,
+                style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

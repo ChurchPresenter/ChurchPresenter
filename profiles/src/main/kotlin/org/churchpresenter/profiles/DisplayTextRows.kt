@@ -213,7 +213,7 @@ internal fun PageNote(text: String) {
         SettingsWideRow {
             Text(
                 text,
-                fontSize = AppTheme.typography.caption.fontSize,
+                style = AppTheme.typography.caption,
                 color = profilesPalette().faintText,
             )
         }

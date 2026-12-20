@@ -35,7 +35,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
@@ -177,7 +176,6 @@ private fun RemoteActivityToast(
                     Text(
                         text = actionLabel,
                         style = AppTheme.typography.captionSmall,
-                        fontWeight = FontWeight.Bold,
                         color = AppTheme.colors.onSurface.copy(alpha = 0.65f),
                     )
                     if (clientDisplay.isNotBlank()) {
@@ -195,7 +193,6 @@ private fun RemoteActivityToast(
                         Text(
                             text = stringResource(Res.string.instance_link_follower_badge),
                             style = AppTheme.typography.captionSmall,
-                            fontWeight = FontWeight.Bold,
                             color = AppTheme.colors.primary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -206,7 +203,6 @@ private fun RemoteActivityToast(
                         Text(
                             text = "+$remaining more",
                             style = AppTheme.typography.captionSmall,
-                            fontWeight = FontWeight.Bold,
                             color = AppTheme.colors.primary,
                         )
                     }
@@ -214,8 +210,7 @@ private fun RemoteActivityToast(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = bodyTitle,
-                        style = AppTheme.typography.caption,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppTheme.typography.captionStrong,
                         color = AppTheme.colors.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

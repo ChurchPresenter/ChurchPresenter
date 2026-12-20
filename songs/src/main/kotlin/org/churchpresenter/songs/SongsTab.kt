@@ -11,7 +11,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.WindowPlacement
 import kotlinx.coroutines.flow.Flow
@@ -165,8 +164,7 @@ internal fun LyricLines(
         val isActiveLine = lineIndex in activeLines
         Text(
             text = voicedDisplayText(line, "", 0f, 0f, voiceInks.takeUnless { isActiveLine }),
-            style = AppTheme.typography.body,
-            fontWeight = if (isActiveLine) FontWeight.Bold else FontWeight.Normal,
+            style = if (isActiveLine) AppTheme.typography.bodyStrong else AppTheme.typography.body,
             color = if (isActiveLine) AppTheme.colors.primary else textColor,
             modifier = Modifier
                 .padding(vertical = 2.dp)

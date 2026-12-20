@@ -102,7 +102,7 @@ private fun LutRow(path: String, onChange: (String) -> Unit) {
     val scope = rememberCoroutineScope()
     val filter = stringResource(Res.string.wall_lut_filter)
     SettingsRow(label = stringResource(Res.string.wall_lut), sub = stringResource(Res.string.wall_lut_sub)) {
-        if (path.isNotEmpty()) Text(File(path).name, fontSize = AppTheme.typography.captionSmall.fontSize)
+        if (path.isNotEmpty()) Text(File(path).name, style = AppTheme.typography.captionSmall)
         StandardButton(
             text = stringResource(Res.string.wall_lut_choose),
             onClick = {

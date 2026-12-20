@@ -27,7 +27,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -227,7 +226,6 @@ private fun TimerPreview(item: ScheduleItem.AnnouncementItem, now: LocalTime = L
         Text(
             text = readout,
             style = AppTheme.typography.display,
-            fontWeight = FontWeight.Bold,
             color = parseHex(item.timerTextColor),
             maxLines = 1,
         )
@@ -337,7 +335,7 @@ private fun ThumbnailStrip(thumbs: List<ImageBitmap>) {
 private fun Caption(text: String) {
     Text(
         text = text,
-        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+        style = AppTheme.typography.captionSmall,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 2,
     )

@@ -55,12 +55,10 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -268,8 +266,7 @@ private fun ProfileListHint() {
     val palette = profilesPalette()
     Text(
         text = stringResource(Res.string.profile_list_hint),
-        fontSize = AppTheme.typography.captionSmall.fontSize,
-        lineHeight = 15.sp,
+        style = AppTheme.typography.captionSmall,
         color = palette.faintText,
         modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 14.dp),
     )
@@ -397,8 +394,7 @@ private fun ProfileListRow(
                 } else {
                     Text(
                         text = profile.displayName(),
-                        fontSize = AppTheme.typography.subtitle.fontSize,
-                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                        style = AppTheme.typography.subtitle,
                         color = if (selected) scheme.onSecondaryContainer else scheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -406,7 +402,7 @@ private fun ProfileListRow(
                 }
                 Text(
                     text = listOfNotNull(usageText(usedBy), moreMastersNote(profile)).joinToString(" · "),
-                    fontSize = AppTheme.typography.captionSmall.fontSize,
+                    style = AppTheme.typography.captionSmall,
                     color = scheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

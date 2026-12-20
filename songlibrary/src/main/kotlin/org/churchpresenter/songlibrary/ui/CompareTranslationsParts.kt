@@ -20,11 +20,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.songs.SongItem
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.chip.FilterChip
@@ -75,10 +73,7 @@ internal fun CompareHeader(
         Column(Modifier.weight(1f)) {
             Text(
                 song.title,
-                style = LibraryType.bodyStrong.copy(
-                    fontSize = AppTheme.typography.title.fontSize,
-                    fontWeight = FontWeight.Bold,
-                ),
+                style = LibraryType.title,
                 color = scheme.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -206,10 +201,7 @@ internal fun ColumnHead(language: CompareLanguage, isReference: Boolean, modifie
         if (isReference) {
             Text(
                 stringResource(Res.string.compare_reference),
-                style = LibraryType.small.copy(
-                    fontSize = AppTheme.typography.overline.fontSize,
-                    fontWeight = FontWeight.Bold,
-                ),
+                style = LibraryType.small,
                 color = scheme.onSurfaceVariant.copy(alpha = FAINT_TEXT_ALPHA),
                 maxLines = 1,
             )
@@ -241,7 +233,7 @@ private fun LanguageTag(language: CompareLanguage) {
     ) {
         Text(
             language.code,
-            style = LibraryType.columnHead.copy(fontSize = AppTheme.typography.overline.fontSize, letterSpacing = 0.sp),
+            style = LibraryType.columnHead,
             color = language.accent,
         )
     }

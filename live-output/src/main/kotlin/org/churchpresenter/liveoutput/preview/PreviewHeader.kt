@@ -29,10 +29,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.field.Menu
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -102,7 +100,7 @@ internal fun PreviewHeader(
         Text(
             text = modeLabel,
             color = AppTheme.colors.onSurfaceVariant,
-            fontSize = AppTheme.typography.micro.fontSize,
+            style = AppTheme.typography.micro,
         )
         // Quick-swap: which Output Profile this output follows, right where the operator is
         // already watching it live. Only shown once a profile exists to swap to -- an empty menu
@@ -121,7 +119,7 @@ internal fun PreviewHeader(
             Text(
                 text = outputLabel,
                 color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
-                fontSize = AppTheme.typography.micro.fontSize,
+                style = AppTheme.typography.micro,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -176,8 +174,7 @@ internal fun BoxScope.PreviewProfileLabel(
         Text(
             text = name,
             color = AppTheme.colors.shine.copy(alpha = 0.6f),
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSmall,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -210,9 +207,7 @@ private fun ProfileMenu(
         Column {
             Text(
                 text = heading,
-                fontSize = AppTheme.typography.overline.fontSize,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.sp,
+                style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 2.dp, bottom = 4.dp),
@@ -264,8 +259,7 @@ private fun ProfileMenuItem(
         Text(
             text = name,
             color = AppTheme.colors.onSurface,
-            fontSize = AppTheme.typography.label.fontSize,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+            style = AppTheme.typography.label,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),

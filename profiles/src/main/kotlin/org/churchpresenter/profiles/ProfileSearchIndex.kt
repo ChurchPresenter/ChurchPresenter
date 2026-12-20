@@ -223,7 +223,7 @@ internal fun StandaloneContextCard(onOpenGeneral: () -> Unit) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 stringResource(Res.string.profile_context_standalone),
-                fontSize = AppTheme.typography.caption.fontSize,
+                style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.weight(1f),
             )

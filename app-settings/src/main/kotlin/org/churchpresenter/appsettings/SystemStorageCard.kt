@@ -25,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
@@ -456,8 +455,7 @@ private fun StorageRow(
             Column {
                 Text(
                     text = folder.name,
-                    style = AppTheme.typography.body,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.bodyStrong,
                     color = AppTheme.colors.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

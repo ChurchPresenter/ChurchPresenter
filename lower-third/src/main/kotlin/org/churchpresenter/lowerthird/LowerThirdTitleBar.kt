@@ -21,7 +21,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
@@ -105,9 +104,7 @@ internal fun LowerThirdTabScope.LowerThirdTitleBar(previewOutput: PreviewOutput)
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = selectedFile?.nameWithoutExtension ?: stringResource(Res.string.lottie_select_preset),
-                style = AppTheme.typography.body.copy(
-                    fontWeight = if (selectedFile != null) FontWeight.Medium else FontWeight.Normal,
-                ),
+                style = AppTheme.typography.body,
                 color = if (selectedFile != null) {
                     AppTheme.colors.onSurface
                 } else {

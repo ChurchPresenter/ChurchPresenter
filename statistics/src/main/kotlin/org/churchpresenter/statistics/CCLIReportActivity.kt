@@ -34,7 +34,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
@@ -85,7 +84,6 @@ internal fun ActivityContent(activity: List<ActivityPoint>) {
             Text(
                 stringResource(Res.string.ccli_activity_title),
                 style = AppTheme.typography.subtitle,
-                fontWeight = FontWeight.SemiBold,
                 color = AppTheme.colors.onSurface,
             )
             Spacer(Modifier.width(8.dp))
@@ -136,7 +134,6 @@ internal fun ChartPanelHeader(title: String, subtitle: String) {
         Text(
             title,
             style = AppTheme.typography.subtitle,
-            fontWeight = FontWeight.SemiBold,
             color = AppTheme.colors.onSurface,
         )
         Text(
@@ -184,7 +181,7 @@ internal fun TopItemsChart(
                         Spacer(Modifier.width(6.dp))
                         Text(
                             "$value",
-                            style = AppTheme.typography.caption.copy(fontWeight = FontWeight.Bold),
+                            style = AppTheme.typography.captionStrong,
                             color = accent,
                         )
                     }
@@ -330,7 +327,6 @@ private fun RowScope.StatCard(label: String, value: String, color: Color) {
         Text(
             value,
             style = AppTheme.typography.headline,
-            fontWeight = FontWeight.Bold,
             color = color,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -368,7 +364,6 @@ private fun ActivityTooltip(point: ActivityPoint, songsLabel: String, versesLabe
                 point.label,
                 color = AppTheme.colors.inverseOnSurface,
                 style = AppTheme.typography.captionStrong,
-                fontWeight = FontWeight.Bold,
             )
             Text(
                 "$songsLabel: ${point.songCount}",

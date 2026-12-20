@@ -22,7 +22,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.interaction.toggleRow
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.hosanna.composables.text.Text
@@ -78,8 +77,7 @@ internal fun ChangesChip(count: Int, modifier: Modifier = Modifier, short: Boole
     ) {
         Text(
             text = if (short) count.toString() else stringResource(Res.string.profile_changes_chip, count),
-            fontSize = AppTheme.typography.overline.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onOverrideContainer,
             maxLines = 1,
         )
@@ -190,8 +188,7 @@ private fun RowScope.BannerText(lead: String, rest: String) {
             append(" ")
             append(rest)
         },
-        fontSize = AppTheme.typography.caption.fontSize,
-        lineHeight = 17.sp,
+        style = AppTheme.typography.caption,
         color = AppTheme.colors.onSurface,
         modifier = Modifier.weight(1f),
     )
@@ -210,7 +207,7 @@ private fun OnlyChangesSwitch(checked: Boolean, onChange: (Boolean) -> Unit) {
     ) {
         Text(
             stringResource(Res.string.profile_only_changes),
-            fontSize = AppTheme.typography.caption.fontSize,
+            style = AppTheme.typography.caption,
             color = AppTheme.colors.onSurface,
         )
         SwitchControl(checked = checked, onCheckedChange = null)

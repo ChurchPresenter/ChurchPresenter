@@ -78,7 +78,7 @@ internal fun OmtProperties(
         Text(
             text = stringResource(Res.string.canvas_omt_unavailable),
             color = AppTheme.colors.error,
-            fontSize = AppTheme.typography.caption.fontSize,
+            style = AppTheme.typography.caption,
             modifier = Modifier.padding(vertical = 4.dp),
         )
         return
@@ -116,7 +116,7 @@ internal fun OmtProperties(
                 stringResource(Res.string.canvas_omt_searching)
             },
             color = AppTheme.colors.onSurfaceVariant,
-            fontSize = AppTheme.typography.caption.fontSize,
+            style = AppTheme.typography.caption,
             modifier = Modifier.padding(vertical = 4.dp),
         )
     } else {
@@ -137,7 +137,7 @@ internal fun OmtProperties(
     Text(
         text = stringResource(Res.string.canvas_omt_address_help),
         color = AppTheme.colors.onSurfaceVariant,
-        fontSize = AppTheme.typography.captionSmall.fontSize,
+        style = AppTheme.typography.captionSmall,
     )
 
     LabeledCheckbox(
@@ -148,7 +148,7 @@ internal fun OmtProperties(
     Text(
         text = stringResource(Res.string.canvas_omt_preview_help),
         color = AppTheme.colors.onSurfaceVariant,
-        fontSize = AppTheme.typography.captionSmall.fontSize,
+        style = AppTheme.typography.captionSmall,
     )
 }
 

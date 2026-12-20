@@ -16,12 +16,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.field.ColorField
 import org.churchpresenter.hosanna.composables.selection.Checkbox
 import org.churchpresenter.hosanna.composables.text.Text
@@ -39,7 +37,6 @@ import kotlin.math.roundToInt
  * v2 reference — flat, thin, captioned — over the shared palette so the light theme follows.
  */
 
-private const val CAPTION_TRACKING = 0.1f
 internal val FIELD_SHAPE = DefaultAppShapes.tile
 internal val CARD_SHAPE = DefaultAppShapes.row
 internal val MENU_SHAPE = DefaultAppShapes.card
@@ -51,9 +48,7 @@ internal fun Caption(text: String, modifier: Modifier = Modifier) {
     Text(
         text.uppercase(),
         modifier = modifier,
-        fontSize = AppTheme.typography.micro.fontSize,
-        fontWeight = FontWeight.ExtraBold,
-        letterSpacing = (9.5f * CAPTION_TRACKING).sp,
+        style = AppTheme.typography.overline,
         color = Tokens.HintText,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -81,7 +76,7 @@ internal fun ThinSlider(
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
                 label,
-                fontSize = AppTheme.typography.captionSmall.fontSize,
+                style = AppTheme.typography.captionSmall,
                 color = Tokens.LabelText,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -89,15 +84,14 @@ internal fun ThinSlider(
             )
             Text(
                 format(value),
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmall,
                 color = Tokens.PrimaryText,
                 maxLines = 1,
             )
             if (unit.isNotEmpty()) {
                 Text(
                     unit,
-                    fontSize = AppTheme.typography.micro.fontSize,
+                    style = AppTheme.typography.micro,
                     color = Tokens.HintText,
                     maxLines = 1,
                 )
@@ -133,7 +127,7 @@ internal fun InlineSlider(
         if (swatch != null) Box(Modifier.size(13.dp).clip(AppTheme.shapes.tag).background(swatch))
         Text(
             label,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
+            style = AppTheme.typography.captionSmall,
             color = Tokens.LabelText,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -148,8 +142,7 @@ internal fun InlineSlider(
         )
         Text(
             format(value),
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionSmall,
             color = Tokens.PrimaryText,
             textAlign = TextAlign.End,
             maxLines = 1,
@@ -158,7 +151,7 @@ internal fun InlineSlider(
         if (unit.isNotEmpty()) {
             Text(
                 unit,
-                fontSize = AppTheme.typography.micro.fontSize,
+                style = AppTheme.typography.micro,
                 color = Tokens.HintText,
                 maxLines = 1,
             )

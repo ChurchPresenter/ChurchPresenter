@@ -29,7 +29,6 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -165,13 +164,12 @@ private fun DialogHeader(title: String, onClose: () -> Unit) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 stringResource(Res.string.book_names),
-                fontSize = AppTheme.typography.title.fontSize,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.title,
                 color = AppTheme.colors.onSurface,
             )
             Text(
                 title,
-                fontSize = AppTheme.typography.caption.fontSize,
+                style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -215,13 +213,12 @@ private fun SourceBanner(module: ModuleBookNames) {
         Column {
             Text(
                 stringResource(title),
-                fontSize = AppTheme.typography.caption.fontSize,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.captionStrong,
                 color = AppTheme.colors.onSurface,
             )
             Text(
                 text,
-                fontSize = AppTheme.typography.caption.fontSize,
+                style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
             )
         }
@@ -302,7 +299,7 @@ private fun DialogFooter(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text(summary, fontSize = AppTheme.typography.caption.fontSize, color = AppTheme.colors.onSurfaceVariant)
+        Text(summary, style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
         if (overrideCount > 0) {
             StandardButton(
                 text = stringResource(Res.string.book_names_clear),

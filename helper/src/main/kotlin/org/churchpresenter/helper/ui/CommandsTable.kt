@@ -18,7 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.helper.HelperText
 import org.churchpresenter.helper.suggest.HELPER_COMMANDS
@@ -62,7 +61,6 @@ internal fun CommandsTable(ask: Ask) {
             Text(
                 stringResource(section.title),
                 style = AppTheme.typography.captionStrong,
-                fontWeight = FontWeight.SemiBold,
                 color = colors.primary,
                 modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 4.dp),
             )
@@ -76,7 +74,6 @@ private fun HeaderCell(text: String, modifier: Modifier) {
     Text(
         text,
         style = AppTheme.typography.captionSmall,
-        fontWeight = FontWeight.SemiBold,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = modifier,
     )
@@ -100,7 +97,6 @@ private fun CommandRow(command: HelperCommand, ask: Ask) {
         Text(
             "“$example”",
             style = AppTheme.typography.caption,
-            fontWeight = FontWeight.Medium,
             color = AppTheme.colors.onSurface,
             modifier = Modifier.weight(EXAMPLE_WEIGHT),
         )

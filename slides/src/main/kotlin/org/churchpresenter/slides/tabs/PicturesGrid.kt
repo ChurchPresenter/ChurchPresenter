@@ -409,7 +409,6 @@ private fun PicturesTabScope.PictureNameplate(
             modifier = Modifier.weight(1f),
             text = imageFile.nameWithoutExtension,
             style = AppTheme.typography.captionSmall.copy(
-                fontSize = AppTheme.typography.captionSmall.fontSize,
                 fontWeight = if (isSelected) {
                     FontWeight.SemiBold
                 } else {

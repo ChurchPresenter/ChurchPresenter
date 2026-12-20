@@ -129,7 +129,7 @@ private fun IconGrid(current: String, onPick: (String) -> Unit) {
         }
         Text(
             stringResource(Res.string.macro_builder_icon_count, names.size),
-            fontSize = AppTheme.typography.overline.fontSize,
+            style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurfaceVariant,
         )
     }

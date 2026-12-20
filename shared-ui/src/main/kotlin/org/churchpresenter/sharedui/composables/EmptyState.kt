@@ -31,10 +31,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -146,21 +144,14 @@ fun EmptyStateContent(
         Spacer(Modifier.height(if (compact) 12.dp else 16.dp))
         Text(
             text = title,
-            style = AppTheme.typography.title.copy(
-                fontSize = if (compact) AppTheme.typography.subtitle.fontSize else AppTheme.typography.title.fontSize,
-                lineHeight = if (compact) 20.sp else 22.sp,
-            ),
-            fontWeight = FontWeight.SemiBold,
+            style = if (compact) AppTheme.typography.subtitle else AppTheme.typography.title,
             color = colors.onSurface,
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(if (compact) 4.dp else 6.dp))
         Text(
             text = body,
-            style = AppTheme.typography.body.copy(
-                fontSize = if (compact) AppTheme.typography.caption.fontSize else AppTheme.typography.body.fontSize,
-                lineHeight = if (compact) 18.sp else 20.sp,
-            ),
+            style = if (compact) AppTheme.typography.caption else AppTheme.typography.body,
             color = colors.onSurfaceVariant,
             textAlign = TextAlign.Center,
             modifier = Modifier.widthIn(max = BODY_MAX_WIDTH),
@@ -173,7 +164,7 @@ fun EmptyStateContent(
             Spacer(Modifier.height(12.dp))
             Text(
                 text = hint,
-                style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.caption.fontSize),
+                style = AppTheme.typography.caption,
                 color = colors.outline,
                 textAlign = TextAlign.Center,
             )
@@ -221,11 +212,7 @@ fun FormatChips(formats: List<String>) {
             ) {
                 Text(
                     format,
-                    style = AppTheme.typography.captionSmall.copy(
-                        fontSize = AppTheme.typography.captionSmall.fontSize,
-                        fontFamily = AppTheme.typography.code.fontFamily,
-                    ),
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.captionSmall.copy(fontFamily = AppTheme.typography.code.fontFamily),
                     color = colors.onSurfaceVariant,
                 )
             }

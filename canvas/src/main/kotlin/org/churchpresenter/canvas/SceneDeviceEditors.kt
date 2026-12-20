@@ -104,7 +104,7 @@ internal fun NdiProperties(
         Text(
             text = stringResource(Res.string.canvas_ndi_runtime_missing),
             color = AppTheme.colors.error,
-            fontSize = AppTheme.typography.caption.fontSize,
+            style = AppTheme.typography.caption,
             modifier = Modifier.padding(vertical = 4.dp),
         )
         return
@@ -148,7 +148,7 @@ internal fun NdiProperties(
                 stringResource(Res.string.canvas_ndi_searching)
             },
             color = AppTheme.colors.onSurfaceVariant,
-            fontSize = AppTheme.typography.caption.fontSize,
+            style = AppTheme.typography.caption,
             modifier = Modifier.padding(vertical = 4.dp),
         )
     } else {
@@ -169,7 +169,7 @@ internal fun NdiProperties(
     Text(
         text = stringResource(Res.string.canvas_ndi_low_bandwidth_help),
         color = AppTheme.colors.onSurfaceVariant,
-        fontSize = AppTheme.typography.captionSmall.fontSize,
+        style = AppTheme.typography.captionSmall,
     )
 }
 
@@ -269,7 +269,7 @@ internal fun CameraProperties(
             Text(
                 text = stringResource(Res.string.canvas_camera_is_screen_capture),
                 color = AppTheme.colors.error,
-                fontSize = AppTheme.typography.caption.fontSize,
+                style = AppTheme.typography.caption,
                 modifier = Modifier.padding(vertical = 4.dp),
             )
         }
@@ -313,7 +313,7 @@ private fun DeckLinkInputSettings(
         Text(
             text = stringResource(Res.string.canvas_decklink_io_warning),
             color = AppTheme.colors.error,
-            fontSize = AppTheme.typography.caption.fontSize,
+            style = AppTheme.typography.caption,
             modifier = Modifier.padding(vertical = 4.dp),
         )
     }

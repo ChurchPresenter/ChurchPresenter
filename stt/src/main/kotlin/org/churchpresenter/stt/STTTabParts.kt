@@ -32,7 +32,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.stt.HighlightedWord
@@ -197,7 +196,6 @@ internal fun LivePreview(sttManager: STTManager, view: STTTabView, urlInput: Str
     Text(
         stringResource(Res.string.stt_live_preview),
         style = AppTheme.typography.subtitle,
-        fontWeight = FontWeight.Bold,
         color = AppTheme.colors.onSurface,
     )
 
@@ -279,7 +277,6 @@ private fun TranscriptColumn(
             Text(
                 title,
                 style = AppTheme.typography.captionSmall,
-                fontWeight = FontWeight.Bold,
                 color = color,
             )
             Spacer(Modifier.height(4.dp))

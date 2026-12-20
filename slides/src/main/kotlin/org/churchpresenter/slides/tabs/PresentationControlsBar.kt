@@ -93,7 +93,7 @@ internal fun PresentationTabScope.PresentationControlsBar(viewModel: Presentatio
     } else {
         stringResource(Res.string.presentation_arrow_key_hint, slideLabel, playLabel, blankLabel)
     }
-    val hintStyle = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize)
+    val hintStyle = AppTheme.typography.captionSmall
     val hintColor = AppTheme.colors.onSurface.copy(alpha = 0.38f)
     var hintOnOwnRow by remember { mutableStateOf(false) }
     FlowRow(

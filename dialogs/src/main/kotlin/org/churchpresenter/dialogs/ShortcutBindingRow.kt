@@ -34,7 +34,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.shortcuts.KeyChord
@@ -407,7 +406,6 @@ private fun Keycap(text: String, background: Color, outline: Color, content: Col
         Text(
             text = text,
             style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.SemiBold,
             color = content,
             maxLines = 1,
         )
@@ -442,7 +440,6 @@ private fun RecordingChip(onCaptured: (KeyChord) -> Unit, modifier: Modifier = M
         Text(
             text = stringResource(Res.string.shortcut_capture_title),
             style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.SemiBold,
             color = colors.onPrimaryContainer,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -473,7 +470,7 @@ private fun OwnerTag(name: String, dot: Color) {
         Box(Modifier.size(8.dp).clip(AppTheme.shapes.xs).background(dot))
         Text(
             name,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
+            style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

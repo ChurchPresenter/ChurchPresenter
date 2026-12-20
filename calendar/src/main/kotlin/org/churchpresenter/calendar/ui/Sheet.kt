@@ -18,11 +18,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_close
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -94,15 +92,14 @@ fun SheetScaffold(
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = title,
-                        style = AppTheme.typography.subtitle.copy(fontSize = AppTheme.typography.body.fontSize),
-                        fontWeight = FontWeight.Bold,
+                        style = AppTheme.typography.bodyStrong,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                     if (subtitle != null) {
                         Text(
                             text = subtitle,
-                            style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+                            style = AppTheme.typography.captionSmall,
                             color = scheme.onSurfaceVariant,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -173,15 +170,14 @@ fun RowScope.CardText(title: String, subtitle: String?) {
     Column(Modifier.weight(1f)) {
         Text(
             text = title,
-            style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.caption.fontSize),
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionStrong,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
         if (!subtitle.isNullOrBlank()) {
             Text(
                 text = subtitle,
-                style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+                style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.onSurfaceVariant,
                 // An explanation is allowed a second line; the title stays on one.
                 maxLines = 2,
@@ -196,11 +192,7 @@ fun RowScope.CardText(title: String, subtitle: String?) {
 fun SheetOverline(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        style = AppTheme.typography.captionSmall.copy(
-            fontSize = AppTheme.typography.micro.fontSize,
-            fontWeight = FontWeight.ExtraBold,
-            letterSpacing = 0.85.sp,
-        ),
+        style = AppTheme.typography.overline,
         color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.75f),
         modifier = modifier,
     )

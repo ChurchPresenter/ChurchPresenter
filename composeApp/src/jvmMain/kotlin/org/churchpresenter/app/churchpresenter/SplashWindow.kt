@@ -219,8 +219,7 @@ internal fun SplashCard(message: String, dotsAtMs: (() -> Long)? = null) {
             Text(
                 text = message,
                 color = MESSAGE_COLOR,
-                fontSize = AppTheme.typography.caption.fontSize,
-                lineHeight = 18.sp,
+                style = AppTheme.typography.caption,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.offset(124.dp, 63.dp).width(280.dp),

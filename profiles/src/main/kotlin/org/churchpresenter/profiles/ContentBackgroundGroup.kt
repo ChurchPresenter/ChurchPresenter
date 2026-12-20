@@ -19,7 +19,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -235,7 +234,7 @@ private fun ComesFromStrip(
     ) {
         Text(
             stringResource(Res.string.profile_bg_comes_from),
-            fontSize = AppTheme.typography.captionSmall.fontSize,
+            style = AppTheme.typography.captionSmall,
             color = palette.faintText,
         )
         listOf(app, profileDefault, own).forEachIndexed { index, text ->
@@ -277,8 +276,7 @@ private fun LevelChip(text: String, inEffect: Boolean) {
         }
         Text(
             text,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = if (inEffect) FontWeight.SemiBold else FontWeight.Normal,
+            style = AppTheme.typography.captionSmall,
             color = if (inEffect) scheme.onPrimaryContainer else scheme.onSurfaceVariant,
             maxLines = 1,
         )
@@ -290,7 +288,7 @@ private fun LevelChip(text: String, inEffect: Boolean) {
 internal fun LinkText(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        fontSize = AppTheme.typography.captionSmall.fontSize,
+        style = AppTheme.typography.captionSmall,
         color = AppTheme.colors.primary,
         textDecoration = TextDecoration.Underline,
         modifier = modifier.clip(AppTheme.shapes.tag).linkClick(onClick = onClick).testTag(linkTag(text)).padding(2.dp),

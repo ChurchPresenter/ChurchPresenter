@@ -36,7 +36,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.dictionary.StrongsEntry
 import org.churchpresenter.dictionary.data.InterlinearVerse
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -283,7 +282,6 @@ private fun StrongsEntrySummary(
         Text(
             text = entry.number,
             style = AppTheme.typography.headline,
-            fontWeight = FontWeight.Bold,
             color = numberColor,
         )
         Panel(
@@ -293,7 +291,6 @@ private fun StrongsEntrySummary(
             Text(
                 text = languageLabel,
                 style = AppTheme.typography.captionSmall,
-                fontWeight = FontWeight.SemiBold,
                 color = numberColor,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
             )
@@ -345,7 +342,6 @@ private fun DetailRow(label: String, value: String) {
         Text(
             text = "$label:",
             style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.SemiBold,
             color = AppTheme.colors.onSurfaceVariant,
         )
         Text(
@@ -403,7 +399,6 @@ private fun DetailSection(
         Text(
             text = label,
             style = AppTheme.typography.label,
-            fontWeight = FontWeight.SemiBold,
             color = AppTheme.colors.onSurfaceVariant,
         )
         if (onStrongsClick != null) {
@@ -415,14 +410,12 @@ private fun DetailSection(
                 text = annotated,
                 style = AppTheme.typography.body,
                 color = AppTheme.colors.onSurface,
-                lineHeight = 22.sp,
             )
         } else {
             Text(
                 text = body,
                 style = AppTheme.typography.body,
                 color = AppTheme.colors.onSurface,
-                lineHeight = 22.sp,
             )
         }
     }

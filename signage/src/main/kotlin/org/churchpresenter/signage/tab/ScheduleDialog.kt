@@ -36,7 +36,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -237,8 +236,7 @@ private fun TimeBlock(
             if (draft.block()?.crossesMidnight == true) {
                 Text(
                     stringResource(Res.string.signage_schedule_next_day),
-                    fontSize = AppTheme.typography.captionSmall.fontSize,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.captionSmall,
                     color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     modifier = Modifier.padding(bottom = 10.dp)
@@ -284,8 +282,7 @@ private fun ShowsPicker(
                 Spacer(Modifier.width(7.dp))
                 Text(
                     shows,
-                    style = AppTheme.typography.body,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.bodyStrong,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -340,8 +337,7 @@ private fun WeekOverview(blocks: List<ScheduleBlock>, colours: ScheduleColours) 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     day.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()),
-                    fontSize = AppTheme.typography.captionSmall.fontSize,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.captionSmall,
                     color = scheme.onSurfaceVariant,
                     modifier = Modifier.width(DAY_LABEL_WIDTH),
                 )
@@ -371,7 +367,7 @@ private fun WeekOverview(blocks: List<ScheduleBlock>, colours: ScheduleColours) 
             AXIS_HOURS.forEachIndexed { i, hour ->
                 Text(
                     hours.format(LocalTime.of(hour, 0)),
-                    fontSize = AppTheme.typography.overline.fontSize,
+                    style = AppTheme.typography.captionSmall,
                     color = scheme.outline,
                     textAlign = when (i) {
                         0 -> TextAlign.Start
@@ -395,7 +391,7 @@ private fun WeekOverview(blocks: List<ScheduleBlock>, colours: ScheduleColours) 
                         Spacer(Modifier.width(6.dp))
                         Text(
                             colours.nameOf(block.action),
-                            fontSize = AppTheme.typography.captionSmall.fontSize,
+                            style = AppTheme.typography.captionSmall,
                             color = scheme.onSurfaceVariant,
                         )
                     }

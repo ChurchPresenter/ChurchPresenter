@@ -13,7 +13,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.field.Dropdown
@@ -118,8 +117,7 @@ private fun TextShapingRow(viewModel: LottieGenState) {
     )
     Text(
         Strings.textShapingHint,
-        fontSize = AppTheme.typography.overline.fontSize,
-        lineHeight = 14.sp,
+        style = AppTheme.typography.captionSmall,
         color = Tokens.UnitText,
     )
 }
@@ -343,7 +341,7 @@ internal fun ColorsSection(viewModel: LottieGenState) {
                 Text(
                     theme.name,
                     modifier = Modifier.weight(1f),
-                    fontSize = AppTheme.typography.caption.fontSize,
+                    style = AppTheme.typography.caption,
                     color = Tokens.LabelText,
                     maxLines = 1,
                 )

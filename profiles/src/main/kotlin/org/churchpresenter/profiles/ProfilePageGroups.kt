@@ -486,7 +486,7 @@ internal fun <A, E> AppliesToStrip(
         if (targets.size > 1) {
             Text(
                 stringResource(Res.string.profile_applies_to),
-                fontSize = AppTheme.typography.caption.fontSize,
+                style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurfaceVariant,
             )
             RowSegmented(targets, target, onTarget, modifier = Modifier.testTag(CUSTOMIZE_TRANSLATION_ROW_TAG))

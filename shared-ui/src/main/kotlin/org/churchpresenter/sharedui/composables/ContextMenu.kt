@@ -23,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
@@ -104,7 +103,6 @@ fun ContextMenuHeader(badge: String, title: String, subtitle: String, accent: Co
                 Text(
                     badge,
                     style = AppTheme.typography.captionSmall,
-                    fontWeight = FontWeight.ExtraBold,
                     color = accent,
                     maxLines = 1,
                     overflow = TextOverflow.Clip,
@@ -114,8 +112,7 @@ fun ContextMenuHeader(badge: String, title: String, subtitle: String, accent: Co
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 title,
-                style = AppTheme.typography.body,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.bodyStrong,
                 color = AppTheme.colors.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -173,8 +170,7 @@ fun ContextMenuItem(
         Text(
             label,
             modifier = Modifier.weight(1f),
-            style = AppTheme.typography.body,
-            fontWeight = if (emphasized) FontWeight.Bold else FontWeight.Medium,
+            style = if (emphasized) AppTheme.typography.bodyStrong else AppTheme.typography.body,
             color = if (danger) scheme.error else scheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

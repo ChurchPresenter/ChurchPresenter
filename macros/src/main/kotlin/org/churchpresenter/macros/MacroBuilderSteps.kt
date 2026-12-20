@@ -30,11 +30,9 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -73,13 +71,12 @@ internal fun MacroBuilderSteps(model: MacroBuilderModel, rows: List<ScheduleItem
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 stringResource(Res.string.macro_builder_steps),
-                fontSize = AppTheme.typography.subtitle.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.subtitle,
             )
             Spacer(Modifier.weight(1f))
             Text(
                 stringResource(Res.string.macro_builder_steps_hint),
-                fontSize = AppTheme.typography.captionSmall.fontSize,
+                style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.onSurfaceVariant,
             )
         }
@@ -90,7 +87,7 @@ internal fun MacroBuilderSteps(model: MacroBuilderModel, rows: List<ScheduleItem
             if (macro.actions.isEmpty()) {
                 Text(
                     stringResource(Res.string.macro_builder_no_steps),
-                    fontSize = AppTheme.typography.caption.fontSize,
+                    style = AppTheme.typography.caption,
                     color = AppTheme.colors.onSurfaceVariant,
                     modifier = Modifier.padding(vertical = 12.dp),
                 )
@@ -167,23 +164,21 @@ private fun StepRow(
             ) {
                 Text(
                     (index + 1).toString(),
-                    fontSize = AppTheme.typography.captionSmall.fontSize,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.captionSmall,
                 )
             }
             GroupBadge(group)
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     title,
-                    fontSize = AppTheme.typography.label.fontSize,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.label,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (detail.isNotBlank()) {
                     Text(
                         detail,
-                        fontSize = AppTheme.typography.captionSmall.fontSize,
+                        style = AppTheme.typography.captionSmall,
                         color = AppTheme.colors.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -209,9 +204,7 @@ private fun StepRow(
 internal fun GroupBadge(group: MacroActionGroup) {
     Text(
         stringResource(group.title),
-        fontSize = AppTheme.typography.overline.fontSize,
-        fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 0.6.sp,
+        style = AppTheme.typography.captionSmall,
         maxLines = 1,
         color = group.color,
         textAlign = TextAlign.Center,
@@ -232,7 +225,7 @@ private fun UndoBar(text: String, onUndo: () -> Unit) {
     ) {
         Text(
             text,
-            fontSize = AppTheme.typography.caption.fontSize,
+            style = AppTheme.typography.caption,
             color = AppTheme.colors.onSurface,
             modifier = Modifier.weight(1f),
         )

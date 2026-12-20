@@ -35,12 +35,10 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import kotlinx.coroutines.flow.first
@@ -58,7 +56,6 @@ import org.churchpresenter.theme.sunken
  * and the grids of chips a short list is picked from in place.
  */
 
-private const val CAPTION_TRACKING = 0.1f
 private const val MENU_OFFSET_PX = 46
 
 /** The caption-over-value button a picker opens from. */
@@ -91,18 +88,13 @@ internal fun CaptionedButton(
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(
                 caption.uppercase(),
-                fontSize = AppTheme.typography.micro.fontSize,
-                lineHeight = 10.sp,
-                fontWeight = FontWeight.ExtraBold,
-                letterSpacing = (8.5f * CAPTION_TRACKING).sp,
+                style = AppTheme.typography.overline,
                 color = Tokens.HintText,
                 maxLines = 1,
             )
             Text(
                 value,
-                fontSize = AppTheme.typography.caption.fontSize,
-                lineHeight = 15.sp,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.captionStrong,
                 color = Tokens.PrimaryText,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -222,8 +214,7 @@ internal fun MenuRow(label: String, selected: Boolean, onClick: () -> Unit) {
     ) {
         Text(
             label,
-            fontSize = AppTheme.typography.caption.fontSize,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+            style = if (selected) AppTheme.typography.captionStrong else AppTheme.typography.caption,
             color = if (selected) Tokens.Accent else Tokens.OutlineText,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

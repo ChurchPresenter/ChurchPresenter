@@ -32,7 +32,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -135,7 +134,6 @@ internal fun PcoItemsHeader(viewModel: PlanningCenterImportViewModel) {
         Text(
             stringResource(Res.string.planning_center_import_items),
             style = AppTheme.typography.subtitle,
-            fontWeight = FontWeight.Bold,
         )
         Spacer(Modifier.width(12.dp))
         val selectAllInteraction = remember { MutableInteractionSource() }
@@ -211,7 +209,6 @@ internal fun PcoPlanItemRow(
                     Text(
                         pco.title,
                         style = AppTheme.typography.subtitle,
-                        fontWeight = FontWeight.Bold,
                         modifier = Modifier.weight(1f),
                     )
                 }

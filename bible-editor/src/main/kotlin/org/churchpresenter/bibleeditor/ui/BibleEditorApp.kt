@@ -148,7 +148,7 @@ private fun EditorFooter(state: BibleEditorState, now: Long, onClose: () -> Unit
                 else -> stringResource(Res.string.bible_editor_no_changes)
             },
             Modifier.weight(1f),
-            fontSize = AppTheme.typography.caption.fontSize,
+            style = AppTheme.typography.caption,
             color = colors.dim,
         )
         EditorButton(
@@ -188,6 +188,6 @@ private fun Divider() {
 @Composable
 private fun Notice(text: String) {
     Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
-        Text(text, color = editorColors().dim, fontSize = AppTheme.typography.label.fontSize)
+        Text(text, color = editorColors().dim, style = AppTheme.typography.label)
     }
 }

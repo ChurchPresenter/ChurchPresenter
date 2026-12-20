@@ -29,7 +29,6 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
@@ -153,7 +152,6 @@ private fun DetectedVersionPopover(versions: List<VersionGuess>, onClose: () -> 
                 Text(
                     text = stringResource(Res.string.bible_stt_detected_version_title),
                     style = AppTheme.typography.captionStrong,
-                    fontWeight = FontWeight.SemiBold,
                     color = AppTheme.colors.onSurface,
                     modifier = Modifier.weight(1f),
                 )
@@ -205,8 +203,7 @@ private fun DetectedVersionRow(rank: Int, version: VersionGuess) {
         )
         Text(
             text = version.name,
-            style = AppTheme.typography.caption,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionStrong,
             color = if (first) AppTheme.colors.primary else AppTheme.colors.onSurface,
             modifier = Modifier.weight(1f),
         )

@@ -19,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.calendar.generated.resources.Res
@@ -81,7 +80,7 @@ fun ExportToast(outcome: ExportOutcome, onDismiss: () -> Unit, modifier: Modifie
                     text = stringResource(
                         if (failed) Res.string.calendar_export_failed_title else Res.string.calendar_export_saved_title,
                     ).uppercase(),
-                    style = overlineStyle().copy(fontSize = AppTheme.typography.micro.fontSize),
+                    style = overlineStyle(),
                     color = tone,
                     maxLines = 1,
                 )
@@ -90,15 +89,14 @@ fun ExportToast(outcome: ExportOutcome, onDismiss: () -> Unit, modifier: Modifie
                         is ExportOutcome.Saved -> outcome.file.name
                         is ExportOutcome.Failed -> outcome.reason
                     },
-                    style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.caption.fontSize),
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.captionStrong,
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (outcome is ExportOutcome.Saved) {
                     Text(
                         text = outcome.file.parent.orEmpty(),
-                        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+                        style = AppTheme.typography.captionSmall,
                         color = scheme.onSurfaceVariant,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,

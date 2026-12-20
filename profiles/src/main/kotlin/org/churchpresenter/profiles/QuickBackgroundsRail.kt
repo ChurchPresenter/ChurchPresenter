@@ -34,7 +34,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
@@ -100,8 +99,7 @@ internal fun QuickBackgroundsRail(
             PanelCaption(stringResource(Res.string.quick_backgrounds))
             Text(
                 text = "${entries.size} / $QUICK_BACKGROUND_SLOTS",
-                fontSize = AppTheme.typography.overline.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier
                     .clip(AppTheme.shapes.swatch)
@@ -111,7 +109,7 @@ internal fun QuickBackgroundsRail(
         }
         Text(
             text = stringResource(Res.string.quick_backgrounds_help),
-            fontSize = AppTheme.typography.overline.fontSize,
+            style = AppTheme.typography.captionSmall,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             color = AppTheme.colors.onSurfaceVariant,
@@ -389,8 +387,7 @@ private fun SlotChip(slot: Int, modifier: Modifier = Modifier) {
     ) {
         Text(
             text = slot.toString(),
-            fontSize = AppTheme.typography.micro.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.micro,
             color = AppTheme.colors.shine,
         )
     }

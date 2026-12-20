@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.surface.VerticalDivider
 import org.churchpresenter.hosanna.composables.text.Text
@@ -90,13 +89,11 @@ internal fun HealthGrid(status: PlayerMessage.Status?) {
                 Text(
                     stringResource(name),
                     style = AppTheme.typography.captionSmall,
-                    fontWeight = FontWeight.SemiBold,
                     color = if (strained) warn else AppTheme.colors.outline,
                 )
                 Text(
                     value,
-                    style = AppTheme.typography.body,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.bodyStrong,
                     color = if (strained) warn else AppTheme.colors.onSurface,
                     maxLines = 1,
                     modifier = Modifier.padding(top = 3.dp),

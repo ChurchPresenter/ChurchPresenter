@@ -25,7 +25,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -98,7 +97,6 @@ internal fun WizardRail(
             Text(
                 text = stringResource(Res.string.setup_wizard_title),
                 style = AppTheme.typography.title,
-                fontWeight = FontWeight.Bold,
                 color = AppTheme.colors.onSurface,
             )
             Text(
@@ -199,8 +197,7 @@ private fun WizardRailRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = step.title,
-                style = AppTheme.typography.body,
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                style = if (selected) AppTheme.typography.bodyStrong else AppTheme.typography.body,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = titleColor,
@@ -245,8 +242,7 @@ private fun WizardStepMarker(index: Int, selected: Boolean, complete: Boolean) {
         } else {
             Text(
                 text = "${index + 1}",
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmall,
                 color = if (filled) {
                     AppTheme.colors.onPrimary
                 } else {
@@ -294,7 +290,6 @@ internal fun WizardPanelHeader(
             Text(
                 text = title,
                 style = AppTheme.typography.headline,
-                fontWeight = FontWeight.Bold,
                 color = AppTheme.colors.onSurface,
             )
             Text(
@@ -313,7 +308,6 @@ internal fun WizardPanelHeader(
                 Text(
                     text = stringResource(Res.string.setup_step_count, instructionCount),
                     style = AppTheme.typography.captionSmall,
-                    fontWeight = FontWeight.Bold,
                     color = AppTheme.colors.primary,
                 )
             }
@@ -392,7 +386,6 @@ internal fun WizardMockPanel(
             Text(
                 text = title,
                 style = AppTheme.typography.captionStrong,
-                fontWeight = FontWeight.Bold,
                 color = AppTheme.colors.onSurface,
             )
             if (trailing != null) {

@@ -20,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -150,8 +149,6 @@ private fun SetRow(
 ) {
     val shownName = set.name.ifBlank { stringResource(Res.string.profile_sets_default_name, position + 1) }
     val nameStyle = AppTheme.typography.body.copy(
-        fontSize = AppTheme.typography.body.fontSize,
-        fontWeight = FontWeight.Medium,
         color = AppTheme.colors.onSurface,
     )
     MenuRow(onClick = onApply, modifier = Modifier.testTag(profileSetTag(set.id))) {
@@ -184,7 +181,7 @@ private fun SetRow(
         }
         Text(
             stringResource(Res.string.profile_sets_outputs, set.profiles.size),
-            fontSize = AppTheme.typography.captionSmall.fontSize,
+            style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
         )

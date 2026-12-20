@@ -18,9 +18,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.interaction.toggleRow
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
@@ -239,7 +237,7 @@ internal fun AdjustSwitch(
             SwitchControl(checked = checked, onCheckedChange = null)
             Text(
                 stringResource(Res.string.profile_adjust),
-                fontSize = AppTheme.typography.label.fontSize,
+                style = AppTheme.typography.label,
                 color = AppTheme.colors.onSurface,
             )
         }
@@ -247,31 +245,26 @@ internal fun AdjustSwitch(
             // Nothing on the preview to pick until a box is on, so say so plainly, not as a hint.
             Text(
                 stringResource(Res.string.profile_adjust_no_boxes),
-                fontSize = AppTheme.typography.caption.fontSize,
-                lineHeight = 16.sp,
-                fontWeight = FontWeight.Medium,
+                style = AppTheme.typography.caption,
                 color = AppTheme.colors.warning,
                 modifier = Modifier.testTag(ADJUST_NO_BOXES_TAG),
             )
         } else if (checked && boxesOnly) {
             Text(
                 stringResource(Res.string.profile_adjust_guide_boxes),
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                lineHeight = 15.sp,
+                style = AppTheme.typography.captionSmall,
                 color = profilesPalette().faintText,
             )
         } else if (checked) {
             Text(
                 stringResource(if (band) Res.string.profile_adjust_guide_band else Res.string.profile_adjust_guide),
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                lineHeight = 15.sp,
+                style = AppTheme.typography.captionSmall,
                 color = profilesPalette().faintText,
             )
             if (blocks) {
                 Text(
                     stringResource(Res.string.profile_adjust_guide_blocks),
-                    fontSize = AppTheme.typography.captionSmall.fontSize,
-                    lineHeight = 15.sp,
+                    style = AppTheme.typography.captionSmall,
                     color = profilesPalette().faintText,
                 )
             }
@@ -302,8 +295,7 @@ internal fun ResetPositionsKey(
         if (note) {
             Text(
                 stringResource(Res.string.profile_reset_positions_sub),
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                lineHeight = 15.sp,
+                style = AppTheme.typography.captionSmall,
                 color = profilesPalette().faintText,
             )
         }

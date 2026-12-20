@@ -33,7 +33,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -288,7 +287,7 @@ fun RemoteEventDialogContent(
 
             // ── Item details ──────────────────────────────────────────────
             Column {
-                Text(bodyTitle, style = AppTheme.typography.reading, fontWeight = FontWeight.SemiBold)
+                Text(bodyTitle, style = AppTheme.typography.reading)
                 if (event.detail.isNotBlank()) {
                     Spacer(Modifier.height(4.dp))
                     Text(
@@ -462,7 +461,6 @@ private fun RemoteEventHeader(
         Text(
             text = actionLabel,
             style = AppTheme.typography.title,
-            fontWeight = FontWeight.Bold,
             color = typeAccent,
             modifier = Modifier.weight(1f),
         )
@@ -478,7 +476,6 @@ private fun RemoteEventHeader(
                     text = "+$remaining",
                     style = AppTheme.typography.captionSmall,
                     color = AppTheme.colors.onError,
-                    fontWeight = FontWeight.Bold,
                 )
             }
             Spacer(Modifier.width(8.dp))
@@ -512,8 +509,7 @@ private fun RemoteClientIdentity(
             if (event.clientLabel.isNotBlank()) {
                 Text(
                     text = event.clientLabel,
-                    style = AppTheme.typography.caption,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.captionStrong,
                     color = when {
                         isClientKnownAllowed -> AppTheme.colors.primary
                         isClientKnownBlocked -> AppTheme.colors.error
@@ -557,7 +553,6 @@ private fun RemoteClientIdentity(
             Text(
                 stringResource(Res.string.instance_link_follower_badge),
                 style = AppTheme.typography.captionSmall,
-                fontWeight = FontWeight.SemiBold,
                 color = AppTheme.colors.primary,
             )
         }

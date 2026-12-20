@@ -25,7 +25,6 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.text.Text
@@ -262,8 +261,7 @@ private fun ValueChip(text: String, x: Dp, y: Dp, accent: Boolean) {
     val semantic = AppTheme.colors
     Text(
         text = text,
-        fontSize = AppTheme.typography.micro.fontSize,
-        fontWeight = FontWeight.SemiBold,
+        style = AppTheme.typography.micro,
         color = if (accent) semantic.onAdjustAccent else semantic.onAdjustHandle,
         modifier = Modifier
             .offset(x, y)

@@ -23,7 +23,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.toComposeImageBitmap
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
@@ -121,7 +120,7 @@ private fun PresentationTabScope.PresentationFileBar(viewModel: PresentationView
                     viewModel.slideFiles.size,
                     viewModel.totalSlides,
                 ),
-                style = AppTheme.typography.captionStrong.copy(fontWeight = FontWeight.SemiBold),
+                style = AppTheme.typography.captionStrong,
                 color = AppTheme.colors.primary,
             )
         }
@@ -269,7 +268,7 @@ private fun PresentationTabScope.PresentationRecentFiles(viewModel: Presentation
         ) {
             Text(
                 text = stringResource(Res.string.recent),
-                style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Medium),
+                style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f),
             )
             Tooltip(text = stringResource(Res.string.clear_recents)) {

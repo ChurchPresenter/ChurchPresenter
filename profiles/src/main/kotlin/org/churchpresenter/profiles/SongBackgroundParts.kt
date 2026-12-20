@@ -33,10 +33,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import org.churchpresenter.hosanna.composables.interaction.chipClick
@@ -54,9 +52,7 @@ import org.jetbrains.compose.resources.painterResource
 internal fun PanelCaption(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        fontSize = AppTheme.typography.micro.fontSize,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 0.9.sp,
+        style = AppTheme.typography.overline,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
         modifier = modifier,
@@ -90,8 +86,7 @@ internal fun Segment(label: String, selected: Boolean, enabled: Boolean = true, 
     ) {
         Text(
             text = label,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            style = AppTheme.typography.captionSmall,
             maxLines = 1,
             color = if (selected) {
                 AppTheme.colors.onPrimary
@@ -130,8 +125,7 @@ internal fun CategoryPill(label: String, selected: Boolean, onClick: () -> Unit)
     ) {
         Text(
             text = label,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            style = AppTheme.typography.captionSmall,
             maxLines = 1,
             color = if (selected) {
                 AppTheme.colors.onSecondaryContainer
@@ -166,8 +160,7 @@ internal fun PresetButton(label: String, selected: Boolean, modifier: Modifier =
     ) {
         Text(
             text = label,
-            fontSize = AppTheme.typography.overline.fontSize,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            style = AppTheme.typography.captionSmall,
             maxLines = 1,
             color = if (selected) {
                 AppTheme.colors.onSecondaryContainer
@@ -231,8 +224,7 @@ internal fun SwatchTile(
         }
         Text(
             text = label,
-            fontSize = AppTheme.typography.overline.fontSize,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+            style = AppTheme.typography.captionSmall,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             color = if (selected) {
@@ -284,8 +276,7 @@ internal fun PanelSlider(label: String, readout: String, value: Int, max: Int, o
             PanelCaption(label, Modifier.weight(1f))
             Text(
                 text = readout,
-                fontSize = AppTheme.typography.overline.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.primary,
             )
         }

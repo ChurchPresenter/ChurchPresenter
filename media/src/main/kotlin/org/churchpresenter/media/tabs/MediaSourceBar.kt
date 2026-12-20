@@ -28,7 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
@@ -239,7 +238,7 @@ private fun MediaTabScope.MediaSourceActions(viewModel: MediaViewModel) {
         if (viewModel.isLoaded) {
             Text(
                 text = stringResource(Res.string.media_now_playing),
-                style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.SemiBold),
+                style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.primary,
             )
         }
@@ -353,7 +352,7 @@ private fun MediaTabScope.MediaRecentBar(viewModel: MediaViewModel) {
         ) {
             Text(
                 stringResource(Res.string.recent),
-                style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Medium),
+                style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f),
             )
             Tooltip(text = stringResource(Res.string.clear_recents)) {

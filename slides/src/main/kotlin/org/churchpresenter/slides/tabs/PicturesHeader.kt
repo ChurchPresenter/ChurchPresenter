@@ -26,7 +26,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
@@ -179,7 +178,7 @@ private fun PicturesTabScope.PicturesRecentBar(viewModel: PicturesViewModel) {
         ) {
             Text(
                 text = stringResource(Res.string.recent),
-                style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Medium),
+                style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f),
             )
             Tooltip(text = stringResource(Res.string.clear_recents)) {
@@ -244,9 +243,7 @@ private fun PicturesTabScope.PicturesHintRow(withAudio: Boolean) {
         if (navLabel.isNotEmpty() || rowLabel.isNotEmpty()) {
             Text(
                 text = stringResource(Res.string.pictures_arrow_key_hint, navLabel, rowLabel),
-                style = AppTheme.typography.caption.copy(
-                    fontSize = AppTheme.typography.captionSmall.fontSize,
-                ),
+                style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.onSurface.copy(alpha = 0.38f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -259,9 +256,7 @@ private fun PicturesTabScope.PicturesHintRow(withAudio: Boolean) {
         }
         Text(
             text = stringResource(Res.string.pictures_reorder_hint),
-            style = AppTheme.typography.caption.copy(
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-            ),
+            style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurface.copy(alpha = 0.38f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -286,9 +281,7 @@ private fun PicturesTabScope.PicturesAudioKeyHints() {
         )
         Text(
             text = stringResource(words, key),
-            style = AppTheme.typography.caption.copy(
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-            ),
+            style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurface.copy(alpha = 0.38f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

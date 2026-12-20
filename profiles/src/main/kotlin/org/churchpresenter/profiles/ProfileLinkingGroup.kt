@@ -69,7 +69,7 @@ internal fun LinkingGroup(link: ProfileLink, candidates: List<OutputProfile>, ac
             link.followers.isNotEmpty() -> SettingsWideRow {
                 Text(
                     stringResource(Res.string.profile_linking_master, joinFollowers(link)),
-                    fontSize = AppTheme.typography.label.fontSize,
+                    style = AppTheme.typography.label,
                 )
             }
             candidates.isEmpty() -> SettingsWideRow { LinkingNote(stringResource(Res.string.profile_link_no_master)) }
@@ -125,7 +125,7 @@ private fun SectionMasterRows(
     actions: ProfileLinkActions,
 ) {
     SettingsWideRow {
-        Text(stringResource(Res.string.profile_link_sections), fontSize = AppTheme.typography.label.fontSize)
+        Text(stringResource(Res.string.profile_link_sections), style = AppTheme.typography.label)
         LinkingNote(stringResource(Res.string.profile_link_sections_sub, main.displayName()))
     }
     val options = listOf(main.id to stringResource(Res.string.profile_section_main, main.displayName())) +
@@ -160,7 +160,7 @@ internal fun CreateLinkedAction(onCreate: () -> Unit) {
 
 @Composable
 private fun LinkingNote(text: String) {
-    Text(text, fontSize = AppTheme.typography.caption.fontSize, color = profilesPalette().faintText)
+    Text(text, style = AppTheme.typography.caption, color = profilesPalette().faintText)
 }
 
 /** Test handle for the master picker. */

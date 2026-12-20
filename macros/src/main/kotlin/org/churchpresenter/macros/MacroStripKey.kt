@@ -23,7 +23,6 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.feedback.Tooltip
@@ -114,8 +113,7 @@ private fun StripKeyFace(
         } else {
             Text(
                 initials(name),
-                fontSize = AppTheme.typography.subtitle.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.subtitle,
                 color = if (running) AppTheme.colors.shine else color,
                 modifier = Modifier.padding(bottom = 3.dp),
             )

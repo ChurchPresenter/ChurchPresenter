@@ -8,7 +8,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.songs.sectionOrderAbbreviation
@@ -34,7 +33,7 @@ fun SectionOrderTokens(order: List<String>, asWrittenLabel: String, modifier: Mo
         if (order.isEmpty()) {
             Text(
                 text = asWrittenLabel,
-                fontSize = AppTheme.typography.captionSmall.fontSize,
+                style = AppTheme.typography.captionSmall,
                 color = muted,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -46,8 +45,7 @@ fun SectionOrderTokens(order: List<String>, asWrittenLabel: String, modifier: Mo
             Text(
                 text = sectionOrderAbbreviation(key),
                 fontFamily = AppTheme.typography.code.fontFamily,
-                fontSize = AppTheme.typography.overline.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmall,
                 color = ink,
                 maxLines = 1,
                 softWrap = false,
@@ -58,7 +56,7 @@ fun SectionOrderTokens(order: List<String>, asWrittenLabel: String, modifier: Mo
         if (order.size > ORDER_TOKENS_SHOWN) {
             Text(
                 text = "+${order.size - ORDER_TOKENS_SHOWN}",
-                fontSize = AppTheme.typography.captionSmall.fontSize,
+                style = AppTheme.typography.captionSmall,
                 color = muted,
                 maxLines = 1,
                 softWrap = false,

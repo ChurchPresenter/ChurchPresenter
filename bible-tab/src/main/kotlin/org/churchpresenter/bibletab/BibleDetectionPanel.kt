@@ -230,7 +230,7 @@ private fun DetectionStatusRow(
                 Spacer(Modifier.width(5.dp))
                 Text(
                     text = statusText,
-                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize),
+                    style = AppTheme.typography.captionSmall,
                     color = if (statusIsError) {
                         AppTheme.colors.error
                     } else {

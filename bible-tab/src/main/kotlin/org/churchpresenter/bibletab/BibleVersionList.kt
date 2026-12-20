@@ -36,7 +36,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
@@ -199,8 +198,9 @@ private fun BibleVersionRows(
                     ) {
                         Text(
                             text = entry.name,
-                            style = AppTheme.typography.body,
-                            fontWeight = if (entry.place != null) FontWeight.SemiBold else FontWeight.Medium,
+                            style = with(AppTheme.typography) {
+                                if (entry.place != null) bodyStrong else body
+                            },
                             color = colors.ink,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -230,7 +230,6 @@ private fun PlaceBadge(place: Int) {
         Text(
             text = (place + 1).toString(),
             style = AppTheme.typography.captionSmall,
-            fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(horizontal = 7.dp, vertical = 1.dp),
         )
     }

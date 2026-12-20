@@ -13,7 +13,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
@@ -85,7 +84,6 @@ fun CalendarEnrollQrContent(enrollment: CalendarEnrollment, onDismiss: () -> Uni
                 text = stringResource(Res.string.calendar_enroll_qr_body),
                 style = AppTheme.typography.body,
                 textAlign = TextAlign.Center,
-                fontWeight = FontWeight.Medium,
             )
             StandardButton(
                 text = stringResource(Res.string.close),
@@ -110,7 +108,6 @@ internal fun CalendarInviteFailedContent(status: CalendarSyncStatus, onDismiss: 
                 text = stringResource(Res.string.calendar_enroll_invite_failed),
                 style = AppTheme.typography.body,
                 textAlign = TextAlign.Center,
-                fontWeight = FontWeight.Medium,
             )
             Text(
                 text = calendarSyncStatusText(status),

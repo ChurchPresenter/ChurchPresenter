@@ -20,7 +20,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -91,7 +90,6 @@ fun SettingsSection(
             Text(
                 text = title,
                 style = AppTheme.typography.subtitle,
-                fontWeight = FontWeight.SemiBold,
                 color = AppTheme.colors.onSurface,
                 modifier = Modifier.padding(start = 9.dp),
             )

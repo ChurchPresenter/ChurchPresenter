@@ -15,7 +15,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.text.Text
@@ -58,7 +57,6 @@ fun SettingsCard(
                 Text(
                     text = title,
                     style = AppTheme.typography.subtitle,
-                    fontWeight = FontWeight.Bold,
                     color = AppTheme.colors.onSurface,
                 )
                 if (subtitle != null) {
@@ -89,7 +87,6 @@ fun SettingsCardBadge(text: String, container: Color, content: Color) {
     Text(
         text = text,
         style = AppTheme.typography.captionSmall,
-        fontWeight = FontWeight.SemiBold,
         color = content,
         modifier = Modifier
             .clip(CircleShape)

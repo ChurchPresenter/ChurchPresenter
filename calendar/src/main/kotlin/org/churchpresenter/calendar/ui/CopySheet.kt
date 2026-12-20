@@ -25,7 +25,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -136,7 +135,7 @@ fun CopySheet(
                         },
                         shortDate(date),
                     ),
-                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+                    style = AppTheme.typography.captionSmall,
                     color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -298,15 +297,13 @@ private fun DatePreview(dates: List<LocalDate>, monthly: Boolean, hasServices: (
                 ) {
                     Text(
                         text = (index + 1).toString(),
-                        style = AppTheme.typography.captionSmall
-                            .copy(fontSize = AppTheme.typography.micro.fontSize),
-                        fontWeight = FontWeight.Bold,
+                        style = AppTheme.typography.micro,
                         color = scheme.onSurfaceVariant.copy(alpha = CARD_BORDER),
                         modifier = Modifier.width(PREVIEW_INDEX),
                     )
                     Text(
                         text = day.format(LONG_DATE.withLocale(Locale.getDefault())),
-                        style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.captionSmall.fontSize),
+                        style = AppTheme.typography.captionSmall,
                         color = scheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -315,9 +312,7 @@ private fun DatePreview(dates: List<LocalDate>, monthly: Boolean, hasServices: (
                     if (clash) {
                         Text(
                             text = stringResource(Res.string.calendar_copy_clash),
-                            style = AppTheme.typography.captionSmall
-                                .copy(fontSize = AppTheme.typography.micro.fontSize),
-                            fontWeight = FontWeight.Bold,
+                            style = AppTheme.typography.micro,
                             color = scheme.tertiary,
                             modifier = Modifier
                                 .clip(AppTheme.shapes.tag)

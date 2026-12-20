@@ -316,14 +316,14 @@ internal fun EmptyBody(title: String, hint: String) {
     ) {
         Text(
             text = title,
-            style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.caption.fontSize),
+            style = AppTheme.typography.caption,
             color = scheme.onSurfaceVariant,
         )
         if (hint.isNotBlank()) {
             Spacer(Modifier.height(3.dp))
             Text(
                 text = hint,
-                style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+                style = AppTheme.typography.captionSmall,
                 color = scheme.onSurfaceVariant.copy(alpha = 0.7f),
             )
         }

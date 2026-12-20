@@ -53,7 +53,7 @@ internal fun TransposeOverlay(steps: Int, onStep: (Int?) -> Unit, modifier: Modi
         Text(
             text = stringResource(Res.string.preview_transpose, if (steps > 0) "+$steps" else "$steps"),
             color = if (steps == 0) ink.copy(alpha = 0.6f) else ink,
-            fontSize = AppTheme.typography.micro.fontSize,
+            style = AppTheme.typography.micro,
             modifier = Modifier
                 .linkClick(enabled = steps != 0) { onStep(null) }
                 .padding(horizontal = 3.dp, vertical = 2.dp),

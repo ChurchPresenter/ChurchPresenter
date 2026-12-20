@@ -36,7 +36,6 @@ import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -341,10 +340,7 @@ internal fun SlideThumbnail(
             Text(
                 modifier = Modifier.weight(1f),
                 text = stringResource(Res.string.slide_number, slideNumber),
-                style = AppTheme.typography.captionSmall.copy(
-                    fontSize = AppTheme.typography.captionSmall.fontSize,
-                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
-                ),
+                style = AppTheme.typography.captionSmall,
                 color = if (isSelected) {
                     AppTheme.colors.onSurface
                 } else {

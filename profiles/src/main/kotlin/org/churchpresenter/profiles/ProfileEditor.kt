@@ -379,7 +379,7 @@ private fun GeneralPageWithLinks(
 private fun NotShownNote(page: ProfilePage) {
     Text(
         text = stringResource(Res.string.profile_page_not_shown, page.label()),
-        fontSize = AppTheme.typography.caption.fontSize,
+        style = AppTheme.typography.caption,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = Modifier.padding(top = 12.dp),
     )

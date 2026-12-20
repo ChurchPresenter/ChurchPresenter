@@ -29,7 +29,6 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.companionsatellite.CompanionConnectionStatus
@@ -528,7 +527,7 @@ private fun CompanionPlacements(
 ) {
     Text(
         stringResource(Res.string.companion_satellite_show_in),
-        style = AppTheme.typography.body.copy(fontWeight = FontWeight.Medium),
+        style = AppTheme.typography.body,
     )
     Spacer(Modifier.height(2.dp))
     Text(

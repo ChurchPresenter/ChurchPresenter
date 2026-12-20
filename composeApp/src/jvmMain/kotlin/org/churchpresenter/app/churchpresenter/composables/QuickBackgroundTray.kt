@@ -27,10 +27,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.text.Text
@@ -141,9 +139,7 @@ private fun TrayHeader(
             )
             Text(
                 text = stringResource(Res.string.quick_backgrounds).uppercase(),
-                fontSize = AppTheme.typography.micro.fontSize,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 0.9.sp,
+                style = AppTheme.typography.overline,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = AppTheme.colors.onSurfaceVariant,
@@ -230,7 +226,7 @@ private fun TrayHint() {
     if (first == null || last == null || first == last) return
     Text(
         text = stringResource(Res.string.quick_background_hint, first.label(), last.label()),
-        fontSize = AppTheme.typography.micro.fontSize,
+        style = AppTheme.typography.micro,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
@@ -272,10 +268,9 @@ private fun QuickBackgroundTile(
             }
             Text(
                 text = name,
-                fontSize = AppTheme.typography.micro.fontSize,
+                style = AppTheme.typography.micro,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
                 color = if (active) {
                     AppTheme.colors.onSurface
                 } else {
@@ -323,8 +318,7 @@ private fun SlotBadge(slot: Int, modifier: Modifier = Modifier) {
     ) {
         Text(
             text = slot.toString(),
-            fontSize = AppTheme.typography.micro.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.micro,
             color = AppTheme.colors.shine.copy(alpha = SLOT_INK_ALPHA),
         )
     }

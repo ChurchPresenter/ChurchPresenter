@@ -22,7 +22,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.canvas.deckLinkModeSize
@@ -163,7 +162,7 @@ internal fun ProfileMergeCard(
             if (note != null) {
                 Text(
                     stringResource(note),
-                    fontSize = AppTheme.typography.captionSmall.fontSize,
+                    style = AppTheme.typography.captionSmall,
                     color = profilesPalette().faintText,
                 )
             }
@@ -252,8 +251,7 @@ private fun MergeStatus(size: Pair<Int, Int>?, problem: MergeProblem?) {
             MergeProblem.NOT_FOLLOWING -> stringResource(Res.string.profile_merge_not_following)
             MergeProblem.NOT_A_RECTANGLE -> stringResource(Res.string.profile_merge_not_rectangle)
         },
-        fontSize = AppTheme.typography.caption.fontSize,
-        fontWeight = if (problem == null) FontWeight.SemiBold else FontWeight.Normal,
+        style = if (problem == null) AppTheme.typography.captionStrong else AppTheme.typography.caption,
         color = if (problem == null) AppTheme.colors.onSurface else AppTheme.colors.error,
     )
 }
@@ -363,7 +361,7 @@ private fun MergeMap(
         // Labels in order under the map; the map itself stays a plain drawing.
         Text(
             text = rects.joinToString("  ·  ") { (t, _) -> labels[t.output] ?: t.output },
-            fontSize = AppTheme.typography.captionSmall.fontSize,
+            style = AppTheme.typography.captionSmall,
             color = textColor,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),

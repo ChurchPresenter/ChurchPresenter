@@ -27,11 +27,8 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.sharedui.guide.GuideTarget
 import org.churchpresenter.strings.generated.resources.Res
@@ -160,15 +157,12 @@ private fun HintBubble(hint: String, modifier: Modifier) {
         Text(
             stringResource(Res.string.helper_name).uppercase(),
             color = spotlightGold(),
-            fontSize = AppTheme.typography.overline.fontSize,
-            fontWeight = FontWeight.ExtraBold,
-            letterSpacing = 0.1.em,
+            style = AppTheme.typography.overline,
         )
         Text(
             hint,
             color = AppTheme.colors.onSurface,
-            fontSize = AppTheme.typography.label.fontSize,
-            lineHeight = 18.sp,
+            style = AppTheme.typography.label,
             modifier = Modifier.padding(top = 3.dp),
         )
     }

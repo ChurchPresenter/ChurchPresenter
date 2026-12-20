@@ -140,7 +140,7 @@ internal fun ColumnScope.BibleSearchResults(
  */
 @Composable
 private fun SearchResultText(result: BibleSearch, query: String, italicBrackets: Boolean, showMatchOnly: Boolean) {
-    val bodyStyle = AppTheme.typography.body.copy(lineHeight = AppTheme.typography.body.fontSize * 1.55f)
+    val bodyStyle = AppTheme.typography.body
     val primaryLine = markedText(result.verseText, query, italicBrackets)
     if (result.matchedIn.isEmpty()) {
         Text(text = primaryLine, style = bodyStyle, color = AppTheme.colors.onSurface)

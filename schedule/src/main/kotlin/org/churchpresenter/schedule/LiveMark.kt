@@ -12,7 +12,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.hosanna.composables.text.Text
@@ -50,7 +49,6 @@ internal fun ScheduleRowLiveBadge() {
     Text(
         text = stringResource(Res.string.schedule_live_badge),
         style = AppTheme.typography.captionSmall,
-        fontWeight = FontWeight.Bold,
         color = tone,
         maxLines = 1,
         softWrap = false,
@@ -86,7 +84,6 @@ internal fun ScheduleLeftOffBar() {
         Text(
             text = stringResource(Res.string.schedule_left_off),
             style = AppTheme.typography.captionSmall,
-            fontWeight = FontWeight.Bold,
             color = tone,
             maxLines = 1,
             softWrap = false,

@@ -21,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_export_church_address
 import org.churchpresenter.calendar.generated.resources.calendar_export_church_name
@@ -66,10 +65,7 @@ internal fun ExportTab(
 ) {
     Text(
         text = stringResource(Res.string.calendar_export_note),
-        style = AppTheme.typography.caption.copy(
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            lineHeight = 16.sp,
-        ),
+        style = AppTheme.typography.captionSmall,
         color = AppTheme.colors.onSurfaceVariant,
     )
     LogoRow(settings.logoPath, onChooseLogo, onRemove = { onChange(settings.copy(logoPath = "")) })
@@ -87,10 +83,7 @@ internal fun ExportTab(
     SheetOverline(stringResource(Res.string.calendar_export_public_heading), Modifier)
     Text(
         text = stringResource(Res.string.calendar_export_public_note),
-        style = AppTheme.typography.caption.copy(
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            lineHeight = 16.sp,
-        ),
+        style = AppTheme.typography.captionSmall,
         color = AppTheme.colors.onSurfaceVariant,
     )
     if (sections.isEmpty()) {

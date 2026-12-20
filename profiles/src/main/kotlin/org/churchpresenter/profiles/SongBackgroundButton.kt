@@ -29,7 +29,6 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
@@ -113,14 +112,13 @@ fun SongBackgroundButton(
             BackgroundChipSwatch(shown)
             Text(
                 text = stringResource(Res.string.background),
-                fontSize = AppTheme.typography.caption.fontSize,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.captionStrong,
                 maxLines = 1,
                 color = ink,
             )
             Text(
                 text = "⌄",
-                fontSize = AppTheme.typography.captionSmall.fontSize,
+                style = AppTheme.typography.captionSmall,
                 color = ink,
                 modifier = Modifier.rotate(caret),
             )

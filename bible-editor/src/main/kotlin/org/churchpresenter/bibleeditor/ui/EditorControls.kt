@@ -26,12 +26,10 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.buttonClick
 import org.churchpresenter.hosanna.composables.interaction.iconClick
@@ -39,7 +37,6 @@ import org.churchpresenter.hosanna.composables.interaction.tabSelect
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.DefaultAppShapes
-import org.churchpresenter.theme.TypeSizes
 import org.churchpresenter.theme.keyboardFocusRing
 
 /** The window's colors, every one a role of the app's theme. */
@@ -108,7 +105,7 @@ internal fun EditorButton(
     tone: ButtonTone = ButtonTone.KEY,
     enabled: Boolean = true,
     height: Dp = 34.dp,
-    fontSize: TextUnit = TypeSizes.label,
+    textStyle: TextStyle = AppTheme.typography.label,
     contentPadding: PaddingValues = PaddingValues(horizontal = 12.dp),
     colors: EditorColors = editorColors(),
     leading: (@Composable RowScope.() -> Unit)? = null,
@@ -143,10 +140,9 @@ internal fun EditorButton(
         Text(
             text,
             color = ink,
-            fontSize = fontSize,
+            style = textStyle,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            fontWeight = if (tone == ButtonTone.PRIMARY) FontWeight.Bold else FontWeight.SemiBold,
         )
         trailing?.invoke(this)
     }
@@ -210,9 +206,7 @@ internal fun Pill(text: String, background: Color, ink: Color, modifier: Modifie
         Text(
             text.uppercase(),
             color = ink,
-            fontSize = AppTheme.typography.overline.fontSize,
-            fontWeight = FontWeight.ExtraBold,
-            letterSpacing = 0.7.sp,
+            style = AppTheme.typography.overline,
         )
     }
 }
@@ -224,7 +218,7 @@ internal fun SegmentTrack(
     selected: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    fontSize: TextUnit = TypeSizes.caption,
+    textStyle: TextStyle = AppTheme.typography.label,
 ) {
     val colors = editorColors()
     Row(
@@ -249,8 +243,7 @@ internal fun SegmentTrack(
             ) {
                 Text(
                     label,
-                    fontSize = fontSize,
-                    fontWeight = FontWeight.SemiBold,
+                    style = textStyle,
                     maxLines = 1,
                     color = if (on) colors.ink else colors.dim,
                     overflow = TextOverflow.Ellipsis,
@@ -265,15 +258,12 @@ internal fun SegmentTrack(
 internal fun Caption(
     text: String,
     modifier: Modifier = Modifier,
-    fontSize: TextUnit = TypeSizes.overline,
 ) {
     Text(
         text.uppercase(),
         modifier = modifier,
         color = editorColors().faint,
-        fontSize = fontSize,
-        fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 1.2.sp,
+        style = AppTheme.typography.overline,
     )
 }
 

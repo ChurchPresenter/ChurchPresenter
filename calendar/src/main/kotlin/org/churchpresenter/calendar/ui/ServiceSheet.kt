@@ -246,7 +246,7 @@ private fun ServiceFields(
                     Res.string.calendar_invalid_time,
                     clockText(EXAMPLE_TIME, LocalUse24HourClock.current),
                 ),
-                style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+                style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.error,
             )
         }

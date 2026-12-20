@@ -36,7 +36,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
@@ -44,7 +43,6 @@ import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
@@ -184,7 +182,6 @@ private fun CrossReferenceCard(
                 Text(
                     text = row.label,
                     style = AppTheme.typography.captionStrong,
-                    fontWeight = FontWeight.Bold,
                     color = if (row.available) {
                         AppTheme.colors.primary
                     } else {
@@ -205,7 +202,7 @@ private fun CrossReferenceCard(
             if (row.preview.isNotEmpty()) {
                 Text(
                     text = row.preview,
-                    style = AppTheme.typography.caption.copy(lineHeight = 12.sp * 1.55f),
+                    style = AppTheme.typography.caption,
                     color = AppTheme.colors.onSurfaceVariant,
                 )
             }
@@ -336,7 +333,6 @@ private fun CrossReferenceHeader(
         Text(
             text = title,
             style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.SemiBold,
             color = AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -514,7 +510,7 @@ internal fun CrossRefChip(
             )
             Text(
                 text = count.toString(),
-                style = AppTheme.typography.captionSmall.copy(fontSize = AppTheme.typography.micro.fontSize),
+                style = AppTheme.typography.micro,
                 color = accent,
                 maxLines = 1,
             )

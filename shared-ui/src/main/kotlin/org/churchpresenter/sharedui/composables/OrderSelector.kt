@@ -33,10 +33,8 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import kotlinx.coroutines.flow.first
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -140,11 +138,7 @@ fun OrderSelector(
             ) {
                 Text(
                     text = primaryName,
-                    style = AppTheme.typography.caption.copy(
-                        fontSize = AppTheme.typography.caption.fontSize,
-                        lineHeight = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    ),
+                    style = AppTheme.typography.captionStrong,
                     color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -351,9 +345,7 @@ private fun OrderRow(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                val nameStyle = AppTheme.typography.body.copy(
-                    fontSize = AppTheme.typography.label.fontSize,
-                    fontWeight = if (isPrimary) FontWeight.SemiBold else FontWeight.Medium,
+                val nameStyle = (if (isPrimary) AppTheme.typography.bodyStrong else AppTheme.typography.body).copy(
                     color = AppTheme.colors.onSurface,
                 )
                 if (rename != null) {
@@ -414,8 +406,7 @@ private fun OrderIndexBadge(index: Int, isPrimary: Boolean) {
     ) {
         Text(
             text = "${index + 1}",
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionSmall,
             color = if (isPrimary) {
                 AppTheme.colors.onPrimary
             } else {

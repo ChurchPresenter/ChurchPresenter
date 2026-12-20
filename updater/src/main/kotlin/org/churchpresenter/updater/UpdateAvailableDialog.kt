@@ -15,7 +15,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.field.Dropdown
@@ -233,8 +232,7 @@ internal fun UpdateAvailableContent(
                 ) {
                     Text(
                         text = stringResource(Res.string.update_dialog_check_interval),
-                        style = AppTheme.typography.body,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppTheme.typography.bodyStrong,
                         modifier = Modifier.weight(1f),
                     )
                     UpdateIntervalDropdown(

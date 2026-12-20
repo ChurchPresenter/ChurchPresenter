@@ -30,9 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import org.churchpresenter.core.models.text.TextBackdrop
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -226,8 +224,7 @@ private fun BackdropModeRow(backdrop: TextBackdrop, onModeChange: (TextBackdropM
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = stringResource(mode.label),
-                    fontSize = AppTheme.typography.overline.fontSize,
-                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                    style = AppTheme.typography.captionSmall,
                     color = ink,
                     maxLines = 1,
                 )
@@ -446,9 +443,7 @@ private fun FieldGroup(title: String, fields: @Composable () -> Unit) {
 private fun SectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        fontSize = AppTheme.typography.overline.fontSize,
-        fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 0.8.sp,
+        style = AppTheme.typography.overline,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = modifier,
     )

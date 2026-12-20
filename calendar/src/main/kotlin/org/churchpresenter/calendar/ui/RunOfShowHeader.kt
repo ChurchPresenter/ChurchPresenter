@@ -27,7 +27,6 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.pointer.PointerButton
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_all_manual
@@ -98,7 +97,7 @@ internal fun RunOfShowHeader(
     ) {
         Text(
             text = runMeta(service),
-            style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+            style = AppTheme.typography.captionSmall,
             color = scheme.onSurfaceVariant,
             maxLines = 1,
             modifier = Modifier.weight(1f),
@@ -254,8 +253,7 @@ private fun AttentionChip(count: Int) {
                 } else {
                     stringResource(Res.string.calendar_needs_attention, count)
                 },
-                style = AppTheme.typography.captionSmall.copy(fontSize = AppTheme.typography.micro.fontSize),
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.micro,
                 color = danger.ink,
                 maxLines = 1,
                 softWrap = false,

@@ -26,7 +26,6 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -225,8 +224,7 @@ internal fun ShortcutsToolbar(filter: ShortcutFilter, conflictCount: Int, pressF
             ) {
                 Text(
                     text = filter.pressed?.label() ?: stringResource(Res.string.shortcut_search_press_prompt),
-                    style = AppTheme.typography.body,
-                    fontWeight = if (filter.pressed != null) FontWeight.Bold else FontWeight.Normal,
+                    style = if (filter.pressed != null) AppTheme.typography.bodyStrong else AppTheme.typography.body,
                     color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

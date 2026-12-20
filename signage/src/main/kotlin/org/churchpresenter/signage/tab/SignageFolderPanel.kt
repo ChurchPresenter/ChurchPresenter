@@ -23,7 +23,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
@@ -304,8 +303,7 @@ private fun PlaylistName(name: String, beside: String? = null) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
             name,
-            style = AppTheme.typography.body,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.bodyStrong,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f, fill = false),

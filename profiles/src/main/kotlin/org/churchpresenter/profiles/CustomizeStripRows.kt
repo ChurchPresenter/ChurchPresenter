@@ -10,9 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.ElementOffset
 import org.churchpresenter.strings.generated.resources.Res
@@ -90,10 +88,7 @@ internal fun StripRow(label: String, content: @Composable () -> Unit) {
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(
             text = label.uppercase(),
-            style = AppTheme.typography.captionSmall,
-            fontWeight = FontWeight.Bold,
-            fontSize = AppTheme.typography.overline.fontSize,
-            letterSpacing = STRIP_CAPTION_TRACKING,
+            style = AppTheme.typography.overline,
             color = AppTheme.colors.tertiary,
             modifier = Modifier.width(STRIP_CAPTION_WIDTH),
         )
@@ -128,4 +123,3 @@ private val MARGIN_FIELD_WIDTH = 76.dp
  * the column has 402 inside its padding, so anything up to 82 here still keeps them on one line.
  */
 private val STRIP_CAPTION_WIDTH = 72.dp
-private val STRIP_CAPTION_TRACKING = 0.9.sp

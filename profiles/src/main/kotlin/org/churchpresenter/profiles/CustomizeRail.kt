@@ -1,8 +1,6 @@
 package org.churchpresenter.profiles
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.strings.generated.resources.Res
@@ -19,8 +17,6 @@ import org.jetbrains.compose.resources.stringResource
  * Style tabs above the control column now (`ProfileEditor`'s `StyleTabs`), which keep its test tags.
  */
 
-private val CAPTION_TRACKING = 0.9.sp
-
 @Composable
 internal fun displayModeLabel(mode: String): String = when (shownDisplayMode(mode)) {
     Constants.DISPLAY_MODE_STAGE_MONITOR -> stringResource(Res.string.display_stage_monitor)
@@ -33,10 +29,7 @@ internal fun displayModeLabel(mode: String): String = when (shownDisplayMode(mod
 internal fun CustomizeCaption(label: String) {
     Text(
         text = label.uppercase(),
-        style = AppTheme.typography.captionSmall,
-        fontWeight = FontWeight.Bold,
-        fontSize = AppTheme.typography.overline.fontSize,
-        letterSpacing = CAPTION_TRACKING,
+        style = AppTheme.typography.overline,
         color = AppTheme.colors.tertiary,
     )
 }

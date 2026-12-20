@@ -20,10 +20,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.calendar.generated.resources.Res
 import org.churchpresenter.calendar.generated.resources.calendar_cue_fire_now
 import org.churchpresenter.calendar.generated.resources.calendar_cue_fired_at
@@ -77,8 +75,7 @@ internal fun CueStatusChip(status: CueStatus, cue: ScheduleItem.CueItem, startTi
     }
     Text(
         text = text,
-        style = AppTheme.typography.captionSmall.copy(fontSize = AppTheme.typography.micro.fontSize),
-        fontWeight = FontWeight.Bold,
+        style = AppTheme.typography.micro,
         color = color,
         maxLines = 1,
         softWrap = false,
@@ -125,11 +122,7 @@ private fun CueBadge(action: String, ink: Float) {
     val scheme = AppTheme.colors
     Text(
         text = badge.uppercase(),
-        style = AppTheme.typography.captionSmall.copy(
-            fontSize = AppTheme.typography.micro.fontSize,
-            letterSpacing = 0.4.sp,
-        ),
-        fontWeight = FontWeight.ExtraBold,
+        style = AppTheme.typography.overline,
         color = scheme.tertiary.copy(alpha = ink),
         modifier = Modifier
             .clip(AppTheme.shapes.tag)
@@ -187,8 +180,7 @@ internal fun CueRow(
         )
         Text(
             text = cueTimeText(cue, startTime),
-            style = AppTheme.typography.captionSmall.copy(fontSize = AppTheme.typography.overline.fontSize),
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionSmall,
             color = if (on) scheme.primary else scheme.onSurfaceVariant.copy(alpha = DIM_ALPHA),
             maxLines = 1,
             modifier = Modifier.width(rowTimeColumnWidth()),
@@ -217,8 +209,7 @@ internal fun CueRow(
                 }
                 Text(
                     text = cue.label.ifBlank { cueActionLabel(cue.action) },
-                    style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.caption.fontSize),
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.captionStrong,
                     color = if (problem == null) scheme.onSurface.copy(alpha = ink) else scheme.error,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -226,7 +217,7 @@ internal fun CueRow(
             }
             Text(
                 text = cueSubtitle(cue),
-                style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.micro.fontSize),
+                style = AppTheme.typography.micro,
                 color = scheme.onSurfaceVariant.copy(alpha = ink),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

@@ -23,7 +23,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -97,8 +96,7 @@ internal fun LookPopover(
         ) {
             Text(
                 roleLabel(role),
-                fontSize = AppTheme.typography.subtitle.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.subtitle,
                 color = Tokens.TitleText,
             )
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
@@ -114,7 +112,7 @@ internal fun LookPopover(
                 PictureButton(onClick = { viewModel.chooseBandImage(role, pickImage ?: { chooseWith(pickers) }) })
                 Text(
                     image?.name ?: Strings.bandImageNone,
-                    fontSize = AppTheme.typography.overline.fontSize,
+                    style = AppTheme.typography.captionSmall,
                     color = if (image != null) Tokens.OutlineText else Tokens.HintText,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

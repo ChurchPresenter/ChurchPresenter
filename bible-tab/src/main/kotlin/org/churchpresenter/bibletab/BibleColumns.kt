@@ -113,8 +113,7 @@ internal fun BibleLoadErrorBanner(errors: List<BibleLoadError>, modifier: Modifi
                             Res.string.bible_load_failed_title
                         },
                     ),
-                    style = AppTheme.typography.body,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.bodyStrong,
                 )
                 errors.forEach { error ->
                     Text(
@@ -198,9 +197,7 @@ internal fun LiveChapterPanel(
                 val numberInk = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.6f)
                 Text(
                     text = styledVerseLine(verseStr, null, Color.Unspecified, numberInk),
-                    style = AppTheme.typography.body.copy(
-                        lineHeight = AppTheme.typography.body.fontSize * 1.55f,
-                    ),
+                    style = AppTheme.typography.body,
                     color = AppTheme.colors.onSurface,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -341,7 +338,6 @@ internal fun BibleBrowserColumn(
                     Text(
                         text = item,
                         style = AppTheme.typography.body,
-                        fontWeight = FontWeight.Medium,
                         color = colors.ink,
                         maxLines = if (singleLine) 1 else Int.MAX_VALUE,
                         overflow = TextOverflow.Ellipsis,
@@ -489,9 +485,7 @@ private fun VerseRow(
                 text = styledVerseLine(verseStr, mark, offScreenPage, numberInk).let {
                     if (LocalItalicBrackets.current) it.withItalicBrackets() else it
                 },
-                style = AppTheme.typography.body.copy(
-                    lineHeight = AppTheme.typography.body.fontSize * 1.55f,
-                ),
+                style = AppTheme.typography.body,
                 color = if (isSelected) colors.ink else AppTheme.colors.onSurface,
                 modifier = Modifier
                     .fillMaxWidth()

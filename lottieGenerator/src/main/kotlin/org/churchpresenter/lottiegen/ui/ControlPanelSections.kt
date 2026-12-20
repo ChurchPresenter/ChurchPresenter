@@ -459,7 +459,7 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
 
         if (viewModel.presets.isEmpty()) {
             Box(Modifier.fillMaxWidth().padding(vertical = 7.dp), contentAlignment = Alignment.Center) {
-                Text(Strings.noPresets, fontSize = AppTheme.typography.caption.fontSize, color = Tokens.UnitText)
+                Text(Strings.noPresets, style = AppTheme.typography.caption, color = Tokens.UnitText)
             }
         } else {
             viewModel.presets.forEachIndexed { i, preset ->
@@ -471,14 +471,14 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             preset.name,
-                            fontSize = AppTheme.typography.caption.fontSize,
+                            style = AppTheme.typography.caption,
                             color = Tokens.PrimaryText,
                             maxLines = 1,
                         )
                         Text(
                             "${preset.config.canvasW}×${preset.config.canvasH} · " +
                                 StyleCatalog.labelFor(preset.config.style),
-                            fontSize = AppTheme.typography.overline.fontSize,
+                            style = AppTheme.typography.captionSmall,
                             color = Tokens.UnitText,
                             maxLines = 1,
                         )

@@ -31,11 +31,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.rememberDialogState
 import kotlinx.coroutines.launch
 import org.churchpresenter.core.models.songs.SongItem
@@ -311,10 +309,7 @@ private fun SectionCard(row: CompareRow, reference: CompareLanguage, onEdit: (la
                         )
                         SectionStatus.MISMATCH -> stringResource(Res.string.compare_legend_mismatch)
                     },
-                    style = LibraryType.small.copy(
-                        fontSize = AppTheme.typography.captionSmall.fontSize,
-                        fontWeight = FontWeight.Bold,
-                    ),
+                    style = LibraryType.small,
                     color = tint,
                     maxLines = 1,
                 )
@@ -347,7 +342,7 @@ private fun SectionEditor(
 ) {
     // Every cell of a section is the same height, [lines] tall, so line 3 of one language starts level
     // with line 3 of the next; a line that wraps scrolls inside its cell rather than growing it.
-    val style = LibraryType.body.copy(lineHeight = EDITOR_LINE_HEIGHT)
+    val style = LibraryType.body
     val minHeight = with(LocalDensity.current) { (style.lineHeight * lines).toDp() } + EDITOR_PADDING_V * 2
     TextField(
         value = cell.text,
@@ -382,7 +377,7 @@ private fun CellNote(cell: CompareCell, reference: CompareCell) {
                     stringResource(Res.string.compare_note_slides, cell.slides, code, reference.slides)
                 else -> stringResource(Res.string.compare_note_mismatch, cell.lines, code, reference.lines)
             },
-            style = LibraryType.small.copy(fontSize = AppTheme.typography.captionSmall.fontSize),
+            style = LibraryType.small,
             color = if (cell.status == SectionStatus.OK) {
                 scheme.onSurfaceVariant.copy(alpha = FAINT_TEXT_ALPHA)
             } else {
@@ -400,5 +395,4 @@ val COMPARE_WINDOW_HEIGHT = 800.dp
 
 internal const val TAG_ALPHA = 0.16f
 private const val CARD_BORDER_ALPHA = 0.55f
-private val EDITOR_LINE_HEIGHT = 20.sp
 private val EDITOR_PADDING_V = 9.dp

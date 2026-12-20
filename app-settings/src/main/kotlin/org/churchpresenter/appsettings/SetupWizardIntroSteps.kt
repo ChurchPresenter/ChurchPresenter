@@ -34,7 +34,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.field.SearchField
@@ -156,8 +155,7 @@ private fun SelectPill(label: String, selected: Boolean, onClick: () -> Unit) {
     ) {
         Text(
             text = label,
-            style = AppTheme.typography.body,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+            style = if (selected) AppTheme.typography.bodyStrong else AppTheme.typography.body,
             color = if (selected) {
                 AppTheme.colors.onPrimary
             } else {
@@ -214,7 +212,6 @@ private fun ThemeSection(
         Text(
             text = heading,
             style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.Bold,
             color = AppTheme.colors.onSurfaceVariant,
         )
         FlowRow(
@@ -288,8 +285,7 @@ private fun ThemeSwatchCard(
         ) {
             Text(
                 text = label,
-                style = AppTheme.typography.caption,
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                style = if (selected) AppTheme.typography.captionStrong else AppTheme.typography.caption,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = AppTheme.colors.onSurface,
@@ -335,7 +331,6 @@ internal fun WelcomeStep(onGoToStep: (Int) -> Unit) {
             Text(
                 text = stringResource(Res.string.setup_step1_title),
                 style = AppTheme.typography.headline,
-                fontWeight = FontWeight.Bold,
                 color = AppTheme.colors.onSurface,
             )
             Text(
@@ -400,7 +395,6 @@ private fun WelcomeCard(icon: ImageVector, title: String, body: String, step: In
             Text(
                 text = title,
                 style = AppTheme.typography.reading,
-                fontWeight = FontWeight.Bold,
                 color = AppTheme.colors.onSurface,
             )
             Text(

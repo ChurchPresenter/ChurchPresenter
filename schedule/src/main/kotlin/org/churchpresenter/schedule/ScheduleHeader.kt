@@ -33,7 +33,6 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -118,7 +117,6 @@ internal fun ScheduleHeader(
             Text(
                 text = stringResource(Res.string.schedule),
                 style = AppTheme.typography.title,
-                fontWeight = FontWeight.Bold,
                 color = AppTheme.colors.onSurface,
             )
 
@@ -127,7 +125,6 @@ internal fun ScheduleHeader(
                 Text(
                     text = stringResource(Res.string.schedule_item_count, itemCount),
                     style = AppTheme.typography.captionSmall,
-                    fontWeight = FontWeight.Bold,
                     color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     modifier = Modifier
@@ -323,7 +320,6 @@ internal fun ScheduleAddFilesButton(onClick: () -> Unit, modifier: Modifier = Mo
             text = stringResource(Res.string.schedule_add_files),
             color = contentColor,
             style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.SemiBold,
         )
     }
 }

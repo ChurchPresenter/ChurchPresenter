@@ -54,7 +54,7 @@ internal fun SyncCountdown(nextSyncAt: () -> Long?) {
         } else {
             stringResource(Res.string.calendar_syncing)
         },
-        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+        style = AppTheme.typography.captionSmall,
         color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
         maxLines = 1,
     )

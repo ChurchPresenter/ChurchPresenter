@@ -13,7 +13,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.chipClick
@@ -42,8 +41,7 @@ internal fun TargetChip(paths: List<String>) {
     ) {
         Text(
             stringResource(Res.string.profile_only_target, target.label),
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.Medium,
+            style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onTargetContainer,
             maxLines = 1,
         )

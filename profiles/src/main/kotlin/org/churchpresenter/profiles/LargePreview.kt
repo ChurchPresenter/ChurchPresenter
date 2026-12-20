@@ -23,7 +23,6 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
@@ -98,8 +97,7 @@ internal fun LargePreview(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         title,
-                        fontSize = AppTheme.typography.title.fontSize,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppTheme.typography.title,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),

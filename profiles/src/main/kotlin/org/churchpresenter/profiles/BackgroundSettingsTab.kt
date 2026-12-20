@@ -241,15 +241,14 @@ private fun BackgroundScopeRow(
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(
                 text = stringResource(backgroundScopeName(scope)),
-                style = AppTheme.typography.caption,
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                style = if (selected) AppTheme.typography.captionStrong else AppTheme.typography.caption,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = AppTheme.colors.onSurface,
             )
             Text(
                 text = backgroundScopeMeta(scope, backgrounds),
-                fontSize = AppTheme.typography.overline.fontSize,
+                style = AppTheme.typography.captionSmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = AppTheme.colors.onSurfaceVariant,
@@ -302,7 +301,6 @@ private fun BackgroundEditorHeader(
             Text(
                 text = backgroundScopeTitle(scope),
                 style = AppTheme.typography.subtitle,
-                fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = AppTheme.colors.onSurface,
@@ -313,7 +311,7 @@ private fun BackgroundEditorHeader(
                 } else {
                     stringResource(Res.string.background_set_explicitly)
                 },
-                fontSize = AppTheme.typography.overline.fontSize,
+                style = AppTheme.typography.captionSmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = AppTheme.colors.onSurfaceVariant,
@@ -369,8 +367,7 @@ private fun InheritToggleButton(inheriting: Boolean, onClick: () -> Unit) {
             } else {
                 stringResource(Res.string.background_use_default)
             },
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionSmall,
             maxLines = 1,
             color = if (inheriting) {
                 AppTheme.colors.primary
@@ -467,9 +464,7 @@ private fun BackgroundStagePreview(
                         Res.string.display_lower_third
                     },
                 ).uppercase(),
-                fontSize = AppTheme.typography.micro.fontSize,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 0.7.sp,
+                style = AppTheme.typography.overline,
                 color = AppTheme.colors.shine.copy(alpha = STAGE_BADGE_ALPHA),
                 modifier = Modifier
                     .align(Alignment.TopStart)

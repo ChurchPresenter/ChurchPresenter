@@ -21,7 +21,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.bibleformats.catalog.BebliaSource
@@ -75,7 +74,6 @@ internal fun LicenceConfirmation(
                 Text(
                     text = stringResource(Res.string.bible_catalog_license_subtitle),
                     style = AppTheme.typography.caption,
-                    fontWeight = FontWeight.Normal,
                     color = AppTheme.colors.onSurfaceVariant,
                 )
             }
@@ -151,8 +149,7 @@ private fun LicenceModuleCard(module: BibleModule) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = module.displayName,
-                style = AppTheme.typography.body,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.bodyStrong,
                 modifier = Modifier.weight(1f, fill = false),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -165,10 +162,7 @@ private fun LicenceModuleCard(module: BibleModule) {
             ) {
                 Text(
                     text = badgeLabel.uppercase(),
-                    style = AppTheme.typography.captionSmall.copy(
-                        fontSize = AppTheme.typography.micro.fontSize,
-                        fontWeight = FontWeight.Bold,
-                    ),
+                    style = AppTheme.typography.overline,
                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                 )
             }

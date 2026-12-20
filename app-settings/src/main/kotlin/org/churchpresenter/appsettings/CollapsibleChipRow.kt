@@ -20,7 +20,6 @@ import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -151,7 +150,6 @@ private fun ToggleFace(text: String, expanded: Boolean, modifier: Modifier) {
         Text(
             text = text,
             style = AppTheme.typography.captionSmall,
-            fontWeight = FontWeight.Bold,
             color = AppTheme.colors.primary,
         )
         Icon(

@@ -13,9 +13,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import org.churchpresenter.core.models.text.TextOutline
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -71,9 +69,7 @@ fun TextOutlineDialog(
                 ) {
                     Text(
                         text = stringResource(Res.string.text_outline).uppercase(),
-                        fontSize = AppTheme.typography.overline.fontSize,
-                        fontWeight = FontWeight.ExtraBold,
-                        letterSpacing = 0.8.sp,
+                        style = AppTheme.typography.overline,
                         color = AppTheme.colors.onSurfaceVariant,
                         modifier = Modifier.weight(1f),
                     )

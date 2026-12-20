@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.lottiegen.ui.Tokens
@@ -39,18 +38,17 @@ fun SliderWithLabel(
             Text(
                 label,
                 modifier = Modifier.weight(1f),
-                fontSize = AppTheme.typography.caption.fontSize,
+                style = AppTheme.typography.caption,
                 color = Tokens.LabelText,
                 maxLines = 1,
             )
             Text(
                 format(value),
-                fontSize = AppTheme.typography.caption.fontSize,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.captionStrong,
                 color = Tokens.PrimaryText,
             )
             if (unit.isNotEmpty()) {
-                Text(unit, fontSize = AppTheme.typography.overline.fontSize, color = Tokens.UnitText)
+                Text(unit, style = AppTheme.typography.captionSmall, color = Tokens.UnitText)
             }
         }
         Spacer(Modifier.height(7.dp))

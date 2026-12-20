@@ -14,7 +14,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -104,8 +103,7 @@ private fun StatusLine(status: BookNamesStatus) {
         Text(
             text = text,
             color = color,
-            fontSize = AppTheme.typography.caption.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionStrong,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

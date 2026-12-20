@@ -23,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.calendar.generated.resources.Res
@@ -92,14 +91,13 @@ fun DayPane(
             Column(Modifier.weight(1f)) {
                 Text(
                     text = date.format(DAY_HEADING.withLocale(Locale.getDefault())),
-                    style = AppTheme.typography.subtitle.copy(fontSize = AppTheme.typography.body.fontSize),
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.bodyStrong,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text = dayServicesLabel(services.size),
-                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+                    style = AppTheme.typography.captionSmall,
                     color = scheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -197,16 +195,14 @@ private fun ServiceChip(
                 Box {
                     Text(
                         text = service.name,
-                        style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.caption.fontSize),
-                        fontWeight = FontWeight.Bold,
+                        style = AppTheme.typography.captionStrong,
                         color = Color.Transparent,
                         maxLines = 1,
                         modifier = Modifier.clearAndSetSemantics {},
                     )
                     Text(
                         text = service.name,
-                        style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.caption.fontSize),
-                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                        style = if (isSelected) AppTheme.typography.captionStrong else AppTheme.typography.caption,
                         color = ink,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -219,7 +215,7 @@ private fun ServiceChip(
                     Text(
                         text = clockText(service.startTime, LocalUse24HourClock.current) +
                             " \u00b7 " + itemCountLabel(service.contentItems().size),
-                        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.micro.fontSize),
+                        style = AppTheme.typography.micro,
                         color = meta,
                         maxLines = 1,
                     )
@@ -234,7 +230,7 @@ private fun ServiceChip(
                         )
                         Text(
                             text = repeatLabel(ServiceRepeat.from(service.repeat)),
-                            style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.micro.fontSize),
+                            style = AppTheme.typography.micro,
                             color = meta,
                             maxLines = 1,
                         )

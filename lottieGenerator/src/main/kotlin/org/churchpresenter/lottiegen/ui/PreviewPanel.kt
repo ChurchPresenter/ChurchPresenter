@@ -36,10 +36,8 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.alexzhirkevich.compottie.LottieCompositionSpec
 import io.github.alexzhirkevich.compottie.animateLottieCompositionAsState
 import io.github.alexzhirkevich.compottie.rememberLottieComposition
@@ -158,7 +156,7 @@ fun PreviewPanel(
             Text(
                 statusText,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 2.dp),
-                fontSize = AppTheme.typography.captionSmall.fontSize,
+                style = AppTheme.typography.captionSmall,
                 color = Tokens.DimText,
                 textAlign = TextAlign.Center,
                 maxLines = 2,
@@ -195,15 +193,13 @@ private fun PreviewHeader(canvasW: Int, canvasH: Int, durationSeconds: Float, se
     ) {
         Text(
             Strings.previewLabel,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.99.sp,
+            style = AppTheme.typography.captionSmall,
             color = Tokens.HintText,
         )
         if (canvasW > 0 && canvasH > 0) {
             Text(
                 "$canvasW × $canvasH",
-                fontSize = AppTheme.typography.captionSmall.fontSize,
+                style = AppTheme.typography.captionSmall,
                 color = Tokens.DimText,
                 maxLines = 1,
             )
@@ -222,7 +218,7 @@ private fun PreviewHeader(canvasW: Int, canvasH: Int, durationSeconds: Float, se
                 Box(Modifier.size(6.dp).clip(CircleShape).background(Tokens.LiveDot))
                 Text(
                     "%.1fs / %.1fs".format(seekValue * durationSeconds, durationSeconds),
-                    fontSize = AppTheme.typography.captionSmall.fontSize,
+                    style = AppTheme.typography.captionSmall,
                     color = Tokens.ValueText,
                     maxLines = 1,
                 )
@@ -254,7 +250,7 @@ private fun PreviewCanvas(
         ) {
             CheckerBoard(Modifier.fillMaxSize())
             if (jsonString == null) {
-                Text(Strings.generating, fontSize = AppTheme.typography.label.fontSize, color = Tokens.UnitText)
+                Text(Strings.generating, style = AppTheme.typography.label, color = Tokens.UnitText)
                 return@Box
             }
             val composition by rememberLottieComposition(jsonString) {

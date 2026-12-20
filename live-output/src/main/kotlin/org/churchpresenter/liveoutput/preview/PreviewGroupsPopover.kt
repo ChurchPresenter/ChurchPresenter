@@ -18,7 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -230,8 +229,7 @@ private fun OtherLayouts(proj: ProjectionSettings, onChange: (ProjectionSettings
             )
             Text(
                 shownName,
-                fontSize = AppTheme.typography.body.fontSize,
-                fontWeight = FontWeight.Medium,
+                style = AppTheme.typography.body,
                 color = AppTheme.colors.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -279,7 +277,7 @@ private fun NewLayout(proj: ProjectionSettings, onChange: (ProjectionSettings) -
     val newLabel = stringResource(Res.string.preview_layout_new)
     Text(
         templates.getOrNull(hovered)?.let { "$newLabel: ${it.label}" } ?: newLabel,
-        fontSize = AppTheme.typography.captionSmall.fontSize,
+        style = AppTheme.typography.captionSmall,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
         modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 5.dp, bottom = 2.dp),

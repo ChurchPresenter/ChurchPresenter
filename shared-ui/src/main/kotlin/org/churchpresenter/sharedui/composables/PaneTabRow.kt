@@ -9,7 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.interaction.tabClick
 import org.churchpresenter.hosanna.composables.text.Text
@@ -49,8 +48,7 @@ fun PaneTabRow(
 fun PaneTab(label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Text(
         text = label,
-        fontSize = AppTheme.typography.caption.fontSize,
-        fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+        style = if (selected) AppTheme.typography.captionStrong else AppTheme.typography.caption,
         color = if (selected) AppTheme.colors.onPrimary else AppTheme.colors.onSurfaceVariant,
         modifier = modifier
             .background(

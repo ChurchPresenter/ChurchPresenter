@@ -27,7 +27,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.bibleeditor.BibleEditorState
 import org.churchpresenter.bibleeditor.MissingTab
@@ -105,8 +104,7 @@ internal fun MissingVersesDialog(state: BibleEditorState) {
                 Column(Modifier.weight(1f)) {
                     Text(
                         stringResource(Res.string.bible_editor_missing_title),
-                        fontSize = AppTheme.typography.reading.fontSize,
-                        fontWeight = FontWeight.Bold,
+                        style = AppTheme.typography.reading,
                         color = colors.ink,
                     )
                     Text(
@@ -120,7 +118,7 @@ internal fun MissingVersesDialog(state: BibleEditorState) {
                             )
                         },
                         Modifier.padding(top = 3.dp),
-                        fontSize = AppTheme.typography.caption.fontSize,
+                        style = AppTheme.typography.caption,
                         color = colors.dim,
                     )
                 }
@@ -141,7 +139,7 @@ internal fun MissingVersesDialog(state: BibleEditorState) {
                 selected = state.missingTab.ordinal,
                 onSelect = { state.missingTab = MissingTab.entries[it] },
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 6.dp).fillMaxWidth(),
-                fontSize = AppTheme.typography.caption.fontSize,
+                textStyle = AppTheme.typography.captionStrong,
             )
             Box(Modifier.weight(1f, fill = false)) {
                 if (shown.isEmpty()) MissingEmpty(all.isNullOrEmpty(), state.missingTab) else MissingList(state, shown)
@@ -180,14 +178,13 @@ private fun MissingStats(open: Int, restored: Int, chapters: Int) {
             ) {
                 Text(
                     n.toString(),
-                    fontSize = AppTheme.typography.headline.fontSize,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.headline,
                     color = ink,
                 )
                 Text(
                     label,
                     Modifier.padding(top = 1.dp),
-                    fontSize = AppTheme.typography.captionSmall.fontSize,
+                    style = AppTheme.typography.captionSmall,
                     color = colors.dim,
                 )
             }
@@ -226,8 +223,7 @@ private fun MissingList(state: BibleEditorState, shown: List<MissingVerse>) {
                     Text(
                         "$name ${verse.chapter}:${verse.verse}",
                         Modifier.weight(1f),
-                        fontSize = AppTheme.typography.body.fontSize,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppTheme.typography.bodyStrong,
                         color = colors.ink,
                     )
                     Text(
@@ -238,8 +234,7 @@ private fun MissingList(state: BibleEditorState, shown: List<MissingVerse>) {
                                 Res.string.bible_editor_state_missing
                             },
                         ),
-                        fontSize = AppTheme.typography.captionSmall.fontSize,
-                        fontWeight = FontWeight.Bold,
+                        style = AppTheme.typography.captionSmall,
                         color = if (fixed) colors.good else colors.warn,
                     )
                     val typeIt = !fixed
@@ -247,7 +242,7 @@ private fun MissingList(state: BibleEditorState, shown: List<MissingVerse>) {
                         stringResource(if (typeIt) Res.string.bible_editor_type_it else Res.string.bible_editor_view),
                         onClick = { openVerse(state, verse, typeIt) },
                         height = 28.dp,
-                        fontSize = AppTheme.typography.caption.fontSize,
+                        textStyle = AppTheme.typography.captionStrong,
                         contentPadding = PaddingValues(horizontal = 11.dp),
                     )
                 }
@@ -285,14 +280,13 @@ private fun MissingEmpty(nothingMissing: Boolean, tab: MissingTab) {
         Text(
             stringResource(title),
             Modifier.padding(top = 10.dp),
-            fontSize = AppTheme.typography.subtitle.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.subtitle,
             color = colors.ink,
         )
         Text(
             stringResource(body),
             Modifier.padding(top = 3.dp),
-            fontSize = AppTheme.typography.caption.fontSize,
+            style = AppTheme.typography.caption,
             color = colors.dim,
         )
     }

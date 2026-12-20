@@ -27,7 +27,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -38,16 +37,13 @@ import org.churchpresenter.sharedui.utils.SystemClipboard
 import org.churchpresenter.songchords.ChordSheetImporter
 import org.churchpresenter.theme.AppTheme
 
-/** The lyrics editor's line spacing: room for a chord above each syllable's line. */
-private val LyricsLineHeight = 22.sp
-
 /**
  * How the lyrics box answers a request to scroll something into view. From the press that focuses
  * the field until the next key press it holds still: taking focus scrolls the field's old cursor --
  * line 1, until the press moves it -- into view, which would throw the box back to the top under the
  * click and put the cursor on whatever line the release then lands on. A key press ends the hold.
  */
-internal class LyricsScrollSpec : BringIntoViewSpec {
+private class LyricsScrollSpec : BringIntoViewSpec {
     var holdStill = false
 
     override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float =
@@ -162,11 +158,7 @@ internal fun LyricsTextField(
             placeholder = placeholder,
             multiline = true,
             visualTransformation = visualTransformation,
-            textStyle = AppTheme.typography.body.copy(
-                fontFamily = AppTheme.typography.code.fontFamily,
-                fontSize = AppTheme.typography.label.fontSize,
-                lineHeight = LyricsLineHeight,
-            ),
+            textStyle = AppTheme.typography.code,
             fillHeight = true,
         )
     }

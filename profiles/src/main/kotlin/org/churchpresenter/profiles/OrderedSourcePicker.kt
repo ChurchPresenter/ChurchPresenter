@@ -22,7 +22,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -264,7 +263,6 @@ private fun TranslationName(
             Text(
                 text = info.code,
                 style = AppTheme.typography.label,
-                fontWeight = FontWeight.SemiBold,
                 color = AppTheme.colors.onSurface,
                 maxLines = 1,
             )

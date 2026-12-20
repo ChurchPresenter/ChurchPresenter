@@ -63,7 +63,7 @@ internal fun WallCard(
         SettingsWideRow {
             Text(
                 stringResource(Res.string.wall_dev_note),
-                fontSize = AppTheme.typography.captionSmall.fontSize,
+                style = AppTheme.typography.captionSmall,
                 color = profilesPalette().faintText,
             )
         }

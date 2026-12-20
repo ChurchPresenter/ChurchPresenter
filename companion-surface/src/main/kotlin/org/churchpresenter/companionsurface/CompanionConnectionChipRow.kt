@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.interaction.chipClick
 import org.churchpresenter.hosanna.composables.text.Text
@@ -46,7 +45,7 @@ fun CompanionConnectionChipRow(
             ) {
                 Text(
                     connection.name,
-                    style = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Medium),
+                    style = AppTheme.typography.captionSmall,
                     color = AppTheme.colors.onSurface,
                     maxLines = 1,
                 )

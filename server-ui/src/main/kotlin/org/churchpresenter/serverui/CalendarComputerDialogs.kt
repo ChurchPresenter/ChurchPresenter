@@ -30,7 +30,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -233,7 +232,7 @@ private fun RoleCard(
     ) {
         IconChip(icon, tint, size = 32.dp)
         Column(modifier = Modifier.weight(1f)) {
-            Text(stringResource(label), style = AppTheme.typography.body, fontWeight = FontWeight.Bold)
+            Text(stringResource(label), style = AppTheme.typography.bodyStrong)
             DimText(stringResource(hint))
         }
         RadioControl(selected = on, onClick = null)

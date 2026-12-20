@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.surface.HorizontalDivider
 import org.churchpresenter.hosanna.composables.text.Text
@@ -45,7 +44,6 @@ internal fun STTTabViewFields(view: STTTabView, onSettingsChange: ((AppSettings)
         Text(
             stringResource(Res.string.stt_tab_section),
             style = AppTheme.typography.subtitle,
-            fontWeight = FontWeight.Bold,
             color = AppTheme.colors.onSurface,
         )
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

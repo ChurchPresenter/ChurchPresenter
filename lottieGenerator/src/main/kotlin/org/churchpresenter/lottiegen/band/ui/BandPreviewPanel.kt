@@ -32,7 +32,6 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -74,15 +73,14 @@ internal fun BandPreviewPanel(viewModel: BibleLottieGenViewModel) {
             Caption(Strings.previewLabel)
             Text(
                 "${cfg.canvasW} × ${cfg.canvasH}",
-                fontSize = AppTheme.typography.captionSmall.fontSize,
+                style = AppTheme.typography.captionSmall,
                 color = Tokens.DimText,
                 maxLines = 1,
             )
             Box(Modifier.weight(1f))
             Text(
                 "%.1fs / %.1fs".format(seekValue * total, total),
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmall,
                 color = Tokens.Accent,
                 maxLines = 1,
             )
@@ -103,7 +101,7 @@ internal fun BandPreviewPanel(viewModel: BibleLottieGenViewModel) {
             Text(
                 viewModel.statusText,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 2.dp),
-                fontSize = AppTheme.typography.captionSmall.fontSize,
+                style = AppTheme.typography.captionSmall,
                 color = Tokens.DimText,
                 textAlign = TextAlign.Center,
                 maxLines = 2,
@@ -141,7 +139,7 @@ private fun Stage(
     ) {
         val jsonString = viewModel.generatedJson
         if (jsonString == null) {
-            Text(Strings.generating, fontSize = AppTheme.typography.label.fontSize, color = Tokens.UnitText)
+            Text(Strings.generating, style = AppTheme.typography.label, color = Tokens.UnitText)
             return@Box
         }
         val composition by rememberLottieComposition(jsonString) { LottieCompositionSpec.JsonString(jsonString) }
@@ -223,7 +221,7 @@ private fun Transport(
         }
         val phase = BandPhase.at(timeline, seekValue)
         // As wide as the longest phase name, so the scrubber keeps one width as the name changes.
-        val labelStyle = AppTheme.typography.captionSmall.copy(fontWeight = FontWeight.Bold)
+        val labelStyle = AppTheme.typography.captionSmall
         val measurer = rememberTextMeasurer()
         val density = LocalDensity.current
         val labelWidth = remember(labelStyle, density) {

@@ -28,7 +28,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -66,7 +65,7 @@ internal fun SignageDialogTitle(
         }
         Column(Modifier.weight(1f, fill = false)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, style = AppTheme.typography.headline, fontWeight = FontWeight.Bold)
+                Text(title, style = AppTheme.typography.headline)
                 if (info != null) {
                     Spacer(Modifier.size(6.dp))
                     InfoHint(info)
@@ -91,7 +90,6 @@ internal fun FieldCaption(text: String, modifier: Modifier = Modifier, info: Str
         Text(
             text,
             style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.SemiBold,
             color = AppTheme.colors.onSurfaceVariant,
         )
         if (info != null) {
@@ -123,7 +121,7 @@ internal fun InfoSwitch(
         ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(title, style = AppTheme.typography.body, fontWeight = FontWeight.SemiBold)
+        Text(title, style = AppTheme.typography.bodyStrong)
         if (info != null) {
             Spacer(Modifier.size(6.dp))
             InfoHint(info)
@@ -189,7 +187,7 @@ internal fun ChoiceTile(
             }
         }
         Column {
-            Text(title, style = AppTheme.typography.body, fontWeight = FontWeight.SemiBold)
+            Text(title, style = AppTheme.typography.bodyStrong)
             if (description != null) {
                 Text(
                     description,
@@ -231,8 +229,7 @@ internal fun PickerField(
                 leading?.invoke()
                 Text(
                     value,
-                    style = AppTheme.typography.body,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.bodyStrong,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

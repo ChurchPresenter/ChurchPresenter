@@ -3,9 +3,7 @@ package org.churchpresenter.calendar.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.theme.AppTheme
 import org.churchpresenter.theme.DefaultAppShapes
 
@@ -77,21 +75,9 @@ object SheetMetrics {
  */
 @Composable
 @ReadOnlyComposable
-fun overlineStyle(letterSpacingEm: Float = OVERLINE_TRACKING): TextStyle =
-    AppTheme.typography.captionSmall.copy(
-        fontSize = AppTheme.typography.overline.fontSize,
-        fontWeight = FontWeight.ExtraBold,
-        letterSpacing = (10 * letterSpacingEm).sp,
-    )
+fun overlineStyle(): TextStyle = AppTheme.typography.overline
 
 /** The weekday headings over the month grid — smaller again than [overlineStyle]. */
 @Composable
 @ReadOnlyComposable
-fun weekdayStyle(): TextStyle =
-    AppTheme.typography.captionSmall.copy(
-        fontSize = AppTheme.typography.micro.fontSize,
-        fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 0.45.sp,
-    )
-
-private const val OVERLINE_TRACKING = 0.1f
+fun weekdayStyle(): TextStyle = AppTheme.typography.micro

@@ -27,7 +27,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -150,8 +149,7 @@ private fun MonthHeader(month: YearMonth, onPrevious: () -> Unit, onNext: () -> 
         )
         Text(
             text = monthHeading(month),
-            style = AppTheme.typography.subtitle.copy(fontSize = AppTheme.typography.label.fontSize),
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.label,
             textAlign = TextAlign.Center,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -228,8 +226,7 @@ private fun DayCell(
         ) {
             Text(
                 text = date.dayOfMonth.toString(),
-                style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize),
-                fontWeight = if (isSelected || isToday) FontWeight.Bold else FontWeight.Medium,
+                style = AppTheme.typography.captionSmall,
                 color = textColor,
             )
             // A fixed-height strip whether or not there are dots, so a day gaining a service does
@@ -293,7 +290,7 @@ private fun KindLegend(
                 Box(Modifier.size(CalendarMetrics.legendDot).clip(CircleShape).background(kindColor(kind)))
                 Text(
                     text = kindLabel(kind),
-                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+                    style = AppTheme.typography.captionSmall,
                     color = scheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -301,7 +298,7 @@ private fun KindLegend(
                 )
                 Text(
                     text = (counts[kind] ?: 0).toString(),
-                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+                    style = AppTheme.typography.captionSmall,
                     color = scheme.onSurfaceVariant.copy(alpha = 0.7f),
                 )
             }

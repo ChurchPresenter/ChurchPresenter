@@ -18,9 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.IconButton
 import org.churchpresenter.hosanna.composables.field.Dropdown
 import org.churchpresenter.hosanna.composables.field.NumberField
@@ -206,24 +204,15 @@ private fun EditSongDetailsRow(state: EditSongState, tuning: EditSongTuning?) {
  * when a card puts its value next to an icon or a unit — sits visibly off the line they share.
  */
 @Composable
-internal fun fieldValueStyle(emphasis: Boolean = false): TextStyle = AppTheme.typography.body.copy(
-    color = AppTheme.colors.onSurface,
-    // One size for every card, emphasis carried by the weight alone. The song title used to be set
-    // two points larger, and it shares its row with up to three translation titles and the song
-    // book -- five cards where there used to be three, and the largest text in the narrowest space.
-    fontSize = AppTheme.typography.body.fontSize,
-    fontWeight = if (emphasis) FontWeight.SemiBold else FontWeight.Normal,
-    lineHeight = 19.sp,
-)
+internal fun fieldValueStyle(emphasis: Boolean = false): TextStyle =
+    (if (emphasis) AppTheme.typography.bodyStrong else AppTheme.typography.body).copy(color = AppTheme.colors.onSurface)
 
 /** The tiny uppercase caption that names a metadata card. */
 @Composable
 internal fun CardLabel(text: String) {
     Text(
         text = text.uppercase(),
-        fontSize = AppTheme.typography.micro.fontSize,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 1.0.sp,
+        style = AppTheme.typography.overline,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
     )

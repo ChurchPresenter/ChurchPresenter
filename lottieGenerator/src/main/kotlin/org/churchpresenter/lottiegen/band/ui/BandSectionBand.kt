@@ -34,7 +34,7 @@ internal fun BandSection(viewModel: BibleLottieGenViewModel, pickImage: (suspend
             Caption(Strings.bandColors, Modifier.weight(1f))
             Text(
                 cfg.roles().joinToString(" · ") { roleLabel(it) },
-                fontSize = AppTheme.typography.micro.fontSize,
+                style = AppTheme.typography.micro,
                 color = Tokens.HintText,
                 maxLines = 1,
             )

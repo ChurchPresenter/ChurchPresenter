@@ -48,7 +48,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.helper.HelperText
@@ -170,7 +169,6 @@ internal fun Launcher(open: Boolean, waiting: Int, animate: Boolean, mood: LampM
                 Text(
                     waiting.toString(),
                     style = AppTheme.typography.captionSmall,
-                    fontWeight = FontWeight.ExtraBold,
                     color = AppTheme.colors.onError,
                 )
             }
@@ -279,7 +277,6 @@ internal fun Teaser(text: HelperText, caption: String, onOpen: () -> Unit, onDis
                 Text(
                     stringResource(Res.string.helper_name),
                     style = AppTheme.typography.captionStrong,
-                    fontWeight = FontWeight.Bold,
                 )
                 NoticeCaption(caption, Modifier.padding(start = 8.dp).weight(1f))
                 IconButton(
@@ -323,7 +320,6 @@ internal fun IntroPointer(onOpen: () -> Unit, onReplay: () -> Unit) {
             Text(
                 stringResource(Res.string.helper_intro_replay),
                 style = AppTheme.typography.captionStrong,
-                fontWeight = FontWeight.SemiBold,
                 color = AppTheme.colors.primary,
                 modifier = Modifier.padding(top = 5.dp).clickable(onClick = onReplay),
             )

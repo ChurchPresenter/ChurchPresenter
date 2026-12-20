@@ -55,7 +55,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.chip.FilterChip
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -221,8 +220,7 @@ private fun IntroHero(onSkip: () -> Unit, animate: Boolean) {
         }
         Text(
             stringResource(Res.string.helper_intro_skip),
-            fontSize = AppTheme.typography.caption.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionStrong,
             color = Color.White.copy(alpha = SKIP_INK),
             modifier = Modifier
                 .align(Alignment.TopEnd)
@@ -275,8 +273,7 @@ private fun IntroText(title: StringResource, body: StringResource) {
     IntroTitle(title)
     Text(
         withBold(stringResource(body)),
-        fontSize = AppTheme.typography.subtitle.fontSize,
-        lineHeight = 21.sp,
+        style = AppTheme.typography.subtitle,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = Modifier.padding(top = 8.dp),
     )
@@ -293,8 +290,7 @@ internal fun withBold(text: String): AnnotatedString = buildAnnotatedString {
 private fun IntroTitle(title: StringResource) {
     Text(
         stringResource(title),
-        fontSize = AppTheme.typography.headline.fontSize,
-        fontWeight = FontWeight.Bold,
+        style = AppTheme.typography.headline,
         color = AppTheme.colors.onSurface,
     )
 }
@@ -329,8 +325,7 @@ private fun IntroAsk(animate: Boolean) {
             Box(Modifier.size(22.dp).clip(CircleShape)) { LampMascot(size = 22.dp, animate = animate) }
             Text(
                 stringResource(question.reply),
-                fontSize = AppTheme.typography.label.fontSize,
-                lineHeight = 19.sp,
+                style = AppTheme.typography.label,
                 color = colors.onSurface,
                 modifier = Modifier
                     .background(
@@ -366,8 +361,7 @@ private fun IntroPoint(icon: ImageVector, text: StringResource) {
         }
         Text(
             stringResource(text),
-            fontSize = AppTheme.typography.body.fontSize,
-            lineHeight = 19.sp,
+            style = AppTheme.typography.body,
             color = colors.onSurface,
             modifier = Modifier.padding(top = 3.dp),
         )

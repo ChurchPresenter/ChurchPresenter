@@ -173,7 +173,7 @@ internal fun PreviewWebsiteMirror(presenterManager: PresenterManager, profile: O
                     presenterManager.websiteUrl.value
                 },
                 color = AppTheme.colors.shine.copy(alpha = 0.5f),
-                fontSize = AppTheme.typography.captionSmall.fontSize,
+                style = AppTheme.typography.captionSmall,
                 maxLines = 2,
             )
         }
@@ -245,7 +245,7 @@ internal fun BoxScope.PreviewBadges(
         Text(
             text = stringResource(Res.string.fill_badge),
             color = AppTheme.colors.shine,
-            fontSize = AppTheme.typography.micro.fontSize,
+            style = AppTheme.typography.micro,
             modifier = Modifier
                 .align(Alignment.BottomStart)
                 .padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 4.dp + bottomInset)
@@ -267,7 +267,7 @@ internal fun BoxScope.PreviewBadges(
             Text(
                 text = stringResource(badge),
                 color = AppTheme.colors.shine,
-                fontSize = AppTheme.typography.micro.fontSize,
+                style = AppTheme.typography.micro,
                 modifier = Modifier
                     .align(Alignment.BottomStart)
                     .padding(start = 4.dp, bottom = bottomInset + if (rawAssignment.hasKeyOutput) 24.dp else 4.dp)
@@ -294,7 +294,7 @@ internal fun BoxScope.PreviewBadges(
         Text(
             text = label,
             color = AppTheme.colors.shine.copy(alpha = 0.6f),
-            fontSize = AppTheme.typography.micro.fontSize,
+            style = AppTheme.typography.micro,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier

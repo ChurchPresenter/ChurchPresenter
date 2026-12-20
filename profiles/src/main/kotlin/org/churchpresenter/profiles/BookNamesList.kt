@@ -25,10 +25,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.key
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.field.TextField
 import org.churchpresenter.hosanna.composables.model.FlatIconButtonSize
 import org.churchpresenter.hosanna.composables.text.Text
@@ -95,9 +93,7 @@ internal fun ColumnCaption(text: String, modifier: Modifier = Modifier) {
     Text(
         text.uppercase(),
         modifier = modifier,
-        fontSize = AppTheme.typography.overline.fontSize,
-        fontWeight = FontWeight.SemiBold,
-        letterSpacing = 0.6.sp,
+        style = AppTheme.typography.overline,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -117,7 +113,7 @@ internal fun BookList(
         Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
             Text(
                 stringResource(Res.string.book_names_no_match),
-                fontSize = AppTheme.typography.label.fontSize,
+                style = AppTheme.typography.label,
                 color = AppTheme.colors.onSurfaceVariant,
             )
         }
@@ -176,7 +172,7 @@ private fun BookRow(
         Text(
             id.toString(),
             modifier = Modifier.width(NUMBER_WIDTH),
-            fontSize = AppTheme.typography.caption.fontSize,
+            style = AppTheme.typography.caption,
             color = AppTheme.colors.onSurfaceVariant,
         )
         BookTitle(localizedName, englishName, Modifier.weight(SOURCE_WEIGHT))
@@ -206,8 +202,7 @@ private fun BookTitle(localizedName: String, englishName: String, modifier: Modi
     Column(modifier = modifier) {
         Text(
             localizedName,
-            fontSize = AppTheme.typography.label.fontSize,
-            lineHeight = 16.sp,
+            style = AppTheme.typography.label,
             color = AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -215,8 +210,7 @@ private fun BookTitle(localizedName: String, englishName: String, modifier: Modi
         if (englishName != localizedName) {
             Text(
                 englishName,
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                lineHeight = 13.sp,
+                style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

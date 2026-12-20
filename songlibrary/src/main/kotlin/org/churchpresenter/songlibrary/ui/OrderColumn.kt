@@ -13,7 +13,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -86,8 +85,7 @@ private fun OrderChips(order: List<String>) {
             Text(
                 sectionOrderAbbreviation(key),
                 fontFamily = AppTheme.typography.code.fontFamily,
-                fontSize = AppTheme.typography.overline.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmall,
                 color = ink,
                 maxLines = 1,
                 softWrap = false,
@@ -98,7 +96,7 @@ private fun OrderChips(order: List<String>) {
         if (order.size > ORDER_CHIPS_SHOWN) {
             Text(
                 "+${order.size - ORDER_CHIPS_SHOWN}",
-                fontSize = AppTheme.typography.captionSmall.fontSize,
+                style = AppTheme.typography.captionSmall,
                 color = muted,
                 maxLines = 1,
                 softWrap = false,

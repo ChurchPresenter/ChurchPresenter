@@ -264,7 +264,7 @@ internal fun RowNumberField(
     val faint = profilesPalette().faintText
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
         if (caption != null) {
-            Text(caption, fontSize = AppTheme.typography.overline.fontSize, color = faint, maxLines = 1)
+            Text(caption, style = AppTheme.typography.captionSmall, color = faint, maxLines = 1)
         }
         TextField(
             value = text,

@@ -19,7 +19,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.qa.Question
@@ -343,7 +342,7 @@ internal fun QATabScope.DisplayingBar(displayedQuestion: Question) {
 @Composable
 private fun StatBadge(label: String, count: Int, color: Color) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(text = count.toString(), fontWeight = FontWeight.Bold, style = AppTheme.typography.headline, color = color)
+        Text(text = count.toString(), style = AppTheme.typography.headline, color = color)
         Text(
             text = label,
             style = AppTheme.typography.captionSmall,

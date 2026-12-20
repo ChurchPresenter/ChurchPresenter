@@ -19,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.calendar.FiredCue
@@ -110,21 +109,20 @@ fun CueToast(event: FiredCue, onDismiss: () -> Unit, modifier: Modifier = Modifi
                                 Res.string.calendar_cue_fired_title
                             },
                         ).uppercase(),
-                        style = overlineStyle().copy(fontSize = AppTheme.typography.micro.fontSize),
+                        style = overlineStyle(),
                         color = tone,
                         maxLines = 1,
                     )
                     Text(
                         text = clockText(event.at, LocalUse24HourClock.current),
-                        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+                        style = AppTheme.typography.captionSmall,
                         color = scheme.onSurfaceVariant,
                         maxLines = 1,
                     )
                 }
                 Text(
                     text = if (cue != null) cue.label.ifBlank { cueActionLabel(cue.action) } else row.displayText,
-                    style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.caption.fontSize),
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.captionStrong,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -132,7 +130,7 @@ fun CueToast(event: FiredCue, onDismiss: () -> Unit, modifier: Modifier = Modifi
                 if (event.skipped) {
                     Text(
                         text = stringResource(Res.string.calendar_cue_skipped_reason),
-                        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+                        style = AppTheme.typography.captionSmall,
                         color = scheme.onSurfaceVariant,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -175,7 +173,7 @@ private fun ToastTarget(payload: ScheduleItem, plays: Int) {
         )
         Text(
             text = payload.displayText,
-            style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+            style = AppTheme.typography.captionSmall,
             color = scheme.onSurfaceVariant.copy(alpha = SUB_ALPHA),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -184,8 +182,7 @@ private fun ToastTarget(payload: ScheduleItem, plays: Int) {
         playsLabel(plays, payload.canPlayRepeatedly())?.let { label ->
             Text(
                 text = label,
-                style = AppTheme.typography.captionSmall.copy(fontSize = AppTheme.typography.micro.fontSize),
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.micro,
                 color = scheme.tertiary,
                 maxLines = 1,
                 modifier = Modifier

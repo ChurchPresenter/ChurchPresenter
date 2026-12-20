@@ -24,7 +24,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.shortcuts.KeyChord
@@ -292,7 +291,6 @@ private fun SectionHeading(title: String, subtitle: String) {
         Text(
             text = title,
             style = AppTheme.typography.subtitle,
-            fontWeight = FontWeight.Bold,
             color = AppTheme.colors.onSurface,
             maxLines = 1,
             modifier = Modifier.testTag(SHORTCUT_SECTION_TITLE_TAG),

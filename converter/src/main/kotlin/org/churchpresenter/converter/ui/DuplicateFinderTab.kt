@@ -37,7 +37,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.converter.library.DuplicateFinder
 import org.churchpresenter.converter.library.TextUtils
@@ -311,7 +310,7 @@ private fun DuplicateFinderState.DuplicateControlsPanel() {
     ) {
         Text(
             Strings.dupesTitle,
-            style = AppTheme.typography.title.copy(fontWeight = FontWeight.Bold)
+            style = AppTheme.typography.title,
         )
         Text(
             Strings.dupesDesc,

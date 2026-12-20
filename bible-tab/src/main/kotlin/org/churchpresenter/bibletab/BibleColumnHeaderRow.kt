@@ -28,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
@@ -197,8 +196,7 @@ internal fun BibleVerseHeader(
 internal fun BibleListHeaderLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        style = AppTheme.typography.captionSmall,
-        fontWeight = FontWeight.Bold,
+        style = AppTheme.typography.overline,
         color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -344,8 +342,7 @@ private fun SwapBiblesTooltip(translations: List<BibleTranslationSettings>) {
         Text(
             stringResource(Res.string.swap_bibles_hint),
             color = AppTheme.colors.inverseOnSurface,
-            style = AppTheme.typography.caption,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionStrong,
         )
         translations.forEachIndexed { position, item ->
             Text(

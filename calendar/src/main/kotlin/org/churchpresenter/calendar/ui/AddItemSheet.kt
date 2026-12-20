@@ -227,7 +227,7 @@ private fun RowScope.PickerFooter(
 ) {
     Text(
         text = summary,
-        style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+        style = AppTheme.typography.captionSmall,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,

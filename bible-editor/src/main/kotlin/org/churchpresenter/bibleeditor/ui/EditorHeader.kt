@@ -23,7 +23,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.key.key
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.bibleeditor.BibleEditorState
 import org.churchpresenter.bibleeditor.IssueStep
@@ -63,8 +62,7 @@ internal fun EditorHeader(state: BibleEditorState, openMissing: Int) {
         Text(
             stringResource(Res.string.bible_editor_title),
             color = colors.ink,
-            fontSize = AppTheme.typography.title.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.title,
         )
         Spacer(Modifier.weight(1f))
         BiblePicker(state)
@@ -136,8 +134,7 @@ private fun CountBadge(count: Int) {
         Text(
             count.toString(),
             color = colors.shell,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.ExtraBold,
+            style = AppTheme.typography.captionSmall,
         )
     }
 }

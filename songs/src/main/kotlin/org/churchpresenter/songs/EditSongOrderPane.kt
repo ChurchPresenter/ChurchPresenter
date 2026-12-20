@@ -35,7 +35,6 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
@@ -118,7 +117,7 @@ internal fun EditSongOrderColumn(state: EditSongState, sections: EditSongSection
                 ZoneLabel(stringResource(Res.string.song_order), Modifier.weight(1f))
                 Text(
                     text = stringResource(if (custom) Res.string.song_order_custom else Res.string.song_order_default),
-                    fontSize = AppTheme.typography.overline.fontSize,
+                    style = AppTheme.typography.captionSmall,
                     color = AppTheme.colors.onSurfaceVariant,
                 )
             }
@@ -142,7 +141,7 @@ internal fun EditSongOrderColumn(state: EditSongState, sections: EditSongSection
             AddSectionButton(sections, effective) { key -> setOrder(effective + key) }
             Text(
                 text = stringResource(Res.string.song_order_slides, effective.count { sections.of(it) != null }),
-                fontSize = AppTheme.typography.captionSmall.fontSize,
+                style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.onSurfaceVariant,
             )
         }
@@ -238,14 +237,13 @@ private fun OrderChip(key: String, section: WrittenSection?, onRemove: () -> Uni
         Text(
             text = section?.abbreviation.orEmpty().ifEmpty { "·" },
             fontFamily = AppTheme.typography.code.fontFamily,
-            fontSize = AppTheme.typography.caption.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionStrong,
             color = ink,
             modifier = Modifier.width(24.dp),
         )
         Text(
             text = name,
-            fontSize = AppTheme.typography.caption.fontSize,
+            style = AppTheme.typography.caption,
             color = ink,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -336,8 +334,7 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
                         Text(
                             text = section.abbreviation.ifEmpty { "·" },
                             fontFamily = AppTheme.typography.code.fontFamily,
-                            fontSize = AppTheme.typography.captionSmall.fontSize,
-                            fontWeight = FontWeight.Bold,
+                            style = AppTheme.typography.captionSmall,
                             color = ink,
                             modifier = Modifier.background(ink.copy(alpha = 0.16f), AppTheme.shapes.tag)
                                 .padding(horizontal = 5.dp, vertical = 3.dp),
@@ -346,8 +343,7 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
                     trailing = {
                         Text(
                             text = if (count > 0) "×$count" else stringResource(Res.string.song_order_unused),
-                            fontSize = AppTheme.typography.overline.fontSize,
-                            fontWeight = FontWeight.SemiBold,
+                            style = AppTheme.typography.captionSmall,
                             color = if (count > 0) {
                                 AppTheme.colors.onSurfaceVariant
                             } else {
@@ -394,7 +390,7 @@ private fun OrderPreviewSections(state: EditSongState, sections: EditSongSection
                     Text(
                         text = "${index + 1}",
                         fontFamily = AppTheme.typography.code.fontFamily,
-                        fontSize = AppTheme.typography.overline.fontSize,
+                        style = AppTheme.typography.captionSmall,
                         color = AppTheme.colors.onSurfaceVariant,
                         modifier = Modifier.width(18.dp),
                     )
@@ -410,7 +406,7 @@ private fun OrderPreviewSections(state: EditSongState, sections: EditSongSection
                         if (repeat) {
                             Text(
                                 text = stringResource(Res.string.song_order_repeat),
-                                fontSize = AppTheme.typography.captionSmall.fontSize,
+                                style = AppTheme.typography.captionSmall,
                                 color = AppTheme.colors.onSurfaceVariant,
                             )
                         }

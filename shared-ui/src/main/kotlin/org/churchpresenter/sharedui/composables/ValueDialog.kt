@@ -33,7 +33,6 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
@@ -207,7 +206,6 @@ private fun ValueDialogHeader(title: String, hint: String, icon: Painter, accent
             Text(
                 title,
                 style = AppTheme.typography.title,
-                fontWeight = FontWeight.Bold,
                 color = AppTheme.colors.onSurface,
             )
             Text(hint, style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
@@ -274,7 +272,6 @@ private fun ValuePresetChip(label: String, selected: Boolean, onClick: () -> Uni
         Text(
             label,
             style = AppTheme.typography.captionStrong.copy(fontFeatureSettings = "tnum"),
-            fontWeight = FontWeight.SemiBold,
             color = if (selected) scheme.primary else scheme.onSurfaceVariant,
             maxLines = 1,
         )

@@ -27,10 +27,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.StandardButton
 import org.churchpresenter.hosanna.composables.model.ButtonHierarchy
 import org.churchpresenter.hosanna.composables.model.ButtonIntent
@@ -105,9 +103,7 @@ private fun PanelHeader() {
         Text(
             Strings.appTitle,
             modifier = Modifier.weight(1f),
-            fontSize = AppTheme.typography.subtitle.fontSize,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = (-0.21).sp,
+            style = AppTheme.typography.subtitle,
             color = Tokens.TitleText,
             maxLines = 1,
         )
@@ -170,8 +166,7 @@ fun ControlPanel(
             title = {
                 Text(
                     Strings.batchImportTitle,
-                    fontSize = AppTheme.typography.title.fontSize,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.title,
                     color = Tokens.TitleText,
                 )
             },
@@ -179,7 +174,7 @@ fun ControlPanel(
                 Column {
                     Text(
                         Strings.batchImportHint,
-                        fontSize = AppTheme.typography.caption.fontSize,
+                        style = AppTheme.typography.caption,
                         color = Tokens.LabelText,
                     )
                     Spacer(Modifier.height(8.dp))

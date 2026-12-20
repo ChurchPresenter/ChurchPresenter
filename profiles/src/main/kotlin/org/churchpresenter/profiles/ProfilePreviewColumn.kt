@@ -25,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.icon.Icon
@@ -134,7 +133,7 @@ internal fun ProfilePreviewColumn(
             if (pane != null) {
                 Text(
                     text = previewNote(pane, draft, profile),
-                    fontSize = AppTheme.typography.captionSmall.fontSize,
+                    style = AppTheme.typography.captionSmall,
                     color = palette.faintText,
                 )
             }
@@ -180,8 +179,7 @@ private fun LiveOnCard(usedBy: List<String>, onOpenOutputs: () -> Unit) {
                 } else {
                     stringResource(Res.string.profile_live_on, usedBy.joinToString(", "))
                 },
-                fontSize = AppTheme.typography.caption.fontSize,
-                fontWeight = if (usedBy.isEmpty()) FontWeight.Normal else FontWeight.Medium,
+                style = AppTheme.typography.caption,
                 color = AppTheme.colors.onSurface,
                 modifier = Modifier.weight(1f),
             )

@@ -33,7 +33,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineDispatcher
@@ -555,8 +554,7 @@ private fun Header(
         Column {
             Text(
                 text = stringResource(Res.string.calendar_title),
-                style = AppTheme.typography.title.copy(fontSize = AppTheme.typography.subtitle.fontSize),
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.subtitle,
                 maxLines = 1,
             )
             Text(
@@ -565,7 +563,7 @@ private fun Header(
                 } else {
                     stringResource(Res.string.calendar_header_sub_other, plannedThisMonth, monthLabel)
                 },
-                style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+                style = AppTheme.typography.captionSmall,
                 color = scheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -580,7 +578,7 @@ private fun Header(
         // of fact rather than a save button.
         Text(
             text = stringResource(Res.string.calendar_all_saved),
-            style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+            style = AppTheme.typography.captionSmall,
             color = scheme.onSurfaceVariant.copy(alpha = 0.7f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -640,7 +638,7 @@ private fun Footer(status: String, onLoad: (() -> Unit)?, onClose: (() -> Unit)?
         // said once where it is read last.
         Text(
             text = status,
-            style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+            style = AppTheme.typography.captionSmall,
             color = scheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -690,8 +688,7 @@ private fun RecoveryBanner(source: CalendarSource, onDismiss: () -> Unit) {
                         Res.string.calendar_lost_title
                     },
                 ),
-                style = AppTheme.typography.body,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.bodyStrong,
                 color = scheme.onErrorContainer,
             )
             Text(

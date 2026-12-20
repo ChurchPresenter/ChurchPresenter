@@ -31,10 +31,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.songs.SongBackground
 import org.churchpresenter.core.models.songs.SongBackgroundType
 import org.churchpresenter.hosanna.composables.field.Dropdown
@@ -272,9 +270,7 @@ private fun ScopeRow(scopes: List<String>, scopeIndex: Int, onScopeChange: (Int)
     ) {
         Text(
             text = stringResource(Res.string.song_background_applies_to).uppercase(),
-            fontSize = AppTheme.typography.overline.fontSize,
-            fontWeight = FontWeight.ExtraBold,
-            letterSpacing = 1.05.sp,
+            style = AppTheme.typography.overline,
             maxLines = 1,
             color = AppTheme.colors.onSurfaceVariant,
         )
@@ -307,9 +303,7 @@ private fun PanelHeader(
     ) {
         Text(
             text = stringResource(Res.string.background).uppercase(),
-            fontSize = AppTheme.typography.overline.fontSize,
-            fontWeight = FontWeight.ExtraBold,
-            letterSpacing = 1.05.sp,
+            style = AppTheme.typography.overline,
             maxLines = 1,
             color = AppTheme.colors.onSurfaceVariant,
         )

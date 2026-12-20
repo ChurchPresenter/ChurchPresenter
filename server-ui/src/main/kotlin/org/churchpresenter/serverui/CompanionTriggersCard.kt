@@ -30,7 +30,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
@@ -111,7 +110,6 @@ internal fun CompanionTriggersCard(
                 Text(
                     lowerThirds.size.toString(),
                     style = AppTheme.typography.captionStrong,
-                    fontWeight = FontWeight.Bold,
                     color = AppTheme.colors.onSurfaceVariant,
                 )
             }
@@ -201,7 +199,6 @@ private fun TriggerRow(name: String, urls: TriggerUrls, atemConfigured: Boolean,
             Text(
                 title,
                 style = AppTheme.typography.body,
-                fontWeight = FontWeight.Medium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false),
@@ -255,8 +252,7 @@ private fun GoLiveSplit(onLive: () -> Unit, plusKey: String, keyName: String, on
 private fun VariantTag(variant: String) {
     Text(
         variant,
-        fontSize = AppTheme.typography.captionSmall.fontSize,
-        fontWeight = FontWeight.Bold,
+        style = AppTheme.typography.captionSmall,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = Modifier
             .background(AppTheme.colors.surfaceContainerHighest, AppTheme.shapes.swatch)
@@ -278,8 +274,7 @@ private fun AtemKeyRow(serverUrl: String, keyTypeParam: String, apiKey: String, 
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 stringResource(Res.string.companion_atem_key_section),
-                style = AppTheme.typography.body,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.bodyStrong,
             )
             DimText(stringResource(Res.string.companion_atem_key_desc))
         }

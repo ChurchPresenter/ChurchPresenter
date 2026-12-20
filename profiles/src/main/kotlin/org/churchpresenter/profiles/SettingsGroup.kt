@@ -34,11 +34,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.linkClick
 import org.churchpresenter.hosanna.composables.interaction.toggleRow
@@ -244,7 +242,7 @@ private fun FoldableCaption(
 private fun GroupSummary(text: String) {
     Text(
         text,
-        fontSize = AppTheme.typography.caption.fontSize,
+        style = AppTheme.typography.caption,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -275,9 +273,7 @@ private class CardBounds {
 internal fun GroupCaption(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        fontSize = AppTheme.typography.overline.fontSize,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 1.2.sp,
+        style = AppTheme.typography.overline,
         color = AppTheme.colors.tertiary,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -304,7 +300,7 @@ internal fun GroupCaptionAction(
         Icon(icon, contentDescription = null, modifier = Modifier.size(13.dp), tint = profilesPalette().faintText)
         Text(
             label,
-            fontSize = AppTheme.typography.captionSmall.fontSize,
+            style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
         )
@@ -382,14 +378,13 @@ internal fun SettingsRowBody(
                     Column {
                         Text(
                             text = label,
-                            fontSize = AppTheme.typography.label.fontSize,
+                            style = AppTheme.typography.label,
                             color = AppTheme.colors.onSurface,
                         )
                         if (!sub.isNullOrBlank()) {
                             Text(
                                 text = sub,
-                                fontSize = AppTheme.typography.captionSmall.fontSize,
-                                lineHeight = 14.sp,
+                                style = AppTheme.typography.captionSmall,
                                 color = palette.faintText,
                             )
                         }

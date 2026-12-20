@@ -32,14 +32,12 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
@@ -164,12 +162,7 @@ private fun FontPickerTrigger(
         ) {
             Text(
                 text = value,
-                style = AppTheme.typography.caption.copy(
-                    fontSize = AppTheme.typography.label.fontSize,
-                    lineHeight = 14.sp,
-                    fontWeight = FontWeight.Medium,
-                    fontFamily = LocalFontPreviewFace.current(value),
-                ),
+                style = AppTheme.typography.label.copy(fontFamily = LocalFontPreviewFace.current(value)),
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -394,8 +387,7 @@ private fun FontPickerNoResults(query: String, onClearSearch: () -> Unit) {
         ) {
             Text(
                 text = stringResource(Res.string.font_picker_clear_search),
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmall,
                 color = AppTheme.colors.onPrimaryContainer,
             )
         }

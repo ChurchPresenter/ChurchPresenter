@@ -54,7 +54,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -297,7 +296,7 @@ private fun RunRow(
         DragGrip(reorder = reorder, key = item.id)
         Text(
             text = clock?.let { clockText(it.time, LocalUse24HourClock.current) }.orEmpty(),
-            style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.overline.fontSize),
+            style = AppTheme.typography.captionSmall,
             // Dimmed once an earlier row has no estimate: the clock is a projection from there on,
             // and a confident-looking time nobody can rely on is worse than an obviously soft one.
             color = scheme.onSurfaceVariant.copy(alpha = if (clock?.exact == true) 1f else DIM_ALPHA),
@@ -319,7 +318,7 @@ private fun RunRow(
                 if (problem != null) ProblemMark(problem, onFix = onFixProblem)
                 Text(
                     text = item.displayText,
-                    style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.caption.fontSize),
+                    style = AppTheme.typography.caption,
                     color = if (problem == null) scheme.onSurface else scheme.error,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -329,7 +328,7 @@ private fun RunRow(
             if (subtitle.isNotBlank()) {
                 Text(
                     text = subtitle,
-                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.micro.fontSize),
+                    style = AppTheme.typography.micro,
                     color = scheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -528,8 +527,7 @@ private fun SectionRow(
         )
         Text(
             text = item.displayText.uppercase(),
-            style = overlineStyle(letterSpacingEm = SECTION_TRACKING)
-                .copy(fontSize = AppTheme.typography.overline.fontSize),
+            style = overlineStyle(),
             color = color,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -571,7 +569,7 @@ private fun DurationControl(seconds: Int?, onChange: (Int?) -> Unit) {
             ) {
                 Text(
                     text = formatDuration(seconds),
-                    style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.micro.fontSize),
+                    style = AppTheme.typography.micro,
                     color = scheme.onSurfaceVariant.copy(alpha = if (seconds == null) DIM_ALPHA else 1f),
                     maxLines = 1,
                 )
@@ -674,14 +672,13 @@ fun NoServicesPane(
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
                 text = stringResource(Res.string.calendar_nothing_planned_for, dayLabel),
-                style = AppTheme.typography.body.copy(fontSize = AppTheme.typography.caption.fontSize),
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.captionStrong,
                 color = scheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(3.dp))
             Text(
                 text = stringResource(Res.string.calendar_empty_hint),
-                style = AppTheme.typography.caption.copy(fontSize = AppTheme.typography.captionSmall.fontSize),
+                style = AppTheme.typography.captionSmall,
                 color = scheme.onSurfaceVariant.copy(alpha = HINT_ALPHA),
             )
         }
@@ -701,5 +698,3 @@ fun NoServicesPane(
         }
     }
 }
-
-private const val SECTION_TRACKING = 0.07f

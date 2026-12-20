@@ -20,7 +20,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.SegmentedButton
@@ -46,15 +45,14 @@ internal fun InsertBlank(onInsert: (String) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             stringResource(Res.string.message_insert_blank),
-            fontSize = AppTheme.typography.captionSmall.fontSize,
+            style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.padding(end = 2.dp),
         )
         COMMON_BLANKS.forEach { blank ->
             Text(
                 blank,
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmall,
                 fontFamily = AppTheme.typography.code.fontFamily,
                 color = AppTheme.colors.primary,
                 modifier = Modifier
@@ -129,15 +127,13 @@ internal fun MessagePreview(shown: String, seconds: Int?) {
     ) {
         Text(
             seconds?.let { "$it s" } ?: stringResource(Res.string.message_duration_hint),
-            fontSize = AppTheme.typography.overline.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionSmall,
             color = AppTheme.colors.shine.copy(alpha = PREVIEW_NOTE_ALPHA),
             modifier = Modifier.align(Alignment.TopEnd).padding(top = 8.dp, end = 10.dp),
         )
         Text(
             shown.ifEmpty { stringResource(Res.string.message_preview_empty) },
-            fontSize = AppTheme.typography.subtitle.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.subtitle,
             color = AppTheme.colors.shine,
             textAlign = TextAlign.Center,
             modifier = Modifier

@@ -25,7 +25,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
@@ -388,8 +387,7 @@ private fun Stepper(label: String, value: String?, down: StepAction, up: StepAct
         if (value != null) {
             Text(
                 text = value,
-                fontSize = AppTheme.typography.label.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.label,
                 color = accent,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.widthIn(min = 26.dp),

@@ -28,7 +28,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.converter.library.DuplicateFinder
 import org.churchpresenter.converter.library.SongAliases
@@ -63,7 +62,7 @@ fun SongAliasTab() {
         modifier = Modifier.fillMaxHeight().widthIn(max = CONTENT_MAX_WIDTH).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(Strings.aliasTitle, style = AppTheme.typography.title.copy(fontWeight = FontWeight.Bold))
+        Text(Strings.aliasTitle, style = AppTheme.typography.title)
         Text(
             Strings.aliasDesc,
             style = AppTheme.typography.caption,
