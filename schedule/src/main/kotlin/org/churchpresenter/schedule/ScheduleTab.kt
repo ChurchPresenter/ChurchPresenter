@@ -73,7 +73,6 @@ internal object ScheduleToolbarTags {
     const val REDO = "schedule_redo"
     const val RESET_PROGRESS = "schedule_reset_progress"
     const val OPTIONS = "schedule_options"
-    const val OPTIONS_LEGACY_ACTIONS = "schedule_options_legacy_actions"
     const val OPTIONS_THUMBNAILS = "schedule_options_thumbnails"
     const val OPTIONS_HIGHLIGHT_LIVE = "schedule_options_highlight_live"
 }
@@ -113,8 +112,8 @@ fun ScheduleTab(
     onAddScheduleToCalendar: (() -> Unit)? = null,
     itemZoomPercent: Int = ZOOM_DEFAULT,
     onItemZoomChange: (Int) -> Unit = {},
-    legacyRowActions: Boolean = false,
-    onLegacyRowActionsChange: (Boolean) -> Unit = {},
+    rowButtons: ScheduleRowButtons = ScheduleRowButtons.OVER_TITLE,
+    onRowButtonsChange: (ScheduleRowButtons) -> Unit = {},
     /** Rows show a picture of what they are, where the app has one (#1050). */
     showThumbnails: Boolean = false,
     onShowThumbnailsChange: (Boolean) -> Unit = {},
@@ -174,8 +173,8 @@ fun ScheduleTab(
             onOpenCalendar = LocalOpenCalendar.current,
             onClearSchedule = { viewModel.clearSchedule() },
             canClear = scheduleItems.isNotEmpty(),
-            legacyRowActions = legacyRowActions,
-            onLegacyRowActionsChange = onLegacyRowActionsChange,
+            rowButtons = rowButtons,
+            onRowButtonsChange = onRowButtonsChange,
             showThumbnails = showThumbnails,
             onShowThumbnailsChange = onShowThumbnailsChange,
             highlightLive = highlightLive,
@@ -193,7 +192,7 @@ fun ScheduleTab(
             look = rememberRowLook(
                 viewModel,
                 density,
-                legacyRowActions,
+                rowButtons,
                 showThumbnails,
                 liveMark = if (highlightLive) liveMark(scheduleItems, viewModel.liveRowId, isOnAir) else null,
             ),
@@ -430,7 +429,7 @@ internal val SECTION_ROW_PADDING = 3.dp
 private fun rememberRowLook(
     viewModel: ScheduleViewModel,
     density: ScheduleDensity,
-    legacyRowActions: Boolean,
+    rowButtons: ScheduleRowButtons,
     showThumbnails: Boolean,
     liveMark: LiveMark?,
 ): ScheduleRowLook {
@@ -442,7 +441,7 @@ private fun rememberRowLook(
     }
     return ScheduleRowLook(
         density = density,
-        legacyRowActions = legacyRowActions,
+        rowButtons = rowButtons,
         rowClocks = rowClocks,
         drift = rememberLiveDrift(viewModel, rowClocks),
         showThumbnails = showThumbnails,

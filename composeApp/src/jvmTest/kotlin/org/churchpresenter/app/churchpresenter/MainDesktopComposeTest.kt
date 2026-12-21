@@ -1001,8 +1001,10 @@ class MainDesktopComposeTest : MainDesktopComposeHarness() {
             choose(ScheduleToolbarIconSize.SMALL.menuTag)
             val sized = wiring.settingsChanges.last()(base)
             assertEquals(ScheduleToolbarIconSize.SMALL.name, sized.scheduleToolbarIconSize)
-            choose("schedule_options_legacy_actions")
-            assertEquals(!base.scheduleLegacyRowActions, wiring.settingsChanges.last()(base).scheduleLegacyRowActions)
+            choose("schedule_row_buttons_UNDER_TITLE")
+            val rowed = wiring.settingsChanges.last()(base)
+            assertEquals("UNDER_TITLE", rowed.scheduleRowButtons)
+            assertTrue(rowed.scheduleLegacyRowActions)
             choose(ScheduleToolbarButton.ZOOM.menuTag)
             assertTrue(ScheduleToolbarButton.ZOOM.name in wiring.settingsChanges.last()(base).hiddenScheduleButtons)
         }

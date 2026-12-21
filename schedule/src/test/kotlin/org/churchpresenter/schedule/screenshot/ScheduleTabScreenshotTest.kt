@@ -10,6 +10,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.LinearGradientShader
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.MouseButton
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -29,6 +31,7 @@ import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.schedule.SCHEDULE_ROW_THUMBNAIL_TAG
 import org.churchpresenter.schedule.ScheduleOpenFailure
 import org.churchpresenter.schedule.ScheduleProgress
+import org.churchpresenter.schedule.ScheduleRowButtons
 import org.churchpresenter.schedule.ScheduleThumbnails
 import org.churchpresenter.schedule.ScheduleToolbarButton
 import org.churchpresenter.schedule.ScheduleToolbarIconSize
@@ -84,7 +87,7 @@ class ScheduleTabScreenshotTest {
         name: String,
         itemZoomPercent: Int = 100,
         width: Dp? = null,
-        legacyRowActions: Boolean = false,
+        rowButtons: ScheduleRowButtons = ScheduleRowButtons.OVER_TITLE,
         hiddenToolbarButtons: Set<String> = emptySet(),
         toolbarIconSize: ScheduleToolbarIconSize = ScheduleToolbarIconSize.SMALL,
         rootIndex: Int = 0,
@@ -104,7 +107,7 @@ class ScheduleTabScreenshotTest {
         scheduleTab(
             itemZoomPercent = itemZoomPercent,
             width = width,
-            legacyRowActions = legacyRowActions,
+            rowButtons = rowButtons,
             hiddenToolbarButtons = hiddenToolbarButtons,
             toolbarIconSize = toolbarIconSize,
             seed = seed,
@@ -317,7 +320,8 @@ class ScheduleTabScreenshotTest {
      * mistake rather than as the layout an operator sees in a real panel.
      */
     @Test
-    fun `legacy row actions`() = shoot("legacy_row_actions", legacyRowActions = true, width = 320.dp)
+    fun `legacy row actions`() =
+        shoot("legacy_row_actions", rowButtons = ScheduleRowButtons.UNDER_TITLE, width = 320.dp)
 
     /** The header with toolbar buttons and the title-row readouts turned off from the options menu. */
     @Test
@@ -445,6 +449,34 @@ class ScheduleTabScreenshotTest {
     @Test
     fun `a row under the pointer`() = shoot("row_hovered", itemZoomPercent = 150, keepHover = true) {
         onAllNodes(hasText("Amazing Grace", substring = true))[0].performMouseInput { moveTo(center) }
+        waitForIdle()
+    }
+
+    /** Play and menu: the row under the pointer shows Go Live and the menu button alone. */
+    @Test
+    fun `a row under the pointer with play and menu`() = shoot(
+        "row_hovered_play_menu",
+        rowButtons = ScheduleRowButtons.PLAY_AND_MENU,
+        width = 320.dp,
+        keepHover = true,
+    ) {
+        onAllNodes(hasText("Amazing Grace", substring = true))[0].performMouseInput { moveTo(center) }
+        waitForIdle()
+    }
+
+    @Test
+    fun `an item's right-click menu`() = shoot("row_menu", rootIndex = 1, width = 320.dp) {
+        rightClick("Amazing Grace")
+    }
+
+    @Test
+    fun `a section's right-click menu`() = shoot("row_menu_section", rootIndex = 1, width = 320.dp) {
+        rightClick("Welcome")
+    }
+
+    private fun ComposeUiTest.rightClick(text: String) {
+        onAllNodes(hasText(text, substring = true, ignoreCase = true))[0]
+            .performMouseInput { click(center, MouseButton.Secondary) }
         waitForIdle()
     }
 

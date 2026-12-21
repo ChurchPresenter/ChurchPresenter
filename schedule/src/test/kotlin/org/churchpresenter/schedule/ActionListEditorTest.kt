@@ -62,11 +62,11 @@ class ActionListEditorTest {
             seedEveryItemType()
             setActions(scheduleItems.first { it !is ScheduleItem.LabelItem }.id, listOf(Action.ClearAll))
         }
-        scheduleTab(legacyRowActions = true, seed = seed, showControl = false) { _, _ ->
+        scheduleTab(rowButtons = ScheduleRowButtons.UNDER_TITLE, seed = seed, showControl = false) { _, _ ->
             onAllNodesWithTag(SCHEDULE_ROW_ACTIONS_BUTTON_TAG).assertCountEquals(0)
             onAllNodesWithTag(SCHEDULE_ROW_ACTIONS_CHIP_TAG).assertCountEquals(0)
         }
-        scheduleTab(legacyRowActions = true, seed = seed, showControl = true) { _, _ ->
+        scheduleTab(rowButtons = ScheduleRowButtons.UNDER_TITLE, seed = seed, showControl = true) { _, _ ->
             onAllNodesWithTag(SCHEDULE_ROW_ACTIONS_CHIP_TAG).assertCountEquals(1)
             check(onAllNodesWithTag(SCHEDULE_ROW_ACTIONS_BUTTON_TAG).fetchSemanticsNodes().isNotEmpty()) {
                 "the rows offer their Actions button"

@@ -88,8 +88,8 @@ internal fun ScheduleHeader(
     onOpenCalendar: () -> Unit,
     onClearSchedule: () -> Unit,
     canClear: Boolean = true,
-    legacyRowActions: Boolean = false,
-    onLegacyRowActionsChange: (Boolean) -> Unit = {},
+    rowButtons: ScheduleRowButtons = ScheduleRowButtons.OVER_TITLE,
+    onRowButtonsChange: (ScheduleRowButtons) -> Unit = {},
     showThumbnails: Boolean,
     onShowThumbnailsChange: (Boolean) -> Unit,
     highlightLive: Boolean,
@@ -140,8 +140,8 @@ internal fun ScheduleHeader(
                 ScheduleZoomPill(density, canZoomOut, canZoomIn, onZoomOut, onZoomIn)
             }
             ScheduleOptionsButton(
-                legacyRowActions = legacyRowActions,
-                onLegacyRowActionsChange = onLegacyRowActionsChange,
+                rowButtons = rowButtons,
+                onRowButtonsChange = onRowButtonsChange,
                 showThumbnails = showThumbnails,
                 onShowThumbnailsChange = onShowThumbnailsChange,
                 highlightLive = highlightLive,
