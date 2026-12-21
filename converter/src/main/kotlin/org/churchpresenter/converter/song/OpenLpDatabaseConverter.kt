@@ -1,6 +1,7 @@
 package org.churchpresenter.converter.song
 
 import java.io.File
+import java.io.IOException
 import java.sql.Connection
 import java.sql.DriverManager
 import java.sql.ResultSet
@@ -43,10 +44,15 @@ object OpenLpDatabaseConverter {
     private const val SQLITE_HEADER = "SQLite format 3"
     private val verseOrderSeparator = Regex("""\s+""")
 
+    /** Whether [file] is a SQLite database; one that cannot be read, such as a cloud placeholder, is not. */
     fun isDatabase(file: File): Boolean {
         if (!file.isFile || file.length() < SQLITE_HEADER.length) return false
         val header = ByteArray(SQLITE_HEADER.length)
-        file.inputStream().use { it.read(header) }
+        try {
+            file.inputStream().use { it.read(header) }
+        } catch (_: IOException) {
+            return false
+        }
         return String(header, Charsets.US_ASCII) == SQLITE_HEADER
     }
 
