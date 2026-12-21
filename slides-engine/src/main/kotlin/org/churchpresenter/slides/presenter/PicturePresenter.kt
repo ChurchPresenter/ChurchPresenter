@@ -27,6 +27,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.churchpresenter.core.models.presentation.AnimationType
 import org.churchpresenter.diagnostics.CrashReporter
+import org.churchpresenter.diagnostics.Log
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.slides.utils.PictureDecoder
 import org.churchpresenter.strings.generated.resources.Res
@@ -235,8 +236,14 @@ internal fun loadAndDownscaleImage(
     return try {
         PictureDecoder.decodeScaled(file, maxWidth, maxHeight, cover).toComposeImageBitmap()
     } catch (e: IOException) {
-        // The decoder wraps every way a picture fails to read in one.
-        CrashReporter.reportException(e, "Decoding picture for presenter")
+        // A picture nothing could decode carries Skia's refusal as its cause and is reported. One
+        // whose bytes could not be read at all -- a cloud folder that timed out, a share that went
+        // away -- is the file's trouble, not the decoder's.
+        if (e.cause is IllegalArgumentException) {
+            CrashReporter.reportException(e, "Decoding picture for presenter")
+        } else {
+            Log.warn("PicturePresenter", "Could not read picture ${file.name}: ${e.message}")
+        }
         null
     } catch (e: IllegalArgumentException) {
         // Skia refusing the pixels it was handed.

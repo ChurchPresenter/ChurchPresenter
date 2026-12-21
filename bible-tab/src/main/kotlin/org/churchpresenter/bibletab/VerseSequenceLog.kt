@@ -3,6 +3,7 @@ package org.churchpresenter.bibletab
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import org.churchpresenter.core.models.io.LatestWriteQueue
 import org.churchpresenter.core.models.io.writeTextAtomically
 import java.io.File
 
@@ -63,6 +64,8 @@ class VerseSequenceLog(
     private var state: VerseSequenceFile = load()
 
     private fun load(): VerseSequenceFile = try {
+        // A save still queued for this file is what it holds; reading before it lands would lose it.
+        LatestWriteQueue.shared.flush(file)
         if (file.exists()) {
             json.decodeFromString(VerseSequenceFile.serializer(), file.readText())
         } else {
@@ -74,12 +77,20 @@ class VerseSequenceLog(
         VerseSequenceFile()
     }
 
+    /**
+     * Queued for the file writer: a go-live runs on the event thread, and writing the file there
+     * stalled it mid-service (CHURCH-PRESENTER-DESKTOP-19T). [state] is immutable, so the copy
+     * taken here is what gets written, however many go-lives follow before the writer reaches it.
+     */
     private fun save() {
-        try {
-            file.parentFile?.mkdirs()
-            file.writeTextAtomically(json.encodeToString(VerseSequenceFile.serializer(), state))
-        } catch (_: Exception) {
-            // Learning is a convenience; a read-only home directory must not break a go-live.
+        val snapshot = state
+        LatestWriteQueue.shared.submit(file) {
+            try {
+                file.parentFile?.mkdirs()
+                file.writeTextAtomically(json.encodeToString(VerseSequenceFile.serializer(), snapshot))
+            } catch (_: Exception) {
+                // Learning is a convenience; a read-only home directory must not break a go-live.
+            }
         }
     }
 

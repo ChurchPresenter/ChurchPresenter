@@ -69,16 +69,27 @@ internal fun SceneSourceLayer(
     }
 }
 
-/** Places a box at [t]'s position and size on a canvas [canvasPx] pixels across. */
+/**
+ * Places a box at [t]'s position and size on a canvas [canvasPx] pixels across. A size beyond
+ * [MAX_LAYER_SPAN] canvases is drawn at that span: Compose cannot measure a box a million pixels
+ * wide, and a scene saved with one would otherwise fail every time it is drawn.
+ */
 @Composable
 private fun Modifier.layerBox(t: SourceTransform, canvasPx: Size): Modifier {
     val density = LocalDensity.current
     val sxDp = with(density) { (t.x * canvasPx.width).toInt().toDp() }
     val syDp = with(density) { (t.y * canvasPx.height).toInt().toDp() }
-    val swDp = with(density) { (t.width * canvasPx.width).toInt().toDp() }
-    val shDp = with(density) { (t.height * canvasPx.height).toInt().toDp() }
+    val swDp = with(density) { (layerSpan(t.width) * canvasPx.width).toInt().toDp() }
+    val shDp = with(density) { (layerSpan(t.height) * canvasPx.height).toInt().toDp() }
     return offset(sxDp, syDp).size(width = swDp, height = shDp)
 }
+
+/** [fraction] of the canvas as a drawable span: never negative, never past [MAX_LAYER_SPAN]. */
+internal fun layerSpan(fraction: Float): Float =
+    if (fraction.isNaN()) 0f else fraction.coerceIn(0f, MAX_LAYER_SPAN)
+
+/** The widest or tallest a layer is drawn, in canvases. */
+private const val MAX_LAYER_SPAN = 10f
 
 /**
  * The selected layer's outline, drag area and handles, drawn above every layer so a layer that
