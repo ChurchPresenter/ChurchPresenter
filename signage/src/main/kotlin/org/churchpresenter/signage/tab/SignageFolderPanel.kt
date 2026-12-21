@@ -303,7 +303,7 @@ private fun PlaylistName(name: String, beside: String? = null) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
             name,
-            style = AppTheme.typography.bodyStrong,
+            style = AppTheme.typography.bodySemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f, fill = false),

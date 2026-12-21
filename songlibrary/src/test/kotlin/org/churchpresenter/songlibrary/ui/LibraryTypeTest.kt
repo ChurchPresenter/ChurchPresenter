@@ -22,7 +22,7 @@ class LibraryTypeTest {
                 customization = ThemeCustomization(fontFamily = FontFamily.Cursive),
             ) {
                 families = listOf(
-                    LibraryType.title, LibraryType.body, LibraryType.bodyStrong,
+                    LibraryType.title, LibraryType.body, LibraryType.bodySemiBold,
                     LibraryType.small, LibraryType.button, LibraryType.columnHead,
                 ).map { it.fontFamily }
             }

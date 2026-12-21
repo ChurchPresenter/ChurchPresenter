@@ -143,7 +143,7 @@ private fun NavigationRow(
                 item.label,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                style = (if (selected) typography.bodyStrong else typography.body).copy(
+                style = (if (selected) typography.bodySemiBold else typography.body).copy(
                     color = colors.content,
                     textAlign = if (centered) TextAlign.Center else TextAlign.Start,
                 ),

@@ -237,7 +237,7 @@ private fun OrderChip(key: String, section: WrittenSection?, onRemove: () -> Uni
         Text(
             text = section?.abbreviation.orEmpty().ifEmpty { "·" },
             fontFamily = AppTheme.typography.code.fontFamily,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = ink,
             modifier = Modifier.width(24.dp),
         )

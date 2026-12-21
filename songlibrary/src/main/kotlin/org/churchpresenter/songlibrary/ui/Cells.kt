@@ -61,7 +61,7 @@ fun EditableCell(value: String, strong: Boolean = false, onCommit: (String) -> U
         ) {
             Text(
                 value,
-                style = if (strong) LibraryType.bodyStrong else LibraryType.body,
+                style = if (strong) LibraryType.bodySemiBold else LibraryType.body,
                 color =
                 if (value.isBlank()) scheme.onSurfaceVariant.copy(alpha = FAINT_TEXT_ALPHA) else scheme.onSurface,
                 maxLines = 1,

@@ -232,7 +232,7 @@ internal fun UpdateAvailableContent(
                 ) {
                     Text(
                         text = stringResource(Res.string.update_dialog_check_interval),
-                        style = AppTheme.typography.bodyStrong,
+                        style = AppTheme.typography.bodySemiBold,
                         modifier = Modifier.weight(1f),
                     )
                     UpdateIntervalDropdown(

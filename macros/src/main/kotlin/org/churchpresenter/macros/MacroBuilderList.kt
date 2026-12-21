@@ -290,7 +290,7 @@ private fun RowScope.MacroListRowContent(row: ListRow, vector: ImageVector?) {
     }
     Text(
         macro.name.ifBlank { stringResource(Res.string.macro_builder_untitled) },
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         color = if (row.selected) {

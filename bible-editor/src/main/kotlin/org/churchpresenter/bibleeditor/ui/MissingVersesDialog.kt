@@ -139,7 +139,7 @@ internal fun MissingVersesDialog(state: BibleEditorState) {
                 selected = state.missingTab.ordinal,
                 onSelect = { state.missingTab = MissingTab.entries[it] },
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 6.dp).fillMaxWidth(),
-                textStyle = AppTheme.typography.captionStrong,
+                textStyle = AppTheme.typography.captionSemiBold,
             )
             Box(Modifier.weight(1f, fill = false)) {
                 if (shown.isEmpty()) MissingEmpty(all.isNullOrEmpty(), state.missingTab) else MissingList(state, shown)
@@ -223,7 +223,7 @@ private fun MissingList(state: BibleEditorState, shown: List<MissingVerse>) {
                     Text(
                         "$name ${verse.chapter}:${verse.verse}",
                         Modifier.weight(1f),
-                        style = AppTheme.typography.bodyStrong,
+                        style = AppTheme.typography.bodySemiBold,
                         color = colors.ink,
                     )
                     Text(
@@ -242,7 +242,7 @@ private fun MissingList(state: BibleEditorState, shown: List<MissingVerse>) {
                         stringResource(if (typeIt) Res.string.bible_editor_type_it else Res.string.bible_editor_view),
                         onClick = { openVerse(state, verse, typeIt) },
                         height = 28.dp,
-                        textStyle = AppTheme.typography.captionStrong,
+                        textStyle = AppTheme.typography.captionSemiBold,
                         contentPadding = PaddingValues(horizontal = 11.dp),
                     )
                 }

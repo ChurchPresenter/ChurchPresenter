@@ -241,7 +241,7 @@ private fun BackgroundScopeRow(
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(
                 text = stringResource(backgroundScopeName(scope)),
-                style = if (selected) AppTheme.typography.captionStrong else AppTheme.typography.caption,
+                style = if (selected) AppTheme.typography.captionSemiBold else AppTheme.typography.caption,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = AppTheme.colors.onSurface,

@@ -198,7 +198,7 @@ private fun OrderRow(
     ) {
         Text(
             text = "${slot + 1}",
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.widthIn(min = 14.dp),
         )

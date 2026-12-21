@@ -613,7 +613,7 @@ private fun TitleSlideEntry(
         )
         Text(
             text = titleLine,
-            style = AppTheme.typography.bodyStrong,
+            style = AppTheme.typography.bodySemiBold,
             color = contentColor,
         )
         if (creditLine.isNotBlank()) {

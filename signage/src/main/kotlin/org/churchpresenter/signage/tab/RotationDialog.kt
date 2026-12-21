@@ -188,7 +188,7 @@ private fun StepRow(
     ) {
         Text(
             number.toString(),
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.outline,
             textAlign = TextAlign.Center,
             modifier = Modifier.width(18.dp),
@@ -268,7 +268,7 @@ private fun AddStepButton(enabled: Boolean, onClick: () -> Unit) {
         Spacer(Modifier.width(6.dp))
         Text(
             stringResource(Res.string.signage_rotation_add_step),
-            style = AppTheme.typography.bodyStrong,
+            style = AppTheme.typography.bodySemiBold,
             color = colour,
         )
     }

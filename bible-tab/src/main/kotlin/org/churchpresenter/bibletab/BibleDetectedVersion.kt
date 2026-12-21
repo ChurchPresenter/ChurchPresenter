@@ -151,7 +151,7 @@ private fun DetectedVersionPopover(versions: List<VersionGuess>, onClose: () -> 
                 )
                 Text(
                     text = stringResource(Res.string.bible_stt_detected_version_title),
-                    style = AppTheme.typography.captionStrong,
+                    style = AppTheme.typography.captionSemiBold,
                     color = AppTheme.colors.onSurface,
                     modifier = Modifier.weight(1f),
                 )
@@ -203,7 +203,7 @@ private fun DetectedVersionRow(rank: Int, version: VersionGuess) {
         )
         Text(
             text = version.name,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = if (first) AppTheme.colors.primary else AppTheme.colors.onSurface,
             modifier = Modifier.weight(1f),
         )

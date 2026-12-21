@@ -347,7 +347,7 @@ private fun PreviewHeader(
                     Res.string.song_transpose_reset,
                     if (transposed > 0) "+$transposed" else "$transposed",
                 ),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier
                     .border(1.dp, AppTheme.colors.outlineVariant, AppTheme.shapes.tile)

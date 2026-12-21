@@ -211,7 +211,7 @@ internal fun PresentationRemoteDialogContent(
 
                 Text(
                     stringResource(Res.string.qa_public_access),
-                    style = AppTheme.typography.captionStrong,
+                    style = AppTheme.typography.captionSemiBold,
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(

@@ -89,7 +89,7 @@ internal fun FieldCaption(text: String, modifier: Modifier = Modifier, info: Str
     Row(modifier = modifier.padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(
             text,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSurfaceVariant,
         )
         if (info != null) {
@@ -121,7 +121,7 @@ internal fun InfoSwitch(
         ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(title, style = AppTheme.typography.bodyStrong)
+        Text(title, style = AppTheme.typography.bodySemiBold)
         if (info != null) {
             Spacer(Modifier.size(6.dp))
             InfoHint(info)
@@ -187,7 +187,7 @@ internal fun ChoiceTile(
             }
         }
         Column {
-            Text(title, style = AppTheme.typography.bodyStrong)
+            Text(title, style = AppTheme.typography.bodySemiBold)
             if (description != null) {
                 Text(
                     description,
@@ -229,7 +229,7 @@ internal fun PickerField(
                 leading?.invoke()
                 Text(
                     value,
-                    style = AppTheme.typography.bodyStrong,
+                    style = AppTheme.typography.bodySemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

@@ -136,7 +136,7 @@ internal fun VlcStep(
         WizardCard {
             Text(
                 text = stringResource(fixLabel(state, isMac)),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurfaceVariant,
             )
             DownloadButtons(

@@ -89,7 +89,7 @@ fun ExportToast(outcome: ExportOutcome, onDismiss: () -> Unit, modifier: Modifie
                         is ExportOutcome.Saved -> outcome.file.name
                         is ExportOutcome.Failed -> outcome.reason
                     },
-                    style = AppTheme.typography.captionStrong,
+                    style = AppTheme.typography.captionSemiBold,
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
                 )

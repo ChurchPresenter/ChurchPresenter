@@ -192,7 +192,7 @@ internal fun ColumnHead(language: CompareLanguage, isReference: Boolean, modifie
         LanguageTag(language)
         Text(
             language.name,
-            style = LibraryType.bodyStrong,
+            style = LibraryType.bodySemiBold,
             color = scheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

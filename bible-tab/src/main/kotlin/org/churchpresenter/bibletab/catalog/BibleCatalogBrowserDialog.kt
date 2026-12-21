@@ -238,7 +238,7 @@ private fun CatalogModuleArea(
                     Spacer(Modifier.height(8.dp))
                     Text(
                         text = stringResource(Res.string.bible_catalog_empty),
-                        style = AppTheme.typography.bodyStrong,
+                        style = AppTheme.typography.bodySemiBold,
                         color = AppTheme.colors.onSurface.copy(alpha = 0.8f),
                     )
                     Spacer(Modifier.height(2.dp))

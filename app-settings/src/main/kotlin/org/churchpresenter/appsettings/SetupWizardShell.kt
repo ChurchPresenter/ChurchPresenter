@@ -197,7 +197,7 @@ private fun WizardRailRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = step.title,
-                style = if (selected) AppTheme.typography.bodyStrong else AppTheme.typography.body,
+                style = if (selected) AppTheme.typography.bodySemiBold else AppTheme.typography.body,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = titleColor,
@@ -348,7 +348,7 @@ internal fun WizardPanelFooter(
         if (status.isNotEmpty()) {
             Text(
                 text = status,
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier.padding(end = 14.dp),
             )
@@ -385,7 +385,7 @@ internal fun WizardMockPanel(
             Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = title,
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurface,
             )
             if (trailing != null) {

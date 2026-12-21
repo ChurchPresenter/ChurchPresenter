@@ -251,7 +251,7 @@ private fun MergeStatus(size: Pair<Int, Int>?, problem: MergeProblem?) {
             MergeProblem.NOT_FOLLOWING -> stringResource(Res.string.profile_merge_not_following)
             MergeProblem.NOT_A_RECTANGLE -> stringResource(Res.string.profile_merge_not_rectangle)
         },
-        style = if (problem == null) AppTheme.typography.captionStrong else AppTheme.typography.caption,
+        style = if (problem == null) AppTheme.typography.captionSemiBold else AppTheme.typography.caption,
         color = if (problem == null) AppTheme.colors.onSurface else AppTheme.colors.error,
     )
 }

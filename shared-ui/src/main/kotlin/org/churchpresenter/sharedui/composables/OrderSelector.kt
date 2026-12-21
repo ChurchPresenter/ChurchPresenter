@@ -138,7 +138,7 @@ fun OrderSelector(
             ) {
                 Text(
                     text = primaryName,
-                    style = AppTheme.typography.captionStrong,
+                    style = AppTheme.typography.captionSemiBold,
                     color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -345,7 +345,7 @@ private fun OrderRow(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                val nameStyle = (if (isPrimary) AppTheme.typography.bodyStrong else AppTheme.typography.body).copy(
+                val nameStyle = (if (isPrimary) AppTheme.typography.bodySemiBold else AppTheme.typography.body).copy(
                     color = AppTheme.colors.onSurface,
                 )
                 if (rename != null) {

@@ -164,7 +164,7 @@ fun ValueDialog(
                 Text(
                     stringResource(Res.string.value_dialog_out_of_range, spec.min, spec.max, spec.unit),
                     modifier = Modifier.padding(top = 9.dp),
-                    style = AppTheme.typography.captionStrong,
+                    style = AppTheme.typography.captionSemiBold,
                     color = AppTheme.colors.error,
                 )
             }
@@ -271,7 +271,7 @@ private fun ValuePresetChip(label: String, selected: Boolean, onClick: () -> Uni
     ) {
         Text(
             label,
-            style = AppTheme.typography.captionStrong.copy(fontFeatureSettings = "tnum"),
+            style = AppTheme.typography.captionSemiBold.copy(fontFeatureSettings = "tnum"),
             color = if (selected) scheme.primary else scheme.onSurfaceVariant,
             maxLines = 1,
         )

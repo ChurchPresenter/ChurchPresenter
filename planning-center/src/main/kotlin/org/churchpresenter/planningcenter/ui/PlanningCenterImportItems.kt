@@ -330,7 +330,7 @@ private fun RowScope.GenericItemCells(
                     Res.string.planning_center_import_file_count,
                     fileCount,
                 ),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurfaceVariant,
             )
         }
@@ -404,7 +404,7 @@ private fun MatchedTag() {
         // The string already carries a leading "✓".
         Text(
             stringResource(Res.string.planning_center_import_matched),
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSuccessContainer,
         )
     }

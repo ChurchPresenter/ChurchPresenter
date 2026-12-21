@@ -205,7 +205,7 @@ private fun PropRow(
         ) {
             Text(
                 prop.name,
-                style = AppTheme.typography.bodyStrong,
+                style = AppTheme.typography.bodySemiBold,
                 color = AppTheme.colors.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

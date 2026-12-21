@@ -125,15 +125,15 @@ object LibraryType {
     val body: TextStyle
         @Composable @ReadOnlyComposable
         get() = AppTheme.typography.caption
-    val bodyStrong: TextStyle
+    val bodySemiBold: TextStyle
         @Composable @ReadOnlyComposable
-        get() = AppTheme.typography.captionStrong
+        get() = AppTheme.typography.captionSemiBold
     val small: TextStyle
         @Composable @ReadOnlyComposable
         get() = AppTheme.typography.captionSmall
     val button: TextStyle
         @Composable @ReadOnlyComposable
-        get() = AppTheme.typography.captionStrong
+        get() = AppTheme.typography.captionSemiBold
     val columnHead: TextStyle
         @Composable @ReadOnlyComposable
         get() = AppTheme.typography.overlineBold

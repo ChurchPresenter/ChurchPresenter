@@ -44,7 +44,7 @@ fun SliderWithLabel(
             )
             Text(
                 format(value),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = Tokens.PrimaryText,
             )
             if (unit.isNotEmpty()) {

@@ -220,7 +220,7 @@ private fun IntroHero(onSkip: () -> Unit, animate: Boolean) {
         }
         Text(
             stringResource(Res.string.helper_intro_skip),
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = Color.White.copy(alpha = SKIP_INK),
             modifier = Modifier
                 .align(Alignment.TopEnd)

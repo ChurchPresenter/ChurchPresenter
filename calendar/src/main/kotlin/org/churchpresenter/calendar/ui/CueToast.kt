@@ -122,7 +122,7 @@ fun CueToast(event: FiredCue, onDismiss: () -> Unit, modifier: Modifier = Modifi
                 }
                 Text(
                     text = if (cue != null) cue.label.ifBlank { cueActionLabel(cue.action) } else row.displayText,
-                    style = AppTheme.typography.captionStrong,
+                    style = AppTheme.typography.captionSemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

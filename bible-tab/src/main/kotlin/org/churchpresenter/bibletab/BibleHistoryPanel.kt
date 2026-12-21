@@ -81,7 +81,7 @@ internal fun BibleHistoryPanel(
             )
             Text(
                 text = stringResource(Res.string.bible_history),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurface,
                 modifier = Modifier.padding(start = 4.dp),
             )

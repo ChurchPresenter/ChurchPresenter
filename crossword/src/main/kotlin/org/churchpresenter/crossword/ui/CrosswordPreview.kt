@@ -49,12 +49,12 @@ fun CrosswordPreview(clues: List<ClueEntry>, modifier: Modifier = Modifier) {
             val down = clues.filter { it.direction == Direction.DOWN && it.answer.isNotBlank() }
 
             if (across.isNotEmpty()) {
-                Text(Strings.cluesAcross, fontWeight = FontWeight.Bold, style = AppTheme.typography.captionStrong)
+                Text(Strings.cluesAcross, fontWeight = FontWeight.Bold, style = AppTheme.typography.captionSemiBold)
                 across.forEach { Text("${it.number}. ${it.clue}", style = AppTheme.typography.caption) }
                 Spacer(Modifier.height(8.dp))
             }
             if (down.isNotEmpty()) {
-                Text(Strings.cluesDown, fontWeight = FontWeight.Bold, style = AppTheme.typography.captionStrong)
+                Text(Strings.cluesDown, fontWeight = FontWeight.Bold, style = AppTheme.typography.captionSemiBold)
                 down.forEach { Text("${it.number}. ${it.clue}", style = AppTheme.typography.caption) }
             }
         }

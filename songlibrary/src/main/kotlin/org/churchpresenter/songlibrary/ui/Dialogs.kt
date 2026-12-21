@@ -111,7 +111,7 @@ fun LibraryDialog(
                     Icon(icon, null, tint = scheme.primary, modifier = Modifier.size(15.dp))
                 }
                 Column(Modifier.weight(1f)) {
-                    Text(title, style = LibraryType.bodyStrong, color = scheme.onSurface)
+                    Text(title, style = LibraryType.bodySemiBold, color = scheme.onSurface)
                     Text(subtitle, style = LibraryType.small, color = scheme.onSurfaceVariant)
                 }
                 IconButton(

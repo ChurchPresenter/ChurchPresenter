@@ -672,7 +672,7 @@ fun NoServicesPane(
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
                 text = stringResource(Res.string.calendar_nothing_planned_for, dayLabel),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = scheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(3.dp))

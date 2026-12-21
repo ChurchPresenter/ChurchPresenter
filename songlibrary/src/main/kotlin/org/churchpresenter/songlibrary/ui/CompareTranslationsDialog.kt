@@ -291,7 +291,7 @@ private fun SectionCard(row: CompareRow, reference: CompareLanguage, onEdit: (la
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text(row.label, style = LibraryType.bodyStrong, color = scheme.onSurface, maxLines = 1)
+            Text(row.label, style = LibraryType.bodySemiBold, color = scheme.onSurface, maxLines = 1)
             Box(
                 Modifier.height(22.dp)
                     .clip(AppTheme.shapes.chip)

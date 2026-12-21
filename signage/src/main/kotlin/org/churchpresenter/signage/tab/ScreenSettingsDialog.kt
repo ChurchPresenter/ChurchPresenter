@@ -292,7 +292,7 @@ private fun MountTile(
         }
         Text(
             label,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = ink,
             textAlign = TextAlign.Center,
         )
@@ -365,7 +365,7 @@ private fun DeviceSection(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 stringResource(Res.string.signage_power_title),
-                style = AppTheme.typography.bodyStrong,
+                style = AppTheme.typography.bodySemiBold,
             )
             Spacer(Modifier.width(6.dp))
             InfoHint(stringResource(Res.string.signage_power_hint))

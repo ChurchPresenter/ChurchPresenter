@@ -426,7 +426,7 @@ private fun ServerOffBanner(onTurnOnServer: () -> Unit) {
         title = {
             Text(
                 stringResource(Res.string.signage_server_off_title),
-                style = AppTheme.typography.bodyStrong,
+                style = AppTheme.typography.bodySemiBold,
             )
         },
         hint = stringResource(Res.string.signage_server_off),

@@ -225,7 +225,7 @@ internal fun QuietLink(res: StringResource, onClick: () -> Unit, modifier: Modif
     val hovered by interaction.collectIsHoveredAsState()
     Text(
         stringResource(res),
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = if (hovered) AppTheme.colors.onSurface else AppTheme.colors.onSurfaceVariant,
         textDecoration = if (hovered) TextDecoration.Underline else null,
         modifier = modifier

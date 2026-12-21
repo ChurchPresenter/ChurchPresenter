@@ -94,7 +94,7 @@ internal fun CaptionedButton(
             )
             Text(
                 value,
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = Tokens.PrimaryText,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -214,7 +214,7 @@ internal fun MenuRow(label: String, selected: Boolean, onClick: () -> Unit) {
     ) {
         Text(
             label,
-            style = if (selected) AppTheme.typography.captionStrong else AppTheme.typography.caption,
+            style = if (selected) AppTheme.typography.captionSemiBold else AppTheme.typography.caption,
             color = if (selected) Tokens.Accent else Tokens.OutlineText,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

@@ -171,7 +171,7 @@ private fun ReadyToInstall(modifier: Modifier) {
         )
         Text(
             stringResource(Res.string.update_dialog_ready_to_install),
-            style = AppTheme.typography.bodyStrong,
+            style = AppTheme.typography.bodySemiBold,
             color = AppTheme.colors.success,
         )
     }

@@ -92,7 +92,7 @@ fun SheetScaffold(
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = title,
-                        style = AppTheme.typography.bodyStrong,
+                        style = AppTheme.typography.bodySemiBold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -170,7 +170,7 @@ fun RowScope.CardText(title: String, subtitle: String?) {
     Column(Modifier.weight(1f)) {
         Text(
             text = title,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

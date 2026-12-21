@@ -342,7 +342,7 @@ private fun SwapBiblesTooltip(translations: List<BibleTranslationSettings>) {
         Text(
             stringResource(Res.string.swap_bibles_hint),
             color = AppTheme.colors.inverseOnSurface,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
         )
         translations.forEachIndexed { position, item ->
             Text(

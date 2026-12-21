@@ -587,7 +587,7 @@ private fun DuplicateFinderState.DuplicateSanitizeSection() {
 private fun DuplicateFinderState.DuplicateFilters() {
     // Filters
     HorizontalDivider()
-    Text(Strings.filters, style = AppTheme.typography.captionStrong)
+    Text(Strings.filters, style = AppTheme.typography.captionSemiBold)
 
     val allCategories = listOf("Same song number", "Same title", "Similar lyrics")
     val categoryLabels = mapOf("Same song number" to Strings.catSameNumber, "Same title" to Strings.catSameTitle,

@@ -181,7 +181,7 @@ internal fun TopItemsChart(
                         Spacer(Modifier.width(6.dp))
                         Text(
                             "$value",
-                            style = AppTheme.typography.captionStrong,
+                            style = AppTheme.typography.captionSemiBold,
                             color = accent,
                         )
                     }
@@ -333,7 +333,7 @@ private fun RowScope.StatCard(label: String, value: String, color: Color) {
         )
         Text(
             label,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.padding(top = 2.dp),
         )
@@ -363,7 +363,7 @@ private fun ActivityTooltip(point: ActivityPoint, songsLabel: String, versesLabe
             Text(
                 point.label,
                 color = AppTheme.colors.inverseOnSurface,
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
             )
             Text(
                 "$songsLabel: ${point.songCount}",

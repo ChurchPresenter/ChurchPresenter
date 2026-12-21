@@ -155,7 +155,7 @@ private fun SelectPill(label: String, selected: Boolean, onClick: () -> Unit) {
     ) {
         Text(
             text = label,
-            style = if (selected) AppTheme.typography.bodyStrong else AppTheme.typography.body,
+            style = if (selected) AppTheme.typography.bodySemiBold else AppTheme.typography.body,
             color = if (selected) {
                 AppTheme.colors.onPrimary
             } else {
@@ -211,7 +211,7 @@ private fun ThemeSection(
     Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
         Text(
             text = heading,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSurfaceVariant,
         )
         FlowRow(
@@ -285,7 +285,7 @@ private fun ThemeSwatchCard(
         ) {
             Text(
                 text = label,
-                style = if (selected) AppTheme.typography.captionStrong else AppTheme.typography.caption,
+                style = if (selected) AppTheme.typography.captionSemiBold else AppTheme.typography.caption,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = AppTheme.colors.onSurface,

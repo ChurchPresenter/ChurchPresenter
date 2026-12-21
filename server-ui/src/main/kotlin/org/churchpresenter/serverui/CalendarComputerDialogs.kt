@@ -232,7 +232,7 @@ private fun RoleCard(
     ) {
         IconChip(icon, tint, size = 32.dp)
         Column(modifier = Modifier.weight(1f)) {
-            Text(stringResource(label), style = AppTheme.typography.bodyStrong)
+            Text(stringResource(label), style = AppTheme.typography.bodySemiBold)
             DimText(stringResource(hint))
         }
         RadioControl(selected = on, onClick = null)

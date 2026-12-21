@@ -302,7 +302,7 @@ internal fun ActiveMessageCard(
         title = {
             Text(
                 message.text,
-                style = AppTheme.typography.bodyStrong,
+                style = AppTheme.typography.bodySemiBold,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )

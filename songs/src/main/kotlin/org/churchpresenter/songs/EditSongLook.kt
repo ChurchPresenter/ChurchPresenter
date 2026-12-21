@@ -91,7 +91,7 @@ internal fun SongLookCard(state: EditSongState, appSettings: AppSettings, profil
     ) {
         Text(
             text = stringResource(Res.string.song_look_title),
-            style = AppTheme.typography.bodyStrong,
+            style = AppTheme.typography.bodySemiBold,
         )
         Text(
             text = stringResource(Res.string.song_look_sub),
@@ -171,7 +171,7 @@ private fun LookRow(
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             text = stringResource(label),
-            style = if (custom) AppTheme.typography.captionStrong else AppTheme.typography.caption,
+            style = if (custom) AppTheme.typography.captionSemiBold else AppTheme.typography.caption,
             modifier = Modifier.width(LABEL_WIDTH),
         )
         control()

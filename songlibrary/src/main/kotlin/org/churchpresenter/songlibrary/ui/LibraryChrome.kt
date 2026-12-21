@@ -139,7 +139,7 @@ internal fun BulkBar(state: SongLibraryState, onBatchEdit: () -> Unit, onDelete:
         ) {
             Text(
                 stringResource(Res.string.selected_count, state.selected.size),
-                style = LibraryType.bodyStrong,
+                style = LibraryType.bodySemiBold,
                 color = scheme.primary,
             )
             Box(Modifier.width(1.dp).height(16.dp).background(scheme.primary.copy(alpha = ACCENT_BORDER_ALPHA)))

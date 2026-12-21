@@ -177,7 +177,7 @@ private fun SourceCard(caption: String, kind: TileKind, path: String, action: @C
             KindTile(kind, size = 38.dp)
             Text(
                 path,
-                style = AppTheme.typography.bodyStrong,
+                style = AppTheme.typography.bodySemiBold,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),

@@ -97,7 +97,7 @@ internal fun BibleProperties(
 
     Text(
         stringResource(Res.string.canvas_source_bible),
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
 
@@ -271,7 +271,7 @@ private fun BibleVerseStyle(
 ) {
     Text(
         stringResource(Res.string.canvas_verse_style),
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
     // Half the line each: with less, the size's label wraps in the narrow panel.
@@ -352,7 +352,7 @@ private fun BibleVerseStyle(
 private fun BibleReferenceStyle(source: SceneSource.BibleSource, onUpdate: (SceneSource) -> Unit) {
     Text(
         stringResource(Res.string.canvas_reference_style),
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
     PropertyIntField(

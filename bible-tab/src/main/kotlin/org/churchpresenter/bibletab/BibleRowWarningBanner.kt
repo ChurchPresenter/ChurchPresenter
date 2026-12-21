@@ -68,7 +68,7 @@ internal fun BibleRowWarningBanner(
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     text = stringResource(Res.string.bible_row_warning_title),
-                    style = AppTheme.typography.bodyStrong,
+                    style = AppTheme.typography.bodySemiBold,
                 )
                 warnings.forEach { warning -> WarningDetail(warning, showVerses, onFix) }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

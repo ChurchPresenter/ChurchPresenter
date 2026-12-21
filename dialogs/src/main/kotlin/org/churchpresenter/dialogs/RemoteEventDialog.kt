@@ -509,7 +509,7 @@ private fun RemoteClientIdentity(
             if (event.clientLabel.isNotBlank()) {
                 Text(
                     text = event.clientLabel,
-                    style = AppTheme.typography.captionStrong,
+                    style = AppTheme.typography.captionSemiBold,
                     color = when {
                         isClientKnownAllowed -> AppTheme.colors.primary
                         isClientKnownBlocked -> AppTheme.colors.error

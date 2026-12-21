@@ -101,7 +101,7 @@ private fun PermissionSwitch(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, style = AppTheme.typography.captionStrong)
+            Text(title, style = AppTheme.typography.captionSemiBold)
             DimText(description, small = true)
         }
         SwitchControl(checked = checked, onCheckedChange = null, interactionSource = interaction)

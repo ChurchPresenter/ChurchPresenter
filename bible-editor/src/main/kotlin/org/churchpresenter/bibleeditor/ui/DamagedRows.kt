@@ -73,7 +73,7 @@ internal fun DamagedRowCard(state: BibleEditorState, row: ChapterRow.Damaged) {
         ) {
             Text(
                 stringResource(Res.string.bible_editor_damaged_title, row.row.verseId),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = colors.warn,
             )
             Text(
@@ -164,7 +164,7 @@ private fun DismissedDamagedRow(state: BibleEditorState, row: ChapterRow.Damaged
             @DontMemoize { state.bringBackDamaged(row.row) },
             tone = ButtonTone.QUIET,
             height = 28.dp,
-            textStyle = AppTheme.typography.captionStrong,
+            textStyle = AppTheme.typography.captionSemiBold,
         )
     }
 }

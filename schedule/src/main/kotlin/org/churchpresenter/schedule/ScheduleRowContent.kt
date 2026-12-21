@@ -67,14 +67,14 @@ internal fun ScheduleRowTitleLine(
         if (item is ScheduleItem.SongItem && item.songNumber > 0) {
             Text(
                 text = item.songNumber.toString(),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.primary,
             )
         }
         Text(
 
             text = if (item is ScheduleItem.SongItem) item.title else item.displayText,
-            style = if (isSelected) AppTheme.typography.bodyStrong else AppTheme.typography.body,
+            style = if (isSelected) AppTheme.typography.bodySemiBold else AppTheme.typography.body,
             color = titleColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

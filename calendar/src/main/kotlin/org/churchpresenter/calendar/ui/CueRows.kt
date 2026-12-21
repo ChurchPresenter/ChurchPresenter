@@ -209,7 +209,7 @@ internal fun CueRow(
                 }
                 Text(
                     text = cue.label.ifBlank { cueActionLabel(cue.action) },
-                    style = AppTheme.typography.captionStrong,
+                    style = AppTheme.typography.captionSemiBold,
                     color = if (problem == null) scheme.onSurface.copy(alpha = ink) else scheme.error,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

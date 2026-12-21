@@ -109,7 +109,7 @@ internal fun CompanionTriggersCard(
             if (serving && lowerThirds.isNotEmpty()) {
                 Text(
                     lowerThirds.size.toString(),
-                    style = AppTheme.typography.captionStrong,
+                    style = AppTheme.typography.captionSemiBold,
                     color = AppTheme.colors.onSurfaceVariant,
                 )
             }
@@ -274,7 +274,7 @@ private fun AtemKeyRow(serverUrl: String, keyTypeParam: String, apiKey: String, 
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 stringResource(Res.string.companion_atem_key_section),
-                style = AppTheme.typography.bodyStrong,
+                style = AppTheme.typography.bodySemiBold,
             )
             DimText(stringResource(Res.string.companion_atem_key_desc))
         }

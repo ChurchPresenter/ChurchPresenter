@@ -116,7 +116,7 @@ private fun AudioSeek(viewModel: PicturesViewModel, soundtrack: PictureSoundtrac
     val lengthMs = status.durationMs.takeIf { it > 0 }
         ?: viewModel.trackSeconds[track]?.let { (it * MILLIS_PER_SECOND).toLong() }
         ?: 0L
-    val timeStyle = AppTheme.typography.captionStrong.tabular()
+    val timeStyle = AppTheme.typography.captionSemiBold.tabular()
     Row(
         modifier = Modifier.widthIn(min = 200.dp, max = 400.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -182,7 +182,7 @@ private fun AudioNowPlaying(viewModel: PicturesViewModel, soundtrack: PictureSou
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = track.name,
-                style = AppTheme.typography.bodyStrong,
+                style = AppTheme.typography.bodySemiBold,
                 color = AppTheme.colors.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -230,7 +230,7 @@ private fun trackSubtitle(
 private fun AudioChip(text: String) {
     Text(
         text = text,
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.primary,
         modifier = Modifier
             .border(1.dp, AppTheme.colors.primary, AppTheme.shapes.full)

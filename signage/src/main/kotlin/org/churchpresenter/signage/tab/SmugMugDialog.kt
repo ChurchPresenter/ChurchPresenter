@@ -342,7 +342,7 @@ private fun LookupLine(lookup: Lookup, unlisted: Boolean, excluded: Set<String>)
         }
         Text(
             text,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = colour,
             modifier = Modifier.testTag(SMUGMUG_LOOKUP_TAG),
         )

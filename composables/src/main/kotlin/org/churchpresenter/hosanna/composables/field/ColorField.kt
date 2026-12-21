@@ -258,7 +258,7 @@ private fun ColorValue(
                         if (it.isFocused) focusedOnce = true else if (focusedOnce) onLeave()
                     },
                 enabled = enabled,
-                textStyle = typography.bodyStrong.tabular().copy(color = colors.value),
+                textStyle = typography.bodySemiBold.tabular().copy(color = colors.value),
                 singleLine = true,
                 cursorBrush = SolidColor(colors.caret),
                 interactionSource = interactionSource,

@@ -455,7 +455,7 @@ private fun StorageRow(
             Column {
                 Text(
                     text = folder.name,
-                    style = AppTheme.typography.bodyStrong,
+                    style = AppTheme.typography.bodySemiBold,
                     color = AppTheme.colors.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

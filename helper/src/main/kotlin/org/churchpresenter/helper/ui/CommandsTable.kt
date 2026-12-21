@@ -60,7 +60,7 @@ internal fun CommandsTable(ask: Ask) {
             HorizontalDivider(color = colors.outlineVariant.copy(alpha = DIVIDER_ALPHA))
             Text(
                 stringResource(section.title),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = colors.primary,
                 modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 4.dp),
             )

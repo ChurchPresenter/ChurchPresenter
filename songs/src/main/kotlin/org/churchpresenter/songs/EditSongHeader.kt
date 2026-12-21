@@ -205,7 +205,8 @@ private fun EditSongDetailsRow(state: EditSongState, tuning: EditSongTuning?) {
  */
 @Composable
 internal fun fieldValueStyle(emphasis: Boolean = false): TextStyle =
-    (if (emphasis) AppTheme.typography.bodyStrong else AppTheme.typography.body).copy(color = AppTheme.colors.onSurface)
+    (if (emphasis) AppTheme.typography.bodySemiBold else AppTheme.typography.body)
+        .copy(color = AppTheme.colors.onSurface)
 
 /** The tiny uppercase caption that names a metadata card. */
 @Composable
@@ -233,7 +234,7 @@ internal fun RowScope.FieldCard(
         onValueChange = onValueChange,
         modifier = modifier.weight(weight),
         label = label,
-        textStyle = if (emphasis) AppTheme.typography.bodyStrong else null,
+        textStyle = if (emphasis) AppTheme.typography.bodySemiBold else null,
     )
 }
 

@@ -278,7 +278,7 @@ private fun SongListScope.SongDataHeaderCell(
         ) {
             Text(
                 text = colHeaderLabels[colId] ?: colId,
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = cellColor,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

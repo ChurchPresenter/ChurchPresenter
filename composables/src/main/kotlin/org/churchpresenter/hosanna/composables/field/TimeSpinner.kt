@@ -164,7 +164,7 @@ private fun SpinValue(text: String, current: Boolean, onClick: () -> Unit) {
         BasicText(
             text,
             style = if (current) {
-                typography.bodyStrong.tabular().copy(color = colors.onPrimary)
+                typography.bodySemiBold.tabular().copy(color = colors.onPrimary)
             } else {
                 typography.body.tabular().copy(color = colors.onSurfaceFaint)
             },

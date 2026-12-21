@@ -199,7 +199,7 @@ private fun BibleVersionRows(
                         Text(
                             text = entry.name,
                             style = with(AppTheme.typography) {
-                                if (entry.place != null) bodyStrong else body
+                                if (entry.place != null) bodySemiBold else body
                             },
                             color = colors.ink,
                             maxLines = 1,

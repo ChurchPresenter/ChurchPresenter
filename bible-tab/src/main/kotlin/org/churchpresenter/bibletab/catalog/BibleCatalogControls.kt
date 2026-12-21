@@ -103,7 +103,7 @@ internal fun Header(installedCount: Int) {
                 Spacer(Modifier.width(6.dp))
                 Text(
                     text = stringResource(Res.string.bible_catalog_installed_count, installedCount),
-                    style = AppTheme.typography.captionStrong,
+                    style = AppTheme.typography.captionSemiBold,
                 )
             }
         }

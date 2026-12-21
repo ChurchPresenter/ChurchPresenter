@@ -117,7 +117,7 @@ internal fun ColumnScope.SwitchBlock(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(title, style = AppTheme.typography.bodyStrong)
+                Text(title, style = AppTheme.typography.bodySemiBold)
                 DimText(description)
             }
             SwitchControl(checked = checked, onCheckedChange = null, interactionSource = interaction)

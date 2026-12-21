@@ -89,7 +89,7 @@ internal fun RemoteClientsCard(companionServer: CompanionServer, remoteClientMan
         if (followers.isNotEmpty()) {
             Text(
                 text = stringResource(Res.string.instance_link_followers_connected_count, followers.size),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.primary,
                 modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 10.dp),
             )
@@ -377,7 +377,7 @@ private fun ClientIdentity(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 text = label.ifBlank { stringResource(Res.string.remote_clients_unnamed) },
-                style = AppTheme.typography.bodyStrong,
+                style = AppTheme.typography.bodySemiBold,
                 color = if (label.isBlank()) {
                     AppTheme.colors.onSurfaceVariant
                 } else {

@@ -106,7 +106,7 @@ private fun GroupTitle(title: String, icon: ImageVector, accent: Color) {
         }
         Text(
             title,
-            style = AppTheme.typography.bodyStrong,
+            style = AppTheme.typography.bodySemiBold,
             color = AppTheme.colors.onSurface,
         )
     }

@@ -131,7 +131,7 @@ internal fun ImageProperties(
 
     Text(
         stringResource(Res.string.canvas_source_image),
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
     Row(
@@ -188,7 +188,7 @@ internal fun TextProperties(source: SceneSource.TextSource, onUpdate: (SceneSour
 
     Text(
         stringResource(Res.string.canvas_source_text),
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
 
@@ -339,7 +339,7 @@ private fun TextAlignmentRow(source: SceneSource.TextSource, onUpdate: (SceneSou
 internal fun ColorProperties(source: SceneSource.ColorSource, onUpdate: (SceneSource) -> Unit) {
     Text(
         stringResource(Res.string.canvas_source_color),
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
     CanvasColorOpacityField(
@@ -397,7 +397,7 @@ internal fun VideoProperties(
 
     Text(
         stringResource(Res.string.canvas_source_video),
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
     Row(
@@ -452,7 +452,7 @@ internal fun VideoProperties(
 internal fun BrowserProperties(source: SceneSource.BrowserSource, onUpdate: (SceneSource) -> Unit) {
     Text(
         stringResource(Res.string.canvas_source_browser),
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
     PropertyTextField(stringResource(Res.string.website_url_label), source.url) { v ->

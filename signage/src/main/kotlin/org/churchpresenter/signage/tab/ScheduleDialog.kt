@@ -282,7 +282,7 @@ private fun ShowsPicker(
                 Spacer(Modifier.width(7.dp))
                 Text(
                     shows,
-                    style = AppTheme.typography.bodyStrong,
+                    style = AppTheme.typography.bodySemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

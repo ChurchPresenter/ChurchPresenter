@@ -119,7 +119,7 @@ private fun VerseFilter(state: BibleEditorState, verse: Int) {
     ) {
         Text(
             stringResource(Res.string.bible_editor_only_verse, "$book ${state.chapter}:$verse"),
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = colors.accent,
         )
         EditorIconButton(
@@ -266,7 +266,7 @@ private fun HistoryEmpty() {
         Text(
             stringResource(Res.string.bible_editor_history_empty_title),
             Modifier.padding(top = 10.dp),
-            style = AppTheme.typography.bodyStrong,
+            style = AppTheme.typography.bodySemiBold,
             color = colors.ink,
         )
         Text(

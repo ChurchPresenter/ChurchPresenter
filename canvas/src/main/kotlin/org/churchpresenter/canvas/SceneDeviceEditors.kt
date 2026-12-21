@@ -93,7 +93,7 @@ internal fun NdiProperties(
 ) {
     Text(
         stringResource(Res.string.canvas_source_ndi),
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
 
@@ -216,7 +216,7 @@ internal fun CameraProperties(
 ) {
     Text(
         stringResource(Res.string.background_camera_option),
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
 
@@ -430,7 +430,7 @@ internal fun ScreenCaptureProperties(
 ) {
     Text(
         stringResource(Res.string.canvas_source_screen_capture),
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
     val regionLabel = stringResource(Res.string.canvas_capture_mode_region)

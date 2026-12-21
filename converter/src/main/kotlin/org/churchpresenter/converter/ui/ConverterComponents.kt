@@ -125,7 +125,7 @@ fun SourceRailRow(source: SongSource, selected: Boolean, onClick: () -> Unit) {
         SourceInitialsTile(source.initials, selected, 25.dp)
         Text(
             source.name,
-            style = if (selected) AppTheme.typography.captionStrong else AppTheme.typography.caption,
+            style = if (selected) AppTheme.typography.captionSemiBold else AppTheme.typography.caption,
             color = AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -177,7 +177,7 @@ fun ConverterTabRow(tabs: List<String>, selectedIndex: Int, onSelect: (Int) -> U
                 ) {
                     Text(
                         title,
-                        style = if (selected) AppTheme.typography.captionStrong else AppTheme.typography.caption,
+                        style = if (selected) AppTheme.typography.captionSemiBold else AppTheme.typography.caption,
                         color = if (selected) AppTheme.colors.onSurface
                         else AppTheme.colors.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 16.dp),
@@ -210,7 +210,7 @@ fun RequestFormatNote() {
             )
             Text(
                 Strings.requestFormatTitle,
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
             )
         }
         Spacer(Modifier.height(5.dp))
@@ -274,7 +274,7 @@ fun StepHeader(index: Int, complete: Boolean, label: String, hint: String = "") 
         }
         Text(
             label,
-            style = AppTheme.typography.bodyStrong,
+            style = AppTheme.typography.bodySemiBold,
         )
         if (hint.isNotEmpty()) {
             Text(hint, style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
@@ -501,7 +501,7 @@ fun SectionCard(
             ) {
                 Text(
                     title,
-                    style = AppTheme.typography.bodyStrong,
+                    style = AppTheme.typography.bodySemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

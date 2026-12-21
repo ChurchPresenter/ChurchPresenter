@@ -104,7 +104,7 @@ internal fun UpdateHero(info: UpdateInfo) {
             }
             Text(
                 info.latestVersion,
-                style = AppTheme.typography.bodyStrong,
+                style = AppTheme.typography.bodySemiBold,
                 color = AppTheme.colors.onSurface,
             )
             ChannelBadge(info.isPrerelease)
@@ -213,7 +213,7 @@ internal fun ColumnScope.WhatsNew(info: UpdateInfo, onOpenUrl: (String) -> Unit)
             ) {
                 Text(
                     stringResource(Res.string.update_dialog_full_notes),
-                    style = AppTheme.typography.captionStrong,
+                    style = AppTheme.typography.captionSemiBold,
                     color = AppTheme.colors.primary,
                 )
                 Icon(

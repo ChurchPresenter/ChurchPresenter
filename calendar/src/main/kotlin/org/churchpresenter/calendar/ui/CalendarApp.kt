@@ -688,7 +688,7 @@ private fun RecoveryBanner(source: CalendarSource, onDismiss: () -> Unit) {
                         Res.string.calendar_lost_title
                     },
                 ),
-                style = AppTheme.typography.bodyStrong,
+                style = AppTheme.typography.bodySemiBold,
                 color = scheme.onErrorContainer,
             )
             Text(

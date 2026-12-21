@@ -127,7 +127,7 @@ fun NumberField(
                 }
                 NumberInput(
                     value, onValueChange, range, live = true, interactionSource, enabled,
-                    AppTheme.typography.bodyStrong.tabular().copy(color = colors.value),
+                    AppTheme.typography.bodySemiBold.tabular().copy(color = colors.value),
                     colors.caret,
                     name = label,
                 ) { outOfRange = it }
@@ -186,7 +186,7 @@ fun UnitField(
         ) {
             NumberInput(
                 value, onValueChange, range, live = false, interactionSource, enabled,
-                AppTheme.typography.bodyStrong.tabular().copy(color = colors.value, textAlign = TextAlign.End),
+                AppTheme.typography.bodySemiBold.tabular().copy(color = colors.value, textAlign = TextAlign.End),
                 colors.caret,
                 Modifier.weight(1f),
             ) { outOfRange = it }

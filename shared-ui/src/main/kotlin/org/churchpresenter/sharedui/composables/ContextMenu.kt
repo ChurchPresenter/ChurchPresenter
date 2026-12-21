@@ -112,7 +112,7 @@ fun ContextMenuHeader(badge: String, title: String, subtitle: String, accent: Co
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 title,
-                style = AppTheme.typography.bodyStrong,
+                style = AppTheme.typography.bodySemiBold,
                 color = AppTheme.colors.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -170,7 +170,7 @@ fun ContextMenuItem(
         Text(
             label,
             modifier = Modifier.weight(1f),
-            style = if (emphasized) AppTheme.typography.bodyStrong else AppTheme.typography.body,
+            style = if (emphasized) AppTheme.typography.bodySemiBold else AppTheme.typography.body,
             color = if (danger) scheme.error else scheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

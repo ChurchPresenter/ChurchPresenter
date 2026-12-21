@@ -204,7 +204,7 @@ internal fun SectionLabel(text: String) {
     if (text.isNotEmpty()) {
         Text(
             text = text,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSurfaceVariant,
         )
     }

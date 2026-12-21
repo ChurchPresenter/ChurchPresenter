@@ -141,7 +141,7 @@ private fun ChapterButton(state: BibleEditorState, open: Boolean, onClick: () ->
         )
         Text(
             state.chapter.toString(),
-            style = AppTheme.typography.label,
+            style = AppTheme.typography.labelBold,
             color = colors.ink,
         )
         Text(
@@ -275,7 +275,11 @@ private fun ChapterCell(state: BibleEditorState, chapter: Int, onPick: () -> Uni
             Text(
                 chapter.toString(),
                 color = ink,
-                style = AppTheme.typography.label,
+                style = if (current || status != ChapterStatus.COMPLETE) {
+                    AppTheme.typography.labelBold
+                } else {
+                    AppTheme.typography.labelMedium
+                },
             )
             Box(Modifier.align(Alignment.TopEnd).padding(4.dp)) { Dot(dot) }
         }
@@ -322,7 +326,7 @@ private fun NextMissingRow(state: BibleEditorState, onDone: () -> Unit) {
             },
             enabled = next != null,
             height = 28.dp,
-            textStyle = AppTheme.typography.captionStrong,
+            textStyle = AppTheme.typography.captionSemiBold,
             trailing = {
                 Icon(painterResource(IconRes.drawable.ic_arrow_right), null, Modifier.size(11.dp), tint = colors.ink)
             },

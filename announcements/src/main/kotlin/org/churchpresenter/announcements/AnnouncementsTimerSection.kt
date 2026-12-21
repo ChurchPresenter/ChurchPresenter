@@ -131,7 +131,7 @@ internal fun AnnouncementsTabScope.AnnouncementsTimerSection(viewModel: Announce
                     viewModel.targetSecond,
                     amPmSuffix,
                 ),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.primary,
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,

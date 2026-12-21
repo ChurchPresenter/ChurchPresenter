@@ -174,7 +174,7 @@ fun RangeSlider(
             BasicText(
                 it,
                 modifier = Modifier.padding(start = SliderDefaults.Gap).widthIn(min = SliderDefaults.ValueWidth),
-                style = AppTheme.typography.captionStrong.tabular()
+                style = AppTheme.typography.captionSemiBold.tabular()
                     .copy(color = trackColors.value, textAlign = TextAlign.End),
             )
         }

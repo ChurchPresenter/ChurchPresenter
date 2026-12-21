@@ -297,7 +297,7 @@ private fun SectionHeading(title: String, subtitle: String) {
         )
         Text(
             text = subtitle,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

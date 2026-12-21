@@ -210,7 +210,7 @@ private fun RemoteActivityToast(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = bodyTitle,
-                        style = AppTheme.typography.captionStrong,
+                        style = AppTheme.typography.captionSemiBold,
                         color = AppTheme.colors.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

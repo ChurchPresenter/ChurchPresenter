@@ -319,7 +319,7 @@ internal fun ScheduleAddFilesButton(onClick: () -> Unit, modifier: Modifier = Mo
         Text(
             text = stringResource(Res.string.schedule_add_files),
             color = contentColor,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
         )
     }
 }

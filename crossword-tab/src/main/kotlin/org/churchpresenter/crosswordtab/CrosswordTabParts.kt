@@ -216,7 +216,7 @@ internal fun CheckBar(
                 Text(
                     text = allDoneText,
                     color = AppTheme.colors.primary,
-                    style = AppTheme.typography.bodyStrong,
+                    style = AppTheme.typography.bodySemiBold,
                 )
                 Text(
                     text = askMoreText,

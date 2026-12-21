@@ -219,7 +219,7 @@ internal fun ConverterCard(
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = title,
-                    style = AppTheme.typography.bodyStrong,
+                    style = AppTheme.typography.bodySemiBold,
                     color = AppTheme.colors.onSurface,
                 )
                 WizardCardText(body)

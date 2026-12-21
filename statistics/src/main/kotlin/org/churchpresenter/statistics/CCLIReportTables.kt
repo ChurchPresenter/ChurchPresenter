@@ -376,7 +376,7 @@ private fun RowScope.TableCell(
         else -> AppTheme.colors.onSurface
     }
     val style = if (bold) {
-        AppTheme.typography.captionStrong
+        AppTheme.typography.captionSemiBold
     } else {
         AppTheme.typography.caption
     }

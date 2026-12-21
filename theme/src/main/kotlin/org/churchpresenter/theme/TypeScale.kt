@@ -16,14 +16,19 @@ data class TypeScale(
     val specimen: TextStyle,
     val readout: TextStyle,
     val display: TextStyle,
+    val displaySemiBold: TextStyle,
     val headline: TextStyle,
+    val headlineBold: TextStyle,
     val title: TextStyle,
     val subtitle: TextStyle,
     val body: TextStyle,
-    val bodyStrong: TextStyle,
+    val bodySemiBold: TextStyle,
     val label: TextStyle,
+    val labelBold: TextStyle,
+    val labelMedium: TextStyle,
     val caption: TextStyle,
-    val captionStrong: TextStyle,
+    val captionSemiBold: TextStyle,
+    val captionBold: TextStyle,
     /** The smallest running text: a badge, a count, a note under a control. */
     val captionSmall: TextStyle,
     /** A badge or count that has to stand out. */
@@ -41,6 +46,7 @@ data class TypeScale(
     val code: TextStyle,
     /** Long passages read or typed word for word, such as scripture. */
     val reading: TextStyle,
+    val readingBold: TextStyle,
 )
 
 /** The face scripture is edited in: a serif, as a printed Bible is set. */
@@ -75,14 +81,19 @@ private val BaseTypography = TypeScale(
     specimen = style(52.sp, 60.sp, FontWeight.Light),
     readout = style(45.sp, 52.sp, FontWeight.Normal),
     display = style(32.sp, 40.sp, FontWeight.Light, (-0.01).em),
+    displaySemiBold = style(32.sp, 40.sp, FontWeight.SemiBold, (-0.01).em),
     headline = style(20.sp, 28.sp, FontWeight.SemiBold, (-0.01).em),
+    headlineBold = style(20.sp, 28.sp, FontWeight.Bold, (-0.01).em),
     title = style(TypeSizes.title, 22.sp, FontWeight.SemiBold),
     subtitle = style(14.sp, 20.sp, FontWeight.SemiBold),
     body = style(13.5.sp, 20.sp, FontWeight.Normal),
-    bodyStrong = style(13.5.sp, 20.sp, FontWeight.SemiBold),
+    bodySemiBold = style(13.5.sp, 20.sp, FontWeight.SemiBold),
     label = style(TypeSizes.label, 18.sp, FontWeight.SemiBold),
+    labelBold = style(TypeSizes.label, 18.sp, FontWeight.Bold),
+    labelMedium = style(TypeSizes.label, 18.sp, FontWeight.Medium),
     caption = style(TypeSizes.caption, 16.sp, FontWeight.Normal),
-    captionStrong = style(TypeSizes.caption, 16.sp, FontWeight.SemiBold),
+    captionBold = style(TypeSizes.caption, 16.sp, FontWeight.Bold),
+    captionSemiBold = style(TypeSizes.caption, 16.sp, FontWeight.SemiBold),
     captionSmall = style(11.sp, 16.sp, FontWeight.Medium),
     captionSmallBold = style(11.sp, 16.sp, FontWeight.Bold),
     micro = style(TypeSizes.micro, 16.sp, FontWeight.Medium),
@@ -92,6 +103,7 @@ private val BaseTypography = TypeScale(
     gridNumber = style(7.sp, 7.sp, FontWeight.Normal),
     code = style(13.sp, 20.sp, FontWeight.Normal).copy(fontFamily = FontFamily.Monospace),
     reading = style(17.sp, 26.sp, FontWeight.Normal),
+    readingBold = style(17.sp, 26.sp, FontWeight.Bold),
 )
 
 /** The components' type scale, in [family] -- the font the app's theme uses. */
@@ -100,14 +112,19 @@ fun typeScale(family: FontFamily): TypeScale = with(BaseTypography) {
         specimen = specimen.copy(fontFamily = family),
         readout = readout.copy(fontFamily = family),
         display = display.copy(fontFamily = family),
+        displaySemiBold = displaySemiBold.copy(fontFamily = family),
         headline = headline.copy(fontFamily = family),
+        headlineBold = headlineBold.copy(fontFamily = family),
         title = title.copy(fontFamily = family),
         subtitle = subtitle.copy(fontFamily = family),
         body = body.copy(fontFamily = family),
-        bodyStrong = bodyStrong.copy(fontFamily = family),
+        bodySemiBold = bodySemiBold.copy(fontFamily = family),
         label = label.copy(fontFamily = family),
+        labelBold = labelBold.copy(fontFamily = family),
+        labelMedium = labelMedium.copy(fontFamily = family),
         caption = caption.copy(fontFamily = family),
-        captionStrong = captionStrong.copy(fontFamily = family),
+        captionBold = captionBold.copy(fontFamily = family),
+        captionSemiBold = captionSemiBold.copy(fontFamily = family),
         captionSmall = captionSmall.copy(fontFamily = family),
         captionSmallBold = captionSmallBold.copy(fontFamily = family),
         micro = micro.copy(fontFamily = family),
@@ -117,6 +134,7 @@ fun typeScale(family: FontFamily): TypeScale = with(BaseTypography) {
         gridNumber = gridNumber.copy(fontFamily = family),
         code = code,
         reading = reading.copy(fontFamily = family),
+        readingBold = readingBold.copy(fontFamily = family),
     )
 }
 

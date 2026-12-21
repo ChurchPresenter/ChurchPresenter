@@ -48,7 +48,7 @@ fun PaneTabRow(
 fun PaneTab(label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Text(
         text = label,
-        style = if (selected) AppTheme.typography.captionStrong else AppTheme.typography.caption,
+        style = if (selected) AppTheme.typography.captionSemiBold else AppTheme.typography.caption,
         color = if (selected) AppTheme.colors.onPrimary else AppTheme.colors.onSurfaceVariant,
         modifier = modifier
             .background(

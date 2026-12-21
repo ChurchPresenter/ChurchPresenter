@@ -91,7 +91,7 @@ fun DayPane(
             Column(Modifier.weight(1f)) {
                 Text(
                     text = date.format(DAY_HEADING.withLocale(Locale.getDefault())),
-                    style = AppTheme.typography.bodyStrong,
+                    style = AppTheme.typography.bodySemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -195,14 +195,14 @@ private fun ServiceChip(
                 Box {
                     Text(
                         text = service.name,
-                        style = AppTheme.typography.captionStrong,
+                        style = AppTheme.typography.captionSemiBold,
                         color = Color.Transparent,
                         maxLines = 1,
                         modifier = Modifier.clearAndSetSemantics {},
                     )
                     Text(
                         text = service.name,
-                        style = if (isSelected) AppTheme.typography.captionStrong else AppTheme.typography.caption,
+                        style = if (isSelected) AppTheme.typography.captionSemiBold else AppTheme.typography.caption,
                         color = ink,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

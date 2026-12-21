@@ -120,7 +120,7 @@ internal fun GapRow(verse: Int, joinedTo: Int?, onAdd: () -> Unit) {
                 stringResource(Res.string.bible_editor_type_verse, verse),
                 onAdd,
                 height = 30.dp,
-                textStyle = AppTheme.typography.captionStrong,
+                textStyle = AppTheme.typography.captionSemiBold,
                 leading = {
                     Icon(
                         painterResource(IconRes.drawable.ic_edit),
@@ -157,7 +157,7 @@ internal fun VerseEditorCard(state: BibleEditorState, row: ChapterRow) {
                         if (isNew) Res.string.bible_editor_type_missing_title else Res.string.bible_editor_edit_title,
                         row.verse,
                     ),
-                    style = AppTheme.typography.captionStrong,
+                    style = AppTheme.typography.captionSemiBold,
                     color = colors.ink,
                 )
                 Spacer(Modifier.weight(1f))
@@ -335,7 +335,7 @@ private fun VerseActions(row: ChapterRow.Verse, onEdit: () -> Unit, onHistory: (
             stringResource(Res.string.bible_editor_restore),
             onRemove,
             height = 28.dp,
-            textStyle = AppTheme.typography.captionStrong,
+            textStyle = AppTheme.typography.captionSemiBold,
         )
         return
     }

@@ -93,7 +93,7 @@ fun SeekBar(
     val focused by interactionSource.collectIsKeyboardFocusedAsState()
     val state = buttonState(enabled, false, hovered, pressed, focused)
     val colors = AppTheme.colors.sliderColors(state)
-    val timeStyle = AppTheme.typography.captionStrong.tabular().copy(color = colors.value)
+    val timeStyle = AppTheme.typography.captionSemiBold.tabular().copy(color = colors.value)
     Row(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(SeekBarDefaults.TimeGap),

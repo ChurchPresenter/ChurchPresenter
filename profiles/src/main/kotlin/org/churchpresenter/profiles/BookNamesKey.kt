@@ -103,7 +103,7 @@ private fun StatusLine(status: BookNamesStatus) {
         Text(
             text = text,
             color = color,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

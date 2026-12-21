@@ -309,7 +309,7 @@ private fun AudioTrackRow(
         Text(text = "${index + 1}", style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
         Text(
             text = name,
-            style = if (current) AppTheme.typography.bodyStrong else AppTheme.typography.body,
+            style = if (current) AppTheme.typography.bodySemiBold else AppTheme.typography.body,
             color = if (current) AppTheme.colors.primary else AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -318,7 +318,7 @@ private fun AudioTrackRow(
         if (current) {
             Text(
                 text = stringResource(Res.string.pictures_audio_now_playing),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.primary,
             )
         }

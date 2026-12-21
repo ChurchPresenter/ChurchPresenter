@@ -497,7 +497,7 @@ private fun SongListScope.SongFavoritesHeader() {
         )
         Text(
             text = stringResource(Res.string.song_favorites),
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSurface,
             modifier = Modifier.padding(start = 4.dp),
         )
@@ -534,7 +534,7 @@ private fun SongListScope.SongFavoriteItem(song: SongItem) {
     ) {
         Text(
             text = if (song.number.isNotBlank()) "${song.number}. ${song.title}" else song.title,
-            style = AppTheme.typography.bodyStrong,
+            style = AppTheme.typography.bodySemiBold,
             color = AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

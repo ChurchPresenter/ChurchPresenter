@@ -181,7 +181,7 @@ private fun CrossReferenceCard(
                 }
                 Text(
                     text = row.label,
-                    style = AppTheme.typography.captionStrong,
+                    style = AppTheme.typography.captionSemiBold,
                     color = if (row.available) {
                         AppTheme.colors.primary
                     } else {
@@ -332,7 +332,7 @@ private fun CrossReferenceHeader(
         )
         Text(
             text = title,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = AppTheme.colors.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

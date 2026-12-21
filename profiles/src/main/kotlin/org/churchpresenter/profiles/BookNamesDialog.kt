@@ -213,7 +213,7 @@ private fun SourceBanner(module: ModuleBookNames) {
         Column {
             Text(
                 stringResource(title),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(

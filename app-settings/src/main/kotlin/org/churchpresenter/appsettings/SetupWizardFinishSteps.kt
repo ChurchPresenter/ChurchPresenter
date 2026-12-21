@@ -75,7 +75,7 @@ internal fun InfoCard(title: String, body: String) {
     ) {
         Text(
             text = title,
-            style = AppTheme.typography.reading,
+            style = AppTheme.typography.readingBold,
             color = AppTheme.colors.onSurface,
         )
         Text(
@@ -116,7 +116,7 @@ internal fun ReadyStep(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(Res.string.setup_ready_title),
-                style = AppTheme.typography.headline,
+                style = AppTheme.typography.headlineBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(
@@ -157,7 +157,7 @@ internal fun ReadyStep(
     }
     Text(
         text = stringResource(Res.string.setup_ready_find_again),
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -228,7 +228,7 @@ private fun SummaryRow(label: String, value: String, satisfied: Boolean = true, 
         )
         Text(
             text = value,
-            style = AppTheme.typography.bodyStrong,
+            style = AppTheme.typography.bodySemiBold,
             color = AppTheme.colors.onSurface,
         )
         if (onAdd != null) {
@@ -263,7 +263,7 @@ private fun FindAgainCard(icon: DrawableResource, title: String, where: String, 
         Column {
             Text(
                 text = title,
-                style = AppTheme.typography.bodyStrong,
+                style = AppTheme.typography.bodySemiBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(

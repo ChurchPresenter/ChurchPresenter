@@ -149,7 +149,7 @@ private fun LicenceModuleCard(module: BibleModule) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = module.displayName,
-                style = AppTheme.typography.bodyStrong,
+                style = AppTheme.typography.bodySemiBold,
                 modifier = Modifier.weight(1f, fill = false),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

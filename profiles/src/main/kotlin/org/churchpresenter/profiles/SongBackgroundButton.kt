@@ -112,7 +112,7 @@ fun SongBackgroundButton(
             BackgroundChipSwatch(shown)
             Text(
                 text = stringResource(Res.string.background),
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 maxLines = 1,
                 color = ink,
             )

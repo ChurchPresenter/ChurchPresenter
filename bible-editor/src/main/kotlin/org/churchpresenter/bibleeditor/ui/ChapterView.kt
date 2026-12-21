@@ -101,7 +101,7 @@ private fun ChapterTitle(state: BibleEditorState, rows: List<ChapterRow>) {
                 "$book ${state.chapter}",
                 color = colors.ink,
                 fontFamily = ScriptureFamily,
-                style = AppTheme.typography.display,
+                style = AppTheme.typography.displaySemiBold,
             )
             Text(
                 "${state.selected?.abbreviation.orEmpty()} · " +
@@ -158,7 +158,7 @@ private fun StatusChip(text: String, background: Color, ink: Color, dot: Boolean
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         if (dot) Dot(ink)
-        Text(text, color = ink, style = AppTheme.typography.captionStrong)
+        Text(text, color = ink, style = AppTheme.typography.captionBold)
     }
 }
 
@@ -217,7 +217,7 @@ internal fun VerseNumber(number: Int, color: Color, top: Int = 4) {
         Text(
             number.toString(),
             color = color,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionBold,
         )
     }
 }

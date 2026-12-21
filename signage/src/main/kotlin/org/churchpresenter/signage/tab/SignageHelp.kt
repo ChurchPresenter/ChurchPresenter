@@ -91,7 +91,7 @@ private fun HelpSection(kind: TileKind, title: StringResource, body: StringResou
     Row(modifier = Modifier.padding(vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         KindTile(kind, size = 30.dp)
         Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(stringResource(title), style = AppTheme.typography.bodyStrong)
+            Text(stringResource(title), style = AppTheme.typography.bodySemiBold)
             Text(
                 stringResource(body),
                 style = AppTheme.typography.caption,

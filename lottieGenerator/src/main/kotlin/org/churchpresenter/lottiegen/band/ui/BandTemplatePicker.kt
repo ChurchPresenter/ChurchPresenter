@@ -109,7 +109,7 @@ private fun TemplateRow(
         StyleThumbnail(viewModel, style, thumbHeight)
         Text(
             Strings.bandEnumLabel("style", style.name),
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
             color = if (selected) Tokens.Accent else Tokens.PrimaryText,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

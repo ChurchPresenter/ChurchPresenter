@@ -272,7 +272,7 @@ internal fun CrosswordCellBox(
         }
         Text(
             text = inputChar?.toString() ?: "",
-            style = AppTheme.typography.bodyStrong,
+            style = AppTheme.typography.bodySemiBold,
             color = AppTheme.colors.onPaper,
         )
     }

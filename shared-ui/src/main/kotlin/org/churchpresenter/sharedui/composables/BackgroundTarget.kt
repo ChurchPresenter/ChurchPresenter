@@ -89,7 +89,7 @@ private fun BackgroundTargetRow(
     ) {
         Text(
             target.label,
-            style = if (target.profileId == null) AppTheme.typography.captionStrong else AppTheme.typography.caption,
+            style = if (target.profileId == null) AppTheme.typography.captionSemiBold else AppTheme.typography.caption,
             color = AppTheme.colors.onSurface,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

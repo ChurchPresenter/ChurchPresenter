@@ -93,7 +93,7 @@ internal fun HealthGrid(status: PlayerMessage.Status?) {
                 )
                 Text(
                     value,
-                    style = AppTheme.typography.bodyStrong,
+                    style = AppTheme.typography.bodySemiBold,
                     color = if (strained) warn else AppTheme.colors.onSurface,
                     maxLines = 1,
                     modifier = Modifier.padding(top = 3.dp),

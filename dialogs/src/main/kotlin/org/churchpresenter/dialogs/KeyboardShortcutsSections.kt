@@ -224,7 +224,7 @@ internal fun ShortcutsToolbar(filter: ShortcutFilter, conflictCount: Int, pressF
             ) {
                 Text(
                     text = filter.pressed?.label() ?: stringResource(Res.string.shortcut_search_press_prompt),
-                    style = if (filter.pressed != null) AppTheme.typography.bodyStrong else AppTheme.typography.body,
+                    style = if (filter.pressed != null) AppTheme.typography.bodySemiBold else AppTheme.typography.body,
                     color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -379,7 +379,7 @@ internal fun ShortcutsFooter(
                 } else {
                     stringResource(Res.string.shortcut_unsaved_many, unsavedCount)
                 },
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.primary,
                 modifier = Modifier.testTag(SHORTCUT_UNSAVED_TAG),
             )

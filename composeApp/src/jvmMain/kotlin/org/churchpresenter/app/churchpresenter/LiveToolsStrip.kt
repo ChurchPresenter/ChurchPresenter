@@ -134,7 +134,7 @@ internal fun LiveToolButton(
             if (showLabel) {
                 Text(
                     label,
-                    style = AppTheme.typography.captionStrong,
+                    style = AppTheme.typography.captionSemiBold,
                     color = if (on) accent else AppTheme.colors.onSurface,
                     maxLines = 1,
                 )

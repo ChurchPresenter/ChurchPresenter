@@ -433,7 +433,7 @@ private fun PlaylistPicker(row: ScreenRowState, onPlay: (String) -> Unit) {
                 current?.let { KindTile(tileKindOf(it.kind), size = 18.dp) }
                 Text(
                     current?.name ?: nothing,
-                    style = AppTheme.typography.bodyStrong,
+                    style = AppTheme.typography.bodySemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.widthIn(max = PICKER_MAX_NAME),
