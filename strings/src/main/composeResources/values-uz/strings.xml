@@ -608,7 +608,11 @@
     <string name="schedule_density_normal">Oddiy</string>
     <string name="schedule_density_detailed">Batafsil</string>
     <string name="tooltip_schedule_options">Jadval parametrlari</string>
-    <string name="schedule_show_buttons_under_title">Tugmalarni sarlavha ostida koʻrsatish</string>
+    <string name="schedule_row_buttons">Qator tugmalari</string>
+    <string name="schedule_row_buttons_over_title">Sarlavha ustida</string>
+    <string name="schedule_row_buttons_play_menu">Menyu</string>
+    <string name="schedule_row_buttons_under_title">Sarlavha ostida</string>
+    <string name="schedule_row_more">Boshqa parametrlar</string>
     <string name="schedule_option_item_count">Elementlar soni</string>
     <string name="schedule_option_zoom">Masshtab tugmalari</string>
     <string name="schedule_option_icon_size">Asboblar paneli belgilarining oʻlchami</string>

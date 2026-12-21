@@ -67,13 +67,15 @@ fun ContextMenu(
     offset: DpOffset = DpOffset.Zero,
     header: (@Composable () -> Unit)? = null,
     width: Dp = ContextMenuWidth,
+    /** Where the menu starts to scroll; the window still bounds it where that is shorter. */
+    maxHeight: Dp = ContextMenuMaxHeight,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Menu(
         expanded = expanded,
         onDismiss = onDismissRequest,
         width = width,
-        maxHeight = ContextMenuMaxHeight,
+        maxHeight = maxHeight,
         offset = offset,
     ) {
         if (header != null) {

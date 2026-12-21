@@ -437,7 +437,11 @@
     <string name="schedule_density_normal">Normaal</string>
     <string name="schedule_density_detailed">Gedetailleerd</string>
     <string name="tooltip_schedule_options">Programma-opties</string>
-    <string name="schedule_show_buttons_under_title">Knoppen onder de titel tonen</string>
+    <string name="schedule_row_buttons">Rijknoppen</string>
+    <string name="schedule_row_buttons_over_title">Over titel</string>
+    <string name="schedule_row_buttons_play_menu">Menu</string>
+    <string name="schedule_row_buttons_under_title">Onder titel</string>
+    <string name="schedule_row_more">Meer opties</string>
     <string name="schedule_option_item_count">Aantal items</string>
     <string name="schedule_option_zoom">Zoomknoppen</string>
     <string name="schedule_option_icon_size">Pictogramgrootte werkbalk</string>

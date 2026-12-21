@@ -49,7 +49,7 @@ class ScheduleDefaultsTest {
                             canZoomOut = false, canZoomIn = false, onNewSchedule = {}, onOpenSchedule = {},
                             onSaveSchedule = {}, canUndo = false, canRedo = false, onUndo = {}, onRedo = {},
                             onAddLabel = {}, onImportPlanningCenter = {}, onOpenCalendar = {}, onClearSchedule = {},
-                            canClear = false, legacyRowActions = true, onLegacyRowActionsChange = {},
+                            canClear = false, rowButtons = ScheduleRowButtons.UNDER_TITLE, onRowButtonsChange = {},
                             showThumbnails = true, onShowThumbnailsChange = {}, highlightLive = true,
                             onHighlightLiveChange = {}, hiddenButtons = allHidden, onToggleButton = {},
                             toolbarIconSize = ScheduleToolbarIconSize.LARGE, onToolbarIconSizeChange = {},

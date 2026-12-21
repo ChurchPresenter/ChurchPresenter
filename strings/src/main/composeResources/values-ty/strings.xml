@@ -757,7 +757,11 @@
     <string name="schedule_timing_next">i muri iho te mea i muri</string>
     <string name="schedule_timing_blank">i muri iho paruru vea</string>
     <string name="tooltip_schedule_options">Te mau māʻiti o te fāʻanahoraʻa</string>
-    <string name="schedule_show_buttons_under_title">Faʻaʻite i te mau pata i raro aʻe i te upoʻo parau</string>
+    <string name="schedule_row_buttons">Te mau pata o te rēni</string>
+    <string name="schedule_row_buttons_over_title">I niʻa i te upoʻo</string>
+    <string name="schedule_row_buttons_play_menu">Tāpura</string>
+    <string name="schedule_row_buttons_under_title">I raro i te upoʻo</string>
+    <string name="schedule_row_more">Tahi atu mau māʻitiraʻa</string>
     <string name="schedule_option_item_count">Numera o te mau mea</string>
     <string name="schedule_option_zoom">Pata haʻarahi</string>
     <string name="schedule_option_icon_size">Rahi o te mau tāpaʻo o te ʻāfata mauhaʻa</string>

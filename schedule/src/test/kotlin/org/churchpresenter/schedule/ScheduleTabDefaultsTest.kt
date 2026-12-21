@@ -6,6 +6,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -113,7 +114,7 @@ class ScheduleTabDefaultsTest {
             onNodeWithTag(ScheduleToolbarTags.OPTIONS).performClick()
             waitForIdle()
             listOf(
-                ScheduleToolbarTags.OPTIONS_LEGACY_ACTIONS,
+                ScheduleRowButtons.UNDER_TITLE.menuTag,
                 ScheduleToolbarTags.OPTIONS_THUMBNAILS,
                 ScheduleToolbarTags.OPTIONS_HIGHLIGHT_LIVE,
                 ScheduleToolbarButton.ZOOM.menuTag,
@@ -122,13 +123,13 @@ class ScheduleTabDefaultsTest {
                 onNodeWithTag(it).performClick()
                 waitForIdle()
             }
-            onNodeWithTag(ScheduleToolbarTags.OPTIONS_LEGACY_ACTIONS).assertIsOff()
+            onNodeWithTag(ScheduleRowButtons.OVER_TITLE.menuTag).assertIsSelected()
             onNodeWithTag(ScheduleToolbarTags.OPTIONS_THUMBNAILS).assertIsOff()
             onNodeWithTag(ScheduleToolbarTags.OPTIONS_HIGHLIGHT_LIVE).assertIsOff()
             onNodeWithTag(ScheduleToolbarButton.ZOOM.menuTag).assertIsOn()
             onNodeWithText(ScheduleLabel.EMPTY).performClick()
             waitForIdle()
-            onNodeWithTag(ScheduleToolbarTags.OPTIONS_LEGACY_ACTIONS).assertDoesNotExist()
+            onNodeWithTag(ScheduleRowButtons.UNDER_TITLE.menuTag).assertDoesNotExist()
         }
 
     @Test
