@@ -222,7 +222,7 @@ internal fun Banner(
 internal fun FieldHeading(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        style = AppTheme.typography.overlineBold,
+        style = AppTheme.typography.captionSmallBold,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = modifier,
     )

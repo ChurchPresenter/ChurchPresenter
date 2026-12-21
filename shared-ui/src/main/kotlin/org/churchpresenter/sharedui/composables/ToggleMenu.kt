@@ -53,7 +53,7 @@ fun ToggleMenuSectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text.uppercase(),
         modifier = modifier,
-        style = AppTheme.typography.overlineBold,
+        style = AppTheme.typography.captionSmallBold,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
     )

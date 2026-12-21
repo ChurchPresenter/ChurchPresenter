@@ -113,7 +113,7 @@ fun LiveToolDialogHeader(tool: LiveTool, painter: Painter, title: String, purpos
 fun LiveToolSectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text.uppercase(),
-        style = AppTheme.typography.overlineBold,
+        style = AppTheme.typography.captionSmallBold,
         color = AppTheme.colors.onSurfaceVariant,
         modifier = modifier,
     )

@@ -202,7 +202,7 @@ internal fun ColumnScope.WhatsNew(info: UpdateInfo, onOpenUrl: (String) -> Unit)
             Text(
                 stringResource(Res.string.update_dialog_whats_new).uppercase(),
                 modifier = Modifier.weight(1f),
-                style = AppTheme.typography.overlineBold,
+                style = AppTheme.typography.captionSmallBold,
                 color = AppTheme.colors.outline,
             )
             Row(

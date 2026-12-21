@@ -272,7 +272,7 @@ internal fun TimerColumn(
         )
         Text(
             label.uppercase(),
-            style = AppTheme.typography.overlineBold,
+            style = AppTheme.typography.captionSmallBold,
             color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
         )
     }
