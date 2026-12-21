@@ -57,6 +57,10 @@ import org.churchpresenter.theme.AppTheme
 import org.jetbrains.compose.resources.stringResource
 
 private const val MIN_SOURCE_SIZE = 0.01f
+
+/** The largest a source is typed, in pixels: a 4K screen. */
+private const val MAX_SOURCE_WIDTH_PX = 3840
+private const val MAX_SOURCE_HEIGHT_PX = 2160
 private val SCROLLBAR_GUTTER = 14.dp
 internal const val DEFAULT_CANVAS_WIDTH = 1920
 internal const val DEFAULT_CANVAS_HEIGHT = 1080
@@ -187,11 +191,15 @@ private fun TransformSection(
         }
     }
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        PropertyPixelField(stringResource(Res.string.canvas_transform_w), t.width, wide, Modifier.weight(1f)) { v ->
-            set(t.copy(width = v.coerceAtLeast(MIN_SOURCE_SIZE)))
+        PropertyPixelField(
+            stringResource(Res.string.canvas_transform_w), t.width, wide, Modifier.weight(1f), MAX_SOURCE_WIDTH_PX,
+        ) { v ->
+            set(t.copy(width = v.coerceIn(MIN_SOURCE_SIZE, MAX_SOURCE_WIDTH_PX.toFloat() / wide)))
         }
-        PropertyPixelField(stringResource(Res.string.canvas_transform_h), t.height, tall, Modifier.weight(1f)) { v ->
-            set(t.copy(height = v.coerceAtLeast(MIN_SOURCE_SIZE)))
+        PropertyPixelField(
+            stringResource(Res.string.canvas_transform_h), t.height, tall, Modifier.weight(1f), MAX_SOURCE_HEIGHT_PX,
+        ) { v ->
+            set(t.copy(height = v.coerceIn(MIN_SOURCE_SIZE, MAX_SOURCE_HEIGHT_PX.toFloat() / tall)))
         }
     }
     // With two layouts each canvas is set up on its own, so the box can be fitted to the one being
