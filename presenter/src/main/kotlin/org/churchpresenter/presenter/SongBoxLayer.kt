@@ -236,8 +236,12 @@ internal fun SongBoxLayer(
                 fontStyle = styling.textStyle.fontStyle,
                 letterSpacing = letterEm.em,
             )
-            val size = remember(item, rect, profile, scaleFactor) {
-                item.fitLines.ifEmpty { listOf(item.lines) }.minOf { lines ->
+            // Keyed on what the fit reads, not on the item: fitted as a whole song, every slide
+            // has the same lines to hold, and keying on the slide's own lines measured the whole
+            // song again on the output's thread at every slide change.
+            val fitSets = item.fitLines.ifEmpty { listOf(item.lines) }
+            val size = remember(fitSets, item.box, rect, profile, scaleFactor, settings.wordWrap) {
+                fitSets.minOf { lines ->
                     fitInBox(
                         measurer = measurer,
                         fitText = BoxFitText(

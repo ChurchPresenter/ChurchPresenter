@@ -1,5 +1,6 @@
 package org.churchpresenter.bibletab
 
+import org.churchpresenter.core.models.io.LatestWriteQueue
 import java.io.File
 import java.nio.file.Files
 import kotlin.test.AfterTest
@@ -56,6 +57,7 @@ class VerseSequenceLogMalformedStoreTest {
     @Test
     fun `the first go-live creates the store's folder`() {
         VerseSequenceLog(store) { 0L }.recordGoLive(43, 3, 16)
+        LatestWriteQueue.shared.flush(store)
 
         assertTrue(store.exists())
     }
