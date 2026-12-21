@@ -264,7 +264,7 @@ private fun VlcStatusCard(state: VlcState) {
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 text = stringResource(title),
-                style = AppTheme.typography.reading,
+                style = AppTheme.typography.readingBold,
                 color = look.accent,
             )
             Text(

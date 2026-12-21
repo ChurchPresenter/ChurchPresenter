@@ -71,7 +71,7 @@ internal fun MacroBuilderSteps(model: MacroBuilderModel, rows: List<ScheduleItem
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 stringResource(Res.string.macro_builder_steps),
-                style = AppTheme.typography.subtitle,
+                style = AppTheme.typography.subtitleBold,
             )
             Spacer(Modifier.weight(1f))
             Text(

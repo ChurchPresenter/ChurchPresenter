@@ -85,7 +85,7 @@ internal fun DialogHeader(
     ) {
         IconChip(icon, tint, size = 36.dp, iconSize = 18.dp)
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, style = AppTheme.typography.title)
+            Text(title, style = AppTheme.typography.titleBold)
             DimText(subtitle)
         }
         trailing()

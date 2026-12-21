@@ -139,7 +139,7 @@ private fun TrayHeader(
             )
             Text(
                 text = stringResource(Res.string.quick_backgrounds).uppercase(),
-                style = AppTheme.typography.overlineBold,
+                style = AppTheme.typography.overline,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = AppTheme.colors.onSurfaceVariant,

@@ -337,7 +337,7 @@ private fun WeekOverview(blocks: List<ScheduleBlock>, colours: ScheduleColours) 
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     day.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()),
-                    style = AppTheme.typography.captionSmallBold,
+                    style = AppTheme.typography.captionSmallSemiBold,
                     color = scheme.onSurfaceVariant,
                     modifier = Modifier.width(DAY_LABEL_WIDTH),
                 )

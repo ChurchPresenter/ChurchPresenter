@@ -166,7 +166,7 @@ private fun ChapterPicker(state: BibleEditorState, onDone: () -> Unit) {
         ) {
             Text(
                 state.bookName,
-                style = AppTheme.typography.label,
+                style = AppTheme.typography.labelBold,
                 color = colors.ink,
                 maxLines = 1,
             )

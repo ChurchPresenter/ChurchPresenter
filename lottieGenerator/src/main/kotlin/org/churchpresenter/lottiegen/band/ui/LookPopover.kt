@@ -96,7 +96,7 @@ internal fun LookPopover(
         ) {
             Text(
                 roleLabel(role),
-                style = AppTheme.typography.subtitle,
+                style = AppTheme.typography.subtitleBold,
                 color = Tokens.TitleText,
             )
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {

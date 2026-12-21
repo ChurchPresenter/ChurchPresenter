@@ -188,7 +188,7 @@ private fun StepRow(
     ) {
         Text(
             number.toString(),
-            style = AppTheme.typography.captionSemiBold,
+            style = AppTheme.typography.captionBold,
             color = AppTheme.colors.outline,
             textAlign = TextAlign.Center,
             modifier = Modifier.width(18.dp),

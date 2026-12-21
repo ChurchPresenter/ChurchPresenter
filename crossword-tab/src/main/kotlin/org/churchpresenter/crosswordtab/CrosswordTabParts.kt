@@ -85,7 +85,7 @@ internal fun LevelHeader(
 
         Text(
             text = stringResource(Res.string.crossword_level_label, level),
-            style = AppTheme.typography.title,
+            style = AppTheme.typography.titleBold,
             color = AppTheme.colors.onSurface,
         )
 
@@ -145,7 +145,7 @@ internal fun ClueList(puzzle: RenderedCrossword) {
 internal fun ClueSection(title: String, clues: List<Pair<Int, String>>) {
     Text(
         text = title,
-        style = AppTheme.typography.label,
+        style = AppTheme.typography.labelBold,
         color = AppTheme.colors.onSurface,
     )
     Spacer(Modifier.height(4.dp))

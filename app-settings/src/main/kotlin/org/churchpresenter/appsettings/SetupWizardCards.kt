@@ -107,7 +107,7 @@ internal fun WizardFolderCard(
             }
             Text(
                 text = title,
-                style = AppTheme.typography.reading,
+                style = AppTheme.typography.readingSemiBold,
                 color = AppTheme.colors.onSurface,
                 modifier = Modifier.weight(1f),
             )

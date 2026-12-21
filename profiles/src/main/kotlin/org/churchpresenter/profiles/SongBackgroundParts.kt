@@ -52,7 +52,7 @@ import org.jetbrains.compose.resources.painterResource
 internal fun PanelCaption(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        style = AppTheme.typography.overlineBold,
+        style = AppTheme.typography.overline,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
         modifier = modifier,

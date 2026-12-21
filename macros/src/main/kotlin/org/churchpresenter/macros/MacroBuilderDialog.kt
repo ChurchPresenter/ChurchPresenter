@@ -165,7 +165,7 @@ private fun BuilderHeader(model: MacroBuilderModel, fileChooser: FileChooser) {
             tint = AppTheme.colors.primary,
             modifier = Modifier.size(18.dp),
         )
-        Text(title, style = AppTheme.typography.title)
+        Text(title, style = AppTheme.typography.titleBold)
         Text(
             stringResource(Res.string.macro_builder_subtitle),
             style = AppTheme.typography.caption,

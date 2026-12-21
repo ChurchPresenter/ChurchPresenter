@@ -399,7 +399,7 @@ private fun DeviceSection(
 
 @Composable
 private fun SectionTitle(text: String, modifier: Modifier = Modifier) {
-    Text(text, style = AppTheme.typography.reading, modifier = modifier)
+    Text(text, style = AppTheme.typography.readingSemiBold, modifier = modifier)
 }
 
 @Composable

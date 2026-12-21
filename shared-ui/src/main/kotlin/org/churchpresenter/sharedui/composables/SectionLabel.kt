@@ -101,7 +101,7 @@ fun SectionLabelRow(
 fun ZoneLabel(text: String, modifier: Modifier = Modifier, color: Color? = null) {
     Text(
         text = text.uppercase(),
-        style = AppTheme.typography.overlineBold,
+        style = AppTheme.typography.overline,
         color = color ?: AppTheme.colors.onSurfaceVariant,
         modifier = modifier,
     )

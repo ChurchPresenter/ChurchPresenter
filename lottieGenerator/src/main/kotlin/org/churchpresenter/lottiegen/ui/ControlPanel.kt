@@ -103,7 +103,7 @@ private fun PanelHeader() {
         Text(
             Strings.appTitle,
             modifier = Modifier.weight(1f),
-            style = AppTheme.typography.subtitle,
+            style = AppTheme.typography.subtitleBold,
             color = Tokens.TitleText,
             maxLines = 1,
         )
@@ -166,7 +166,7 @@ fun ControlPanel(
             title = {
                 Text(
                     Strings.batchImportTitle,
-                    style = AppTheme.typography.title,
+                    style = AppTheme.typography.titleBold,
                     color = Tokens.TitleText,
                 )
             },

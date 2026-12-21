@@ -56,7 +56,7 @@ fun SettingsCard(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
-                    style = AppTheme.typography.subtitle,
+                    style = AppTheme.typography.subtitleBold,
                     color = AppTheme.colors.onSurface,
                 )
                 if (subtitle != null) {
@@ -86,7 +86,7 @@ fun SettingsCard(
 fun SettingsCardBadge(text: String, container: Color, content: Color) {
     Text(
         text = text,
-        style = AppTheme.typography.captionSmallBold,
+        style = AppTheme.typography.captionSmallSemiBold,
         color = content,
         modifier = Modifier
             .clip(CircleShape)

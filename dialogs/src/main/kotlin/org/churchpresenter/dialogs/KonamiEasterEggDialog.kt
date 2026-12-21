@@ -104,7 +104,7 @@ internal fun KonamiEasterEggDialogContent(onDismiss: () -> Unit) {
     ) {
         Text(
             text = stringResource(Res.string.konami_dialog_headline),
-            style = AppTheme.typography.headline,
+            style = AppTheme.typography.headlineBold,
             textAlign = TextAlign.Center,
         )
         Spacer(modifier = Modifier.height(8.dp))

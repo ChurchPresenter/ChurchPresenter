@@ -237,7 +237,7 @@ private fun OrderChip(key: String, section: WrittenSection?, onRemove: () -> Uni
         Text(
             text = section?.abbreviation.orEmpty().ifEmpty { "·" },
             fontFamily = AppTheme.typography.code.fontFamily,
-            style = AppTheme.typography.captionSemiBold,
+            style = AppTheme.typography.captionBold,
             color = ink,
             modifier = Modifier.width(24.dp),
         )
@@ -343,7 +343,7 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
                     trailing = {
                         Text(
                             text = if (count > 0) "×$count" else stringResource(Res.string.song_order_unused),
-                            style = AppTheme.typography.captionSmallBold,
+                            style = AppTheme.typography.captionSmallSemiBold,
                             color = if (count > 0) {
                                 AppTheme.colors.onSurfaceVariant
                             } else {

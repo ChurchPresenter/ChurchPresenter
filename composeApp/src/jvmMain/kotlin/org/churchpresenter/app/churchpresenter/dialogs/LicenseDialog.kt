@@ -123,7 +123,7 @@ internal fun LicenseDialogContent(licenseText: String, onAccept: () -> Unit, onD
                 Column {
                     Text(
                         text = stringResource(Res.string.license_title),
-                        style = AppTheme.typography.title,
+                        style = AppTheme.typography.titleBold,
                         color = AppTheme.colors.onPrimaryContainer,
                     )
                     Spacer(modifier = Modifier.height(4.dp))

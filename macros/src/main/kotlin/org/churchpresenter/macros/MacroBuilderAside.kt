@@ -110,7 +110,7 @@ private fun StepEditor(model: MacroBuilderModel, rows: List<ScheduleItem>) {
         )
         Text(
             stringResource(action.kind?.label ?: Res.string.action_unknown),
-            style = AppTheme.typography.subtitle,
+            style = AppTheme.typography.subtitleBold,
         )
         val step = model.step
         val hasFields = action.kind != null && action !is Action.ClearAll &&
@@ -244,7 +244,7 @@ private fun FoldHeader(
         )
         Text(
             count,
-            style = AppTheme.typography.captionSmallBold,
+            style = AppTheme.typography.captionSmallSemiBold,
             color = AppTheme.colors.outline,
         )
     }

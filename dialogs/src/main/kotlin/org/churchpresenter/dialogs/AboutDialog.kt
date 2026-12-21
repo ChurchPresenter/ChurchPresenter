@@ -172,7 +172,7 @@ fun AboutDialogContent(
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
                     text = stringResource(Res.string.app_name),
-                    style = AppTheme.typography.display,
+                    style = AppTheme.typography.displayBold,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(

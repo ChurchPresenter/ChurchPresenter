@@ -157,7 +157,7 @@ internal fun VerseEditorCard(state: BibleEditorState, row: ChapterRow) {
                         if (isNew) Res.string.bible_editor_type_missing_title else Res.string.bible_editor_edit_title,
                         row.verse,
                     ),
-                    style = AppTheme.typography.captionSemiBold,
+                    style = AppTheme.typography.captionBold,
                     color = colors.ink,
                 )
                 Spacer(Modifier.weight(1f))

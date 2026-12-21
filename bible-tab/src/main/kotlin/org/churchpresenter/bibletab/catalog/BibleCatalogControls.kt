@@ -76,7 +76,7 @@ internal fun Header(installedCount: Int) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(Res.string.bible_catalog_title),
-                style = AppTheme.typography.headline,
+                style = AppTheme.typography.headlineBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(
@@ -103,7 +103,7 @@ internal fun Header(installedCount: Int) {
                 Spacer(Modifier.width(6.dp))
                 Text(
                     text = stringResource(Res.string.bible_catalog_installed_count, installedCount),
-                    style = AppTheme.typography.captionSemiBold,
+                    style = AppTheme.typography.captionBold,
                 )
             }
         }

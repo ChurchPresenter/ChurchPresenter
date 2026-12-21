@@ -149,7 +149,7 @@ private fun MonthHeader(month: YearMonth, onPrevious: () -> Unit, onNext: () -> 
         )
         Text(
             text = monthHeading(month),
-            style = AppTheme.typography.label,
+            style = AppTheme.typography.labelBold,
             textAlign = TextAlign.Center,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

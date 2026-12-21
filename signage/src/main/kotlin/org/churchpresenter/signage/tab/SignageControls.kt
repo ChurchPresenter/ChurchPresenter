@@ -65,7 +65,7 @@ internal fun SignageDialogTitle(
         }
         Column(Modifier.weight(1f, fill = false)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, style = AppTheme.typography.headline)
+                Text(title, style = AppTheme.typography.headlineBold)
                 if (info != null) {
                     Spacer(Modifier.size(6.dp))
                     InfoHint(info)

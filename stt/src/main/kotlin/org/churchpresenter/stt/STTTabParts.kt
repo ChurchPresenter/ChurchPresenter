@@ -195,7 +195,7 @@ internal fun LivePreview(sttManager: STTManager, view: STTTabView, urlInput: Str
 
     Text(
         stringResource(Res.string.stt_live_preview),
-        style = AppTheme.typography.subtitle,
+        style = AppTheme.typography.subtitleBold,
         color = AppTheme.colors.onSurface,
     )
 

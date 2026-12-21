@@ -76,7 +76,7 @@ internal fun ServerSettingsCard(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(9.dp),
                 ) {
-                    Text(title, style = AppTheme.typography.title)
+                    Text(title, style = AppTheme.typography.titleBold)
                     titleExtra()
                 }
                 DimText(description)

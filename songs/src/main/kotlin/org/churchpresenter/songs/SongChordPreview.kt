@@ -387,7 +387,7 @@ private fun Stepper(label: String, value: String?, down: StepAction, up: StepAct
         if (value != null) {
             Text(
                 text = value,
-                style = AppTheme.typography.label,
+                style = AppTheme.typography.labelBold,
                 color = accent,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.widthIn(min = 26.dp),

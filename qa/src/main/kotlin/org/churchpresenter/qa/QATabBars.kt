@@ -342,7 +342,7 @@ internal fun QATabScope.DisplayingBar(displayedQuestion: Question) {
 @Composable
 private fun StatBadge(label: String, count: Int, color: Color) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(text = count.toString(), style = AppTheme.typography.headline, color = color)
+        Text(text = count.toString(), style = AppTheme.typography.headlineBold, color = color)
         Text(
             text = label,
             style = AppTheme.typography.captionSmall,

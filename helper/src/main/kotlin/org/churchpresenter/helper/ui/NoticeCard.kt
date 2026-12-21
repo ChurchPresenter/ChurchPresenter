@@ -53,7 +53,7 @@ internal fun NoticeCaption(text: String, modifier: Modifier = Modifier) {
         Icon(Icons.Outlined.Lightbulb, contentDescription = null, tint = accent, modifier = Modifier.size(15.dp))
         Text(
             text,
-            style = AppTheme.typography.captionSemiBold,
+            style = AppTheme.typography.captionBold,
             color = accent,
         )
     }

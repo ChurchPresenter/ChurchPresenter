@@ -104,7 +104,7 @@ internal fun MissingVersesDialog(state: BibleEditorState) {
                 Column(Modifier.weight(1f)) {
                     Text(
                         stringResource(Res.string.bible_editor_missing_title),
-                        style = AppTheme.typography.reading,
+                        style = AppTheme.typography.readingBold,
                         color = colors.ink,
                     )
                     Text(
@@ -178,7 +178,7 @@ private fun MissingStats(open: Int, restored: Int, chapters: Int) {
             ) {
                 Text(
                     n.toString(),
-                    style = AppTheme.typography.headline,
+                    style = AppTheme.typography.headlineBold,
                     color = ink,
                 )
                 Text(

@@ -261,7 +261,7 @@ private fun ValueChip(text: String, x: Dp, y: Dp, accent: Boolean) {
     val semantic = AppTheme.colors
     Text(
         text = text,
-        style = AppTheme.typography.microBold,
+        style = AppTheme.typography.microSemiBold,
         color = if (accent) semantic.onAdjustAccent else semantic.onAdjustHandle,
         modifier = Modifier
             .offset(x, y)

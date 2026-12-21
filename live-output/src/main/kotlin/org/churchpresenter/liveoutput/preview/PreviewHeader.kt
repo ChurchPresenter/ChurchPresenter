@@ -174,7 +174,7 @@ internal fun BoxScope.PreviewProfileLabel(
         Text(
             text = name,
             color = AppTheme.colors.shine.copy(alpha = 0.6f),
-            style = AppTheme.typography.captionSmallBold,
+            style = AppTheme.typography.captionSmallSemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )

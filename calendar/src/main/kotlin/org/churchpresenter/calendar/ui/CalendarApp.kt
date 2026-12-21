@@ -554,7 +554,7 @@ private fun Header(
         Column {
             Text(
                 text = stringResource(Res.string.calendar_title),
-                style = AppTheme.typography.subtitle,
+                style = AppTheme.typography.subtitleBold,
                 maxLines = 1,
             )
             Text(

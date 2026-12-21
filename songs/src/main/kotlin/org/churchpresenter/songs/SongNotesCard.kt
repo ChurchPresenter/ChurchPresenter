@@ -128,7 +128,7 @@ internal fun SectionCueChip(key: String, cue: String, modifier: Modifier = Modif
         )
         Text(
             text = cue,
-            style = AppTheme.typography.captionSmallBold,
+            style = AppTheme.typography.captionSmallSemiBold,
             color = accent,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

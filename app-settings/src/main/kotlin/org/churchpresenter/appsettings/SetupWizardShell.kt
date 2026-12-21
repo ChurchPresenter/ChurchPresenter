@@ -96,7 +96,7 @@ internal fun WizardRail(
         Column(modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 20.dp)) {
             Text(
                 text = stringResource(Res.string.setup_wizard_title),
-                style = AppTheme.typography.title,
+                style = AppTheme.typography.titleBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(
@@ -289,7 +289,7 @@ internal fun WizardPanelHeader(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                style = AppTheme.typography.headline,
+                style = AppTheme.typography.headlineBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(
@@ -385,7 +385,7 @@ internal fun WizardMockPanel(
             Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = title,
-                style = AppTheme.typography.captionSemiBold,
+                style = AppTheme.typography.captionBold,
                 color = AppTheme.colors.onSurface,
             )
             if (trailing != null) {

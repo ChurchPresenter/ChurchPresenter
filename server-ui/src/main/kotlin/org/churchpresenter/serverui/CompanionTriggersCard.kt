@@ -109,7 +109,7 @@ internal fun CompanionTriggersCard(
             if (serving && lowerThirds.isNotEmpty()) {
                 Text(
                     lowerThirds.size.toString(),
-                    style = AppTheme.typography.captionSemiBold,
+                    style = AppTheme.typography.captionBold,
                     color = AppTheme.colors.onSurfaceVariant,
                 )
             }

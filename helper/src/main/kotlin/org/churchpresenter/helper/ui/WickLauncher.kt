@@ -276,7 +276,7 @@ internal fun Teaser(text: HelperText, caption: String, onOpen: () -> Unit, onDis
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     stringResource(Res.string.helper_name),
-                    style = AppTheme.typography.captionSemiBold,
+                    style = AppTheme.typography.captionBold,
                 )
                 NoticeCaption(caption, Modifier.padding(start = 8.dp).weight(1f))
                 IconButton(

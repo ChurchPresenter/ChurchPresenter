@@ -124,7 +124,7 @@ internal fun SongBackgroundLookColumn(
                 ) {
                     Text(
                         text = stringResource(Res.string.song_background_apply_to_songbook),
-                        style = AppTheme.typography.captionSmallBold,
+                        style = AppTheme.typography.captionSmallSemiBold,
                         maxLines = 1,
                         color = AppTheme.colors.onSurfaceVariant,
                     )
@@ -154,7 +154,7 @@ private fun SongBackgroundStage(background: SongBackground, sampleLine: String, 
         }
         Text(
             text = sampleLine.ifBlank { stringResource(Res.string.song_background_sample_line) },
-            style = AppTheme.typography.captionSmallBold,
+            style = AppTheme.typography.captionSmallSemiBold,
             color = AppTheme.colors.shine,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
@@ -162,7 +162,7 @@ private fun SongBackgroundStage(background: SongBackground, sampleLine: String, 
         )
         Text(
             text = songBackgroundBadge(background).uppercase(),
-            style = AppTheme.typography.gridNumber,
+            style = AppTheme.typography.gridNumberBold,
             maxLines = 1,
             color = AppTheme.colors.shine.copy(alpha = BADGE_INK_ALPHA),
             modifier = Modifier.align(Alignment.BottomEnd).padding(end = 6.dp, bottom = 4.dp),

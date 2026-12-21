@@ -287,7 +287,7 @@ fun RemoteEventDialogContent(
 
             // ── Item details ──────────────────────────────────────────────
             Column {
-                Text(bodyTitle, style = AppTheme.typography.reading)
+                Text(bodyTitle, style = AppTheme.typography.readingSemiBold)
                 if (event.detail.isNotBlank()) {
                     Spacer(Modifier.height(4.dp))
                     Text(
@@ -460,7 +460,7 @@ private fun RemoteEventHeader(
         Spacer(Modifier.width(10.dp))
         Text(
             text = actionLabel,
-            style = AppTheme.typography.title,
+            style = AppTheme.typography.titleBold,
             color = typeAccent,
             modifier = Modifier.weight(1f),
         )
@@ -552,7 +552,7 @@ private fun RemoteClientIdentity(
             Spacer(Modifier.width(4.dp))
             Text(
                 stringResource(Res.string.instance_link_follower_badge),
-                style = AppTheme.typography.captionSmallBold,
+                style = AppTheme.typography.captionSmallSemiBold,
                 color = AppTheme.colors.primary,
             )
         }

@@ -112,7 +112,7 @@ fun ScreenPositionPicker(
             )
             Text(
                 text = positions.firstOrNull { it.first == selected }?.second ?: selected,
-                style = AppTheme.typography.label,
+                style = AppTheme.typography.labelBold,
                 color = AppTheme.colors.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

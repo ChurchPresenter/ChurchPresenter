@@ -249,7 +249,7 @@ private fun CardHeader(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
                     stringResource(Res.string.calendar_sync_card_title),
-                    style = AppTheme.typography.title,
+                    style = AppTheme.typography.titleBold,
                 )
                 StatusPill(enabled, status, clock)
             }

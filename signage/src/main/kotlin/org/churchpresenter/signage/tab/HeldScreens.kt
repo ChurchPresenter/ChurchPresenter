@@ -62,7 +62,7 @@ internal fun HeldScreenCard(held: HeldScreen, onPairHere: () -> Unit) {
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(
                 stringResource(Res.string.signage_held_screen, held.name.ifBlank { held.playerId }),
-                style = AppTheme.typography.subtitle,
+                style = AppTheme.typography.subtitleBold,
             )
             Text(
                 stringResource(Res.string.signage_held_screen_hint),

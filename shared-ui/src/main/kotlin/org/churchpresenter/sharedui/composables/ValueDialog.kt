@@ -205,7 +205,7 @@ private fun ValueDialogHeader(title: String, hint: String, icon: Painter, accent
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 title,
-                style = AppTheme.typography.title,
+                style = AppTheme.typography.titleBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(hint, style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)

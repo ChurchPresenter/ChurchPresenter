@@ -113,7 +113,7 @@ private fun StripKeyFace(
         } else {
             Text(
                 initials(name),
-                style = AppTheme.typography.subtitle,
+                style = AppTheme.typography.subtitleBold,
                 color = if (running) AppTheme.colors.shine else color,
                 modifier = Modifier.padding(bottom = 3.dp),
             )

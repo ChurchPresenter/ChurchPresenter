@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -118,7 +119,13 @@ class AppThemeTest {
         listOf(
             scale.display, scale.headline, scale.title, scale.subtitle, scale.body, scale.bodySemiBold, scale.label,
             scale.caption, scale.captionSemiBold, scale.overline,
+            scale.specimenSemiBold, scale.specimenBold, scale.readoutSemiBold, scale.readoutBold, scale.displayBold,
+            scale.headlineSemiBold, scale.titleSemiBold, scale.titleBold, scale.subtitleSemiBold, scale.subtitleBold,
+            scale.bodyBold, scale.labelSemiBold, scale.captionSmallSemiBold, scale.microSemiBold,
+            scale.overlineSemiBold, scale.gridNumberSemiBold, scale.gridNumberBold, scale.readingSemiBold,
         ).forEach { assertEquals(FontFamily.Monospace, it.fontFamily) }
+        assertEquals(FontWeight.SemiBold, scale.codeSemiBold.fontWeight)
+        assertEquals(FontWeight.Bold, scale.codeBold.fontWeight)
         assertEquals("tnum", scale.body.tabular().fontFeatureSettings)
         assertEquals("HELLO", "hello".asOverline())
     }

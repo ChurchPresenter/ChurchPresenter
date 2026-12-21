@@ -179,7 +179,7 @@ private fun SourceHeader(source: SongSource) {
                 ) {
                     Text(
                         source.name,
-                        style = AppTheme.typography.title,
+                        style = AppTheme.typography.titleBold,
                     )
                     ExtensionBadge(source.ext)
                     Icon(

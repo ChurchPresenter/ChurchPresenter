@@ -321,7 +321,7 @@ private fun RowScope.TableHeader(
     val mod = if (fixedWidth != null) Modifier.width(fixedWidth.dp) else Modifier.weight(weight)
     Text(
         text.uppercase(),
-        style = AppTheme.typography.overlineBold,
+        style = AppTheme.typography.overlineSemiBold,
         color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
         modifier = mod,
         maxLines = 1,
@@ -376,7 +376,7 @@ private fun RowScope.TableCell(
         else -> AppTheme.colors.onSurface
     }
     val style = if (bold) {
-        AppTheme.typography.captionSemiBold
+        AppTheme.typography.captionBold
     } else {
         AppTheme.typography.caption
     }

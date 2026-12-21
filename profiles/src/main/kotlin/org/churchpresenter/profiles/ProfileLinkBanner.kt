@@ -77,7 +77,7 @@ internal fun ChangesChip(count: Int, modifier: Modifier = Modifier, short: Boole
     ) {
         Text(
             text = if (short) count.toString() else stringResource(Res.string.profile_changes_chip, count),
-            style = AppTheme.typography.captionSmallBold,
+            style = AppTheme.typography.captionSmallSemiBold,
             color = AppTheme.colors.onOverrideContainer,
             maxLines = 1,
         )

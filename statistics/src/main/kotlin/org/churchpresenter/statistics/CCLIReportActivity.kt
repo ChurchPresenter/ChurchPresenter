@@ -181,7 +181,7 @@ internal fun TopItemsChart(
                         Spacer(Modifier.width(6.dp))
                         Text(
                             "$value",
-                            style = AppTheme.typography.captionSemiBold,
+                            style = AppTheme.typography.captionBold,
                             color = accent,
                         )
                     }
@@ -363,7 +363,7 @@ private fun ActivityTooltip(point: ActivityPoint, songsLabel: String, versesLabe
             Text(
                 point.label,
                 color = AppTheme.colors.inverseOnSurface,
-                style = AppTheme.typography.captionSemiBold,
+                style = AppTheme.typography.captionBold,
             )
             Text(
                 "$songsLabel: ${point.songCount}",

@@ -342,7 +342,7 @@ private fun PanelHeader(
         Column(Modifier.weight(1f)) {
             Text(
                 stringResource(Res.string.helper_name),
-                style = AppTheme.typography.subtitle,
+                style = AppTheme.typography.subtitleBold,
             )
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 Box(Modifier.size(6.dp).background(AppTheme.colors.success, CircleShape))

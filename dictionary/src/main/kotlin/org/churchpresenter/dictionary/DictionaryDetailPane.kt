@@ -281,7 +281,7 @@ private fun StrongsEntrySummary(
     ) {
         Text(
             text = entry.number,
-            style = AppTheme.typography.headline,
+            style = AppTheme.typography.headlineBold,
             color = numberColor,
         )
         Panel(
@@ -290,7 +290,7 @@ private fun StrongsEntrySummary(
         ) {
             Text(
                 text = languageLabel,
-                style = AppTheme.typography.captionSmallBold,
+                style = AppTheme.typography.captionSmallSemiBold,
                 color = numberColor,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
             )

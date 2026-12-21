@@ -205,7 +205,7 @@ internal fun ScheduleRowTitle(
             if (isSection) {
                 Text(
                     text = item.displayText,
-                    style = AppTheme.typography.label,
+                    style = AppTheme.typography.labelBold,
                     color = look.sectionText,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

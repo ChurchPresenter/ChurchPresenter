@@ -148,7 +148,7 @@ internal fun HealthChip(name: String, value: String, warn: Color?) {
         Spacer(Modifier.size(5.dp))
         Text(
             value,
-            style = AppTheme.typography.captionSmallBold,
+            style = AppTheme.typography.captionSmallSemiBold,
             color = warn ?: scheme.onSurface,
         )
     }

@@ -225,7 +225,7 @@ private fun OptionBox(label: String, checked: Boolean, onChange: (Boolean) -> Un
 internal fun MacroFieldLabel(text: String) {
     Text(
         text.uppercase(),
-        style = AppTheme.typography.overlineBold,
+        style = AppTheme.typography.captionSmallBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
 }

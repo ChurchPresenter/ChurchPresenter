@@ -91,7 +91,7 @@ internal fun ModuleRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = module.displayName,
-                    style = AppTheme.typography.reading,
+                    style = AppTheme.typography.readingSemiBold,
                     color = AppTheme.colors.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -214,7 +214,7 @@ internal fun ModuleAvatar(module: BibleModule) {
         ) {
             Text(
                 text = module.identifier.take(BADGE_CHARS).uppercase(),
-                style = AppTheme.typography.overlineBold,
+                style = AppTheme.typography.overline,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

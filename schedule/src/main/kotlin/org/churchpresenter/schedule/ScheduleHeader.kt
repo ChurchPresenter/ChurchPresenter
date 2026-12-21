@@ -116,7 +116,7 @@ internal fun ScheduleHeader(
         ) {
             Text(
                 text = stringResource(Res.string.schedule),
-                style = AppTheme.typography.title,
+                style = AppTheme.typography.titleBold,
                 color = AppTheme.colors.onSurface,
             )
 

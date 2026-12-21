@@ -57,7 +57,7 @@ private fun SectionTitle(title: String, modifier: Modifier = Modifier) {
     Text(
         text = title,
         modifier = modifier,
-        style = AppTheme.typography.captionSemiBold,
+        style = AppTheme.typography.captionBold,
         color = Tokens.TitleText,
         maxLines = 1,
     )

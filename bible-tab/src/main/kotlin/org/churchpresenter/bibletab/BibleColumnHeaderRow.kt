@@ -196,7 +196,7 @@ internal fun BibleVerseHeader(
 internal fun BibleListHeaderLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        style = AppTheme.typography.overlineBold,
+        style = AppTheme.typography.captionSmallBold,
         color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -342,7 +342,7 @@ private fun SwapBiblesTooltip(translations: List<BibleTranslationSettings>) {
         Text(
             stringResource(Res.string.swap_bibles_hint),
             color = AppTheme.colors.inverseOnSurface,
-            style = AppTheme.typography.captionSemiBold,
+            style = AppTheme.typography.captionBold,
         )
         translations.forEachIndexed { position, item ->
             Text(

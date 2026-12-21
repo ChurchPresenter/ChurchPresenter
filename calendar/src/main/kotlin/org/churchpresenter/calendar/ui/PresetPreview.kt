@@ -225,7 +225,7 @@ private fun TimerPreview(item: ScheduleItem.AnnouncementItem, now: LocalTime = L
     PreviewFrame(background = AppTheme.colors.projector) {
         Text(
             text = readout,
-            style = AppTheme.typography.display,
+            style = AppTheme.typography.displayBold,
             color = parseHex(item.timerTextColor),
             maxLines = 1,
         )

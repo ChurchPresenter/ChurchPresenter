@@ -99,7 +99,7 @@ internal fun SubCardHeader(
         IconChip(icon, tint)
         Column(modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(title, style = AppTheme.typography.subtitle)
+                Text(title, style = AppTheme.typography.subtitleBold)
                 if (count != null) {
                     Text(
                         count.toString(),
@@ -208,7 +208,7 @@ internal fun Banner(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(11.dp)) {
             IconChip(icon, tint, size = 26.dp, iconSize = 15.dp)
             Column(modifier = Modifier.weight(1f)) {
-                Text(title, style = AppTheme.typography.bodySemiBold)
+                Text(title, style = AppTheme.typography.bodyBold)
                 body()
             }
             trailing()

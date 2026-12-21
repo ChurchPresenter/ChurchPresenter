@@ -213,7 +213,7 @@ internal fun fieldValueStyle(emphasis: Boolean = false): TextStyle =
 internal fun CardLabel(text: String) {
     Text(
         text = text.uppercase(),
-        style = AppTheme.typography.overlineBold,
+        style = AppTheme.typography.overline,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
     )

@@ -249,7 +249,7 @@ private fun MessagePreview(text: String, fullScreen: Boolean) {
                     Text(
                         text,
                         color = AppTheme.colors.shine,
-                        style = AppTheme.typography.label,
+                        style = AppTheme.typography.labelBold,
                         textAlign = TextAlign.Center,
                         maxLines = 4,
                         overflow = TextOverflow.Ellipsis,
@@ -302,7 +302,7 @@ internal fun ActiveMessageCard(
         title = {
             Text(
                 message.text,
-                style = AppTheme.typography.bodySemiBold,
+                style = AppTheme.typography.bodyBold,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )

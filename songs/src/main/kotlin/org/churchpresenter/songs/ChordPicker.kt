@@ -139,7 +139,7 @@ internal fun ChordChip(text: String, highlighted: Boolean, onClick: () -> Unit) 
     Text(
         text = text,
         fontFamily = AppTheme.typography.code.fontFamily,
-        style = AppTheme.typography.captionSemiBold,
+        style = AppTheme.typography.captionBold,
         color = if (highlighted) primary else AppTheme.colors.onSurfaceVariant,
         textAlign = TextAlign.Center,
         modifier = Modifier

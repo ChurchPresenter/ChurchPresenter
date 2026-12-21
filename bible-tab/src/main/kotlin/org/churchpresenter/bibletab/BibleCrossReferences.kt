@@ -181,7 +181,7 @@ private fun CrossReferenceCard(
                 }
                 Text(
                     text = row.label,
-                    style = AppTheme.typography.captionSemiBold,
+                    style = AppTheme.typography.captionBold,
                     color = if (row.available) {
                         AppTheme.colors.primary
                     } else {

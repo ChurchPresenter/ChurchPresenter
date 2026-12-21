@@ -92,7 +92,7 @@ fun BulkRenameTab() {
     ) {
         Text(
             Strings.renameTitle,
-            style = AppTheme.typography.title,
+            style = AppTheme.typography.titleBold,
         )
         Text(
             Strings.renameDesc,

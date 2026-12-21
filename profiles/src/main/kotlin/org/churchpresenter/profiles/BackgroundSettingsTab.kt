@@ -300,7 +300,7 @@ private fun BackgroundEditorHeader(
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(
                 text = backgroundScopeTitle(scope),
-                style = AppTheme.typography.subtitle,
+                style = AppTheme.typography.subtitleBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = AppTheme.colors.onSurface,
@@ -464,7 +464,7 @@ private fun BackgroundStagePreview(
                         Res.string.display_lower_third
                     },
                 ).uppercase(),
-                style = AppTheme.typography.overlineBold,
+                style = AppTheme.typography.overline,
                 color = AppTheme.colors.shine.copy(alpha = STAGE_BADGE_ALPHA),
                 modifier = Modifier
                     .align(Alignment.TopStart)

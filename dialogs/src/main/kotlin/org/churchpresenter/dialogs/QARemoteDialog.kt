@@ -235,7 +235,7 @@ internal fun QARemoteContent(
                     Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
                             stringResource(Res.string.qa_public_access),
-                            style = AppTheme.typography.subtitle,
+                            style = AppTheme.typography.subtitleBold,
                             color = AppTheme.colors.onSurface,
                         )
                         Spacer(Modifier.height(4.dp))
@@ -377,7 +377,7 @@ private fun QaQrColumn(
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             title,
-            style = AppTheme.typography.subtitle,
+            style = AppTheme.typography.subtitleBold,
             color = AppTheme.colors.onSurface,
         )
         if (description != null) {

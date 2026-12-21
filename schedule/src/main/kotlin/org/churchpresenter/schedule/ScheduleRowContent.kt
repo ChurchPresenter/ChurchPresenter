@@ -67,7 +67,7 @@ internal fun ScheduleRowTitleLine(
         if (item is ScheduleItem.SongItem && item.songNumber > 0) {
             Text(
                 text = item.songNumber.toString(),
-                style = AppTheme.typography.captionSemiBold,
+                style = AppTheme.typography.captionBold,
                 color = AppTheme.colors.primary,
             )
         }
@@ -332,7 +332,7 @@ internal fun ScheduleRowKindChips(item: ScheduleItem, density: ScheduleDensity) 
             ) {
                 Text(
                     text = stringResource(scheduleItemKindLabel(item)).uppercase(),
-                    style = AppTheme.typography.overlineBold,
+                    style = AppTheme.typography.overline,
                     color = chipFg,
                 )
             }

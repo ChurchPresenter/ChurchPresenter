@@ -171,7 +171,7 @@ internal fun OutputChip(label: String) {
         Box(Modifier.size(6.dp).background(AppTheme.colors.success, CircleShape))
         Text(
             label,
-            style = AppTheme.typography.captionSmallBold,
+            style = AppTheme.typography.captionSmallSemiBold,
             color = AppTheme.colors.onPrimaryContainer,
             maxLines = 1,
         )
@@ -228,7 +228,7 @@ internal fun ProfileModeBadge(displayMode: String) {
     }
     Text(
         text = label.uppercase(),
-        style = AppTheme.typography.overlineBold,
+        style = AppTheme.typography.overline,
         color = color,
         maxLines = 1,
         modifier = Modifier

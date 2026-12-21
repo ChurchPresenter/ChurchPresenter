@@ -73,7 +73,7 @@ internal fun HistoryPanel(state: BibleEditorState, now: Long, modifier: Modifier
                 Text(
                     stringResource(Res.string.bible_editor_history),
                     Modifier.weight(1f),
-                    style = AppTheme.typography.subtitle,
+                    style = AppTheme.typography.subtitleBold,
                     color = colors.ink,
                 )
                 EditorIconButton(
@@ -119,7 +119,7 @@ private fun VerseFilter(state: BibleEditorState, verse: Int) {
     ) {
         Text(
             stringResource(Res.string.bible_editor_only_verse, "$book ${state.chapter}:$verse"),
-            style = AppTheme.typography.captionSemiBold,
+            style = AppTheme.typography.captionBold,
             color = colors.accent,
         )
         EditorIconButton(

@@ -43,7 +43,7 @@ internal fun STTTabViewFields(view: STTTabView, onSettingsChange: ((AppSettings)
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             stringResource(Res.string.stt_tab_section),
-            style = AppTheme.typography.subtitle,
+            style = AppTheme.typography.subtitleBold,
             color = AppTheme.colors.onSurface,
         )
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

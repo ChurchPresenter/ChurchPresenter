@@ -73,7 +73,7 @@ internal fun DamagedRowCard(state: BibleEditorState, row: ChapterRow.Damaged) {
         ) {
             Text(
                 stringResource(Res.string.bible_editor_damaged_title, row.row.verseId),
-                style = AppTheme.typography.captionSemiBold,
+                style = AppTheme.typography.captionBold,
                 color = colors.warn,
             )
             Text(
@@ -110,7 +110,7 @@ internal fun DamagedRowCard(state: BibleEditorState, row: ChapterRow.Damaged) {
                     Text(
                         target.toString(),
                         Modifier.padding(horizontal = 6.dp),
-                        style = AppTheme.typography.label,
+                        style = AppTheme.typography.labelBold,
                         color = colors.ink,
                     )
                     EditorIconButton(

@@ -62,7 +62,7 @@ internal fun EditorHeader(state: BibleEditorState, openMissing: Int) {
         Text(
             stringResource(Res.string.bible_editor_title),
             color = colors.ink,
-            style = AppTheme.typography.title,
+            style = AppTheme.typography.titleBold,
         )
         Spacer(Modifier.weight(1f))
         BiblePicker(state)

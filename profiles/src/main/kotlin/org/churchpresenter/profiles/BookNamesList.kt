@@ -93,7 +93,7 @@ internal fun ColumnCaption(text: String, modifier: Modifier = Modifier) {
     Text(
         text.uppercase(),
         modifier = modifier,
-        style = AppTheme.typography.overlineBold,
+        style = AppTheme.typography.overlineSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,

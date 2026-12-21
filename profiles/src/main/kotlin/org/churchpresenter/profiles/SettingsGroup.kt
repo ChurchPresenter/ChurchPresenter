@@ -273,7 +273,7 @@ private class CardBounds {
 internal fun GroupCaption(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        style = AppTheme.typography.overlineBold,
+        style = AppTheme.typography.overline,
         color = AppTheme.colors.tertiary,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,

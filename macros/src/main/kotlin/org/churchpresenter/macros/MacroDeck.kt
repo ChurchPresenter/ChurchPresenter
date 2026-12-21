@@ -128,7 +128,7 @@ fun MacroStrip(state: MacroDeckState, actions: MacroDeckActions, modifier: Modif
                 SmallKey(onClick = actions.onStop, height = 28.dp, fill = elevationPalette().danger) {
                     Text(
                         stringResource(Res.string.macros_deck_stop),
-                        style = AppTheme.typography.captionSmallBold,
+                        style = AppTheme.typography.captionSmallSemiBold,
                     )
                 }
             }
@@ -180,7 +180,7 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
         ) {
             Text(
                 stringResource(Res.string.macros_deck_ask, asking.name),
-                style = AppTheme.typography.captionSemiBold,
+                style = AppTheme.typography.captionBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.widthIn(max = STATUS_MAX_WIDTH),
@@ -202,7 +202,7 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 waiting.ifBlank { stringResource(Res.string.macros_deck_waiting) },
-                style = AppTheme.typography.captionSemiBold,
+                style = AppTheme.typography.captionBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.widthIn(max = STATUS_MAX_WIDTH),

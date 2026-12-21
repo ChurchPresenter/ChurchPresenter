@@ -127,7 +127,7 @@ internal fun BubbleHeading(text: String, icon: ImageVector) {
         Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(12.dp))
         Text(
             text,
-            style = AppTheme.typography.captionSmallBold,
+            style = AppTheme.typography.captionSmallSemiBold,
             color = accent,
         )
     }

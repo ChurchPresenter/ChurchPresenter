@@ -310,7 +310,7 @@ private fun DuplicateFinderState.DuplicateControlsPanel() {
     ) {
         Text(
             Strings.dupesTitle,
-            style = AppTheme.typography.title,
+            style = AppTheme.typography.titleBold,
         )
         Text(
             Strings.dupesDesc,

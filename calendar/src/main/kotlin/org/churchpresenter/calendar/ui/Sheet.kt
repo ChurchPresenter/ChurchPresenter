@@ -92,7 +92,7 @@ fun SheetScaffold(
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = title,
-                        style = AppTheme.typography.bodySemiBold,
+                        style = AppTheme.typography.bodyBold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )

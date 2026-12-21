@@ -133,7 +133,7 @@ internal fun PcoItemsHeader(viewModel: PlanningCenterImportViewModel) {
     ) {
         Text(
             stringResource(Res.string.planning_center_import_items),
-            style = AppTheme.typography.subtitle,
+            style = AppTheme.typography.subtitleBold,
         )
         Spacer(Modifier.width(12.dp))
         val selectAllInteraction = remember { MutableInteractionSource() }
@@ -208,7 +208,7 @@ internal fun PcoPlanItemRow(
                     )
                     Text(
                         pco.title,
-                        style = AppTheme.typography.subtitle,
+                        style = AppTheme.typography.subtitleBold,
                         modifier = Modifier.weight(1f),
                     )
                 }

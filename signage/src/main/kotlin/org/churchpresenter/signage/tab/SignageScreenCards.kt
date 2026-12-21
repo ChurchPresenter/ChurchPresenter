@@ -114,7 +114,7 @@ internal fun PendingScreenCard(player: PendingScreen, onApprove: () -> Unit, onD
                 Spacer(Modifier.width(8.dp))
                 Text(
                     stringResource(Res.string.signage_new_screen),
-                    style = AppTheme.typography.subtitle,
+                    style = AppTheme.typography.subtitleBold,
                 )
             }
             Text(
@@ -167,7 +167,7 @@ private fun PairingCode(code: String) {
                 Text(
                     digit.toString(),
                     fontFamily = AppTheme.typography.code.fontFamily,
-                    style = AppTheme.typography.headline,
+                    style = AppTheme.typography.headlineBold,
                 )
             }
         }
@@ -288,7 +288,7 @@ private fun RowScope.ScreenDetails(
             ) {
                 Text(
                     screen.name,
-                    style = AppTheme.typography.title,
+                    style = AppTheme.typography.titleBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
@@ -427,7 +427,7 @@ private fun PlaylistPicker(row: ScreenRowState, onPlay: (String) -> Unit) {
             ) {
                 Text(
                     plays.uppercase(),
-                    style = AppTheme.typography.overlineBold,
+                    style = AppTheme.typography.overline,
                     color = AppTheme.colors.outline,
                 )
                 current?.let { KindTile(tileKindOf(it.kind), size = 18.dp) }

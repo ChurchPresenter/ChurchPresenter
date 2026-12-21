@@ -290,7 +290,7 @@ internal fun withBold(text: String): AnnotatedString = buildAnnotatedString {
 private fun IntroTitle(title: StringResource) {
     Text(
         stringResource(title),
-        style = AppTheme.typography.headline,
+        style = AppTheme.typography.headlineBold,
         color = AppTheme.colors.onSurface,
     )
 }

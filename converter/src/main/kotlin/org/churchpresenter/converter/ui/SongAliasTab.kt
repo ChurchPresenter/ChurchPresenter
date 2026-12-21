@@ -62,7 +62,7 @@ fun SongAliasTab() {
         modifier = Modifier.fillMaxHeight().widthIn(max = CONTENT_MAX_WIDTH).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(Strings.aliasTitle, style = AppTheme.typography.title)
+        Text(Strings.aliasTitle, style = AppTheme.typography.titleBold)
         Text(
             Strings.aliasDesc,
             style = AppTheme.typography.caption,

@@ -202,7 +202,7 @@ private fun SignageHeader(
         Column(Modifier.weight(1f)) {
             Text(
                 stringResource(Res.string.tab_signage),
-                style = AppTheme.typography.title,
+                style = AppTheme.typography.titleBold,
             )
             Text(
                 summary,
@@ -395,7 +395,7 @@ private fun NoScreens() {
         KindTile(TileKind.SCREEN, size = 56.dp)
         Text(
             stringResource(Res.string.signage_no_screens),
-            style = AppTheme.typography.title,
+            style = AppTheme.typography.titleBold,
             modifier = Modifier.padding(top = 6.dp),
         )
         Text(
@@ -426,7 +426,7 @@ private fun ServerOffBanner(onTurnOnServer: () -> Unit) {
         title = {
             Text(
                 stringResource(Res.string.signage_server_off_title),
-                style = AppTheme.typography.bodySemiBold,
+                style = AppTheme.typography.bodyBold,
             )
         },
         hint = stringResource(Res.string.signage_server_off),
