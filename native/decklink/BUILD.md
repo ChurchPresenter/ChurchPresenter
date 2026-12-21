@@ -2,7 +2,7 @@
 
 Native JNI bridge between ChurchPresenter (Java/Kotlin) and the BlackMagic DeckLink SDK.
 
-**Current SDK version: 15.3** (`BLACKMAGIC_DECKLINK_API_VERSION 0x0f030000`)
+**Current SDK version: 15.3** (`BLACKMAGIC_DECKLINK_API_VERSION 0x0f030000`), used for the macOS, Windows and Linux libraries
 
 End users do NOT need the SDK — only the compiled library (`.dll` / `.dylib`) is bundled with the app.
 Users with DeckLink hardware just need the BlackMagic Desktop Video drivers (which they already have).
@@ -112,7 +112,7 @@ cd ~/Documents/GitHub/ChurchPresenter/native/decklink
 
 SDK_DIR="/path/to/Blackmagic-DeckLink-SDK-15.3/Mac/include"
 
-clang++ -std=c++17 -shared -o libdecklink_jni.dylib \
+clang++ -std=c++17 -shared -arch arm64 -arch x86_64 -o libdecklink_jni.dylib \
     -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/darwin" \
     -I"$SDK_DIR" \
     -framework CoreFoundation \

@@ -45,14 +45,22 @@ import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.skiko.SkiaLayer
 import java.awt.Container
 import java.awt.Dimension
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import javax.swing.JFrame
 import javax.swing.SwingUtilities
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 
 private const val OPAQUE_ALPHA = 0xFF
+
+/** Selects one 8-bit channel of a packed pixel. */
+private const val CHANNEL_MASK = 0xFF
 private const val ALPHA_SHIFT = 24
 private const val RED_SHIFT = 16
 private const val GREEN_SHIFT = 8
+
+/** Bytes in one Skia BGRA_8888 pixel. */
+private const val BYTES_PER_PIXEL = 4
 
 /** How long the capture loop waits before trying again when the layer has no picture to read. */
 private const val FRAME_RETRY_MS = 16L
@@ -175,7 +183,6 @@ private suspend fun captureFrames(
     send: (IntArray) -> Unit,
 ) = coroutineScope {
     val pixels = IntArray(w * h)
-    val byteBuf = ByteArray(w * h * 4)
     while (isActive) {
         try {
             // screenshot() safely reads the Skia backing surface
@@ -185,10 +192,13 @@ private suspend fun captureFrames(
                 val pixmap = bitmap.peekPixels()
                 if (pixmap != null) {
                     val data = pixmap.buffer
-                    val bytes = data.getBytes(0, (w * h * 4).coerceAtMost(data.size))
-                    System.arraycopy(bytes, 0, byteBuf, 0, bytes.size)
-
-                    skiaBgraToArgbPixels(byteBuf, pixels, w * h)
+                    val srcW = bitmap.width
+                    val srcH = bitmap.height
+                    val rowBytes = pixmap.rowBytes
+                    // A HiDPI display makes the layer's picture larger than the device's: it is averaged
+                    // down to the device's size rather than cut off at the first w * h pixels.
+                    val bytes = data.getBytes(0, (rowBytes * srcH).coerceAtMost(data.size))
+                    skiaFrameToArgbPixels(bytes, SkiaFrame(srcW, srcH, rowBytes), w, h, pixels)
 
                     // For key output: convert rendered fill to key signal.
                     // Content on black bg → white where content is, black where it isn't.
@@ -238,6 +248,68 @@ internal fun skiaBgraToArgbPixels(byteBuf: ByteArray, pixels: IntArray, pixelCou
         val r = byteBuf[off + 2].toInt() and 0xFF
         val a = byteBuf[off + 3].toInt() and 0xFF
         pixels[i] = (a shl ALPHA_SHIFT) or (r shl RED_SHIFT) or (g shl GREEN_SHIFT) or b
+    }
+}
+
+/** The size of a Skia screenshot and the bytes between the starts of two of its rows. */
+internal data class SkiaFrame(val width: Int, val height: Int, val rowBytes: Int)
+
+/**
+ * Converts a Skia BGRA_8888 screenshot into the [w] x [h] packed ARGB [pixels] the DeckLink bridge takes.
+ *
+ * A frame already of that size is converted pixel for pixel. A larger one, as a HiDPI display makes,
+ * is averaged down: each output pixel is the mean of the source pixels it covers, so the picture is
+ * framed as on screen and not cut off. A smaller one is stretched to fit by repeating its pixels.
+ *
+ * @param bytes the screenshot's pixel bytes, [SkiaFrame.rowBytes] per row
+ * @param frame the screenshot's size and row stride
+ */
+internal fun skiaFrameToArgbPixels(bytes: ByteArray, frame: SkiaFrame, w: Int, h: Int, pixels: IntArray) {
+    val srcW = frame.width
+    val srcH = frame.height
+    if (srcW <= 0 || srcH <= 0 || bytes.size < frame.rowBytes * (srcH - 1) + srcW * BYTES_PER_PIXEL) return
+    if (srcW == w && srcH == h && frame.rowBytes == w * BYTES_PER_PIXEL) {
+        skiaBgraToArgbPixels(bytes, pixels, w * h)
+        return
+    }
+    val averager = ArgbBoxAverager(bytes, frame.rowBytes / BYTES_PER_PIXEL)
+    val xStart = IntArray(w + 1) { (it.toLong() * srcW / w).toInt() }
+    for (y in 0 until h) {
+        val y0 = (y.toLong() * srcH / h).toInt()
+        val y1 = maxOf(y0 + 1, ((y + 1).toLong() * srcH / h).toInt())
+        for (x in 0 until w) {
+            pixels[y * w + x] = averager.average(xStart[x], maxOf(xStart[x] + 1, xStart[x + 1]), y0, y1)
+        }
+    }
+}
+
+/**
+ * Averages boxes of a BGRA screenshot. Four bytes b, g, r, a read as one little-endian int are already a
+ * packed ARGB value, so each pixel is one read.
+ *
+ * @param rowInts pixels from the start of one row to the start of the next
+ */
+private class ArgbBoxAverager(bytes: ByteArray, private val rowInts: Int) {
+    private val source = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).asIntBuffer()
+
+    /** The mean of the pixels in columns [x0, x1) and rows [y0, y1), as one packed ARGB int. */
+    fun average(x0: Int, x1: Int, y0: Int, y1: Int): Int {
+        var a = 0
+        var r = 0
+        var g = 0
+        var b = 0
+        for (sy in y0 until y1) {
+            val row = sy * rowInts
+            for (sx in x0 until x1) {
+                val p = source.get(row + sx)
+                a += p ushr ALPHA_SHIFT
+                r += (p shr RED_SHIFT) and CHANNEL_MASK
+                g += (p shr GREEN_SHIFT) and CHANNEL_MASK
+                b += p and CHANNEL_MASK
+            }
+        }
+        val n = (x1 - x0) * (y1 - y0)
+        return ((a / n) shl ALPHA_SHIFT) or ((r / n) shl RED_SHIFT) or ((g / n) shl GREEN_SHIFT) or (b / n)
     }
 }
 

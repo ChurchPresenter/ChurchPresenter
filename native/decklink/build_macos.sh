@@ -50,7 +50,8 @@ echo "Building libdecklink_jni.dylib..."
 echo "DeckLink SDK: $SDK_DIR"
 echo "JAVA_HOME: $JAVA_HOME"
 
-clang++ -std=c++17 -shared -o libdecklink_jni.dylib \
+# Universal binary: Apple Silicon and Intel Macs both load it.
+clang++ -std=c++17 -shared -arch arm64 -arch x86_64 -o libdecklink_jni.dylib \
     -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/darwin" \
     -I"$SDK_DIR" \
     -framework CoreFoundation \
@@ -62,13 +63,8 @@ if [ -f libdecklink_jni.dylib ]; then
     echo "=== BUILD SUCCESS ==="
     ls -la libdecklink_jni.dylib
 
-    # Detect architecture for resource folder
-    ARCH=$(uname -m)
-    if [ "$ARCH" = "arm64" ]; then
-        RES_DIR="macos-arm64"
-    else
-        RES_DIR="macos-x64"
-    fi
+    lipo -info libdecklink_jni.dylib
+    RES_DIR="macos-x64"  # folder name is historical; the dylib is universal
 
     # Copy to resource locations
     cp -v libdecklink_jni.dylib "$REPO_DIR/composeApp/src/jvmMain/resources/$RES_DIR/libdecklink_jni.dylib"
