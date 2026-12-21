@@ -27,7 +27,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.settings.utils.Constants
 import org.churchpresenter.sharedui.utils.Utils.parseHexColor
@@ -86,10 +85,7 @@ fun ColorPickerField(
         if (label.isNotEmpty()) {
             Text(
                 text = label.uppercase(),
-                fontSize = AppTheme.typography.overline.fontSize,
-                lineHeight = 11.sp,
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = 0.sp,
+                style = AppTheme.typography.overlineSemiBold,
                 color = AppTheme.colors.onSurface.copy(alpha = 0.5f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -128,7 +124,6 @@ fun ColorPickerField(
                 text = if (opacity == null) color else "#" + color.removePrefix("#").takeLast(HEX_RGB_DIGITS),
                 style = AppTheme.typography.caption.copy(
                     fontSize = AppTheme.typography.label.fontSize,
-                    lineHeight = 14.sp,
                     fontWeight = FontWeight.Medium,
                 ),
                 color = AppTheme.colors.onSurfaceVariant,
@@ -146,7 +141,6 @@ fun ColorPickerField(
                     text = "$opacity%",
                     style = AppTheme.typography.caption.copy(
                         fontSize = AppTheme.typography.caption.fontSize,
-                        lineHeight = 14.sp,
                     ),
                     color = AppTheme.colors.onSurfaceVariant.copy(alpha = OPACITY_TEXT_ALPHA),
                     maxLines = 1,

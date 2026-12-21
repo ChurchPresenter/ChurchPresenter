@@ -169,7 +169,7 @@ private fun UnexportedWarnings(state: AdminState) {
         Text(
             text = "⚠ Level ${templates.joinToString(", ")}: clues not yet entered",
             color = AppTheme.colors.tertiary,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
         )
     }
     if (unexported.isNotEmpty()) {
@@ -177,7 +177,7 @@ private fun UnexportedWarnings(state: AdminState) {
         Text(
             text = "⚠ Level ${unexported.joinToString(", ")} not exported",
             color = AppTheme.colors.error,
-            style = AppTheme.typography.captionStrong,
+            style = AppTheme.typography.captionSemiBold,
         )
     }
 }

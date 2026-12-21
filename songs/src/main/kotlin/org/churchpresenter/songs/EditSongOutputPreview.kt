@@ -21,9 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.core.models.songs.LyricSection
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.presenter.LocalTransparentBlanking
@@ -168,9 +166,7 @@ internal fun EditSongOutputPane(state: EditSongState, appSettings: AppSettings, 
 private fun PreviewCaption(kind: String, profileName: String) {
     Text(
         text = listOf(kind.uppercase(), profileName).filter { it.isNotBlank() }.joinToString(" · "),
-        fontSize = AppTheme.typography.micro.fontSize,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 1.0.sp,
+        style = AppTheme.typography.microBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
 }

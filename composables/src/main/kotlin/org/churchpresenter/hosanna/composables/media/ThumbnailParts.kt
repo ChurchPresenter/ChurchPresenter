@@ -139,7 +139,7 @@ private fun BoxScope.Missing(look: ThumbnailLook, labels: ThumbnailLabels, onLoc
             if (look.hover && onLocate != null) {
                 StandardButton(labels.file.locate, onLocate, hierarchy = ButtonHierarchy.Tertiary)
             } else {
-                BasicText(labels.file.missing, style = AppTheme.typography.captionStrong.copy(color = ink))
+                BasicText(labels.file.missing, style = AppTheme.typography.captionSemiBold.copy(color = ink))
             }
         }
     }
@@ -205,7 +205,7 @@ private fun Badge(text: String, background: Color, ink: Color, modifier: Modifie
             .padding(horizontal = ThumbnailDefaults.BadgePadding),
         contentAlignment = Alignment.Center,
     ) {
-        BasicText(text, style = AppTheme.typography.captionStrong.tabular().copy(color = ink))
+        BasicText(text, style = AppTheme.typography.captionSemiBold.tabular().copy(color = ink))
     }
 }
 
@@ -265,7 +265,7 @@ internal fun ThumbnailCaption(
     modifier: Modifier,
 ) {
     var cut by remember { mutableStateOf(false) }
-    val style = AppTheme.typography.captionStrong
+    val style = AppTheme.typography.captionSemiBold
     Column(modifier) {
         Tooltip(caption, enabled = cut) {
             BasicText(

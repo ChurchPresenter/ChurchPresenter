@@ -28,7 +28,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.rowClick
 import org.churchpresenter.hosanna.composables.text.Text
@@ -89,9 +88,7 @@ internal fun FontGroupHeader(header: FontRow.Header) {
         Text(
             text = groupLabel(header.kind).uppercase(),
             fontSize = AppTheme.typography.micro.fontSize,
-            lineHeight = 10.sp,
             fontWeight = FontWeight.ExtraBold,
-            letterSpacing = 1.sp,
             color = groupColor(header.kind),
         )
         Spacer(Modifier.width(6.dp))
@@ -105,7 +102,6 @@ internal fun FontGroupHeader(header: FontRow.Header) {
         Text(
             text = header.count.toString(),
             fontSize = AppTheme.typography.micro.fontSize,
-            lineHeight = 10.sp,
             color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
         )
     }
@@ -168,7 +164,6 @@ internal fun FontFamilyRow(
         Text(
             text = categoryLabel(face.category),
             fontSize = AppTheme.typography.micro.fontSize,
-            lineHeight = 10.sp,
             color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
             maxLines = 1,
             // Wide enough for the translated terms: "Bezszeryfowa", "Моноширинный", "Schreefloos"
@@ -217,16 +212,13 @@ internal fun FontPreviewPane(face: FontFace, measured: Boolean, lines: List<Stri
             Text(
                 text = stringResource(Res.string.preview).uppercase(),
                 fontSize = AppTheme.typography.micro.fontSize,
-                lineHeight = 10.sp,
                 fontWeight = FontWeight.ExtraBold,
-                letterSpacing = 1.sp,
                 color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
             )
             Spacer(Modifier.width(6.dp))
             Text(
                 text = face.name,
                 fontSize = AppTheme.typography.overline.fontSize,
-                lineHeight = 11.sp,
                 fontFamily = family,
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
@@ -249,7 +241,6 @@ internal fun FontPreviewPane(face: FontFace, measured: Boolean, lines: List<Stri
                 Text(
                     text = line,
                     fontSize = AppTheme.typography.title.fontSize,
-                    lineHeight = 19.sp,
                     fontFamily = if (drawable || !measured) family else null,
                     color = AppTheme.colors.shine.let {
                         if (drawable || !measured) it else it.copy(alpha = 0.45f)
@@ -290,7 +281,6 @@ private fun FontScriptWarning(name: String, script: PreviewScript) {
                 PreviewScript.HEBREW -> stringResource(Res.string.font_warning_no_hebrew, name)
             },
             fontSize = AppTheme.typography.overline.fontSize,
-            lineHeight = 15.sp,
             color = semantic.onWarningContainer,
         )
     }
@@ -309,7 +299,6 @@ internal fun FontPickerFooter(note: String) {
         Text(
             text = note,
             fontSize = AppTheme.typography.micro.fontSize,
-            lineHeight = 11.sp,
             color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -319,7 +308,6 @@ internal fun FontPickerFooter(note: String) {
         Text(
             text = stringResource(Res.string.font_picker_keys),
             fontSize = AppTheme.typography.micro.fontSize,
-            lineHeight = 11.sp,
             color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.55f),
             maxLines = 1,
         )

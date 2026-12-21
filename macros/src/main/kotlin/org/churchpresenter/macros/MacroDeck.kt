@@ -21,7 +21,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.schedule.ScheduleItem
@@ -129,8 +128,7 @@ fun MacroStrip(state: MacroDeckState, actions: MacroDeckActions, modifier: Modif
                 SmallKey(onClick = actions.onStop, height = 28.dp, fill = elevationPalette().danger) {
                     Text(
                         stringResource(Res.string.macros_deck_stop),
-                        fontSize = AppTheme.typography.captionSmall.fontSize,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppTheme.typography.captionSmallSemiBold,
                     )
                 }
             }
@@ -182,8 +180,7 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
         ) {
             Text(
                 stringResource(Res.string.macros_deck_ask, asking.name),
-                fontSize = AppTheme.typography.caption.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.widthIn(max = STATUS_MAX_WIDTH),
@@ -191,8 +188,7 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
             SmallKey(onClick = actions.onConfirm, height = 28.dp, fill = elevationPalette().accent) {
                 Text(
                     stringResource(Res.string.macros_run),
-                    fontSize = AppTheme.typography.captionSmall.fontSize,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.captionSmallBold,
                 )
             }
             SmallKey(onClick = actions.onCancelAsk, height = 28.dp) {
@@ -206,8 +202,7 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 waiting.ifBlank { stringResource(Res.string.macros_deck_waiting) },
-                fontSize = AppTheme.typography.caption.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.widthIn(max = STATUS_MAX_WIDTH),
@@ -215,8 +210,7 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
             SmallKey(onClick = actions.onContinue, height = 28.dp, fill = elevationPalette().accent) {
                 Text(
                     stringResource(Res.string.macros_deck_continue),
-                    fontSize = AppTheme.typography.captionSmall.fontSize,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.captionSmallBold,
                 )
             }
         }
@@ -236,8 +230,7 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
                 } else {
                     stringResource(Res.string.macros_deck_idle)
                 },
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmallBold,
                 color = if (running != null) AppTheme.colors.success else LocalContentColor.current,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

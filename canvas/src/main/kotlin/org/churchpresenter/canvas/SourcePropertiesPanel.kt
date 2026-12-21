@@ -167,7 +167,7 @@ private fun TransformSection(
 ) {
     Text(
         stringResource(Res.string.canvas_transform),
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
     // The second layout, when that is the one being edited.

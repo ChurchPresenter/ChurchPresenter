@@ -14,7 +14,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindow
@@ -82,8 +81,7 @@ internal fun AlreadyRunningContent(onDismiss: () -> Unit) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
                         text = stringResource(Res.string.already_running_title),
-                        style = AppTheme.typography.title,
-                        fontWeight = FontWeight.SemiBold,
+                        style = AppTheme.typography.titleSemiBold,
                         color = AppTheme.colors.onBackground,
                     )
                     Text(

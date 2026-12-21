@@ -30,7 +30,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -250,8 +249,7 @@ private fun MessagePreview(text: String, fullScreen: Boolean) {
                     Text(
                         text,
                         color = AppTheme.colors.shine,
-                        fontSize = AppTheme.typography.label.fontSize,
-                        fontWeight = FontWeight.Bold,
+                        style = AppTheme.typography.labelBold,
                         textAlign = TextAlign.Center,
                         maxLines = 4,
                         overflow = TextOverflow.Ellipsis,
@@ -262,8 +260,7 @@ private fun MessagePreview(text: String, fullScreen: Boolean) {
                 Text(
                     text,
                     color = AppTheme.colors.shine,
-                    fontSize = AppTheme.typography.micro.fontSize,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.microBold,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -305,8 +302,7 @@ internal fun ActiveMessageCard(
         title = {
             Text(
                 message.text,
-                style = AppTheme.typography.body,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.bodyBold,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )

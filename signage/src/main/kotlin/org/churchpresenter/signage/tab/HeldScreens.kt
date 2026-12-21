@@ -11,7 +11,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow
@@ -63,8 +62,7 @@ internal fun HeldScreenCard(held: HeldScreen, onPairHere: () -> Unit) {
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(
                 stringResource(Res.string.signage_held_screen, held.name.ifBlank { held.playerId }),
-                style = AppTheme.typography.subtitle,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.subtitleBold,
             )
             Text(
                 stringResource(Res.string.signage_held_screen_hint),

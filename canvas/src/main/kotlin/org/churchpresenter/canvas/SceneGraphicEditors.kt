@@ -107,7 +107,7 @@ private const val SECONDS_PER_HOUR = 3600
 internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSource) -> Unit) {
     Text(
         stringResource(Res.string.canvas_source_shape),
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
     val isStrokeOnly = source.shapeType in listOf("line", "arrow", "freehand")
@@ -196,7 +196,7 @@ internal fun ShapeProperties(source: SceneSource.ShapeSource, onUpdate: (SceneSo
 internal fun ClockProperties(source: SceneSource.ClockSource, onUpdate: (SceneSource) -> Unit) {
     Text(
         stringResource(Res.string.canvas_source_timer),
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
     val format24hLabel = stringResource(Res.string.canvas_clock_format_24h)
@@ -372,7 +372,7 @@ private fun ClockTargetTimeFields(source: SceneSource.ClockSource, onUpdate: (Sc
             source.targetTimeMinute,
             source.targetTimeSecond,
         ),
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.primary,
         modifier = Modifier.fillMaxWidth(),
         textAlign = TextAlign.Center,
@@ -462,7 +462,7 @@ private fun SceneSource.ClockSource.durationSeconds(): Int =
 internal fun QRCodeProperties(source: SceneSource.QRCodeSource, onUpdate: (SceneSource) -> Unit) {
     Text(
         stringResource(Res.string.canvas_source_qrcode),
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
     val urlLabel = stringResource(Res.string.canvas_qr_type_url)

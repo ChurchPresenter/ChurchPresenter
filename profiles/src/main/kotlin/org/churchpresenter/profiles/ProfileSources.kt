@@ -9,7 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.field.DropdownTrigger
@@ -119,14 +118,13 @@ internal fun SourceField(
         ) {
             Text(
                 text = label,
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurfaceVariant,
             )
             Column(modifier = Modifier.weight(1f).alpha(if (dimmed) OFF_ALPHA else 1f)) {
                 Text(
                     text = value,
-                    style = AppTheme.typography.body,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.bodySemiBold,
                     color = AppTheme.colors.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

@@ -278,8 +278,7 @@ internal fun Teaser(text: HelperText, caption: String, onOpen: () -> Unit, onDis
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     stringResource(Res.string.helper_name),
-                    style = AppTheme.typography.captionStrong,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.captionBold,
                 )
                 NoticeCaption(caption, Modifier.padding(start = 8.dp).weight(1f))
                 IconButton(
@@ -322,8 +321,7 @@ internal fun IntroPointer(onOpen: () -> Unit, onReplay: () -> Unit) {
             Text(stringResource(Res.string.helper_intro_pointer), style = AppTheme.typography.caption)
             Text(
                 stringResource(Res.string.helper_intro_replay),
-                style = AppTheme.typography.captionStrong,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.primary,
                 modifier = Modifier.padding(top = 5.dp).clickable(onClick = onReplay),
             )

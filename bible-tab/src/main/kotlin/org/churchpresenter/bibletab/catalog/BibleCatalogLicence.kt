@@ -151,8 +151,7 @@ private fun LicenceModuleCard(module: BibleModule) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = module.displayName,
-                style = AppTheme.typography.body,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.bodySemiBold,
                 modifier = Modifier.weight(1f, fill = false),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -165,10 +164,7 @@ private fun LicenceModuleCard(module: BibleModule) {
             ) {
                 Text(
                     text = badgeLabel.uppercase(),
-                    style = AppTheme.typography.captionSmall.copy(
-                        fontSize = AppTheme.typography.micro.fontSize,
-                        fontWeight = FontWeight.Bold,
-                    ),
+                    style = AppTheme.typography.microBold,
                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                 )
             }

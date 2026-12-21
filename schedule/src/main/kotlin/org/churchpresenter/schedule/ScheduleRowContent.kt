@@ -68,8 +68,7 @@ internal fun ScheduleRowTitleLine(
         if (item is ScheduleItem.SongItem && item.songNumber > 0) {
             Text(
                 text = item.songNumber.toString(),
-                style = AppTheme.typography.captionStrong,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionBold,
                 color = AppTheme.colors.primary,
             )
         }
@@ -146,8 +145,7 @@ private fun PlanDriftBadge(drift: PlanDrift) {
     }
     Text(
         text = text,
-        style = AppTheme.typography.captionSmall,
-        fontWeight = FontWeight.Bold,
+        style = AppTheme.typography.captionSmallBold,
         color = tone.copy(alpha = if (drift.exact) 1f else ESTIMATE_ALPHA),
         maxLines = 1,
         softWrap = false,
@@ -335,8 +333,7 @@ internal fun ScheduleRowKindChips(item: ScheduleItem, density: ScheduleDensity) 
             ) {
                 Text(
                     text = stringResource(scheduleItemKindLabel(item)).uppercase(),
-                    style = AppTheme.typography.micro,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.microBold,
                     color = chipFg,
                 )
             }

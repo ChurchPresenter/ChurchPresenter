@@ -165,7 +165,7 @@ fun ValueDialog(
                 Text(
                     stringResource(Res.string.value_dialog_out_of_range, spec.min, spec.max, spec.unit),
                     modifier = Modifier.padding(top = 9.dp),
-                    style = AppTheme.typography.captionStrong,
+                    style = AppTheme.typography.captionSemiBold,
                     color = AppTheme.colors.error,
                 )
             }
@@ -206,8 +206,7 @@ private fun ValueDialogHeader(title: String, hint: String, icon: Painter, accent
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 title,
-                style = AppTheme.typography.title,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.titleBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(hint, style = AppTheme.typography.caption, color = AppTheme.colors.onSurfaceVariant)
@@ -273,7 +272,7 @@ private fun ValuePresetChip(label: String, selected: Boolean, onClick: () -> Uni
     ) {
         Text(
             label,
-            style = AppTheme.typography.captionStrong.copy(fontFeatureSettings = "tnum"),
+            style = AppTheme.typography.captionSemiBold.copy(fontFeatureSettings = "tnum"),
             fontWeight = FontWeight.SemiBold,
             color = if (selected) scheme.primary else scheme.onSurfaceVariant,
             maxLines = 1,

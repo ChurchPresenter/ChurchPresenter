@@ -33,7 +33,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
@@ -293,8 +292,7 @@ private fun MountTile(
         }
         Text(
             label,
-            style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSemiBold,
             color = ink,
             textAlign = TextAlign.Center,
         )
@@ -367,8 +365,7 @@ private fun DeviceSection(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 stringResource(Res.string.signage_power_title),
-                style = AppTheme.typography.body,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.bodySemiBold,
             )
             Spacer(Modifier.width(6.dp))
             InfoHint(stringResource(Res.string.signage_power_hint))
@@ -402,7 +399,7 @@ private fun DeviceSection(
 
 @Composable
 private fun SectionTitle(text: String, modifier: Modifier = Modifier) {
-    Text(text, style = AppTheme.typography.reading, fontWeight = FontWeight.SemiBold, modifier = modifier)
+    Text(text, style = AppTheme.typography.readingSemiBold, modifier = modifier)
 }
 
 @Composable

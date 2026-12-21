@@ -70,7 +70,7 @@ internal fun OmtProperties(
 ) {
     Text(
         stringResource(Res.string.canvas_source_omt),
-        style = AppTheme.typography.captionStrong,
+        style = AppTheme.typography.captionSemiBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
 

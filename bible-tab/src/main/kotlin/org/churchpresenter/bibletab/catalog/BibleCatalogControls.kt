@@ -23,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -77,8 +76,7 @@ internal fun Header(installedCount: Int) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(Res.string.bible_catalog_title),
-                style = AppTheme.typography.headline,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.headlineBold,
                 color = AppTheme.colors.onSurface,
             )
             Text(
@@ -105,8 +103,7 @@ internal fun Header(installedCount: Int) {
                 Spacer(Modifier.width(6.dp))
                 Text(
                     text = stringResource(Res.string.bible_catalog_installed_count, installedCount),
-                    style = AppTheme.typography.captionStrong,
-                    fontWeight = FontWeight.Bold,
+                    style = AppTheme.typography.captionBold,
                 )
             }
         }

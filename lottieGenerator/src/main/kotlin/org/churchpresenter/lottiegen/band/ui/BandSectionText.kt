@@ -11,7 +11,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.button.SegmentedButton
 import org.churchpresenter.hosanna.composables.button.TextStyleToggles
 import org.churchpresenter.hosanna.composables.field.Dropdown
@@ -125,7 +124,6 @@ internal fun TextSection(viewModel: BibleLottieGenViewModel, fontPicker: BandFon
     Text(
         Strings.textShapingHint,
         fontSize = AppTheme.typography.overline.fontSize,
-        lineHeight = 14.sp,
         color = Tokens.HintText,
     )
     Hairline()

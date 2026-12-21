@@ -24,7 +24,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.interaction.linkClick
 import org.churchpresenter.hosanna.composables.model.SwitchLayout
@@ -83,8 +82,7 @@ internal fun UpdateHero(info: UpdateInfo) {
     HeroRow(icon = Icons.Default.Download, accent = AppTheme.colors.primary) {
         Text(
             stringResource(Res.string.update_dialog_ready_title),
-            style = AppTheme.typography.headline,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.headlineBold,
             color = AppTheme.colors.onSurface,
         )
         Row(
@@ -107,8 +105,7 @@ internal fun UpdateHero(info: UpdateInfo) {
             }
             Text(
                 info.latestVersion,
-                style = AppTheme.typography.body,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.bodyBold,
                 color = AppTheme.colors.onSurface,
             )
             ChannelBadge(info.isPrerelease)
@@ -130,8 +127,7 @@ internal fun UpToDateHero() {
     HeroRow(icon = Icons.Default.Check, accent = AppTheme.colors.success) {
         Text(
             stringResource(Res.string.update_dialog_up_to_date_title),
-            style = AppTheme.typography.headline,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.headlineBold,
             color = AppTheme.colors.onSurface,
         )
         Text(
@@ -210,7 +206,6 @@ internal fun ColumnScope.WhatsNew(info: UpdateInfo, onOpenUrl: (String) -> Unit)
                 modifier = Modifier.weight(1f),
                 style = AppTheme.typography.captionSmall,
                 fontWeight = FontWeight.ExtraBold,
-                letterSpacing = 0.11.em,
                 color = AppTheme.colors.outline,
             )
             Row(
@@ -221,8 +216,7 @@ internal fun ColumnScope.WhatsNew(info: UpdateInfo, onOpenUrl: (String) -> Unit)
             ) {
                 Text(
                     stringResource(Res.string.update_dialog_full_notes),
-                    style = AppTheme.typography.captionStrong,
-                    fontWeight = FontWeight.SemiBold,
+                    style = AppTheme.typography.captionSemiBold,
                     color = AppTheme.colors.primary,
                 )
                 Icon(

@@ -33,7 +33,6 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -90,8 +89,7 @@ internal fun RemoteClientsCard(companionServer: CompanionServer, remoteClientMan
         if (followers.isNotEmpty()) {
             Text(
                 text = stringResource(Res.string.instance_link_followers_connected_count, followers.size),
-                style = AppTheme.typography.caption,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.primary,
                 modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 10.dp),
             )
@@ -379,8 +377,7 @@ private fun ClientIdentity(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 text = label.ifBlank { stringResource(Res.string.remote_clients_unnamed) },
-                style = AppTheme.typography.body,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.bodySemiBold,
                 color = if (label.isBlank()) {
                     AppTheme.colors.onSurfaceVariant
                 } else {

@@ -23,7 +23,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -97,8 +96,7 @@ internal fun LookPopover(
         ) {
             Text(
                 roleLabel(role),
-                fontSize = AppTheme.typography.subtitle.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.subtitleBold,
                 color = Tokens.TitleText,
             )
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {

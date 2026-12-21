@@ -35,7 +35,6 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
@@ -238,8 +237,7 @@ private fun OrderChip(key: String, section: WrittenSection?, onRemove: () -> Uni
         Text(
             text = section?.abbreviation.orEmpty().ifEmpty { "·" },
             fontFamily = AppTheme.typography.code.fontFamily,
-            fontSize = AppTheme.typography.caption.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionBold,
             color = ink,
             modifier = Modifier.width(24.dp),
         )
@@ -336,8 +334,7 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
                         Text(
                             text = section.abbreviation.ifEmpty { "·" },
                             fontFamily = AppTheme.typography.code.fontFamily,
-                            fontSize = AppTheme.typography.captionSmall.fontSize,
-                            fontWeight = FontWeight.Bold,
+                            style = AppTheme.typography.captionSmallBold,
                             color = ink,
                             modifier = Modifier.background(ink.copy(alpha = 0.16f), AppTheme.shapes.tag)
                                 .padding(horizontal = 5.dp, vertical = 3.dp),
@@ -346,8 +343,7 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
                     trailing = {
                         Text(
                             text = if (count > 0) "×$count" else stringResource(Res.string.song_order_unused),
-                            fontSize = AppTheme.typography.overline.fontSize,
-                            fontWeight = FontWeight.SemiBold,
+                            style = AppTheme.typography.overlineSemiBold,
                             color = if (count > 0) {
                                 AppTheme.colors.onSurfaceVariant
                             } else {

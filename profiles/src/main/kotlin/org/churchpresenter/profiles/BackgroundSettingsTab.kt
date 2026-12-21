@@ -301,8 +301,7 @@ private fun BackgroundEditorHeader(
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(
                 text = backgroundScopeTitle(scope),
-                style = AppTheme.typography.subtitle,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.subtitleBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = AppTheme.colors.onSurface,
@@ -369,8 +368,7 @@ private fun InheritToggleButton(inheriting: Boolean, onClick: () -> Unit) {
             } else {
                 stringResource(Res.string.background_use_default)
             },
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionSmallBold,
             maxLines = 1,
             color = if (inheriting) {
                 AppTheme.colors.primary
@@ -467,9 +465,7 @@ private fun BackgroundStagePreview(
                         Res.string.display_lower_third
                     },
                 ).uppercase(),
-                fontSize = AppTheme.typography.micro.fontSize,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 0.7.sp,
+                style = AppTheme.typography.microBold,
                 color = AppTheme.colors.shine.copy(alpha = STAGE_BADGE_ALPHA),
                 modifier = Modifier
                     .align(Alignment.TopStart)

@@ -147,7 +147,7 @@ private fun TooltipPopup(text: String, shortcut: String?, shown: MutableTransiti
 @Composable
 internal fun TooltipLabel(text: String, shortcut: String?) {
     val colors = AppTheme.colors
-    val style = AppTheme.typography.captionStrong
+    val style = AppTheme.typography.captionSemiBold
     Row(
         modifier = Modifier
             .widthIn(max = TooltipDefaults.MaxWidth)

@@ -68,7 +68,7 @@ internal fun SliderBubble(x: Dp, above: Dp, text: String, colors: SliderColors) 
             modifier = Modifier
                 .background(colors.bubble, RoundedCornerShape(SliderDefaults.BubbleRadius))
                 .padding(horizontal = SliderDefaults.BubblePaddingX, vertical = SliderDefaults.BubblePaddingY),
-            style = AppTheme.typography.captionStrong.tabular().copy(color = colors.bubbleInk),
+            style = AppTheme.typography.captionSemiBold.tabular().copy(color = colors.bubbleInk),
         )
     }
 }

@@ -23,7 +23,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -137,8 +136,7 @@ internal fun VlcStep(
         WizardCard {
             Text(
                 text = stringResource(fixLabel(state, isMac)),
-                style = AppTheme.typography.caption,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurfaceVariant,
             )
             DownloadButtons(
@@ -266,8 +264,7 @@ private fun VlcStatusCard(state: VlcState) {
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 text = stringResource(title),
-                style = AppTheme.typography.reading,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.readingBold,
                 color = look.accent,
             )
             Text(

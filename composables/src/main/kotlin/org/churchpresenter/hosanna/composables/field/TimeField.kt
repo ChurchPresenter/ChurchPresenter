@@ -223,7 +223,7 @@ fun TimeField(
 
 @Composable
 private fun TimeText(text: String, ink: Color) {
-    BasicText(text, style = AppTheme.typography.bodyStrong.tabular().copy(color = ink))
+    BasicText(text, style = AppTheme.typography.bodySemiBold.tabular().copy(color = ink))
 }
 
 @Composable
@@ -251,7 +251,7 @@ private fun NextDayTag(text: String) {
     ) {
         BasicText(
             text,
-            style = AppTheme.typography.captionStrong.copy(color = colors.onTertiaryContainer),
+            style = AppTheme.typography.captionSemiBold.copy(color = colors.onTertiaryContainer),
             maxLines = 1,
         )
     }

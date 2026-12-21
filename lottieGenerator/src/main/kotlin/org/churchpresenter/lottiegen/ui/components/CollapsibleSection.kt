@@ -34,7 +34,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.hosanna.composables.icon.Icon
 import org.churchpresenter.hosanna.composables.text.Text
@@ -58,8 +57,7 @@ private fun SectionTitle(title: String, modifier: Modifier = Modifier) {
     Text(
         text = title,
         modifier = modifier,
-        fontSize = AppTheme.typography.caption.fontSize,
-        fontWeight = FontWeight.Bold,
+        style = AppTheme.typography.captionBold,
         letterSpacing = Tokens.SectionTitleTracking,
         color = Tokens.TitleText,
         maxLines = 1,

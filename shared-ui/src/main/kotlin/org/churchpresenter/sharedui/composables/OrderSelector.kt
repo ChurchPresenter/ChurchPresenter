@@ -36,7 +36,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import kotlinx.coroutines.flow.first
 import org.churchpresenter.hosanna.composables.button.StandardButton
@@ -140,11 +139,7 @@ fun OrderSelector(
             ) {
                 Text(
                     text = primaryName,
-                    style = AppTheme.typography.caption.copy(
-                        fontSize = AppTheme.typography.caption.fontSize,
-                        lineHeight = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    ),
+                    style = AppTheme.typography.captionSemiBold,
                     color = AppTheme.colors.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -414,8 +409,7 @@ private fun OrderIndexBadge(index: Int, isPrimary: Boolean) {
     ) {
         Text(
             text = "${index + 1}",
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionSmallBold,
             color = if (isPrimary) {
                 AppTheme.colors.onPrimary
             } else {

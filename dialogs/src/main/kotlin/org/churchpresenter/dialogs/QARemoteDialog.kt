@@ -30,7 +30,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -236,8 +235,7 @@ internal fun QARemoteContent(
                     Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
                             stringResource(Res.string.qa_public_access),
-                            style = AppTheme.typography.subtitle,
-                            fontWeight = FontWeight.Bold,
+                            style = AppTheme.typography.subtitleBold,
                             color = AppTheme.colors.onSurface,
                         )
                         Spacer(Modifier.height(4.dp))
@@ -379,8 +377,7 @@ private fun QaQrColumn(
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             title,
-            style = AppTheme.typography.subtitle,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.subtitleBold,
             color = AppTheme.colors.onSurface,
         )
         if (description != null) {

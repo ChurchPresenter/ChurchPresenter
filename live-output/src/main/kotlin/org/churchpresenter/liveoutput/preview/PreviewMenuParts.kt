@@ -28,7 +28,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import org.churchpresenter.hosanna.composables.interaction.menuItemClick
 import org.churchpresenter.hosanna.composables.selection.SwitchControl
 import org.churchpresenter.hosanna.composables.text.Text
@@ -57,7 +56,6 @@ internal fun SectionLabel(text: String, modifier: Modifier = Modifier) {
         text.uppercase(),
         fontSize = AppTheme.typography.overline.fontSize,
         fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 0.11.em,
         color = AppTheme.colors.onSurfaceVariant,
         maxLines = 1,
         modifier = modifier.padding(start = 8.dp, end = 8.dp, top = 6.dp, bottom = 4.dp),

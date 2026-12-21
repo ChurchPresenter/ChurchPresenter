@@ -22,7 +22,7 @@ internal fun rememberMenuWidth(entries: List<MenuEntry>, fieldWidth: Dp): Dp {
     val density = LocalDensity.current
     return remember(entries, fieldWidth, typography, density) {
         val widest = entries.filterIsInstance<MenuEntry.Item>().maxOfOrNull { item ->
-            val label = measurer.measure(item.label, typography.bodyStrong, maxLines = 1).size.width
+            val label = measurer.measure(item.label, typography.bodySemiBold, maxLines = 1).size.width
             val count = item.count?.let { measurer.measure(it, typography.caption, maxLines = 1).size.width }
             with(density) { menuRowWidth(label.toDp(), count?.toDp()) }
         }

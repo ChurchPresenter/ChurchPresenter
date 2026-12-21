@@ -19,7 +19,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.hosanna.composables.button.IconButton
@@ -207,8 +206,7 @@ private fun RowActionCard(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 "${index + 1}.  " + stringResource(action.kind?.label ?: Res.string.action_unknown),
-                style = AppTheme.typography.subtitle,
-                fontWeight = FontWeight.SemiBold,
+                style = AppTheme.typography.subtitleSemiBold,
                 modifier = Modifier.weight(1f),
             )
             CardButton(IconRes.drawable.ic_arrow_up, Res.string.tooltip_move_up, enabled = index > 0) { onMove(-1) }

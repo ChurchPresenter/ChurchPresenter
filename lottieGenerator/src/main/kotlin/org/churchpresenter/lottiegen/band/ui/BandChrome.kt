@@ -89,8 +89,7 @@ internal fun ThinSlider(
             )
             Text(
                 format(value),
-                fontSize = AppTheme.typography.captionSmall.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.captionSmallBold,
                 color = Tokens.PrimaryText,
                 maxLines = 1,
             )
@@ -148,8 +147,7 @@ internal fun InlineSlider(
         )
         Text(
             format(value),
-            fontSize = AppTheme.typography.captionSmall.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.captionSmallBold,
             color = Tokens.PrimaryText,
             textAlign = TextAlign.End,
             maxLines = 1,

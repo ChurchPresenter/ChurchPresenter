@@ -137,14 +137,12 @@ private fun ChapterButton(state: BibleEditorState, open: Boolean, onClick: () ->
     ) {
         Text(
             stringResource(Res.string.bible_editor_chapter),
-            fontSize = AppTheme.typography.label.fontSize,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.labelSemiBold,
             color = colors.dim,
         )
         Text(
             state.chapter.toString(),
-            fontSize = AppTheme.typography.label.fontSize,
-            fontWeight = FontWeight.Bold,
+            style = AppTheme.typography.labelBold,
             color = colors.ink,
         )
         Text(
@@ -169,8 +167,7 @@ private fun ChapterPicker(state: BibleEditorState, onDone: () -> Unit) {
         ) {
             Text(
                 state.bookName,
-                fontSize = AppTheme.typography.label.fontSize,
-                fontWeight = FontWeight.Bold,
+                style = AppTheme.typography.labelBold,
                 color = colors.ink,
                 maxLines = 1,
             )

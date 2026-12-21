@@ -10,7 +10,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.churchpresenter.hosanna.composables.text.Text
@@ -90,9 +89,7 @@ internal fun StripRow(label: String, content: @Composable () -> Unit) {
     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(
             text = label.uppercase(),
-            style = AppTheme.typography.captionSmall,
-            fontWeight = FontWeight.Bold,
-            fontSize = AppTheme.typography.overline.fontSize,
+            style = AppTheme.typography.overlineBold,
             letterSpacing = STRIP_CAPTION_TRACKING,
             color = AppTheme.colors.tertiary,
             modifier = Modifier.width(STRIP_CAPTION_WIDTH),

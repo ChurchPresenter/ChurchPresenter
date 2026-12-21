@@ -110,7 +110,7 @@ private fun GeneralSection(element: ElementSpec, update: ((ElementSpec) -> Eleme
             )
             Text(
                 Strings.editorVisibleWhen,
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurfaceVariant,
             )
             for (rule in VisibilityRule.entries.filter { it != VisibilityRule.ALWAYS }) {
@@ -335,7 +335,7 @@ private fun AlignOverrides(placement: Placement, onChange: (Placement) -> Unit) 
                 ) {
                     Text(
                         EditorLabels.align(align),
-                        style = AppTheme.typography.captionStrong,
+                        style = AppTheme.typography.captionSemiBold,
                         color = AppTheme.colors.primary,
                     )
                     StandardButton(

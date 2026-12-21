@@ -9,7 +9,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.sp
 import org.churchpresenter.bibleeditor.DiffKind
 import org.churchpresenter.bibleeditor.DiffSpan
 import org.churchpresenter.bibleedits.EditKind
@@ -126,6 +125,5 @@ internal fun DiffText(spans: List<DiffSpan>, modifier: Modifier = Modifier) {
         color = colors.dim,
         fontFamily = ScriptureFamily,
         fontSize = AppTheme.typography.body.fontSize,
-        lineHeight = 21.sp,
     )
 }

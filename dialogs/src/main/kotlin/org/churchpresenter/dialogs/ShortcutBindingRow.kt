@@ -34,7 +34,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.churchpresenter.core.models.shortcuts.KeyChord
@@ -224,7 +223,7 @@ internal fun ShortcutGestureRow(
             ) {
                 Text(
                     text = gesture,
-                    style = AppTheme.typography.captionStrong,
+                    style = AppTheme.typography.captionSemiBold,
                     color = colors.onSurfaceVariant,
                     maxLines = 1,
                 )
@@ -360,7 +359,7 @@ private fun KeycapBinding(
             if (chords.isEmpty()) {
                 Text(
                     text = stringResource(Res.string.shortcut_unbound),
-                    style = AppTheme.typography.captionStrong,
+                    style = AppTheme.typography.captionSemiBold,
                     color = colors.onSurfaceVariant,
                     maxLines = 1,
                 )
@@ -406,8 +405,7 @@ private fun Keycap(text: String, background: Color, outline: Color, content: Col
     ) {
         Text(
             text = text,
-            style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSemiBold,
             color = content,
             maxLines = 1,
         )
@@ -441,8 +439,7 @@ private fun RecordingChip(onCaptured: (KeyChord) -> Unit, modifier: Modifier = M
     ) {
         Text(
             text = stringResource(Res.string.shortcut_capture_title),
-            style = AppTheme.typography.captionStrong,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSemiBold,
             color = colors.onPrimaryContainer,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

@@ -27,7 +27,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
@@ -343,8 +342,7 @@ private fun LookupLine(lookup: Lookup, unlisted: Boolean, excluded: Set<String>)
         }
         Text(
             text,
-            style = AppTheme.typography.caption,
-            fontWeight = FontWeight.SemiBold,
+            style = AppTheme.typography.captionSemiBold,
             color = colour,
             modifier = Modifier.testTag(SMUGMUG_LOOKUP_TAG),
         )

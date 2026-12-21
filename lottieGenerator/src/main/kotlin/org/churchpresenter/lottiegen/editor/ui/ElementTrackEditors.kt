@@ -174,7 +174,7 @@ internal fun TrackEditor(track: AnimTrack, onChange: (AnimTrack) -> Unit, onRemo
                 ) {
                     Text(
                         EditorLabels.align(align),
-                        style = AppTheme.typography.captionStrong,
+                        style = AppTheme.typography.captionSemiBold,
                         color = AppTheme.colors.primary,
                     )
                     StandardButton(
@@ -210,7 +210,7 @@ internal fun KeyframeTable(
         if (label != null) {
             Text(
                 label,
-                style = AppTheme.typography.captionStrong,
+                style = AppTheme.typography.captionSemiBold,
                 color = AppTheme.colors.onSurfaceVariant,
             )
         }
