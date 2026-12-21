@@ -42,6 +42,7 @@ internal fun BibleTranslationSettings.referenceSlotStyle(isKey: Boolean) = BandS
  * The Bible band: as many verses of the stack as the template has slots for, and their
  * references, in their translations' faces. A template with one text slot shows every verse
  * stacked in it, the way the classic band stacks them, with every reference on one shared line.
+ * A slot with no verse is filled blank, so the template's own sample text never reaches an output.
  */
 @Composable
 internal fun BoxScope.BibleLottieBand(
@@ -84,7 +85,7 @@ internal fun bibleBandSlots(
     val t0 = translations.getOrElse(0) { BibleTranslationSettings() }
     val text1 = t0.textSlotStyle(isKey)
     val ref1 = t0.referenceSlotStyle(isKey)
-    if (availableSlots <= 1 || verses.size <= 1) {
+    if (availableSlots <= 1) {
         val texts = verses.map { applyTextTransform(it.verseText, text1.transform) }
         val refs = verses.mapIndexed { i, v ->
             val t = translations.getOrElse(i) { t0 }

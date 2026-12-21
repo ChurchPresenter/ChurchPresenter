@@ -98,6 +98,16 @@ class BibleBandSlotsTest {
         val slots = bibleBandSlots(listOf(kjv), listOf(t0, t1), isKey = false, availableSlots = 2)
         assertEquals("For God so loved the world", slots.text(TEXT_1))
         assertEquals("KJV John 3:16", slots.text(REFERENCE_1))
+        assertEquals("", slots.text(TEXT_2))
+        assertEquals("", slots.text(REFERENCE_2))
+    }
+
+    @Test
+    fun `a single verse leaves every other slot of a four-slot template blank`() {
+        val slots = bibleBandSlots(listOf(kjv), listOf(t0), isKey = false, availableSlots = 4)
+        listOf(TEXT_2, TEXT_3, TEXT_4, REFERENCE_2, REFERENCE_3, REFERENCE_4).forEach {
+            assertEquals("", slots.text(it), it)
+        }
     }
 
     @Test
