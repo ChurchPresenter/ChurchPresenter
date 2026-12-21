@@ -192,12 +192,20 @@ private fun TransformSection(
     }
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         PropertyPixelField(
-            stringResource(Res.string.canvas_transform_w), t.width, wide, Modifier.weight(1f), MAX_SOURCE_WIDTH_PX,
+            label = stringResource(Res.string.canvas_transform_w),
+            fraction = t.width,
+            pixels = wide,
+            modifier = Modifier.weight(1f),
+            maxPixels = MAX_SOURCE_WIDTH_PX,
         ) { v ->
             set(t.copy(width = v.coerceIn(MIN_SOURCE_SIZE, MAX_SOURCE_WIDTH_PX.toFloat() / wide)))
         }
         PropertyPixelField(
-            stringResource(Res.string.canvas_transform_h), t.height, tall, Modifier.weight(1f), MAX_SOURCE_HEIGHT_PX,
+            label = stringResource(Res.string.canvas_transform_h),
+            fraction = t.height,
+            pixels = tall,
+            modifier = Modifier.weight(1f),
+            maxPixels = MAX_SOURCE_HEIGHT_PX,
         ) { v ->
             set(t.copy(height = v.coerceIn(MIN_SOURCE_SIZE, MAX_SOURCE_HEIGHT_PX.toFloat() / tall)))
         }
