@@ -608,7 +608,11 @@
     <string name="schedule_density_normal">Normal</string>
     <string name="schedule_density_detailed">Detaljert</string>
     <string name="tooltip_schedule_options">Alternativer for kjøreplanen</string>
-    <string name="schedule_show_buttons_under_title">Vis knappene under tittelen</string>
+    <string name="schedule_row_buttons">Radknapper</string>
+    <string name="schedule_row_buttons_over_title">Over tittel</string>
+    <string name="schedule_row_buttons_play_menu">Meny</string>
+    <string name="schedule_row_buttons_under_title">Under tittel</string>
+    <string name="schedule_row_more">Flere valg</string>
     <string name="schedule_option_item_count">Antall elementer</string>
     <string name="schedule_option_zoom">Zoomkontroller</string>
     <string name="schedule_option_icon_size">Ikonstørrelse i verktøylinjen</string>

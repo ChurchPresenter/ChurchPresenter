@@ -723,7 +723,11 @@
     <string name="schedule_density_normal">Қалыпты</string>
     <string name="schedule_density_detailed">Толық</string>
     <string name="tooltip_schedule_options">Бағдарлама параметрлері</string>
-    <string name="schedule_show_buttons_under_title">Түймелерді атаудың астында көрсету</string>
+    <string name="schedule_row_buttons">Жол түймелері</string>
+    <string name="schedule_row_buttons_over_title">Атау үстінде</string>
+    <string name="schedule_row_buttons_play_menu">Мәзір</string>
+    <string name="schedule_row_buttons_under_title">Атау астында</string>
+    <string name="schedule_row_more">Қосымша параметрлер</string>
     <string name="schedule_option_item_count">Элементтер саны</string>
     <string name="schedule_option_zoom">Масштаб басқаруы</string>
     <string name="schedule_option_icon_size">Құралдар тақтасы белгішелерінің өлшемі</string>

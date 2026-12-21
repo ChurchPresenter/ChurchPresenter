@@ -608,7 +608,11 @@
     <string name="schedule_density_normal">ปกติ</string>
     <string name="schedule_density_detailed">ละเอียด</string>
     <string name="tooltip_schedule_options">ตัวเลือกรายการ</string>
-    <string name="schedule_show_buttons_under_title">แสดงปุ่มใต้ชื่อ</string>
+    <string name="schedule_row_buttons">ปุ่มของแถว</string>
+    <string name="schedule_row_buttons_over_title">ทับชื่อ</string>
+    <string name="schedule_row_buttons_play_menu">เมนู</string>
+    <string name="schedule_row_buttons_under_title">ใต้ชื่อ</string>
+    <string name="schedule_row_more">ตัวเลือกเพิ่มเติม</string>
     <string name="schedule_option_item_count">จำนวนรายการ</string>
     <string name="schedule_option_zoom">ปุ่มย่อ-ขยาย</string>
     <string name="schedule_option_icon_size">ขนาดไอคอนแถบเครื่องมือ</string>
