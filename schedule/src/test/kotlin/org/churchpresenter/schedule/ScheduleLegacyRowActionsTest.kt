@@ -42,7 +42,7 @@ class ScheduleLegacyRowActionsTest {
 
     @Test
     fun `the legacy layout replaces the overlay rather than adding to it`() =
-        scheduleTab(legacyRowActions = true, seed = { seedService() }) { vm, _ ->
+        scheduleTab(rowButtons = ScheduleRowButtons.UNDER_TITLE, seed = { seedService() }) { vm, _ ->
             assertEquals(
                 vm.scheduleItems.size,
                 onAllNodesWithTag(SCHEDULE_ROW_LEGACY_ACTIONS_TAG).fetchSemanticsNodes().size,
@@ -57,7 +57,7 @@ class ScheduleLegacyRowActionsTest {
 
     @Test
     fun `the legacy line moves an item down`() =
-        scheduleTab(legacyRowActions = true, seed = { seedService() }) { vm, _ ->
+        scheduleTab(rowButtons = ScheduleRowButtons.UNDER_TITLE, seed = { seedService() }) { vm, _ ->
             val before = titlesOf(vm.scheduleItems)
             buttonAt(ScheduleLabel.MOVE_DOWN, 0).performClick()
             waitForIdle()
@@ -69,7 +69,7 @@ class ScheduleLegacyRowActionsTest {
 
     @Test
     fun `the legacy line moves an item up`() =
-        scheduleTab(legacyRowActions = true, seed = { seedService() }) { vm, _ ->
+        scheduleTab(rowButtons = ScheduleRowButtons.UNDER_TITLE, seed = { seedService() }) { vm, _ ->
             val before = titlesOf(vm.scheduleItems)
             buttonAt(ScheduleLabel.MOVE_UP, 1).performClick()
             waitForIdle()
@@ -81,7 +81,7 @@ class ScheduleLegacyRowActionsTest {
 
     @Test
     fun `the legacy line removes an item`() =
-        scheduleTab(legacyRowActions = true, seed = { seedService() }) { vm, _ ->
+        scheduleTab(rowButtons = ScheduleRowButtons.UNDER_TITLE, seed = { seedService() }) { vm, _ ->
             val before = titlesOf(vm.scheduleItems)
             buttonAt(ScheduleLabel.REMOVE, 0).performClick()
             waitForIdle()
@@ -91,7 +91,7 @@ class ScheduleLegacyRowActionsTest {
 
     @Test
     fun `the legacy line sends an item live`() =
-        scheduleTab(legacyRowActions = true, seed = { seedService() }) { vm, reports ->
+        scheduleTab(rowButtons = ScheduleRowButtons.UNDER_TITLE, seed = { seedService() }) { vm, reports ->
             buttonAt(ScheduleLabel.GO_LIVE, 0).performClick()
             waitForIdle()
 
@@ -104,7 +104,7 @@ class ScheduleLegacyRowActionsTest {
 
     @Test
     fun `the legacy line opens the note editor`() =
-        scheduleTab(legacyRowActions = true, seed = { seedService() }) { _, _ ->
+        scheduleTab(rowButtons = ScheduleRowButtons.UNDER_TITLE, seed = { seedService() }) { _, _ ->
             buttonAt(ScheduleLabel.NOTE, 0).performClick()
             waitForIdle()
 
@@ -113,7 +113,7 @@ class ScheduleLegacyRowActionsTest {
 
     @Test
     fun `a label row keeps its edit button in the legacy line`() =
-        scheduleTab(legacyRowActions = true, seed = { seedService() }) { _, reports ->
+        scheduleTab(rowButtons = ScheduleRowButtons.UNDER_TITLE, seed = { seedService() }) { _, reports ->
             button(ScheduleLabel.EDIT_LABEL).performClick()
             waitForIdle()
 
@@ -125,24 +125,24 @@ class ScheduleLegacyRowActionsTest {
         scheduleTab(seed = { seedService() }) { _, reports ->
             taggedButton(ScheduleToolbarTags.OPTIONS).performClick()
             waitForIdle()
-            taggedButton(ScheduleToolbarTags.OPTIONS_LEGACY_ACTIONS).performClick()
+            taggedButton(ScheduleRowButtons.UNDER_TITLE.menuTag).performClick()
             waitForIdle()
 
             assertEquals(
-                listOf(true),
-                reports.legacyRowActionChanges,
-                "the menu asks the parent to turn the legacy layout on",
+                listOf(ScheduleRowButtons.UNDER_TITLE),
+                reports.rowButtonsChanges,
+                "the menu asks the parent to put the buttons under the title",
             )
         }
 
     @Test
     fun `the options menu turns the layout back off`() =
-        scheduleTab(legacyRowActions = true, seed = { seedService() }) { _, reports ->
+        scheduleTab(rowButtons = ScheduleRowButtons.UNDER_TITLE, seed = { seedService() }) { _, reports ->
             taggedButton(ScheduleToolbarTags.OPTIONS).performClick()
             waitForIdle()
-            taggedButton(ScheduleToolbarTags.OPTIONS_LEGACY_ACTIONS).performClick()
+            taggedButton(ScheduleRowButtons.OVER_TITLE.menuTag).performClick()
             waitForIdle()
 
-            assertEquals(listOf(false), reports.legacyRowActionChanges)
+            assertEquals(listOf(ScheduleRowButtons.OVER_TITLE), reports.rowButtonsChanges)
         }
 }

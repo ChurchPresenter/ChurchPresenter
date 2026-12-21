@@ -7,10 +7,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -35,11 +37,15 @@ import org.churchpresenter.calendar.model.RowClock
 import org.churchpresenter.core.models.schedule.RowTiming
 import org.churchpresenter.core.models.schedule.ScheduleItem
 import org.churchpresenter.hosanna.composables.icon.Icon
+import org.churchpresenter.hosanna.composables.model.IconButtonSize
 import org.churchpresenter.hosanna.composables.text.Text
 import org.churchpresenter.icons.generated.resources.ic_drag_dots
 import org.churchpresenter.sharedui.composables.initialPassCombinedClickable
 import org.churchpresenter.sharedui.utils.Utils
 import org.churchpresenter.theme.AppTheme
+import org.churchpresenter.theme.RaisedFill
+import org.churchpresenter.theme.elevationPalette
+import org.churchpresenter.theme.raised
 import org.jetbrains.compose.resources.painterResource
 import org.churchpresenter.icons.generated.resources.Res as IconRes
 
@@ -189,6 +195,7 @@ internal fun ScheduleRowTitle(
     onEditActions: () -> Unit = {},
     /** Set on a done row: the ↺ among the hover buttons that makes it not done. */
     onMarkNotDone: (() -> Unit)? = null,
+    moreButton: (@Composable () -> Unit)? = null,
 ) {
     val isSection = item is ScheduleItem.LabelItem
     Box(modifier = modifier) {
@@ -236,6 +243,7 @@ internal fun ScheduleRowTitle(
                 onEditLabel = onEditLabel,
                 onEditActions = onEditActions,
                 onMarkNotDone = onMarkNotDone,
+                moreButton = moreButton,
             )
         }
     }
@@ -304,3 +312,41 @@ internal fun scheduleRowColors(item: ScheduleItem, isSelected: Boolean, isLive: 
 
 /** A row's note as the card holds it: the saved [text], whether it is open, and what is being typed. */
 internal data class RowNote(val text: String, val expanded: Boolean, val typing: String)
+
+internal fun rowActionSize(isSection: Boolean) = if (isSection) IconButtonSize.Compact else IconButtonSize.Small
+
+private val CARD_LIFT = 2.dp
+private val CARD_LIFT_SELECTED = 4.dp
+private const val CARD_TOP_LIFT = 0.05f
+
+/**
+ * Raised off the list in its own color: a touch lighter along the top, a soft shadow, lifted further
+ * while selected and a step more under the pointer.
+ */
+@Composable
+internal fun Modifier.scheduleRowCard(colors: ScheduleRowColors, hovered: Boolean, isSelected: Boolean): Modifier =
+    raised(
+        CARD_SHAPE,
+        RaisedFill(
+            top = lerp(colors.card, AppTheme.colors.shine, CARD_TOP_LIFT),
+            bottom = colors.card,
+            ink = AppTheme.colors.onSurface,
+            highlight = Color.Transparent,
+            glow = AppTheme.colors.scrim,
+        ),
+        elevationPalette(),
+        hovered = hovered,
+        lift = if (isSelected) CARD_LIFT_SELECTED else CARD_LIFT,
+        moves = false,
+    )
+        .border(1.dp, colors.border, CARD_SHAPE)
+
+/** The title line's room: clear of the accent bar, and as tall as [density] asks of an item's row. */
+internal fun Modifier.scheduleTitleLine(isSection: Boolean, density: ScheduleDensity): Modifier {
+    val vertical = if (isSection) SECTION_ROW_PADDING else density.rowPadding()
+    // Where the accent used to stand, plus the gap after it: the bar is drawn over the card now, and
+    // this keeps the drag handle where it always was.
+    return padding(start = ACCENT_START + ACCENT_WIDTH + 5.dp, end = 6.dp, top = vertical, bottom = vertical)
+        .heightIn(min = if (isSection) 0.dp else density.rowMinHeight())
+        .height(IntrinsicSize.Min)
+}

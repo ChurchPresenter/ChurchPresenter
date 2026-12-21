@@ -769,7 +769,11 @@
     <string name="schedule_density_normal">Normální</string>
     <string name="schedule_density_detailed">Podrobný</string>
     <string name="tooltip_schedule_options">Možnosti programu</string>
-    <string name="schedule_show_buttons_under_title">Zobrazit tlačítka pod názvem</string>
+    <string name="schedule_row_buttons">Tlačítka řádku</string>
+    <string name="schedule_row_buttons_over_title">Přes název</string>
+    <string name="schedule_row_buttons_play_menu">Nabídka</string>
+    <string name="schedule_row_buttons_under_title">Pod názvem</string>
+    <string name="schedule_row_more">Další možnosti</string>
     <string name="schedule_option_item_count">Počet položek</string>
     <string name="schedule_option_zoom">Ovládání přiblížení</string>
     <string name="schedule_option_icon_size">Velikost ikon panelu nástrojů</string>

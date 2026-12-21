@@ -758,7 +758,11 @@
     <string name="schedule_density_normal">Обычный</string>
     <string name="schedule_density_detailed">Подробный</string>
     <string name="tooltip_schedule_options">Настройки программы</string>
-    <string name="schedule_show_buttons_under_title">Показывать кнопки под названием</string>
+    <string name="schedule_row_buttons">Кнопки строки</string>
+    <string name="schedule_row_buttons_over_title">На названии</string>
+    <string name="schedule_row_buttons_play_menu">Меню</string>
+    <string name="schedule_row_buttons_under_title">Под названием</string>
+    <string name="schedule_row_more">Другие параметры</string>
     <string name="schedule_option_item_count">Количество элементов</string>
     <string name="schedule_option_zoom">Управление масштабом</string>
     <string name="schedule_option_icon_size">Размер значков панели</string>

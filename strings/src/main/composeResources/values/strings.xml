@@ -791,7 +791,11 @@
     <string name="schedule_timing_next">then next item</string>
     <string name="schedule_timing_blank">then blank</string>
     <string name="tooltip_schedule_options">Schedule Options</string>
-    <string name="schedule_show_buttons_under_title">Show buttons under title</string>
+    <string name="schedule_row_buttons">Row buttons</string>
+    <string name="schedule_row_buttons_over_title">Over title</string>
+    <string name="schedule_row_buttons_play_menu">Menu</string>
+    <string name="schedule_row_buttons_under_title">Under title</string>
+    <string name="schedule_row_more">More options</string>
     <string name="schedule_show_thumbnails">Show thumbnails</string>
     <string name="schedule_highlight_live">Highlight live item</string>
     <string name="schedule_live_badge">LIVE</string>

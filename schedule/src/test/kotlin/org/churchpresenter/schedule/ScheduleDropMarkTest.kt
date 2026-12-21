@@ -55,7 +55,12 @@ class ScheduleDropMarkTest {
                     Box(Modifier.size(320.dp, 480.dp)) {
                         ScheduleRowList(
                             viewModel = vm,
-                            look = ScheduleRowLook(ScheduleDensity.NORMAL, false, emptyMap(), null),
+                            look = ScheduleRowLook(
+                                ScheduleDensity.NORMAL,
+                                ScheduleRowButtons.OVER_TITLE,
+                                emptyMap(),
+                                null,
+                            ),
                             onRowClick = {},
                             onPresent = {},
                             onEditLabel = {},

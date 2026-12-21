@@ -155,7 +155,7 @@ class ScheduleDemoTour {
         say("options-buttons")
         note("Buttons", "Untick the ones you never use", menuItem("BUTTONS"))
         say("options-under-title")
-        note("Show buttons under title", "The toolbar on its own row", menuItem("Show buttons under title"))
+        note("Under title", "The row buttons on their own line", menuItem("Under title"))
         say("options-size")
         note("Toolbar icon size", "Small, medium or large", menuItem("TOOLBAR ICON SIZE"))
     }

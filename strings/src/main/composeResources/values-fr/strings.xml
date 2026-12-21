@@ -437,7 +437,11 @@
     <string name="schedule_density_normal">Normal</string>
     <string name="schedule_density_detailed">Détaillé</string>
     <string name="tooltip_schedule_options">Options du programme</string>
-    <string name="schedule_show_buttons_under_title">Afficher les boutons sous le titre</string>
+    <string name="schedule_row_buttons">Boutons de ligne</string>
+    <string name="schedule_row_buttons_over_title">Sur le titre</string>
+    <string name="schedule_row_buttons_play_menu">Menu</string>
+    <string name="schedule_row_buttons_under_title">Sous le titre</string>
+    <string name="schedule_row_more">Plus d’options</string>
     <string name="schedule_option_item_count">Nombre d’éléments</string>
     <string name="schedule_option_zoom">Commandes de zoom</string>
     <string name="schedule_option_icon_size">Taille des icônes de la barre</string>
