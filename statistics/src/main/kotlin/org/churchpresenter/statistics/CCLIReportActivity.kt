@@ -333,7 +333,7 @@ private fun RowScope.StatCard(label: String, value: String, color: Color) {
         )
         Text(
             label,
-            style = AppTheme.typography.captionSemiBold,
+            style = AppTheme.typography.captionBold,
             color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.padding(top = 2.dp),
         )

@@ -88,7 +88,7 @@ internal fun CaptionedButton(
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(
                 caption.uppercase(),
-                style = AppTheme.typography.overlineBold,
+                style = AppTheme.typography.microBold,
                 color = Tokens.HintText,
                 maxLines = 1,
             )

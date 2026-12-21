@@ -45,7 +45,7 @@ fun SectionOrderTokens(order: List<String>, asWrittenLabel: String, modifier: Mo
             Text(
                 text = sectionOrderAbbreviation(key),
                 fontFamily = AppTheme.typography.code.fontFamily,
-                style = AppTheme.typography.captionSmallBold,
+                style = AppTheme.typography.overline,
                 color = ink,
                 maxLines = 1,
                 softWrap = false,

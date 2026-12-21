@@ -139,7 +139,7 @@ private fun TrayHeader(
             )
             Text(
                 text = stringResource(Res.string.quick_backgrounds).uppercase(),
-                style = AppTheme.typography.overline,
+                style = AppTheme.typography.microBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = AppTheme.colors.onSurfaceVariant,
@@ -268,7 +268,7 @@ private fun QuickBackgroundTile(
             }
             Text(
                 text = name,
-                style = if (active) AppTheme.typography.microBold else AppTheme.typography.micro,
+                style = if (active) AppTheme.typography.microSemiBold else AppTheme.typography.micro,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = if (active) {

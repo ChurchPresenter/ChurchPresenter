@@ -241,14 +241,14 @@ private fun BackgroundScopeRow(
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(
                 text = stringResource(backgroundScopeName(scope)),
-                style = if (selected) AppTheme.typography.captionSemiBold else AppTheme.typography.caption,
+                style = if (selected) AppTheme.typography.captionBold else AppTheme.typography.caption,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = AppTheme.colors.onSurface,
             )
             Text(
                 text = backgroundScopeMeta(scope, backgrounds),
-                style = AppTheme.typography.captionSmall,
+                style = AppTheme.typography.overline,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = AppTheme.colors.onSurfaceVariant,
@@ -311,7 +311,7 @@ private fun BackgroundEditorHeader(
                 } else {
                     stringResource(Res.string.background_set_explicitly)
                 },
-                style = AppTheme.typography.captionSmall,
+                style = AppTheme.typography.overline,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = AppTheme.colors.onSurfaceVariant,
@@ -464,7 +464,7 @@ private fun BackgroundStagePreview(
                         Res.string.display_lower_third
                     },
                 ).uppercase(),
-                style = AppTheme.typography.overline,
+                style = AppTheme.typography.microBold,
                 color = AppTheme.colors.shine.copy(alpha = STAGE_BADGE_ALPHA),
                 modifier = Modifier
                     .align(Alignment.TopStart)

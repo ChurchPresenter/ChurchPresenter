@@ -76,7 +76,7 @@ internal fun SongNotesCard(notes: String, onEdit: () -> Unit) {
     ) {
         Text(
             text = stringResource(Res.string.song_notes_tag).uppercase(),
-            style = AppTheme.typography.overlineBold,
+            style = AppTheme.typography.microBold,
             color = accent,
             modifier = Modifier.padding(top = 1.dp)
                 .background(accent.copy(alpha = NOTES_TAG_ALPHA), TagShape)

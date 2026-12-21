@@ -166,7 +166,7 @@ internal fun EditSongOutputPane(state: EditSongState, appSettings: AppSettings, 
 private fun PreviewCaption(kind: String, profileName: String) {
     Text(
         text = listOf(kind.uppercase(), profileName).filter { it.isNotBlank() }.joinToString(" · "),
-        style = AppTheme.typography.overline,
+        style = AppTheme.typography.microBold,
         color = AppTheme.colors.onSurfaceVariant,
     )
 }

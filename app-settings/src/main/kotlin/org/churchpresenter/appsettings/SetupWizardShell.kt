@@ -197,7 +197,7 @@ private fun WizardRailRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = step.title,
-                style = if (selected) AppTheme.typography.bodySemiBold else AppTheme.typography.body,
+                style = if (selected) AppTheme.typography.bodyBold else AppTheme.typography.body,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = titleColor,

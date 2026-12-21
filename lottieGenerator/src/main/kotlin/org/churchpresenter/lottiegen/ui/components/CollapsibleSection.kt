@@ -160,7 +160,7 @@ fun CollapsibleSection(
             if (hint.isNotEmpty()) {
                 Text(
                     text = hint,
-                    style = AppTheme.typography.captionSmall,
+                    style = AppTheme.typography.overline,
                     color = Tokens.HintText,
                     maxLines = 1,
                 )

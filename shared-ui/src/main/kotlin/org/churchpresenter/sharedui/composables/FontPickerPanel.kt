@@ -86,7 +86,7 @@ internal fun FontGroupHeader(header: FontRow.Header) {
     ) {
         Text(
             text = groupLabel(header.kind).uppercase(),
-            style = AppTheme.typography.overlineBold,
+            style = AppTheme.typography.microBold,
             color = groupColor(header.kind),
         )
         Spacer(Modifier.width(6.dp))
@@ -206,13 +206,13 @@ internal fun FontPreviewPane(face: FontFace, measured: Boolean, lines: List<Stri
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = stringResource(Res.string.preview).uppercase(),
-                style = AppTheme.typography.overlineBold,
+                style = AppTheme.typography.microBold,
                 color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.7f),
             )
             Spacer(Modifier.width(6.dp))
             Text(
                 text = face.name,
-                style = AppTheme.typography.captionSmall,
+                style = AppTheme.typography.overline,
                 fontFamily = family,
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
@@ -274,7 +274,7 @@ private fun FontScriptWarning(name: String, script: PreviewScript) {
                 PreviewScript.CYRILLIC -> stringResource(Res.string.font_warning_no_cyrillic, name)
                 PreviewScript.HEBREW -> stringResource(Res.string.font_warning_no_hebrew, name)
             },
-            style = AppTheme.typography.captionSmall,
+            style = AppTheme.typography.overline,
             color = semantic.onWarningContainer,
         )
     }

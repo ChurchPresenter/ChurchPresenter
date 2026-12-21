@@ -122,7 +122,7 @@ private fun CueBadge(action: String, ink: Float) {
     val scheme = AppTheme.colors
     Text(
         text = badge.uppercase(),
-        style = AppTheme.typography.overlineBold,
+        style = AppTheme.typography.microBold,
         color = scheme.tertiary.copy(alpha = ink),
         modifier = Modifier
             .clip(AppTheme.shapes.tag)
@@ -180,7 +180,7 @@ internal fun CueRow(
         )
         Text(
             text = cueTimeText(cue, startTime),
-            style = AppTheme.typography.captionSmallBold,
+            style = AppTheme.typography.overline,
             color = if (on) scheme.primary else scheme.onSurfaceVariant.copy(alpha = DIM_ALPHA),
             maxLines = 1,
             modifier = Modifier.width(rowTimeColumnWidth()),

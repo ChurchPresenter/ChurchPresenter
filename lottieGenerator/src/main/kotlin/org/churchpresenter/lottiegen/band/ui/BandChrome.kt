@@ -48,7 +48,7 @@ internal fun Caption(text: String, modifier: Modifier = Modifier) {
     Text(
         text.uppercase(),
         modifier = modifier,
-        style = AppTheme.typography.overlineBold,
+        style = AppTheme.typography.microBold,
         color = Tokens.HintText,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,

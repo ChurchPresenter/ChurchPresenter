@@ -121,7 +121,7 @@ internal const val SKELETON_HIGHLIGHT_ALPHA = 0.20f
 object LibraryType {
     val title: TextStyle
         @Composable @ReadOnlyComposable
-        get() = AppTheme.typography.title
+        get() = AppTheme.typography.readingBold
     val body: TextStyle
         @Composable @ReadOnlyComposable
         get() = AppTheme.typography.caption

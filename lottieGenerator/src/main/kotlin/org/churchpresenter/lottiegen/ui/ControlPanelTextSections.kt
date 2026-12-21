@@ -117,7 +117,7 @@ private fun TextShapingRow(viewModel: LottieGenState) {
     )
     Text(
         Strings.textShapingHint,
-        style = AppTheme.typography.captionSmall,
+        style = AppTheme.typography.overline,
         color = Tokens.UnitText,
     )
 }

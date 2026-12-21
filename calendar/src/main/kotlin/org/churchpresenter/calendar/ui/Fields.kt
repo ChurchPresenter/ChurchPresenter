@@ -28,7 +28,7 @@ import org.churchpresenter.theme.AppTheme
 fun FieldLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        style = AppTheme.typography.overlineBold,
+        style = AppTheme.typography.microBold,
         color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.75f),
         modifier = modifier,
     )

@@ -127,7 +127,7 @@ internal fun MessagePreview(shown: String, seconds: Int?) {
     ) {
         Text(
             seconds?.let { "$it s" } ?: stringResource(Res.string.message_duration_hint),
-            style = AppTheme.typography.captionSmallBold,
+            style = AppTheme.typography.overline,
             color = AppTheme.colors.shine.copy(alpha = PREVIEW_NOTE_ALPHA),
             modifier = Modifier.align(Alignment.TopEnd).padding(top = 8.dp, end = 10.dp),
         )

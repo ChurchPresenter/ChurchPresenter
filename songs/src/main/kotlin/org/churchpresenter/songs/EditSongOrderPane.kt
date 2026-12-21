@@ -117,7 +117,7 @@ internal fun EditSongOrderColumn(state: EditSongState, sections: EditSongSection
                 ZoneLabel(stringResource(Res.string.song_order), Modifier.weight(1f))
                 Text(
                     text = stringResource(if (custom) Res.string.song_order_custom else Res.string.song_order_default),
-                    style = AppTheme.typography.captionSmall,
+                    style = AppTheme.typography.overline,
                     color = AppTheme.colors.onSurfaceVariant,
                 )
             }
@@ -343,7 +343,7 @@ private fun AddSectionButton(sections: EditSongSections, effective: List<String>
                     trailing = {
                         Text(
                             text = if (count > 0) "×$count" else stringResource(Res.string.song_order_unused),
-                            style = AppTheme.typography.captionSmallSemiBold,
+                            style = AppTheme.typography.overlineSemiBold,
                             color = if (count > 0) {
                                 AppTheme.colors.onSurfaceVariant
                             } else {
@@ -390,7 +390,7 @@ private fun OrderPreviewSections(state: EditSongState, sections: EditSongSection
                     Text(
                         text = "${index + 1}",
                         fontFamily = AppTheme.typography.code.fontFamily,
-                        style = AppTheme.typography.captionSmall,
+                        style = AppTheme.typography.overline,
                         color = AppTheme.colors.onSurfaceVariant,
                         modifier = Modifier.width(18.dp),
                     )

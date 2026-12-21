@@ -192,7 +192,7 @@ fun RowScope.CardText(title: String, subtitle: String?) {
 fun SheetOverline(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text.uppercase(),
-        style = AppTheme.typography.overlineBold,
+        style = AppTheme.typography.microBold,
         color = AppTheme.colors.onSurfaceVariant.copy(alpha = 0.75f),
         modifier = modifier,
     )

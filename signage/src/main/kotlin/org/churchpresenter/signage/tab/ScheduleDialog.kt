@@ -367,7 +367,7 @@ private fun WeekOverview(blocks: List<ScheduleBlock>, colours: ScheduleColours) 
             AXIS_HOURS.forEachIndexed { i, hour ->
                 Text(
                     hours.format(LocalTime.of(hour, 0)),
-                    style = AppTheme.typography.captionSmall,
+                    style = AppTheme.typography.overline,
                     color = scheme.outline,
                     textAlign = when (i) {
                         0 -> TextAlign.Start

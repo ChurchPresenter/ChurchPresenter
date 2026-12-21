@@ -164,7 +164,7 @@ internal fun LyricLines(
         val isActiveLine = lineIndex in activeLines
         Text(
             text = voicedDisplayText(line, "", 0f, 0f, voiceInks.takeUnless { isActiveLine }),
-            style = if (isActiveLine) AppTheme.typography.bodySemiBold else AppTheme.typography.body,
+            style = if (isActiveLine) AppTheme.typography.bodyBold else AppTheme.typography.body,
             color = if (isActiveLine) AppTheme.colors.primary else textColor,
             modifier = Modifier
                 .padding(vertical = 2.dp)

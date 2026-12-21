@@ -228,7 +228,7 @@ internal fun ProfileModeBadge(displayMode: String) {
     }
     Text(
         text = label.uppercase(),
-        style = AppTheme.typography.overline,
+        style = AppTheme.typography.microBold,
         color = color,
         maxLines = 1,
         modifier = Modifier

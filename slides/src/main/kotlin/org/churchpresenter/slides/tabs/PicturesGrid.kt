@@ -407,7 +407,7 @@ private fun PicturesTabScope.PictureNameplate(
         Text(
             modifier = Modifier.weight(1f),
             text = imageFile.nameWithoutExtension,
-            style = with(AppTheme.typography) { if (isSelected) captionSmallBold else captionSmall },
+            style = with(AppTheme.typography) { if (isSelected) captionSmallSemiBold else captionSmall },
             color = if (isSelected) {
                 AppTheme.colors.onSurface
             } else {

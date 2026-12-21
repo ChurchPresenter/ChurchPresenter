@@ -121,7 +121,7 @@ fun ColorPickerField(
             val opacity = displayedOpacity(color, currentColor, isTransparent)
             Text(
                 text = if (opacity == null) color else "#" + color.removePrefix("#").takeLast(HEX_RGB_DIGITS),
-                style = AppTheme.typography.label,
+                style = AppTheme.typography.labelMedium,
                 color = AppTheme.colors.onSurfaceVariant,
                 // No weight(1f) here: this Row has no fillMaxWidth of its own, so a weighted
                 // child makes the whole field claim as much width as its parent allows — fine

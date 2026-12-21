@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -140,7 +141,7 @@ internal fun EditorButton(
         Text(
             text,
             color = ink,
-            style = textStyle,
+            style = if (tone == ButtonTone.PRIMARY) textStyle.copy(fontWeight = FontWeight.Bold) else textStyle,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -218,7 +219,7 @@ internal fun SegmentTrack(
     selected: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    textStyle: TextStyle = AppTheme.typography.label,
+    textStyle: TextStyle = AppTheme.typography.captionSemiBold,
 ) {
     val colors = editorColors()
     Row(

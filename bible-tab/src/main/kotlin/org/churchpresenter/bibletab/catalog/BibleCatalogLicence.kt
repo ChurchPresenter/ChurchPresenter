@@ -162,7 +162,7 @@ private fun LicenceModuleCard(module: BibleModule) {
             ) {
                 Text(
                     text = badgeLabel.uppercase(),
-                    style = AppTheme.typography.overline,
+                    style = AppTheme.typography.microBold,
                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                 )
             }

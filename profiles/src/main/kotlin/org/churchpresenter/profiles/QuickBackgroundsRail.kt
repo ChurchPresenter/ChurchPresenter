@@ -99,7 +99,7 @@ internal fun QuickBackgroundsRail(
             PanelCaption(stringResource(Res.string.quick_backgrounds))
             Text(
                 text = "${entries.size} / $QUICK_BACKGROUND_SLOTS",
-                style = AppTheme.typography.captionSmallBold,
+                style = AppTheme.typography.overline,
                 color = AppTheme.colors.onSurfaceVariant,
                 modifier = Modifier
                     .clip(AppTheme.shapes.swatch)
@@ -109,7 +109,7 @@ internal fun QuickBackgroundsRail(
         }
         Text(
             text = stringResource(Res.string.quick_backgrounds_help),
-            style = AppTheme.typography.captionSmall,
+            style = AppTheme.typography.overline,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             color = AppTheme.colors.onSurfaceVariant,

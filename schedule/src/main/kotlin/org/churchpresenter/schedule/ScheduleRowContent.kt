@@ -332,7 +332,7 @@ internal fun ScheduleRowKindChips(item: ScheduleItem, density: ScheduleDensity) 
             ) {
                 Text(
                     text = stringResource(scheduleItemKindLabel(item)).uppercase(),
-                    style = AppTheme.typography.overline,
+                    style = AppTheme.typography.microBold,
                     color = chipFg,
                 )
             }

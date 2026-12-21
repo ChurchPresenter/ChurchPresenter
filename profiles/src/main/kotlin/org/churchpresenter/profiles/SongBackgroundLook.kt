@@ -154,7 +154,7 @@ private fun SongBackgroundStage(background: SongBackground, sampleLine: String, 
         }
         Text(
             text = sampleLine.ifBlank { stringResource(Res.string.song_background_sample_line) },
-            style = AppTheme.typography.captionSmallSemiBold,
+            style = AppTheme.typography.overlineSemiBold,
             color = AppTheme.colors.shine,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,

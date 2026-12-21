@@ -245,7 +245,7 @@ private fun StripStatus(state: MacroDeckState, actions: MacroDeckActions) {
                 state.runs.lastRun != null -> stringResource(Res.string.macros_deck_last, state.runs.lastRun)
                 else -> stringResource(Res.string.macros_deck_hint)
             },
-            style = AppTheme.typography.captionSmall,
+            style = AppTheme.typography.overline,
             color = AppTheme.colors.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

@@ -298,7 +298,7 @@ internal fun InstructionStep(number: Int, text: String, content: (@Composable ()
         ) {
             Text(
                 text = "$number",
-                style = AppTheme.typography.captionSmallBold,
+                style = AppTheme.typography.overline,
                 color = AppTheme.colors.primary,
             )
         }

@@ -207,7 +207,7 @@ private fun ProfileMenu(
         Column {
             Text(
                 text = heading,
-                style = AppTheme.typography.captionSmallBold,
+                style = AppTheme.typography.overline,
                 color = AppTheme.colors.onSurfaceVariant,
                 maxLines = 1,
                 modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 2.dp, bottom = 4.dp),

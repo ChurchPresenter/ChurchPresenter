@@ -112,7 +112,7 @@ internal fun LookPopover(
                 PictureButton(onClick = { viewModel.chooseBandImage(role, pickImage ?: { chooseWith(pickers) }) })
                 Text(
                     image?.name ?: Strings.bandImageNone,
-                    style = AppTheme.typography.captionSmall,
+                    style = AppTheme.typography.overline,
                     color = if (image != null) Tokens.OutlineText else Tokens.HintText,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

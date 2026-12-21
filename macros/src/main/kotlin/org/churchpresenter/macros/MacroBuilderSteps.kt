@@ -204,7 +204,7 @@ private fun StepRow(
 internal fun GroupBadge(group: MacroActionGroup) {
     Text(
         stringResource(group.title),
-        style = AppTheme.typography.captionSmallBold,
+        style = AppTheme.typography.overlineBold,
         maxLines = 1,
         color = group.color,
         textAlign = TextAlign.Center,

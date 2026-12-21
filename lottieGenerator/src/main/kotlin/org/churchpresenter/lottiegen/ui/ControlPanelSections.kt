@@ -478,7 +478,7 @@ internal fun LibrarySection(viewModel: LottieGenState, onBatchImport: () -> Unit
                         Text(
                             "${preset.config.canvasW}×${preset.config.canvasH} · " +
                                 StyleCatalog.labelFor(preset.config.style),
-                            style = AppTheme.typography.captionSmall,
+                            style = AppTheme.typography.overline,
                             color = Tokens.UnitText,
                             maxLines = 1,
                         )

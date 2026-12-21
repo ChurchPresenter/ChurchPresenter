@@ -182,7 +182,7 @@ private fun SectionMarkerChips(state: EditSongState) {
     ) {
         Text(
             text = stringResource(Res.string.song_insert_section).uppercase(),
-            style = AppTheme.typography.overline,
+            style = AppTheme.typography.microBold,
             color = AppTheme.colors.onSurfaceVariant,
             modifier = Modifier.align(Alignment.CenterVertically).padding(end = 2.dp),
         )
@@ -325,7 +325,7 @@ private fun LegendChip(text: String, ink: Color) {
     Text(
         text = text,
         fontFamily = AppTheme.typography.code.fontFamily,
-        style = AppTheme.typography.captionSmall,
+        style = AppTheme.typography.overline,
         color = ink,
         modifier = Modifier
             .background(ink.copy(alpha = 0.14f), AppTheme.shapes.swatch)

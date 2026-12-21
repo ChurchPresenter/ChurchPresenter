@@ -170,7 +170,7 @@ fun ContextMenuItem(
         Text(
             label,
             modifier = Modifier.weight(1f),
-            style = if (emphasized) AppTheme.typography.bodySemiBold else AppTheme.typography.body,
+            style = if (emphasized) AppTheme.typography.bodyBold else AppTheme.typography.body,
             color = if (danger) scheme.error else scheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

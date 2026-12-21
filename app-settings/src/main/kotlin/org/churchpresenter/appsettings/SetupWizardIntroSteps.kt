@@ -285,7 +285,7 @@ private fun ThemeSwatchCard(
         ) {
             Text(
                 text = label,
-                style = if (selected) AppTheme.typography.captionSemiBold else AppTheme.typography.caption,
+                style = if (selected) AppTheme.typography.captionBold else AppTheme.typography.caption,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = AppTheme.colors.onSurface,

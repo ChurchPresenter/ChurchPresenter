@@ -276,7 +276,7 @@ private fun LevelChip(text: String, inEffect: Boolean) {
         }
         Text(
             text,
-            style = if (inEffect) AppTheme.typography.captionSmallBold else AppTheme.typography.captionSmall,
+            style = if (inEffect) AppTheme.typography.captionSmallSemiBold else AppTheme.typography.captionSmall,
             color = if (inEffect) scheme.onPrimaryContainer else scheme.onSurfaceVariant,
             maxLines = 1,
         )

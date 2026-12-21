@@ -123,7 +123,7 @@ internal fun TextSection(viewModel: BibleLottieGenViewModel, fontPicker: BandFon
     ) { v -> viewModel.updateConfig { it.copy(textShaping = v) } }
     Text(
         Strings.textShapingHint,
-        style = AppTheme.typography.captionSmall,
+        style = AppTheme.typography.overline,
         color = Tokens.HintText,
     )
     Hairline()

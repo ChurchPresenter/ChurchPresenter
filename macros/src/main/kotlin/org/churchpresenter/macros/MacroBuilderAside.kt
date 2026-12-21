@@ -244,7 +244,7 @@ private fun FoldHeader(
         )
         Text(
             count,
-            style = AppTheme.typography.captionSmallSemiBold,
+            style = AppTheme.typography.overlineSemiBold,
             color = AppTheme.colors.outline,
         )
     }
