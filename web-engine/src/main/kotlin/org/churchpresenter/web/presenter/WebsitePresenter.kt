@@ -124,13 +124,24 @@ internal object JcefInstall {
      * "policy" when [message] is a machine refusing to load the library, or null for a real failure.
      *
      * Matched on the message because it is only knowable after the load has been attempted — unlike
-     * [installBlocker], whose two causes can be asked about beforehand. Matching English wording is
-     * a real limitation and the reason this only ever *suppresses* an event: a localised Windows
+     * [installBlocker], whose two causes can be asked about beforehand. Matching wording is a real
+     * limitation and the reason this only ever *suppresses* an event: Windows' Application Control
+     * message is matched in English and in the app's other main languages, and any other language
      * falls through and is reported as before, which is the safe direction to be wrong in.
      */
     internal fun policyBlock(message: String?): String? {
         val text = message?.lowercase() ?: return null
-        val blocked = listOf("application control policy", "blocked by group policy", "blocked this file")
+        val blocked = listOf(
+            "application control policy",
+            "blocked by group policy",
+            "blocked this file",
+            "control de aplicaciones",
+            "contrôle d'application",
+            "controle de aplicativo",
+            "anwendungssteuerung",
+            "управления приложениями",
+            "керування програмами",
+        )
         return if (blocked.any { it in text }) "policy" else null
     }
 

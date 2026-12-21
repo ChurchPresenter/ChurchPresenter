@@ -17,6 +17,8 @@
     <logger name="io.netty" level="ERROR"/>
     <logger name="org.apache" level="ERROR"/>
     <logger name="io.ktor" level="WARN"/>
+    <!-- A WebSocket that closes after the server's event loop has stopped: harmless, at shutdown. -->
+    <logger name="io.netty.util.concurrent.DefaultPromise.rejectedExecution" level="OFF"/>
 
     <root level="WARN">
         <appender-ref ref="Console"/>
