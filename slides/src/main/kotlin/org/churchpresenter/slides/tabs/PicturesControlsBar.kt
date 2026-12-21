@@ -89,14 +89,17 @@ internal fun PicturesTabScope.PicturesControlsBar(viewModel: PicturesViewModel) 
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 52.dp)
-            .padding(horizontal = 16.dp, vertical = 5.dp),
+            // The bottom keeps the room the counter hangs into under the transport.
+            .padding(start = 16.dp, end = 16.dp, top = 5.dp, bottom = 5.dp + counterBand()),
         itemVerticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp + counterBand()),
     ) {
-        PicturesTransport(viewModel)
-
-        PicturesImageCounter(viewModel)
+        // The counter sits under the transport, so the settings keep to the same row.
+        TransportWithCounter(
+            transport = { PicturesTransport(viewModel) },
+            counter = { PicturesImageCounter(viewModel) },
+        )
 
         PicturesLoopButton(viewModel)
 
