@@ -29,11 +29,36 @@
 #include "org_churchpresenter_app_churchpresenter_composables_DeckLinkManager.h"
 
 #include <atomic>
+#include <charconv>
+#include <cstdlib>
 #include <cstring>
 #include <string>
 #include <vector>
 #include <map>
 #include <mutex>
+
+/**
+ * Parses a "WxH" or "WxH@fps" mode string. Returns true when width and height were read; the
+ * frame rate is optional and left untouched when absent. Uses from_chars/strtod rather than
+ * sscanf/strtol, which glibc 2.38 redirects to symbols that older Linux cannot load.
+ */
+static bool parseModeSize(const char* text, int* width, int* height, double* fps) {
+    const char* end = text + std::strlen(text);
+    int w = 0;
+    auto rw = std::from_chars(text, end, w);
+    if (rw.ec != std::errc() || rw.ptr == end || *rw.ptr != 'x') return false;
+    int h = 0;
+    auto rh = std::from_chars(rw.ptr + 1, end, h);
+    if (rh.ec != std::errc()) return false;
+    *width = w;
+    *height = h;
+    if (rh.ptr != end && *rh.ptr == '@') {
+        char* fpsEnd = nullptr;
+        double f = std::strtod(rh.ptr + 1, &fpsEnd);
+        if (fpsEnd != rh.ptr + 1) *fps = f;
+    }
+    return true;
+}
 
 // ── Platform-specific DeckLink SDK includes ─────────────────────────
 
@@ -1008,7 +1033,7 @@ Java_org_churchpresenter_app_churchpresenter_composables_DeckLinkManager_nativeO
         std::string encoded = (pipePos != std::string::npos) ? modeString.substr(pipePos + 1) : modeString;
         int tw = 0, th = 0;
         double tfps = 0;
-        if (sscanf(encoded.c_str(), "%dx%d@%lf", &tw, &th, &tfps) >= 2) {
+        if (parseModeSize(encoded.c_str(), &tw, &th, &tfps)) {
             // Find matching mode
             IDeckLinkDisplayModeIterator* modeIter = nullptr;
             if (input->GetDisplayModeIterator(&modeIter) == S_OK && modeIter) {
